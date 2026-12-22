@@ -37,22 +37,8 @@ def blade():
  wr(out/'sources.json',files)
  publish(w,mov,'林中遇袭 · 剑战白模','ep03',items,chapters,'两段连续的动作设计，21 秒＋23 秒。白色为逍遥，绿为叶妖，只用一把长剑。音乐仅供审节拍。',['逍遥持剑进林，听到异响才抬剑。第一扑用剑挡，退半步等它再扑。','第二只靠两条藤守住狭路。先挡再伏身，换脚斩断第一条，第二条从背后扫过后近身出剑。','手掌为球形。白模分两段保存，均未送去正式生成。'],[('迷宫实机分镜',m),('救婶修订剪辑',r)])
 def nav():
- cards=[('ep04','first-zl75',E/'previews/first_meeting_zl75','初遇 · ZL75 有声分镜'),('ep03','fight-source',E/'previews/ep03_guard_study','四场林战 · 实机动作'),('ep03','rescue-r2',r,'救婶 · 修订试剪'),('ep03','forest-blade',w,'林中剑战 · 白模'),('ep04','lotus-cinema',a,'回头是岸 · 场景设计'),('ep04','lotus-path',m,'回头是岸 · 实机分镜')]
- for path in [A/'_internal/review_navigation.json',A/'_internal/continuity.json']:
-  base=path.read_bytes();data=rd(path);rows=data['scenePreviews']
-  for part,key,dest,t in cards[::-1]:
-   if not(dest/'preview.json').exists():continue
-   rows=data['sceneCuts' if dest==r else 'scenePreviews']
-   if dest==r:data['scenePreviews']=[z for z in data['scenePreviews']if z['id']!=key]
-   item=dict(id=key,path=rel(dest),part=part,title=t,audio=False)
-   if not any(v['id']==key for v in rows):rows.insert(next((n for n,x in enumerate(rows)if x.get('part')==part),len(rows)),item)
-   else:assert item in rows
-  bak=I/('before_rescue_'+path.name)
-  if not bak.exists():bak.write_bytes(base)
-  tmp=path.with_suffix('.lotus-tmp');wr(tmp,data);assert path.read_bytes()==base;tmp.replace(path)
- for _,key,x,t in cards:
-  if not (x/'preview.json').exists():continue
-  page=rd(x/'preview.json');page['navigation']=[dict(label=title,href=link(y))for _,_,y,title in cards if y!=x and(y/'preview.json').exists()];wr(x/'preview.json',page)
+ from authornav import update
+ update()
 if __name__=='__main__':
- if not 'nav'in sys.argv:blade()
- nav()
+ if 'nav' in sys.argv:nav()
+ else:print('当前剑战由 sparbuild.py 和 sparmix.py 生成。导航用 authornav.py。')
