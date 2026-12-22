@@ -7,11 +7,20 @@ import type { EpisodeWorkflow, FilmingScene } from "./episodeWorkflow";
 export interface FirstFrame { path: string; mtime: number; prompt: string }
 export interface DialogueLine { speaker: string; direction: string; text: string }
 export interface StoryboardShot {
+  reviewOnly?: boolean;
+  generationPacks?: Array<{
+    kind: "main" | "cover"; key: string;
+    images: Array<{ tag: string; path: string; name: string; role: string; mtime: number }>;
+  }>;
   id: string; key: string; duration: number; cast: string[]; dialogue: DialogueLine[];
   action: string; beats: string; camera: string; blocking: string;
   /** 现行首帧图；还没出（或路径不合规）时为 null，页面显示「首帧待出」。 */
   image: { path: string; mtime: number } | null;
   framePrompt: string; packPrompt: string; shotDir: string;
+  sourceLinks?: { label: string; url: string }[];
+  inserts?: { path: string; at: number; label: string }[];
+  adaptation?: string;
+  handleDuration?: number;
 }
 export interface StoryboardScene {
   id: string; location: string; time: string; purpose: string; total: number; shots: StoryboardShot[];

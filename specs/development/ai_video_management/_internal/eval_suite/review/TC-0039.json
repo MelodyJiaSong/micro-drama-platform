@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0039",
+  "version": 1,
+  "title": "看画面，迎客的手把人往哪儿引？",
+  "defect": "gesture-aim",
+  "subject": "image",
+  "scope": {
+    "applies_when": "横向引路的手势已经落定，画面里能找到门、手肘和打开的手掌。",
+    "allowed_variation": "只判明确的平面指路。伸向镜头深处、手掌受遮挡、手臂还在摆动或仅招呼人时不判。",
+    "image_use": "storyboard"
+  },
+  "problem": "人物在请人进门，前臂却朝栏杆展开。跟着她的手走就会走错方向。",
+  "expectation": "从肘沿着伸出的手臂看，手掌应该朝向入口一侧。",
+  "references": [],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/gesture-aim/before/picture.png",
+          "sha256": "a541dc9f4be10d085fc8c175a9ccad4f2c049fdb80c1d21ab8707c1fa40ffc13"
+        }
+      },
+      "locator": "靠近镜头的引路手臂与门扇所在侧，逐图独立定位",
+      "fact": "入口在右手边，迎客的手朝左侧栏杆伸。"
+    },
+    "positive": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/gesture-aim/after/picture.png",
+          "sha256": "104e2ac5b4372807a2f25764dd09e85c2819635d25c101088eee03558858469b"
+        }
+      },
+      "locator": "靠近镜头的引路手臂与门扇所在侧，逐图独立定位",
+      "fact": "人面向来客，手掌引向有门的一边。"
+    }
+  },
+  "measurement": {
+    "instruction": "记录相同输入的两轮执行结果，不向执行者透露对照标签。",
+    "categories": {
+      "structural": [],
+      "semantic": [],
+      "relational": [],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [
+        {
+          "id": "before0",
+          "question": "样本甲第1轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after0",
+          "question": "样本乙第1轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "before1",
+          "question": "样本甲第2轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after1",
+          "question": "样本乙第2轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        }
+      ],
+      "pragmatic": []
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "拦截 0 次",
+          "拦截 1 次",
+          "拦截 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "放行 0 次",
+          "放行 1 次",
+          "放行 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 个样本一致",
+          "1 个样本一致",
+          "2 个样本一致"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ]
+      }
+    ],
+    "decision": {
+      "negative": [
+        {
+          "item": "before0",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "item": "before1",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "positive": [
+        {
+          "item": "after0",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "item": "after1",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "paired-validator",
+    "version": "1",
+    "repetitions": 2,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "匿名逐份运行同一版本验证器两轮，逐轮保存实际放行状态及执行记录。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

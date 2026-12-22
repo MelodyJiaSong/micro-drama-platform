@@ -1,0 +1,688 @@
+{
+  "worker_id": "kimi-independent-conversation-reviewer-r1",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "review_version": 2,
+  "rewrite_first": true,
+  "scope": "双人整段会话审查；仅读当前 script.md 与 script.en.md；按播放顺序覆盖全部51组中英文对白及相邻话轮；未读 Vision、beats 或 plan。",
+  "input_files": {
+    "zh": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+    "en": "edu_videos/tansuo/t01_inside_a_chip/script.en.md"
+  },
+  "input_sha256": {
+    "zh": "c5d335cf1cdbff7a0cbecba7de9fb344968c4f62b994d80b21d56bc03f22187b",
+    "en": "9f7882081224af1e285bd375e922b199a82cb50c384447a7d0437c584e7ddce6"
+  },
+  "summary": {
+    "covered_rows": 51,
+    "zh_pass_rows": 49,
+    "zh_blocker_rows": 2,
+    "en_pass_rows": 51,
+    "en_blocker_rows": 0,
+    "overall_verdict": "changes_required",
+    "zh_verdict": "changes_required",
+    "en_verdict": "pass",
+    "blocker_count": 2,
+    "opening_l01_l04": {
+      "verdict": "pass",
+      "reason": "两组问答构成真实的因果追问：手机为什么能跑应用→芯片运行程序→芯片是什么→硅片与小开关并进入观察。l02虽短，但不是机械复述；l03依赖上一答，l04用动作自然换场。"
+    },
+    "l04_l10_repetition": {
+      "verdict": "pass",
+      "reason": "l04在芯片定义中首次给出‘硅片+小开关’，l10进入内部后新增‘金属线连接’并收束到‘先看一个’。两者共同词只有小开关，信息任务和场景位置不同，不构成必改重复。"
+    },
+    "continuous_filler_check": "未发现连续‘嗯、呃、就是说’或英文连续填充词。",
+    "action_narration_check": "l18/l20/l38/l40/l48等动作语句服务于当场实验分工、操作或读数，不属于脱离动作的人物播报；l19略可精简，但补充了观察目标，不列必改。",
+    "natural_rewrites_note": "每行自然开口版均先于 verdict 给出，是对照基准；pass 表示原稿虽未采用该措辞仍可自然说出口，不等于要求全部替换。"
+  },
+  "limitations": [
+    "未真实听审：没有音频，无法核实实际配音的语速、重音、停顿、口型负荷和听感；本报告的 spoken 判断仅基于文本开口模拟。",
+    "未看视频：没有检查画面、角色位置、动作与视线，无法验证台词是否与镜头动作同步。",
+    "仅审查当前两版文本及相邻话轮，不以 Vision、beats、plan 或历史审稿结论替代本轮判断。"
+  ],
+  "rows": [
+    {
+      "id": "l01",
+      "scene_id": "s1",
+      "speaker": "凯",
+      "natural_zh": "这手机怎么什么 App 都能跑？",
+      "natural_en": "How can this phone run every app?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "从手头手机直接发问，符合凯此刻想知道原因的位置；‘这么强’略泛，但不构成机械提问。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "两个连续问句仍能自然说出口，第二句说明发问依据；自然版合并后更利落，但原句可保留。"
+    },
+    {
+      "id": "l02",
+      "scene_id": "s1",
+      "speaker": "林",
+      "natural_zh": "靠里面的芯片跑程序。",
+      "natural_en": "The chip inside runs all those programs.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "直接回答l01且把追问对象落到芯片；短是即时回答而非播报，‘这些程序’稍书面但不妨碍开口。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "直接回应手机为何能运行应用，措辞简洁，能自然引出l03。"
+    },
+    {
+      "id": "l03",
+      "scene_id": "s1",
+      "speaker": "凯",
+      "natural_zh": "那芯片到底是什么？",
+      "natural_en": "So what is a chip, exactly?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "紧抓l02的新名词追问，是真实第二轮问答，不是替作者另起话题。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "So 明确承接上一答，exactly 表达想弄清定义，话轮关系自然。"
+    },
+    {
+      "id": "l04",
+      "scene_id": "s1",
+      "speaker": "林",
+      "natural_zh": "就是一块硅片，里面装满了小开关。走，进去看看！",
+      "natural_en": "It's a piece of silicon packed with tiny switches. Come on—let's look inside!",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "先给最小定义再邀请进入，回答与转场合一；此处不是重复l10，因为尚未进入，也未讲连线和观察策略。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "定义简短，Let's go inside 是自然的共同探索转场，不像动作解说。"
+    },
+    {
+      "id": "l10",
+      "scene_id": "s2",
+      "speaker": "林",
+      "natural_zh": "你看，金属线把这些开关都连起来了。我们先盯着一个看。",
+      "natural_en": "See how the metal wires connect these switches? Let's focus on one.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "承接已经进入的内部视角，新增金属线并把观察范围缩到一个开关；与l04是推进而非重复。原稿再数一次‘很多小开关’可精简，但非必改。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "There are lots... 在新场景中重新指认对象合理，joined by metal wires 和 look at just one 都提供新信息。"
+    },
+    {
+      "id": "l11",
+      "scene_id": "s2",
+      "speaker": "凯",
+      "natural_zh": "线太多了。能只跟着这个开关的线看吗？",
+      "natural_en": "There are wires everywhere. Can we just follow the ones from this switch?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "凯因线条繁杂提出可执行的观察办法，回应l10又带一点主动参与，不是复述指令。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "先说困难再提请求，符合初次面对密集连线的反应，英语口语自然。"
+    },
+    {
+      "id": "l14",
+      "scene_id": "s2",
+      "speaker": "林",
+      "natural_zh": "真的开关太小，看不清。我们把它放大，用眼前这个模型来看。",
+      "natural_en": "The real switch is too small to see clearly, so we've enlarged it into this model.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "解释为什么眼前出现模型，是观众此刻所需的现场交代，不是无目的动作播报。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "清楚说明实物与模型的关系，work with this model 稍正式但仍符合引导者口吻。"
+    },
+    {
+      "id": "l15",
+      "scene_id": "s2",
+      "speaker": "凯",
+      "natural_zh": "它跟墙上的开关一样，也能通电、断电。可里面怎么没有东西动？",
+      "natural_en": "It lets electricity through or stops it, just like a wall switch. But why isn't anything moving inside?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "先用已有经验确认功能，再指出眼前异常，疑问来自观察，能自然引出接点解释。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "墙开关类比与亲眼未见移动形成真实困惑，语义衔接顺畅。"
+    },
+    {
+      "id": "l16",
+      "scene_id": "s3",
+      "speaker": "林",
+      "natural_zh": "墙上的开关是靠两片金属碰上、分开来控制灯的。这个小开关里没有会动的接点。",
+      "natural_en": "A wall switch moves two metal contacts together and apart. This tiny switch doesn't have moving contacts like that.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "直接回应l15中‘没看到动’，先对照熟悉接点再排除它，答复有针对性。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "回答准确承接观察疑问，句子虽长但有两个自然意群，适合引导者说明。"
+    },
+    {
+      "id": "l17",
+      "scene_id": "s3",
+      "speaker": "凯",
+      "natural_zh": "那它怎么把电停住？",
+      "natural_en": "Then how does it stop the flow?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "排除动接点之后立刻追问断电机制，是由上一答触发的真问题。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Then 清楚标记推理承接，短问符合口语。"
+    },
+    {
+      "id": "l18",
+      "scene_id": "s3",
+      "speaker": "林",
+      "natural_zh": "先看两头：电从这边进，从那边出。上面这个是控制端。我来调，你盯着中间。",
+      "natural_en": "Start with the two ends: electricity goes in here and comes out there. This is the control on top. I'll adjust it; you watch the middle.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "把l17的问题转成可观察实验，并明确双方分工；内容多但每句都改变下一步行动。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "现场指示具体，two ends/control/watch the middle 有清晰顺序，不是空泛讲授。"
+    },
+    {
+      "id": "l19",
+      "scene_id": "s3",
+      "speaker": "凯",
+      "natural_zh": "好，你调，我盯着中间，看电什么时候容易过去。",
+      "natural_en": "Okay. You adjust it, and I'll watch the middle to see when electricity gets through easily.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "‘你调上面’与l18相近，但后半补充观察目标，表示凯已理解实验任务；可精简，不属于纯复述 blocker。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "接受分工并说明要观察的现象，虽然重复 adjust/control，仍有明确话轮功能。"
+    },
+    {
+      "id": "l20",
+      "scene_id": "s3",
+      "speaker": "林",
+      "natural_zh": "现在调到‘开’，电就容易过去了。你看，里面什么也没动。",
+      "natural_en": "Now it's on, and electricity flows easily. See? Nothing moved inside.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "配合操作报告可观察结果，并回扣l15的‘没有东西动’，不是重复l18的操作预告。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "I've set... 是操作当下自然会说的话，Look—nothing inside moved 指向即时证据。"
+    },
+    {
+      "id": "l21",
+      "scene_id": "s3",
+      "speaker": "凯",
+      "natural_zh": "所以‘开’不是金属碰上，而是电容易过去。",
+      "natural_en": "So on doesn't mean contacts touching—it just means electricity flows easily.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "凯把观察结果换成自己的结论，纠正先前墙开关模型，符合学习当下的确认。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "两句对照虽是教学式总结，但来自刚完成实验，语义自然且不过长。"
+    },
+    {
+      "id": "l26",
+      "scene_id": "s3",
+      "speaker": "林",
+      "natural_zh": "我再调回去，电又很难过去了。材料还在，只是路不好走了。",
+      "natural_en": "I'll switch it back. Now it's hard for electricity to get through again. The material's still there; the path is just harder to use.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "在‘开’实验后做反向操作，新增材料没有消失这一观察解释，推动对照成立。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "操作、结果和解释顺序自然，all the material is still there 直接支持下一话轮。"
+    },
+    {
+      "id": "l27",
+      "scene_id": "s3",
+      "speaker": "凯",
+      "natural_zh": "懂了，‘关’不是拿走材料，是让电很难过去。",
+      "natural_en": "Got it. Off doesn't remove the material; it just makes the flow very difficult.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "确实贴近l26，但它把现象归成‘关’的定义，与l21的‘开’形成学习者自己的对照总结；可短说，非机械问答。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "I see 加简短释义是自然的理解确认，material disappears 对应上一句证据。"
+    },
+    {
+      "id": "l28",
+      "scene_id": "s3",
+      "speaker": "凯",
+      "natural_zh": "我开，电就好走；我关，电就难走，里面都不用动。",
+      "natural_en": "On makes it flow, off makes it barely flow, and nothing inside has to move either way.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "合并刚才两次操作形成一句经验总结，虽整齐但有实际对照依据，不是把l21和l27原样再说一遍。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "When I... 两个平行从句符合边说边核对实验的口语，末句为l29自动化作准备。"
+    },
+    {
+      "id": "l29",
+      "scene_id": "s3",
+      "speaker": "林",
+      "natural_zh": "对。前面的电一变，后面的开关就能跟着变，不用人一下一下按。",
+      "natural_en": "Right. A change in one circuit can switch the next one automatically—no one has to keep pressing it.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "没有停留在肯定l28，新增电信号可带动后续开关，回答‘为何不用人按’并推进主线。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Right 是简短反馈，后半给出新机制，口语逻辑顺畅。"
+    },
+    {
+      "id": "l30",
+      "scene_id": "s4",
+      "speaker": "林",
+      "natural_zh": "我们就把好走记成 1，难走记成 0。开关自己并不懂数字。",
+      "natural_en": "Let's label easy flow 1 and difficult flow 0. The switch itself doesn't understand numbers.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "把已经理解的两种状态命名，末句主动避免把开关拟人化，是自然补充而非另起讲授。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Let's call... 是共同约定记号的自然说法，第二句简洁澄清。"
+    },
+    {
+      "id": "l31",
+      "scene_id": "s4",
+      "speaker": "凯",
+      "natural_zh": "原来 1 和 0 只是我们起的记号。那照片怎么变成这些 1 和 0？",
+      "natural_en": "So 1 and 0 are just our labels. How does a photo turn into them?",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "先确认l30再提出与开场手机相关的下一段问题，照片不是凭空出现，而是回到应用主线。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "确认与新问题都短，those 1s and 0s 回指明确，不像替作者递无依据的问题。"
+    },
+    {
+      "id": "l32",
+      "scene_id": "s4",
+      "speaker": "林",
+      "natural_zh": "一个开关只有开、关两种状态，几个排起来就能表示不同的数。照片里的颜色也能先变成数。",
+      "natural_en": "One switch has only two states, but a row of them can represent different numbers. Colors in a photo can be converted into numbers too.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "分两步回答l31：先说明一排能表示数，再把颜色接到数；信息密度较高但因果完整。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "回答针对照片转数字的问题，Put a few in a row 有直观动作感，符合现场解释。"
+    },
+    {
+      "id": "l33",
+      "scene_id": "s4",
+      "speaker": "凯",
+      "natural_zh": "明白了，得看这一排灯一起怎么亮、怎么灭。",
+      "natural_en": "Got it—the whole pattern of lights represents the color, not one switch alone.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "把l32的抽象说法换成可见的灯阵理解，是学习者转述，不是逐句复读。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "原句 A row of lights shows the color together 略生硬，自然版更地道；但基本语义和话轮衔接成立，未达必改。"
+    },
+    {
+      "id": "l34",
+      "scene_id": "s4",
+      "speaker": "林",
+      "natural_zh": "比如这种绿色的深浅是 180，这排灯的亮灭就能表示 180。",
+      "natural_en": "Say this shade of green has a value of 180. This pattern of lights can represent that value.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "紧接l33用一块具体绿色落地，180给足例子所需信息，不像无对象播报。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Say 自然引出假设例子，show that value 在灯阵语境中可理解为表示数值。"
+    },
+    {
+      "id": "l35",
+      "scene_id": "s4",
+      "speaker": "凯",
+      "natural_zh": "我不用记住每一种亮法，只要知道这一排合起来表示颜色深浅就行。",
+      "natural_en": "I don't have to memorize every pattern—just that the row together represents the shade.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "面对180的具体亮灭组合，学习者说不用背是降低认知负担的自然反应；虽可精简，但没有替人物灌输新知识。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "memorize the row 与具体数值例子相连，属于合理学习反应，英文开口顺畅。"
+    },
+    {
+      "id": "l36",
+      "scene_id": "s4",
+      "speaker": "林",
+      "natural_zh": "开关不会自己变出我们想要的颜色。下一步得定个做法，让这些灯按要求亮灭。",
+      "natural_en": "The switches can't produce the color we want by themselves. We need a procedure that tells these lights when to turn on and off.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "从‘能表示’转到‘如何得到想要结果’，是新限制和新任务，不是复述l34/l35。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "转折有明确动机，decide how these lights should turn on and off 为下一话轮留下自然问题。"
+    },
+    {
+      "id": "l37",
+      "scene_id": "s4",
+      "speaker": "凯",
+      "natural_zh": "那该怎么定呢？",
+      "natural_en": "How do we decide that?",
+      "zh_verdict": "blocker",
+      "spoken_zh_reason": "‘这个做法从哪里来’问的是做法的来源，而l38-l43实际回答的是怎样通过不同接法定出结果，问法与回答错位；它因此像替作者抛出章节题，而非凯顺着‘定好做法’自然追问。应改成‘那该怎么定呢？’。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "How do we decide that 直接承接 decide how，后续实验正是在展示怎样做，问法和回答方向一致。"
+    },
+    {
+      "id": "l38",
+      "scene_id": "s5",
+      "speaker": "林",
+      "natural_zh": "看这两个开关，电要先后经过它们。你试试看，灯什么时候亮。",
+      "natural_en": "Look at these two switches. Electricity has to pass through both in sequence. Try them and see when the light comes on.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "没有抽象讲接法定义，而是让凯亲手试，能回答自然版l37的‘怎么定’；操作指令有现场功能。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Look/Try/see 构成清楚邀请，顺应l37英文问题并给出可执行探索。"
+    },
+    {
+      "id": "l39",
+      "scene_id": "s5",
+      "speaker": "凯",
+      "natural_zh": "只开一个不亮，两个都开才亮。",
+      "natural_en": "One alone doesn't do it. Both have to be on.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "短句直接报出亲手试到的条件，是实验发现而非复述l38。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "结果表达简洁，口语重音落在 one 和 both 即可自然成立。"
+    },
+    {
+      "id": "l40",
+      "scene_id": "s5",
+      "speaker": "林",
+      "natural_zh": "还是这两个开关，我把它们换到两条并排的路上，一条一个。",
+      "natural_en": "Same two switches, but now they're on separate parallel paths—one on each.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "明确哪些不变、哪些被改，服务于下一组对照实验；不是无关动作播报。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Same two switches 是自然的实验对照提醒，后句解释当前改线结果。"
+    },
+    {
+      "id": "l41",
+      "scene_id": "s5",
+      "speaker": "凯",
+      "natural_zh": "这次开一个就亮，两个都开也亮。",
+      "natural_en": "Now either one lights it, and both on lights it too.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "‘这次’直接对照l39，报告新结果且没有复述操作过程。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "both on lights it too 是省略式口语，虽然可润色，仍能自然表达观察。"
+    },
+    {
+      "id": "l42",
+      "scene_id": "s5",
+      "speaker": "凯",
+      "natural_zh": "开关没变，接法一变，灯什么时候亮就跟着变了。",
+      "natural_en": "The switches haven't changed—just the wiring—but that changes when the light comes on.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "凯从两轮对照中归纳变量，是此刻该由学习者说出的发现，不是凭空讲结论。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "三个短句按观察顺序推进，适合边说边确认，不显机械。"
+    },
+    {
+      "id": "l43",
+      "scene_id": "s5",
+      "speaker": "林",
+      "natural_zh": "对，芯片也是把很多小开关按不同方法接起来，接法不同，结果就不同。",
+      "natural_en": "Exactly. A chip wires many tiny switches in different patterns, and different connections produce different results.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "先确认凯的归纳再把它接回芯片，完成模型到实物的迁移，包含新范围而非只答‘对’。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Right 后给出芯片层面的推广，话轮有增量，末句稍整齐但不影响真实感。"
+    },
+    {
+      "id": "l44",
+      "scene_id": "s5",
+      "speaker": "林",
+      "natural_zh": "你按开关，接法决定灯亮不亮。处理照片也是照定好的步骤，把收到的光变成清楚的画面。",
+      "natural_en": "When you press a switch, the wiring determines whether the light comes on. Photo processing also follows fixed steps, turning incoming light into a clear picture.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "把刚做的灯实验与照片处理连接起来，是为下一道简单计算题搭桥；虽偏讲解，但不是重复l43的接法结论。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "第二句较长但仍是一句完整口语解释，works similarly 的类比承接明确。"
+    },
+    {
+      "id": "l45",
+      "scene_id": "s5",
+      "speaker": "林",
+      "natural_zh": "照片的步骤太多，我们先算一道你肯定会的：一加一。",
+      "natural_en": "Photo processing has too many steps, so let's start with something easy: one plus one.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "解释为何突然转向一加一，是降低问题规模的合理现场决定，不像无动机章节切换。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "A photo takes too many steps 是口语化略写，Let's start... 有共同探索感。"
+    },
+    {
+      "id": "l46",
+      "scene_id": "s5",
+      "speaker": "凯",
+      "natural_zh": "行，先看看它怎么把一加一算出来。",
+      "natural_en": "Okay. Let's see how the switches work out one plus one.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "接受提议并说明先用简单题理解道理，话轮有回应；原句‘连一加一都能算对’稍绕，自然版更顺但非必改。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "原句后半略解释过度，但仍是学习者对由简入难的合理认可，不是复述l45。"
+    },
+    {
+      "id": "l47",
+      "scene_id": "s6",
+      "speaker": "林",
+      "natural_zh": "这盏灯算 2，那盏算 1。都灭就是 0，读数时把亮着的加起来。",
+      "natural_en": "This light is worth two, and that one is worth one. Both off means zero; otherwise, add the values of the lights that are on.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "在试算前交代读数规则，现场必需；两盏、0和相加按操作顺序展开，不是抽象播报。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "result 重复出现略可压缩，但每句分别处理灯值和全灭情况，含义清楚。"
+    },
+    {
+      "id": "l48",
+      "scene_id": "s6",
+      "speaker": "凯",
+      "natural_zh": "先试 0 加 0，都灭，就是 0。换成 1 加 0，代表 1 的灯亮，结果就是 1。0 加 1 也一样。",
+      "natural_en": "Try zero plus zero: both lights are off, so that's zero. For one plus zero, the one-light comes on, so we get one. Zero plus one works the same way.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "连续报三个试验是实际操作与读数，不是空动作解说；顺序由简到一加一之前，有验证规则的作用。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "一段中三次试算稍密，但Let's try/With/It's the same 有自然操作节奏，不需要拆成机械问答。"
+    },
+    {
+      "id": "l49",
+      "scene_id": "s6",
+      "speaker": "林",
+      "natural_zh": "现在两边都选 1。还是先看 2 那盏，再看 1 那盏。",
+      "natural_en": "Now set both inputs to one. Check the two-light first, then the one-light.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "在基础用例之后改变输入并提醒读数顺序，直接服务当前操作。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Now/Still/First/Then 的现场次序清楚，语句短，适合边看边说。"
+    },
+    {
+      "id": "l50",
+      "scene_id": "s6",
+      "speaker": "凯",
+      "natural_zh": "2 的灯亮，1 的灯灭，合起来是 2。你看，一加一算出来了。",
+      "natural_en": "The two-light is on and the one-light is off, so that's two. There it is: one plus one makes two.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "先报证据再报结果，‘你看’带发现后的兴奋，不是复述l49指令。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "It worked out that... 略书面，自然版更符合发现时刻；原句仍有完整证据到结论的口语逻辑，未列必改。"
+    },
+    {
+      "id": "l51",
+      "scene_id": "s6",
+      "speaker": "凯",
+      "natural_zh": "我核对一下：只有两边都选 1，2 的灯才亮，跟刚才两个开关都开才通一样。",
+      "natural_en": "Let me check: the two-light comes on only when both inputs are one, just like the circuit that needed both switches on.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "‘我对一下’明确是在主动验证，并联系l38-l39的旧实验，话轮有真实认知任务。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Let me check 是自然核对口吻，类比对象具体，不是无依据总结。"
+    },
+    {
+      "id": "l52",
+      "scene_id": "s6",
+      "speaker": "林",
+      "natural_zh": "对。代表 1 的那盏，要在两边选得不一样时才亮。",
+      "natural_en": "Right. And the one-light comes on only when the two inputs are different.",
+      "zh_verdict": "blocker",
+      "spoken_zh_reason": "‘那代表1的灯呢？’刚向凯发问，下一句林就自己给出答案，凯没有回答机会；这是明显自问自答、替双方推进的机械话轮。应删去问句，直接补充代表1的灯的条件，与英文一致。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "英文没有中文的自问句，Right 后直接补充另一盏灯的规律，回应l51且有新信息。"
+    },
+    {
+      "id": "l57",
+      "scene_id": "s6",
+      "speaker": "林",
+      "natural_zh": "把更多这样的接法组合起来，就能算更大的数，也能处理照片。",
+      "natural_en": "Combine more wiring patterns like these, and the chip can handle bigger numbers and process photos.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "由两盏灯的具体接法推广到更多组合，重新扣回照片主线，信息有推进。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "句子简洁，like these 回指刚才两种接法，不会成为孤立结论。"
+    },
+    {
+      "id": "l58",
+      "scene_id": "s6",
+      "speaker": "凯",
+      "natural_zh": "所以不是一个小开关自己会算，也不是背答案，而是一群开关按接法和规则给出结果。",
+      "natural_en": "So a single switch isn't computing or recalling answers. Many connected switches follow rules to produce the result.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "凯把全段发现收束成自己的理解，‘不是背答案’呼应标题疑问但表达仍像学习者排除误解。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "平行否定略整齐，但作为实验后的总结有依据，句子可自然重读。"
+    },
+    {
+      "id": "l59",
+      "scene_id": "s7",
+      "speaker": "林",
+      "natural_zh": "回到照片。手机一步步改变颜色数值，暗的地方就变亮了。真正的夜景处理要复杂得多。",
+      "natural_en": "Back to the photo. The phone changes the color values step by step, brightening the dark areas. Real night-mode processing is much more complicated.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "从抽象计算返回最初手机照片，并补充真实处理更复杂以避免过度承诺，属于必要收束说明。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Back to this photo 是清晰转场，末句限定范围自然，不像附加作者注。"
+    },
+    {
+      "id": "l60",
+      "scene_id": "s7",
+      "speaker": "凯",
+      "natural_zh": "我看见数值一步步变，照片也跟着变，不是手机凭感觉调的。",
+      "natural_en": "I can see the values changing step by step, and the photo changes with them. The phone isn't just going by feel.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "凯说自己实际看到的同步变化，再排除‘凭感觉’，与l59有观察和结论的承接。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "I can see 把结论锚定在画面上，不是凭空替作者总结；英文口语自然。"
+    },
+    {
+      "id": "l61",
+      "scene_id": "s7",
+      "speaker": "林",
+      "natural_zh": "这次换你从头讲一遍。",
+      "natural_en": "This time, you walk me through it from the beginning.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "在共同完成实验后请学习者复述，是明确教学互动；虽像课堂提示，但符合林作为引导者的关系，不是机械问答链。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "walk me through it 是自然邀请，This time 表示把解释权交给凯。"
+    },
+    {
+      "id": "l62",
+      "scene_id": "s7",
+      "speaker": "凯",
+      "natural_zh": "颜色先变成数，开关按规则改这些数，最后新的数再变回照片。",
+      "natural_en": "Colors become numbers, the switches change those numbers according to rules, and the new numbers become a photo again.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "用三个短步骤回应l61，压缩而不是逐句重播前文，显示凯已抓住主线。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "三句节奏清楚，from the start 得到完整回应，没有连续填充或多余自评。"
+    },
+    {
+      "id": "l66",
+      "scene_id": "s8",
+      "speaker": "林",
+      "natural_zh": "这些开关和金属线，不是人拿镊子一颗颗摆的，是在硅片上一起做出来的。",
+      "natural_en": "Nobody places all these switches and wires with tweezers. They're made together on the silicon.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "在已理解大量开关后转向制造规模，镊子是直观排除人工逐颗安装的说法；话题有前文数量基础。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "否定与肯定两句对照直接，sheet of silicon 具体，符合收尾补充知识的口吻。"
+    },
+    {
+      "id": "l67",
+      "scene_id": "s8",
+      "speaker": "凯",
+      "natural_zh": "这么小、这么多，还得每一个都接对，听着就很难。",
+      "natural_en": "Making so many of them that small—and connecting every one correctly—sounds incredibly hard.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "困难可由l66的小、多和接线直接推知，不属于凯突然掌握专家知识；原句‘真正难的是’稍像总结，自然版更像即时反应。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "so numerous 和 getting them to work together 偏正式，但内容是合理观察，不构成角色越界 blocker。"
+    },
+    {
+      "id": "l68",
+      "scene_id": "s8",
+      "speaker": "凯",
+      "natural_zh": "下次我想看看，它们是怎么一批批做出来的。",
+      "natural_en": "Next time, I'd like to see how they're made in batches.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "由制造难度自然产生下一次想看的愿望，是凯自己的兴趣而不是替作者宣布续集。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Next time, I want to see... 直接表达意愿，与l67衔接自然。"
+    },
+    {
+      "id": "l69",
+      "scene_id": "s8",
+      "speaker": "林",
+      "natural_zh": "好，下次就去看它们怎么做出来。",
+      "natural_en": "Okay. Next time we'll see how they're made.",
+      "zh_verdict": "pass",
+      "spoken_zh_reason": "原稿重复‘今天/下次’有收束作用，不是无信息复述；自然版可更利落，但现有结束语符合引导者回应约定。",
+      "en_verdict": "pass",
+      "spoken_en_reason": "Okay 接受邀请，再对照今天和下次，属于常见自然收尾，没有连续填充词。"
+    }
+  ],
+  "scene_recaps": [
+    {
+      "scene_id": "s1",
+      "row_ids": ["l01", "l02", "l03", "l04"],
+      "recap": "凯从手机能跑应用问起，林归因于芯片；凯顺着新名词追问芯片定义，林给出硅片和小开关并带凯进入。两轮问答均有依赖关系，短而不机械。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    },
+    {
+      "scene_id": "s2",
+      "row_ids": ["l10", "l11", "l14", "l15"],
+      "recap": "进入芯片后，林新增金属线并缩小观察范围，凯主动提出沿一个开关的线看；放大模型后，凯由墙开关经验发现没有运动部件。l04与l10功能不同，不重复。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    },
+    {
+      "scene_id": "s3",
+      "row_ids": ["l16", "l17", "l18", "l19", "l20", "l21", "l26", "l27", "l28", "l29"],
+      "recap": "两人通过开关实验分工、观察和反向对照，逐步得出开/关是电难易通过而非材料或接点移动，再推进到电变化可自动带动后级。l19及l27可精简，但都有确认或归纳功能，不构成必改复述。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    },
+    {
+      "scene_id": "s4",
+      "row_ids": ["l30", "l31", "l32", "l33", "l34", "l35", "l36", "l37"],
+      "recap": "两种电状态被命名为1/0，一排状态进而表示数值和颜色。l36转向如何按需要改变灯，中文l37却问‘做法从哪里来’，与后续展示怎样定接法错位，需改为‘那该怎么定呢？’；英文问题方向正确。",
+      "scene_verdict": "changes_required",
+      "blocker_ids": ["l37-zh"]
+    },
+    {
+      "scene_id": "s5",
+      "row_ids": ["l38", "l39", "l40", "l41", "l42", "l43", "l44", "l45", "l46"],
+      "recap": "凯亲手比较串联与并排两种接法，归纳只变接法就改变结果，林接回芯片和照片，再以一加一降低计算难度。实验问答由操作结果驱动，没有机械齐问齐答。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    },
+    {
+      "scene_id": "s6",
+      "row_ids": ["l47", "l48", "l49", "l50", "l51", "l52", "l57", "l58"],
+      "recap": "两人设定灯值、验证基础输入、算出一加一并核对两盏灯各自条件。中文l52林问完‘代表1的灯呢’又立即自答，破坏双人话轮，须删问句直接补充；英文无此问题。",
+      "scene_verdict": "changes_required",
+      "blocker_ids": ["l52-zh"]
+    },
+    {
+      "scene_id": "s7",
+      "row_ids": ["l59", "l60", "l61", "l62"],
+      "recap": "计算重新回到手机照片，凯依据数值与画面的同步变化得出并非凭感觉，随后应林邀请用三步复述主线。复盘简洁，有明确交互目的。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    },
+    {
+      "scene_id": "s8",
+      "row_ids": ["l66", "l67", "l68", "l69"],
+      "recap": "林补充开关和连线是在硅片上一起制造，凯对规模与接对难度作出反应，并提出下次看制造，林接受约定。收尾稍有总结腔，但自然、无必改。",
+      "scene_verdict": "pass",
+      "blocker_ids": []
+    }
+  ],
+  "blockers": [
+    {
+      "id": "l37-zh",
+      "row_id": "l37",
+      "language": "zh",
+      "category": "question_answer_misalignment_author_prompt",
+      "original": "这个做法从哪里来？",
+      "required_rewrite": "那该怎么定呢？",
+      "reason": "l36说需要‘定好做法’，l38-l43展示怎样通过接法决定结果；中文‘从哪里来’改问来源，后续并未回答来源，听起来像为章节转场替作者递问题。英文 How do we decide that 没有该错位。",
+      "affects": ["zh"]
+    },
+    {
+      "id": "l52-zh",
+      "row_id": "l52",
+      "language": "zh",
+      "category": "self_question_self_answer_mechanical_turn",
+      "original": "对。那代表1的灯呢？它要在两个选择不一样时才亮。",
+      "required_rewrite": "对。代表1的那盏，要在两边选得不一样时才亮。",
+      "reason": "林向凯抛出问题后不等回答便自行作答，形成明显自问自答，取消凯的话轮并显得机械。删除中间问句即可保留新信息并恢复自然补充关系；英文当前写法已经如此。",
+      "affects": ["zh"]
+    }
+  ],
+  "final_conclusion": "英文51轮整段通过；中文49轮通过、l37与l52各有1处必改，因此整段当前结论为 changes_required，不能判全稿pass。修复这两处中文后，本审稿范围内未发现其他必改 blocker。l01-l04是真实两轮短问答，l04与l10不构成重复。"
+}

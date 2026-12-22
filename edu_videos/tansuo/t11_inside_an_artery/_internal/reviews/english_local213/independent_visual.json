@@ -1,0 +1,110 @@
+{
+  "review": "Local static visual verification of English V12 top-label removal and V38 end card",
+  "worker_id": "/root/en211_visual",
+  "runtime": "Codex",
+  "reviewed_at": "2026-11-29T07:21:55.630782+00:00",
+  "status": "PASS_LOCAL_STATIC_SCOPE_ONLY",
+  "scope": "Only the three supplied JPG frames were visually inspected. No other shots, old frame collection, generated pilots, uninterrupted motion, or audio were reviewed.",
+  "inputs": {
+    "verification_json": "reviews/english_local213/verification.json",
+    "verification_json_sha256": "a08e0388e1d94714e30f88060c7f68f830ad682db594857ec6936cdfbdcbd790",
+    "viewed_images": [
+      {
+        "path": "reviews/english_local213/V12.jpg",
+        "sha256": "2bf6e673170b8e9a2a9c77508128eda06a3c0381d36807f35c9514db66f4cf10",
+        "viewed": true,
+        "sample_time_seconds": null,
+        "sample_time_note": "No extraction timestamp was provided in verification.json; no exact time is claimed."
+      },
+      {
+        "path": "reviews/english_local213/V12_later.jpg",
+        "sha256": "7427df017061e44ed45500065300b7563ba51db6dfbc35bfbf8bfbb0b34fa5ad",
+        "viewed": true,
+        "sample_time_seconds": null,
+        "sample_time_note": "No extraction timestamp was provided in verification.json; no exact time is claimed."
+      },
+      {
+        "path": "reviews/english_local213/V38.jpg",
+        "sha256": "b9a3335e6962daf069ee20657f72c08e684e6ce9fd11e24a29d761fef2dac349",
+        "viewed": true,
+        "sample_time_seconds": null,
+        "sample_time_note": "No extraction timestamp was provided in verification.json; no exact time is claimed."
+      }
+    ],
+    "video_file_sha_checks": [
+      {
+        "shot": "V12",
+        "video": "renders/english_local213/V12.no_top.mp4",
+        "reported_sha256": "a6de2e2a14a7c80934cd0a1ee3cf431a49bf74ea8f76caf09c1109fc9945de5e",
+        "actual_sha256": "a6de2e2a14a7c80934cd0a1ee3cf431a49bf74ea8f76caf09c1109fc9945de5e",
+        "actual_sha_matches_report": true
+      },
+      {
+        "shot": "V38",
+        "video": "renders/english_local213/V38.English_notice.mp4",
+        "reported_sha256": "f02d7bb141679fa9e525552089f81019e033aeede9ad704cfcf66b44176d4165",
+        "actual_sha256": "f02d7bb141679fa9e525552089f81019e033aeede9ad704cfcf66b44176d4165",
+        "actual_sha_matches_report": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "L213-01",
+      "frames": [
+        "V12.jpg",
+        "V12_later.jpg"
+      ],
+      "result": "pass_static",
+      "finding": "Neither supplied V12 frame contains the previous top label or a black mask replacing that label. The early frame retains the two established people beside the endothelial cross-section; the later crop retains the same tile-like intact endothelial layer, blood-side context above and extracellular wall matrix below. The visual content of the previously selected intact-lining sequence is preserved in these supplied frames.",
+      "limit": "These two stills do not establish the complete segment action or prove absence of between-frame defects."
+    },
+    {
+      "id": "L213-02",
+      "frames": [
+        "V38.jpg"
+      ],
+      "result": "pass_static",
+      "finding": "The supplied end-card frame has large readable English text: FOR EDUCATION ONLY, NOT MEDICAL ADVICE, and For personal care, consult a clinician. It has a simple dark background, no live-action people and no AI banner.",
+      "limit": "This verifies the supplied still, not the full eight-second clip or its transition from V36."
+    }
+  ],
+  "source_selection_and_audio_provenance": {
+    "evidence_source": "Root verification.json, with output video file SHA256 independently checked here.",
+    "V12_selected_original": "renders/release146_720p/V12/en/video_edit01.mp4",
+    "V12_source_segments": [
+      {
+        "source": "renders/release146_720p/V12/en/video.mp4",
+        "sha256": "496953cde7fb28aba55af470b2cf732f72dcb917fcf8de88138f3cc35286fcaf",
+        "start": 0,
+        "duration": 6.5,
+        "crop": ""
+      },
+      {
+        "source": "renders/release146_720p/V12/en/video.mp4",
+        "sha256": "496953cde7fb28aba55af470b2cf732f72dcb917fcf8de88138f3cc35286fcaf",
+        "start": 0,
+        "duration": 4.571994999999999,
+        "crop": "crop=640:360:620:180"
+      }
+    ],
+    "V12_removed_only": "drawtext=fontfile='C\\:/Windows/Fonts/msyh.ttc':textfile='.audit/adhoc_agents/2026-11-28/t11-release146/labels/V12_en_cd1a78a4.txt':fontsize=23:fontcolor=white:box=1:boxcolor=0x101a2c@0.95:boxborderw=10:x=32:y=32",
+    "native_AAC_packet_payload_hash_equal_reported": true,
+    "source_AAC_payload_hash_reported": "SHA256=5d0c214d0f677dd8ac7643fe4356b291c2aa8320b009c9d8887f973461acda17",
+    "no_audio_replacement_reported": true,
+    "AAC_packet_equality_independently_recomputed_by_this_reviewer": false,
+    "audio_heard": false,
+    "decode_evidence_reported_by_root": "pass"
+  },
+  "local_conclusion": "The supplied V12 stills support removal of the top label while retaining the intact-endothelium visual selection. The supplied V38 still meets the plain English education/non-medical-advice card requirement. These local repaired sources are visually acceptable within the stated static scope.",
+  "remaining_output_verification": [
+    "Final assembled subtitles and top-label removal across the complete film.",
+    "V36-to-V38 transition and full V38 duration.",
+    "Actual new pilot media and all other outstanding shot defects, which were outside this task."
+  ],
+  "uninterrupted_motion_viewed": false,
+  "audio_listened": false,
+  "full_english_movie_accepted": false,
+  "new_generation_performed": false,
+  "report_frozen": true
+}

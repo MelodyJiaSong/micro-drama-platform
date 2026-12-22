@@ -1,0 +1,1 @@
+你是独立英语审稿人，处理上一轮唯一未完成项，不做第二位全片审稿人。只读当前 `script.en.md`、`reviews/final_spot/input_sha256.json`、`reviews/final_spot/reports/voice_en.md`。核对当前 SHA；确认 l23 的 Both students 是否消除了 teacher/student 指代误导，并检查这一词改动是否引入新必改。把报告写到 `reviews/final_spot/reports/voice_en_recheck.md`，首行 `结论：PASS` 或 `结论：FAIL`，给简短证据。不得改源文件。

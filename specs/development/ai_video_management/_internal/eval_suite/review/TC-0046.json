@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0046",
+  "version": 1,
+  "title": "同一句话没说完，下一镜让他看谁？",
+  "defect": "look-target",
+  "subject": "prompt",
+  "scope": {
+    "applies_when": "两条提示词明确约定同一人说话时保持视线，听者与镜头分开。",
+    "allowed_variation": "允许向观众说话、主观镜头、视线转移或台词换人。缺少同一句话、固定目标等前提时不评分。"
+  },
+  "problem": "前一镜让人看着同伴说，后一镜却让他盯着镜头。演员无法同时照做。",
+  "expectation": "景别可以换，目光仍落在刚才那位同伴身上。",
+  "references": [],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "prompt",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/look-target/before/input.json",
+          "sha256": "e02f5dfc56127be93597757a95e6357e7d591426da7993e0411964384cd81336"
+        },
+        "selector": "/text"
+      },
+      "locator": "两条提示词中教练视线所指的对象",
+      "fact": "换到近景直接看镜头。"
+    },
+    "positive": {
+      "input": {
+        "type": "prompt",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/look-target/after/input.json",
+          "sha256": "5bbc092ed5c9b273bc052f451de3bae7e4a239b4418cc79e16cd17a62d19be4b"
+        },
+        "selector": "/text"
+      },
+      "locator": "两条提示词中教练视线所指的对象",
+      "fact": "换到近景仍然看着同伴。"
+    }
+  },
+  "measurement": {
+    "instruction": "记录相同输入的两轮执行结果，不向执行者透露对照标签。",
+    "categories": {
+      "structural": [],
+      "semantic": [],
+      "relational": [],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [
+        {
+          "id": "before0",
+          "question": "样本甲第1轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after0",
+          "question": "样本乙第1轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "before1",
+          "question": "样本甲第2轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after1",
+          "question": "样本乙第2轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        }
+      ],
+      "pragmatic": []
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "拦截 0 次",
+          "拦截 1 次",
+          "拦截 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "放行 0 次",
+          "放行 1 次",
+          "放行 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 个样本一致",
+          "1 个样本一致",
+          "2 个样本一致"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ]
+      }
+    ],
+    "decision": {
+      "negative": [
+        {
+          "item": "before0",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "item": "before1",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "positive": [
+        {
+          "item": "after0",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "item": "after1",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "paired-validator",
+    "version": "1",
+    "repetitions": 2,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "匿名逐份运行同一版本验证器两轮，逐轮保存实际放行状态及执行记录。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

@@ -1,0 +1,447 @@
+{
+  "worker_id": "/root/hotspot_event_fit_audit147",
+  "stage": 2,
+  "role": "validator",
+  "level": "facts_and_commitment_boundaries",
+  "work_unit_id": "hotspot-repair147-m2-v4-facts-r2",
+  "status": "complete",
+  "blockers": [],
+  "confidence": "high",
+  "verdict": "passed",
+  "remaining_must_fix": 0,
+  "checks": [
+    {
+      "id": "MF01",
+      "verdict": "resolved",
+      "evidence": [
+        "selection.selling_points == selection.selling_point_contract.points == event_contract.selling_points",
+        "selection.selling_point_contract.count == 2",
+        "current contract assets only M15/M16/M18/M19/M20/M22; no old M05/M10 etc",
+        "selection.audience_review.historical_pass_not_inherited == true",
+        "selection.expression_revision is current followup147 scope",
+        "selection.event_contract.sha256 matches actual event_contract file"
+      ],
+      "boundary": "只确认已读selection内旧合同/旧字段已替换，不宣称审过未给本worker的状态文件或观众结论。"
+    },
+    {
+      "id": "MF02",
+      "verdict": "resolved",
+      "evidence": [
+        "event_contract.F03.limits与claims.F03.limits均为将采用；非独立性能/安全实测；本次所查材料未提供完整逐项差分表",
+        "F03正文仍称将采用，未改为已采用",
+        "P19—23原文SHA与r1一致"
+      ],
+      "boundary": "这是有限已查材料的缺口，不断言全球不存在差分表，不承诺车型性能。"
+    },
+    {
+      "id": "MF03",
+      "verdict": "resolved",
+      "evidence": [
+        "handoff第9行、ledger限制和M22.planned均改11.0—14.5秒",
+        "M22_exact_frames.json.source_sha256 matches actual local M22",
+        "9 files at11.0—15.0 step0.5 SHA all match manifest",
+        "viewed exact contact all9frames; independently extracted actual local11.0/14.5/15.0 using ffmpeg -i then -ss image2pipe: all exhibition wide shots, no reporter selfie foreground",
+        "ledger explicitly says old fps-bin-centre contact not cutpoint evidence, original subtitles/audio and final edit checks remain"
+      ],
+      "boundary": "仅同一本地M22的11.0—14.5秒拟用展台背景，不证明道路功能、不审成片动态/字幕/声画效果。"
+    }
+  ],
+  "fact_checks": [
+    {
+      "id": "F01",
+      "verdict": "supported_as_source_statement",
+      "evidence": "P19可见正文块21；26日广州华为乾崑生态大会、靳玉志、发布星驰。",
+      "boundary": "26日发布，与27日车展开幕分开；不是全车软件交付。"
+    },
+    {
+      "id": "F02",
+      "verdict": "supported_as_source_statement",
+      "evidence": "P19正文块22明确未来将主要面向自动驾驶；星驰专注辅助驾驶。",
+      "boundary": "保留未来；不认定当下全部ADS车型已自动驾驶。"
+    },
+    {
+      "id": "F03",
+      "verdict": "supported_statement_with_corrected_limits",
+      "evidence": "P19—23原文SHA与r1一致；本轮实读F03声明保留将采用，同源/共享和功能差异，限语改为本次所查材料未提供。",
+      "boundary": "非当前已采用或独立安全实测；未知差分是本次材料范围。"
+    },
+    {
+      "id": "F04",
+      "verdict": "supported_with_date_scope",
+      "evidence": "P22正文块60/70-71支持27日车展启幕；P21正文块59-68为26日首批车型宣布与翌日L07上市预告；P20正文块33-41于27日专访确认；P23正文块56支持27日L07 AI激光版上市。",
+      "boundary": "26日已经宣布首批，27日是上市/车展/专访，不得说27日首次宣布；限S07/L07 AI激光版，首批不扩为唯一。"
+    },
+    {
+      "id": "F05",
+      "verdict": "supported_as_attributed_statement",
+      "evidence": "P20正文块35-39称硬件预装、已实现城区领航、已支持循迹倒车及窄车位停车，上述功能交付即可实现，尚未OTA为星驰。",
+      "boundary": "房楠声明；非本片实测，不泛化到全深蓝/全07配置；功能可用不等于本片已证明性能。"
+    },
+    {
+      "id": "F06",
+      "verdict": "supported_as_plan",
+      "evidence": "P20正文块35/39，2027正式开通订阅服务时OTA；P21正文块67为明年免费OTA。",
+      "boundary": "2027是未来计划，不是已推送；没有精确日/版本/增量差分。"
+    },
+    {
+      "id": "F07",
+      "verdict": "supported_as_limited_commitment",
+      "evidence": "P20正文块35/39，所有已售AI激光版免费OTA且不收订阅服务费，并说后续将收费；P23正文块77-79另有已售与早买才免费措辞。",
+      "boundary": "限定所谈AI激光版已售车辆；不扩大为所有深蓝老车或所有未来买家永久免费，未给未来购车免费截止日。"
+    },
+    {
+      "id": "F08",
+      "verdict": "supported_as_forecast",
+      "evidence": "P19正文块21，预计明年超过10款新车；M17屏幕明确2027年超10款车型将搭载上市。",
+      "boundary": "预测，不是已交付数量、不是性能或口碑证明。"
+    }
+  ],
+  "frozen": true,
+  "frozen_at": "2026-11-28T08:56:13.337756+00:00",
+  "inputs": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/01_topic.md",
+      "sha256": "b56460c7138a978a2a161f608e89b07dfb66eeef93ce5c4c6dcb268c93a95d54",
+      "bytes": 1845,
+      "role": "reread_current_text",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/03_handoff.md",
+      "sha256": "330fe71ce69ab5b58c7fbff2409c556939ac6aa6b3ae56da26d151e6ecbdd626",
+      "bytes": 1828,
+      "role": "reread_current_text",
+      "unchanged_from_r1": false
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/event_contract.json",
+      "sha256": "5694ff3469ecac822623253eb1d0028be15e5e7c4d014db1865c531fb3ee70af",
+      "bytes": 5268,
+      "role": "reread_current_text",
+      "unchanged_from_r1": false
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/claims.json",
+      "sha256": "eb0ee03e2ff648d5bd77d5fd6880f4918b45ad26c69aaaad424a27744e37750f",
+      "bytes": 3713,
+      "role": "reread_current_text",
+      "unchanged_from_r1": false
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/selection.json",
+      "sha256": "2c5cc6e2c2d87f4045d30641c46a3a5b0568cf7b9e60a4391337bc3f1d55cc4c",
+      "bytes": 7032,
+      "role": "reread_current_text",
+      "unchanged_from_r1": false
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/media_ledger.json",
+      "sha256": "af0b801494494070fcf547de1d051d77b56b2a68d3e3648f7e51c263ef2512d2",
+      "bytes": 42305,
+      "role": "reread_current_text",
+      "unchanged_from_r1": false
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/selling_points.md",
+      "sha256": "c38674b46aa8336b08974624eb7d21e8a31619855d21d37da5391e2ff4cac7ff",
+      "bytes": 1894,
+      "role": "reread_current_text",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P19.html",
+      "sha256": "d8e81921ae16dffa777a698232714d31cd0da6c5bc95daf28f2513d057d9616d",
+      "bytes": 109059,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P20.html",
+      "sha256": "3be8c3f917930f8a487748b647dde179c553b309e965efbfbc68c7b776aaa537",
+      "bytes": 88496,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P21.html",
+      "sha256": "85a719a46df00bd86c17087618eb905abe1cb24c9792f4e3de9926f852cfacb4",
+      "bytes": 26023,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P22.html",
+      "sha256": "fb070505a8419bfae824525642c748af07925ed67206c0a7b5576a37cca791d8",
+      "bytes": 101479,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P23.html",
+      "sha256": "1fcf9af9e7b9f46e10d3b1ee8be06333429919b8a4d3dc6cc923d944ad60db1a",
+      "bytes": 36979,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/sources.json",
+      "sha256": "a859f2c0f6cf0291e790df12d78f406ef24e84c31aceca04c7d4a239137a78ad",
+      "bytes": 14604,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/assets.json",
+      "sha256": "2a6be721c7f498db13f99bb8d434d638135e5a0c70a422c831c4fb373c2be8cb",
+      "bytes": 5169,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_download.json",
+      "sha256": "01fee6567dfc5d71616041ce8ad068141e42809d209dd6655de0bbf4cbf990af",
+      "bytes": 4955,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": ".audit/adhoc_agents/2026-11-28/hotspot-repair147/R147Q01.json",
+      "sha256": "6b17e3bcddbf86f6197d5518acbc2b2fb3a8c43a3906f01ed3b6341bea8a4e4d",
+      "bytes": 265,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": ".audit/adhoc_agents/2026-11-28/hotspot-repair147/R147Q02.json",
+      "sha256": "023515c1e0451606f03d2f89038ef9528692d13e1c9df160ce39f1532fdeecc0",
+      "bytes": 291,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": ".audit/adhoc_agents/2026-11-28/hotspot-repair147/R147Q03.json",
+      "sha256": "9496a4fec7ff79816d6a89014358f4361389c7a0d7ef691ffcfe039091ba6c25",
+      "bytes": 12923,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/01_xingchi_brand/xingchi_announcement.jpg",
+      "sha256": "d1660829982d1a62e9e29f6c5c34988c69f6056f391b5ab474171769e33fddc2",
+      "bytes": 521275,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/01_xingchi_brand/deepal_conference.jpg",
+      "sha256": "fe36b13f95a0ffac3fc128d666cf24f74500112b97a35c1af53354ae1d653f29",
+      "bytes": 292648,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/02_ota_delivery/M17_2027_models_forecast.jpg",
+      "sha256": "5b4a0bf9079e1bb3a5e7989f680fdf7201c73bdccabaeb72117913bcab2fad59",
+      "bytes": 135509,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/02_ota_delivery/deepal_s07.jpg",
+      "sha256": "b227e0a79aefce4980f5f88dd130194689a0033a4e8a698c62c7b5d6e085f222",
+      "bytes": 138179,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/02_ota_delivery/fang_nan_interview.jpg",
+      "sha256": "b60bc2a442011664f3952c551788382c187ec207a8886c6a7eceea3134cef9b4",
+      "bytes": 86200,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/01_xingchi_brand/M20_guangzhou_entry_installation.webp",
+      "sha256": "592ba49cd484c8d762a4addf6f14744c00b90390e60d50ef3b7216b56df5b88d",
+      "bytes": 110336,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/assets/source/02_ota_delivery/M22_guangzhou_deepal_first30s.mp4",
+      "sha256": "8a4a6c817688b521671b2da9021a8907919fed29cbfbbab095464994da8aa775",
+      "bytes": 6446667,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/contact_sheet.jpg",
+      "sha256": "145e93ddadcdf520d9c70ee3636491d4ddcc74b8ff4de697b466c8d132b894c6",
+      "bytes": 236321,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_contact_sheet.jpg",
+      "sha256": "04f7308bb69f58eb856106a5fe0ffaebfcb97a763ad8c80c1c5897be395a0ff0",
+      "bytes": 174433,
+      "role": "prior_reviewed_evidence_sha_rechecked",
+      "unchanged_from_r1": true
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_r1_adoption.json",
+      "sha256": "f6ef3705433e4ab9c0eb683a265b4df21efe59b208702bdbf88b39dc1f673da2",
+      "bytes": 1516,
+      "role": "new_delta_evidence"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames.json",
+      "sha256": "ff43fb4100a7ab210f86f79b7e97cdeff56097db979fa2bde236288c7a4661dd",
+      "bytes": 2709,
+      "role": "new_delta_evidence"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_contact.jpg",
+      "sha256": "04aa12ea9bc45fbf428b65b57a4bb4a988af5d31f7c1b8ec23e4bec0e3625f21",
+      "bytes": 312120,
+      "role": "new_delta_evidence"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_review_r1.md",
+      "sha256": "36ea4aaa68358ce079c659281e14a13bb4eb306bbc47e56eb1246e0585c22cd0",
+      "bytes": 9049,
+      "role": "frozen_prior_review_reference"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_review_r1.json",
+      "sha256": "59433cc8c182d01697cd09db63d7f4c943a4e7df0b0170501720796b6f216160",
+      "bytes": 18297,
+      "role": "frozen_prior_review_reference"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/11.0s.jpg",
+      "sha256": "f6ae02c815dcc3ae64c34f9afc09bc2c5fbca834f73ab5bfa66c922f27d23684",
+      "bytes": 217519,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/11.5s.jpg",
+      "sha256": "1a942f73b57305cc356baf0bf15824bd573f24ec2c4d25ffc566a36401d894e4",
+      "bytes": 194688,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/12.0s.jpg",
+      "sha256": "bdee2946d5f07e283e29306728febd5d7ba9a653178e32c1521e913a5a85b2fd",
+      "bytes": 201028,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/12.5s.jpg",
+      "sha256": "7b1f5f1ba14d4da7417420d1b052a12822a9cf8783a7b9718a34fa8895fbca70",
+      "bytes": 203920,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/13.0s.jpg",
+      "sha256": "c2d70f9b753683b82a60ad0518f4dc6fd94ab2efbc9c7c4be56c660a52100b77",
+      "bytes": 217263,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/13.5s.jpg",
+      "sha256": "8d5af530d8bbc4d3f5b34c382771e9befa31edef40d6508f0986bc7a8428a48b",
+      "bytes": 209871,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/14.0s.jpg",
+      "sha256": "cdb91eb50501c72accd6fa2067f0ba1f9f1deee9fed0be91f40b33894b254448",
+      "bytes": 202226,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/14.5s.jpg",
+      "sha256": "d5eb2f3cbb3f554897a633bb7334fd74f1b12e11d755ffcb9fa8edb1495918da",
+      "bytes": 214064,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/M22_exact_frames/15.0s.jpg",
+      "sha256": "644666fa0dec0a2e3450d6fd0b65cd35bcef57ba1dfb5f37de436c1365c1fa5b",
+      "bytes": 215896,
+      "role": "exact_frame_file_sha_checked_and_contact_viewed"
+    }
+  ],
+  "changed_from_r1": [
+    "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/03_handoff.md",
+    "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/event_contract.json",
+    "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/claims.json",
+    "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/selection.json",
+    "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/media_ledger.json"
+  ],
+  "unchanged_r1_input_count": 22,
+  "prior_review": {
+    "md": {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_review_r1.md",
+      "sha256": "36ea4aaa68358ce079c659281e14a13bb4eb306bbc47e56eb1246e0585c22cd0",
+      "bytes": 9049,
+      "role": "prior_frozen_report"
+    },
+    "json": {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_review_r1.json",
+      "sha256": "59433cc8c182d01697cd09db63d7f4c943a4e7df0b0170501720796b6f216160",
+      "bytes": 18297,
+      "role": "prior_frozen_manifest"
+    },
+    "not_overwritten": true,
+    "old_sha_not_rebound": true
+  },
+  "original_method": {
+    "source": "actual local M22 byte-identified file",
+    "command": "ffmpeg -v error -i <M22 actual local> -ss <timestamp> -frames:v 1 -f image2pipe -vcodec mjpeg pipe:1",
+    "independent_seconds": [
+      11.0,
+      14.5,
+      15.0
+    ],
+    "observation": "Exhibition wide shots, no reporter selfie foreground",
+    "provided_exact_frame_seconds": [
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0
+    ],
+    "provided_frame_hashes_match": true,
+    "proposed_source_range": [
+      11.0,
+      14.5
+    ],
+    "extra_frame_files_written": false
+  },
+  "boundaries": {
+    "M2_facts_only": true,
+    "M2_all_reviews_approved": false,
+    "M3_script_approved": false,
+    "M3_final_video_approved": false,
+    "attractiveness_scored": false,
+    "audience_reports_read": false,
+    "browser_preview_verified": false,
+    "dynamic_video_effect_verified": false,
+    "external_calls": 0,
+    "paid_calls": 0,
+    "ASR_or_audio_models_used": false,
+    "originals_or_followup_modified": false
+  },
+  "report": {
+    "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/facts_review_r2.md",
+    "sha256": "52c9b99bde944659214d0bebdcbd76cb7c84f47caa539680e2bef35aaea58a0f",
+    "bytes": 4589,
+    "role": "frozen_worker_report"
+  }
+}

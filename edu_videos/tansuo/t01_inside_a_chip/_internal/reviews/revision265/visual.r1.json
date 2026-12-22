@@ -1,0 +1,135 @@
+{
+  "worker_id": "chip265_visual_first",
+  "stage": "review",
+  "role": "validator",
+  "level": "visual-audience-context",
+  "status": "complete",
+  "runtime": "codex",
+  "identity": "当前真实运行时为 Codex；独立子代理 /root/chip265_visual_first，非作者上下文审稿。未调用外部 Agent 文字接口。",
+  "verdict": "needs_revision",
+  "confidence": "high",
+  "scope": "普通零基础观众；只按播放顺序读取当前时间线的对白与时间，实际依次查看 c01 至 c08 联系表。只评一颗芯片的可识别对象与解释链。",
+  "limitations": [
+    "没有听音，没有连续播放视频；联系表只证明所列时点的画面，不能证明两张抽帧之间不存在运动。",
+    "没有读取 Vision、beats、旧审稿、历史经验或作者意图来补解释。技术原理的准确性不在本项判定范围。",
+    "本报告未改源文件、未生成媒体、未发起收费请求。建议均可通过台词、提示框、现有画面的局部放大或简单叠加实现。"
+  ],
+  "timeline": {
+    "path": "production_timeline.review262.json",
+    "sha256": "6327838e37ba62611b61219b17e2f23abda6fcfa24040912c204da22b3cd1767",
+    "read_fields": "subtitles 的 shot/id/speaker/text/start/end"
+  },
+  "viewed_images": [
+    {"path": "_internal/reviews/revision262/contact_sheets/c01.jpg", "sha256": "3f5705a6eb00b56bcfc0eca0b45a95ed51f8ea4b53707fcef5aeec6078ea197d"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c02.jpg", "sha256": "f2c094fb6f63deb265c1c84bc63efc7c219bd6ce83acb51885e1d85c15f3dfd0"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c03.jpg", "sha256": "7e904c2f16708aba95e1e6622c2756467bb40494d24afde9c07a0ca5ce904a99"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c04.jpg", "sha256": "73b9325e11e4d0f98f242b8751864a0e264872bcf041858a0d86634673ff4aeb"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c05.jpg", "sha256": "8483b12f4fba66c6731330827d1871ec79d000a9fb640bf20597451dac98d58c"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c06.jpg", "sha256": "7265677607806e3329713771a801d461fb3048830423de2645667771e5673cff"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c07.jpg", "sha256": "f242c56ba663c8400bacd8913b3a32a90e58118b6b57fb572d2547755b8cbce4"},
+    {"path": "_internal/reviews/revision262/contact_sheets/c08.jpg", "sha256": "1c507b87797b54e8f5fe72123f7645b0d435df5b9585e54461e5410e97d47671"}
+  ],
+  "summary": "上下分层已有可辨认的细线、粗线和连接柱；主要缺口是横向功能区没有稳定的指认系统，名称和展厅不断增加，观众却难以把它们认回同一颗芯片。仅增加口头术语会加重负担。优先在同一张芯片图上保留位置、名称和单项任务，再为控制、取数、节拍补最小因果提示。",
+  "issues": [
+    {
+      "id": "VIS265-01",
+      "severity": "major",
+      "time_range_seconds": [24.136, 32.534],
+      "lines": ["l14"],
+      "quote": "脚下的小开关……拿一处的电去控制另一处通不通。",
+      "evidence": [{"image": "c02.jpg", "sha256": "f2c094fb6f63deb265c1c84bc63efc7c219bd6ce83acb51885e1d85c15f3dfd0", "shot": "v7_09", "sample_times_seconds": [23.69, 29.76, 35.83]}],
+      "observed": "人物确实指着脚边块状结构，但图中没有指出哪处负责控制、哪条路受控制；接近的银色块与蓝线很多。所见抽帧没有一组可比较的通与不通状态。",
+      "misunderstanding_risk": "观众能找到脚下，却无法把‘一处’和‘另一处’落到两个对象上；容易把所有发光结构都当成会活动的机械开关，也无法知道开关如何参与后面的电路。",
+      "minimal_fix": "在人物所指的一个小开关上局部放大，用两色提示‘从这里控制’与‘这条路通／不通’，给现有图叠两种状态即可。台词改为‘看脚边这一个，左边这处的电，控制旁边这条路通不通’，方位须服从最终标注。"
+    },
+    {
+      "id": "VIS265-02",
+      "severity": "major",
+      "time_range_seconds": [58.081, 80.838],
+      "lines": ["l20", "l21", "l26", "l27"],
+      "quote": "这些细线……这些小柱……那两条线交叉，也算接上了吗？",
+      "evidence": [{"image": "c03.jpg", "sha256": "7e904c2f16708aba95e1e6622c2756467bb40494d24afde9c07a0ca5ce904a99", "shot": "v7_11 / v7_14", "sample_times_seconds": [57.63, 62.4, 67.16, 67.46, 74.47, 81.49]}],
+      "observed": "v7_11 的蓝色路径能帮助找到一个连接柱；但‘那两条线’没有被圈出。切到 v7_14 后，斜向与横向导线、透明隔层及右侧柱状结构同时出现，缺少交叉点和连接点的对应标识。",
+      "misunderstanding_risk": "零基础观众要自行猜哪一处是反例、哪一处才接通；可能记成‘有透明材料就都不通’，或把画面右侧孤立柱当作被拆下来的零件。",
+      "minimal_fix": "v7_11 提问时圈出要看的交叉处；v7_14 在两处各放一条短标注‘上下隔开：不通’、‘连接柱：接通’，用同色延续前镜头的对象。无需新动态素材。"
+    },
+    {
+      "id": "VIS265-03",
+      "severity": "blocker",
+      "time_range_seconds": [135.033, 155.757],
+      "lines": ["l36", "l37", "l38", "l39"],
+      "quote": "用到这里的区域就不完全一样。……先看通用计算区。",
+      "evidence": [
+        {"image": "c04.jpg", "sha256": "73b9325e11e4d0f98f242b8751864a0e264872bcf041858a0d86634673ff4aeb", "shot": "v7_19", "sample_times_seconds": [134.58, 138.93, 143.27]},
+        {"image": "c05.jpg", "sha256": "8483b12f4fba66c6731330827d1871ec79d000a9fb640bf20597451dac98d58c", "shot": "v7_20", "sample_times_seconds": [143.57, 149.99, 156.41]}
+      ],
+      "observed": "同一颗芯片的俯视图有多块相似银色格子，边缘和路径普遍发蓝；v7_20 前方中央出现蓝色符号，但没有文字或明确单区框告诉观众哪块就是刚命名的通用计算区。",
+      "misunderstanding_risk": "‘这里’只能理解成整颗芯片；紧接着的‘它／这个通用计算区’尚未有唯一对象。观众开始背名称，却不知道芯片上的哪一块负责什么。",
+      "minimal_fix": "从这一镜开始固定一张芯片位置图，一次只框住一个区，标‘通用计算区：按游戏规则做判断’。先给‘角色能不能跳？’一个具体判断，再概括分工。所有后续镜头沿用同一位置与颜色，避免每次重认。"
+    },
+    {
+      "id": "VIS265-04",
+      "severity": "blocker",
+      "time_range_seconds": [157.157, 195.459],
+      "lines": ["l40", "l41", "l42", "l43", "l44"],
+      "quote": "这片图形区……图像处理区……这里还做了大量处理……有些区域专门让人工智能任务跑得更快。",
+      "evidence": [{"image": "c05.jpg", "sha256": "8483b12f4fba66c6731330827d1871ec79d000a9fb640bf20597451dac98d58c", "shot": "v7_21 / v7_22 / v7_23", "sample_times_seconds": [156.71, 163.09, 169.48, 169.78, 177.93, 186.39, 191.25, 196.11]}],
+      "observed": "画面依次成为格子阵列加游戏屏、夜景展示屏、识别人和物的展示舱；局部场景没有回指芯片位置的小图。图形和图像两个近似名称在短时间内进入，‘这片’与‘这里’均没有明确边界。夜景明暗对比有输出例子，识别舱也有对象例子，但二者尚未与同一颗芯片上的具体区域绑定。",
+      "misunderstanding_risk": "观众可能以为又到几台不同设备，或把图形区与图像处理区当成同一个名字；‘很多相似计算’仍只对应满地金属格子，游戏中哪些部分同时计算没有看见。",
+      "minimal_fix": "局部展示持续放同一颗芯片的小定位图，只高亮当前区域；大字先写任务‘算游戏画面’、‘处理拍照信息’，小字再写区名。游戏屏圈三处光影，各标同一短任务，说明‘这些地方可分别算’。人工智能一句若无后续作用，可压成拍照例子旁的可选提示，减少第三个必记区名。"
+    },
+    {
+      "id": "VIS265-05",
+      "severity": "major",
+      "time_range_seconds": [196.859, 206.574],
+      "lines": ["l45", "l46"],
+      "quote": "这里临时放着马上要用的数据，附近的电路能很快取到。",
+      "evidence": [{"image": "c05.jpg", "sha256": "8483b12f4fba66c6731330827d1871ec79d000a9fb640bf20597451dac98d58c", "shot": "v7_20 / v7_24", "sample_times_seconds": [149.99, 196.41, 201.82, 207.22]}],
+      "observed": "‘这里’切回俯视图，前方中央格子和连线发蓝；同一片前方中央在 v7_20 讲通用计算区时也出现过明显蓝色符号。当前没有‘临时记忆’标注，也没有一小份数据与取用者的对应。",
+      "misunderstanding_risk": "观众可能把同一块亮区先记为计算、再记为存储，或以为临时记忆是前面图像处理区的新名称。‘放着／取到’是口头动作，所见抽帧只能看见格子发光。",
+      "minimal_fix": "给最终选定的临时记忆位置加固定边框与‘临时记忆：放眼下要用的数据’短签；相邻计算区保持先前名字。叠一个小数据块和单向箭头‘取来用’，避免所有路径同时亮。"
+    },
+    {
+      "id": "VIS265-06",
+      "severity": "major",
+      "time_range_seconds": [207.974, 221.755],
+      "lines": ["l47", "l48"],
+      "quote": "App……人写好的一整套步骤。……照这些步骤往下做。",
+      "evidence": [{"image": "c06.jpg", "sha256": "7265677607806e3329713771a801d461fb3048830423de2645667771e5673cff", "shot": "v7_25", "sample_times_seconds": [207.52, 214.96, 222.41]}],
+      "observed": "画面是发光路径、微缩景物、镜头和后方彩色方块屏；没有可读的步骤，也没有与刚才同一张芯片位置图明确对应。",
+      "misunderstanding_risk": "‘这些步骤’在画面上没有对象。观众刚接受了几个硬件名称，马上又接受程序的抽象定义，仍不知道一个真实任务如何要求那些区域配合。",
+      "minimal_fix": "复用下一段拍照任务，在现有画面上只叠‘①收到拍照请求 → ②处理画面 → ③得到照片’三个短框。台词用‘比如拍照，先……再……’把程序的含义接到可见例子，后面继续沿用这三个框。"
+    },
+    {
+      "id": "VIS265-07",
+      "severity": "blocker",
+      "time_range_seconds": [223.155, 251.031],
+      "lines": ["l49", "l50", "l51", "l52"],
+      "quote": "交给图像处理区……附近的临时记忆……刚才这些地方……图形这块就得忙起来了。",
+      "evidence": [{"image": "c06.jpg", "sha256": "7265677607806e3329713771a801d461fb3048830423de2645667771e5673cff", "shot": "v7_26 / v7_27", "sample_times_seconds": [222.71, 229.31, 235.91, 236.21, 243.95, 251.68]}],
+      "observed": "拍照时右上出现照片，游戏时中央出现游戏屏、右侧条带发亮，另有上方和前方格子发蓝；几个亮区同时存在，缺少区名与流向。所见抽帧不能呈现‘先交给谁、从哪取数、最后输出’的时间关系。",
+      "misunderstanding_risk": "‘刚才这些地方／图形这块’要求观众已记住地图，但前面尚未稳定建立。容易把图片显示的位置直接当作处理器本体，把变亮当作全部解释；拍照与游戏为何换分工仍只是一份新名词列表。",
+      "minimal_fix": "保留同一颗芯片的同一角度、相同固定标签；两段各只呈现一条有序路线：拍照‘图像数据 → 拍照处理区 → 照片’，游戏‘规则判断区 → 游戏画面区 → 游戏画面’。临时记忆用相同小框侧接，按对白逐个高亮，标‘示意任务分工’，不靠复杂动态生成证明。"
+    },
+    {
+      "id": "VIS265-08",
+      "severity": "major",
+      "time_range_seconds": [267.105, 282.782],
+      "lines": ["l59", "l60"],
+      "quote": "靠时钟打拍子……各走各的拍子……一秒几十亿拍。",
+      "evidence": [{"image": "c07.jpg", "sha256": "f242c56ba663c8400bacd8913b3a32a90e58118b6b57fb572d2547755b8cbce4", "shot": "v7_31", "sample_times_seconds": [266.65, 275.04, 283.43]}],
+      "observed": "芯片不同位置有蓝色线条和光点，却没有时钟标志、拍点、编号步骤或单独区域节拍。抽帧所见不能区分这些光是电源、数据、计算状态还是拍子。",
+      "misunderstanding_risk": "新概念‘时钟’再次没有明确对象；观众可能把一拍理解成完成一个完整任务，或只记住几十亿的数字，没有理解时钟怎样帮助电路协调。",
+      "minimal_fix": "先只圈一个已命名区域，叠‘第1拍／第2拍／第3拍’和对应一步小动作，用三张简单提示状态讲‘按节拍推进’；随后才说实际节拍很快。‘各走各的拍子’可删去或改成屏角补充，避免结尾再加一层必须理解的分支。"
+    }
+  ],
+  "priority": ["VIS265-03", "VIS265-04", "VIS265-07", "VIS265-05", "VIS265-06", "VIS265-01", "VIS265-02", "VIS265-08"],
+  "reviewer_checks": {
+    "viewed_all_eight_contact_sheets_myself": true,
+    "read_dialogue_in_playback_order": true,
+    "did_not_use_author_explanations": true,
+    "did_not_claim_audio_or_continuous_playback_review": true,
+    "max_eight_real_issues": true
+  },
+  "frozen": true
+}

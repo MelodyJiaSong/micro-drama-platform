@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { fetchReviewRuns, type ReviewRunSummary } from "../src/api";
 import { EpisodeWorkflowPage } from "../src/components/EpisodeWorkflowPage";
+import { ShotCard } from "../src/components/EpisodeStoryboard";
 import {
   dialogueLines, isCurrentFirstFrame, latestSceneReview, reviewChipText, storyboardScenes,
 } from "../src/lib/episodeStoryboard";
@@ -13,6 +14,23 @@ vi.mock("../src/api", async importOriginal => ({ ...await importOriginal<typeof 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 const EP = "ai_videos/demo/episodes/ep01";
+it("区分审看图和生成参考，主表演与补拍分别从自己的图片1开始", () => {
+  const ref = { tag: "@图片1", role: "道具定型", name: "杯子", path: "main.jpg", mtime: 50 };
+  render(<MemoryRouter><ShotCard scene="s1" shot={{
+    id:"st1", key:"ep1_s1_st1", action:"举杯", dialogue:[], duration:4, cast:[], beats:"", camera:"", blocking:"",
+    framePrompt:"", packPrompt:"", shotDir:"", image:{path:"guide.png",mtime:10},reviewOnly:true,
+    inserts:[{path:"detail.png",at:2,label:"接杯"}],
+    generationPacks:[{kind:"main",key:"s1_g1",images:[ref]},
+      {kind:"cover",key:"s1_st1",images:[{...ref,path:"cover.jpg",name:"托盘"}]}]
+  }}/></MemoryRouter>);
+  expect(screen.getByText("仅供审看 · 不上传")).toBeTruthy();
+  expect(screen.getByText("仅供审看 ·")).toBeTruthy();
+  const strip = within(screen.getByLabelText("本镜生成参考"));
+  expect(strip.getAllByText("生成参考 · 图片1")).toHaveLength(2);
+  expect(strip.getByAltText("主表演 · @图片1 杯子").getAttribute("src")).toContain("main.jpg");
+  expect(strip.getByAltText("补拍备选 · @图片1 托盘").getAttribute("src")).toContain("cover.jpg");
+  expect(screen.getByLabelText("本镜生成参考").querySelectorAll("img")).toHaveLength(2);
+});
 const shot = (id: string, duration: number, dialogue = "") => ({ id, duration, action: `${id} 的行动`, camera: `${id} 的拍法`, dialogue, cast: ["c1"],
   blocking: `${id} 的走位`, beats: `${id} 的分拍`, lighting: "晨光" });
 // 故事顺序：s8 排在 s5 前面（filming.json 的顺序就是故事顺序）；场内 st2 在 st1 前面

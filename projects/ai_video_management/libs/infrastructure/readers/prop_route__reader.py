@@ -1,7 +1,7 @@
 """Route a download by the prop routing key it carries (follow-up 174).
 
 Every object lives once, under `props/p{N}_{名}/` (`libs.common.prop_key`);
-a scene only links to it (`assets/*.link.json`).
+a scene only links to it (logical `assets/*.link.json` records in the drama index).
 
 | leftmost key in the name | prop                          | lands as                                   |
 |--------------------------|-------------------------------|--------------------------------------------|

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """教学视频审查：第一层「程序检验」。约定见 edu_videos/README.md「审查」。
 
-    python tools/edu_review.py validate <知识点目录> [--lang zh|en|all]   程序检验 → reviews/validate.md（全绿才往下审）
-    python tools/edu_review.py brief <知识点目录> --stage script|cut      开一轮审稿：材料 + 每个角色的任务书 → reviews/<阶段>_rN/
+    python tools/edu_review.py validate <知识点目录> [--lang zh|en|all]   程序检验 → _internal/reviews/validate.md（全绿才往下审）
+    python tools/edu_review.py brief <知识点目录> --stage script|cut      开一轮审稿：材料 + 每个角色的任务书 → _internal/reviews/<阶段>_rN/
     python tools/edu_review.py merge <审稿目录>                          汇总各角色报告 → issues.md（按句号排，标出多人同指的问题）
-    python tools/edu_review.py new <知识点目录> [--after <上一轮>]       台词审 v2：口播＋屏幕文字 × 中英，每项一位 Kimi 单审（follow-up 043）→ reviews/lines_rN/
+    python tools/edu_review.py new <知识点目录> [--after <上一轮>] [--runner auto|kimi|codex]  台词审：每项一位当前会话运行时审稿人 → _internal/reviews/lines_rN/
     python tools/edu_review.py check <lines_rN>                          校验报告格式与证据、定分（旧的双审轮次才对比、出裁决任务书）
     python tools/edu_review.py issues <lines_rN>                         汇总 → issues.json / issues.md（编号 I1…、各项最终分、通过与否）
     python tools/edu_review.py fix <lines_rN> (--ids I3,I7 | --item screen_zh --where l47,agenda) --status implemented|wontfix --solution "…" [--reason …] [--file …]
@@ -32,6 +32,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 import edu_video as ev  # noqa: E402
+import review_runtime  # noqa: E402
+from internal_archive import InternalArchive  # noqa: E402
+from media_audio import LineRecords  # noqa: E402
 
 # 阈值：中文参考 B 站科普 ≈220–280 字/分；英文参考 StatQuest / 3B1B 140–190 词/分（benchmark 2026-11-08）
 PACE = {"zh": (200, 300), "en": (130, 185)}
@@ -73,15 +76,22 @@ def check_lang(topic_dir: Path, lang: str, R: Report) -> None:
     segs = t.segments()
     lo, hi = ev.RATE[lang]
     # 配音
+    qa_path = topic_dir / "_internal" / "reviews" / "final_audio_qa.json"
+    qa_status = json.loads(qa_path.read_text(encoding="utf-8")).get(lang, {}) if qa_path.exists() else {}
+    no_remote_asr = qa_status.get("qa") == "not_run_no_remote_asr"
+    records = LineRecords(t.lines_dir)
+    if no_remote_asr:
+        R.add("未审", "配音", tag, "media_generation_service 尚无远程 ASR；未做逐句转写回听，不使用本地模型代替")
     for s in segs:
         for ln in s.lines:
             w = t.wav(ln.id)
-            j = w.with_suffix(".words.json")
             if not w.exists():
                 R.add("必改", "配音", f"{tag} {ln.id}", "缺配音"); continue
-            if not j.exists():
+            d = records.get(w.with_suffix(".words.json").name)
+            if not d:
+                if no_remote_asr:
+                    continue
                 R.add("必改", "配音", f"{tag} {ln.id}", "没跑 qa"); continue
-            d = json.loads(j.read_text(encoding="utf-8"))
             if d.get("text") != ln.say:
                 R.add("必改", "配音", f"{tag} {ln.id}", "讲稿改过，配音或回听是旧的（重跑 tts / qa）")
             hyp = d.get("hyp", "")
@@ -180,21 +190,26 @@ def check_claims(topic_dir: Path, R: Report) -> None:
 
 def cmd_validate(topic_dir: Path, langs: list[str]) -> int:
     R = Report()
+    from character_dialogue import CharacterDialogueReview
+    for problem in CharacterDialogueReview(topic_dir).check():
+        R.add("必改", "角色立场", "全片", problem)
     for lang in langs:
         check_lang(topic_dir, lang, R)
     check_claims(topic_dir, R)
-    order = {"必改": 0, "建议": 1, "信息": 2}
+    order = {"必改": 0, "未审": 1, "建议": 2, "信息": 3}
     rows = sorted(R.rows, key=lambda r: (order[r[0]], r[1], r[2]))
-    out = topic_dir / "reviews" / "validate.md"
+    out = topic_dir / "_internal" / "reviews" / "validate.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    lines = [f"# 程序检验：{topic_dir.name}", "", f"必改 {R.blockers} · 建议 {sum(r[0] == '建议' for r in rows)}", "",
+    lines = [f"# 程序检验：{topic_dir.name}", "", f"必改 {R.blockers} · 未审 {sum(r[0] == '未审' for r in rows)} · 建议 {sum(r[0] == '建议' for r in rows)}", "",
              "| 级别 | 类 | 位置 | 说明 |", "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d.replace('|', '｜')} |" for a, b, c, d in rows]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     for a, b, c, d in rows:
         if a != "信息" or b in ("节奏", "成片"):
             print(f"{a}  {b}  {c}  {d}")
-    print(f"→ {out.relative_to(REPO).as_posix()}：必改 {R.blockers} 条" + ("" if R.blockers else "，程序检验通过"))
+    pending = sum(r[0] == "未审" for r in rows)
+    result = "，程序检验通过" if not R.blockers and not pending else ("，必改清零；仍有未审项" if not R.blockers else "")
+    print(f"→ {out.relative_to(REPO).as_posix()}：必改 {R.blockers} 条" + result)
     return 1 if R.blockers else 0
 
 
@@ -219,9 +234,12 @@ def lines_table(topic_dir: Path, langs: tuple[str, ...]) -> str:
     return "\n".join(out) + "\n"
 
 
-def cmd_brief(topic_dir: Path, stage: str, after: Path | None = None) -> Path:
+def cmd_brief(topic_dir: Path, stage: str, after: Path | None = None, runner: str = "auto") -> Path:
+    runner = review_runtime.resolve(runner)
     roles = [r for r in json.loads(ROLES.read_text(encoding="utf-8"))["roles"] if stage in r["stages"]]
-    base = topic_dir / "reviews"
+    for role in roles:
+        role["runner"] = runner
+    base = topic_dir / "_internal" / "reviews"
     n = 1 + max([int(m.group(1)) for d in base.glob(f"{stage}_r*") if (m := re.match(rf"{stage}_r(\d+)$", d.name))] or [0])
     run = base / f"{stage}_r{n}"
     mat = run / "materials"
@@ -314,7 +332,7 @@ def cmd_merge(run: Path) -> Path:
     return p
 
 
-# ───────────────────────── 台词审 v2（口播＋屏幕文字；Kimi 单审，旧双审轮次仍可读） ─────────────────────────
+# ───────────────────────── 台词审（当前会话运行时单审，旧双审轮次仍可读） ─────────────────────────
 LINE_REVIEW = REPO / "edu_videos" / "_shared" / "review" / "line_review.json"
 LEVELS = ("必改", "存疑", "建议", "记录")
 SCORE_RE = re.compile(r"^\s*-\s*\**\s*(V\d|P\d|R)\s*\**\s*[:：]?\s*([0-3])\s*分?\s*(证据|原因|理由)\s*[:：]\s*(.+?)\s*$", re.M)
@@ -389,7 +407,7 @@ def picture_note(info: dict | None, lang: str) -> str:
     blocks = info["blocks"]
     main = sorted([b for b in blocks if b["cls"] not in ("eyebrow", "chart")], key=lambda b: -b["px"])[:2]
     chart = any(b["cls"] == "chart" for b in blocks)
-    parts = [f"「{b['text'][:24]}」" for b in main] + (["图表" if lang == "zh" else "a chart"] if chart else [])
+    parts = [f"「{b['text']}」" for b in main] + (["图表" if lang == "zh" else "a chart"] if chart else [])
     if not parts:
         return ""
     return ("　〔画面：" + "、".join(parts) + "〕") if lang == "zh" else ("  [On screen: " + ", ".join(parts) + "]")
@@ -514,8 +532,81 @@ def screen_md(topic_dir: Path, lang: str, mat: Path, shots: dict | None = None) 
 
 
 def slots_of(models: dict) -> list[str]:
-    """审稿位：新配置只有 a 位 Kimi；models 里有 b 则按旧双审格式处理。"""
+    """新单只有 a 位；已保存 models 里有 b 则按历史双审格式读取。"""
     return [s for s in ("a", "b") if s in models]
+
+
+def historical_runner(model: str, slot: str = "a") -> str:
+    """历史来源不按当前会话重算；Codex 在 a 位也不能被误标为 Claude。"""
+    low = model.lower()
+    if low in ("auto", "kimi", "codex"):
+        return low
+    if low.startswith(("gpt", "o1", "o3", "o4")):
+        return "codex"
+    return "claude" if slot in ("a", "judge") else "codex"
+
+
+def material_fingerprint(run: Path, topic: Path) -> dict[str, str]:
+    import hashlib
+    paths = [p for p in (run / "materials").rglob("*") if p.is_file()]
+    paths += [p for p in topic.glob("script*") if p.is_file()]
+    paths += [topic / "learning.json"] if (topic / "learning.json").is_file() else []
+    return {rel(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def persist_runtime(run: Path, data: dict) -> None:
+    """review_run 持锁写入后，把实际派单与本人 tick 回存教学源，后续 check 不丢来源。"""
+    p = run / "roster.json"
+    ros = json.loads(p.read_text(encoding="utf-8"))
+    by_id = {it["id"]: it for it in data["items"]}
+    for item in ros["items"]:
+        if item["id"] in by_id:
+            item["runtime_slots"] = by_id[item["id"]]["slots"]
+    ros["log"] = data.get("log", [])
+    p.write_text(json.dumps(ros, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def refresh_runtime_prompt(run: Path, iid: str, slot: str, model: str) -> None:
+    cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
+    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    cfg["models"] = {"a": model}
+    item = next(it for it in cfg["items"] if it["id"] == iid)
+    (run / "items" / f"{iid}__{slot}.md").write_text(slot_prompt(item, slot, run, cfg, ros["round"], run.parent.parent), encoding="utf-8")
+
+
+def tick_slot(a, run: Path, data: dict, item: dict) -> int:
+    """沿用教学原格式/复述规则核验；本人 tick 与实际来源同步到 roster。"""
+    import review_run as rr
+    slot = a.slot or "a"
+    if len(item["slots"]) != 1 or slot not in item["slots"]:
+        raise SystemExit("教学旧双审单请走原 check；此入口仅用于单审")
+    entry = item["slots"][slot]
+    if entry.get("status") == "done":
+        raise SystemExit("已完成报告不能重新打勾或改写来源；请开新轮")
+    rr.check_identity(a.by, data, f"{item['id']}__{slot}")
+    if a.by.split("/")[0] != entry["model"]:
+        raise SystemExit("打勾身份与本次派单模型不一致")
+    if a.attest_log:
+        raise SystemExit("新教学单审须本人 tick，不接受代登记")
+    path = rr.resolve(a.report)
+    if not path.is_file() or path != (run / entry["report"]).resolve():
+        raise SystemExit("必须提交本人指定路径的报告")
+    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    spec = next(it for it in ros["items"] if it["id"] == item["id"])
+    text = path.read_text(encoding="utf-8")
+    scores, rows, errors = parse_report(text, spec["dims"], retell_min=spec.get("retell_min", 0))
+    if errors:
+        raise SystemExit("打勾被拒：" + "；".join(errors))
+    if rr.stale_files(data):
+        raise SystemExit("打勾被拒：审查材料已经变化")
+    entry.update(status="done", by=a.by, ticked_at=rr.now(), report_sha=rr.sha(path),
+                 scores={d: {"score": s[0], "evidence": s[1]} for d, s in scores.items()}, rows=len(rows))
+    item.update(status="done", final_scores={d: s[0] for d, s in scores.items()})
+    data["log"].append({"at": rr.now(), "event": "tick", "item": item["id"], "slot": slot, "by": a.by})
+    rr.save(run, data)
+    write_checklist(run)
+    print(f"已打勾：{item['id']}__{slot}（{entry['runner']}，教学原评分规则校验通过）")
+    return 0
 
 
 def slot_prompt(it: dict, slot: str, run: Path, cfg: dict, loop: int, topic_dir: Path) -> str:
@@ -555,26 +646,29 @@ def slot_prompt(it: dict, slot: str, run: Path, cfg: dict, loop: int, topic_dir:
     if it.get("examples"):
         L += ["", "## 以前抓到过的同类问题（照这个水平找，别放过同类）"] + [f"- {e}" for e in it["examples"]]
     L += ["", "## 输出", cfg["output"]["zh" if zh else "en"], ""]
-    if slot == "b":
+    if slot == "b" and len(slots_of(cfg["models"])) > 1:
         L.append("最终回复就是完整报告（Markdown），不要写文件。")
     else:
         L.append(f"把完整报告写到 `{rel(rp)}`（你唯一可以写的文件），然后只回复 200 字以内的摘要：最低分维度、最严重的 3 条。")
+        L.append(f'最后自己运行："{sys.executable}" "{REPO / "tools/review_run.py"}" tick "{run}" {it["id"]} --slot {slot} --report "{rp}" --by "{model}/{it["id"]}__{slot}"。看到已打勾才算完成。')
     return "\n".join(L) + "\n"
 
 
 def next_round(topic_dir: Path, chain: str = "lines") -> int:
-    base = topic_dir / "reviews"
+    base = topic_dir / "_internal" / "reviews"
     return 1 + max([int(m.group(1)) for d in base.glob(f"{chain}_r*") if (m := re.match(rf"{re.escape(chain)}_r(\d+)$", d.name))] or [0])
 
 
-def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines") -> Path:
+def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines", runner: str = "auto") -> Path:
+    runner = review_runtime.resolve(runner)
     cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
+    cfg["models"] = {"a": runner}
     n = next_round(topic_dir, chain)
     if n > cfg["max_rounds"]:
         raise SystemExit(f"台词审已到第 {cfg['max_rounds']} 轮上限")
     if n > 1 and not after:
-        after = topic_dir / "reviews" / f"{chain}_r{n - 1}"
-    run = topic_dir / "reviews" / f"{chain}_r{n}"
+        after = topic_dir / "_internal" / "reviews" / f"{chain}_r{n - 1}"
+    run = topic_dir / "_internal" / "reviews" / f"{chain}_r{n}"
     mat = run / "materials"
     for d in (mat, run / "items", run / "reports", run / "reconcile"):
         d.mkdir(parents=True, exist_ok=True)
@@ -584,7 +678,7 @@ def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines") -> Path:
         (mat / f"voice_{lg}.md").write_text(voice_md(topic_dir, lg, shots), encoding="utf-8")
         (mat / f"screen_{lg}.md").write_text(screen_md(topic_dir, lg, mat, shots), encoding="utf-8")
     if after:
-        (run / "previous.md").write_text((after / "issues.md").read_text(encoding="utf-8"), encoding="utf-8")
+        (run / "previous.md").write_text(InternalArchive.read_text(after / "issues.md"), encoding="utf-8")
     items = []
     slots = slots_of(cfg["models"])
     for it in cfg["items"]:
@@ -594,12 +688,14 @@ def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines") -> Path:
         items.append({"id": it["id"], "name": it["name"], "dims": [d[0] for d in it["dims"]] + (["R"] if n > 1 else []),
                       "retell_min": int(n_lines * 0.8) if it["material"] == "voice" and cfg.get("retell") else 0})
     (run / "roster.json").write_text(json.dumps({"kind": "lines", "round": n, "after": rel(after) if after else None, "created_at": now_iso(), "state": "进行中",
-                                                "models": cfg["models"], "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                                "models": cfg["models"], "author": runner, "items": items,
+                                                "materials": material_fingerprint(run, topic_dir)}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (run / "BRIEF.md").write_text("# 教学台词审\n\n每项只有一位独立审稿人；以本人任务书的材料权限、评分维度和原评分规则为准。只写本人报告，报告完成后本人 tick。禁止收费服务，不读其他审稿人的报告。\n", encoding="utf-8")
     write_checklist(run)
     if len(slots) > 1:
         print(f"{rel(run)}：{len(items)} 项 × 2 位审稿 → items/<项>__a.md（Claude，自己写报告）/ __b.md（Codex，codex exec -o reports/<项>__b.md）")
     else:
-        print(f"{rel(run)}：{len(items)} 项 × Kimi 单审 → items/<项>__a.md（自己写报告到 reports/<项>__a.md；单审不对比、不裁决）")
+        print(f"{rel(run)}：{len(items)} 项 × {runner} 单审 → items/<项>__a.md（自己写报告并 tick；单审不对比、不裁决）")
     return run
 
 
@@ -679,6 +775,9 @@ def cmd_check(run: Path) -> int:
         reps = {s: run / "reports" / f"{it['id']}__{s}.md" for s in slots}
         parsed = {}
         for s, p in reps.items():
+            recorded = it.get("runtime_slots", {}).get(s, {})
+            if (ros.get("materials") is not None or recorded) and recorded.get("status") != "done":
+                print(f"[待审] {it['id']}__{s} 尚未由本人 tick"); todo += 1; continue
             if not p.exists():
                 print(f"[待审] {it['id']}__{s}"); todo += 1; continue
             sc, rows, errs = parse_report(p.read_text(encoding="utf-8"), it["dims"], retell_min=it.get("retell_min", 0))
@@ -740,10 +839,16 @@ def write_checklist(run: Path) -> None:
             rp = run / "reports" / f"{it['id']}__{sl}.md"
             sc = parse_report(rp.read_text(encoding="utf-8"), it["dims"])[0] if rp.exists() else {}
             parsed[sl] = sc
-            slots[sl] = {"slot": sl, "runner": "kimi" if models[sl] == "kimi" else "claude" if sl == "a" else "codex", "model": models[sl],
+            actual = it.get("runtime_slots", {}).get(sl, {})
+            actual_model = actual.get("model", models[sl])
+            slots[sl] = {"slot": sl, "runner": actual.get("runner") or historical_runner(actual_model, sl), "model": actual_model,
                          "status": "done" if rp.exists() else "pending", "report": f"reports/{it['id']}__{sl}.md",
                          "prompt": f"items/{it['id']}__{sl}.md",
                          "scores": {d: {"score": v[0], "evidence": v[1]} for d, v in sc.items()}}
+            # 新执行器的派单/本人打勾是权威，check 不能凭文件存在覆盖来源或失败状态。
+            slots[sl].update(actual)
+            if not actual and ros.get("materials") is not None:
+                slots[sl]["status"] = "pending"
         jr = run / "reports" / f"{it['id']}__judge.md"
         js = parse_report(jr.read_text(encoding="utf-8"), [], judge=True)[0] if jr.exists() else {}
         dims = it["dims"]
@@ -766,31 +871,31 @@ def write_checklist(run: Path) -> None:
         items.append({
             "id": it["id"], "law": "lines", "law_name": c["name"], "color": ITEM_COLOR.get(it["id"], "#888"),
             "scope": [], "checks": c["what"], "how": c.get("limits", "") or ("盲审：只听口播（按播放顺序）" if c.get("blind") else ""),
-            "blind": bool(c.get("blind")), "status": "done" if done else ("adjudicating" if all(sv["status"] == "done" for sv in slots.values()) else "pending"),
+            "blind": bool(c.get("blind")), "status": "done" if done else ("failed" if any(sv["status"] == "failed" for sv in slots.values()) else "adjudicating" if all(sv["status"] == "done" for sv in slots.values()) else "pending"),
             "report": f"reconcile/{it['id']}.md", "prompt": f"items/{it['id']}__a.md",
-            "what": c["what"], "problem": c["why"], "model_why": ("a 位 Claude、b 位 Codex 各自独立审；分歧与抽查交 Claude Opus 裁决" if len(slot_ids) > 1 else "Kimi 单审：a 位评分即最终分，不对比、不裁决"),
+            "what": c["what"], "problem": c["why"], "model_why": ("历史双审：保留实际来源与裁决" if len(slot_ids) > 1 else "单审：a 位评分即最终分，不对比、不裁决"),
             "rubric": [{"id": x[0], "name": x[1], "question": x[2]} for x in c["dims"]] + ([{"id": "R", "name": "复核上一轮", "question": "上一轮本项的问题逐条复核"}] if "R" in dims else []),
             "slots": slots, "scores": scores, "disputes": dis, "audits": aud, "final_scores": final,
-            "judge": {"runner": "kimi" if models.get("judge") == "kimi" else "claude", "model": models.get("judge", ""), "status": "done" if jr.exists() else ("pending" if len(slot_ids) > 1 else "skipped"),
+            "judge": {"runner": historical_runner(models["judge"], "judge") if models.get("judge") else "", "model": models.get("judge", ""), "status": "done" if jr.exists() else ("pending" if len(slot_ids) > 1 else "skipped"),
                       "dims": dis + aud, "prompt": f"items/{it['id']}__judge.md", "report": f"reports/{it['id']}__judge.md",
                       "ruling": {d: {"score": v[0], "evidence": v[1]} for d, v in js.items()}},
-            "findings": {}, "rows": sum(cnt.values()), "ticked_by_list": [f"{models[sl]}/{it['id']}__{sl}" for sl in slot_ids],
+            "findings": {}, "rows": sum(cnt.values()), "ticked_by_list": [s.get("by") or f"{s['model']}/{it['id']}__{sl}" for sl, s in slots.items() if s["status"] == "done"],
         })
     verdict = ros.get("verdict", "")
     data = {
         "version": 5, "kind": "edu_lines",
         "scoring": {"scale": {str(k): v.split("：", 1)[1] for k, v in enumerate(cfg["scoring"][:4])},
                     "evidence_rule": cfg["scoring"][4], "disagreement": cfg["scoring"][5]},
-        "adjudicator": {"runner": "kimi" if models.get("judge", cfg["models"].get("judge")) == "kimi" else "claude", "model": models.get("judge", cfg["models"].get("judge", ""))},
+        "adjudicator": {"runner": historical_runner(models["judge"], "judge") if models.get("judge") else "", "model": models.get("judge", "")},
         "id": run.name, "chain": f"{topic_dir.name}/lines", "loop": ros["round"], "max_loops": cfg["max_rounds"],
         "parent": ros.get("after") or "", "title": f"{topic_dir.name} · 台词审（口播＋屏幕文字）第 {ros['round']} 轮",
         "target": rel(topic_dir), "episode": topic_dir.name, "stage": "lines", "stage_name": "台词审（口播＋屏幕文字 × 中英）",
-        "scenes": [], "created_at": ros.get("created_at", ""), "author": "Kimi Code", "known": "",
+        "scenes": [], "created_at": ros.get("created_at", ""), "author": ros.get("author", "Kimi Code"), "known": "",
         "changes": (run / "previous.md").read_text(encoding="utf-8")[:4000] if (run / "previous.md").exists() else "",
         "items": items, "state": ros.get("state", "进行中"), "concluded_at": ros.get("concluded_at", ""),
         "result": "结果.md" if (run / "结果.md").exists() else "",
         "verdict": {"result": "可以配音、渲染" if verdict.startswith("通过") else ("不通过" if verdict else ""), "text": verdict},
-        "log": ros.get("log", []),
+        "log": ros.get("log", []), "materials": ros.get("materials", {}),
     }
     nxt = run.parent / re.sub(r"_r\d+$", f"_r{ros['round'] + 1}", run.name)
     if nxt.exists():
@@ -881,6 +986,10 @@ def write_issues_md(run: Path, data: dict) -> Path:
     esc = lambda s: str(s).replace("|", "｜").replace("\n", " ")
     issues = data["issues"]
     cnt = {k: sum(i["status"] == k for i in issues) for k in STATUS}
+    from character_dialogue import CharacterDialogueReview
+    character_errors = CharacterDialogueReview(run.parent.parent).check()
+    if character_errors:
+        verdict = "不通过：逐角色说出口审查未完成或已失效；" + "；".join(character_errors)
     out = [f"# 台词审汇总：{run.name}", "",
            "处理状态：" + " · ".join(f"{STATUS[k]} {v}" for k, v in cnt.items())
            + "（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）", "",
@@ -959,10 +1068,12 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("validate"); p.add_argument("topic", type=Path); p.add_argument("--lang", default="all")
     p = sub.add_parser("brief"); p.add_argument("topic", type=Path); p.add_argument("--stage", choices=("script", "cut"), required=True)
+    p.add_argument("--runner", "--reviewer", default="auto", choices=review_runtime.RUNNERS)
     p.add_argument("--after", type=Path, help="上一轮审稿目录：任务书带上它的 issues.md，加复核项")
     p = sub.add_parser("merge"); p.add_argument("run", type=Path)
-    p = sub.add_parser("new", help="台词审 v2：口播＋屏幕文字，中英分审，双审＋裁决")
+    p = sub.add_parser("new", help="台词审：口播＋屏幕文字，中英分项，每项当前会话运行时单审")
     p.add_argument("topic", type=Path); p.add_argument("--after", type=Path)
+    p.add_argument("--runner", "--reviewer", default="auto", choices=review_runtime.RUNNERS)
     p.add_argument("--chain", default="lines", help="审查链名：讲稿大改（如重写结构）后另起一条，轮数从 1 计，如 lines5")
     p = sub.add_parser("lint", help="口语黑名单：讲稿与章节标题里的书面腔、名词硬拼、目录腔"); p.add_argument("topic", type=Path)
     p = sub.add_parser("check"); p.add_argument("run", type=Path)
@@ -987,13 +1098,13 @@ def main() -> None:
     if a.cmd == "issues":
         cmd_issues(a.run.resolve()); return
     if a.cmd == "new":
-        cmd_new(a.topic.resolve(), a.after.resolve() if a.after else None, a.chain); return
+        cmd_new(a.topic.resolve(), a.after.resolve() if a.after else None, a.chain, a.runner); return
     if a.cmd == "lint":
         hits = lint_hits(a.topic.resolve(), "zh") + lint_hits(a.topic.resolve(), "en")
         print("\n".join(hits) or "口语黑名单：无可疑句"); return
     topic = a.topic.resolve()
     if a.cmd == "brief":
-        cmd_brief(topic, a.stage, a.after.resolve() if a.after else None); return
+        cmd_brief(topic, a.stage, a.after.resolve() if a.after else None, a.runner); return
     langs = list(ev.LANGS) if a.lang == "all" else [a.lang]
     sys.exit(cmd_validate(topic, langs))
 

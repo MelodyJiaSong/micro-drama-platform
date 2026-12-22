@@ -3,12 +3,14 @@ import type { CutVersion, EpisodeCuts, EpisodeJoin } from "./sceneCuts";
 
 /** 单集预览页（follow-up 326）：三模块剧一集的整集成片、各场剪辑、逐镜正式条与台词、审片结论、人物，一个链接看完。
  *  数据只读：filming.json、各镜 renders/ 的条与 review.md、/api/scene-cuts，以及可选的 `{集}/preview.json`。 */
+export const STORYBOARD_PREVIEW_ROUTE = "/storyboard-preview";
 export const EPISODE_PREVIEW_ROUTE = "/episode-preview";
 
 /** 集目录名 `ep01`，或带后缀的 `ep01_largest_land_animals`（非短剧系列，follow-up 328）。 */
 const EPISODE_PATH_RE = /^(ai_videos\/[^/]+)\/episodes\/(ep\d+(?:_[\w-]+)?)$/;
 /** 教学视频的一个知识点 `edu_videos/<系列>/tNN_<slug>`（follow-up 339），只走成片模式。 */
 const EDU_TOPIC_RE = /^(edu_videos\/[^/]+)\/(t\d+(?:_[\w-]+)?)$/;
+const EDU_DATED_TOPIC_RE = /^(edu_videos\/[^/]+)\/(\d{4}-\d{2}-\d{2})\/03_production\/(t\d+(?:_[\w-]+)?)$/;
 
 export const isEduPath = (path: string): boolean => path.startsWith("edu_videos/");
 
@@ -17,9 +19,14 @@ export function episodePreviewHref(path: string): string {
 }
 
 export function parseEpisodePath(path: string): { dramaPath: string; episode: string } | null {
-  const clean = path.replace(/\/+$/, "");
+  const clean = path.replace(/\/+$/, "").replace(/\/previews\/[A-Za-z0-9_-]+$/, "");
   const m = EPISODE_PATH_RE.exec(clean) ?? EDU_TOPIC_RE.exec(clean);
-  return m ? { dramaPath: m[1], episode: m[2] } : null;
+  if (m) return { dramaPath: m[1], episode: m[2] };
+  const dated = EDU_DATED_TOPIC_RE.exec(clean);
+  if (!dated) return null;
+  const day = Date.parse(`${dated[2]}T00:00:00Z`);
+  return Number.isFinite(day) && new Date(day).toISOString().slice(0, 10) === dated[2]
+    ? { dramaPath: dated[1], episode: dated[3] } : null;
 }
 
 /** `ep01_largest_land_animals` → 1 */
@@ -29,6 +36,24 @@ export function episodeNumber(episode: string): number {
 
 /** `{集}/preview.json`：这一集给人看的说明，全部可选。 */
 export interface PreviewNotes {
+  /** 多集共用制作目录时，候选剪辑的展示集号。 */
+  part?: string;
+  /** 素材试片只需一条主音轨和有时码的静帧。未声明 kind 的预览沿用原行为。 */
+  kind?: "storyboard";
+  motionStudy?: {
+    approved?: boolean;
+    label?: string;
+    title: string;
+    description: string;
+    fps?: number;
+    images?: { caption: string; path: string }[];
+    archive?: string;
+    clips: { label: string; video: string; duration: number; note: string; items: FilmItem[] }[];
+  };
+  eyebrow?: string;
+  audioTracks?: { label: string; path: string }[];
+  navigation?: { label: string; href: string }[];
+  downloads?: { label: string; file: string }[];
   title?: string;
   tagline?: string;
   scenes?: Record<string, { title?: string; subtitle?: string; time?: string; summary?: string }>;
@@ -70,11 +95,48 @@ export function audioPreviewHref(path: string, lang?: string | null): string {
   return `${EPISODE_PREVIEW_ROUTE}?${q}`;
 }
 
-export interface FilmChapter { id: string; title: string; t: number }
+interface SourceFrame { image: string; label: string; sourceMs: number; previewTime: number }
+export interface FilmChapter {
+  id: string; title: string; t: number;
+  sourceBoard?: { frames: SourceFrame[]; direction: string };
+}
 /** 成片里的一段：t–end 秒；chapter 对应 chapters[].id；flag 是审片结论 */
+export interface ReferencePack {
+  key: string;
+  kind: "main" | "cover" | "reuse";
+  label?: string;
+  images: Array<{ path: string; tag: string; name: string; role: string; mtime?: number }>;
+}
 export interface FilmItem {
   t: number; end: number; title: string; subtitle?: string; badge?: string; chapter?: string;
-  note?: string; detail?: string; image?: string; flag?: Verdict;
+  shot?: string; note?: string; detail?: string; image?: string; video?: string; flag?: Verdict;
+  frames?: { t: number; image: string; original?: string }[];
+  referencePacks?: ReferencePack[];
+  actionFrames?: SourceFrame[];
+  source?: string;
+}
+
+/** Absolute media time remains authoritative after scrubbing, switching mixes and jumping back. */
+export function stillAt(item: FilmItem | undefined, now: number): string | undefined {
+  const frames = item?.frames ?? [];
+  for (let i = frames.length - 1; i >= 0; i -= 1) {
+    if (frames[i].t <= now) return frames[i].image;
+  }
+  return item?.image;
+}
+
+export function filmShotLabels(items: FilmItem[], chapters: FilmChapter[]): { scene: string; shot: string; label: string; title: string }[] {
+  const counts = new Map<string, number>();
+  return items.map(item => {
+    const index = chapters.findIndex(chapter => chapter.id === item.chapter);
+    if (index < 0) return { scene: "", shot: "", label: "", title: item.title };
+    const scene = chapters[index].id;
+    const number = (counts.get(scene) ?? 0) + 1;
+    counts.set(scene, number);
+    const shot = item.shot && /^st[1-9]\d*$/.test(item.shot) ? item.shot : `st${number}`;
+    return { scene, shot, label: `Scene ${index + 1} · ${shot}`,
+      title: item.title.replace(/^[\w-]+\s*·\s*/, "") };
+  });
 }
 export const FLAG_LABEL: Record<Verdict, string> = { ok: "通过", note: "有备注", redo: "要重做", pending: "未审" };
 
@@ -154,8 +216,9 @@ export function latest<T extends { version: number }>(items: T[] | undefined): T
   return (items ?? []).reduce<T | null>((best, x) => (!best || x.version > best.version ? x : best), null);
 }
 
-export function latestSceneCut(cuts: EpisodeCuts | null, scene: string): CutVersion | null {
-  return latest(cuts?.scenes.find(s => s.scene === scene)?.final);
+export function latestSceneCut(cuts: EpisodeCuts | null, scene: string, version?: number): CutVersion | null {
+  const versions = cuts?.scenes.find(s => s.scene === scene)?.final;
+  return version === undefined ? latest(versions) : versions?.find(c => c.version === version) ?? null;
 }
 
 export function latestJoin(cuts: EpisodeCuts | null): EpisodeJoin | null {
@@ -163,6 +226,18 @@ export function latestJoin(cuts: EpisodeCuts | null): EpisodeJoin | null {
 }
 
 export interface PlayShot { key: string; scene: string; shot: string }
+
+export interface TimelineShot extends PlayShot { start: number; end: number }
+
+export function joinedShots(join: EpisodeJoin | null, sceneCuts: Record<string, CutVersion | null>): TimelineShot[] {
+  return (join?.segments ?? []).flatMap((seg, i, segments) => {
+    const end = Math.min(seg.start + seg.duration, segments[i + 1]?.start ?? Infinity);
+    return (sceneCuts[seg.scene]?.events ?? []).map(ev => ({
+      key: `${seg.scene}_${ev.shot}`, scene: seg.scene, shot: ev.shot,
+      start: seg.start + ev.start, end: Math.min(end, seg.start + ev.start + ev.duration),
+    })).filter(ev => ev.end > ev.start);
+  });
+}
 
 /** 整集成片里的某一秒是哪场哪镜：场段起点（含叠化重叠）+ 本场剪辑里的镜头起点。 */
 export function shotAt(t: number, join: EpisodeJoin | null, sceneCuts: Record<string, CutVersion | null>): PlayShot | null {

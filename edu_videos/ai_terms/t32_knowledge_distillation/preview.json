@@ -1,0 +1,566 @@
+{
+ "title": "t32 知识蒸馏 Knowledge Distillation — 中文讲稿",
+ "tagline": "大模型当老师，小模型不只学唯一答案，还学老师对其他答案有多少把握。",
+ "lang": "zh",
+ "languages": [
+  {
+   "lang": "zh",
+   "label": "中文",
+   "preview": "edu_videos/ai_terms/t32_knowledge_distillation/preview.json"
+  },
+  {
+   "lang": "en",
+   "label": "English",
+   "preview": "edu_videos/ai_terms/t32_knowledge_distillation/preview.en.json"
+  }
+ ],
+ "video": "edu_videos/ai_terms/t32_knowledge_distillation/final/t32_knowledge_distillation.mp4",
+ "duration": 287.7,
+ "chapters": [
+  {
+   "id": "s0",
+   "title": "冷开场",
+   "t": 0.0
+  },
+  {
+   "id": "s1",
+   "title": "大老师，小学生",
+   "t": 25.2
+  },
+  {
+   "id": "s2",
+   "title": "答案之外的信息",
+   "t": 62.1
+  },
+  {
+   "id": "s3",
+   "title": "动手做一次蒸馏",
+   "t": 108.73
+  },
+  {
+   "id": "s4",
+   "title": "蒸馏怎么起作用",
+   "t": 180.97
+  },
+  {
+   "id": "s5",
+   "title": "现实里的蒸馏",
+   "t": 222.1
+  },
+  {
+   "id": "s6",
+   "title": "片尾",
+   "t": 267.2
+  }
+ ],
+ "items": [
+  {
+   "t": 0.6,
+   "end": 4.38,
+   "title": "一个大模型，判断很准",
+   "subtitle": "一个大模型，判断很准，可每次用起来都很贵。",
+   "flag": "ok",
+   "badge": "l01",
+   "chapter": "s0",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l01.jpg"
+  },
+  {
+   "t": 4.73,
+   "end": 9.15,
+   "title": "另一个小模型，轻便，更适合跑在手机上",
+   "subtitle": "另一个小模型，轻便，更适合跑在手机上，可懂得少。",
+   "flag": "ok",
+   "badge": "l02",
+   "chapter": "s0",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l02.jpg"
+  },
+  {
+   "t": 9.5,
+   "end": 13.71,
+   "title": "能不能不缩小大模型",
+   "subtitle": "能不能不缩小大模型，而是让它把会的东西教给小模型？",
+   "flag": "ok",
+   "badge": "l03",
+   "chapter": "s0",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l03.jpg"
+  },
+  {
+   "t": 14.05,
+   "end": 17.98,
+   "title": "可以，这个办法叫知识蒸馏",
+   "subtitle": "可以，这个办法叫知识蒸馏，英文 knowledge；distillation。",
+   "flag": "ok",
+   "badge": "l04",
+   "chapter": "s0",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l04.jpg"
+  },
+  {
+   "t": 18.33,
+   "end": 20.08,
+   "title": "关键就在老师怎么给答案",
+   "subtitle": "关键就在老师怎么给答案。",
+   "flag": "ok",
+   "badge": "l05",
+   "chapter": "s0",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l05.jpg"
+  },
+  {
+   "t": 28.4,
+   "end": 34.43,
+   "title": "先说清楚",
+   "subtitle": "先说清楚：训练好的大模型叫老师，另一个要训练的小模型叫学生。",
+   "flag": "ok",
+   "badge": "l06",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l06.jpg"
+  },
+  {
+   "t": 34.78,
+   "end": 41.54,
+   "title": "老师先给这些图做判断",
+   "subtitle": "老师先给这些图做判断。学生学会以后，就能自己工作，不用再请老师参与。",
+   "flag": "ok",
+   "badge": "l07",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l07.jpg"
+  },
+  {
+   "t": 41.89,
+   "end": 46.71,
+   "title": "所以，蒸馏不是把老师直接削掉一块",
+   "subtitle": "所以，蒸馏不是把老师直接削掉一块，也不是把文件压一压。",
+   "flag": "ok",
+   "badge": "l08",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l08.jpg"
+  },
+  {
+   "t": 47.06,
+   "end": 50.32,
+   "title": "它要训练学生，让学生的判断接近老师",
+   "subtitle": "它要训练学生，让学生的判断接近老师。",
+   "flag": "ok",
+   "badge": "l09",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l09.jpg"
+  },
+  {
+   "t": 50.67,
+   "end": 59.48,
+   "title": "为什么还需要老师？",
+   "subtitle": "为什么还需要老师？只看标准答案，学生得到的信息通常更少。合适的软答案能补充其他选项之间的关系。",
+   "flag": "ok",
+   "badge": "l10",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l10.jpg"
+  },
+  {
+   "t": 59.83,
+   "end": 61.19,
+   "title": "看个手写数字",
+   "subtitle": "看个手写数字。",
+   "flag": "ok",
+   "badge": "l11",
+   "chapter": "s1",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l11.jpg"
+  },
+  {
+   "t": 65.3,
+   "end": 67.26,
+   "title": "假设这张图的正确答案是二",
+   "subtitle": "假设这张图的正确答案是二。",
+   "flag": "ok",
+   "badge": "l12",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l12.jpg"
+  },
+  {
+   "t": 67.61,
+   "end": 70.65,
+   "title": "普通标签只会告诉学生",
+   "subtitle": "普通标签只会告诉学生：是二，其他都不是。",
+   "flag": "ok",
+   "badge": "l13",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l13.jpg"
+  },
+  {
+   "t": 71.0,
+   "end": 80.39,
+   "title": "可老师可能说",
+   "subtitle": "可老师可能说：我觉得最可能是二，但一的可能性几乎一样大。三还有一点可能，七和其他选项在这张图里几乎为零。",
+   "flag": "ok",
+   "badge": "l14",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l14.jpg"
+  },
+  {
+   "t": 80.74,
+   "end": 87.78,
+   "title": "这就是软答案",
+   "subtitle": "这就是软答案：不只告诉你最可能是谁，还会告诉你其他选项各有多大把握。",
+   "flag": "ok",
+   "badge": "l15",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l15.jpg"
+  },
+  {
+   "t": 88.12,
+   "end": 92.74,
+   "title": "它还多说了一层",
+   "subtitle": "它还多说了一层：对这张图，老师觉得二和一很难区分。",
+   "flag": "ok",
+   "badge": "l16",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l16.jpg"
+  },
+  {
+   "t": 93.09,
+   "end": 101.92,
+   "title": "学生不只学选二",
+   "subtitle": "学生不只学选二，还学其他选项各有多大可能。不过，这只是老师对这一张图的判断，并不是说所有的二都像一。",
+   "flag": "ok",
+   "badge": "l17",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l17.jpg"
+  },
+  {
+   "t": 102.27,
+   "end": 107.82,
+   "title": "这些判断不一定对",
+   "subtitle": "这些判断不一定对。师生只是比方，模型不会像人一样教和学。",
+   "flag": "ok",
+   "badge": "l18",
+   "chapter": "s2",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l18.jpg"
+  },
+  {
+   "t": 111.93,
+   "end": 114.24,
+   "title": "接下来，我们实际做一次蒸馏",
+   "subtitle": "接下来，我们实际做一次蒸馏。",
+   "flag": "ok",
+   "badge": "l19",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l19.jpg"
+  },
+  {
+   "t": 114.59,
+   "end": 119.19,
+   "title": "这里有一千七百九十七张手写数字图",
+   "subtitle": "这里有一千七百九十七张手写数字图，每张八乘八像素。",
+   "flag": "ok",
+   "badge": "l20",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l20.jpg"
+  },
+  {
+   "t": 119.54,
+   "end": 127.13,
+   "title": "一千零七十八张用来训练",
+   "subtitle": "一千零七十八张用来训练，三百六十张用来挑选设置。其余三百五十九张留到最后测试。",
+   "flag": "ok",
+   "badge": "l21",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l21.jpg"
+  },
+  {
+   "t": 127.48,
+   "end": 137.7,
+   "title": "参数可以简单理解成模型里用来计算的数字",
+   "subtitle": "参数可以简单理解成模型里用来计算的数字。老师有一万七千二百二十六个，学生只有一千二百一十个。学生的参数少了百分之九十三。",
+   "flag": "ok",
+   "badge": "l22",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l22.jpg"
+  },
+  {
+   "t": 138.05,
+   "end": 143.13,
+   "title": "两个学生初始状态、结构和训练步数一样",
+   "subtitle": "两个学生初始状态、结构和训练步数一样，训练时看的图也一样。",
+   "flag": "ok",
+   "badge": "l23",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l23.jpg"
+  },
+  {
+   "t": 143.48,
+   "end": 147.21,
+   "title": "一个只学标准答案",
+   "subtitle": "一个只学标准答案，另一个还学老师的软答案。",
+   "flag": "ok",
+   "badge": "l24",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l24.jpg"
+  },
+  {
+   "t": 147.56,
+   "end": 157.76,
+   "title": "这里要调两个设置",
+   "subtitle": "这里要调两个设置：一个是老师的软答案有多明显，另一个是两种答案各占多大比重。我们只用刚才那三百六十张图来挑，不拿测试题来调。",
+   "flag": "ok",
+   "badge": "l25",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l25.jpg"
+  },
+  {
+   "t": 158.11,
+   "end": 159.76,
+   "title": "老师答对三百五十题",
+   "subtitle": "老师答对三百五十题。",
+   "flag": "ok",
+   "badge": "l26",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l26.jpg"
+  },
+  {
+   "t": 160.11,
+   "end": 163.73,
+   "title": "只学标准答案的学生，答对三百四十六题",
+   "subtitle": "只学标准答案的学生，答对三百四十六题。",
+   "flag": "ok",
+   "badge": "l27",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l27.jpg"
+  },
+  {
+   "t": 164.08,
+   "end": 168.06,
+   "title": "同时学标准答案和软答案的学生",
+   "subtitle": "同时学标准答案和软答案的学生，答对三百四十八题。",
+   "flag": "ok",
+   "badge": "l28",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l28.jpg"
+  },
+  {
+   "t": 168.41,
+   "end": 172.76,
+   "title": "老师和两个学生的准确率",
+   "subtitle": "老师和两个学生的准确率，最多也就差一个百分点左右。",
+   "flag": "ok",
+   "badge": "l29",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l29.jpg"
+  },
+  {
+   "t": 173.11,
+   "end": 176.33,
+   "title": "只是多答对两题，还不能说蒸馏一定更好",
+   "subtitle": "只是多答对两题，还不能说蒸馏一定更好。",
+   "flag": "ok",
+   "badge": "l30",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l30.jpg"
+  },
+  {
+   "t": 176.68,
+   "end": 180.05,
+   "title": "但学生参数少百分之九十三",
+   "subtitle": "但学生参数少百分之九十三，成绩仍接近老师。",
+   "flag": "ok",
+   "badge": "l31",
+   "chapter": "s3",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l31.jpg"
+  },
+  {
+   "t": 184.17,
+   "end": 192.61,
+   "title": "软答案可能从哪方面帮助学生？",
+   "subtitle": "软答案可能从哪方面帮助学生？标准答案只说哪个对，老师还说这张图里其他哪些答案也有可能。",
+   "flag": "ok",
+   "badge": "l32",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l32.jpg"
+  },
+  {
+   "t": 192.96,
+   "end": 198.15,
+   "title": "有些方法把各项概率调得更接近",
+   "subtitle": "有些方法把各项概率调得更接近，这个设置叫温度，不是真的加热。",
+   "flag": "ok",
+   "badge": "l33",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l33.jpg"
+  },
+  {
+   "t": 198.5,
+   "end": 209.16,
+   "title": "温度越高",
+   "subtitle": "温度越高，概率最高的选项和其他选项之间的差距就越小，分布也更平滑。训练结束后，实际使用学生时通常把温度设回一。",
+   "flag": "ok",
+   "badge": "l34",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l34.jpg"
+  },
+  {
+   "t": 209.51,
+   "end": 212.5,
+   "title": "通常，标准答案和软答案会一起用",
+   "subtitle": "通常，标准答案和软答案会一起用。",
+   "flag": "ok",
+   "badge": "l35",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l35.jpg"
+  },
+  {
+   "t": 212.86,
+   "end": 215.04,
+   "title": "学生可能连老师的错误一起学",
+   "subtitle": "学生可能连老师的错误一起学。",
+   "flag": "ok",
+   "badge": "l36",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l36.jpg"
+  },
+  {
+   "t": 215.39,
+   "end": 221.17,
+   "title": "学生太小、老师太差，或者设置不合适",
+   "subtitle": "学生太小、老师太差，或者设置不合适，都可能让蒸馏达不到预期。",
+   "flag": "ok",
+   "badge": "l37",
+   "chapter": "s4",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l37.jpg"
+  },
+  {
+   "t": 225.3,
+   "end": 230.86,
+   "title": "刚才的小实验讲了原理",
+   "subtitle": "刚才的小实验讲了原理。再看看一个真实模型，DistilBERT。",
+   "flag": "ok",
+   "badge": "l38",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l38.jpg"
+  },
+  {
+   "t": 231.21,
+   "end": 236.59,
+   "title": "二零一九年",
+   "subtitle": "二零一九年，DistilBERT 在打基础的预训练时，学老师 BERT 的答案。",
+   "flag": "ok",
+   "badge": "l39",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l39.jpg"
+  },
+  {
+   "t": 236.94,
+   "end": 242.31,
+   "title": "论文里说，它的参数少了百分之四十",
+   "subtitle": "论文里说，它的参数少了百分之四十，运行速度快了百分之六十。",
+   "flag": "ok",
+   "badge": "l40",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l40.jpg"
+  },
+  {
+   "t": 242.66,
+   "end": 248.19,
+   "title": "在 GLUE 九项语言理解测试上",
+   "subtitle": "在 GLUE 九项语言理解测试上，它的整体成绩相当于 BERT 的百分之九十七。",
+   "flag": "ok",
+   "badge": "l41",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l41.jpg"
+  },
+  {
+   "t": 248.53,
+   "end": 255.73,
+   "title": "这个百分之九十七",
+   "subtitle": "这个百分之九十七，是九项测试开发集成绩的宏观平均对比，不是说每项任务都能达到九成七。",
+   "flag": "ok",
+   "badge": "l42",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l42.jpg"
+  },
+  {
+   "t": 256.08,
+   "end": 262.05,
+   "title": "量化是用更低精度表示数字",
+   "subtitle": "量化是用更低精度表示数字，蒸馏则是换个小模型重新训练，两者还可以一起用。",
+   "flag": "ok",
+   "badge": "l43",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l43.jpg"
+  },
+  {
+   "t": 262.4,
+   "end": 266.29,
+   "title": "省的是以后用小模型的成本",
+   "subtitle": "省的是以后用小模型的成本，训练老师的成本不会消失。",
+   "flag": "ok",
+   "badge": "l44",
+   "chapter": "s5",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l44.jpg"
+  },
+  {
+   "t": 267.8,
+   "end": 273.31,
+   "title": "所以，知识蒸馏不是把大模型直接变小",
+   "subtitle": "所以，知识蒸馏不是把大模型直接变小，而是让小模型跟着老师学判断。",
+   "flag": "ok",
+   "badge": "l45",
+   "chapter": "s6",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l45.jpg"
+  },
+  {
+   "t": 273.66,
+   "end": 280.23,
+   "title": "记住：这次实验里，学生不只学标准答案",
+   "subtitle": "记住：这次实验里，学生不只学标准答案，还学老师对各个选项的判断。",
+   "flag": "ok",
+   "badge": "l46",
+   "chapter": "s6",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l46.jpg"
+  },
+  {
+   "t": 280.58,
+   "end": 284.08,
+   "title": "老师靠不靠谱，学生接不接得住",
+   "subtitle": "老师靠不靠谱，学生接不接得住，都要具体看。",
+   "flag": "ok",
+   "badge": "l47",
+   "chapter": "s6",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l47.jpg"
+  },
+  {
+   "t": 284.43,
+   "end": 286.78,
+   "title": "下一期，我们聊混合专家",
+   "subtitle": "下一期，我们聊混合专家。",
+   "flag": "ok",
+   "badge": "l48",
+   "chapter": "s6",
+   "image": "edu_videos/ai_terms/t32_knowledge_distillation/renders/thumbs/l48.jpg"
+  }
+ ],
+ "links": [
+  {
+   "label": "讲稿",
+   "path": "edu_videos/ai_terms/t32_knowledge_distillation/script.md"
+  },
+  {
+   "label": "时间轴",
+   "path": "edu_videos/ai_terms/t32_knowledge_distillation/timeline.json"
+  },
+  {
+   "label": "调研",
+   "path": "edu_videos/ai_terms/t32_knowledge_distillation/research.md"
+  },
+  {
+   "label": "字幕",
+   "path": "edu_videos/ai_terms/t32_knowledge_distillation/final/t32_knowledge_distillation.srt"
+  }
+ ],
+ "notes": [
+  {
+   "title": "版本与验收",
+   "items": [
+    "精剪 v1 · 正片 ready；未单独登记人工锁片。",
+    "未合入修剪：无。48 个画面段已完成本轮审查。",
+    "审查边界：没有远程 ASR，未做逐句转写回听；真人理解测验未做。字幕节奏建议保留在审查记录中。"
+   ]
+  }
+ ]
+}

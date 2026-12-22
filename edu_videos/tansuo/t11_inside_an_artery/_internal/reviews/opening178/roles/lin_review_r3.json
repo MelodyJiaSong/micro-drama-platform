@@ -1,0 +1,101 @@
+{
+  "worker_id": "/root/opening178_lin",
+  "runtime": "codex",
+  "independent": true,
+  "character": "林 / Lin",
+  "status": "complete",
+  "verdict": "pass_with_declared_visual_anchor",
+  "scope": "仅复核r3新增概念短句及其与原接话的衔接；r2其余逐句结论保留，不重审其他已审内容，不代凯签通过。",
+  "input_sha256": {
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/opening178/revision_plan.r3.json": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888"
+  },
+  "previous_scoped_review": {
+    "path": ".audit/adhoc_agents/2026-11-28/opening178/dialogue_sim/lin_review_r2.json",
+    "sha256": "b2fbcf94edbab38ee3216e17930fbb9968a70f0f978416f077372a5335bec0dc"
+  },
+  "context_dialogue": [
+    {
+      "id": "V01_kai",
+      "text": "林，帮我看看，这个低密度脂蛋白胆固醇偏高是什么意思？"
+    },
+    {
+      "id": "V01_lin",
+      "text": "低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒。这项要是一直偏高，血管壁里长斑块的风险就会增加。"
+    },
+    {
+      "id": "V02_kai",
+      "text": "可我才二十八，也不胖。LDL偏高，怎么会让血管里长斑块？"
+    },
+    {
+      "id": "V03_lin",
+      "text": "那我们跟着一颗LDL看看，它怎么进到血管壁里，又为什么会留在那儿。"
+    }
+  ],
+  "initial_comparison": {
+    "report": ".audit/adhoc_agents/2026-11-28/opening178/dialogue_sim/lin_initial.json",
+    "blind_initial_zh": "这里的低密度脂蛋白，简称 LDL。",
+    "finding": "原命名动作保留；新增的是LDL的具体所指和基本用途，不是重复命名。初次听到这个词的凯现在能把它理解成血里的运输颗粒，再接‘一颗LDL’有了明确实体。",
+    "method_limit": "本轮为揭示后局部复核，不冒称新增短句做过独立盲即兴。"
+  },
+  "rows": [
+    {
+      "id": "V01_lin.s1",
+      "original_zh": "低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒。",
+      "added_phrase": "是血里运送胆固醇的一种颗粒",
+      "heard_or_seen": "我听见凯把报告上的完整项目名念出来，问偏高是什么意思。他还不知道 LDL 是什么，我面前仍是他指着的同一行报告。",
+      "intent": "我想先让凯知道 LDL 指的是什么东西：它是血里运送胆固醇的一种颗粒。这样我接着解释风险、带他跟看一颗 LDL，他都能跟得上。",
+      "natural_zh": "低密度脂蛋白，简称 LDL，是血里运送胆固醇的一种颗粒。",
+      "reason": "名称、简称、基本所指顺着说，仍只在解释LDL是什么；没有在开场展开运输机制。‘运送胆固醇’与‘一种颗粒’明确把运输者和携带物分开，既不是把LDL直接叫作胆固醇，也不把LDL-C说成颗粒数量。血里、运送、颗粒都能直接理解，没有新缩写或套层术语。",
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "运送描述实际携带作用，没有另造车船等活比喻。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "三个分句分别给中文名、简称和含义，无对仗或形式装饰。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "LDL紧接中文解释；血里运送胆固醇的一种颗粒是直接的基础说明。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "省略主语的‘是…颗粒’承接低密度脂蛋白，胆固醇是被运送物，角色清楚。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "新增分句补足实体与功能，删去会失去含义，属于有效信息。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "按名称、缩写、基本所指展开；句首‘低密度脂蛋白’短前置，后文没有倒序补充。"
+        }
+      },
+      "verdict": "pass"
+    }
+  ],
+  "connection_review": {
+    "risk_sentence": "新增基础定义之后马上接‘这项要是一直偏高…风险就会增加’，仍及时回答凯的原问题；两句分别回答是什么和偏高为何值得关注，不是同义复述。",
+    "V02": "原风险句未改变，凯‘可我才二十八，也不胖’仍有风险判断作为承接；不代凯签角色审查。",
+    "V03": "‘一种颗粒’使随后‘一颗LDL’更具体；原已修复的‘血管壁里／那儿’锚点不受新增短句影响。"
+  },
+  "terminology_boundary": {
+    "verdict": "pass_for_supplied_plan",
+    "LDL": "运送胆固醇的颗粒。",
+    "LDL_C": "‘这项’由凯读出的完整项目名、准确报告标签低密度脂蛋白胆固醇（LDL-C）及指同一行的动作锚定；未说它测颗粒数量。",
+    "visual_requirement": "成片须兑现准确、可辨认的报告标签与同一行指示；本轮未看最终画面。",
+    "V10": "沿用父代理对后段详细解释的说明；本轮未读或重审V10。"
+  },
+  "individual_medical_advice": false,
+  "talkstyle_execution": {
+    "manual_six_dimension_check": "complete_for_added_sentence",
+    "lookup_dictionary_available": false,
+    "dictionary_verification": "未做：当前工具清单没有lookup_dictionary。D1是人工语义检查，未发现需判活比喻或死比喻的疑词。"
+  },
+  "open_items": [],
+  "external_service_calls": false,
+  "audio_listening_performed": false,
+  "frozen": true,
+  "context_dialogue_sha256": "338f4a91c1dd05628fb04d3133fa581890c0ff34585be51e5cf57d4d18455098"
+}

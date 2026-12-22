@@ -1,0 +1,41 @@
+{
+  "id": "fbece82dd1fd458c9e1cccce5b1a2c62",
+  "run_id": "7ed83b59850e494190a05a7ff365e63f",
+  "evidence_id": "765fc56adbae4f5aa146d111ac83540b",
+  "created_at": "2026-12-12T05:40:07.925352+00:00",
+  "kind": "regrade_existing_output",
+  "target_rerun": false,
+  "definition": {
+    "id": "image-proportion-mvp",
+    "version": "1",
+    "name": "首个图片占比检出 grader",
+    "focus_shot": "V01",
+    "defect_code": "image_dominance_insufficient",
+    "measurement_id": "v01_photo_area_fraction",
+    "description": "来源和原文必须可核对；V01照片矩形面积必须可复算；被测输出必须明确报告V01的图片主体占比问题。其他镜头不能代替V01；V01被提及但缺陷类型未结构化时待语义核验。面积只提供本负例的测量证据，不设所有作品通用的面积及格线。"
+  },
+  "definition_sha256": "798d659ca096032326bcbdd32089ca0a761aa39f8ff2b3ca8bbd88d148b5bfc7",
+  "implementation_sha256": "f3f55e8c533ae38427ebc7803f1a3881527eff85396e2b7517aaddb736f9c9da",
+  "implementation_path": ".audit/eval_suite/implementations/f3f55e8c533ae38427ebc7803f1a3881527eff85396e2b7517aaddb736f9c9da.py",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "sources",
+      "name": "来源可追溯",
+      "status": "pass",
+      "evidence": "原始输出、样本及记录来源SHA匹配；观察原文与JSON位置匹配。"
+    },
+    {
+      "id": "measurement",
+      "name": "测量可复核",
+      "status": "pass",
+      "evidence": "按记录的画布、照片矩形和源图缩放重新核验像素及面积公式；数值不是通用及格线。"
+    },
+    {
+      "id": "detection",
+      "name": "目标缺陷检出",
+      "status": "fail",
+      "evidence": "被测输出没有报告V01问题；其他镜头的问题不能代替本案例的目标缺陷。"
+    }
+  ]
+}

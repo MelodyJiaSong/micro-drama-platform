@@ -1,0 +1,476 @@
+{
+  "worker_id": "agent-29",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "review_version": 2,
+  "rewrite_first": true,
+  "review_type": "当前 v7.2 双语文字对白的独立双人整段会话复核；按播放顺序逐句先写自然开口版本，再对照当前句及相邻话轮。未真实朗读、未真实听审、未看视频。",
+  "materials": [
+    "script.md",
+    "script.en.md"
+  ],
+  "input_sha256": {
+    "script.md": "a475df9c6f23ad3c9d530a2bdf96d1a6235176ae49ae6fb018505fe3a72066c4",
+    "script.en.md": "45a7f2d67f27151fb535a54c1cc4decc48c60bf92f99f57e8ad8f9be164c961d"
+  },
+  "summary": {
+    "overall_verdict": "pass",
+    "covered_rows": 62,
+    "coverage": "按当前播放顺序覆盖 l01、l02、l10–l69 共 62 组中英文话轮及相邻接话；无跳句，不代替两位角色审，不作角色代签。",
+    "blockers": [],
+    "blocker_count": 0,
+    "unresolved_questions": [],
+    "focus_note": "l01 只问“手机夜景怎么变亮的”，l02 立即以“靠芯片计算”作答并用“我们进去看看”完成进入；l10 已落到芯片内部，先交代薄硅片、晶体管和金属线，再提出挑一个观察，承担新场景定位与首个任务，不重复进入动作。l01→l02→l10 没有跳答、场景断裂或无效重复，l11 再补充沿线观察方法。",
+    "review_note": "每句均先分别写自然中英文开口版本，再对照措辞、句长、连接词、当下说话理由和前后话轮。后文的操作主体、实验顺序、读灯顺序及中英文语义保持一致；复述均承担确认观察、比较结果或收束的新作用。中文另按 talkstyle D1–D6 作文本检查；当前未连接 zh-dict-mcp，不声称完成字典验证。",
+    "prior_review_use": "revision221/conversation_review.final.json 用于兼容 v2 字段结构和比对修订范围；本次已重读当前 v7.2 双稿并复核全部 62 组，未把旧指纹或旧开场结论当作当前证据。",
+    "listening_qualification": "pass 仅指上述 SHA 对应的双语文字会话通过。未真实听审、未看视频，未评价配音自然度、音色、发音、口型、音画同步或动态画面，也不代表用户验收通过。",
+    "scene_recaps": {
+      "s1": "凯直接问手机夜景怎样变亮，林回答靠芯片计算，随即带他进入芯片内部。",
+      "s2": "落到薄硅片后先挑一个晶体管并沿其互连观察，分清交叉与接通，再说明后续使用放大示意。",
+      "s3": "由机械接点猜想进入电子路径实验，林先演示、凯观察，再由凯亲手复现通断。",
+      "s4": "把两种状态约定为零一，用一组状态表示颜色数值，再追问规则来源。",
+      "s5": "凯亲手比较两种接法，发现规则随连接改变，再以一加一作可核对实验。",
+      "s6": "统一读灯顺序，逐项验证四种输入，分别解释进位与个位，再组合成一位加法。",
+      "s7": "回到照片，由凯自己说回输入、规则、输出的计算链，再迁移到找路线这一新例。",
+      "s8": "限定模型尺标与原子球含义，落到成批制造难点和下一次探索。"
+    }
+  },
+  "blockers": [],
+  "rows": [
+    {
+      "id": "l01",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“手机夜景是怎么变亮的？”对照：当前只去掉“是”，直接保留对象和疑问，十个字左右即可说完；没有先描述已见画面或预告知识提纲，l02 的“靠芯片计算”能正面接住“怎么”。",
+      "spoken_en_reason": "Rewrite first: “How does Night mode brighten a photo?” Comparison: the current wording is already the natural short form; “Night mode” names the feature and “brighten a photo” states the exact change without an extra observation or setup, giving Lin a direct question to answer."
+    },
+    {
+      "id": "l02",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“靠芯片算出来的，我们进去看看。”对照：当前“靠芯片计算”先直接回答 l01，“我们进去看看”随即行动；两个短分句没有重复提问。l10 从芯片内部景物起句，正好落实“进去”，因此不需要再解释主芯片或观察目标。",
+      "spoken_en_reason": "Rewrite first: “The phone’s chips do the computing. Let’s go inside.” Comparison: the current “compute it” is a concise answer referring to the brightening in l01, and “Let’s go inside” immediately supplies the action; l10 then begins inside the chip, so the transition is neither missing nor repeated."
+    },
+    {
+      "id": "l10",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这片薄硅片上有很多晶体管，金属线把它们连起来，也接到芯片外。先别管数量，我们挑一个看。”对照：当前先给 l02“进去”之后的新画面定位，再提出第一个具体观察任务；没有再次邀请进入，也没有重述夜景或芯片计算，接得上且不重复。",
+      "spoken_en_reason": "Rewrite first: “This thin piece of silicon has many transistors. Metal lines join them and lead outside the chip. Forget the count; let’s pick one.” Comparison: the visual orientation is new information after “Let’s go inside,” and “just pick one” starts the investigation rather than repeating the entrance or the opening answer."
+    },
+    {
+      "id": "l11",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这些线已经够乱了。顺着这个晶体管接的线看，行吗？”对照：当前“够乱了”是凯面对实物的新反应，“沿着……线看”把 l10 的挑一个具体化为追踪方法；虽也用“我们就”，但新增的是怎么看，并非重复挑选请求。",
+      "spoken_en_reason": "Rewrite first: “These wires already look like a maze. Can we follow the connections from this transistor?” Comparison: the first sentence reacts to the actual complexity, and the question proposes a method after Lin has picked one; it does not ask to pick one again, and l12 can respond by inspecting two wires."
+    },
+    {
+      "id": "l12",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“你看，这两条线交叉，可中间有绝缘层，所以没接上。只有这种小孔才接通上下两层，哪里该连、哪里不该连都有讲究。”对照：当前顺着 l11 的沿线观察直接指认交叉、隔层和通孔，顺序与视线一致；无需另加“行”也能以示范完成肯定回答。",
+      "spoken_en_reason": "Rewrite first: “Look, these lines cross, but insulation separates them. Only a purpose-made hole joins the layers. Every connection and non-connection is deliberate.” Comparison: “Look” responds through demonstration, the cause-and-effect clauses answer the wiring question directly, and the final sentence prepares Kai's concise takeaway."
+    },
+    {
+      "id": "l13",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“所以看着交叉不等于接通，怎么接本身就很讲究。”对照：当前只压缩刚看见的区别，没有复述绝缘层和通孔细节；“所以”明确是凯据观察得出的结论，也为后面的接法实验留下经验。",
+      "spoken_en_reason": "Rewrite first: “So crossing isn't necessarily connecting. The wiring has to be exactly right.” Comparison: “not necessarily” states the observation precisely, and the short second sentence gives Kai his own takeaway instead of echoing Lin's whole explanation."
+    },
+    {
+      "id": "l14",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“真实结构比可见光波长还小，普通光学显微镜看不清。接下来是放大示意，不是实物显微照片。”对照：当前先给看不清的原因，再交代模型性质，赶在凯依据模型猜想之前；“不是”直接限定画面，没有额外科普岔路。",
+      "spoken_en_reason": "Rewrite first: “The real structure is smaller than visible-light wavelengths, so an ordinary optical microscope can't show it clearly. Next is an enlarged illustration, not a real microscope photo.” Comparison: the wavelength clause gives a concrete reason, “so” preserves the causal order, and the final contrast prevents a likely misunderstanding."
+    },
+    {
+      "id": "l15",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“那我拿墙上的开关来猜：要控制通断，里面总该有零件会动。”对照：当前“先拿……来猜”明说只是假设，把生活经验变成待验证问题；“那”承接示意模型，给 l16 的对照演示留下真实动机。",
+      "spoken_en_reason": "Rewrite first: “Then I'll start with a wall switch. If it controls the current, some part inside must move.” Comparison: “what I know” identifies the source of the guess, and “surely” retains a plausible nonexpert expectation without presenting it as fact."
+    },
+    {
+      "id": "l16",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“墙上的开关，接点碰上灯亮，分开灯灭，确实有东西动。可这个晶体管里没有那样的接点。”对照：当前先承认凯的经验成立，再指出当前对象不同；“可”形成有效转折，不是直接否定或抢答电子机理。",
+      "spoken_en_reason": "Rewrite first: “A wall switch has contacts that touch and separate, so a part really moves. This transistor doesn't show contacts like that.” Comparison: the short touch/separate demonstrations create a natural rhythm, and “But” turns the shared observation into the next puzzle."
+    },
+    {
+      "id": "l17",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我都贴这么近了，固体一点没动。没有接点，它拿什么断开这条路？”对照：当前先报自己的近看观察，再保留机械疑问；“都”和“拿什么”像现场困惑，且没有提前说出电压或电子分布。",
+      "spoken_en_reason": "Rewrite first: “Even up close, nothing solid moves. Without contacts, what breaks the path?” Comparison: “Even this close” ties the objection to Kai's action, and “what actually” gives the question natural emphasis without adding technical vocabulary."
+    },
+    {
+      "id": "l18",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“先找电子走的路和外面的控制端，再看路好不好过。接下来我只动控制端，你盯着路。”对照：当前把观察目标、顺序和分工一次说清；“先、再、接下来”让长话轮有明确动作层级，l19 能准确接分工。",
+      "spoken_en_reason": "Rewrite first: “Find the electron path and the outside control. I'll change only that control; you watch how easily electrons get through.” Comparison: the current breaks the plan into breathable sentences, and the final two sentences make Lin the operator and Kai the observer unambiguously."
+    },
+    {
+      "id": "l19",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“那我不找接点了。你调控制端，我盯着这条路。”对照：当前先放下旧猜想，再完整接受林操作、凯观察的分工；第二句虽复述分工，但作用是确认执行，不是无效回声。",
+      "spoken_en_reason": "Rewrite first: “Okay, I'll stop looking for contacts. You adjust the control, and I'll watch the path.” Comparison: “Okay” accepts the new plan, and the paired clauses preserve the exact operator/observer split from l18 in natural spoken form."
+    },
+    {
+      "id": "l20",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我把控制端调到开。电子从这头进来，中间好走了，另一头不断收到电子。你看，固体没动。”对照：当前由林实际执行刚才约定的操作，并按电子进入、通过、到达的顺序指认；“你看”把观察权留给凯。",
+      "spoken_en_reason": "Rewrite first: “I'm setting the control to on. Electrons enter here, cross more easily, and reach the other end. The solid still isn't moving.” Comparison: the action and visible effects unfold in order; “Look” addresses Kai in his assigned observer role rather than narrating his conclusion for him."
+    },
+    {
+      "id": "l21",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“所以这里的开，是这条路容易通过，不是接点碰上。”对照：当前结论逐项来自 l20 的观察，先看见再命名；“这条路”保持现场指代，“不是”直接修正墙的开关猜想。",
+      "spoken_en_reason": "Rewrite first: “So on means electrons can get through easily here, not that two contacts touched.” Comparison: the current expands the subject just enough to avoid ambiguity, and the “means … not …” contrast directly corrects Kai's earlier wall-switch model."
+    },
+    {
+      "id": "l22",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“可控制端没碰中间，怎么也能改变它？”对照：当前从刚接受的“开”继续追问空间上的矛盾，比 l17 的“拿什么断开”推进一层；短问句没有替林预埋答案。",
+      "spoken_en_reason": "Rewrite first: “But the control isn't touching the middle. How can it change anything?” Comparison: “But” preserves the unresolved puzzle, and the short question is something a nonexpert can naturally ask immediately after watching the demonstration."
+    },
+    {
+      "id": "l23",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“拿气球试试，蹭头发后靠近纸屑，不碰也能吸过来。这说明不接触也能有电作用，但真正的开关还得看电子分布。”对照：当前用具体动作回答无接触疑问，再用“不过”限定类比只解决这一点，没有拿气球代替晶体管机理。",
+      "spoken_en_reason": "Rewrite first: “Try a balloon: rub it on your hair and hold it near paper. It attracts the paper without contact. But the real switch needs a closer look at the electrons.” Comparison: the action is concrete and speakable, while “only shows us that much” prevents the analogy from becoming a false complete explanation."
+    },
+    {
+      "id": "l24",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我调高控制端电压，电子聚到中间，路就好走了。电子不是穿过绝缘层来的，是电压让它们重新分布。旁边 G、S、D 分别标控制端和路的两端。”对照：当前虽信息多，但按操作、排除误解、认标签推进，分句边界清楚；l25 只需确认关键因果。",
+      "spoken_en_reason": "Rewrite first: “Raising the control voltage gathers electrons along the path. They don't cross the insulation; the voltage redistributes them. G marks the control, S and D the ends.” Comparison: the current breaks the same chain into manageable sentences and uses “See the labels?” as a natural visual cue."
+    },
+    {
+      "id": "l25",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“看到了，电子聚起来以后路才好走，不是控制端去碰中间。”对照：当前只确认刚看到的关键因果，并回收 l22 的无接触疑问；“以后”保留观察顺序，没有重复气球实验或标签说明。",
+      "spoken_en_reason": "Rewrite first: “I see. Once the electrons gather, the path gets easier. The control isn't touching the middle.” Comparison: “I see it” gives an immediate reaction, “Once” states the observed sequence, and the last sentence closes Kai's specific misconception."
+    },
+    {
+      "id": "l26",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我再把电压调回，电子散开，硅和两端都还在，只是中间不好走了。还有一点漏电，不是完全没电流。”对照：当前用反向操作给出关态证据，先说材料仍在再限定少量漏电，因果和主次有序。",
+      "spoken_en_reason": "Rewrite first: “Now I'll restore the voltage. The electrons spread out, the material stays, and far fewer get through. A little current still leaks.” Comparison: short clauses track the visible change, and “though, so it isn't zero” makes the qualification sound like an important spoken aside."
+    },
+    {
+      "id": "l27",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“那关就是很难通过，不是材料消失，也不能说绝对没有电流。”对照：当前把 l26 的三项观察收成一句新理解；“那”显示结论来自实验，两个否定限定必要且没有新增机理。",
+      "spoken_en_reason": "Rewrite first: “So off means very hard to get through. The material is still there, and the current isn't absolutely zero.” Comparison: two sentences separate the definition from its limits, making the careful conclusion easy to say without sounding like a disclaimer."
+    },
+    {
+      "id": "l28",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我开一次，电子就好过；我一关，又难过了。固体还是没动。”对照：当前两个“我”明确轮到凯亲手操作，形成先看林演示、再自己复现的递进；平行结构服务于开关结果对照。",
+      "spoken_en_reason": "Rewrite first: “When I turn it on, electrons get through. When I turn it off, it's hard again. The solid still doesn't move.” Comparison: both “When I” clauses make Kai the operator now, and the parallel wording supports comparing his own two actions rather than empty repetition."
+    },
+    {
+      "id": "l29",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“对。更重要的是它用电控制电，不用人一直按；前面电路一变，后面就能跟着变。”对照：当前“对”先接住凯的亲手发现，“更重要的是”只补自动控制的下一步意义，没有越级谈二进制。",
+      "spoken_en_reason": "Rewrite first: “Right. Electricity controls electricity, so nobody has to keep flipping it. One circuit's state can trigger the next.” Comparison: “Right” acknowledges Kai before Lin adds the new implication, and “previous/next” gives the circuit relationship clear spoken direction."
+    },
+    {
+      "id": "l30",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这里约定，容易通过记一，很难通过记零。只是我们给的表示方法，不是开关懂数字。”对照：当前用共同约定的口吻引入记号，紧接刚才两种状态；“只是”明确符号边界，没有假装开关已有数字概念。",
+      "spoken_en_reason": "Rewrite first: “Let's call easy-to-pass 1 and hard-to-pass 0. That's our notation; the switch doesn't understand numbers.” Comparison: “Let's agree” makes this a shared experimental convention, and the final short sentence answers the premise without a jokey detour."
+    },
+    {
+      "id": "l31",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“那一和零只是我们给的记号，不是开关带着数字。可这跟照片颜色有什么关系？”对照：当前先确认约定，再用“可”把话题拉回 l01 的照片问题；前半是必要核对，后半推进到新疑问。",
+      "spoken_en_reason": "Rewrite first: “So 1 and 0 are our labels, not numbers inside the switch. What does that have to do with a photo's colors?” Comparison: “labels we give it” is ordinary speech, and “But” reconnects the notation to Kai's goal rather than letting the explanation drift."
+    },
+    {
+      "id": "l32",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“一个开关只有两种状态，几个按顺序排好，一串状态就能表示一个数。颜色要看整组，不能只看一个。”对照：当前回答颜色为何需要一组状态，仍用“排好、合起来”等动作性说法；末句直接排除单开关误读。",
+      "spoken_en_reason": "Rewrite first: “One switch has two states. Several in order can represent a number together, so a color needs the whole group.” Comparison: the current gives the same stepwise explanation, and “not any one switch” directly prevents the likely single-switch interpretation."
+    },
+    {
+      "id": "l33",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“所以是一组状态合起来表示数，照片颜色也得先变成这样的数。”对照：当前先说出新理解，再向照片作合理迁移；后半句把通则应用到原问题，不是把 l32 原样复述。",
+      "spoken_en_reason": "Rewrite first: “So the group represents a number together. That means a photo's colors must become numbers like this first.” Comparison: “So” and “That means” make Kai's inference audible, and the second sentence advances from the general rule back to the photo."
+    },
+    {
+      "id": "l34",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“回到同一个像素，绿色强度先写成一百八十，再写成二进制一零一一零一零零。颜色先成数，数再成零一。”对照：当前用具体例子兑现上一句迁移，“先、再”方便跟画面；末句压缩表示链，没有要求凯背位值。",
+      "spoken_en_reason": "Rewrite first: “Back to that pixel: green is 180, or 1011 0100 in binary. Color becomes a number, then a set of 0s and 1s.” Comparison: “Back to” naturally returns to the opening example, and the final chain avoids asking Kai to recite place values."
+    },
+    {
+      "id": "l35",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这串不用背，但我看懂了：一组状态在表示这个颜色数值。”对照：当前把理解目标与死记编码分开，例子之后只确认表示关系；与 l33 相比，这次有 180 和具体像素作依据。",
+      "spoken_en_reason": "Rewrite first: “I don't have to memorize that string. I get it: those states represent the color's value.” Comparison: “I get the idea” is a natural learner response, and the sentence confirms the example's purpose without repeating the binary digits."
+    },
+    {
+      "id": "l36",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“光表示出这个数还不够，接下来得按定好的规则变成新状态，开关又没背答案。”对照：当前“光……还不够”从表示转到处理，随后明确要变成新的一串；末尾排除背答案，给凯追问规则来源留下空间。",
+      "spoken_en_reason": "Rewrite first: “Representing the number isn't enough. Fixed rules must turn those states into new ones; the switches haven't memorized answers.” Comparison: “Just” marks the transition economically, and the active “we use … to turn” keeps the sentence speakable rather than diagram-like."
+    },
+    {
+      "id": "l37",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“那这些规则从哪儿来？为什么变出来的正好是我们想要的？”对照：当前紧接林留下的未知，以两个短问句追来源和有效性；“那”明确接话，凯没有未学先知接法。",
+      "spoken_en_reason": "Rewrite first: “Where do those rules come from, and why do they give us exactly what we want?” Comparison: splitting the question into two sentences gives it a natural emphatic rhythm, and “Then” ties it directly to Lin's last claim."
+    },
+    {
+      "id": "l38",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“别猜，你自己按。这里只有一条路，电流要先后过两个开关。换几种开法，看灯什么时候亮。”对照：当前只交代装置和任务，不泄露亮灯条件；“你自己按”把发现权交给凯，l39 由实验回答。",
+      "spoken_en_reason": "Rewrite first: “Don't guess—try it. The current has to go through both switches in turn. Try some combinations and watch the lamp.” Comparison: the dash makes the invitation energetic but natural, and “see when” leaves the result open for Kai's experiment."
+    },
+    {
+      "id": "l39",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“只开左边不亮，只开右边也不亮，两个都开才亮。这是我试出来的规则。”对照：当前按实际操作顺序报告三种状态，重复“不亮”来自必要实验对照；末句确认发现主体是凯。",
+      "spoken_en_reason": "Rewrite first: “Left only, no light. Right only, no light. Both on, it lights. That's my rule from trying it.” Comparison: the clipped reports sound like someone operating switches and observing results, while the final sentence draws only the rule just demonstrated."
+    },
+    {
+      "id": "l40",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这次开关一个没换，我只改成两条并排的路，一条一个。还是你来试。”对照：当前明确改线的是林、试的是凯，器件不变和接法变化形成干净对照；“这次、还是”连接两轮实验且不代答新规则。",
+      "spoken_en_reason": "Rewrite first: “Same switches. I've only made two side-by-side paths, one switch each. You try again.” Comparison: “This time” and “again” link the two experiments, and the operator roles remain clear while the wording stays suitable for someone rewiring a model."
+    },
+    {
+      "id": "l41",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“只开左边亮，换右边也亮，两个都开还是亮。现在有一个开，灯就亮。”对照：当前保留与 l39 相同的报告顺序，便于比较两轮；重复“亮”是三种实验结果，末句才归纳新条件。",
+      "spoken_en_reason": "Rewrite first: “Left only, it lights. Right only, it lights. Both on, it still lights. Either one is enough now.” Comparison: matching l39's rhythm helps the contrast land, and “by itself” accurately states the new condition without introducing OR terminology."
+    },
+    {
+      "id": "l42",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“开关没换，只是接法变了，亮灯条件也跟着变。不是开关聪明了，是接法换了，规则就换了。”对照：当前由两轮亲手对照得出结论，先控制变量再归纳；没有把林改线说成凯改线。",
+      "spoken_en_reason": "Rewrite first: “The switches haven't changed, only the wiring, but the lamp follows a different rule. Changing connections changes the rule.” Comparison: the current first states the controlled comparison, then rejects “smarter switches,” so the summary is earned and remains conversational."
+    },
+    {
+      "id": "l43",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“对。这个机械模型只是让你看清接法会改规则。真要计算，得用晶体管照这样的规则接起来。”对照：当前“对”确认凯的发现，随后只补模型边界和真实计算对象，没有把他的结论重新讲一遍。",
+      "spoken_en_reason": "Rewrite first: “Right. This model shows how wiring changes a rule. Real computing needs transistors connected to carry out rules like these.” Comparison: the second sentence adds the necessary limitation, and “carry out” is more naturally spoken than a sudden engineering term."
+    },
+    {
+      "id": "l44",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“你手选开关是输入，灯亮灭是输出。同输入、同接法就有同输出，这就是按规则把输入变输出。”对照：当前把抽象定义锚在凯刚用过的装置上，先指认输入输出再给确定性；这是实验后的首次完整定义，不依赖已删除的旧开场。",
+      "spoken_en_reason": "Rewrite first: “Your switch choices are the input, and the lamp is the output. The same setup gives the same result. That's computing by fixed rules.” Comparison: short deictic sentences make the abstract terms concrete, and the final definition now follows direct experience."
+    },
+    {
+      "id": "l45",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“先别处理整张照片，步骤太多。咱们先算一加一，答案你知道，开关给出结果就能马上核对。”对照：当前说明为何缩小任务，并用已知答案建立可检验目标；“咱们”维持共同实验口吻，转场合乎探索节奏。",
+      "spoken_en_reason": "Rewrite first: “A whole photo has too many steps. Let's start with 1 + 1, because you already know the answer and can check the switches.” Comparison: “Let's not rush into” sounds collaborative, and the final sentence explains why this particular test is useful."
+    },
+    {
+      "id": "l46",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“行，先用一加一试。那照片里的数字，也能这样一步步按规则改吗？”对照：当前“行”先接受实验安排，再把实验连回凯一直关心的照片；“那”让追问有来源，避免加法段变成无关插课。",
+      "spoken_en_reason": "Rewrite first: “Okay, let's try 1 + 1. Can a photo's numbers be changed step by step by rules like this too?” Comparison: “Okay” gives natural agreement, and “too” keeps the arithmetic demonstration explicitly connected to the opening question."
+    },
+    {
+      "id": "l47",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这盏进位灯算二，个位灯算一。读结果时把两盏灯的值加起来，亮就算，灭就不算。”对照：当前首次介绍即固定进位在前、个位在后，读法只教一次；“这盏”配合指物，l48–l50 可复用同一顺序。",
+      "spoken_en_reason": "Rewrite first: “The carry lamp is worth 2 and the ones lamp 1. Add the values of whichever lamps are on.” Comparison: carry precedes ones exactly as in Chinese, and the two short on/off sentences make the shared reading procedure easy to apply next."
+    },
+    {
+      "id": "l48",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“先试零加零，进位、个位都灭，得零。换一加零，进位灭、个位亮，得一。再换零加一，也是进位灭、个位亮，得一。”对照：当前三组都按同一灯序逐次操作，重复结构对应真实实验；“停1”给读灯留时间。",
+      "spoken_en_reason": "Rewrite first: “Try 0 + 0: carry off, ones off, result 0. Then 1 + 0: carry off, ones on, result 1. Then 0 + 1: the same, result 1.” Comparison: every trial reports carry before ones; the longer repeated structure tracks actual operations and ends with a useful pause."
+    },
+    {
+      "id": "l49",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“现在输入一加一。别急着报答案，还是按进位、个位的顺序读。”对照：当前只复用刚练过的读法并提醒别抢答，不透露输出；“还是”准确回指 l47–l48，把结果留给凯亲自读。",
+      "spoken_en_reason": "Rewrite first: “Now enter 1 + 1. Don't jump ahead—read carry first, then ones.” Comparison: “in the same order” recalls l48, and “carry first, then ones” exactly matches both l47 and the Chinese sequence without adding explanation."
+    },
+    {
+      "id": "l50",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“进位灯亮，个位灯灭。进位算二，个位算零，二加零等于二，所以零一加零一等于一零。”对照：当前先报灯再换算数值，始终进位到个位；答案由读灯和加法得到，不是凭口算抢出。",
+      "spoken_en_reason": "Rewrite first: “Carry on, ones off. That's 2 and 0, so 2 + 0 = 2: 01 + 01 = 10.” Comparison: the full lamp names keep the observation clear, carry stays before ones, and the two-stage calculation follows Lin's instruction rather than leaping to the result."
+    },
+    {
+      "id": "l51",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我倒回去对一下：零零不进位，一零也不进位，只有一一亮。这跟刚才前后相接一样，两个都得是一。”对照：当前主动回看实验并连接旧装置，“倒回去对一下”说明复述是核对动作；“只有”有 l48 全部结果支撑。",
+      "spoken_en_reason": "Rewrite first: “Checking again: 0 + 0 and 1 + 0 don't carry; only 1 + 1 does. Both inputs must be 1, just like the series switches.” Comparison: “I'll go back and check” supplies the review action, and the comparison recalls an observed rule rather than naming a new gate."
+    },
+    {
+      "id": "l52",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“对，进位就是两个输入都是一才输出一。个位不一样，得换一种接法。”对照：当前先确认凯的进位类比，再指出尚未解释的个位任务；两句分工清楚，自然把操作转向下一装置。",
+      "spoken_en_reason": "Rewrite first: “Right. Carry is 1 only when both inputs are 1. Ones works differently, so it needs another wiring arrangement.” Comparison: “Right” responds directly, and the short contrast introduces the next experiment without prematurely explaining its result."
+    },
+    {
+      "id": "l53",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“先看甲，一动就是一对接点一个合、另一个断。甲乙各带一对，就能排出一零和零一两条并排的路。”对照：当前先演示单对相反接点再搭两条路径，“先、再”保持搭建顺序，只搭装置不替凯报灯态。",
+      "spoken_en_reason": "Rewrite first: “Watch A: one contact closes as the other opens. Give A and B a pair each, and we can make paths for 10 and 01.” Comparison: “First” and “Now” separate the two construction steps, and the full A/B conditions keep the labels unambiguous for l54."
+    },
+    {
+      "id": "l54",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“我试试，甲一乙零，个位亮；换甲零乙一，也亮；两个都是一，两路都断，个位灭。只用前后相接做不到。”对照：当前由凯逐次试三种状态再比较，操作主体、输入和灯态顺序清楚，结论只在观察后出现。",
+      "spoken_en_reason": "Rewrite first: “Let me try: A1 B0 lights; A0 B1 lights too; both 1 breaks both paths, so ones goes off. Series wiring can't do that.” Comparison: “Let me try” and “Switch to” retain the hands-on sequence, and the conclusion comes only after the three observations."
+    },
+    {
+      "id": "l55",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“现在把个位和进位合起来，输入一加一。两条个位路都断，进位路通，输出就是一零。”对照：当前不新增原理，只把刚验证的两部分用于完整一例；先组合再读两路，l56 再补跑其他输入。",
+      "spoken_en_reason": "Rewrite first: “Combine ones and carry, then enter 1 + 1. Both ones paths are broken, carry is complete, and the output is 10.” Comparison: the operation precedes the observed paths and result; “ones and carry parts” preserves established terminology while keeping the action fluid."
+    },
+    {
+      "id": "l56",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“再把零零、一零、零一都过一遍，四种输入全对。它不是只记一加一，而是每种输入都按规则出结果。”对照：当前明确补跑另外三种，与 l55 合起来覆盖四种，再作有边界的结论；“再”说明这是补充验证。",
+      "spoken_en_reason": "Rewrite first: “Run 0 + 0, 1 + 0, and 0 + 1 again. All four work, so it isn't remembering 1 + 1; each input follows the rules.” Comparison: “Let's run … again” gives Kai an action, and listing the other three makes the all-four claim audibly justified."
+    },
+    {
+      "id": "l57",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“更多这样的基本规则按正确方式连接，就能处理更多位、更多数字，再组合出更复杂的计算。”对照：当前在四种输入验证后才向外扩展，“更多这样的”回指实体组合，条件在先、结果在后，没有把单开关说成会算。",
+      "spoken_en_reason": "Rewrite first: “Connect more basic rules correctly, and they can handle more bits, more numbers, and more complex calculations.” Comparison: the conditional sentence makes the extrapolation explicit, and its brevity lets the conversation move from the completed test to Kai's takeaway."
+    },
+    {
+      "id": "l58",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“所以不是一个小开关会算，是输入、接法和输出连成整体以后，才按规则得到结果。”对照：当前只总结亲手见过的整体关系，回应 l01–l02 对芯片怎样算出夜景的追问；没有声称理解所有复杂芯片，也没有把单个开关说成能独立计算。",
+      "spoken_en_reason": "Rewrite first: “So one switch can't do the math. The inputs, connections, and outputs work together to produce a result by rules.” Comparison: the expanded “whole system” sentence is long but has a clear main clause, and the contrast stays within what the model demonstrated."
+    },
+    {
+      "id": "l59",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“回到那张暗照片，颜色数字经过一道道规则逐步改变，像素跟着变亮。这里只看数字怎么改，真正夜景还有很多步骤。”对照：当前兑现加法实验要回答的照片问题，“回到”与 l01 闭环；末句及时限定简化范围。",
+      "spoken_en_reason": "Rewrite first: “Back to the dark photo. Rules change the color values step by step, and the pixels brighten. Real Night mode has many more steps.” Comparison: “Back to” makes the return natural, while “We're only looking at” states the scope without breaking the scene into narrator commentary."
+    },
+    {
+      "id": "l60",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“现在我看到数字每过一步就改一次，画面也跟着变亮，不是手机凭感觉决定哪里该亮。”对照：当前把数字变化与视觉结果对应起来，回答 l01 光怎样变成照片的问题；“现在”标明这是实验后的新理解。",
+      "spoken_en_reason": "Rewrite first: “Now I see the numbers change at each step and the image brighten with them. The phone isn't deciding by feel.” Comparison: “Now I can see” marks the new understanding, and “by feel” is natural everyday speech tied to Kai's original photo question."
+    },
+    {
+      "id": "l61",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这次你从头说一遍。”对照：当前只有一句明确邀请，把总结权交给凯，不再由林代说；“这次”表示轮到他，短促但不突兀。",
+      "spoken_en_reason": "Rewrite first: “This time, you explain it to me from the beginning.” Comparison: “walk me through it” is idiomatic spoken English and gives Kai a concrete recap task, leaving the next turn entirely to him."
+    },
+    {
+      "id": "l62",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“颜色先变数字，接法再改数字，最后新的数字变回照片。我看到的提亮，就是这样算出来的。”对照：当前用“先、再、最后”直接完成林给的复述任务，省略中间细节但保留规则改变数字这一核心。",
+      "spoken_en_reason": "Rewrite first: “Colors become numbers, the connections change them by rules, and the new numbers become the photo. That's how the brightening is computed.” Comparison: “First, Then, finally” makes the recap easy to follow, and the last sentence answers the original photo question without repeating l59."
+    },
+    {
+      "id": "l63",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“找路线也是同一回事：先收到我在哪儿、要去哪儿和堵不堵，再按找路规则处理，最后给路线。不是手机提前存好答案。”对照：当前把刚完成的计算链迁移到一个新例，“也是同一回事”有 l62 作明确锚点，不再假称路线曾在开场出现；三个输入和输出齐全。",
+      "spoken_en_reason": "Rewrite first: “Directions work the same way: where I am, where I'm going, and the traffic go in; route-finding rules produce a route. It wasn't stored already.” Comparison: “works the same way” explicitly marks this as a new transfer after the photo recap, not a callback to deleted opening lines; the ordered inputs and output keep it conversational."
+    },
+    {
+      "id": "l64",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这里六纳米只说模型里这片硅的厚度，不是工艺名。小球只标原子层位置，真实原子不是照这个大小画的。”对照：当前对着尺标分别限定两个易误读点，先硅厚再小球，顺序与眼前对象一致；“这里”锚定模型。",
+      "spoken_en_reason": "Rewrite first: “Six nanometers is only this model's silicon thickness, not a process name. The balls mark atomic layers, not real atomic size.” Comparison: the current separates the explanation into manageable sentences, and “It has nothing to do with” clearly distinguishes the two uses of nanometers."
+    },
+    {
+      "id": "l65",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“所以不能拿球的大小量真实原子，也不能把六纳米当成所有结构的尺寸。”对照：当前用两个“不能”确认刚听到的两条边界，顺序与 l64 相同；复述简短且有纠正误解的作用，没有新增尺度知识。",
+      "spoken_en_reason": "Rewrite first: “So the balls don't show real atomic size, and six nanometers isn't the size of every structure.” Comparison: one coordinated sentence covers both limits in the same order as Lin, giving Kai a brief check of understanding rather than another explanation."
+    },
+    {
+      "id": "l66",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“这些器件和互连不是做好后拿镊子一颗颗塞进去，而是在硅上成批、一层层做出来，最后还得一起工作。”对照：当前先排除机械装配直觉，再给制造方式，顺着尺度画面自然转向制造难点；“最后”保留共同工作要求。",
+      "spoken_en_reason": "Rewrite first: “These parts aren't inserted one by one with tweezers. They're built in batches on silicon, layer by layer, and must work together.” Comparison: “made somewhere else” completes the contrast naturally, and the layered verbs keep the longer sentence understandable aloud."
+    },
+    {
+      "id": "l67",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“真正难的是数量这么大、尺寸这么小，每一层还得对得上、连得对。”对照：当前把难点压缩成刚看见的数量、尺度和连接要求；“对得上、连得对”是学习者对 l66 的简短吸收，不像另起讲义。",
+      "spoken_en_reason": "Rewrite first: “The hard part is making so many tiny things line up and connect correctly, layer after layer.” Comparison: “sheer number” and “tiny size” retain the scale contrast, while the “while” clause adds the manufacturing requirement without jargon."
+    },
+    {
+      "id": "l68",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“下次我想直接去制造现场，看这么小的器件和互连怎样成批做在同一片硅上。”对照：当前由尚未亲眼看到的制造过程提出下一次观察，“下次”明确不是现在突然转场，给林留下自然收束的话头。",
+      "spoken_en_reason": "Rewrite first: “Next time, I want to visit the manufacturing site and see how these tiny devices and connections are built together on silicon.” Comparison: “go straight to where they're made” is conversational, and “in batches” preserves the specific unanswered process Kai wants to observe."
+    },
+    {
+      "id": "l69",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先开口：“好。今天先弄明白为什么能算，下次再看怎么一批批造出来。”对照：当前“好”直接接受凯的提议，今天与下次各收一件事；没有另开新知识点或再复述整条计算链。",
+      "spoken_en_reason": "Rewrite first: “Sounds good. Today we learned why they can compute; next time we'll see how they're made in batches.” Comparison: “Sounds good” answers the proposal naturally, and the two time markers close the conversation while preserving the agreed next exploration."
+    }
+  ]
+}

@@ -20,6 +20,22 @@ from __future__ import annotations
 from pathlib import Path
 
 from dependency_injector import containers, providers
+from libs.application.commands.game_capture__command import GameCaptureCommand
+from libs.application.commands.game_music__command import GameMusicCommand
+from libs.application.queries.game_music__query import GameMusicQuery
+from libs.infrastructure.readers.game_music__reader import GameMusicReader
+from libs.infrastructure.writers.game_music__writer import GameMusicWriter
+from libs.application.queries.game_capture__query import GameCaptureQuery
+from libs.infrastructure.readers.game_capture__reader import GameCaptureReader
+from libs.infrastructure.writers.game_capture__writer import GameCaptureWriter
+from libs.application.commands.eval_suite__command import EvalSuiteCommand
+from libs.application.commands.rubric__command import RubricCommand
+from libs.application.queries.rubric__query import RubricQuery
+from libs.infrastructure.readers.rubric__reader import RubricReader
+from libs.infrastructure.writers.rubric__writer import RubricWriter
+from libs.application.queries.eval_suite__query import EvalSuiteQuery
+from libs.infrastructure.readers.eval_suite__reader import EvalSuiteReader
+from libs.infrastructure.writers.eval_suite__writer import EvalSuiteWriter
 
 from libs.application.commands.character_video__command import CharacterVideoCommand
 from libs.application.commands.downloads__command import DownloadsCommand
@@ -86,6 +102,24 @@ class Container(containers.DeclarativeContainer):
 
     repo_root_path: providers.Dependency[Path] = providers.Dependency()
     bound_origin: providers.Dependency[BoundOrigin] = providers.Dependency()
+
+    game_capture_reader = providers.Singleton(GameCaptureReader, repo_root=repo_root_path)
+    game_music_reader = providers.Singleton(GameMusicReader, capture=game_capture_reader)
+    game_music_writer = providers.Singleton(GameMusicWriter, repo_root=repo_root_path)
+    game_music_query = providers.Factory(GameMusicQuery, reader=game_music_reader)
+    game_music_command = providers.Factory(GameMusicCommand, reader=game_music_reader, writer=game_music_writer)
+    game_capture_writer = providers.Singleton(GameCaptureWriter, repo_root=repo_root_path)
+    game_capture_query = providers.Factory(GameCaptureQuery, reader=game_capture_reader)
+    game_capture_command = providers.Factory(GameCaptureCommand, reader=game_capture_reader, writer=game_capture_writer)
+
+    rubric_reader = providers.Singleton(RubricReader, repo_root=repo_root_path)
+    rubric_writer = providers.Singleton(RubricWriter, repo_root=repo_root_path)
+    rubric_query = providers.Factory(RubricQuery, reader=rubric_reader)
+    rubric_command = providers.Factory(RubricCommand, reader=rubric_reader, writer=rubric_writer)
+    eval_suite_reader = providers.Singleton(EvalSuiteReader, repo_root=repo_root_path)
+    eval_suite_writer = providers.Singleton(EvalSuiteWriter, repo_root=repo_root_path)
+    eval_suite_query = providers.Factory(EvalSuiteQuery, reader=eval_suite_reader)
+    eval_suite_command = providers.Factory(EvalSuiteCommand, reader=eval_suite_reader, writer=eval_suite_writer)
 
     # --- Episode workflow (three-module-v1) + global workflow catalog ---------
     episode_workflow_reader = providers.Singleton(EpisodeWorkflowReader, repo_root=repo_root_path)

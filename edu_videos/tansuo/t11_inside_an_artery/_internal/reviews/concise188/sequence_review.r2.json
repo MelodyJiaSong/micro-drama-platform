@@ -1,0 +1,62 @@
+{
+  "review_type": "text_sequence_delta_recheck",
+  "revision": "r2",
+  "actual_material": "sequence_case.txt",
+  "actual_material_sha256": "14d6fabc7031d65424a890ea5ae39eb3f574d00b1e21c46a812b329e9307944e",
+  "prior_review": "sequence_review.json",
+  "prior_material_sha256": "94b37d7ebc6cf67fc34be1f19ad2fd6161036f8d337ff26bacaf9292a8f3bf65",
+  "scope": "只复核V01B→V02→V03三个话轮及V02删除年龄、体型前半问后的语义接续。未改部分按本轮任务确认沿用r1全序列文字预检结论，未重新审全片。",
+  "inspected_turns": [
+    {
+      "position": "V01B，s1",
+      "original": "林：低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒。这项要是一直偏高，血管壁里长斑块的风险就会增加。",
+      "role": "先定义LDL，再提出偏高与斑块风险的关系，给下一个机制问题提供直接起点。"
+    },
+    {
+      "position": "V02，s1，4.10秒",
+      "original": "阿凯：LDL偏高，怎么会让血管里长斑块？",
+      "role": "完整保留对上一句因果关系的追问。删去年龄和体型的自述后，问句仍独立完整，不需要被删前半句提供主语、指代或语气条件。"
+    },
+    {
+      "position": "V03，s1",
+      "original": "林：那我们跟着一颗LDL看看，它怎么进到血管壁里，又为什么会留在那儿。",
+      "role": "以跟踪一颗LDL的方式回应机制疑问，明确下一步要看进壁和滞留。“那”承接刚提出的问题，“它”指一颗LDL，“那儿”指血管壁。"
+    }
+  ],
+  "findings": [
+    {
+      "item": "三话轮接话",
+      "status": "pass",
+      "finding": "风险陈述→机制追问→提出观察机制的方法，连续且自然。"
+    },
+    {
+      "item": "原句删减完整性",
+      "status": "pass",
+      "finding": "V02剩余部分是原有完整问句，删除没有留下缺主语、缺前提或需要补写的句子。"
+    },
+    {
+      "item": "r1 cosmetic C01",
+      "status": "resolved",
+      "finding": "年龄、体型的旁问已删除，当前序列不再提出该未单独回应的问题。"
+    },
+    {
+      "item": "悬空或新缺口",
+      "status": "none_found",
+      "finding": "未发现本处删减造成的新指代悬空、突兀连接词或未回答问题。"
+    }
+  ],
+  "blockers": [],
+  "cosmetic": [],
+  "decision": {
+    "result": "pass_text_sequence_delta_recheck_only",
+    "blocker_count": 0,
+    "cosmetic_count": 0,
+    "rationale": "本处删减自然，原唯一cosmetic已消除；其余未改部分沿用r1文字与顺序预检结论。"
+  },
+  "limits": [
+    "只核文字和指定三个话轮，不签实际声音、剪口、发音、声调、停顿或4.10秒的实际播放自然度。",
+    "不签连续画面或完整动态观众通过。",
+    "未做新的全片医学或母语审；r1的事实未独立核验及其他范围限制继续有效。",
+    "未修改台词或媒体，未调用付费服务。"
+  ]
+}

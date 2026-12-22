@@ -1,0 +1,263 @@
+{
+  "review_id": "revision222.spoken.final2",
+  "worker_id": "agent-27",
+  "runtime": "kimi",
+  "independent": true,
+  "reviewer_role": "独立中文口语审稿人（非作者）",
+  "source_version": "v7.2",
+  "review_round": "英文 B01 定点复核：compute 对象与 main chip→l10 衔接",
+  "verdict": "passed",
+  "passed": true,
+  "summary": {
+    "reviewed_lines": [
+      "l02",
+      "l10"
+    ],
+    "context_line_not_reopened": "l01",
+    "passed_lines": [
+      "l02",
+      "l10"
+    ],
+    "failed_lines": [],
+    "remaining_blocker_count": 0,
+    "zh_opening": "passed",
+    "en_opening": "passed",
+    "zh_l02_to_l10": "passed",
+    "en_l02_to_l10": "passed"
+  },
+  "inputs": [
+    {
+      "language": "zh",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "a475df9c6f23ad3c9d530a2bdf96d1a6235176ae49ae6fb018505fe3a72066c4",
+      "change_from_previous_review": "unchanged"
+    },
+    {
+      "language": "en",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "7fc074b85b6548a6010aa1fe36e8351094f89e0b602341d65fdf6762ce6f0330",
+      "change_from_previous_review": "l02 revised"
+    }
+  ],
+  "previous_review": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision222/spoken.final.json",
+    "review_id": "revision222.spoken.final",
+    "resolved_blockers": [
+      "B01"
+    ],
+    "usage": "只复核英文 l02 的 computation 对象、单数 main chip 及其到 l10 的承接；首轮文件保留，不覆盖。",
+    "not_reopened": [
+      "l01 的既有通过结论",
+      "l11 及以后未改句",
+      "真实配音与听感"
+    ]
+  },
+  "method": {
+    "skill": "project talkstyle-skill v0.1",
+    "sequence": "先按当前处境写自然说法，再对照 l02/l10；复核中文 D1–D6、英文口语、compute 对象和相邻承接。",
+    "natural_opening_medium": "文本即兴，不是发声朗读；未合成或播放音频。",
+    "dictionary_validation": {
+      "zh_dict_mcp_available": false,
+      "performed": false,
+      "qualification": "未调用 zh-dict-mcp；D1 是保守文本语义判断，不宣称完成字典验证。"
+    },
+    "d6_boundary": "D6 判句内顺序；l02→l10 的跨话轮与空间承接另列 adjacent_flow。"
+  },
+  "natural_opening_first": {
+    "l02_english": "The main chip processes the photo. Let's go inside and see how.",
+    "comparison": "当前 The main chip does the computation. Let's go inside. 更贴近中文‘靠芯片计算’；the computation 是明确名词短语，不再依赖含混的 it，main chip 也给 inside 提供了唯一对象。"
+  },
+  "change_verification": {
+    "unclear_compute_it_removed": {
+      "removed": "The phone's chips compute it.",
+      "current": "The main chip does the computation.",
+      "confirmed": true
+    },
+    "compute_object": {
+      "passed": true,
+      "evidence": "当前谓语是 does，宾语是名词短语 the computation；它回指 l01 夜景照片变亮所需的计算，不再有 compute it 中 it 指代照片或变亮过程的双解。"
+    },
+    "main_chip_singular": {
+      "passed": true,
+      "evidence": "The main chip 是单数且指定主芯片，替代复数 The phone's chips。"
+    },
+    "inside_reference": {
+      "passed": true,
+      "evidence": "Let's go inside 紧跟 The main chip，进入对象唯一明确。"
+    },
+    "l10_continuity": {
+      "passed": true,
+      "evidence": "l10 的 This thin piece of silicon 和 the chip 继续指同一主芯片及其硅片，形成 main chip→inside→thin piece of silicon 的一致链条。"
+    },
+    "chinese_unchanged": true
+  },
+  "line_reviews": [
+    {
+      "line": "l02",
+      "speaker": "林",
+      "zh": "靠芯片计算，我们进去看看。",
+      "en": "The main chip does the computation. Let's go inside.",
+      "intent": {
+        "passed": true,
+        "evidence": "先给出主芯片执行计算这一概括回答，再进入主芯片寻找具体机制，意图成立。"
+      },
+      "spoken_naturalness": {
+        "zh_passed": true,
+        "zh_evidence": "中文保持首轮通过结论：‘靠芯片计算’直接回答，‘进去’承接芯片。",
+        "en_passed": true,
+        "en_evidence": "The main chip does the computation 是完整自然的主谓宾句；Let's go inside 紧接主芯片，简短且指代明确。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "中文直陈芯片计算和进入查看，无活比喻、反语或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "两个短分句不是对仗或排比，没有装饰性反复。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "中文用词常见、句法极简；英文 main chip 和 computation 也直接对应科普回答。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "中文‘进去’承接芯片；英文 the computation 承接夜景处理任务，inside 承接单数 The main chip。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "前半句回答，后半句行动；没有客套铺垫、冗余动名词或同义反复。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "按‘概括回答→进入查看’排列，答问和行动顺序正确。"
+        }
+      },
+      "adjacent_flow": {
+        "zh_passed": true,
+        "zh_evidence": "中文形成‘进入芯片→看到薄硅片’的连续空间关系。",
+        "en_passed": true,
+        "en_evidence": "英文形成‘The main chip→Let's go inside→This thin piece of silicon’的连续空间关系，不再有复数 chips 到单数硅片的缺口。"
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "does the computation 不再把 photo 或 brighten 当作 compute it 的含混宾语；回答直接，行动句自然。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "中文‘靠芯片计算’对应英文主芯片执行计算，‘进去看看’对应 Let's go inside；主芯片与后续主处理器场景一致。"
+      },
+      "verdict": "passed"
+    },
+    {
+      "line": "l10",
+      "speaker": "林",
+      "zh": "这片薄硅片上有很多晶体管，金属线把它们彼此连起来，也接到芯片外面。先别管有多少个，我们就挑一个来看。",
+      "en": "This thin piece of silicon holds many transistors. Metal lines connect them to one another and to the outside of the chip. Let's forget the count for now and just pick one.",
+      "natural_opening_first": "这片硅上有很多晶体管，金属线把它们连起来，也连到芯片外面。先别管总数，我们挑一个看。",
+      "intent": {
+        "passed": true,
+        "evidence": "进入主芯片后交代薄硅片、晶体管和互连，再收束到一个晶体管，目标明确。"
+      },
+      "spoken_naturalness": {
+        "passed": true,
+        "evidence": "This thin piece of silicon 自然给出进入主芯片后看到的具体结构，与中文‘这片薄硅片’对应。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "硅片、晶体管、金属线、连接和挑选都按字面使用，无活比喻或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "无对仗、排比、押韵、字数对齐或装饰性反复。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "无生僻字、文言、未展开缩写或长嵌套；晶体管是当前直接观察对象。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "‘它们’回指晶体管；英文 This thin piece of silicon 和 the chip 均有 l02 的单数 main chip 作为上游锚点。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "整体结构、内外互连和收束范围均承载信息，无客套或句内同义反复。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "按‘整体结构→暂时忽略数量→挑选一个’排列，主次顺序清楚。"
+        }
+      },
+      "adjacent_flow": {
+        "zh_passed": true,
+        "zh_evidence": "中文‘进去看看→这片薄硅片→挑一个晶体管’顺序连续。",
+        "en_passed": true,
+        "en_evidence": "英文 main chip→inside→This thin piece of silicon 的单数对象一致，本句无需修改。"
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "本句自身自然明确，现已能与修正后的英文 l02 直接衔接。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "中英均交代薄硅片上的晶体管及内外互连，再决定挑一个观察。"
+      },
+      "verdict": "passed"
+    }
+  ],
+  "opening_rhythm": {
+    "zh": {
+      "verdict": "passed",
+      "evidence": "中文继续保留‘问题→概括回答→进入查看’，无新增变化。"
+    },
+    "en": {
+      "verdict": "passed",
+      "evidence": "How does Night mode brighten a photo?→The main chip does the computation.→Let's go inside. 问答直接，宾语和进入对象清楚。"
+    },
+    "duration_qualification": "只确认文本极短和顺序合理；未真实听审，不能据此验证实际十秒、语速或停顿。"
+  },
+  "resolved_blockers": [
+    {
+      "id": "B01",
+      "status": "resolved",
+      "blocker_remaining": false,
+      "lines": [
+        "l02",
+        "l10"
+      ],
+      "languages": [
+        "en"
+      ],
+      "evidence": [
+        "compute it 已替换为 does the computation，计算对象不再依赖含混代词。",
+        "复数 The phone's chips 已替换为单数 The main chip。",
+        "Let's go inside 现在明确进入主芯片。",
+        "l10 This thin piece of silicon 与主芯片的单数空间承接一致。"
+      ],
+      "minimum_fix": null
+    }
+  ],
+  "blockers": [],
+  "remaining_blockers": [],
+  "scope": {
+    "detailed_reviewed_lines": [
+      "l02",
+      "l10"
+    ],
+    "script_modified": false,
+    "first_report_preserved": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision222/spoken.final.json"
+  },
+  "audio_review": {
+    "performed": false,
+    "statement": "未真实听审",
+    "not_reviewed": [
+      "真实配音及旧配音",
+      "音色与发音",
+      "实际语速、停顿与开场秒数",
+      "口型与音画同步",
+      "整集音频试听"
+    ]
+  },
+  "qualification": "passed 表示当前双稿 SHA 下英文 B01 定点复核无剩余 blocker：compute 对象清楚，单数 main chip 与 l10 承接一致，中英文极短开场文字均通过。未真实听审，不代表实际十秒、配音自然度、发音、口型或用户试听通过。"
+}

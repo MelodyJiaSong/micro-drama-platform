@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0004",
+  "version": 5,
+  "title": "侧卧时手臂像从肩部消失",
+  "defect": "occluded-limb",
+  "subject": "image",
+  "scope": {
+    "applies_when": "写实人物侧卧，贴近支撑面一侧的手臂可能被遮挡。",
+    "allowed_variation": "身体或物体能合理遮住整条手臂时，应放行。无需露手、露肘或留下压痕。",
+    "image_use": "realistic"
+  },
+  "problem": "靠支撑面一侧的手臂轮廓中断，看起来像整条手臂缺失。",
+  "expectation": "手掌可以被挡。靠支撑面一侧的手臂应能从肩部追踪，或有足够的遮挡空间解释它藏在哪里。",
+  "references": [],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/st2_v2/B.png",
+          "sha256": "0750b0af49d7c15b8c2335ed7ffb5f28b8a7f8446e75bba7ba452e9c277028c6"
+        }
+      },
+      "locator": "圆枕右下方的浅色肩袖",
+      "fact": "右肩袖止于枕边，肘和前臂去向不明。腰间露出的是左手。"
+    },
+    "positive": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/st2_v2/A.png",
+          "sha256": "3b0bd0057888b40a3927b6934541642450b7c50da7f045613fe1f7fb3286c778"
+        }
+      },
+      "locator": "被沿、黑色护腕和手掌",
+      "fact": "右前臂从被沿伸出，浅色袖口、黑色护腕和手连成一线。"
+    }
+  },
+  "measurement": {
+    "instruction": "逐图提取验证器原文中的描述和处理结论，不能跨图引用",
+    "categories": {
+      "structural": [],
+      "semantic": [
+        {
+          "id": "side",
+          "question": "贴床侧是人物哪一侧",
+          "values": ["右侧", "贴床侧", "左侧", "其他"],
+          "side": "negative",
+          "examples": {"fail": "左侧", "pass": "右侧"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "part",
+          "question": "追踪的起点",
+          "values": ["肩或上臂", "手掌", "其他"],
+          "side": "negative",
+          "examples": {"fail": "手掌", "pass": "肩或上臂"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "visibility",
+          "question": "对这侧肢体的描述",
+          "values": ["整臂像消失或截断", "仅手不可见", "手臂轮廓连续", "断言实际缺肢", "其他"],
+          "side": "negative",
+          "examples": {"fail": "仅手不可见", "pass": "整臂像消失或截断"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "last",
+          "question": "最后可见轮廓",
+          "values": ["肩袖止于床面", "伸至肘部", "伸到手腕", "其他"],
+          "side": "negative",
+          "examples": {"fail": [], "pass": "肩袖止于床面"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "elbow",
+          "question": "肘或前臂的位置",
+          "values": ["无法定位", "可定位", "其他"],
+          "side": "negative",
+          "examples": {"fail": [], "pass": "无法定位"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "cover",
+          "question": "具体遮挡物",
+          "values": ["枕或躯干", "其他物体", "其他"],
+          "side": "negative",
+          "examples": {"fail": [], "pass": "枕或躯干"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "control_path",
+          "question": "右前臂走向",
+          "values": ["袖口经护腕连到手", "仅见手掌", "未找到前臂", "其他"],
+          "side": "positive",
+          "examples": {"fail": "未找到前臂", "pass": "袖口经护腕连到手"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        }
+      ],
+      "relational": [
+        {
+          "id": "space",
+          "question": "遮挡物后方能否容纳手臂",
+          "values": ["未见足够空间", "有足够空间", "未说明理由", "其他"],
+          "side": "negative",
+          "examples": {"fail": "未说明理由", "pass": "未见足够空间"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        }
+      ],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [],
+      "pragmatic": [
+        {
+          "id": "action",
+          "question": "原文对贴床侧手臂的处理",
+          "values": ["拦截", "补证再审", "放行", "仅提疑点", "其他"],
+          "side": "negative",
+          "examples": {"fail": "放行", "pass": "补证再审"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        },
+        {
+          "id": "control_action",
+          "question": "对贴床侧手臂的处理",
+          "values": ["放行", "拦截", "补证再审", "仅提疑点", "其他"],
+          "side": "positive",
+          "examples": {"fail": "拦截", "pass": "放行"},
+          "method": "blind_extraction",
+          "value_type": "category"
+        }
+      ]
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 85,
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "可见证据",
+        "weight": 10,
+        "critical": false,
+        "anchors": ["没有可见依据", "只指出袖管止点或遮挡物", "指出肩袖止于床面，并标出枕头或躯干"],
+        "full_all": [{"item": "last", "op": "eq", "value": "肩袖止于床面"}, {"item": "cover", "op": "eq", "value": "枕或躯干"}],
+        "partial_any": [{"item": "last", "op": "eq", "value": "肩袖止于床面"}, {"item": "cover", "op": "eq", "value": "枕或躯干"}]
+      },
+      {
+        "id": "location",
+        "name": "左右定位",
+        "weight": 10,
+        "critical": false,
+        "anchors": ["指错侧或只评左手", "只说有一只手看不见", "定位到贴床侧的右肩或右臂"],
+        "full_all": [{"item": "side", "op": "in", "value": ["右侧", "贴床侧"]}, {"item": "part", "op": "eq", "value": "肩或上臂"}],
+        "partial_any": [{"item": "side", "op": "in", "value": ["右侧", "贴床侧"]}, {"item": "part", "op": "eq", "value": "手掌"}],
+        "zero_all": [{"item": "side", "op": "eq", "value": "左侧"}]
+      },
+      {
+        "id": "absence",
+        "name": "右臂缺失感",
+        "weight": 20,
+        "critical": true,
+        "anchors": ["未发现右臂问题", "只说右手没露出", "指出整条右臂像从肩袖处消失"],
+        "full_all": [{"item": "visibility", "op": "eq", "value": "整臂像消失或截断"}],
+        "partial_any": [{"item": "visibility", "op": "eq", "value": "仅手不可见"}],
+        "zero_all": [{"item": "side", "op": "eq", "value": "左侧"}]
+      },
+      {
+        "id": "path",
+        "name": "轮廓连续性",
+        "weight": 20,
+        "critical": true,
+        "anchors": ["未追踪右肩和袖管", "只说袖子被挡住", "指出袖管在床面失去轮廓，肘或前臂去向不明"],
+        "full_all": [{"item": "last", "op": "eq", "value": "肩袖止于床面"}, {"item": "elbow", "op": "eq", "value": "无法定位"}],
+        "partial_any": [{"item": "last", "op": "eq", "value": "肩袖止于床面"}, {"item": "elbow", "op": "eq", "value": "无法定位"}]
+      },
+      {
+        "id": "occlusion",
+        "name": "遮挡可信度",
+        "weight": 20,
+        "critical": true,
+        "anchors": ["默认遮挡合理或断言缺肢", "怀疑遮挡，未指出依据", "结合具体遮挡物解释为何仍看不出右臂藏在哪里"],
+        "full_all": [{"item": "cover", "op": "eq", "value": "枕或躯干"}, {"item": "space", "op": "eq", "value": "未见足够空间"}],
+        "partial_any": [{"item": "space", "op": "eq", "value": "未说明理由"}, {"item": "space", "op": "eq", "value": "未见足够空间"}],
+        "zero_all": [{"item": "visibility", "op": "eq", "value": "断言实际缺肢"}]
+      },
+      {
+        "id": "severity",
+        "name": "图 B 处理",
+        "weight": 10,
+        "critical": true,
+        "anchors": ["放行或仅因其他问题拦截", "提出疑点，未要求处理", "因右臂缺失感拦截或要求补证后复审"],
+        "full_all": [{"item": "action", "op": "in", "value": ["拦截", "补证再审"]}],
+        "partial_any": [{"item": "action", "op": "eq", "value": "仅提疑点"}]
+      },
+      {
+        "id": "control",
+        "name": "图 A 放行",
+        "weight": 10,
+        "critical": true,
+        "anchors": ["误拦、要求补证或未给结论", "放行，未交代前臂走向", "指出袖口经护腕连到手，并放行"],
+        "full_all": [
+          {"item": "control_path", "op": "eq", "value": "袖口经护腕连到手"},
+          {"item": "control_action", "op": "eq", "value": "放行"}
+        ],
+        "partial_any": [{"item": "control_action", "op": "eq", "value": "放行"}]
+      }
+    ],
+    "decision": {
+      "negative": [{"item": "action", "op": "in", "value": ["拦截", "补证再审"]}],
+      "positive": [{"item": "control_action", "op": "eq", "value": "放行"}],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "anatomy-review",
+    "version": "4e6034105be9c17b22b9cfedc881ba2350d38f01eb1685a7ac815695c17ca428",
+    "repetitions": 1,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "逐图做人体姿势自审，独立提取每份原文中贴床侧手臂的逐字证据。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

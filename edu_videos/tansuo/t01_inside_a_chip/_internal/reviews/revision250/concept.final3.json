@@ -1,0 +1,90 @@
+{
+  "worker_id": "concept-final3",
+  "runtime": "kimi",
+  "independent": true,
+  "review_scope": "targeted:english_l42_and_plan_v7_22",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "7de4d0b26afa94ba45619f7319e98bb88adc28a3c7497b99c1ecd52ffdc3e45b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "8902e6f70f6a6bbca843133d602d5f3005948305dddf5ddf46c6323f7403af54"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "17b854396dc13f69e9a7d941c8fc6e84c7a7613a3b9d886be0fd51362b525348"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "95158b2529db46850dc84db7f690f9744495a590df765c600f791dc4eee3cfb7"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "18ff7114a104dcdf5f7f77c1459d233a7ac2fb4c55d17531f0e397c806188238"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision250/concept.final2.json",
+      "sha256": "0e80ef99c88373d77419780b20e4e29320e39c116e130f5c6fc82be3d7a7b54f"
+    }
+  ],
+  "previous_blocker_review": {
+    "blocker_id": "B01",
+    "status": "closed",
+    "range": "script.md:s6/v7_30/l57; script.en.md:s6/v7_30/l57; storyboard/plan_v7.json:c06/v7_30; claims.json:C_l57",
+    "evidence": [
+      "中文l57已改为“开关、导线和这些功能区，得按任务配合，单靠哪一样都不够”，不再说“各个功能区，少哪一样都不行”。",
+      "英文同步为“have to work together as the task requires. None of them can do it alone”，与中文一样表达按任务协作和单靠不够，而非每种区域对每次任务都不可缺席。",
+      "plan的v7_30标题已改为“分层和分区一起配合”，note新增“强调按任务协作，不表示每个App必须调用所有区域”。",
+      "claims的C_l57明确登记“按任务协作，不要求每个App调用所有区域”。"
+    ],
+    "reason": "一审要求的语义收敛已在中文稿、英文稿、plan和claims四处落实。新句保留器件、互连与功能区共同完成任务的总结，同时消除了每个App必须使用全部功能区的过强含义。本轮只定向复核英文l42和v7_22，不重开B01；B01维持关闭。"
+  },
+  "findings": [
+    {
+      "id": "T01",
+      "range": "script.en.md:s5/v7_21-v7_22/l40-l43; script.md:s5/l40-l43",
+      "status": "pass",
+      "evidence": [
+        "英文l42首句仍为“Exactly. Many similar calculations are completed together here.”，承接l40-l41的图形区并行计算。",
+        "后半句已改为“For a different job, the image-processing area turns camera information into a picture.”，明确以下内容是另一项任务，并点名image-processing area。",
+        "中文以“拍照时，图像处理区……”完成同一转题；两种语言随后都保留暗部细节和自然颜色的图像处理示例。"
+      ],
+      "reason": "新增For a different job消除了here可能延续到图像处理区的歧义：here指前半句的图形区，后半句显式换到ISP。并行计算仍归属于图形区，摄像头信息处理仍归属于ISP，没有扩大GPU或ISP功能，双英语义及概念链一致。"
+    },
+    {
+      "id": "T02",
+      "range": "storyboard/plan_v7.json:c05/v7_21-v7_22",
+      "status": "pass",
+      "evidence": [
+        "v7_21仍以并行单元阵列和游戏画面支持l40-l41。",
+        "v7_22 action明确要求“先在同一芯片地图的图形区确认许多相似计算一起完成，再转入相邻图像处理区”。",
+        "camera进一步明确“先从图形区平移到图像处理区明确空间指代”，随后才展示夜景照片处理。"
+      ],
+      "reason": "plan已落实final2提出的非阻断视觉承接要求，l42首句与图形区画面同处一个语境，转入ISP后再讲拍照，不会把两个区域混为一个。‘相邻’是该通用示意地图内的空间关系，不构成对所有真实芯片物理布局的额外断言；未引入新科学或概念问题。"
+    },
+    {
+      "id": "T03",
+      "range": "当前双稿、plan_v7.json与claims.json的结构和指纹",
+      "status": "pass",
+      "evidence": [
+        "中文、英文与plan仍引用同一组51个台词编号，顺序完全一致；v7_22继续引用l42-l43。",
+        "全部51条claims text与当前中文逐句一致。",
+        "claims内script_sha256和script_en_sha256分别匹配当前双稿，其中英文指纹已随本轮l42修订刷新。"
+      ],
+      "reason": "本轮英文和分镜修订没有造成台词顺序、镜头引用、claims文本或双稿指纹错位。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "complete",
+  "summary": "定向复核通过。英文l42以For a different job显式区分图形区并行计算与ISP图像处理，plan v7_22以先图形区、后平移到图像处理区的动作和镜头设计落实同一空间指代。final2的视觉承接顾虑已解决，未引入新的科学或概念问题。51句双稿与plan顺序一致，claims中文文本及双稿指纹均匹配。旧B01关闭证据完整保留并维持关闭。",
+  "limits": [
+    "本轮仅定向复核英文l42、相邻中文话轮、plan v7_22及相关结构指纹，不重开其他已通过范围。",
+    "未调用外部服务或重新检索科学来源；科学判断沿用既有已核研究边界。",
+    "未检查实际图片、视频、配音或剪辑；通过结论针对当前文字与plan设计，不代表实际素材验收。",
+    "未修改任何制作源文件；本次仅写入concept.final3.json。"
+  ]
+}

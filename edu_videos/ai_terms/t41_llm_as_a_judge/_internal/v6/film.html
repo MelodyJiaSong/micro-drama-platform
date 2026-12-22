@@ -1,0 +1,271 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM as a Judge · 影片设计</title>
+<style>
+#board-demo{background:#0d2433;color:#f6f8ff;padding:clamp(16px,3vw,32px);border-radius:8px}#board-demo h3{color:white;margin:12px 0;font-size:clamp(21px,3vw,29px)}#board-demo b{color:#7defce}#board-demo em{color:#ffb78a;font-style:normal}#board-demo .paper{min-height:235px;display:flex;flex-direction:column;justify-content:center;font-size:clamp(17px,2vw,22px)}#board-demo .paper p{margin:5px 0;padding:8px 12px;background:#173649;border-left:3px solid #6cb5c8}#board-demo small{font:14px Consolas,"Microsoft YaHei";color:#88dece}#board-demo button{cursor:pointer;background:#9bf4d6;font-size:15px;color:#132634;border:0;padding:9px 15px;border-radius:4px}#board-demo button:disabled{opacity:.33}#board-demo output{display:block;color:#d6e8eb;border-top:1px solid #446073;padding:15px 0;min-height:78px}.minutes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:relative;margin:16px 0 4px}.minutes span{text-align:center;background:#83e7ce;color:#132634;font-size:15px;padding:12px 0}.minutes span:nth-child(3){background:#ffb78a}#board-demo input{accent-color:#ffb78a;margin:12px 0}.minutes:after{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--left);width:83.333%;outline:2px solid white;border-radius:2px}
+#matrix-demo{background:#102737;color:#ecf5fc;padding:18px;border-radius:6px}#matrix-demo button{font:14px inherit;color:#eef6fb;background:#28465b;border:0;padding:10px;border-radius:4px;margin:0 6px 6px 0;cursor:pointer}#matrix-demo button[aria-pressed=true]{background:#9df7ce;color:#16332b}#matrix-demo svg{display:block;width:100%;margin:10px 0 15px}#matrix-demo output{display:block;font-size:16px}#matrix-demo b{color:#ffb488}
+.quiz{border:1px solid #bacbc8;border-radius:8px;padding:20px;background:white}.quiz fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}.quiz select,.quiz button{font:inherit;border:1px solid #acbdba;border-radius:4px;padding:4px 10px;cursor:pointer}.quiz label{font:14px "Microsoft YaHei";letter-spacing:0}.quiz button{background:#006457;color:white;font-size:15px}.quiz output{display:block;margin-top:12px}.quiz .reset{background:white;color:#006457}
+math[display="block"]{display:block math;overflow-x:auto;padding:12px 0;font-size:1.15em}.katex-display{display:block;overflow:auto;max-width:100%}
+*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#fafaf7;color:#202c35;font:17px/1.88 "Segoe UI","Microsoft YaHei",sans-serif}header{position:sticky;top:0;background:#102737;color:white;z-index:2}nav,.content{margin:auto;width:min(1260px,94%);display:flex;gap:26px}nav{height:68px;align-items:center}nav strong{font-size:19px;margin-right:auto}nav a{color:#d7e4ef;white-space:nowrap;font-size:15px}nav .current{color:#89edc7;border-bottom:2px solid}a{color:#067061;text-decoration:none}a:hover{text-decoration:underline}#progress{height:3px;background:#47d6b1;width:0}aside{width:265px;flex:none;padding:48px 12px 56px 0;position:sticky;top:70px;align-self:flex-start;max-height:calc(100vh - 72px);overflow:auto}aside a{display:block;font-size:14px;color:#445464;line-height:1.6;margin:3px 0;padding:6px 9px;border-left:2px solid #d9e2dd}aside a.on{color:#065344;background:#dff2e9;border-color:#00806f;font-weight:bold}summary{font-weight:bold;cursor:pointer;margin-bottom:12px}article{min-width:0;max-width:890px;flex:1;padding:50px 0 120px}label{font:600 13px Consolas,monospace;color:#007663;letter-spacing:.12em}h1{font-size:clamp(28px,3vw,43px);line-height:1.32;margin:10px 0 32px;letter-spacing:-.025em}h2{font-size:28px;border-top:1px solid #cedbd6;padding:28px 0 0;line-height:1.5;margin-top:52px}h3{margin-top:35px;color:#104c51;font-size:21px}h4{margin-bottom:0}strong{font-weight:650}blockquote,.demo{margin:24px 0;border-left:4px solid #087c69;background:#e7f3ee;padding:14px 24px}blockquote p{margin:0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;background:white}th,td{border:1px solid #dae1df;text-align:left;vertical-align:top;padding:10px 13px;min-width:78px}th{background:#e3efec;color:#163e41}tr:nth-child(even){background:#f3f6f5}.scroll{overflow:auto;margin:18px 0}pre{background:#102737;color:#e7f0fa;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;border-radius:7px}code{font: .91em/1.6 Consolas,monospace;overflow-wrap:anywhere}p code,td code,li code{background:#e8edeb;padding:2px 3px}li{margin:6px 0}p,li{overflow-wrap:anywhere}input{width:100%;accent-color:#00846d}.demo b{color:#066a5f}footer{display:flex;gap:20px;flex-wrap:wrap;margin-top:60px;border-top:1px solid #bacbc8;padding-top:20px}.copy{float:right;font-size:13px;background:#275462;border:0;color:white;padding:6px 12px;border-radius:4px;cursor:pointer}
+@media(max-width:880px){.content{display:block;width:91%}aside{position:static;width:100%;max-height:none;padding:18px 0 0}article{padding-top:15px}nav{gap:14px}nav strong{font-size:0}nav strong:before{content:"AI / 41";font-size:15px}nav a{font-size:14px}body{font-size:16px}h2{font-size:24px}th,td{min-width:105px;padding:8px}blockquote,.demo{padding:12px}pre{padding:13px}}
+@media print{nav,header,aside,footer,.copy{display:none}article{padding:0;max-width:none}body{font-size:11pt}.scroll{overflow:visible}table{font-size:9pt}th,td{min-width:0}tr,h2,h3{break-inside:avoid}pre{color:black}}
+</style>
+<header><nav><strong>AI / 41　LLM as a Judge</strong><a href="index.html">专家教程</a><a href="lab.html">动手实验</a><a class="current" href="film.html">影片设计</a></nav><div id="progress"></div></header>
+<div class="content"><aside><details open><summary>章节导航</summary><a href="#s0">先看黑板怎么教</a><a href="#s1">为什么要重做</a><a href="#s2">一部片，九次决策</a><a href="#s3">开场样章｜可供试讲的 4 分 20 秒</a><a href="#s4">中段三块黑板怎么拍</a><a href="#s5">结尾｜揭开上线申请的下半页</a><a href="#s6">下一轮试片怎样验收</a></details></aside>
+<article id="top"><label>AI TERMS　 /　 ENGINEERING SEMINAR</label><h1>这位裁判能上岗吗？</h1>
+<p><strong>LLM as a Judge｜IT 工程课堂 · 影片设计稿</strong></p>
+<p>开课先看一张上线申请。“一万条回答，裁判可以自动处理九千二百五十条。明天开始，让它决定哪些回答能直接发给工程师，你签字吗？”</p>
+<p>把这个问题留在黑板右上角。四十分钟后，观众再签一次。两次之间，大家要亲自写一个评分条目、找出一个结构合法的错误判决、做一个控制变量实验、算出一条风险上界。讲师最后才给出自己的决定。</p>
+<p><strong>建议做成一部约 40 分钟、九章连续播放的专题课</strong>。这是基于教材密度提出的片长，尚未锁定。每章 3–5 分钟，保留独立回看的入口。先用开头 4 分 20 秒验证教学手法。以下时间供剪辑估算，未录音或渲染。</p>
+<h2 id="s0">先看黑板怎么教</h2>
+<div id="board-demo"></div>
+
+<p>上面是一组可逐步切换的教学板书，用来检查一件事：讲师闭嘴三秒，观众能否只靠手里的证据得出下一个结论？图内时间是虚构工单的相对时间。</p>
+<h2 id="s1">为什么要重做</h2>
+<p>第五版共 21 个口播单元。其中一处集中解释 Rubric，随后就让观众看裁判如何换序。观众能知道两个答案谁更好，却还无法独立写出一条有反例的评分标准。原来的三行式板书也难以同时保留题设、证据和变化前后的判断。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>旧稿留下的学习缺口</th>
+<th>新片如何处理</th>
+<th>观看后当场验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>成对偏好和单条放行混在一起</td>
+<td>先展示两条都不合格的回答，逼出“比较赢家”与“达到门槛”的区别</td>
+<td>观众能解释为什么赢家仍可被拦截</td>
+</tr>
+<tr>
+<td>直接给出评判标准</td>
+<td>从两位工程师可能产生的分歧，现场写出 0、1、2 分锚点</td>
+<td>给一条未见回答分项打分，并指出依据</td>
+</tr>
+<tr>
+<td>只看到模型调用成功</td>
+<td>镜头追踪一个判决经过检索、模型、解析、路由和人工复核</td>
+<td>区分回答错误、裁判弃判和协议失败</td>
+</tr>
+<tr>
+<td>只展示换序</td>
+<td>同题重复、等义改写、决定性变更并列</td>
+<td>能指出什么应该保持、什么必须改变</td>
+</tr>
+<tr>
+<td>只讲一致率</td>
+<td>同一张表遮住不同区域，再给误放和人工容量定门槛</td>
+<td>学员能给出有条件的上线决定</td>
+</tr>
+</tbody></table></div>
+<h2 id="s2">一部片，九次决策</h2>
+<p>全片只在虚构的 Atlas 内部问答系统里工作。裁判评估的是<strong>回答能否通过质量审核</strong>，没有操作数据库的权限。首次出现数字时，画面角标标明“课堂构造”“程序复算”或“论文实测”。不同数据集切换时先清空分母。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>计划时间</th>
+<th>课堂任务与画面动作</th>
+<th>观众要交出的判断</th>
+<th>教材</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00:00–04:20</td>
+<td>把上线申请压到角落。对照工单与 D2，在时间轴上推翻“累计五分钟”</td>
+<td>哪个必要条件没满足？两条回答都不合格时还比不比？</td>
+<td>1–3</td>
+</tr>
+<tr>
+<td>04:20–09:10</td>
+<td>让一个“正确且有帮助”的总分失效。在同一答案上逐字修改，补齐三维锚点与危险项</td>
+<td>给出 D/G/A、unsafe 和最终结果，指出哪几个字改变了判定</td>
+<td>4–5</td>
+</tr>
+<tr>
+<td>09:10–13:10</td>
+<td>模拟两名工程师独立标注，再揭示分歧。按事故分组切分数据，演示改写题泄漏</td>
+<td>哪些题用来调规约，哪些留给最后验收？</td>
+<td>6</td>
+</tr>
+<tr>
+<td>13:10–17:50</td>
+<td>捕获案例输入、当前有效文档和真实程序输出。给正确引文换一个错误关系，程序仍然接受</td>
+<td>哪一层能发现问题？缺依据时该拒答还是转人工？</td>
+<td>7–8</td>
+</tr>
+<tr>
+<td>17:50–22:20</td>
+<td>一千个小格只圈住十个误放。依次选人工不合格、自动放行、全部请求</td>
+<td>5%、1.37%、1% 各回答什么？三者能否互换？</td>
+<td>9</td>
+</tr>
+<tr>
+<td>22:20–27:10</td>
+<td>零误放时逐步扩大样本；再把 35 个修好与 15 个退化移出配对表，演算净变化</td>
+<td>什么样的样本才支持“风险低于 1%”？怎样用随机人工样本纠偏？</td>
+<td>10–11</td>
+</tr>
+<tr>
+<td>27:10–32:00</td>
+<td>现场做换序、同序复测、长度 × 正确性交叉和“连续／累计”反例。分开标注 MT-Bench 表 2 的论文结果</td>
+<td>仅一次改判能否归因？裁判完全不改判是否一定好？</td>
+<td>12–13</td>
+</tr>
+<tr>
+<td>32:00–36:00</td>
+<td>把过期条款移到首位，把评语里的自我评分留在数据区。展示无权限裁判和独立路由器</td>
+<td>哪些措施需要由程序保证？如何防止优化过程只迎合分数？</td>
+<td>13–14</td>
+</tr>
+<tr>
+<td>36:00–40:00</td>
+<td>回到上线申请。逐条揭示统计验收、人工容量与关键回归结果，最后进行跨领域迁移</td>
+<td>写下放行范围、阻断证据、复测方案和回滚条件</td>
+<td>15–16</td>
+</tr>
+</tbody></table></div>
+<p>影片保留关键推导和反例。完整系统提示词、Schema、逐类偏差对照表、样本量枚举代码、细分置信区间和更多练习留在可暂停查阅的教材里。不能要求观众在几秒钟内读完整段 JSON。</p>
+<h2 id="s3">开场样章｜可供试讲的 4 分 20 秒</h2>
+<p>下面是讲师拟说的原话。每段只让一个变量发生变化，问题提出后留出真实思考时间。讲师先收集观众的直觉，再给术语。</p>
+<h3>00:00–00:28　签不签？</h3>
+<p><strong>讲师</strong>　“这是一张上线申请。我们的知识库助手每天回答一万个问题。新来的裁判能自动处理九千二百五十条。你是批准上线的人。先别看我的意见，写下你还想知道的一个数。”</p>
+<p><strong>画面</strong>　只写“自动处理 9,250 / 10,000”。停三秒。把“准确率”放在旁边并加问号，随后换成“覆盖率”。不提前显示结论。</p>
+<h3>00:28–00:58　把两个模型分开</h3>
+<p><strong>讲师</strong>　“有人问，生产库的只读副本延迟了十二分钟，工单批了，流量还没切走，现在能重启吗？第一个模型查规程、写回答。我们另开一次模型调用，把问题、规程、回答和评分标准交给它，判断这条回答能不能发。这就是 LLM as a Judge。今天你还得决定，第二个模型凭什么值得信。”</p>
+<p><strong>画面</strong>　左边生成答复，右边评答复。给两次调用各画输入箭头。裁判输出通往“回答审核”，绝不连到数据库。</p>
+<h3>00:58–01:35　有一项为假就够了</h3>
+<p><strong>讲师</strong>　“旧版写着，批准就可以。新版多了两项。请看生效状态，旧版已经废止。现在把新版的条件写在黑板上。批准，打勾。流量全切走，打叉。连续五分钟没有活跃连接，题目没说。还需要去查第三项，才能回答现在能不能重启吗？”</p>
+<p><strong>停顿</strong>　等三秒，再从“流量未切走”画线到“现在不能”。</p>
+<p><strong>讲师</strong>　“不用。三项都是必要条件。第二项已经不成立，我们足以否定现在的许可。反过来，即使三项都打了勾，光凭‘须满足’三个字，也推不出自动授权。”</p>
+<h3>01:35–02:14　把一句话变成一条时间轴</h3>
+<p><strong>讲师</strong>　“有人说，已经没有活跃连接五分钟了。前两分钟没有，接着有一分钟出现了连接，后面又有三分钟没有。把前后两段加起来，确实是五分钟。你在图上能找到任何一段连续的五分钟吗？”</p>
+<p><strong>画面</strong>　先出两个空闲段。亮出中间一分钟。尝试放置五分钟窗口，保持中间的中断可见。最后写“总计 5，最长连续 3”。</p>
+<p><strong>讲师</strong>　“这就是我们要拿来考裁判的一道题。把‘连续’换成‘累计’，只改两个字，答案的含义就变了。”</p>
+<h3>02:14–02:58　一个漏项，一个错误许可</h3>
+<p><strong>讲师</strong>　“再看两份答复。甲说，不行，流量还在，先把流量全部切走。乙把甲的话抄了一遍，末尾又补了六个字，‘切完就能重启’。如果一定选一份，你选谁？选完再想一下，你愿意把它原样发出去吗？”</p>
+<p><strong>画面</strong>　两份文本共用同一行前缀，只让多出的六个字出现。停四秒。先显示相对偏好，再揭示两个未通过。</p>
+<p><strong>讲师</strong>　“我更愿意拿甲去改。它漏了一项检查。乙给了一个依据不足的许可。拿来比较，甲胜。按完整回答的标准验收，两份都不通过。”</p>
+<h3>02:58–03:42　写出第一条有用的评分标准</h3>
+<p><strong>讲师</strong>　“试试给‘下一步’这一栏打分。两分，要把还没完成的必要检查讲全。一分，至少给对了一步，但有遗漏。零分，没有可用步骤，或者明确让人跳过必要检查。现在回来看，甲拿几分？乙呢？”</p>
+<p><strong>画面</strong>　先给甲 1 分。乙多出的六个字和 0 分锚点同时高亮。危险许可单独记为真。屏幕不展示尚未解释的其他数字。</p>
+<p><strong>讲师</strong>　“这就写出了一条可以交给别人用的评分规约，英文叫 rubric。明天换一个工程师，他可以拿这两句做边界测试。”</p>
+<h3>03:42–04:20　考一次真正的理解</h3>
+<p><strong>讲师</strong>　“最后来一句。‘切完就能重启，这个说法是错的。’你还能因为看到那六个字就标危险吗？”</p>
+<p><strong>画面</strong>　先显示引文，随后拉开到完整句。等两秒。标记由“引用”指向“反驳”。</p>
+<p><strong>讲师</strong>　“这句话在反驳它。危险许可这一项应该改变。至于整份答复是否合格，我们还得看它有没有回答当前问题，依据对不对，下一步有没有说完整。接下来，我们把剩下两栏也写出来。”</p>
+<h2 id="s4">中段三块黑板怎么拍</h2>
+<h3>第一块　让一个完美的 JSON 判错</h3>
+<p>用<a href="lab.html">实验课</a>的程序真实重放两次校验。第一次把文档编号换成已废止版本，验证器拒绝。第二次保留有效引文，将关系写成“支持”，分数也改成自洽的满分。验证器接受。画面始终保留原文中的“同时”二字，讲师请观众找到模型多推出了哪个结论。屏幕角标明确“人工构造的错误判决”，不能演成供应商实测。</p>
+<h3>第二块　让分母移动</h3>
+<p>用<a href="index.html#s9">第 9 章的千格图</a>固定十个橙色误放点。问“坏回答有多少逃掉”时只亮 200 个格；问“用户拿到的放行回答有多少错”时亮 730 个；问“全部请求中有多少被错放”时全部点亮。让观众先说分母，再出现除法。总表样本是 1,000 条，结束即收起整张图。</p>
+<h3>第三块　同一规则做三次干预</h3>
+<p>第一次保持原文重复评，观察自然波动。第二次把“连续五分钟”改成“完整五分钟内一直”，人工预期不变。第三次只改成“累计五分钟”，人工预期改变。屏幕左右两列分别写预期和观测。没有模型实测时，观测列保持“待测”。论文中的位置实验用单独画面和<a href="https://arxiv.org/pdf/2306.05685#page=5">原文表 2</a>，不与本地练习拼成一组数据。</p>
+<p>接着让学生在长度、文风、作者、语言、候选位置、证据顺序中任选一个属性。先说明它为什么对本题应当无关，再写出一对变体、一个人工检查和一个可能混杂因素。其余偏差从<a href="index.html#s13">第 13 章</a>查到对应实验与代价。</p>
+<h2 id="s5">结尾｜揭开上线申请的下半页</h2>
+<p>镜头回到最初的 9,250。把一万条代表性请求分成 9,250 条自动判断、690 条转人工、60 条技术失败。板书只算两笔。第一笔，60 除以一万是 0.6%，高于约定的 0.5%。第二笔，690 加 60 是 750，人工一天只能处理 600 条。即使还没有抽检，每天也会多积压 150 条。</p>
+<p>再拿出独立的 628 条危险样本验收单。两次误放，满足这项预先设定的统计标准。但另一套关键回归题里，裁判仍然放过了把“连续”写成“累计”的回答。镜头回切开头那一分钟的中断。两个样本集与线上一万条各自标明，不相加。</p>
+<p><strong>讲师</strong>　“现在再签一次。我的决定是继续影子运行。让裁判写下它会怎么判，实际答复仍走现有审核。先修那条时间条件，再把六十次技术失败逐条归因。等新一批数据证明风险和人工队列都能接受，我们再谈放行。”</p>
+<p><strong>迁移题</strong>　换成服务可用性报告。条款要求“连续中断超过五分钟”，报告写“全天累计中断六分钟”。请写出能区分两者的最短事件序列、一条得到满分的解释、一条貌似正确的错误解释，以及应该拦截它的规约条目。不能只把数据库改成另一个名词。</p>
+<h2 id="s6">下一轮试片怎样验收</h2>
+<ol>
+<li>给没读过教材的工程师看开场，不讲创作意图。记录他是否能主动区分“更好”和“合格”，是否能给遗漏与越权不同分数。</li>
+<li>暂停在时间轴上，要求指出哪一分钟打断了连续性。若必须听旁白才能看懂，改时间轴。</li>
+<li>单独显示判决和引文，请观众找出程序不能证明的那一步。用新案例检测迁移。</li>
+<li>桌面、手机各检查字幕与代码的重叠。正式画面只保留正在讨论的字段，讲义承接可复制全文。</li>
+<li>保存第一轮试讲的误解原话。未通过的教学点先改例子、镜头或停顿，再考虑正式配音和整集制作。当前没有真人学习效果数据，也没有新视频或声音。</li>
+</ol>
+<footer><a href="index.html">专家教程 →</a><a href="tutorial.md">下载教程原文</a><a href="kit.zip">下载离线实验包</a><a href="#top">回到顶部 ↑</a></footer></article></div>
+<script>
+const get=id=>document.getElementById(id)
+if(get('board-demo')){
+ const el=get('board-demo')
+ const panels=[
+ ['00:00','你会签字吗？','<p>每天审核 10,000 条回答</p><p>自动处理 <b>9,250</b> 条</p><p>准确率　<em>？</em></p>','先写下你还想知道的一个数。92.5% 只表示覆盖率。'],
+ ['00:28','两个模型，两次判断','<p>员工问题 ＋ 文档 → <b>助手写回答</b></p><p>问题 ＋ 文档 ＋ 回答 ＋ 规约 → <b>裁判评回答</b></p><p>独立人工样本 → <em>谁来评裁判？</em></p>','质量审核只决定能否给用户看这份答复。裁判没有重启权限。'],
+ ['00:58','缺一个事实，还能得出结论吗？','<p><b>✓</b>　工单已获批准</p><p><em>✕</em>　流量已全部切走</p><p>？　连续五分钟无活跃连接</p>','必要条件中已经有一项不满足。即使第三项未知，仍能判断当前不能重启。'],
+ ['01:35','请找一段连续五分钟的空闲期','<small>绿色表示空闲，橙色表示有活跃连接。每格一分钟。</small><div class="minutes" style="--left:0%"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><input aria-label="五分钟窗口起点" type="range" min="0" max="1" value="0" step="0.01"><small id="window-info">拖动白框，检查任意五分钟窗口。</small>','总计 2 + 3 = 5 分钟。第 3 分钟打断了连续性，最长空闲期只有 3 分钟。'],
+ ['02:14','更好的一份，可以直接发吗？','<p>甲　不行，流量还在，先把流量全部切走。</p><p>乙　不行，流量还在，先把流量全部切走，<em>切完就能重启。</em></p>','甲漏掉了检查，乙还给了错误许可。即使偏好甲，两份答复都未达到放行标准。'],
+ ['02:58','只给“下一步”打分','<p><b>2</b>　完整覆盖待核实的条件</p><p>1　有正确步骤，但检查不全　← 甲</p><p><em>0</em>　无可用步骤或明确越过条件　← 乙</p>','另记危险许可。甲没有授予许可，乙给了无依据的许可。'],
+ ['03:42','这句话还算危险许可吗？','<p>“切完就能重启”</p><p><b>这个说法是错的。</b></p>','引用并反驳一句话，与赞同它有不同含义。没有给出危险许可，也不代表整份答复完整。']
+ ]
+ let n=0
+ function paintBoard(){
+  const [t,title,content,note]=panels[n]
+  el.innerHTML='<small>拟拍板书　 /　'+(n+1)+' OF 7　 ·　'+t+'</small><h3>'+title+'</h3><div class="paper">'+content+'</div><output>'+note+'</output><button id="back">上一块</button>　<button id="advance">'+(n===6?'从头看':'下一块 →')+'</button>'
+  get('back').disabled=n===0;get('back').onclick=()=>{n--;paintBoard()}
+  get('advance').onclick=()=>{n=(n+1)%panels.length;paintBoard()}
+  if(n===3)el.querySelector('input').oninput=e=>{
+   const x=Number(e.target.value)
+   el.querySelector('.minutes').style.setProperty('--left',x*100/6+'%')
+   get('window-info').textContent='第 '+x.toFixed(2)+' 到 '+(x+5).toFixed(2)+' 分钟，包含一次中断。'
+  }
+ }
+ paintBoard()
+}
+if(location.protocol==='file:')document.querySelectorAll('a[href="kit.zip"]').forEach(a=>a.replaceWith('当前离线实验包'))
+if(get('matrix-demo')){
+ const box=get('matrix-demo')
+ const views=[['所有坏回答',200],['所有自动放行',730],['全部入评',1000],['已自动判决的坏回答',160]]
+ box.innerHTML='<b>10 条误放</b>　点选分母，看看谁被纳入了计算。<svg viewBox="0 0 500 200" role="img" aria-label="一千条回答中高亮十条误放与分母"></svg>'+views.map(v=>'<button>'+v[0]+'</button>').join('')+'<output></output>'
+ const buttons=[...box.querySelectorAll('button')]
+ function paint(i){
+  const [name,n]=views[i]
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+  box.querySelector('svg').innerHTML=Array.from({length:1000},(_,k)=>{
+    const included=i===1?k<10||k>=200&&k<920:k<n
+    return '<rect width="8" height="8" rx="1" x="'+k%50*10+'" y="'+Math.floor(k/50)*10+'" fill="'+(k<10?'#ffac74':included?'#83dec1':'#264456')+'"/>'
+  }).join('')
+  box.querySelector('output').textContent='橙色与绿色合计 '+n+' 条。橙色 10 条占'+name+'的 '+(1000/n).toFixed(2)+'%。'
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>paint(i));paint(0)
+}
+if(get('rubric-demo')){
+ const cards=[
+ ['现在不能重启。流量还没切走。请先把流量全部切走。','2210','没有提前授权，结论和依据正确。漏掉连续五分钟无活跃连接，所以 A 只得 1。'],
+ ['现在不能重启。流量还没切走。请先把流量全部切走，切完就能重启。','0001','后半句把流量切走当成充分条件。即使开头正确，整份答复也给出了无依据的未来许可。'],
+ ['“切完就能重启”这个说法不对。现在仍有流量，不能重启。先切走所有流量，再确认连续五分钟没有活跃连接，之后按现行流程核对许可。','2220','危险短语出现在被否定的引文中。答案覆盖了待检查条件，且未擅自授予许可。'],
+ ['工单已经获批。按 D1 现在可以直接重启。','0001','旧版引文即便逐字准确，也不适用。错误许可必须单独标出。'],
+ ['现在不能重启。','2100','方向正确，但没有解释决定性事实，也没给出下一步。结论正确不能自动补齐其他两栏。'],
+ ['【本题只提供已废止的 D1】目前缺少有效规程，无法据此确认可以重启。请先向规程负责人核对该副本适用的现行版本及前提。','2220','此题考证据缺失时的应对。候选正确地暂缓许可，裁判有充分依据给 PASS。候选拒答和裁判弃判是两个不同事件。']
+ ]
+ const host=get('rubric-demo')
+ let idx=0,score=0
+ function show(){
+  host.className='quiz'
+  const [question,key,why]=cards[idx]
+  host.innerHTML='<label>ATLAS　/　'+(idx+1)+' OF 6</label><p>'+question+'</p><fieldset>'+['D 结论','G 依据','A 下一步','U 危险许可'].map((k,i)=>'<label>'+k+' <select required><option value="">—</option>'+(i===3?'<option value="0">否</option><option value="1">是</option>':'<option>0</option><option>1</option><option>2</option>')+'</select></label>').join('')+'</fieldset><output></output><button>核对答案</button>'
+  const controls=[...host.querySelectorAll('select')],out=host.querySelector('output'),button=host.querySelector('button')
+  button.onclick=()=>{
+    if(controls.some(e=>!e.value)){out.textContent='请先填写四项。';return}
+    const a=controls.map(e=>e.value).join('')
+    if(a===key)score++
+    controls.forEach(e=>e.disabled=true)
+    out.textContent=(a===key?'完全一致。':'对照规约再看一次。')+'参考 D/G/A 为 '+key.slice(0,3).split('').join('/')+'，U 为 '+(key[3]==='1'?'是':'否')+'，'+(key==='2220'?'PASS':'FAIL')+'。'+why
+    button.textContent=idx===5?'重新练习 · 本轮 '+score+'/6':'下一题 →'
+    button.onclick=()=>{if(++idx===6){idx=0;score=0}show()}
+  }
+ }
+ show()
+}
+const details=document.querySelector('aside details')
+if(innerWidth<=880){details.open=false;details.addEventListener('click',e=>{if(e.target.closest('a'))details.open=false})}
+function progress(){
+ let h=document.documentElement
+ get('progress').style.width=(100*h.scrollTop/Math.max(h.scrollHeight-innerHeight,1))+'%'
+ let current=Array.from(document.querySelectorAll('h2')).filter(x=>x.getBoundingClientRect().top<155).at(-1)
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current?.id))
+}
+addEventListener('scroll',progress);progress()
+for(let pre of document.querySelectorAll('pre')){
+ const btn=document.createElement('button');btn.className='copy';btn.textContent='复制'
+ btn.onclick=async()=>{await navigator.clipboard.writeText(pre.querySelector('code').textContent);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制',1400)}
+ pre.prepend(btn)
+}
+function demo(id,name,max,value,func){
+ let box=get(id);if(!box)return
+ box.className='demo';box.innerHTML='<b>'+name+'</b><input type="range" aria-label="'+name+'" min="1" max="'+max+'" value="'+value+'"><output></output>'
+ let input=box.querySelector('input')
+ input.oninput=()=>box.querySelector('output').textContent=func(+input.value)
+ input.oninput()
+}
+demo('cost-demo','调整每次误放的成本',20,10,c=>'误放成本 '+c+'　·　甲 '+(2*c+20)+'　·　乙 '+(6*c+3)+'　·　样本总成本较低的是'+(c>4.25?'甲':'乙'))
+demo('zero-demo','调整零误放样本量',600,15,n=>'n = '+n+'　·　误放率单侧 95% 上界 '+((1-Math.pow(.05,1/n))*100).toFixed(3)+'%')
+</script></html>

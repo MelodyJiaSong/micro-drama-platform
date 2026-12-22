@@ -1,0 +1,133 @@
+{
+  "followup": "066",
+  "status": "dialogue_fixed_previews_ready_for_listening",
+  "request": "主代理代入Kai，另一位独立agent代入Lin，全片逐句检查能否在当前处境顺口说出；修复并加入Codex/Kimi共用流程。",
+  "previous_gap": "前轮只核验已有审查与资产，没有实际按Kai/Lin分角色执行整集说出口审查；教学片路由也没有强制覆盖与版本检查。",
+  "execution": {
+    "kai": "主代理第一人称贯穿全片，39句中英文，依用户明确指定；非独立审稿。",
+    "lin": "独立Codex角色代理lin_role_066，50句中英文，保留初审、合稿复查失败与最终复核。",
+    "runtime_note": "最初尝试Kimi但额度失败，实际由用户授权的独立Codex完成；失败留在.audit，不冒充Kimi通过。后续共享流程按仓库当前主会话运行时约定执行。",
+    "current_evidence": "../../dialogue_review.json",
+    "scope": "逐角色文字代入及衔接检查；不冒充录音朗读、整集听审、科学事实复审或动态成片验收。"
+  },
+  "changes": {
+    "version": "script v2.7 / storyboard V5.3",
+    "zh": {
+      "revised_existing_lines": 54,
+      "added_lines": 2,
+      "total_lines": 89,
+      "planned_shots": 53
+    },
+    "en": {
+      "revised_existing_lines": 54,
+      "added_lines": 2,
+      "total_lines": 89,
+      "planned_shots": 59
+    },
+    "details": "changes.json",
+    "examples": [
+      "l05：从无实际所指的信一半，改为请求亲眼看一个开关。",
+      "l31：承接刚听到的十几层导线，不再把导线又认成开关。",
+      "l39/l92：Kai提出地铁类比，Lin说明像在哪里、哪里不同，不让Kai背专业限定。",
+      "l78/l93：Kai问如此薄且多如何制造，由Lin解释整片制作。",
+      "l55/l56英文：复核发现问句改变后It does指向错误，改为明确回答有电子但未形成通道。",
+      "l85/l88：保持当下震撼和亲眼所见，去掉硬总结与刻意表态。"
+    ]
+  },
+  "shared_prevention": {
+    "source": ".agents/skills/ai-videos-character-sim/SKILL.md",
+    "routing": [
+      "CONVENTIONS.md",
+      "edu_videos/README.md",
+      "edu_videos/_shared/review/roles.json",
+      "edu_videos/_shared/review/line_review.json",
+      ".agents/references/project/review_roster.json"
+    ],
+    "gate": "tools/character_dialogue.py",
+    "enforced_entrypoints": [
+      "tools/audio_preview.py build",
+      "tools/edu_video.py tts",
+      "tools/edu_review.py validate/conclude"
+    ],
+    "blocked_conditions": [
+      "缺角色或句子或语言",
+      "同一审稿人代入多个角色",
+      "修稿后旧报告继续放行",
+      "未授权主代理自审或切换运行时",
+      "配音清单不是已审台词"
+    ],
+    "limit": "机检验证覆盖、身份记录和版本；自然度仍由角色审稿人负责。"
+  },
+  "validation": {
+    "role_gate": "通过；Kai39、Lin50，中英文全部覆盖且绑定当前脚本SHA。",
+    "tests": "tools/tests/test_character_dialogue.py + test_audio_preview.py：9 passed；管理站工作流目录测试13 passed, 1 skipped。",
+    "subtitles": "整集预排：中文最多3行、英文最多4行，未超4行字幕区域。",
+    "audio": "双语本地VoxCPM已重建，逐句核对当前讲稿与配音字幕一致；中文632秒/53镜，英文663秒/59镜，各89句。识别错误率均在原设定阈值内，不替代人工听感判断。",
+    "animatic": "双语新版均通过完整解码、字幕画面抽查与HTTP 206分段播放核对；英文使用Arial避免中文字体把弯引号排宽。旧v2.6样片移至storyboard/_history/v2_6。当前仍为待听审静帧预演，不是动态成片验收。",
+    "audio_versions": {
+      "zh": {
+        "status": "ready_for_listening_review",
+        "shots": 53,
+        "lines": 89,
+        "duration": 632.0,
+        "images": 53,
+        "missing_frames": 0,
+        "max_seconds": 20,
+        "max_cer": 0.125,
+        "atom_reveal_seconds": {
+          "s19-1": 8,
+          "s19-2": 20
+        }
+      },
+      "en": {
+        "status": "ready_for_listening_review",
+        "shots": 59,
+        "lines": 89,
+        "duration": 663.0,
+        "images": 59,
+        "missing_frames": 0,
+        "max_seconds": 21,
+        "max_cer": 0.056,
+        "atom_reveal_seconds": {
+          "s19-1": 5,
+          "s19-2": 21
+        }
+      }
+    },
+    "animatic_versions": {
+      "zh": {
+        "full_decode": "pass",
+        "sampled_caption_frames": [
+          "frame_zh_l05.png",
+          "frame_zh_l73.png"
+        ],
+        "caption_layout": "readable; no overlap with illustration",
+        "sha256": "43e4bff4b4827c1b175f4f4b3c57c6973270237e98b1dc38da90d659cec65e80"
+      },
+      "en": {
+        "http_status": 206,
+        "range_matches_file": true,
+        "full_decode": "pass",
+        "sha256": "e02a6e71cb5dc4c3b4879ab13d062fd55de81bc354ffad0929f9aba1bc4c3672",
+        "sampled_caption_frames": [
+          "frame_en_l05.png",
+          "frame_en_l42.png"
+        ],
+        "caption_layout": "Arial; readable; no overlap with illustration"
+      }
+    },
+    "media_evidence": "media_validation.json",
+    "repository_checks": {
+      "mcp_config": "pass",
+      "shared_skills": 8,
+      "workflow_groups": 11,
+      "workflow_sources": 288,
+      "diff_whitespace": "pass; Git reports normal LF-to-CRLF conversion for animatic.py",
+      "followup": "066 closed by followup.py; check --all passed for this session; five unrelated legacy/session warnings remain and were not modified"
+    }
+  },
+  "remaining": [
+    "用户对新版整集音频的听审",
+    "动态镜头制作和成片质检尚未发生"
+  ]
+}

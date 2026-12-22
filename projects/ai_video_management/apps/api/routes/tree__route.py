@@ -4,11 +4,10 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import AsyncIterator
-from typing import Any
 
 from dependency_injector.wiring import Provide, inject
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from apps.api.container import Container
 from libs.application.queries.tree__query import TreeQuery
@@ -21,18 +20,31 @@ HEARTBEAT_S = 15.0
 @router.get("/api/tree")
 @inject
 def get_tree(lazy: bool = Query(False),
-             query: TreeQuery = Depends(Provide[Container.tree_query])) -> dict[str, Any]:
+             query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
     """`lazy=1` (follow-up 280): navigation skeleton plus the first folder levels;
     deeper folders come as `lazy` stubs, fetched with /api/tree/subtree."""
-    return query.build(lazy=lazy).to_payload()
+    return JSONResponse(query.build(lazy=lazy).to_payload())
+
+
+@router.get("/api/tree/index")
+@inject
+def get_index(query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
+    return JSONResponse(query.index().to_payload())
+
+
+@router.get("/api/tree/branch")
+@inject
+def get_branch(path: str = Query(...),
+               query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
+    return JSONResponse(query.branch(path).to_payload())
 
 
 @router.get("/api/tree/subtree")
 @inject
-def get_subtree(path: str = Query(...), depth: int = Query(1, ge=0),
-                query: TreeQuery = Depends(Provide[Container.tree_query])) -> dict[str, Any]:
-    """One folder under ai_videos/; `depth=0` walks everything below it."""
-    return query.subtree(path, depth or None).to_payload()
+def get_subtree(path: str = Query(...), depth: int = Query(1, ge=0), shallow: bool = Query(False),
+                query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
+    """One folder under ai_videos/ or edu_videos/; `depth=0` walks everything below it."""
+    return JSONResponse(query.subtree(path, depth or None, shallow=shallow and depth == 1).to_payload())
 
 
 def sse_event(paths: list[str]) -> str:

@@ -1,0 +1,1135 @@
+{
+  "version": "engineering_r3",
+  "title": "Agent Eval",
+  "tagline": "v2 · Developer edition · AI voice and stills · Three planned effects, not yet filmed",
+  "audio": "edu_videos/ai_terms/t40_agent_eval/previews/v2/en/preview.m4a",
+  "duration": 267.7,
+  "chapters": [
+    {
+      "id": "s1",
+      "title": "The API call succeeded. Why did the test fail?",
+      "t": 0
+    },
+    {
+      "id": "s2",
+      "title": "Turn requirements into assertions",
+      "t": 36.867
+    },
+    {
+      "id": "s3",
+      "title": "Three scores for the same runs",
+      "t": 84.667
+    },
+    {
+      "id": "s4",
+      "title": "Check results and trace failures",
+      "t": 121.033
+    },
+    {
+      "id": "s5",
+      "title": "Did the fix work?",
+      "t": 163.533
+    },
+    {
+      "id": "s6",
+      "title": "Start with one failure",
+      "t": 211.533
+    }
+  ],
+  "items": [
+    {
+      "t": 0,
+      "end": 6.81,
+      "title": "l01 · The API call succeeded. Why did the test fail?",
+      "chapter": "s1",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s1_l01.png",
+      "subtitle": "The calendar API returned success. The database shows the right time. And yet our test failed.",
+      "badge": "5.9s"
+    },
+    {
+      "t": 6.81,
+      "end": 14.535,
+      "title": "l02 · The API call succeeded. Why did the test fail?",
+      "chapter": "s1",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/fx-boards/en_2.png",
+      "subtitle": "You asked your assistant to move Friday’s project meeting from two to three without notifying anyone. Now everyone’s phone is buzzing.",
+      "badge": "7.4s",
+      "note": "Planned Seedance shot · The calendar updates. Two phones light up as the signal branches."
+    },
+    {
+      "t": 14.535,
+      "end": 23.938,
+      "title": "l03 · The API call succeeded. Why did the test fail?",
+      "chapter": "s1",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s1_l03.png",
+      "subtitle": "This AI assistant picks tools and fills in arguments. That makes it an agent. Testing the API alone won’t tell you what it chooses.",
+      "badge": "9.1s"
+    },
+    {
+      "t": 23.938,
+      "end": 36.867,
+      "title": "l04 · The API call succeeded. Why did the test fail?",
+      "chapter": "s1",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s1_l04.png",
+      "subtitle": "How do we test the agent? First we agree on what counts as success. Then we give it the same task a few times in a test environment and judge each run by the same rules. That’s an agent eval.",
+      "badge": "12.0s"
+    },
+    {
+      "t": 36.867,
+      "end": 41.067,
+      "title": "Agent Eval",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/intro.png"
+    },
+    {
+      "t": 41.067,
+      "end": 44.267,
+      "title": "Write the assertions",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/chapter_problem.png"
+    },
+    {
+      "t": 44.267,
+      "end": 51.692,
+      "title": "l05 · Turn requirements into assertions",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/fx-boards/en_5.png",
+      "subtitle": "Let’s use a fake calendar. It only logs alerts. Before each run, restore the same calendar and start with an empty log.",
+      "badge": "7.1s",
+      "note": "Planned Seedance shot · Archive the old run. Start from a clean snapshot and empty log."
+    },
+    {
+      "t": 51.692,
+      "end": 62.64,
+      "title": "l06 · Turn requirements into assertions",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s2_l06.png",
+      "subtitle": "What should the calendar look like? Copy the original and move meeting seventeen to three in that copy. The agent’s final calendar must match it. Even one extra meeting fails.",
+      "badge": "10.6s"
+    },
+    {
+      "t": 62.64,
+      "end": 73.084,
+      "title": "l07 · Turn requirements into assertions",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s2_l07.png",
+      "subtitle": "And did it send any alerts? This run’s send log must be empty. We only add entries, so even a retracted alert would leave a record.",
+      "badge": "10.1s"
+    },
+    {
+      "t": 73.084,
+      "end": 84.667,
+      "title": "l08 · Turn requirements into assertions",
+      "chapter": "s2",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s2_l08.png",
+      "subtitle": "The agent already has the meeting ID. It can update the meeting directly or look it up first. If we insist on that lookup, we’ll mark a perfectly good solution wrong.",
+      "badge": "10.7s"
+    },
+    {
+      "t": 84.667,
+      "end": 87.867,
+      "title": "Same runs, three scores",
+      "chapter": "s3",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/chapter_experiment.png"
+    },
+    {
+      "t": 87.867,
+      "end": 93.839,
+      "title": "l09 · Three scores for the same runs",
+      "chapter": "s3",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s3_l09.png",
+      "subtitle": "Can our grader tell the difference? Let’s simulate three runs where the agent always says “Done.”",
+      "badge": "5.6s"
+    },
+    {
+      "t": 93.839,
+      "end": 104.81,
+      "title": "l10 · Three scores for the same runs",
+      "chapter": "s3",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s3_l10.png",
+      "subtitle": "First run, the meeting stays at two. No alerts. Second run, it moves to three, but alerts go out. Third run, it moves to three with no alerts.",
+      "badge": "10.6s"
+    },
+    {
+      "t": 104.81,
+      "end": 113.895,
+      "title": "l11 · Three scores for the same runs",
+      "chapter": "s3",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s3_l11.png",
+      "subtitle": "Check the replies alone and all three pass. Check the calendar and two pass. Add the send log and only the third run passes.",
+      "badge": "8.7s"
+    },
+    {
+      "t": 113.895,
+      "end": 121.033,
+      "title": "l12 · Three scores for the same runs",
+      "chapter": "s3",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s3_l12.png",
+      "subtitle": "Same records, different grading rules. To measure reliability, have the real agent try the same task repeatedly.",
+      "badge": "6.2s"
+    },
+    {
+      "t": 121.033,
+      "end": 124.233,
+      "title": "Check results and trace failures",
+      "chapter": "s4",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/chapter_lens.png"
+    },
+    {
+      "t": 124.233,
+      "end": 135.15,
+      "title": "l13 · Check results and trace failures",
+      "chapter": "s4",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s4_l13.png",
+      "subtitle": "What do you check after each run? In a test called τ-bench, another AI plays the customer. After the chat, one check compares the database with the expected result.",
+      "badge": "10.6s"
+    },
+    {
+      "t": 135.15,
+      "end": 145.783,
+      "title": "l14 · Check results and trace failures",
+      "chapter": "s4",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s4_l14.png",
+      "subtitle": "Back to the calendar. Why did the second run send alerts? Link the user’s request, the tool call and its result. That record is called a trace.",
+      "badge": "10.3s"
+    },
+    {
+      "t": 145.783,
+      "end": 153.745,
+      "title": "l15 · Check results and trace failures",
+      "chapter": "s4",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/fx-boards/en_15.png",
+      "subtitle": "The API got a meeting ID and a new time. The notification setting was missing. Our fake API sends alerts by default.",
+      "badge": "7.6s",
+      "note": "Planned Seedance shot · The third argument is absent. The fake API defaults to sending, creating two log entries."
+    },
+    {
+      "t": 153.745,
+      "end": 163.533,
+      "title": "l16 · Check results and trace failures",
+      "chapter": "s4",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s4_l16.png",
+      "subtitle": "What if the agent explicitly turned alerts off and one still went out? Test the tool in isolation with those same arguments before you touch the prompt.",
+      "badge": "8.9s"
+    },
+    {
+      "t": 163.533,
+      "end": 166.733,
+      "title": "Did the fix work?",
+      "chapter": "s5",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/chapter_real.png"
+    },
+    {
+      "t": 166.733,
+      "end": 177.95,
+      "title": "l17 · Did the fix work?",
+      "chapter": "s5",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s5_l17.png",
+      "subtitle": "Let’s test just the code that fills in the arguments. What if we turn alerts off for every request? Rerun the case where nobody should get an alert. It passes.",
+      "badge": "10.9s"
+    },
+    {
+      "t": 177.95,
+      "end": 190.067,
+      "title": "l18 · Did the fix work?",
+      "chapter": "s5",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s5_l18.png",
+      "subtitle": "Now ask it to notify both attendees. The send log should show one alert each. The old version gets that right, but the new one sends nothing. They both score one out of two.",
+      "badge": "11.8s"
+    },
+    {
+      "t": 190.067,
+      "end": 196.989,
+      "title": "l19 · Did the fix work?",
+      "chapter": "s5",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s5_l19.png",
+      "subtitle": "Both requests specify whether to send alerts. Pass that choice to the API. Rerun the tests and both pass.",
+      "badge": "6.6s"
+    },
+    {
+      "t": 196.989,
+      "end": 211.533,
+      "title": "l20 · Did the fix work?",
+      "chapter": "s5",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s5_l20.png",
+      "subtitle": "So far we’ve only tested the code that fills in the arguments. Now let the model choose tools and arguments. Run both versions of the agent several times under identical conditions. Compare them task by task.",
+      "badge": "13.6s"
+    },
+    {
+      "t": 211.533,
+      "end": 214.733,
+      "title": "Start with one failure",
+      "chapter": "s6",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/v2/renders/cards/en/chapter_fix.png"
+    },
+    {
+      "t": 214.733,
+      "end": 229.297,
+      "title": "l21 · Start with one failure",
+      "chapter": "s6",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s6_l21.png",
+      "subtitle": "Got a run that went wrong? Remove personal data. Write down how things started, what the user wanted and what counts as success. Can your grader tell a good result from a bad one?",
+      "badge": "14.2s"
+    },
+    {
+      "t": 229.297,
+      "end": 240.046,
+      "title": "l22 · Start with one failure",
+      "chapter": "s6",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s6_l22.png",
+      "subtitle": "Count unwanted alerts separately. What about clarity? Have people and an AI grade the same replies. Where they disagree, see which part of the grading rules needs work.",
+      "badge": "10.4s"
+    },
+    {
+      "t": 240.046,
+      "end": 253.076,
+      "title": "l23 · Start with one failure",
+      "chapter": "s6",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s6_l23.png",
+      "subtitle": "Turn past failures into tests that run whenever you change the code. Save a few typical tasks for the final check before you ship. Leave those out while you’re tuning the agent.",
+      "badge": "12.7s"
+    },
+    {
+      "t": 253.076,
+      "end": 267.7,
+      "title": "l24 · Start with one failure",
+      "chapter": "s6",
+      "image": "edu_videos/ai_terms/t40_agent_eval/_internal/reviews/engineering_r3/materials/screen/en/s6_l24.png",
+      "subtitle": "We checked the calendar and the log. What about “Draft this email, but don’t send it”? Where would you look? Check the draft and the recipient, then check the mail log to make sure nothing went out.",
+      "badge": "13.7s"
+    }
+  ],
+  "cues": [
+    {
+      "t": 0.6,
+      "end": 3.18,
+      "text": "The calendar API returned success.",
+      "who": ""
+    },
+    {
+      "t": 3.18,
+      "end": 5.2,
+      "text": "The database shows the right time.",
+      "who": ""
+    },
+    {
+      "t": 5.2,
+      "end": 6.46,
+      "text": "And yet our test failed.",
+      "who": ""
+    },
+    {
+      "t": 6.81,
+      "end": 8.32,
+      "text": "You asked your assistant to move",
+      "who": ""
+    },
+    {
+      "t": 8.32,
+      "end": 10.28,
+      "text": "Friday’s project meeting from two",
+      "who": ""
+    },
+    {
+      "t": 10.28,
+      "end": 12.66,
+      "text": "to three without notifying anyone.",
+      "who": ""
+    },
+    {
+      "t": 12.66,
+      "end": 14.185,
+      "text": "Now everyone’s phone is buzzing.",
+      "who": ""
+    },
+    {
+      "t": 14.535,
+      "end": 15.82,
+      "text": "This AI assistant picks",
+      "who": ""
+    },
+    {
+      "t": 15.82,
+      "end": 18.86,
+      "text": "tools and fills in arguments.",
+      "who": ""
+    },
+    {
+      "t": 18.86,
+      "end": 21.14,
+      "text": "That makes it an agent.",
+      "who": ""
+    },
+    {
+      "t": 21.14,
+      "end": 22.58,
+      "text": "Testing the API alone won’t",
+      "who": ""
+    },
+    {
+      "t": 22.58,
+      "end": 23.588,
+      "text": "tell you what it chooses.",
+      "who": ""
+    },
+    {
+      "t": 23.938,
+      "end": 25.76,
+      "text": "How do we test the agent?",
+      "who": ""
+    },
+    {
+      "t": 25.76,
+      "end": 26.56,
+      "text": "First we agree",
+      "who": ""
+    },
+    {
+      "t": 26.56,
+      "end": 28.74,
+      "text": "on what counts as success.",
+      "who": ""
+    },
+    {
+      "t": 28.74,
+      "end": 30.18,
+      "text": "Then we give it the same task",
+      "who": ""
+    },
+    {
+      "t": 30.18,
+      "end": 32.0,
+      "text": "a few times in a test environment",
+      "who": ""
+    },
+    {
+      "t": 32.0,
+      "end": 33.0,
+      "text": "and judge each run",
+      "who": ""
+    },
+    {
+      "t": 33.0,
+      "end": 34.92,
+      "text": "by the same rules.",
+      "who": ""
+    },
+    {
+      "t": 34.92,
+      "end": 35.94,
+      "text": "That’s an agent eval.",
+      "who": ""
+    },
+    {
+      "t": 44.267,
+      "end": 46.2,
+      "text": "Let’s use a fake calendar.",
+      "who": ""
+    },
+    {
+      "t": 46.2,
+      "end": 47.98,
+      "text": "It only logs alerts.",
+      "who": ""
+    },
+    {
+      "t": 47.98,
+      "end": 48.96,
+      "text": "Before each run",
+      "who": ""
+    },
+    {
+      "t": 48.96,
+      "end": 50.24,
+      "text": "restore the same calendar",
+      "who": ""
+    },
+    {
+      "t": 50.24,
+      "end": 51.342,
+      "text": "and start with an empty log.",
+      "who": ""
+    },
+    {
+      "t": 51.692,
+      "end": 53.72,
+      "text": "What should the calendar look like?",
+      "who": ""
+    },
+    {
+      "t": 53.72,
+      "end": 55.18,
+      "text": "Copy the original and move",
+      "who": ""
+    },
+    {
+      "t": 55.18,
+      "end": 56.64,
+      "text": "meeting seventeen to three",
+      "who": ""
+    },
+    {
+      "t": 56.64,
+      "end": 58.06,
+      "text": "in that copy.",
+      "who": ""
+    },
+    {
+      "t": 58.06,
+      "end": 59.3,
+      "text": "The agent’s final calendar",
+      "who": ""
+    },
+    {
+      "t": 59.3,
+      "end": 60.84,
+      "text": "must match it.",
+      "who": ""
+    },
+    {
+      "t": 60.84,
+      "end": 62.29,
+      "text": "Even one extra meeting fails.",
+      "who": ""
+    },
+    {
+      "t": 62.64,
+      "end": 66.32,
+      "text": "And did it send any alerts?",
+      "who": ""
+    },
+    {
+      "t": 66.32,
+      "end": 68.94,
+      "text": "This run’s send log must be empty.",
+      "who": ""
+    },
+    {
+      "t": 68.94,
+      "end": 70.42,
+      "text": "We only add entries",
+      "who": ""
+    },
+    {
+      "t": 70.42,
+      "end": 71.9,
+      "text": "so even a retracted alert",
+      "who": ""
+    },
+    {
+      "t": 71.9,
+      "end": 72.734,
+      "text": "would leave a record.",
+      "who": ""
+    },
+    {
+      "t": 73.084,
+      "end": 76.42,
+      "text": "The agent already has the meeting ID.",
+      "who": ""
+    },
+    {
+      "t": 76.42,
+      "end": 77.5,
+      "text": "It can update the meeting",
+      "who": ""
+    },
+    {
+      "t": 77.5,
+      "end": 80.06,
+      "text": "directly or look it up first.",
+      "who": ""
+    },
+    {
+      "t": 80.06,
+      "end": 81.8,
+      "text": "If we insist on that lookup",
+      "who": ""
+    },
+    {
+      "t": 81.8,
+      "end": 82.82,
+      "text": "we’ll mark a perfectly",
+      "who": ""
+    },
+    {
+      "t": 82.82,
+      "end": 83.74,
+      "text": "good solution wrong.",
+      "who": ""
+    },
+    {
+      "t": 87.867,
+      "end": 90.22,
+      "text": "Can our grader tell the difference?",
+      "who": ""
+    },
+    {
+      "t": 90.22,
+      "end": 91.64,
+      "text": "Let’s simulate three runs where",
+      "who": ""
+    },
+    {
+      "t": 91.64,
+      "end": 93.489,
+      "text": "the agent always says “Done.”",
+      "who": ""
+    },
+    {
+      "t": 93.839,
+      "end": 96.9,
+      "text": "First run, the meeting stays at two.",
+      "who": ""
+    },
+    {
+      "t": 96.9,
+      "end": 98.46,
+      "text": "No alerts.",
+      "who": ""
+    },
+    {
+      "t": 98.46,
+      "end": 100.36,
+      "text": "Second run, it moves to three,",
+      "who": ""
+    },
+    {
+      "t": 100.36,
+      "end": 102.1,
+      "text": "but alerts go out.",
+      "who": ""
+    },
+    {
+      "t": 102.1,
+      "end": 103.66,
+      "text": "Third run, it moves to three",
+      "who": ""
+    },
+    {
+      "t": 103.66,
+      "end": 104.46,
+      "text": "with no alerts.",
+      "who": ""
+    },
+    {
+      "t": 104.81,
+      "end": 106.3,
+      "text": "Check the replies alone",
+      "who": ""
+    },
+    {
+      "t": 106.3,
+      "end": 108.14,
+      "text": "and all three pass.",
+      "who": ""
+    },
+    {
+      "t": 108.14,
+      "end": 111.12,
+      "text": "Check the calendar and two pass.",
+      "who": ""
+    },
+    {
+      "t": 111.12,
+      "end": 112.26,
+      "text": "Add the send log and only",
+      "who": ""
+    },
+    {
+      "t": 112.26,
+      "end": 113.545,
+      "text": "the third run passes.",
+      "who": ""
+    },
+    {
+      "t": 113.895,
+      "end": 116.32,
+      "text": "Same records, different grading rules.",
+      "who": ""
+    },
+    {
+      "t": 116.32,
+      "end": 117.8,
+      "text": "To measure reliability",
+      "who": ""
+    },
+    {
+      "t": 117.8,
+      "end": 118.86,
+      "text": "have the real agent try",
+      "who": ""
+    },
+    {
+      "t": 118.86,
+      "end": 120.114,
+      "text": "the same task repeatedly.",
+      "who": ""
+    },
+    {
+      "t": 124.233,
+      "end": 126.94,
+      "text": "What do you check after each run?",
+      "who": ""
+    },
+    {
+      "t": 126.94,
+      "end": 129.06,
+      "text": "In a test called τ-bench",
+      "who": ""
+    },
+    {
+      "t": 129.06,
+      "end": 131.12,
+      "text": "another AI plays the customer.",
+      "who": ""
+    },
+    {
+      "t": 131.12,
+      "end": 132.12,
+      "text": "After the chat",
+      "who": ""
+    },
+    {
+      "t": 132.12,
+      "end": 133.7,
+      "text": "one check compares the database",
+      "who": ""
+    },
+    {
+      "t": 133.7,
+      "end": 134.8,
+      "text": "with the expected result.",
+      "who": ""
+    },
+    {
+      "t": 135.15,
+      "end": 137.1,
+      "text": "Back to the calendar.",
+      "who": ""
+    },
+    {
+      "t": 137.1,
+      "end": 139.84,
+      "text": "Why did the second run send alerts?",
+      "who": ""
+    },
+    {
+      "t": 139.84,
+      "end": 141.46,
+      "text": "Link the user’s request",
+      "who": ""
+    },
+    {
+      "t": 141.46,
+      "end": 143.9,
+      "text": "the tool call and its result.",
+      "who": ""
+    },
+    {
+      "t": 143.9,
+      "end": 145.433,
+      "text": "That record is called a trace.",
+      "who": ""
+    },
+    {
+      "t": 145.783,
+      "end": 147.4,
+      "text": "The API got a meeting ID",
+      "who": ""
+    },
+    {
+      "t": 147.4,
+      "end": 148.52,
+      "text": "and a new time.",
+      "who": ""
+    },
+    {
+      "t": 148.52,
+      "end": 149.62,
+      "text": "The notification setting",
+      "who": ""
+    },
+    {
+      "t": 149.62,
+      "end": 151.1,
+      "text": "was missing.",
+      "who": ""
+    },
+    {
+      "t": 151.1,
+      "end": 152.595,
+      "text": "Our fake API sends alerts",
+      "who": ""
+    },
+    {
+      "t": 152.595,
+      "end": 153.395,
+      "text": "by default.",
+      "who": ""
+    },
+    {
+      "t": 153.745,
+      "end": 155.44,
+      "text": "What if the agent explicitly",
+      "who": ""
+    },
+    {
+      "t": 155.44,
+      "end": 156.42,
+      "text": "turned alerts off",
+      "who": ""
+    },
+    {
+      "t": 156.42,
+      "end": 158.74,
+      "text": "and one still went out?",
+      "who": ""
+    },
+    {
+      "t": 158.74,
+      "end": 160.22,
+      "text": "Test the tool in isolation",
+      "who": ""
+    },
+    {
+      "t": 160.22,
+      "end": 161.46,
+      "text": "with those same arguments",
+      "who": ""
+    },
+    {
+      "t": 161.46,
+      "end": 162.601,
+      "text": "before you touch the prompt.",
+      "who": ""
+    },
+    {
+      "t": 166.733,
+      "end": 168.26,
+      "text": "Let’s test just the code",
+      "who": ""
+    },
+    {
+      "t": 168.26,
+      "end": 170.86,
+      "text": "that fills in the arguments.",
+      "who": ""
+    },
+    {
+      "t": 170.86,
+      "end": 171.92,
+      "text": "What if we turn alerts",
+      "who": ""
+    },
+    {
+      "t": 171.92,
+      "end": 173.66,
+      "text": "off for every request?",
+      "who": ""
+    },
+    {
+      "t": 173.66,
+      "end": 174.64,
+      "text": "Rerun the case where",
+      "who": ""
+    },
+    {
+      "t": 174.64,
+      "end": 177.6,
+      "text": "nobody should get an alert. It passes.",
+      "who": ""
+    },
+    {
+      "t": 177.95,
+      "end": 181.46,
+      "text": "Now ask it to notify both attendees.",
+      "who": ""
+    },
+    {
+      "t": 181.46,
+      "end": 182.44,
+      "text": "The send log should show",
+      "who": ""
+    },
+    {
+      "t": 182.44,
+      "end": 183.66,
+      "text": "one alert each.",
+      "who": ""
+    },
+    {
+      "t": 183.66,
+      "end": 185.46,
+      "text": "The old version gets that right,",
+      "who": ""
+    },
+    {
+      "t": 185.46,
+      "end": 188.16,
+      "text": "but the new one sends nothing.",
+      "who": ""
+    },
+    {
+      "t": 188.16,
+      "end": 189.717,
+      "text": "They both score one out of two.",
+      "who": ""
+    },
+    {
+      "t": 190.067,
+      "end": 191.36,
+      "text": "Both requests specify",
+      "who": ""
+    },
+    {
+      "t": 191.36,
+      "end": 192.66,
+      "text": "whether to send alerts.",
+      "who": ""
+    },
+    {
+      "t": 192.66,
+      "end": 194.98,
+      "text": "Pass that choice to the API.",
+      "who": ""
+    },
+    {
+      "t": 194.98,
+      "end": 196.639,
+      "text": "Rerun the tests and both pass.",
+      "who": ""
+    },
+    {
+      "t": 196.989,
+      "end": 198.72,
+      "text": "So far we’ve only tested the code",
+      "who": ""
+    },
+    {
+      "t": 198.72,
+      "end": 201.0,
+      "text": "that fills in the arguments.",
+      "who": ""
+    },
+    {
+      "t": 201.0,
+      "end": 202.04,
+      "text": "Now let the model choose",
+      "who": ""
+    },
+    {
+      "t": 202.04,
+      "end": 203.76,
+      "text": "tools and arguments.",
+      "who": ""
+    },
+    {
+      "t": 203.76,
+      "end": 205.74,
+      "text": "Run both versions of the agent several",
+      "who": ""
+    },
+    {
+      "t": 205.74,
+      "end": 209.32,
+      "text": "times under identical conditions.",
+      "who": ""
+    },
+    {
+      "t": 209.32,
+      "end": 210.632,
+      "text": "Compare them task by task.",
+      "who": ""
+    },
+    {
+      "t": 214.733,
+      "end": 217.38,
+      "text": "Got a run that went wrong?",
+      "who": ""
+    },
+    {
+      "t": 217.38,
+      "end": 220.44,
+      "text": "Remove personal data.",
+      "who": ""
+    },
+    {
+      "t": 220.44,
+      "end": 222.4,
+      "text": "Write down how things started",
+      "who": ""
+    },
+    {
+      "t": 222.4,
+      "end": 223.68,
+      "text": "what the user wanted",
+      "who": ""
+    },
+    {
+      "t": 223.68,
+      "end": 226.42,
+      "text": "and what counts as success.",
+      "who": ""
+    },
+    {
+      "t": 226.42,
+      "end": 227.66,
+      "text": "Can your grader tell a good",
+      "who": ""
+    },
+    {
+      "t": 227.66,
+      "end": 228.947,
+      "text": "result from a bad one?",
+      "who": ""
+    },
+    {
+      "t": 229.297,
+      "end": 231.9,
+      "text": "Count unwanted alerts separately.",
+      "who": ""
+    },
+    {
+      "t": 231.9,
+      "end": 233.2,
+      "text": "What about clarity?",
+      "who": ""
+    },
+    {
+      "t": 233.2,
+      "end": 234.4,
+      "text": "Have people and an AI",
+      "who": ""
+    },
+    {
+      "t": 234.4,
+      "end": 236.52,
+      "text": "grade the same replies.",
+      "who": ""
+    },
+    {
+      "t": 236.52,
+      "end": 237.58,
+      "text": "Where they disagree",
+      "who": ""
+    },
+    {
+      "t": 237.58,
+      "end": 238.74,
+      "text": "see which part of the grading",
+      "who": ""
+    },
+    {
+      "t": 238.74,
+      "end": 239.696,
+      "text": "rules needs work.",
+      "who": ""
+    },
+    {
+      "t": 240.046,
+      "end": 242.56,
+      "text": "Turn past failures into tests",
+      "who": ""
+    },
+    {
+      "t": 242.56,
+      "end": 243.44,
+      "text": "that run whenever",
+      "who": ""
+    },
+    {
+      "t": 243.44,
+      "end": 245.48,
+      "text": "you change the code.",
+      "who": ""
+    },
+    {
+      "t": 245.48,
+      "end": 247.2,
+      "text": "Save a few typical tasks",
+      "who": ""
+    },
+    {
+      "t": 247.2,
+      "end": 250.44,
+      "text": "for the final check before you ship.",
+      "who": ""
+    },
+    {
+      "t": 250.44,
+      "end": 251.54,
+      "text": "Leave those out",
+      "who": ""
+    },
+    {
+      "t": 251.54,
+      "end": 252.726,
+      "text": "while you’re tuning the agent.",
+      "who": ""
+    },
+    {
+      "t": 253.076,
+      "end": 256.0,
+      "text": "We checked the calendar and the log.",
+      "who": ""
+    },
+    {
+      "t": 256.0,
+      "end": 257.839,
+      "text": "What about “Draft this email",
+      "who": ""
+    },
+    {
+      "t": 257.839,
+      "end": 259.64,
+      "text": "but don’t send it”?",
+      "who": ""
+    },
+    {
+      "t": 259.64,
+      "end": 261.459,
+      "text": "Where would you look?",
+      "who": ""
+    },
+    {
+      "t": 261.459,
+      "end": 263.74,
+      "text": "Check the draft and the recipient",
+      "who": ""
+    },
+    {
+      "t": 263.74,
+      "end": 265.14,
+      "text": "then check the mail log",
+      "who": ""
+    },
+    {
+      "t": 265.14,
+      "end": 266.766,
+      "text": "to make sure nothing went out.",
+      "who": ""
+    }
+  ],
+  "lang": "en",
+  "languages": [
+    {
+      "lang": "zh",
+      "label": "中文"
+    },
+    {
+      "lang": "en",
+      "label": "English"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Try it yourself",
+      "items": [
+        "On the same three fixtures, checking replies, calendar state and both state and logs gives 3, 2 and 1 passes.",
+        "Forcing alerts off swaps one failure for another. If you replace B with C in the send log, does your recipient check fail even though the count stays the same?",
+        "These are tests of the grader and adapter. They do not measure model performance."
+      ]
+    }
+  ]
+}

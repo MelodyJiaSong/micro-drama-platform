@@ -1,0 +1,64 @@
+{
+  "objectives": [
+    {
+      "id": "O1",
+      "zh": "定义 append-only，并说明不可变历史与完整重现的用途和条件",
+      "en": "Define append-only and explain immutable history, reproducibility and its preconditions"
+    },
+    {
+      "id": "O2",
+      "zh": "用同一多员工案例区分业务生效时间与系统记录时间",
+      "en": "Distinguish business effective time and system recording time in one multi-employee example"
+    },
+    {
+      "id": "O3",
+      "zh": "按下游问题选择 SCD1、SCD2 或双时态读表",
+      "en": "Choose SCD1, SCD2 or bitemporal views for different consumer questions"
+    },
+    {
+      "id": "O4",
+      "zh": "识别每种做法的优点、代价和源信息边界",
+      "en": "Explain each approach's benefits, costs and source-information limits"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "Q1",
+      "zh": "为什么 append-only 能支持完整重现，还需要固定哪些条件？",
+      "en": "Why does append-only support exact replay, and what must remain fixed?",
+      "answer": "It retains the captured inputs instead of overwriting them. Exact replay also requires the same business rules, event ordering and code version; it cannot restore uncaptured history.",
+      "choices": {"zh": [], "en": []}
+    },
+    {
+      "id": "Q2",
+      "zh": "在 02-03 23:00 与 02-06 09:00 两个系统截点，三笔工时分别归哪里？",
+      "en": "Where are all three work records attributed at the February 3 23:00 and February 6 09:00 system cutoffs?",
+      "answer": "Lin January 10 remains Sales/Beijing at both cutoffs. Lin February 3 changes from Sales/Beijing to Engineering/Shanghai. Chen February 3 remains Sales/Shenzhen at both.",
+      "choices": {"zh": [], "en": []}
+    },
+    {
+      "id": "Q3",
+      "zh": "只有一日和五日快照而无生效日，能否断言小林一日已调岗？",
+      "en": "With only January 1 and February 5 snapshots and no effective date, can we assert that Lin transferred on February 1?",
+      "answer": "No. A February 1 transfer and a February 4 transfer both fit the observed snapshots. No storage model can invent missing source history.",
+      "choices": {"zh": [], "en": []}
+    }
+  ],
+  "explain_back": {
+    "prompt": {
+      "zh": "用同一公司三员工、五事件和三笔工时，解释 append-only、SCD1、SCD2 与双时态各自解决什么问题。",
+      "en": "Use one company with three employees, five events and three work records to explain append-only, SCD1, SCD2 and bitemporal history."
+    }
+  },
+  "misconceptions": [
+    "Append-only alone does not guarantee complete source capture or physical immutability",
+    "Exact replay requires fixed rules, ordering and code as well as retained inputs",
+    "PATCH omission differs from explicit NULL",
+    "Commit time is not automatically business effective time",
+    "SCD1 alone cannot restore lost historical attributes",
+    "SCD2 effective history does not by itself preserve earlier recorded knowledge",
+    "Bitemporal queries constrain both valid and system time",
+    "State-table system-time updates differ from overwriting source events"
+  ],
+  "human_test_status": "not_run"
+}

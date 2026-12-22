@@ -187,11 +187,9 @@ def main() -> int:
                 print(f"  ✓ {j.name} {eng} {len(j.prompt)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
                 ok = True
                 break
-            except (SystemExit, Exception) as e:  # noqa: BLE001 —— ElevenLabs 失败就换下一家（dota 066）；都失败记下、继续
+            except (SystemExit, Exception) as e:  # noqa: BLE001 —— 记录失败并继续其他资产；不换引擎
                 errs.append(f"{eng}：{str(e)[:200]}")
                 print(f"  ! {j.name} {errs[-1]}", flush=True)
-                if not ie.fallback_ok(eng, e):
-                    break
         if not ok:
             print(f"  ✗ {j.name}：{' | '.join(errs)}", flush=True)
             failed.append(j.name)

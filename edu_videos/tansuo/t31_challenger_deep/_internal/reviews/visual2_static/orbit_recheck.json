@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "worker_id": "v2_visual_preflight",
+  "runtime": "Codex independent child context",
+  "status": "complete",
+  "scope": "R19本地三维区域地形演示：中英文开中末帧与数据/代码核验",
+  "verdict": "限定范围可用，无blocker；不是整片或连续动态验收",
+  "blockers": [],
+  "coverage": {
+    "viewed_original_frames": 6,
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "frame_indices": [
+      0,
+      72,
+      143
+    ],
+    "sample_times_seconds_at_12fps": [
+      0,
+      6,
+      11.9166666667
+    ],
+    "view_method": "直接打开每张1280×720原始PNG实际查看，未用描述代替看图",
+    "continuous_playback": false,
+    "code_read": "render_orbit.py全文",
+    "data_read": "grid_mesh_metric.json元数据、坐标和高程数组，以及prepared.json/still_receipt.json已有来源边界；orbit_receipt.json参数及抽样SHA核对"
+  },
+  "visual_findings": [
+    "六帧均可读ETOPO 2022与纵向放大3倍/vertical scale x3；区域数据模型、非现场实时扫描/Regional data model, not a live sonar scan均完整可读。",
+    "六帧地形主体完整，没有被边界裁切；三次视角改变，同一条宽凹地与坡面可辨，未出现窄竖裂缝或新地形逐片长出的扫描图像。",
+    "中英文标题、来源/尺度、非实时说明与右上本地演示标注之间没有重叠，未遮住主要地形。",
+    "模型不显示10935米伪精确最深点读数；当前仍是区域栅格派生模型，不代表米级局部海床或当前潜航器采集的数据。"
+  ],
+  "source_verification": {
+    "regional_source": "grid_mesh_metric.json -> grid_mesh30s.json -> 已准备的ETOPO2022区域栅格",
+    "source_unchanged_from_prior_receipt": true,
+    "grid_dimensions": [
+      120,
+      180
+    ],
+    "x_range_m": [
+      -81643.72349775965,
+      81188.88381253579
+    ],
+    "y_range_m": [
+      -54963.99857917887,
+      55427.829790817486
+    ],
+    "elevation_range_m": [
+      -10581.1337890625,
+      -2857.99755859375
+    ],
+    "units": "x/y/z读取后统一除以1000转千米；没有把经纬度直接与高程米混用",
+    "vertical_exaggeration": "set_box_aspect((ptp(x),ptp(y),ptp(z)*3))，显示纵向3倍；源高程数组未改写",
+    "geometry": "plot_surface与plot_wireframe在帧循环之前创建一次，数组不随帧改变",
+    "camera": "帧循环只用smoothstep改变view_init：仰角43至35度、方位角-62至-14度，另叠静态说明文字",
+    "new_sonar_acquisition_simulated": false,
+    "raw_sonar_point_claim_present": false,
+    "receipt_source_sha_matches_actual": true,
+    "sampled_frame_sha_matches_receipt": true,
+    "receipt_declared_frames": 288,
+    "duration_fps": "12秒×12fps×2语=288张PNG；仅六张被实际看图，未将288张都记作已审"
+  },
+  "viewed_frame_fingerprints": [
+    {
+      "path": "assets/preview_v2/terrain_orbit/zh/0000.png",
+      "sha256": "417a19535cdcb65d0bb4269c800310f69a236f196ed7efebe357d0e040d0e28b",
+      "viewed": true
+    },
+    {
+      "path": "assets/preview_v2/terrain_orbit/zh/0072.png",
+      "sha256": "007617a823edbbb1ae55afa713a899f7d81eec1d2cdcda5bf2cd31f0aab985d2",
+      "viewed": true
+    },
+    {
+      "path": "assets/preview_v2/terrain_orbit/zh/0143.png",
+      "sha256": "9b91afce90d747e263a12b161654928a860b001a489108dd293d60425ee595e9",
+      "viewed": true
+    },
+    {
+      "path": "assets/preview_v2/terrain_orbit/en/0000.png",
+      "sha256": "b00e783023d6c7dc7da0b2fbbe3230cfa6aca228edf263e95a4c40b5bd924380",
+      "viewed": true
+    },
+    {
+      "path": "assets/preview_v2/terrain_orbit/en/0072.png",
+      "sha256": "2b8d48320815b387f5d3f67b068d2ea74328efb4f0fdf88ec36ea08c31d8aeeb",
+      "viewed": true
+    },
+    {
+      "path": "assets/preview_v2/terrain_orbit/en/0143.png",
+      "sha256": "f392cff5dc7282ac23254e4bf38b7eb5f5d1aebfba1d626cfe901ce40d1b4fff",
+      "viewed": true
+    }
+  ],
+  "input_fingerprints": [
+    {
+      "path": "_internal/production284/bathymetry/render_orbit.py",
+      "sha256": "70e59b211d334481e89fefd9bff4c6faa925776c7d311ab8023e063437c94111"
+    },
+    {
+      "path": "_internal/production284/bathymetry/grid_mesh_metric.json",
+      "sha256": "bea3062e8e7b8734c9183bc393fb90a227e2497f9ad3a29f28dd1fe1a65260f6"
+    },
+    {
+      "path": "_internal/production284/bathymetry/orbit_receipt.json",
+      "sha256": "f5da5231a7dabf2576b94028b09f83ae07c0a7e2bffe69f23a03cbc816006214"
+    },
+    {
+      "path": "_internal/production284/bathymetry/prepared.json",
+      "sha256": "3b7497e247b28673750caf1ce45a819de8aac06d11a0dda6266ab8b390412261"
+    },
+    {
+      "path": "_internal/production284/bathymetry/still_receipt.json",
+      "sha256": "224b474e9c2b1c4e8593ef327a37d2b18278f26c89dd74e9815265313fdaeff6"
+    }
+  ],
+  "limitations": [
+    "这是对已存在代码与六张帧的独立范围审，未运行渲染脚本，未生成媒体，未核所有中间帧连续性、节奏或12fps播放流畅度。",
+    "数据来源沿用本期已准备的区域栅格证据，未重新下载或逐像元对照原始官方数据；不能据此认证现场精密测深。",
+    "渲染脚本只输出PNG，不生成声音、动物或人物；没有实际音频/视频容器可验，未声称完成无声流检测。",
+    "未验整集编排、R18至R19与R19至R20接点、HTML或编码视频是否实际接入本序列，也未验烧录字幕遮挡。",
+    "本回执不重审台词，不代替动物动作、人声、整片或发布验收。"
+  ],
+  "network_calls": 0,
+  "paid_service_calls": 0,
+  "media_generated_by_reviewer": false,
+  "source_files_modified": false,
+  "delegation_calls": 0,
+  "created_at": "2026-12-07T11:55:17.631355+00:00"
+}

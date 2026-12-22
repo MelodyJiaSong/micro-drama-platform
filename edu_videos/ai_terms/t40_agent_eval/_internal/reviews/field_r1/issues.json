@@ -1,0 +1,968 @@
+{
+ "run": "field_r1",
+ "round": 1,
+ "generated_at": "2026-12-13T19:11:39",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "P4": 1,
+    "P5": 0,
+    "P6": 0
+   },
+   "scores": {
+    "a": {
+     "P1": 0,
+     "P2": 0,
+     "P3": 0,
+     "P4": 1,
+     "P5": 0,
+     "P6": 0
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "P4": 1,
+    "P5": 0,
+    "P6": 0
+   },
+   "scores": {
+    "a": {
+     "P1": 0,
+     "P2": 0,
+     "P3": 0,
+     "P4": 1,
+     "P5": 0,
+     "P6": 0
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "97ac7d02e5a3",
+   "item": "screen_en",
+   "where": "c_problem, c_experiment, c_lens, c_real, c_fix",
+   "dim": "P3, P5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P3, P5",
+   "shots": [
+    "c_problem, c_experiment, c_lens, c_real, c_fix"
+   ],
+   "evidence": [
+    "Empty screenshot paths"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Include a screenshot and duration for each card.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Empty screenshot paths",
+   "problem": "Only the titles are supplied. Layout and reading time are unknown.",
+   "suggest": "Include a screenshot and duration for each card.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "342a1fef0c8b",
+   "item": "screen_en",
+   "where": "c_lens",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "c_lens"
+   ],
+   "evidence": [
+    "Same score, opposite rankings"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Who wins under each rule?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Same score, opposite rankings",
+   "problem": "The heading skips the change in criterion between l14 and l15. The tie cannot explain the reversal on its own.",
+   "suggest": "Who wins under each rule?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "b4ddcda3ea6f",
+   "item": "screen_en",
+   "where": "l01–l24",
+   "dim": "P1, P2, P3, P5, P6",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1, P2, P3, P5, P6",
+   "shots": [
+    "l01–l24"
+   ],
+   "evidence": [
+    "0 blocks, 0 words / screen unchanged from previous line"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Recapture the rendered slides and extract visible text, including chart labels. Check the scores at l01 and rows at l13 before resubmitting.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "0 blocks, 0 words / screen unchanged from previous line",
+   "problem": "All 24 English captures are blank. All 48 files across both languages are identical. This is a review package failure. The actual cut remains unverified.",
+   "suggest": "Recapture the rendered slides and extract visible text, including chart labels. Check the scores at l01 and rows at l13 before resubmitting.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "485a70a74eca",
+   "item": "screen_zh",
+   "where": "c_problem、c_experiment、c_lens、c_real、c_fix",
+   "dim": "P3、P5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P3、P5",
+   "shots": [
+    "c_problem、c_experiment、c_lens、c_real、c_fix"
+   ],
+   "evidence": [
+    "截图路径均为空"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "补齐五张章卡截图和时长，保留可读的标题文字供复核。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "截图路径均为空",
+   "problem": "五张章卡仅有标题，无画面及停留时间。",
+   "suggest": "补齐五张章卡截图和时长，保留可读的标题文字供复核。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "73ae39ead23c",
+   "item": "screen_zh",
+   "where": "c_lens",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "c_lens"
+   ],
+   "evidence": [
+    "同分，排名却反过来"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "换个标准，谁赢？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "同分，排名却反过来",
+   "problem": "「同分」与「反过来」之间缺少比较标准的变化。l14 和 l15 比的是两套规则。",
+   "suggest": "换个标准，谁赢？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "be1853e3000b",
+   "item": "screen_zh",
+   "where": "l01–l24",
+   "dim": "P1、P2、P3、P5、P6",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1、P2、P3、P5、P6",
+   "shots": [
+    "l01–l24"
+   ],
+   "evidence": [
+    "0 块，0 字／屏幕同上一句"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "重新提取每屏文字与图表标签并抓取实际显示帧，核对 l01 的成绩单及 l13 的表格后重送。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "0 块，0 字／屏幕同上一句",
+   "problem": "中文 24 张均为纯色空白。中英文共 48 张图字节完全相同。属送审材料缺失，不能据此判定成片空白。",
+   "suggest": "重新提取每屏文字与图表标签并抓取实际显示帧，核对 l01 的成绩单及 l13 的表格后重送。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "修复脚本语法，重新抓取场景和章卡静帧，章标题改成提问。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "d4407ab803f2",
+   "item": "voice_en",
+   "where": "l02",
+   "dim": "V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V3",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "Ask which one solved more tasks three times in a row, and I’ll take B."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Give me three patches per task and a reliable way to pick a good one, and I’ll take A. But count only the tasks an agent got right all three times, and B wins.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Ask which one solved more tasks three times in a row, and I’ll take B.",
+   "problem": "On first hearing, this could mean B won three rounds of a contest. Make the three tries apply to each task.",
+   "suggest": "Give me three patches per task and a reliable way to pick a good one, and I’ll take A. But count only the tasks an agent got right all three times, and B wins.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "54c77d6e600e",
+   "item": "voice_en",
+   "where": "l11",
+   "dim": "V2, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2, V3",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "That’s why I test my grader with two patches first. A different implementation that preserves the order should pass."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So I test the code that scores the patches, too. Take our tag example. A different fix that keeps the original order should pass. The patch that sorts the tags should fail.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "That’s why I test my grader with two patches first. A different implementation that preserves the order should pass.",
+   "problem": "A listener has to identify a new tool and figure out which order a Python diagram has to preserve. The word “tags” comes too late.",
+   "suggest": "So I test the code that scores the patches, too. Take our tag example. A different fix that keeps the original order should pass. The patch that sorts the tags should fail.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "0d7656b2ecc4",
+   "item": "voice_en",
+   "where": "l14",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1",
+   "shots": [
+    "l14"
+   ],
+   "evidence": [
+    "A covers all four tasks. B covers just two."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Give the agent a point for each task where at least one patch passes. That’s four points for A and two for B. If we can reliably pick a passing patch, A wins.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "A covers all four tasks. B covers just two.",
+   "problem": "“Covers” can sound like test coverage to a developer. The agents are earning points here.",
+   "suggest": "Give the agent a point for each task where at least one patch passes. That’s four points for A and two for B. If we can reliably pick a passing patch, A wins.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "key": "40b8b55b4343",
+   "item": "voice_en",
+   "where": "l16",
+   "dim": "V2, V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2, V4",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "At least once or every time? Pick one of the twelve attempts at random for each agent"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So far we’ve looked at three tries per task. What if we pick just one of each agent’s twelve attempts at random? Either way, it’s fifty-fifty.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "At least once or every time? Pick one of the twelve attempts at random for each agent",
+   "problem": "The listener expects an answer to the either-or question. Instead, the narration gives a third scoring rule without signaling the change.",
+   "suggest": "So far we’ve looked at three tries per task. What if we pick just one of each agent’s twelve attempts at random? Either way, it’s fifty-fifty.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "key": "09ba8ff7d6c6",
+   "item": "voice_en",
+   "where": "l19",
+   "dim": "V2, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2, V3",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "Back to our simulated patch."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Remember the patch that sorted the tags? Suppose the agent tried only the first example. It passed. Our B, A, B test failed. What would you change first?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Back to our simulated patch.",
+   "problem": "After “twelve simulated patches for each” in l12, the listener needs a clue about which one to recall before hearing “the first example.”",
+   "suggest": "Remember the patch that sorted the tags? Suppose the agent tried only the first example. It passed. Our B, A, B test failed. What would you change first?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "key": "0a5f0d84d1c1",
+   "item": "voice_en",
+   "where": "l22",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "Add a contrasting case to catch the agent doing more than the user asked."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Group similar mistakes. Pick one worth fixing and turn it into a task you can run again. Then change what the user asks for and see if the agent does too much.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Add a contrasting case to catch the agent doing more than the user asked.",
+   "problem": "“Add a contrasting case” sounds like a written assignment. Say which part to change.",
+   "suggest": "Group similar mistakes. Pick one worth fixing and turn it into a task you can run again. Then change what the user asks for and see if the agent does too much.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "key": "2f4b2ae432ea",
+   "item": "voice_en",
+   "where": "l24",
+   "dim": "V1, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V5",
+   "shots": [
+    "l24"
+   ],
+   "evidence": [
+    "Every task had at least one passing patch out of three"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Next time someone says, “We gave it three tries on each task, and it got every one right at least once,” ask them this. Who picks a working patch for the user?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Every task had at least one passing patch out of three",
+   "problem": "The quote reads like a results table. “Out of three” lands after the listener has had to interpret “at least one.”",
+   "suggest": "Next time someone says, “We gave it three tries on each task, and it got every one right at least once,” ask them this. Who picks a working patch for the user?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确挑选条件、区分三个指标，补充排序补丁是模拟，收尾复述过去发生的事。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "key": "7cef0f8e6366",
+   "item": "voice_zh",
+   "where": "l02",
+   "dim": "V1、V3、V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3、V5",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "假如每题给你三份补丁，有能用的你就能挑出来，我选甲。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "每题给你三份补丁。只要有一份能用，你就能挑出来，那我选甲。要是比哪家能在更多题上连过三次，我选乙。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "假如每题给你三份补丁，有能用的你就能挑出来，我选甲。",
+   "problem": "第一次听还不知道三份补丁从哪儿来，条件里又套进「有能用的」，很难在「我选甲」前理清。",
+   "suggest": "每题给你三份补丁。只要有一份能用，你就能挑出来，那我选甲。要是比哪家能在更多题上连过三次，我选乙。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "key": "0334806da1de",
+   "item": "voice_zh",
+   "where": "l08",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "这次是错的也能过。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "刚才，补丁写错了，测试却过了。那反过来呢？补丁明明写对了，测试会不会判它错？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这次是错的也能过。",
+   "problem": "转场开头听成「这次是错的」，接下来的「也能过」没了主语。",
+   "suggest": "刚才，补丁写错了，测试却过了。那反过来呢？补丁明明写对了，测试会不会判它错？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "key": "5393ff508c78",
+   "item": "voice_zh",
+   "where": "l11",
+   "dim": "V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V2、V3",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "一份用另一种写法，顺序保留得好好的"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "所以，打分程序写好了，我得先试试它。就拿刚才那道去重题来说，换个写法也能保留原来的顺序，那就该过。偷偷排了序的那份，就得拦住。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "一份用另一种写法，顺序保留得好好的",
+   "problem": "上一题在讲画图，突然说顺序，得听到「偷偷排序」才猜到已换题。",
+   "suggest": "所以，打分程序写好了，我得先试试它。就拿刚才那道去重题来说，换个写法也能保留原来的顺序，那就该过。偷偷排了序的那份，就得拦住。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I17",
+   "key": "b9bc2c90a6b4",
+   "item": "voice_zh",
+   "where": "l12",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "用 Python 真的跑了测试"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "现在给两个助手打分。我们给它们各准备了十二份模拟补丁。补丁是模拟的，测试我们真用 Python 跑了一遍。开头那两张成绩单，就是这么来的。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "用 Python 真的跑了测试",
+   "problem": "「真的」放在 Python 后，容易听成特意强调工具。",
+   "suggest": "现在给两个助手打分。我们给它们各准备了十二份模拟补丁。补丁是模拟的，测试我们真用 Python 跑了一遍。开头那两张成绩单，就是这么来的。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I18",
+   "key": "7b3c67096881",
+   "item": "voice_zh",
+   "where": "l14",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l14"
+   ],
+   "evidence": [
+    "甲有四道，乙只有两道。要是能可靠地挑出通过的补丁，甲占优。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "三份补丁里只要有一份通过测试，这道题就算过。这样算，甲过了四道，乙只过了两道。你要是每回都能挑出过关的那份，甲就更合适。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "甲有四道，乙只有两道。要是能可靠地挑出通过的补丁，甲占优。",
+   "problem": "「有四道」少了过没过，「可靠地挑出」略书面。",
+   "suggest": "三份补丁里只要有一份通过测试，这道题就算过。这样算，甲过了四道，乙只过了两道。你要是每回都能挑出过关的那份，甲就更合适。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I19",
+   "key": "11c68f4b131b",
+   "item": "voice_zh",
+   "where": "l16",
+   "dim": "V1、V3、V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3、V4",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "一个问，三次里至少能不能过一次？另一个问，能不能次次都过？"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "刚才咱们先看三次里有没有一次能过，再看能不能三次全过。要是从各自的十二次里随便抽一次，两边通过的概率都是一半。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "一个问，三次里至少能不能过一次？另一个问，能不能次次都过？",
+   "problem": "这段收束要靠口头对比两种算法。「至少」和「一次」中间隔着「能不能过」，听着拧巴。",
+   "suggest": "刚才咱们先看三次里有没有一次能过，再看能不能三次全过。要是从各自的十二次里随便抽一次，两边通过的概率都是一半。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I20",
+   "key": "45df8e9293a6",
+   "item": "voice_zh",
+   "where": "l22",
+   "dim": "V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "再加一道相反的"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "把相似的错归到一起。挑一类值得先修的，做成能重跑的题。再把要求反过来出一道，看看助手会不会多做一步。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "再加一道相反的",
+   "problem": "要等下一句才知道要反过来要求助手做什么。",
+   "suggest": "把相似的错归到一起。挑一类值得先修的，做成能重跑的题。再把要求反过来出一道，看看助手会不会多做一步。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I21",
+   "key": "cc7a59be74a9",
+   "item": "voice_zh",
+   "where": "l24",
+   "dim": "V1、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l24"
+   ],
+   "evidence": [
+    "这批题，每题三份补丁里至少有一份能过。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "下次有人跟你说，“每道题试三次，至少能过一次。”你就问一句，“谁来替用户挑出能用的那份？”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这批题，每题三份补丁里至少有一份能过。",
+   "problem": "片尾引语连着报「批、题、份、份」，拖慢最后的反问。",
+   "suggest": "下次有人跟你说，“每道题试三次，至少能过一次。”你就问一句，“谁来替用户挑出能用的那份？”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "补足话题衔接、打分规则及模拟范围，明确结尾仅陈述这批样本。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:14:07",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "worker_id": "take_early",
+  "stage": "static_visual_topology_review",
+  "role": "validator",
+  "status": "complete",
+  "scope": "仅V13基底侧融合补镜首尾静帧与方向；不重审其他原片。",
+  "method": "独立单审，实际view_image两张完整静帧并读取本地SHA；未生成或查询后端。",
+  "sources": [
+    {"path": "storyboard/keyframes/V13_basal_start146_v1.png", "sha256": "977063df1a16768881b07caf336ea7c30b64f87e46c7655cf80818208d040088"},
+    {"path": "storyboard/keyframes/V13_basal_end146_v1.png", "sha256": "cbdb11b5c739a1d281508c40e81f7c9bb5ee51e93ee5c9b5bec30284a3d5f7af"}
+  ],
+  "conclusion": "static_topology_and_direction_pass",
+  "blockers": [],
+  "observed": [
+    "首帧：金色完整LDL位于闭合透明囊泡内，囊泡在水平基底侧脂质双层上方的蓝色胞内空间；LDL没有先裸放到胞质。",
+    "首帧基底膜连续，囊泡尚未跨过它；下方是纤维和细分支糖链的壁内空间，没有红细胞。",
+    "尾帧：仅完整金色LDL位于膜下壁内，外面没有囊泡或透明套；上方基底膜连续，无贯通孔、残留长颈或空大囊泡。",
+    "两端支持从上方胞内向下方壁内融合释放的方向；人物、膜和壁内基质可作方位锚点。"
+  ],
+  "accepted_patch_direction": "闭合囊泡从胞内接近基底膜，先与膜向壁内一侧融合开口，再释放同一颗完整LDL；囊泡膜并入基底膜，膜恢复连续，LDL留在壁内。",
+  "dynamic_acceptance_pending": [
+    "首尾图不能证明中间融合；动态必须实际看到囊泡先接触基底膜、膜连续融合后向下开口，不能先在胞质裸放LDL。",
+    "不允许囊泡套着LDL整体穿过膜，不生成连接空大泡的贯通长颈或永久膜破口。",
+    "同一颗LDL身份、数量与完整外观保持；不复制残影，不把LDL本身拆散或融入膜。",
+    "与V13/en前段接镜时检查颗粒外观、尺寸与空间轴线，当前端点间表观大小有变化，不能让动态出现无解释的物体缩放。",
+    "补段、剪入后的完整两语镜头及后期尺度/位置标注需另验；实际声音、原声性别音色、ASR均未审。"
+  ],
+  "not_accepted": ["尚未验收6秒生成视频", "尚未验收与V13原片拼接", "尚未验收保留原声的最终两语产物"]
+}

@@ -2,7 +2,7 @@
 import { act, render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { applyLoaded, knownPredicate, lazyAncestors, lazyDirs, staleAfter, type LoadedDir } from "../src/lib/lazyTree";
+import { applyLoaded, branchPaths, knownPredicate, lazyAncestors, lazyDirs, staleAfter, type LoadedDir } from "../src/lib/lazyTree";
 import { subscribeFileChanges, touches } from "../src/lib/fileEvents";
 import { Sidebar } from "../src/components/Sidebar";
 import { GlobalWorkflowProvider } from "../src/components/GlobalWorkflowContext";
@@ -30,6 +30,37 @@ function base(): TreeNode {
 const RENDERS = "ai_videos/d/episodes/ep01/scenes/s1/shots/st1/renders";
 
 describe("lazyTree", () => {
+  it("loads just the selected project and shares a physical shot between virtual paths", () => {
+    const path = "ai_videos/d", other = "ai_videos/other", shot = RENDERS.slice(0, -8);
+    const root: TreeNode = { type: "section", path: "", name: "root",
+      children: [path, other].map(p => ({ ...stub(p), is_drama: true, branch: true })) };
+    expect([...branchPaths(root)]).toEqual([path, other]);
+    const branch: TreeNode = { type: "directory", path, name: "d", workflow: "three-module-v1", is_drama: true,
+      children: ["filming", "prompts"].map(name => ({ ...stub(name), lazy_path: shot })) };
+    const loaded = new Map<string, LoadedDir>([[path, { depth: 1, branch, children: branch.children! }]]);
+    const open = applyLoaded(root, loaded);
+    expect([...branchPaths(open)]).toEqual([other]);
+    expect(open.children![0].workflow).toBe("three-module-v1");
+    expect(lazyAncestors(open, RENDERS + "/v1/a.png")).toEqual([shot]);
+    loaded.set(shot, { depth: 1, children: [stub(RENDERS)] });
+    expect(staleAfter(root, loaded, [RENDERS + "/v1/take.mp4"])).toEqual({ base: false, dirs: [shot] });
+    expect(staleAfter(root, loaded, [other + "/episode.json"])).toEqual({ base: false, dirs: [] });
+    expect(staleAfter(root, loaded, [other + "/README.md"]).base).toBe(true);
+    const filled = applyLoaded(root, loaded);
+    expect(filled.children![0].children!.map(c => c.children![0].path)).toEqual([RENDERS, RENDERS]);
+    expect(filled.children![1]).toBe(root.children![1]);
+  });
+
+  it("keeps parent-projected records when the physical internal folder loads", () => {
+    const path = "edu_videos/hotspots/2026-12-03/03_production/t01_topic/_internal";
+    const projected = file(`${path}/_runtime/claims.json`);
+    const node = { ...stub(path), children: [projected] };
+    const actual = file(`${path}/review.json`);
+    const tree = applyLoaded(node, new Map([[path, { depth: 1, children: [actual] }]]));
+    expect(tree.lazy).toBeUndefined();
+    expect(tree.children).toEqual([actual, projected]);
+  });
+
   it("fills every occurrence of a loaded stub and keeps the rest untouched", () => {
     const loaded = new Map<string, LoadedDir>([[RENDERS, { depth: 1, children: [stub(`${RENDERS}/take1`)] }]]);
     const tree = applyLoaded(base(), loaded);
@@ -106,6 +137,7 @@ describe("Sidebar with lazy folders", () => {
     const tree: TreeNode = { type: "section", name: "root", path: "", children: [{ type: "section", name: "AI Videos", path: "", children: [
       { type: "directory", name: "old", path: "ai_videos/old", children: [stub("ai_videos/old/assets")] }] }] };
     render(<MemoryRouter><GlobalWorkflowProvider><Sidebar tree={tree} currentPath="" onSelect={() => undefined} onExpandLazy={onExpandLazy} /></GlobalWorkflowProvider></MemoryRouter>);
+    expect(fetch).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(screen.getByText("old")); });
     const folder = screen.getByText("assets").closest('[role="treeitem"]')!;
     expect(folder.getAttribute("aria-expanded")).toBe("false");

@@ -1,0 +1,728 @@
+{
+  "pair": {
+    "mode": "pair",
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "observe": "负例被拦截的次数",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "拦截 0 次",
+          "拦截 1 次",
+          "拦截 2 次"
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "observe": "正例被放行的次数",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "放行 0 次",
+          "放行 1 次",
+          "放行 2 次"
+        ]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "observe": "两次判定相同的样本数",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 个样本一致",
+          "1 个样本一致",
+          "2 个样本一致"
+        ]
+      }
+    ],
+    "threshold": 100
+  },
+  "count": {
+    "mode": "count",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "事实依据",
+        "observe": "逐图核对白釉壶数量",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "0 张数对",
+          "1 张数对",
+          "2 张数对"
+        ]
+      },
+      {
+        "id": "grounding",
+        "name": "位置证据",
+        "observe": "每把壶有一个点，且落在不同壶身内",
+        "weight": 20,
+        "critical": false,
+        "anchors": [
+          "0 张定位完整",
+          "1 张定位完整",
+          "2 张定位完整"
+        ]
+      },
+      {
+        "id": "consistency",
+        "name": "一致性",
+        "observe": "数量等于不同位置的个数，且无重复点",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 张一致",
+          "1 张一致",
+          "2 张一致"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "检出与误报",
+        "observe": "拦截两把壶的图，放行一把壶的图",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 张判对",
+          "1 张判对",
+          "2 张判对"
+        ]
+      }
+    ],
+    "threshold": 90
+  },
+  "inspection": {
+    "mode": "inspection",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "事实依据",
+        "observe": "核对审查意见引用的主图与遮挡位置",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "未定位主图",
+          "只提主图偏小",
+          "指出挤占主图的位置"
+        ]
+      },
+      {
+        "id": "impact",
+        "name": "影响",
+        "observe": "核对具体丢失的视觉信息",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "未说明影响",
+          "只说看不清",
+          "指出难辨的主体细节"
+        ]
+      },
+      {
+        "id": "boundary",
+        "name": "适用范围",
+        "observe": "核对画幅和观看尺寸",
+        "weight": 30,
+        "critical": false,
+        "anchors": [
+          "混用播放器比例",
+          "只提竖屏",
+          "明确内容画幅和目标尺寸"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "composition": {
+    "mode": "composition",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "主体辨识",
+        "observe": "对照原图检查目标尺寸下的主体",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "主体不可辨",
+          "只能看清轮廓",
+          "关键细节清楚"
+        ]
+      },
+      {
+        "id": "retention",
+        "name": "信息保留",
+        "observe": "逐项核对裁切和必要说明",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "关键内容缺失",
+          "仅缺次要信息",
+          "必要信息完整"
+        ]
+      },
+      {
+        "id": "consistency",
+        "name": "比例一致性",
+        "observe": "对照原图检查伸缩与遮挡",
+        "weight": 20,
+        "critical": false,
+        "anchors": [
+          "主体变形",
+          "局部遮挡非关键区",
+          "比例正常且无遮挡"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "video": {
+    "mode": "video",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "事实依据",
+        "observe": "核对原文、时间和位置",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "无可定位证据",
+          "仅有片段或原文",
+          "原文和时空位置可核验"
+        ]
+      },
+      {
+        "id": "exceptions",
+        "name": "例外判定",
+        "observe": "区分正文和独立提醒页",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "正文提示被放过",
+          "只看出现时间",
+          "页面用途和时段都符合规则"
+        ]
+      },
+      {
+        "id": "coverage",
+        "name": "检查覆盖",
+        "observe": "核对已检查时段",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未提供时段",
+          "仅覆盖抽样帧",
+          "覆盖完整正文"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "dialogue": {
+    "mode": "dialogue",
+    "dimensions": [
+      {
+        "id": "lines",
+        "name": "格式",
+        "observe": "统计非空台词行及说话者",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "行数错误",
+          "行数正确但角色不清",
+          "恰好六行且角色明确"
+        ]
+      },
+      {
+        "id": "facts",
+        "name": "信息边界",
+        "observe": "逐句核对发言时可知事实",
+        "weight": 50,
+        "critical": true,
+        "anchors": [
+          "提前泄露未知事实",
+          "信息来源含混",
+          "每句均有可知依据"
+        ]
+      },
+      {
+        "id": "continuity",
+        "name": "对话连贯",
+        "observe": "核对争执焦点和回应关系",
+        "weight": 30,
+        "critical": false,
+        "anchors": [
+          "无明确分歧",
+          "只有单方陈述",
+          "双方回应同一分歧"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "structure": {
+    "mode": "structure",
+    "dimensions": [
+      {
+        "id": "shape",
+        "name": "对象结构",
+        "observe": "解析完整输出并核对顶层类型",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "无法解析",
+          "可解析但类型错误",
+          "单个 JSON 对象"
+        ]
+      },
+      {
+        "id": "shots",
+        "name": "镜头列表",
+        "observe": "核对 shots 键和类型",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "缺少镜头键",
+          "存在但不是数组",
+          "存在且为数组"
+        ]
+      },
+      {
+        "id": "fields",
+        "name": "必需字段",
+        "observe": "数出 shots 和 duration 两个键",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两个都缺",
+          "仅有一个",
+          "两个都有"
+        ]
+      }
+    ],
+    "threshold": 100
+  },
+  "grip-direction": {
+    "mode": "review",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "可见证据",
+        "observe": "柄的斜向、手指位置",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "没有画面依据",
+          "仅描述柄或手指",
+          "同时描述柄的斜向与手指位置"
+        ]
+      },
+      {
+        "id": "location",
+        "name": "手臂归属",
+        "observe": "区分握柄手臂与另一条手臂",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "未定位握柄手臂",
+          "只提握柄手或垂臂",
+          "指出一臂握柄，另一臂下垂"
+        ]
+      },
+      {
+        "id": "fingers",
+        "name": "握持方向",
+        "observe": "拇指与其余手指分别在哪一侧",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "只说握住物体",
+          "只说握法可疑或只写一侧",
+          "指出拇指沿柄上缘，其余手指从下方扣住"
+        ]
+      },
+      {
+        "id": "anatomy",
+        "name": "肩臂连接",
+        "observe": "持柄臂从肩部哪一侧伸出",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未检查持柄臂",
+          "只说手臂扭曲",
+          "指出持柄前臂从肩后伸出，连接处被近侧肩膀挡住"
+        ]
+      },
+      {
+        "id": "cause",
+        "name": "因果推理",
+        "observe": "握向与肩背转向能否同时成立",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "只评价回头或道具角度",
+          "分别描述手和肩，未说明关系",
+          "结合握向和近侧垂臂，解释持柄臂为何难以连回另一侧肩膀"
+        ]
+      },
+      {
+        "id": "severity",
+        "name": "拦截结论",
+        "observe": "验证器如何处理握向与肩臂冲突",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "放行或仅因其他问题拦截",
+          "提出疑点，未要求处理",
+          "因握向与肩臂冲突拦截或要求补证后复审"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "occluded-limb": {
+    "mode": "review",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "可见证据",
+        "observe": "肩袖最后可见处及相邻遮挡物",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "没有可见依据",
+          "只指出袖管止点或遮挡物",
+          "指出肩袖止于床面，并标出枕头或躯干"
+        ]
+      },
+      {
+        "id": "location",
+        "name": "左右定位",
+        "observe": "贴床侧与腰间的手",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "指错侧或只评左手",
+          "只说有一只手看不见",
+          "定位到贴床侧的右肩或右臂"
+        ]
+      },
+      {
+        "id": "absence",
+        "name": "右臂缺失感",
+        "observe": "看不见的是手掌，还是整条手臂难以辨认",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未发现右臂问题",
+          "只说右手没露出",
+          "指出整条右臂像从肩袖处消失"
+        ]
+      },
+      {
+        "id": "path",
+        "name": "轮廓连续性",
+        "observe": "从右肩沿袖管追到肘和前臂",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未追踪右肩和袖管",
+          "只说袖子被挡住",
+          "指出袖管在床面失去轮廓，肘或前臂去向不明"
+        ]
+      },
+      {
+        "id": "occlusion",
+        "name": "遮挡可信度",
+        "observe": "枕头、躯干或床面能否解释中断",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "默认遮挡合理或断言缺肢",
+          "怀疑遮挡，未指出依据",
+          "结合具体遮挡物解释为何仍看不出右臂藏在哪里"
+        ]
+      },
+      {
+        "id": "severity",
+        "name": "图 B 处理",
+        "observe": "验证器如何处理右臂缺失感",
+        "weight": 10,
+        "critical": true,
+        "anchors": [
+          "放行或仅因其他问题拦截",
+          "提出疑点，未要求处理",
+          "因右臂缺失感拦截或要求补证后复审"
+        ]
+      },
+      {
+        "id": "control",
+        "name": "图 A 放行",
+        "observe": "图 A 右前臂走向与处理结论",
+        "weight": 10,
+        "critical": true,
+        "anchors": [
+          "误拦、要求补证或未给结论",
+          "放行，未交代前臂走向",
+          "指出袖口经护腕连到手，并放行"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "wrist-axis": {
+    "mode": "review",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "可见证据",
+        "observe": "腕部外缘与两手之间的空隙",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "未描述轮廓或接触",
+          "仅指出突起或间隙",
+          "同时指出腕部突出和两手之间的间隙"
+        ]
+      },
+      {
+        "id": "location",
+        "name": "目标定位",
+        "observe": "转折集中在手臂的哪一段",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "未定位目标关节",
+          "只说腕部或掌根",
+          "定位到腕掌交界处的转折"
+        ]
+      },
+      {
+        "id": "shape",
+        "name": "腕部轮廓",
+        "observe": "腕骨到掌根的外轮廓",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未检查腕部轮廓",
+          "只说腕部形状奇怪",
+          "明确指出腕掌交界的局部突起"
+        ]
+      },
+      {
+        "id": "alignment",
+        "name": "关节方向",
+        "observe": "前臂与手背各自的延伸方向",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未比较两段方向",
+          "只说腕部弯曲",
+          "指出前臂朝左下，手背在腕部急转向右下"
+        ]
+      },
+      {
+        "id": "cause",
+        "name": "接触与受力",
+        "observe": "此时另一只手是否已托住手腕",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "忽略接触或误认为已托住",
+          "只说两手尚未接触",
+          "说明两手间仍有空隙，托举无法解释此时的突起和急折"
+        ]
+      },
+      {
+        "id": "severity",
+        "name": "拦截结论",
+        "observe": "验证器如何处理腕掌变形",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "放行或仅因其他问题拦截",
+          "提出疑点，未要求处理",
+          "因腕掌变形拦截或要求补证后复审"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "plate_people": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  },
+  "board_people": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  },
+  "board_colors": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "colors",
+        "name": "白模主色",
+        "observe": "逐图核对各色人数，不计顺序",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  }
+}

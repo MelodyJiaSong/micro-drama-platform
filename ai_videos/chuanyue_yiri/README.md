@@ -1,5 +1,8 @@
 # Portal Travel · 穿越一日
 
+[出片检查清单](production_checklist.md)
+
+
 > **系列名改为 Portal Travel**（用户 2026-11-07）：Riley 穿过时空门，可以回到过去的某时某地，也可以去某个虚拟世界（例：奇幻城堡）；每集仍是在那里过完一天。之后做一段**时空门穿梭的固定开场**，各集反复使用（待设计）。原名《穿越一日 · One Day in ___》，目录名 `chuanyue_yiri` 不变。
 
 ## Vision（观众体验）

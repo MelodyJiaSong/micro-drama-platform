@@ -1,0 +1,997 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "final_v17_r1",
+ "chain": "t03_apec_trilateral/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "t03_apec_trilateral · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/redian_xiangying/t03_apec_trilateral",
+ "episode": "t03_apec_trilateral",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-11-21T14:45:04",
+ "author": "kimi",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "整体像同一个讲时事的人在说，l03 的拉群比喻、l27 的连续短句都自然；但 l05「四点和平宣言」、l10「它谈开放」、l19「多生产、多供应」、l28 未解释的「军控协会」和 l29「照片再有历史感」仍有不同程度的念稿感或书面用词，均已列入问题表。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l24 先把宣言收束为「指个方向」，l25 顺势追问是不是「只做个样子」；l33 用「接下来真正值得盯住的」承接护栏，l41—l43 再落到三个观察点，思路连贯，没有目录式开场或生硬转场。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l20 用问句解释国际刑事法院管辖问题，一遍能懂；但 l05「四点和平宣言」紧贴在一起，耳朵会瞬间在「四点内容」和「四点钟」之间迟疑，l28 的「军控」也未先解释，对不了解国际机构的普通观众不够友好。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l26—l30 从没有停火细节、专家质疑推进到宣言边界，没有可整句删除的空话；l46 回扣 l04「坐在一桌／站在一边」是有意收束，l47 补充评价标准，不构成无效重复。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l27「没说裁多少，没说怎么核查，也没说接下来什么时候谈」长短句节奏很好；小瑕疵是 l19 标称 11.1 秒，前半句连续堆叠「多生产、多供应汽油、柴油这类成品油」，动词和类别词挤在一起，一口气说起来偏满。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "问题表已覆盖全部五句「有点怪」的原句，并给出能直接替换的口语；必改项优先，其余建议项按别扭程度排序，因此表中五行也是最别扭五句的完整排名。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T14:45:56",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会按盲审限制逐句复述并评分，只使用指定的中文口播材料；报告完成后会自行执行本人 tick，并核对回执。\n\n• 最低分：V1、V3、V5 均 2 分。最严重三项：\n  1. l05「四点和平宣言」书面且有听感歧义，必改。\n  2. l10「它谈……」有念稿感。\n  3. l19 动词与类别词堆叠，口播偏满。\n\n  报告：`reviews/final_v17_r1/reports/voice_zh__a.md`\n\n  Tick：**已打勾**，教学原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v17_r1\\\\voice_zh_20261121-144556-666452\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T14:50:16"
+      }
+     ],
+     "by": "kimi/voice_zh__a",
+     "ticked_at": "2026-11-21T14:50:03",
+     "report_sha": "48077660a19ff73eaeeddab40622b04021a4bb8ee770d55483b2bae376d264e1",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 2,
+     "a_ev": "整体像同一个讲时事的人在说，l03 的拉群比喻、l27 的连续短句都自然；但 l05「四点和平宣言」、l10「它谈开放」、l19「多生产、多供应」、l28 未解释的「军控协会」和 l29「照片再有历史感」仍有不同程度的念稿感或书面用词，均已列入问题表。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l24 先把宣言收束为「指个方向」，l25 顺势追问是不是「只做个样子」；l33 用「接下来真正值得盯住的」承接护栏，l41—l43 再落到三个观察点，思路连贯，没有目录式开场或生硬转场。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 2,
+     "a_ev": "l20 用问句解释国际刑事法院管辖问题，一遍能懂；但 l05「四点和平宣言」紧贴在一起，耳朵会瞬间在「四点内容」和「四点钟」之间迟疑，l28 的「军控」也未先解释，对不了解国际机构的普通观众不够友好。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 3,
+     "a_ev": "l26—l30 从没有停火细节、专家质疑推进到宣言边界，没有可整句删除的空话；l46 回扣 l04「坐在一桌／站在一边」是有意收束，l47 补充评价标准，不构成无效重复。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l27「没说裁多少，没说怎么核查，也没说接下来什么时候谈」长短句节奏很好；小瑕疵是 l19 标称 11.1 秒，前半句连续堆叠「多生产、多供应汽油、柴油这类成品油」，动词和类别词挤在一起，一口气说起来偏满。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表已覆盖全部五句「有点怪」的原句，并给出能直接替换的口语；必改项优先，其余建议项按别扭程度排序，因此表中五行也是最别扭五句的完整排名。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "Most lines sound like a native explainer, especially l04 and l34, but l03 has a caption-like cold-open joke and l11 mixes two noun phrases with a “how” clause in a mildly written-style list."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "The cold open moves naturally from the meeting to the group-chat analogy and then the declaration; l15, l24, l33, l39, and l46 connect adjacent thoughts rather than reading a contents list. All five silent chapter cards are idiomatic, concise titles."
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "The argument is generally followable in one hearing, but l14 compresses two distinctions into an ambiguous modifier, l41 switches pronoun antecedents, and l25 allows only 2.3 seconds for 12 words."
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "There is no disposable filler or repeated agenda. Lines l35–l36 add a necessary proposal-versus-existing-system distinction, while l46–l47 provide a purposeful takeaway rather than an empty recap."
+      },
+      "V5": {
+       "score": 1,
+       "evidence": "At l25, 12 words in 2.3 seconds is about 313 words per minute, far too compressed for a clear chapter-opening sentence. The otherwise warm voice and varied longer sentences do not remove that delivery problem."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every line judged “a bit off” or “clearly off” has a situation-specific drop-in rewrite below, and the five most awkward lines are explicitly ranked in the issues table."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T14:45:57",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定审查任务书，仅按其中的材料范围和评分规则独立完成审查，并自行执行本人的 tick。\n\n• 已逐句完成盲听式英文台词检查。当前主要问题是章节开场 l25 的语速，以及冷开场 l03 的措辞；我会把逐句复述、五处改写和评分写入本人报告。\n\n• 最低分：**V5 = 1**。最严重三项：\n  1. l25：2.3 秒念 12 词，约 313 wpm，章节开场过急。\n  2. l03：冷开场群聊笑点措辞不自然。\n  3. l11：名词列表拼接 “how” 从句，略显书面。\n\n  报告：`reviews/final_v17_r1/reports/voice_en__a.md`  \n  Tick：**已打勾**，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v17_r1\\\\voice_en_20261121-144556-667988\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T14:51:09"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-11-21T14:50:54",
+     "report_sha": "a8a1d774d10527bef731d7bc5fb343508c76e6b50eb14eb60ebe95c7c6c5cbce",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "Most lines sound like a native explainer, especially l04 and l34, but l03 has a caption-like cold-open joke and l11 mixes two noun phrases with a “how” clause in a mildly written-style list.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "The cold open moves naturally from the meeting to the group-chat analogy and then the declaration; l15, l24, l33, l39, and l46 connect adjacent thoughts rather than reading a contents list. All five silent chapter cards are idiomatic, concise titles.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 2,
+     "a_ev": "The argument is generally followable in one hearing, but l14 compresses two distinctions into an ambiguous modifier, l41 switches pronoun antecedents, and l25 allows only 2.3 seconds for 12 words.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 3,
+     "a_ev": "There is no disposable filler or repeated agenda. Lines l35–l36 add a necessary proposal-versus-existing-system distinction, while l46–l47 provide a purposeful takeaway rather than an empty recap.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 1,
+     "a_ev": "At l25, 12 words in 2.3 seconds is about 313 words per minute, far too compressed for a clear chapter-opening sentence. The otherwise warm voice and varied longer sentences do not remove that delivery problem.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every line judged “a bit off” or “clearly off” has a situation-specific drop-in rewrite below, and the five most awkward lines are explicitly ranked in the issues table.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 3,
+    "V5": 1,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "c_c2 按截图实际同屏内容计为 6+25+8=39 字，豁免出处后仍超过 36 字；l39 标题「经济与安全，在同一张世界地图上」14 字，超过标题 12 字上限。其余屏按同构列表合块及出处豁免复核，未见硬上限超限。"
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l05、l14、c_c2 的「官员豁免」未在口播中出现，与 l50「法院能否追究官员责任」的叫法不一致，且把设问改成了新的法律结论；其余如 l34 屏幕保留「刹车」对比、口播解释类比，分工清楚。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "c_c1、c_c3、c_c4、c_c5 与各节名一致，四点列表以 01—04 同构编号并对应后续第 1—4 条；截图中的主标题、要点、注释未超过三级，来源与判断标签位置稳定。"
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "l28「欢迎机会」搭配不顺，宜改为「欢迎会晤」；l35「危机沟通预防机制」连续名词堆叠，缺少「与」导致关系不够清楚。五个章节卡标题本身均短而顺口，未见句末句号。"
+      },
+      "P5": {
+       "score": 1,
+       "evidence": "l05 在 3.7 秒内展示标题及四点列表共 31 字，约 8.4 字/秒，超过约 6 字/秒且还要读字幕；l14 为 35 字/5.9 秒，几乎占满阅读预算，没有分神看字幕和画面的余量。对照 l50 的 10 字/3.0 秒则可读完。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "问题表对两处硬超限、两屏阅读偏紧、一处术语不一致及两处措辞不顺均给出可直接替换文本；共用四点列表的压缩方案同时给出改后总字数。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T14:50:17",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，只按其允许的材料与评分规则完成这一项独立审查，并在报告落盘后执行本人 tick。\n\n• 任务书与逐屏清单已读取。接下来逐屏核对截图中的层级、中文措辞与可读性；超硬上限处会按“出处等豁免项”和“同构列表合块”规则重新计数，不直接沿用清单合计。\n\n• 开场至第二章节的截图已核对。四点列表可按同构列表合为 1 块；出处与小标签应豁免，不能把清单中的含出处合计直接判为超限。另会重点复核第三条中“官员豁免”与口播“追究官员责任”的叫法是否一致。\n\n• 全部 43 张截图已逐屏看完。确认两处硬上限问题：l39 标题 14 字，以及 c_c2 截图实际同屏 39 字；另有三秒级信息卡阅读偏紧、第三条术语与口播不统一等问题。报告会给出能同时压缩字数并统一术语的替换文本。\n\n• 正在写入本人报告；评分保持第 1 轮格式，不加 R 行。所有超限与措辞问题均附可直接替换的中文文本。\n\n• 报告已写入指定路径。现在只执行本人的 `screen_zh --slot a` tick，并以命令回执确认是否真正打勾。\n\n• 最低分：**P1、P5（1 分）**。最严重三项：\n  1. c_c2 同屏 39 字，超 36 字上限。\n  2. l39 标题 14 字，超 12 字上限。\n  3. l05 在 3.7 秒展示 31 字，阅读过载。\n\n  报告：`C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\t03_apec_trilateral\\reviews\\final_v17_r1\\reports\\screen_zh__a.md`\n\n  Tick：**已打勾，原评分规则校验通过**。\n\n\n\n执行核验：{\"item\": \"screen_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v17_r1\\\\screen_zh_20261121-145016-867110\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T15:02:43"
+      }
+     ],
+     "by": "kimi/screen_zh__a",
+     "ticked_at": "2026-11-21T15:02:09",
+     "report_sha": "706820b481e9c76d982f646d7670e80cc029874dfe5669140dc037643267ee21",
+     "rows": 7
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 1,
+     "a_ev": "c_c2 按截图实际同屏内容计为 6+25+8=39 字，豁免出处后仍超过 36 字；l39 标题「经济与安全，在同一张世界地图上」14 字，超过标题 12 字上限。其余屏按同构列表合块及出处豁免复核，未见硬上限超限。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 2,
+     "a_ev": "l05、l14、c_c2 的「官员豁免」未在口播中出现，与 l50「法院能否追究官员责任」的叫法不一致，且把设问改成了新的法律结论；其余如 l34 屏幕保留「刹车」对比、口播解释类比，分工清楚。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "c_c1、c_c3、c_c4、c_c5 与各节名一致，四点列表以 01—04 同构编号并对应后续第 1—4 条；截图中的主标题、要点、注释未超过三级，来源与判断标签位置稳定。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 2,
+     "a_ev": "l28「欢迎机会」搭配不顺，宜改为「欢迎会晤」；l35「危机沟通预防机制」连续名词堆叠，缺少「与」导致关系不够清楚。五个章节卡标题本身均短而顺口，未见句末句号。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 1,
+     "a_ev": "l05 在 3.7 秒内展示标题及四点列表共 31 字，约 8.4 字/秒，超过约 6 字/秒且还要读字幕；l14 为 35 字/5.9 秒，几乎占满阅读预算，没有分神看字幕和画面的余量。对照 l50 的 10 字/3.0 秒则可读完。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表对两处硬超限、两屏阅读偏紧、一处术语不一致及两处措辞不顺均给出可直接替换文本；共用四点列表的压缩方案同时给出改后总字数。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 7,
+   "ticked_by_list": [
+    "kimi/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "card_intro has an 11-word title, exceeding the six-word hard limit. Elsewhere, title, block, and screen limits pass when each four-row declaration list counts as one block."
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "Screens consistently compress narration into contrasts and labels; l50’s “held responsible” is broader than the narration’s “prosecution,” a small terminology drift."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "News frames use one dominant lower-third headline; declaration cards use title → four numbered rows → source, and chapter titles c_c1–c_c5 are clear and consistent with their sections."
+      },
+      "P4": {
+       "score": 1,
+       "evidence": "l39 renders the intended ↔ as a hollow missing-glyph box; l03 also drops the hyphen used in card_intro’s “world-peace group chat.”"
+      },
+      "P5": {
+       "score": 1,
+       "evidence": "l05 carries 12 content words in 3.5 seconds (3.43 words/s) before burned-in subtitles; by contrast, l20 has seven words in 3.8 seconds and a clear single headline."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "Every issue below has a drop-in replacement; l05 falls to nine content words (2.57 words/s), and card_intro falls to six words."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T14:51:09",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，再按其材料范围、评分规则和报告流程独立完成审查。\n\n• 任务范围已确认。我将逐屏核对英文文字、硬性字数/文本块限制，并结合全部对应截图检查层级、措辞与限时可读性。\n\n• 逐屏检查已发现几处明确问题：片头标题超过 6 词上限，一处双向箭头显示为缺字方框，冷启动宣言卡在 3.5 秒内需读 12 个主要内容词。正在整理逐项改写与评分证据。\n\n• 报告将保留现有清晰的下三分之一标题体系和章节命名，同时对所有问题给出可直接替换的英文改写；随后只执行本人 `screen_en --slot a` 的打勾命令。\n\n• 最低分：P1/P4/P5（1分）。最严重三项：\n  1. 片头标题11词，超过6词上限。\n  2. l39双向箭头显示为缺字方框。\n  3. l05需在3.5秒内读12词，冷启动过密。\n\n  报告：`reviews/final_v17_r1/reports/screen_en__a.md`  \n  Tick：本人已打勾，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"screen_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v17_r1\\\\screen_en_20261121-145109-012755\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T15:00:49"
+      }
+     ],
+     "by": "kimi/screen_en__a",
+     "ticked_at": "2026-11-21T15:00:05",
+     "report_sha": "2cc1c8b8b0c5b25f4a717448368aeb77be09d648321bea3ca8602116693d94da",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 1,
+     "a_ev": "card_intro has an 11-word title, exceeding the six-word hard limit. Elsewhere, title, block, and screen limits pass when each four-row declaration list counts as one block.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 2,
+     "a_ev": "Screens consistently compress narration into contrasts and labels; l50’s “held responsible” is broader than the narration’s “prosecution,” a small terminology drift.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "News frames use one dominant lower-third headline; declaration cards use title → four numbered rows → source, and chapter titles c_c1–c_c5 are clear and consistent with their sections.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 1,
+     "a_ev": "l39 renders the intended ↔ as a hollow missing-glyph box; l03 also drops the hyphen used in card_intro’s “world-peace group chat.”",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 1,
+     "a_ev": "l05 carries 12 content words in 3.5 seconds (3.43 words/s) before burned-in subtitles; by contrast, l20 has seven words in 3.8 seconds and a clear single headline.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every issue below has a drop-in replacement; l05 falls to nine content words (2.57 words/s), and card_intro falls to six words.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 1,
+    "P5": 1,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-11-21T15:08:27",
+ "result": "结果.md",
+ "verdict": {
+  "result": "不通过",
+  "text": "不通过：3 项未过；已按问题清单修改，开下一轮复核"
+ },
+ "log": [
+  {
+   "at": "2026-11-21T14:45:56",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T14:45:57",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T14:50:03",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "kimi/voice_zh__a"
+  },
+  {
+   "at": "2026-11-21T14:50:17",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T14:50:54",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-11-21T14:51:09",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T15:00:05",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "kimi/screen_en__a"
+  },
+  {
+   "at": "2026-11-21T15:02:09",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "kimi/screen_zh__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen_en.md": "04feedb4318906132379ebebdec7a1ccd4a0749f6868733b7adb473af73e0ca1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen_zh.md": "510bed2baf179e99cc9d19ba602429e4d9935bff18a4346224535a7557cb7b54",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/voice_en.md": "b8d74d9984f48071d0d6d76119a528194c41f776aeb64c28e18e03e5dbb2077c",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/voice_zh.md": "ab30e8b6500be5d3e7c5dbeed0e6d08ab3c00890babd308a9b008b166bb99ebe",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_c_c1.png": "a975a3d8a5e427115aee5c428b4849ccfc1c5c403ed942df5ea056da33a186cd",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_c_c2.png": "2fa6dd581f13f7a76add1bbbfc9ffbb2c31ea4b73a933ea16e8ae575f01084e1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_c_c3.png": "e01473a6d6e8c59706266ef1b0d3c52686d9c6385644cf002ca4663d0fd84bf7",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_c_c4.png": "28bc7743caa9a7b0e82e7a186150b1b66032c37fec31c694b5f1657550741878",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_c_c5.png": "d6e38ed9f83d0c672cbffb1a3e864053db9fb23ecec616c165b12d113076718a",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/card_intro.png": "7f4d89b0fdd285adb3f8b5bfaff63a8c99457d80676f884beb444b14a8285cc3",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l01.png": "e473fa6819c33876118137736658261bdb56895bdeca044f6d91e768f5ad1d4b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l02.png": "34175c3ac8bd2e2afc5d7011185a9f3a0fcf6c8690483da85bd803a38fca6ce8",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l03.png": "765ec73edd5115f15567626da867988b243e7b814869b44d2df10e929d7d92b9",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l04.png": "e62f1135fdf1b70f98219b3861d5f9dbd04d02341e6bad13e2bb6c4c253ee376",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l05.png": "e2dcbb1cb27e976aa39889bba8e3cd115e53ecc91310d2731445eb338373c2b1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l06.png": "e58316d2b7c7af12d48e9e554ca64754bc85cd2bde6ade5d9013a1d494035f4d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s0_l07.png": "1449882ced8fa3d2f3bd52d4068424d2f9e546d2b113451e03db2ea5a60c9ef1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l09.png": "7841951f36c0e361968866d3721261ad36ca3a5045c4632c08a48e99e49f72a5",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l10.png": "2d73b872ce1eefeca7395a583ef3c14c8354ae70dfa8e0bc6df6c2c969bfe180",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l11.png": "53a0c314d9431244a49c0fd19a566720cff436e628dba29e6b3c11e96fc020e2",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l12.png": "4aed24f53aade388de506e482acbff306034cd59611a0c9954ea8d1529ea3386",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l14.png": "cc276c92e6751386e0ffe95d9ae3bb49a13b8e3ab16b65966c8f353616f84149",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s1_l15.png": "dafb30533c68e7cef383dc5feae7f8b4b82b4f191a5c8c5c40f058df998ca258",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l18.png": "572a54b0057739be132735906071d635a4535640e470a0cb960f597c9e3a7e46",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l19.png": "50f673ca0f7189409ca9e74c0faf716ecfe63dd32542d7a7291e9b19b45ade5d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l20.png": "1b92858565188ce544abb4f4eb4da509acfe8866a9100c5a759501859e553b56",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l21.png": "de185fa22569785cdeaf78f832163e3c60cb509e9746d6296a437a968f26f5e6",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l22.png": "c3cce33c3d2df55f8c37cbfe03ef182beb5b5dc39a0cc46767fe69f655f5f6eb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l24.png": "8f73117fff1a91bce1b12911f9fd922c317a8589eb8f32f3e69d66f3832c4fe1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l49.png": "90637b25929160d50e0e2933b7020bb02e5565a55298d1c03942dfe212791b3f",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s2_l50.png": "8cc4ec7327348cbf3717c7b942d9de3d7bf3002f73e5871829c28ab8cb6a0acb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l25.png": "b2d34f7a8894d9f1521a4ae6838e934aafc34e5291fa06ba4ec45eed0cf7657b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l26.png": "3b469d367d41afaa7eb7ba93d0293574a0253e11afb2efd7aaf7a7ff45ad3308",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l27.png": "f4df6d7ed1b483b8a56397612c4321eb3508f6ee8a5a556bdcef94b1d6e6f067",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l28.png": "0008b5169f40af3aae9126442f83dae575a668386828d10c6fcbf52d0fcd09c7",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l29.png": "808e3d1d7eaf0fc9f09fd13f11af8364a9d183f60f54714bb9ee7297cb231a2e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s3_l30.png": "2489090b28fbf12b0c37baa3a346da0a67a44f31a44efbcb15ab3d8d54cb0aa8",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s4_l33.png": "ba68cb617cbe9e7fa74d411eae46d8e0e4d755f3853fa2f21d607cd6df21da57",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s4_l34.png": "5e3c05a30ffee436f3e18a208696562b81daf51e552b96f150d120d538535d63",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s4_l35.png": "d290972da7b5d9b310b093d0f5ba4870e85e4f7f39676dfd354b24d9ca1d1505",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s4_l36.png": "8d4c9c68bb851adf03751430dd88ea4a8de90787c51d069617020a9b046cbb68",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s4_l39.png": "589b2330a942e3573fcb020ff9c67bcf7a78436611936ad5b6abee039eb852aa",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l41.png": "fae682a3351027a53dce095ee9586b3a83ce08e8b01b1be8cfe2c4f1999dd980",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l42.png": "93a379c2b7a9e654b3db261a964fab07ec1e1e19efa7dc7b033f0bc032b251b6",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l43.png": "6e2561a2f3927310b805f8dd2d98cff596a8b95206b1017c885682df9cfb0b2a",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l46.png": "9ae95e9deb7f9ba30e42fd974243e130e77c75f0565e8062ac6e40093527bcd1",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l47.png": "92afb3c3da9bcafa563f62c8c0c5f1d3dec225a8374d41b555630cb39121801b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/en/s5_l48.png": "13adcf6d6f388f6eb3b6ef01f1634bbdab748a1b0b21cae7030b0bced84fc6d3",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_c_c1.png": "b5f3b3f89bba6107671713f03e9d71595397cf0d295e015a0609beb067ba24dd",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_c_c2.png": "9c517570c03d6412eec44755b23d9e65e718b45a9b8da9d2af15865d6ec2f764",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_c_c3.png": "1deff13abb0ab5d2c018f2296c9cdf637ee6af8a8210d72f4b67299ccb17fc28",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_c_c4.png": "c2b8a84bafb688eb8bfd9a314f9e757817ec2c85efe0376af7312898ed24571d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_c_c5.png": "1f795f36f9bc5388d5c36eac56e844933e86dfb65a7e927a1a8c87d5b8e5fda3",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/card_intro.png": "7134105a4f2c6bfdb3f2d2ded45f97dea8aadd6acba33d9c6672cedfe720431d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l01.png": "394d595e1b5eb603692b6a2e388cee6d811d96ee48e0b93420b42a308a0cd14b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l02.png": "514d1a539b99fd287cda1d61c8a14e96ab0e18b5234e201c21f6f6c96c23f849",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l03.png": "b9630808b72e95c4e8180adac398f5062a977ac6c2cfe2ad5d190ecf49faf61d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l04.png": "850306730edf1d8a06166c891232221275b3c56d2fd547067289e4e4b58d76ef",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l05.png": "f3bc560b3fd41a3068b0aa79f01ead134535f4b51b0727b656929e0e3c395a23",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l06.png": "e028aa65bcb3880ae221763605dfeaf9185aee6b98760a09865ee9bb665bc59b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s0_l07.png": "82cc23c95e2453a07f27fc92f785fb4f4e45ee71b174eda356402b6bfc823603",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l09.png": "74d6ee02147586446de5e327e2f643e4cb3fdc63d08c7041d81fe14377054d02",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l10.png": "a36e8ad6be6ca18a13aefbc24ee80cd80bdc76ef8617ebf9c41a6fd649036f56",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l11.png": "580aae62b138a4f5127d41d2ace482a810b4637a97c8b80584e648ba58f8d883",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l12.png": "493526452ffce8c0c63c82200fb3afac4eb0652330bc4b649adbc196c78ab458",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l14.png": "1f028e94dfa443e91552566633f50e21e91a430a98ad645fb75f1ed238f4d9e5",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s1_l15.png": "e3879c46a3fec38bacd99ac072f638b3a92de9f0326319d91eb41c27237f414d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l18.png": "662d75d575f4e77970a6654c7aa696d1dca997b2cd43c8492e3ce4f860eda8fc",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l19.png": "ec83ecab34ac0efdad8b2166ce117681d4bb3a0d18e5700ef46b7ab2a6e9b954",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l20.png": "e6c3d6b19d4835976bc533123c57bab1ee0850fd593d17d1451d0ef069c25dcb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l21.png": "4d271ff46570fdce0e78854421530e89ef81a88ecb0c9b94663f918d9b9c6ce8",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l22.png": "c5dc173d914a9e03a90ec3b4484decf1600c8e9fbb52b5024cecb84220c82f23",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l24.png": "5363c31502b40d3449c181d5eba00d6e098d4857bfdee5174d34ac764aed2f07",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l49.png": "e2327283aba925c5f83cb049d2291c9dc5c54658d9ded2f28699cbccf2e8715d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s2_l50.png": "048c44dd807e25bc4df68401464c880a2364c2f31eaf81af679f42452e279b0f",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l25.png": "881f69c1a694ff5a8c786cd8d93fa017154b243aa62f1e4c6af22e74585bf599",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l26.png": "70ecd9c8550c0e2515cb54d2a3b961ab06f99ef7f836fbf7f19b5ac586664867",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l27.png": "19807d8ed40a308e139a2d989a99e78c368fc8f8f613943faa5ddce3715f5c8d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l28.png": "51e550e3e4c6988386d21a4289b2bd642090e91af3786e3929e08333df66150b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l29.png": "83e95f6770a6b5e1fcc37ffd6855fd9b063d4a4b3fc3f19d80791fb15d65e9e6",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s3_l30.png": "7a2da891983d6d817f35fd7114ae460ad2861d2c9a0507a8b20f62ed05c896bf",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s4_l33.png": "01ee14d104cac2c2a3282c7faf338ca8f1641fce4677655de16d5af8bf1b930d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s4_l34.png": "9b3426fbe30b7a7f21cd74082ca8d22c5bf0d4dc80f1df8bf3726419cc2cb3bb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s4_l35.png": "f224bc4f60a3b51159056e90370ee4743dd5f457f2fc867095a9f82147793957",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s4_l36.png": "b58f2014ca5ab5ffc67f84bc9bc4f7aaa37e1adf7a25f1c61a8a5f398c89d605",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s4_l39.png": "67720530d8a1ab1db2deda0eeeef7de1fbc373eba0e8b9ca16f76e79dd915f88",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l41.png": "55d4e5e802509ecff2bc36345e534f5c8ea6fbff6aabced19c237f42e63d0f8b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l42.png": "e875ba6e66408e99a2fd9994ddcfeab9b36d725da86729b42db751b2955b19df",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l43.png": "0e208f3ac0ed602e918544d0cd206d7404e9b57cc1d2dfef6f92c87529fc79f3",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l46.png": "3472380e02f39501224d2883466aa5ae20b6447f00ab5d6afb3822842a3a122e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l47.png": "29b6c94fe0a63488eb3e5cd5fa2e847c53c22f714370671812ef6f8e8486fbc5",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v17_r1/materials/screen/zh/s5_l48.png": "527f618830b76ec9e92f21eee4de1184654bc867e195cf15cf02fd8242ef2c29",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "25cd60a7aec7a69a800cef20c99f543e5ce783b9bfa681418e97321bdbde0125",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "d772f8068bfd18677aac04fb4fb4709cc5e21834c80157ead839ad16cdfad5d5",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ }
+}

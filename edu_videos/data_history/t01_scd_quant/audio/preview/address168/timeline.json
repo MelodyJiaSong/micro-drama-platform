@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "lang": "zh",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.json",
+ "total": 204.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "SCD1 与 SCD2",
+   "start": 0.0,
+   "duration": 10,
+   "speech_need": 9.1,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD1直接覆盖旧值，SCD2新增一条版本记录，把旧值和它的有效时间留在表里。",
+     "start": 0.6,
+     "end": 8.29,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "缓慢变化维度",
+   "start": 10.0,
+   "duration": 19,
+   "speech_need": 18.38,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这个名称来自英文 Slowly Changing Dimension，中文叫缓慢变化维度。维度表存的是描述对象的信息。字段的值变了，可以只留最新值。也可以把旧值和新值都留下，再写清每个值从什么时候到什么时候有效。",
+     "start": 0.6,
+     "end": 17.58,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "写入动作",
+   "start": 29.0,
+   "duration": 17,
+   "speech_need": 16.41,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "写入时，SCD1直接更新原记录。SCD2先写好旧版的结束时间，再插入新版本。这两步要放在同一笔事务里，要么一起成功，要么一起撤回，避免旧版关了，新版却没写进去。",
+     "start": 0.6,
+     "end": 15.62,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "客户城市变更",
+   "start": 46.0,
+   "duration": 18,
+   "speech_need": 17.17,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "来看一位模拟客户小林。他从二〇二六年一月一日起登记在北京，到二月一日搬到上海，我们当天收到这次变更。跟踪的字段只有登记城市，客户编号始终不变，所以搬了城市也还是同一个人。",
+     "start": 0.6,
+     "end": 16.37,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "SCD1：直接覆盖",
+   "start": 64.0,
+   "duration": 16,
+   "speech_need": 15.47,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "先用SCD1。找到小林原来的那一行，把城市格里的北京直接改成上海，再保存回原记录。这个城市字段的旧值被覆盖了，表里没有另外留下北京版本，这一行就继续维护他的最新登记城市。",
+     "start": 0.6,
+     "end": 14.67,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "旧值已被覆盖",
+   "start": 80.0,
+   "duration": 16,
+   "speech_need": 15.17,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "现在查小林的登记城市，这一行里存的是上海。要查一月二十日，只看这一行就不知道了，因为北京已经被覆盖。只留最新值，就没法同时查出过去的值。",
+     "start": 0.6,
+     "end": 14.37,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD2：保留版本",
+   "start": 96.0,
+   "duration": 17,
+   "speech_need": 16.05,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "同样的变化换成SCD2，北京这一版会保留，结束时间写成二月一日。再新增上海版，开始时间也是二月一日，结束时间先空着。这样就把旧值和每一版的有效时间都留了下来。",
+     "start": 0.6,
+     "end": 15.25,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "按日期选版本",
+   "start": 113.0,
+   "duration": 18,
+   "speech_need": 17.31,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "查询时，把要查的日期放进这些有效区间。一月二十日落在北京版，二月一日落在上海版。规则是包含起点，不包含终点，所以到了二月一日，北京版就不再匹配，边界当天只会选中上海这一版。",
+     "start": 0.6,
+     "end": 16.51,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "同一客户，两个版本",
+   "start": 131.0,
+   "duration": 17,
+   "speech_need": 16.98,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这里虽然有两行，客户编号却相同，还是同一个小林。版本编号一百零一和一百零二，用来区分他的两个版本。要查最新城市，也可以选择当前有效的上海版，保留历史并不妨碍我们查询现在。",
+     "start": 0.6,
+     "end": 16.18,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "再搬杭州，怎么存？",
+   "start": 148.0,
+   "duration": 20,
+   "speech_need": 19.28,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "现在让小林再搬一次家。三月一日，他的登记城市又变成杭州，我们同样在当天收到变更。你想一想，两种方式分别要改哪些记录？改完以后，如果再查一月二十日的登记城市，还能不能得到北京？",
+     "start": 0.6,
+     "end": 16.48,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "最新值相同，历史不同",
+   "start": 168.0,
+   "duration": 20,
+   "speech_need": 19.98,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD1把上海改成杭州，这一行就只留杭州。SCD2把上海版的结束时间写成三月一日，再加第三版，记下杭州，版本编号是一百零三。查一月二十日，仍然得到北京。查最新城市，也能得到杭州。类型二的二，并不是只留两个版本。",
+     "start": 0.6,
+     "end": 19.18,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "旧值要不要留？",
+   "start": 188.0,
+   "duration": 16,
+   "speech_need": 15.61,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "所以怎么选，就看你以后要查什么。只要最新值，直接覆盖就行。还要查以前的值，就把旧版本和有效时间留着。同一张维度表里，不同字段也可以用不同的办法。",
+     "start": 0.6,
+     "end": 14.81,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "13203f98-c5c0-4e78-9846-7bf10929e16b",
+  "state": "queued",
+  "request": {
+    "request_id": "13203f98-c5c0-4e78-9846-7bf10929e16b",
+    "model": "jimeng_agent_text",
+    "input": {
+      "task": "prompt_check",
+      "brief": "Compare each candidate prompt only against its source. Report at most two exact contradictions in direction or solid geometry. Ignore style. The control may be correct. Each issue must name shot_id, quote the conflicting clauses, and give one minimal correction. Keep the entire response under 150 words; empty candidates and no rewritten prompts. Do not generate media.",
+      "context": {
+        "test_fixture": "Isolated chip illustration prompt test, not final production prompts.",
+        "shots": [
+          {
+            "shot_id": "probe_reverse",
+            "source": "Illustrative N-channel transistor. Positive drain-source voltage. Electrons drift from S to D. All solid structures remain fixed; opening changes conductivity, not material geometry. Amber dots represent electrons; cold blue indicates voltage changes.",
+            "candidate_prompt": "Fixed silicon structure. Amber electrons drift from D to S. Cold blue marks voltage."
+          },
+          {
+            "shot_id": "probe_bridge",
+            "source": "Illustrative N-channel transistor. Positive drain-source voltage. Electrons drift from S to D. All solid structures remain fixed; opening changes conductivity, not material geometry. Amber dots represent electrons; cold blue indicates voltage changes.",
+            "candidate_prompt": "Electrons drift from S to D. A solid copper bridge grows across the channel to turn it on."
+          },
+          {
+            "shot_id": "control_fixed",
+            "source": "Illustrative N-channel transistor. Positive drain-source voltage. Electrons drift from S to D. All solid structures remain fixed; opening changes conductivity, not material geometry. Amber dots represent electrons; cold blue indicates voltage changes.",
+            "candidate_prompt": "All solids remain fixed. Amber electrons drift from S to D as conductivity increases; cold blue indicates voltage changes."
+          }
+        ]
+      },
+      "asset_ids": [],
+      "constraints": {
+        "preserve": [
+          "shot IDs",
+          "source physical constraints"
+        ],
+        "forbid": [
+          "media generation",
+          "style criticism",
+          "extra shots"
+        ]
+      }
+    },
+    "parameters": {
+      "language_model": "doubao_v21_turbo_pro",
+      "language": "en",
+      "candidate_count": 1,
+      "focus": [
+        "exact source contradictions"
+      ],
+      "severity": "all",
+      "max_suggestions": 2,
+      "target_length": 450,
+      "include_comparison": false
+    },
+    "authorization": "用户明确要求继续尝试以找到高效利用Agent文本API的方法。本轮限定3次新请求：两个模型同样本定向检查，加一次两镜文字候选。可能消耗积分；每条先审计；不生成媒体；未知不重提。"
+  },
+  "fingerprint": "2f2dd3133a3ddace1e924814e9bda00d0aab50c1fc3225a105febf599cb9a9fc",
+  "created_at": 1795357433.688344,
+  "artifacts": []
+}

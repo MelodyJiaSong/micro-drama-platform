@@ -1,0 +1,113 @@
+{
+  "review": "Targeted design preflight for english215r2 V13 V20B L16",
+  "worker_id": "/root/en211_visual",
+  "reviewed_at": "2026-11-29T09:03:06.800253+00:00",
+  "status": "PASS_SCOPED_REPAIR_DESIGN",
+  "scope": "Only the actual V13/V20B/L16 prompt files, actual images[3] cropped-particle bindings, and particle_only.jpg were reviewed. This is design readiness, not generated-media acceptance.",
+  "generation_plan": "reviews/english215r2/generation_plan.json",
+  "generation_plan_sha256": "391317d817fc173c82353ee4e71b56540783333475dd4348e9fea1a422e41735",
+  "checks": [
+    {
+      "shot": "V13",
+      "prompt": "renders/english215r2/V13/pack/prompt.txt",
+      "prompt_sha256": "c6e958cc6a7029206219a0d4684ef9a0a8e98198a5f07c276e19fd8ab2ca90a7",
+      "prompt_manifest_match": true,
+      "manifest": "renders/english215r2/V13/pack/manifest.json",
+      "manifest_sha256": "8cc807b6a479783e63a29f716f4a737e02fdc7111a60773420d6e13084f5e307",
+      "actual_image4": {
+        "file": "renders/english215r2/references/particle_only.jpg",
+        "sha256": "e00b8f72d46221127ecb24b800e270cb2a8959d184a24bad083bf20498449024",
+        "source": "reviews/en200/source_frames/L25.jpg",
+        "technical_crop": [
+          604,
+          180,
+          288,
+          280
+        ],
+        "purpose": "particle identity only; exclude surrounding people and most receptor scene"
+      }
+    },
+    {
+      "shot": "V20B",
+      "prompt": "renders/english215r2/V20B/pack/prompt.txt",
+      "prompt_sha256": "041b3438e68d658c9386eaeafbf7de3c6de994c054c850d19bd1f406b18dd0fc",
+      "prompt_manifest_match": true,
+      "manifest": "renders/english215r2/V20B/pack/manifest.json",
+      "manifest_sha256": "fc20533123999d3d5d8b028256a1c1e5e29f11f1756f50ed0b03e7c1aeaed206",
+      "actual_image4": {
+        "file": "renders/english215r2/references/particle_only.jpg",
+        "sha256": "e00b8f72d46221127ecb24b800e270cb2a8959d184a24bad083bf20498449024",
+        "source": "reviews/en200/source_frames/L25.jpg",
+        "technical_crop": [
+          604,
+          180,
+          288,
+          280
+        ],
+        "purpose": "particle identity only; exclude surrounding people and most receptor scene"
+      }
+    },
+    {
+      "shot": "L16",
+      "prompt": "renders/english215r2/L16/pack/prompt.txt",
+      "prompt_sha256": "5b556afc2d1271a9895516d502f8d8f86ad3a18d54036f3dcdf9596ad89b7abd",
+      "prompt_manifest_match": true,
+      "manifest": "renders/english215r2/L16/pack/manifest.json",
+      "manifest_sha256": "d70eb7f1bf6d8e388997d2877af3772f71034d3f91d5432d9a883dcac7fdca13",
+      "actual_image4": {
+        "file": "renders/english215r2/references/particle_only.jpg",
+        "sha256": "e00b8f72d46221127ecb24b800e270cb2a8959d184a24bad083bf20498449024",
+        "source": "reviews/en200/source_frames/L25.jpg",
+        "technical_crop": [
+          604,
+          180,
+          288,
+          280
+        ],
+        "purpose": "particle identity only; exclude surrounding people and most receptor scene"
+      }
+    }
+  ],
+  "design_findings": [
+    {
+      "shot": "V13",
+      "result": "pass_design",
+      "finding": "Fixed upper blood-side and lower wall-side boundaries, sealed downward vesicle transport, contact/merge at the lower membrane, downward fusion pore, and a held final LDL position wholly below the lower boundary explicitly correct the old intracellular-release error."
+    },
+    {
+      "shot": "V20B",
+      "result": "pass_design",
+      "finding": "Two simultaneous matched flat spatial cutaways keep lumen, lining and matrix distinct. More versus fewer particles retained BELOW the lining is explicit, and luminal gold-ball pooling is prohibited. This corrects the old single-tube luminal accumulation scene."
+    },
+    {
+      "shot": "L16",
+      "result": "pass_design",
+      "finding": "A larger triglyceride-rich VLDL leaves the liver; one example loses cargo and shrinks to the canonical LDL while other examples take different paths. The common surface-protein identity is required by the header/reference. This corrects the prior unbanded red endpoint."
+    }
+  ],
+  "cropped_reference": {
+    "path": "renders/english215r2/references/particle_only.jpg",
+    "sha256": "e00b8f72d46221127ecb24b800e270cb2a8959d184a24bad083bf20498449024",
+    "viewed": true,
+    "technical_crop": [
+      604,
+      180,
+      288,
+      280
+    ],
+    "finding": "The particle and continuous pale band dominate the crop. People and most of the original environment are removed. A residual purple receptor fragment and membrane edge remain at the lower/left edge; these are source remnants, not intended mechanism instructions.",
+    "nonblocking_generation_watchpoint": "Generated replacements must not copy that residual receptor into secretion or wall-matrix scenes. Actual output will be judged by the explicit scene/action and destination requirements."
+  },
+  "hard_text_design_blockers": [],
+  "design_prepared": true,
+  "actual_repair_video_accepted": false,
+  "audio_listened": false,
+  "uninterrupted_motion_viewed": false,
+  "paid_generation_submitted_by_reviewer": false,
+  "limits": [
+    "No actual english215r2 video was reviewed.",
+    "No ASR or pronunciation acceptance is implied.",
+    "No source/pack edits or paid calls were performed by this reviewer."
+  ],
+  "report_frozen": true
+}

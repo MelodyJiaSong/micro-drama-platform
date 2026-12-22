@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "worker_id": "fact-review-black-friday-r01",
+  "stage": 2,
+  "role": "researcher",
+  "angle": "fact_check",
+  "status": "complete",
+  "reviewed_at": "2026-11-29",
+  "confidence": "high",
+  "scope": "独立核查候选研究与事实台账；不评吸引力，不修改作者文件。",
+  "inputs": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/claims.json",
+      "sha256": "7fd9f4955e5862ee828018d72c79e406f20f8701ae0b2b9d507e246f57fe1f01"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/event_contract.json",
+      "sha256": "61d382f8308bbc2612e32f9c3b0f0a0d73818d77cc8df87c1699302f5a661beb"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/selection.json",
+      "sha256": "9d9ee6330bee43f43bf5765b683fbfc23954645cd342406b499d97119e231937"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/media_ledger.json",
+      "sha256": "ab7b3257e85b55dd98f839c8af704843a0ab3bf78bd894ac21de975e0eeb452f"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/dossier.md",
+      "sha256": "35a688bd8703ed6d419b6fd7146294c370dcb79ecae9fbd76c58a185f9c65b00"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/selling_points.md",
+      "sha256": "ec8bb31c739cc00d6886c0b779c940ceccdaaf29e0281642bcca05d949337e15"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/audience_evidence.json",
+      "sha256": "64f02e3bd4244ba1ed6975cbb732921709a611ada75a4e5ab40dc8492ec1497c"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/01_discount_strategy.md",
+      "sha256": "b48a984354f97b21ea2d8b810053afbeb208965f57db15079c13a75776833cfc"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/02_shopper_pressure.md",
+      "sha256": "d6528304b2c68107fb5bb17fbc051d8eeb2359ac1ebaaf3167b016b8b69dc86b"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/03_ai_shopping.md",
+      "sha256": "1f4a6f4fe628dffcede1bd02e661d87a2ecbd798b7e7915fb9b91c1113bb8d09"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/04_audience_and_competition.md",
+      "sha256": "af44f4d1aff2417927538878a82b851aa96cb2625640a13783c075e93513e1b0"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/01_topic.md",
+      "sha256": "54f84e04945a87006cac602c70251df5ea887f294a03defa7a9979fdef438469"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/03_handoff.md",
+      "sha256": "e367d14edc8aed904e168ba6e0045cc01ba6b73c1fdfa36ab2f7a9bdec0f3708"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/04_improvements.md",
+      "sha256": "22d5420dcf537a133a2c4569f1a6b6bf2a547a0c4e9b2f8019a3495c9fca4fdd"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/assets/index.md",
+      "sha256": "f34e851c944405b8655b480b5be5db8cfacd6816ae2a1c27a2b70b80c2890205"
+    }
+  ],
+  "must_fix": [
+    {
+      "id": "MF01",
+      "title": "Reuters 3.8%不能被写成与BLS CPI原表不一致或已证错误",
+      "locations": [
+        "_internal/claims.json:15 (F11)",
+        "_internal/research/angles/02_shopper_pressure.md:9",
+        "_internal/research/dossier.md:72",
+        "01_topic.md:15",
+        "03_handoff.md:15,64",
+        "04_improvements.md:11"
+      ],
+      "reason": "Reuters只写“inflation, running at 3.8%”，未注明指标。BEA于2026-11-25发布的10月PCE价格指数同比恰为3.8%，核心PCE为3.3%。因此3.8%与BLS CPI-U 9月同比3.7%、10月总体CPI同比未发布可以同时成立；现稿把不同指标误设为来源矛盾。Reuters究竟指哪项指标仍未明，不能反向断言它一定指PCE。",
+      "minimal_fix": "保留本片采用BLS CPI-U的决定，但将F11及上述正文改为口径说明：BLS五年22.0%、9月CPI-U同比3.7%、10月季调环比0.4%、10月总体同比未发布；Reuters的3.8%未注指标，BEA 10月PCE同比也是3.8%，不作Reuters纠错或“来源差异”插段。F11增加BEA来源并改kind，不再称source_discrepancy。",
+      "sources": [
+        "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+        "https://www.bls.gov/news.release/cpi.nr0.htm",
+        "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"
+      ]
+    },
+    {
+      "id": "MF02",
+      "title": "Reuters的68%不是CMSWire同口径交叉佐证",
+      "locations": [
+        "_internal/claims.json:19 (F15 evidence)",
+        "_internal/research/angles/03_ai_shopping.md:8"
+      ],
+      "reason": "CMSWire转述Adobe最终数据称“AI引荐访问比非AI访问转化高68%”；Reuters原文却称“chatbots和AI浏览器流量转化较一年前高68%”。一个比较非AI组，一个比较上年，分母/时间基准不同。NBC自动字幕支持AI引荐流量同比增长100%，但同样属于媒体转述，不是独立复验。",
+      "minimal_fix": "删除“Reuters和NBC交叉支持68%/100%”及“Reuters也报道68%”所暗示的同口径印证。改为：CMSWire转述Adobe最终数据称AI比非AI高68%；Reuters另写较一年前高68%，两种表述待Adobe最终原稿核定；NBC字幕另述AI流量同比100%。F15主数值继续明确标为二手转述。",
+      "sources": [
+        "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/",
+        "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows",
+        "_internal/research/nbc_black_friday_record.en.vtt:229-239"
+      ]
+    },
+    {
+      "id": "MF03",
+      "title": "用户可见候选点有一处把NRF节前计划缩成实际管理成本",
+      "locations": [
+        "03_handoff.md:30",
+        "_internal/research/selling_points.md:19-22",
+        "_internal/research/angles/04_audience_and_competition.md:17"
+      ],
+      "reason": "03_handoff的R2点1写“销售创新高，82%仍在管理成本”，与黑五实际支出并列时省略了“节前调查、计划”，容易被读成同一批购物者的节后实际行为。Adobe必需品观测与NRF计划调查也是不同来源、不同样本，不能合成一张实测购物清单。claims.json F07/AE01本身的计划限定是正确的。",
+      "minimal_fix": "将候选句改为“Adobe记录黑五线上支出创新高；NRF另一项节前调查中，82%的节日购物者计划管理成本；Reuters转述Adobe称折扣也用于购买必需品”。selling_points和角度四同步补“节前计划”，不把两组数据写成同一样本或实际82%。",
+      "sources": [
+        "https://nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend",
+        "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "id": "W01",
+      "title": "最低广告价例外的发言归属应更精确",
+      "locations": [
+        "_internal/claims.json:9 (F05)",
+        "_internal/research/angles/01_discount_strategy.md:11"
+      ],
+      "detail": "NPR转写中，最低广告价政策及一周例外由记者Kenny Malone概述；Marechal的直接发言支持促销后系统可能卡住。建议写成“NPR解释最低广告价可设一周例外；Marechal另称自动跟价可能卡住”，不要把两句都归为厂商直接说法。"
+    },
+    {
+      "id": "W02",
+      "title": "Target价保需保留合格商品和渠道限制",
+      "locations": [
+        "_internal/claims.json:10 (F06)",
+        "_internal/research/angles/01_discount_strategy.md:12",
+        "_internal/research/selling_points.md:15"
+      ],
+      "detail": "当前页支持“列出Target.com、Target门店和Target Circle，不列竞争对手匹配”。节日条款准确说是11月1日起购买的合格商品，若Target价格在12月24日或之前更低可申请匹配；一般价保有14天规则，且其他Target门店的店内价格匹配被排除。不要缩成所有商品、所有Target渠道无条件互保。"
+    },
+    {
+      "id": "W03",
+      "title": "Bloomberg YouTube快照在现有记录中不完全一致",
+      "locations": [
+        "_internal/claims.json:24 (F20)",
+        "_internal/research/audience_evidence.json:56-64 (AE05)",
+        "_internal/research/angles/04_audience_and_competition.md:10"
+      ],
+      "detail": "正文记1,351次观看、7赞、4评论并称搜索快照；已存bloomberg_ai_shopping.info.json则为1,376、7、3。动态搜索与下载快照可不同，但应分别记观测时间/工具，不混称同一下载时快照。此次未把任何一组当作当前实时数。"
+    },
+    {
+      "id": "W04",
+      "title": "另项10月NRF调查不要沿用11月样本",
+      "locations": [
+        "_internal/claims.json:12 (F08)",
+        "_internal/research/angles/02_shopper_pressure.md:8"
+      ],
+      "detail": "64%/56%来自另一项10月调查；NRF检索结果显示其样本为8,094名成年人、10月1—7日，而不是11月调查的7,956人、10月30日—11月9日。现稿已提醒不混分母；若进入详细方案，应把各自样本写在同句或脚注。"
+    },
+    {
+      "id": "W05",
+      "title": "Adobe直接页面与AI二手指标的证据等级不同",
+      "locations": [
+        "_internal/claims.json:16-22 (F12-F18)",
+        "_internal/research/dossier.md:49-57"
+      ],
+      "detail": "Adobe假日报告直接支持131亿美元和11.1%；此次直接读到的Adobe页面未给出黑五AI流量100%、非AI组转化差68%及F16明细，这些仍只能归于CMSWire二手转述。不要用Adobe直接页面给AI明细升级证据等级。"
+    }
+  ],
+  "confirmed_points": [
+    {
+      "id": "C01",
+      "point": "NPR 11月27日转写确实说Target有50%-off games陈列，包括Sell Me A Sasquatch，本次上架与促销筹备接近一年；Marechal称1—2月推介。",
+      "source": "https://www.npr.org/2026/11/27/nx-s1-6054055/the-strategy-behind-those-black-friday-deals"
+    },
+    {
+      "id": "C02",
+      "point": "网络效应在现稿中正确限定为厂商目标，不是销量、利润或传播结果；促销后价格卡住也正确限定为行业风险，未写成本款已发生。",
+      "source": "https://www.npr.org/2026/11/27/nx-s1-6054055/the-strategy-behind-those-black-friday-deals"
+    },
+    {
+      "id": "C03",
+      "point": "Target官方活动为11月22—29日、数千礼品最高五折；商品搜索快照为9.99美元、reg 19.99美元。当前价保页列Target自身渠道，不列竞争对手，区别于NPR所述零售商自动跟价。",
+      "source": "https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to ; https://www.target.com/help/article/000062256 ; https://www.target.com/p/exploding-kittens-sell-me-a-sasquatch/-/A-95033271"
+    },
+    {
+      "id": "C04",
+      "point": "NRF 82%成本管理及25%/24%/20%/20%分项、59%计划用AI及32%/31%/25%/25%/25%用途均与原文一致；11月样本为7,956名成年人、10月30日—11月9日、误差±1.1个百分点，均属计划而非实际。",
+      "source": "https://nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend"
+    },
+    {
+      "id": "C05",
+      "point": "182.7 million等于1.827亿，不是182.7万；NRF原文为estimated consumers plan to shop，F19正确保留计划性质。69%（126 million）计划黑五购物也有原文支持。",
+      "source": "https://nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend"
+    },
+    {
+      "id": "C06",
+      "point": "BLS截至2026年10月五年CPI-U未季调累计22.0%、食品24.0%、能源33.2%；9月CPI-U同比3.7%；10月季调环比0.4%；因2025年10月缺数，10月总体及多数12个月变化未发布。作者采用这些BLS CPI-U数值有原表支持。",
+      "source": "https://www.bls.gov/opub/ted/2026/consumer-prices-up-22-0-percent-over-5-years-ending-october-2026.htm ; https://www.bls.gov/news.release/archives/cpi_10142026.htm ; https://www.bls.gov/news.release/cpi.nr0.htm"
+    },
+    {
+      "id": "C07",
+      "point": "Adobe直接页面支持11月27日美国线上支出131亿美元、同比11.1%，节前预测约129亿美元；现稿正确区别实际黑五支出与预测，并限定不是全渠道、实际购买力、件数或利润。",
+      "source": "https://business.adobe.com/resources/holiday-shopping-report.html ; https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record"
+    },
+    {
+      "id": "C08",
+      "point": "CMSWire确实转述AI引荐流量同比100%、AI访问比非AI转化高68%、上年差38%，以及加购61%、每次访问收入126%、停留84%；现稿没有把100%或68%写成流量份额或AI因果效果。",
+      "source": "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/"
+    },
+    {
+      "id": "C09",
+      "point": "Adobe节前方法原文支持超过1万亿美国零售访问、1亿SKU、18品类；现稿正确未把该总体方法当作每项黑五AI指标的相同样本证明。",
+      "source": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record"
+    },
+    {
+      "id": "C10",
+      "point": "素材承诺与台账一致：8件正式素材为1张图、3段视频、4份PDF；Target店内该款陈列/节后价格、Adobe最终AI原稿与份额、全渠道和节后结果均列为缺口，BLS/Reuters打印失败及M04/M08未回听限制也一致，没有承诺不存在的素材。",
+      "source": "_internal/media_ledger.json ; assets/index.md ; 03_handoff.md:73-75"
+    }
+  ],
+  "unknowns": [
+    "Adobe黑五最终AI指标原始新闻稿此次仍未取得；Reuters与CMSWire对68%的比较基准为何不同，待原稿或Adobe方法说明裁定。",
+    "Reuters未注明3.8%的指标和月份；BEA 10月PCE同比3.8%提供一致解释，但不能证明Reuters实际所指。",
+    "AI流量绝对份额、自动完成订单占比、AI对转化的因果贡献、具体黑五AI指标样本和独立复验。",
+    "Target该款游戏店内实际陈列、折扣成本分担、销量利润、促销后价格恢复及是否发生自动跟价卡住。",
+    "NRF完整原始问卷、抽样与加权细节；节后实际购物人数和全渠道实际结果。",
+    "NPR权威音频、M04/M08原声及其未取得的完整字幕未由本审查回听或补读；本审查只核NPR文字转写及NBC已有自动字幕相关段落。",
+    "YouTube动态指标的搜索与下载精确观测时刻未全部统一；本审查不将快照当作当前实时表现。"
+  ],
+  "conclusion": {
+    "candidate_discussion_ready": false,
+    "production_approved": false,
+    "must_fix_count": 3,
+    "summary": "主体研究和素材缺口记录较扎实，但当前用户交接页仍含错误的Reuters/BLS冲突判断，AI 68%存在错误交叉佐证，且一个候选点省略NRF计划限定。完成MF01—MF03并同步受影响引文后，方可交用户讨论；此次仅审模块2候选，绝不构成制作批准。",
+    "bls_cpi_choice": "保留作者采用BLS CPI-U五年22.0%、9月同比3.7%、10月环比0.4%及10月总体同比缺失的判断；需要改的是把Reuters 3.8%判为不一致，而不是这些BLS数值。"
+  }
+}

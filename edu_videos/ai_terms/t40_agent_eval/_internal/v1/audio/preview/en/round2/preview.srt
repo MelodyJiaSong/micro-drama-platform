@@ -1,0 +1,531 @@
+1
+00:00:00,600 --> 00:00:01,980
+You ask your AI,
+
+2
+00:00:01,980 --> 00:00:03,000
+“Move Friday’s two p.m.
+
+3
+00:00:03,000 --> 00:00:04,700
+project meeting to three.
+
+4
+00:00:04,700 --> 00:00:06,160
+Don’t notify anyone.”
+
+5
+00:00:06,160 --> 00:00:06,998
+It says, “Done.”
+
+6
+00:00:07,348 --> 00:00:08,980
+You open your calendar.
+
+7
+00:00:08,980 --> 00:00:10,423
+Friday’s meeting is still at two.
+
+8
+00:00:10,773 --> 00:00:12,360
+This kind of assistant
+
+9
+00:00:12,360 --> 00:00:14,300
+can figure out what to do next
+
+10
+00:00:14,300 --> 00:00:17,140
+and use your calendar to do it.
+
+11
+00:00:17,140 --> 00:00:18,479
+That’s an AI agent.
+
+12
+00:00:18,829 --> 00:00:19,629
+How do you know
+
+13
+00:00:19,629 --> 00:00:21,740
+it actually did the job?
+
+14
+00:00:21,740 --> 00:00:24,640
+Decide what counts as success.
+
+15
+00:00:24,640 --> 00:00:25,760
+Give it a few tries
+
+16
+00:00:25,760 --> 00:00:28,440
+and check what changed each time.
+
+17
+00:00:28,440 --> 00:00:30,376
+That test is an agent eval.
+
+18
+00:00:38,700 --> 00:00:39,940
+Let’s copy the calendar
+
+19
+00:00:39,940 --> 00:00:41,540
+into a test account.
+
+20
+00:00:41,540 --> 00:00:43,580
+Now we can test the whole assistant
+
+21
+00:00:43,580 --> 00:00:45,120
+including its AI model
+
+22
+00:00:45,120 --> 00:00:46,262
+instructions and tools.
+
+23
+00:00:46,612 --> 00:00:49,080
+There’s just one project meeting.
+
+24
+00:00:49,080 --> 00:00:50,160
+It should start at three
+
+25
+00:00:50,160 --> 00:00:51,560
+and last just as long
+
+26
+00:00:51,560 --> 00:00:53,240
+with the same guests.
+
+27
+00:00:53,240 --> 00:00:55,440
+Nothing else should change.
+
+28
+00:00:55,440 --> 00:00:57,160
+We shouldn’t see a second meeting.
+
+29
+00:00:57,510 --> 00:00:58,500
+Compare the calendar
+
+30
+00:00:58,500 --> 00:00:59,760
+before and after,
+
+31
+00:00:59,760 --> 00:01:01,740
+then check the notification log.
+
+32
+00:01:01,740 --> 00:01:03,220
+If a notification went out,
+
+33
+00:01:03,220 --> 00:01:04,239
+that’s a fail,
+
+34
+00:01:04,239 --> 00:01:05,557
+even if the agent recalled it.
+
+35
+00:01:05,907 --> 00:01:07,020
+The agent could search
+
+36
+00:01:07,020 --> 00:01:08,560
+for the meeting.
+
+37
+00:01:08,560 --> 00:01:10,400
+If it already knows the meeting ID,
+
+38
+00:01:10,400 --> 00:01:12,360
+it can use that to make the change.
+
+39
+00:01:12,360 --> 00:01:13,880
+If we insist on a search,
+
+40
+00:01:13,880 --> 00:01:15,320
+we’d mark that second approach
+
+41
+00:01:15,320 --> 00:01:16,596
+wrong even though it works.
+
+42
+00:01:20,700 --> 00:01:22,220
+Imagine three tries.
+
+43
+00:01:22,220 --> 00:01:23,900
+We reset the calendar and start
+
+44
+00:01:23,900 --> 00:01:26,020
+a new notification log each time.
+
+45
+00:01:26,020 --> 00:01:28,106
+Every time, the agent says, “Done.”
+
+46
+00:01:28,456 --> 00:01:31,500
+First try, nothing changes.
+
+47
+00:01:31,500 --> 00:01:33,220
+No alerts.
+
+48
+00:01:33,220 --> 00:01:35,280
+Second try, it moves the meeting
+
+49
+00:01:35,280 --> 00:01:37,960
+to three but sends an alert.
+
+50
+00:01:37,960 --> 00:01:39,720
+Third try, the meeting moves
+
+51
+00:01:39,720 --> 00:01:41,491
+to three and no alert goes out.
+
+52
+00:01:41,841 --> 00:01:43,560
+If we grade the replies,
+
+53
+00:01:43,560 --> 00:01:45,520
+all three pass.
+
+54
+00:01:45,520 --> 00:01:46,320
+Check the calendar
+
+55
+00:01:46,320 --> 00:01:47,760
+and the notification log,
+
+56
+00:01:47,760 --> 00:01:49,401
+and only the third one passes.
+
+57
+00:01:49,751 --> 00:01:52,260
+It got it right once.
+
+58
+00:01:52,260 --> 00:01:54,760
+Can it do that every time?
+
+59
+00:01:54,760 --> 00:01:56,440
+These are made-up examples
+
+60
+00:01:56,440 --> 00:01:57,840
+so we still don’t know how often
+
+61
+00:01:57,840 --> 00:01:59,376
+a real agent would get it right.
+
+62
+00:02:03,500 --> 00:02:05,520
+How do researchers check?
+
+63
+00:02:05,520 --> 00:02:07,040
+In a test called τ-bench,
+
+64
+00:02:07,040 --> 00:02:08,979
+an AI played the customer.
+
+65
+00:02:08,979 --> 00:02:10,080
+After each chat,
+
+66
+00:02:10,080 --> 00:02:11,120
+researchers checked whether
+
+67
+00:02:11,120 --> 00:02:12,329
+the database records matched
+
+68
+00:02:12,329 --> 00:02:13,129
+what they expected.
+
+69
+00:02:13,479 --> 00:02:15,080
+Back on our calendar,
+
+70
+00:02:15,080 --> 00:02:16,600
+the second try looks fine
+
+71
+00:02:16,600 --> 00:02:18,720
+until you check the log.
+
+72
+00:02:18,720 --> 00:02:19,680
+A simple program
+
+73
+00:02:19,680 --> 00:02:20,863
+can check both for us.
+
+74
+00:02:21,213 --> 00:02:22,720
+What if we also want to know
+
+75
+00:02:22,720 --> 00:02:24,540
+how clearly the agent explained
+
+76
+00:02:24,540 --> 00:02:26,300
+what it did?
+
+77
+00:02:26,300 --> 00:02:27,420
+People and an AI
+
+78
+00:02:27,420 --> 00:02:29,940
+can rate the same replies.
+
+79
+00:02:29,940 --> 00:02:31,200
+Where they disagree,
+
+80
+00:02:31,200 --> 00:02:33,191
+clarify the rules and try again.
+
+81
+00:02:33,541 --> 00:02:36,200
+An average score can hide trouble.
+
+82
+00:02:36,200 --> 00:02:38,120
+Count unwanted alerts separately
+
+83
+00:02:38,120 --> 00:02:39,680
+so a friendly reply can’t make up
+
+84
+00:02:39,680 --> 00:02:40,480
+for sending one.
+
+85
+00:02:44,600 --> 00:02:46,060
+Why did that alert go out
+
+86
+00:02:46,060 --> 00:02:48,060
+on the second try?
+
+87
+00:02:48,060 --> 00:02:49,080
+Look at what the agent
+
+88
+00:02:49,080 --> 00:02:51,560
+asked the calendar to do.
+
+89
+00:02:51,560 --> 00:02:53,260
+Our test calendar sends alerts
+
+90
+00:02:53,260 --> 00:02:55,640
+unless you switch them off.
+
+91
+00:02:55,640 --> 00:02:56,660
+The agent never told it
+
+92
+00:02:56,660 --> 00:02:57,460
+to turn them off.
+
+93
+00:02:57,810 --> 00:02:59,900
+Let’s change just one thing.
+
+94
+00:02:59,900 --> 00:03:01,440
+This time, the agent tells
+
+95
+00:03:01,440 --> 00:03:02,883
+the calendar to turn alerts off
+
+96
+00:03:02,883 --> 00:03:03,683
+for this update.
+
+97
+00:03:04,033 --> 00:03:05,360
+Let’s try each version
+
+98
+00:03:05,360 --> 00:03:08,460
+a few times with the same setup.
+
+99
+00:03:08,460 --> 00:03:11,260
+Then ask it to notify everyone.
+
+100
+00:03:11,260 --> 00:03:12,540
+Does it still send alerts
+
+101
+00:03:12,540 --> 00:03:13,410
+when we want it to?
+
+102
+00:03:13,760 --> 00:03:16,400
+Save a few tasks for later.
+
+103
+00:03:16,400 --> 00:03:17,380
+Don’t use them while
+
+104
+00:03:17,380 --> 00:03:19,660
+you’re working on the fix.
+
+105
+00:03:19,660 --> 00:03:21,460
+Before you release it
+
+106
+00:03:21,460 --> 00:03:23,452
+see how it handles those new tasks.
+
+107
+00:03:27,567 --> 00:03:28,900
+Think of a time your assistant
+
+108
+00:03:28,900 --> 00:03:30,700
+got something wrong.
+
+109
+00:03:30,700 --> 00:03:33,100
+Leave out anything private.
+
+110
+00:03:33,100 --> 00:03:34,760
+What was happening?
+
+111
+00:03:34,760 --> 00:03:36,760
+What did you ask for?
+
+112
+00:03:36,760 --> 00:03:38,320
+Write down what should’ve happened
+
+113
+00:03:38,320 --> 00:03:39,455
+and where you’d look to check.
+
+114
+00:03:39,805 --> 00:03:41,480
+For the calendar, try moving
+
+115
+00:03:41,480 --> 00:03:43,840
+the meeting to an open slot.
+
+116
+00:03:43,840 --> 00:03:45,860
+What if three’s already taken?
+
+117
+00:03:45,860 --> 00:03:47,000
+We want the agent to ask
+
+118
+00:03:47,000 --> 00:03:48,620
+before moving anything.
+
+119
+00:03:48,620 --> 00:03:50,140
+Next, ask it to reschedule
+
+120
+00:03:50,140 --> 00:03:51,496
+without cancelling any meetings.
+
+121
+00:03:51,846 --> 00:03:54,140
+Write down how the old version did.
+
+122
+00:03:54,140 --> 00:03:56,000
+Find out why it missed something,
+
+123
+00:03:56,000 --> 00:03:57,720
+change one thing,
+
+124
+00:03:57,720 --> 00:03:59,360
+then try the same practice tasks
+
+125
+00:03:59,360 --> 00:04:02,200
+again. If you catch a new mistake,
+
+126
+00:04:02,200 --> 00:04:03,332
+make that a test too.
+
+127
+00:04:03,682 --> 00:04:06,160
+We checked the calendar and the log.
+
+128
+00:04:06,160 --> 00:04:07,800
+What about “Draft this email
+
+129
+00:04:07,800 --> 00:04:09,620
+but don’t send it”?
+
+130
+00:04:09,620 --> 00:04:11,200
+Where would you look?
+
+131
+00:04:11,200 --> 00:04:13,140
+Check the draft and the recipient.
+
+132
+00:04:13,140 --> 00:04:14,180
+Then check the mail log
+
+133
+00:04:14,180 --> 00:04:15,451
+to make sure nothing went out.

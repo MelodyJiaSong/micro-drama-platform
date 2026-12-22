@@ -1,0 +1,176 @@
+{
+  "worker_id": "text_review",
+  "stage": 4,
+  "role": "validator",
+  "status": "complete",
+  "reviewer": "/root/chip_independent_review",
+  "date": "2026-11-15",
+  "verdict": "pass_with_scope_limits",
+  "scope": "当前 script.md、script.en.md 全文与 build_preview.py 相关动作复审；补读当前 claims.json。原 text_review.md 不改写。",
+  "summary": {
+    "unresolved_required_changes": 0,
+    "original_required_changes_resolved": 1,
+    "suggestions_reviewed": 5,
+    "new_timing_issue_resolved": 1
+  },
+  "findings": [
+    {
+      "id": "T01",
+      "status": "resolved",
+      "location": "中英 l55；off_state",
+      "evidence": [
+        "中文明确栅极没加电压；英文明确 no gate voltage，不再说整个器件没有任何电压。",
+        "制作约束明确增强型 N 沟道、栅压相对源极且源漏已有电势差。"
+      ],
+      "assessment": "指代与画面偏置条件一致；无需强制台词再加控制二字。"
+    },
+    {
+      "id": "S01",
+      "status": "resolved",
+      "location": "中英 l74；array_signal；claims C15/C19",
+      "evidence": [
+        "中英都说明通道影响输出电压，改变经导线到下一级。",
+        "动作约束本级 N 通 P 断、输出降低，沿导线到下一栅极，不允许全管同向依次导通或载流子穿过栅绝缘层。",
+        "两级电路候选已另见 frames_batch5.json 核对，稳态 1→0→1。",
+        "C15 纳入 l74 的实质电路事实，C19 纯修辞项已去除 l74。"
+      ],
+      "assessment": "因果与连接明确；C15 的旧审稿引用不是本次独立证据，判断来自当前电路和机制核对。"
+    },
+    {
+      "id": "S02",
+      "status": "resolved",
+      "location": "英文 l58；channel_not_road；l60–l62",
+      "evidence": [
+        "英文改成不建设实体道路，硅保持在原处，更多电子使其导电；与中文电子聚成通道语义一致。",
+        "channel_not_road 维持关态，明确真正聚集导通留到 l60–l61。",
+        "英文 channel_cycle 在 l61 保持/形成通道，直到 l62 才撤栅压；field_question 保持关态后追问。"
+      ],
+      "assessment": "未提前演关态/开态，材料与导电状态分开。"
+    },
+    {
+      "id": "S03",
+      "status": "resolved",
+      "location": "l43–l44；microscope_gray、gray_reaction",
+      "evidence": [
+        "microscope_gray 已要求伪彩退灰并在末尾保持灰度；人物服装保色。",
+        "说明中明确电镜成像示意，不能冒充真实显微照片。"
+      ],
+      "assessment": "制作设计前后连续。实际剪辑还需核查同一结构的褪色和标签可读性，静帧通过不证明该动作完成。"
+    },
+    {
+      "id": "S04",
+      "status": "resolved",
+      "location": "中英 l88",
+      "evidence": [
+        "中文改为零件不动、靠电场改变通断；英文 Electric fields control whether they conduct。"
+      ],
+      "assessment": "不再把所有开关总结为同一正压条件；适当的通用层级概括。"
+    },
+    {
+      "id": "S05",
+      "status": "resolved_with_intentional_retention",
+      "location": "l07、l08、l39",
+      "evidence": [
+        "中文 l07 明确参与其中的一个；英文仍 one of the switches。",
+        "中英 l08 区分缩小到看开关和放大视野看原子，与无人物局部窗相符。",
+        "l39 按本轮指令保留凯主动拿地铁作类比；明确电场、非碰撞、传播需要时间。"
+      ],
+      "assessment": "l39 是角色措辞选择，非科学必改，不新增阻断。"
+    },
+    {
+      "id": "R-T02",
+      "status": "resolved_during_recheck",
+      "location": "英文 c07 s19-1 / s19-2；l76–l78",
+      "evidence": [
+        "复审曾发现 l77 的 forty-something 仍落在只准数1至5且不揭总数的 atom_count 镜。",
+        "当前英文已与中文一致：atom_count 仅 l76；atom_thickness 承载 l77+l78。"
+      ],
+      "assessment": "揭晓总数与说明四十几层同步；这是导演时序问题，不是科学公式错误。"
+    }
+  ],
+  "coverage": {
+    "zh": {
+      "lines": 87,
+      "shots": 53,
+      "exact_order": true,
+      "atom_shots": [
+        {
+          "id": "s19-1",
+          "lines": [
+            "l76"
+          ],
+          "visual": "atom_count"
+        },
+        {
+          "id": "s19-2",
+          "lines": [
+            "l77",
+            "l78"
+          ],
+          "visual": "atom_thickness"
+        }
+      ]
+    },
+    "en": {
+      "lines": 87,
+      "shots": 58,
+      "exact_order": true,
+      "atom_shots": [
+        {
+          "id": "s19-1",
+          "lines": [
+            "l76"
+          ],
+          "visual": "atom_count"
+        },
+        {
+          "id": "s19-2",
+          "lines": [
+            "l77",
+            "l78"
+          ],
+          "visual": "atom_thickness"
+        }
+      ]
+    }
+  },
+  "bilingual_assessment": [
+    "按共同的 87 个句号阅读全文；关键机制、场景因果与结论一致，未发现本轮改句引入新的双语科学矛盾。",
+    "英文 l16 用 complete circuits 概括接地回路，l58 多一句硅保持，l78 与中文并行制造的侧重点不同，均未改变核心结论。",
+    "中文原子段和英文揭晓时序现在一致。中英拆镜数量不同属于正常改编，不说明一份动画已适配两份音频。"
+  ],
+  "new_design_assessment": [
+    "tap_arrival 明确平面器件模型切换；蓝白底纹只作场/信号，电子若叠加则用硅内琥珀点。",
+    "field_force 区分电场方向与负电子响应，避免把同一箭头当电场与电子运动。",
+    "atom_count 只允许第一至第五层，不提前揭总数，局部放大窗不改变人物高度。",
+    "四面环绕、无机械零件、非零漏电、反相器级联等简化仍在既定增强型 N 沟道与示意边界内。"
+  ],
+  "limitations": [
+    "这是独立文本/设计复审及另存静帧审图，不是实际音频同步、动画、最终成片或真人一遍听懂测试。",
+    "没有重新独立核验全部历史事实来源。原 text_review.md 对 A17 Pro 190亿、第三方芯片面积、人口、北京面积、具体封装/层数与继电器历史的证据范围限制继续有效，不能因本次 pass 改称全量事实一手核实。",
+    "6 nm 是本片示意模型输入；约44层算术与晶格图已核对，但本次没有新增实测器件论文来独立证明具体量产片厚。",
+    "后续仅汇总链接或覆盖计数变更也会改变完整文件 SHA；本报告只绑定下列实际输入，不能无记录套到新文件。"
+  ],
+  "inputs": [
+    {
+      "file": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "91f3ad4c56b0714e21dbc2a108c19b84928894dc08ba87b306d5d9b0d81e988a"
+    },
+    {
+      "file": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "639d253dbe018d4c1fffb62ab3ea7890f341e85b385f2b9a12c496f700ba1dbc"
+    },
+    {
+      "file": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "0689c64882bd026b49906e921f25e3d98ee582b6eef09c7cecfbbbb099919a45"
+    },
+    {
+      "file": "edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py",
+      "sha256": "402643488b9089e13038cc8289bb6e7749ccd3baa829f06270b2a2442060e603"
+    }
+  ],
+  "prior_review": {
+    "file": "edu_videos/tansuo/t01_inside_a_chip/reviews/codex_takeover_r1/text_review.md",
+    "sha256": "39268cfaa9312c62666bdd50ec769f84d89caf2c95f9a13ca2f6d81c7d4e4c49"
+  }
+}

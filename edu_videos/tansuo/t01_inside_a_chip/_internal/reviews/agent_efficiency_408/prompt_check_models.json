@@ -1,0 +1,820 @@
+{
+  "models": [
+    {
+      "id": "jimeng_agent_text",
+      "name": "即梦 Agent 纯文本",
+      "kind": "text",
+      "provider": "jimeng",
+      "available": true,
+      "tasks": [
+        "story_develop",
+        "storyboard_draft",
+        "storyboard_check",
+        "prompt_check",
+        "asset_brief"
+      ],
+      "requested_provider_model": "qwen_3_8_max",
+      "model_selection_supported": true,
+      "skill_selection_supported": false,
+      "language_models": [
+        {
+          "model_id": "default_matrix",
+          "display_name": "Doubao 2.1 Lite",
+          "model_description": "图片指令遵循好，适合日常创作",
+          "model_resume_type": 1,
+          "model_resume_name": "普通消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "dreamina_2.1_lite"
+          }
+        },
+        {
+          "model_id": "doubao_v21_turbo_pro",
+          "display_name": "Doubao 2.1 Pro",
+          "model_description": "综合能力均衡，工具调用可靠",
+          "model_resume_type": 1,
+          "model_resume_name": "普通消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "doubao_2.1_pro"
+          }
+        },
+        {
+          "model_id": "glm_5_3",
+          "display_name": "GLM 5.3",
+          "model_description": "指令遵循出色，擅长内容写作",
+          "model_resume_type": 1,
+          "model_resume_name": "普通消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "glm5.3"
+          }
+        },
+        {
+          "model_id": "glm_5_3_flash",
+          "display_name": "GLM 5.3 Flash",
+          "model_description": "擅长素材提取与分镜设计",
+          "model_resume_type": 1,
+          "model_resume_name": "普通消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "glm5.3_flash"
+          }
+        },
+        {
+          "model_id": "ali_deepseek_v4_pro",
+          "display_name": "Deepseek V4 Pro",
+          "model_description": "适合文本创作与通用任务",
+          "model_resume_type": 2,
+          "model_resume_name": "中等消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "deepseek_v4_pro_0813"
+          }
+        },
+        {
+          "model_id": "qwen_3_8_max",
+          "display_name": "Qwen 3.8 Max",
+          "model_description": "剧本与视频创作表现突出",
+          "model_resume_type": 1,
+          "model_resume_name": "普通消耗",
+          "commerce_benefit": {
+            "resource_type": "aigc",
+            "resource_id": "llm",
+            "benefit_type": "qwen3.8_max"
+          }
+        }
+      ],
+      "model_config_verified_date": "2026-11-22",
+      "default_selection_reason": "Provider describes Qwen 3.8 Max as strong for script and video creation; quality preference, not a benchmark ranking.",
+      "billing": {
+        "status": "unknown",
+        "note": "Only default_matrix has a prior observed zero-deduction text test. Other models have configuration evidence only, not generation or billing acceptance."
+      },
+      "input_limit_utf16": 10000,
+      "request_schema": {
+        "$defs": {
+          "AgentInput": {
+            "additionalProperties": false,
+            "properties": {
+              "task": {
+                "enum": [
+                  "story_develop",
+                  "storyboard_draft",
+                  "storyboard_check",
+                  "prompt_check",
+                  "asset_brief"
+                ],
+                "title": "Task",
+                "type": "string"
+              },
+              "brief": {
+                "maxLength": 8000,
+                "minLength": 1,
+                "title": "Brief",
+                "type": "string"
+              },
+              "context": {
+                "additionalProperties": true,
+                "title": "Context",
+                "type": "object"
+              },
+              "asset_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "title": "Asset Ids",
+                "type": "array"
+              },
+              "constraints": {
+                "$ref": "#/$defs/Constraints"
+              }
+            },
+            "required": [
+              "task",
+              "brief"
+            ],
+            "title": "AgentInput",
+            "type": "object"
+          },
+          "AgentParameters": {
+            "additionalProperties": false,
+            "properties": {
+              "language_model": {
+                "default": "qwen_3_8_max",
+                "enum": [
+                  "default_matrix",
+                  "doubao_v21_turbo_pro",
+                  "glm_5_3",
+                  "glm_5_3_flash",
+                  "ali_deepseek_v4_pro",
+                  "qwen_3_8_max"
+                ],
+                "title": "Language Model",
+                "type": "string"
+              },
+              "skill_id": {
+                "default": null,
+                "title": "Skill Id",
+                "type": "null"
+              },
+              "language": {
+                "default": "zh-CN",
+                "enum": [
+                  "zh-CN",
+                  "en"
+                ],
+                "title": "Language",
+                "type": "string"
+              },
+              "candidate_count": {
+                "default": 2,
+                "maximum": 3,
+                "minimum": 1,
+                "title": "Candidate Count",
+                "type": "integer"
+              },
+              "focus": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "title": "Focus",
+                "type": "array"
+              },
+              "creativity": {
+                "default": "conservative",
+                "enum": [
+                  "conservative",
+                  "balanced",
+                  "exploratory"
+                ],
+                "title": "Creativity",
+                "type": "string"
+              },
+              "scope": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "beat",
+                      "scene",
+                      "episode"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Scope"
+              },
+              "target_duration_s": {
+                "anyOf": [
+                  {
+                    "maximum": 3600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target Duration S"
+              },
+              "shot_count_range": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Shot Count Range"
+              },
+              "shot_duration_range_s": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Shot Duration Range S"
+              },
+              "camera_preference": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "fixed",
+                      "moving",
+                      "mixed"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Camera Preference"
+              },
+              "editable_fields": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "title": "Editable Fields",
+                "type": "array"
+              },
+              "severity": {
+                "default": "all",
+                "enum": [
+                  "all",
+                  "major",
+                  "critical"
+                ],
+                "title": "Severity",
+                "type": "string"
+              },
+              "max_suggestions": {
+                "default": 10,
+                "maximum": 30,
+                "minimum": 1,
+                "title": "Max Suggestions",
+                "type": "integer"
+              },
+              "target_length": {
+                "anyOf": [
+                  {
+                    "maximum": 5000,
+                    "minimum": 50,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target Length"
+              },
+              "include_comparison": {
+                "default": false,
+                "title": "Include Comparison",
+                "type": "boolean"
+              },
+              "protected_terms": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Protected Terms",
+                "type": "array"
+              },
+              "asset_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "character",
+                      "scene",
+                      "prop"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Asset Type"
+              },
+              "style": {
+                "default": "",
+                "maxLength": 1000,
+                "title": "Style",
+                "type": "string"
+              },
+              "detail_level": {
+                "default": "normal",
+                "enum": [
+                  "brief",
+                  "normal",
+                  "detailed"
+                ],
+                "title": "Detail Level",
+                "type": "string"
+              }
+            },
+            "title": "AgentParameters",
+            "type": "object"
+          },
+          "Constraints": {
+            "additionalProperties": false,
+            "properties": {
+              "preserve": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Preserve",
+                "type": "array"
+              },
+              "forbid": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Forbid",
+                "type": "array"
+              }
+            },
+            "title": "Constraints",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "model": {
+            "const": "jimeng_agent_text",
+            "title": "Model",
+            "type": "string"
+          },
+          "input": {
+            "$ref": "#/$defs/AgentInput"
+          },
+          "parameters": {
+            "$ref": "#/$defs/AgentParameters"
+          },
+          "authorization": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Authorization",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "model",
+          "input",
+          "authorization"
+        ],
+        "title": "AgentCreateBody",
+        "type": "object"
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "language_model": {
+            "default": "qwen_3_8_max",
+            "enum": [
+              "default_matrix",
+              "doubao_v21_turbo_pro",
+              "glm_5_3",
+              "glm_5_3_flash",
+              "ali_deepseek_v4_pro",
+              "qwen_3_8_max"
+            ],
+            "title": "Language Model",
+            "type": "string"
+          },
+          "skill_id": {
+            "default": null,
+            "title": "Skill Id",
+            "type": "null"
+          },
+          "language": {
+            "default": "zh-CN",
+            "enum": [
+              "zh-CN",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "candidate_count": {
+            "default": 2,
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Candidate Count",
+            "type": "integer"
+          },
+          "focus": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Focus",
+            "type": "array"
+          },
+          "creativity": {
+            "default": "conservative",
+            "enum": [
+              "conservative",
+              "balanced",
+              "exploratory"
+            ],
+            "title": "Creativity",
+            "type": "string"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "enum": [
+                  "beat",
+                  "scene",
+                  "episode"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scope"
+          },
+          "target_duration_s": {
+            "anyOf": [
+              {
+                "maximum": 3600,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target Duration S"
+          },
+          "shot_count_range": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Shot Count Range"
+          },
+          "shot_duration_range_s": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Shot Duration Range S"
+          },
+          "camera_preference": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fixed",
+                  "moving",
+                  "mixed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Camera Preference"
+          },
+          "editable_fields": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Editable Fields",
+            "type": "array"
+          },
+          "severity": {
+            "default": "all",
+            "enum": [
+              "all",
+              "major",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "max_suggestions": {
+            "default": 10,
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Max Suggestions",
+            "type": "integer"
+          },
+          "target_length": {
+            "anyOf": [
+              {
+                "maximum": 5000,
+                "minimum": 50,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target Length"
+          },
+          "include_comparison": {
+            "default": false,
+            "title": "Include Comparison",
+            "type": "boolean"
+          },
+          "protected_terms": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Protected Terms",
+            "type": "array"
+          },
+          "asset_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "character",
+                  "scene",
+                  "prop"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Asset Type"
+          },
+          "style": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Style",
+            "type": "string"
+          },
+          "detail_level": {
+            "default": "normal",
+            "enum": [
+              "brief",
+              "normal",
+              "detailed"
+            ],
+            "title": "Detail Level",
+            "type": "string"
+          }
+        },
+        "title": "AgentParameters",
+        "type": "object"
+      },
+      "result_schema": {
+        "$defs": {
+          "AgentIssue": {
+            "additionalProperties": false,
+            "properties": {
+              "shot_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Shot Id"
+              },
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "minor",
+                  "major",
+                  "critical"
+                ],
+                "title": "Severity",
+                "type": "string"
+              },
+              "evidence": {
+                "title": "Evidence",
+                "type": "string"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "suggestion": {
+                "title": "Suggestion",
+                "type": "string"
+              }
+            },
+            "required": [
+              "field",
+              "severity",
+              "evidence",
+              "reason",
+              "suggestion"
+            ],
+            "title": "AgentIssue",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/$defs/AgentIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "candidates": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "missing_information": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Information",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "issues",
+          "candidates",
+          "missing_information"
+        ],
+        "title": "AgentResult",
+        "type": "object"
+      },
+      "task_parameters": {
+        "story_develop": [
+          "candidate_count",
+          "creativity",
+          "focus",
+          "language",
+          "language_model",
+          "max_suggestions",
+          "scope",
+          "skill_id",
+          "target_length"
+        ],
+        "storyboard_draft": [
+          "camera_preference",
+          "candidate_count",
+          "creativity",
+          "editable_fields",
+          "focus",
+          "language",
+          "language_model",
+          "max_suggestions",
+          "shot_count_range",
+          "shot_duration_range_s",
+          "skill_id",
+          "target_duration_s",
+          "target_length"
+        ],
+        "storyboard_check": [
+          "candidate_count",
+          "creativity",
+          "editable_fields",
+          "focus",
+          "language",
+          "language_model",
+          "max_suggestions",
+          "severity",
+          "skill_id",
+          "target_length"
+        ],
+        "prompt_check": [
+          "candidate_count",
+          "creativity",
+          "editable_fields",
+          "focus",
+          "include_comparison",
+          "language",
+          "language_model",
+          "max_suggestions",
+          "protected_terms",
+          "severity",
+          "skill_id",
+          "target_length"
+        ],
+        "asset_brief": [
+          "asset_type",
+          "candidate_count",
+          "creativity",
+          "detail_level",
+          "focus",
+          "language",
+          "language_model",
+          "max_suggestions",
+          "skill_id",
+          "style",
+          "target_length"
+        ]
+      }
+    }
+  ],
+  "default_voice_model": "seed_audio",
+  "default_music_model": "jimeng_music",
+  "review_fallback_voice_model": "eleven_v4",
+  "review_fallback_music_model": "eleven_music"
+}

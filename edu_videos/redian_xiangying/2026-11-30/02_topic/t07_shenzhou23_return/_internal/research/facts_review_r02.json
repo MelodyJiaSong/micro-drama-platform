@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "reviewer": "Kimi独立事实核查员",
+  "reviewer_independence": true,
+  "as_of": "2026-11-30T10:42:03+08:00",
+  "review_round": "r02",
+  "scope": "保持r01同一独立事实核查员身份，只复核MF01—MF03、W01/W04及其受影响范围；不重写r01，不重做观众吸引力评价，不进入模块三。",
+  "r01_item_results": [
+    {
+      "item_id": "MF01",
+      "status": "resolved",
+      "evidence": [
+        "_internal/claims.json F21已写‘约7个月按4月24日抵达日期与任务时间推算，非该稿中的本人原话’，并明确‘100多条由汤洪波整理’。",
+        "_internal/event_contract.json F17已采用相同的日期推算与汤洪波归因。",
+        "_internal/research/angles/02_joint_experiments.md 第10行已明确‘按日期推算，非该稿中的本人原话’及‘汤洪波整理、挑出100多条高频中文指令’。",
+        "_internal/research/selling_points.md R2P1第33行已写按4月24日至11月下旬推算；_internal/research/dossier.md 第50行已把100多条指令归于汤洪波。"
+      ],
+      "conclusion": "r01要求的日期推算说明和人物归因均已覆盖相关事实条目、角度与卖点，无剩余必改。"
+    },
+    {
+      "item_id": "MF02",
+      "status": "resolved",
+      "residual_warning_id": "R02-W05",
+      "evidence": [
+        "_internal/claims.json F28已分别引述央视整体任务完成和Space.com参与四项实验，并将未知限定为‘截至2026-11-30，本包已核公开来源未披露’逐项操作清单、科研数据或科学结论。",
+        "_internal/event_contract.json F20已采用同一作用域；pending继续保留逐项操作完成度与科研结果。",
+        "_internal/research/angles/02_joint_experiments.md 第31行已区分整体完成、参与、逐项操作清单与科学结论。",
+        "_internal/research/module1_feedback.md 第15行已限定为本包已核公开来源，并禁止把整体完成展开成四项成果。",
+        "_internal/research/selling_points.md R2P1第32行已明确官方整体完成、逐项清单未见。"
+      ],
+      "conclusion": "r01的核心事实错误已消除。R2P2第41行仍保留‘可讲操作完成’的宽泛简称，作为非阻断警告R02-W05；它不再使F28/F20错误，也不足以否定上述整改。"
+    },
+    {
+      "item_id": "MF03",
+      "status": "resolved",
+      "evidence": [
+        "_internal/research/selling_points.md R2P1第31行现为‘Ali was assigned to install experiment samples and units and helped conduct four joint experiments; his training covered technical skills, crew coordination and Chinese.’",
+        "当前英文使用assigned to install与helped conduct，不再出现把安装写成已完成动作的‘installed experiment units’。中文第30行也明确官方任务分配与Space.com报道来源。"
+      ],
+      "conclusion": "英文时态和证据强度已对齐，无剩余必改。"
+    },
+    {
+      "item_id": "W01",
+      "status": "partially_resolved_warning_remains",
+      "residual_warning_id": "R02-W01",
+      "evidence": [
+        "_internal/research/selling_points.md R1P2第15行、_internal/research/dossier.md 第25行、_internal/research/angles/01_crew_rotation.md 第28行均已明确‘跨神二十三、神二十四任务累计一年’。",
+        "当前读取范围没有出现‘从2026-11-30起再留一年’的表述。",
+        "但dossier第13、51行及module1_feedback第8行仍有‘留轨一年/一年留轨’简称；selection.json第44行仍把已获CMSE正文确认的继续留轨人员列为未知。"
+      ],
+      "conclusion": "主叙事的累计一年口径已修正，剩余简称和旧未知项继续作为警告，不升级为关键事实必改。"
+    },
+    {
+      "item_id": "W04",
+      "status": "resolved",
+      "evidence": [
+        "已用pypdf对assets/source/01_crew_rotation/cmse_handover.pdf全部2页执行extract_text；第1页成功提取完整中文正文，第2页为站点页脚。",
+        "第1页实际存在：‘北京时间2026年11月28日，神舟二十三号和神舟二十四号航天员进行交接仪式，移交了中国空间站的钥匙。’",
+        "第1页实际存在：‘航天员朱杨柱将留轨完成一年期在轨驻留试验，与指令长汤洪波、航天员武毅共同执行神舟二十四号载人飞行任务。’这直接支持朱杨柱、汤洪波、武毅继续驻留的任务安排。",
+        "PDF没有逐字出现主会话所转述的‘汤洪波、武毅、朱杨柱继续驻留’整句；本结论依据上述实际原文及其明确语义，不把转述当作逐字引文。"
+      ],
+      "conclusion": "r01关于未能读通CMSE正文的限制已消除；F11、F13及M08的原文依据现可确认，不再保留W04警告。"
+    }
+  ],
+  "cmse_pdf_check": {
+    "path": "assets/source/01_crew_rotation/cmse_handover.pdf",
+    "sha256": "a4158673230b7943ffb3a16a084d9178164f9730c94634c3e75f038102eb5781",
+    "method": "pypdf PdfReader.pages[*].extract_text()，全部页面逐页提取",
+    "page_count": 2,
+    "page_1_contains_handover": true,
+    "page_1_contains_key_handover_quote": "北京时间2026年11月28日，神舟二十三号和神舟二十四号航天员进行交接仪式，移交了中国空间站的钥匙。",
+    "page_1_contains_remaining_crew_arrangement": true,
+    "page_1_remaining_crew_quote": "航天员朱杨柱将留轨完成一年期在轨驻留试验，与指令长汤洪波、航天员武毅共同执行神舟二十四号载人飞行任务。",
+    "verbatim_phrase_tang_wu_zhu_continue_stay_present": false,
+    "remaining_crew_semantics_supported": true,
+    "page_2_content": "在线留言、联系我们、邮箱登录及版权/备案页脚",
+    "conclusion": "交接和留轨名单安排均经本地官方PDF正文独立确认；引用时使用实际原句。"
+  },
+  "must_fix": [],
+  "warnings": [
+    {
+      "id": "R02-W01",
+      "severity": "non_blocking",
+      "paths": [
+        "_internal/research/dossier.md:13",
+        "_internal/research/dossier.md:51",
+        "_internal/research/module1_feedback.md:8",
+        "_internal/selection.json:44"
+      ],
+      "warning": "一年期简称与旧未知项尚未完全同步。建议把‘留轨一年/一年留轨’统一为‘跨神二十三、神二十四任务累计在轨一年’，并把selection的‘继续留轨人员与一年期任务细节’未知缩为‘一年期任务的科研、人体与保障结论’；继续留轨人员已由CMSE正文确认。"
+    },
+    {
+      "id": "R02-W02",
+      "severity": "non_blocking",
+      "paths": [
+        "_internal/media_ledger.json M03"
+      ],
+      "warning": "r01 W02继续有效：本轮未逐帧观看着陆视频、未回听原声，下载成功、时长、分辨率和页面题名不能代替内容验收。"
+    },
+    {
+      "id": "R02-W03",
+      "severity": "non_blocking",
+      "paths": [
+        "_internal/media_ledger.json M13",
+        "_internal/media_ledger.json M14"
+      ],
+      "warning": "r01 W03继续有效：训练图原始图注属于地面训练，但本地文件来自检索缓存，本轮未验证缓存与原CDN图像逐像素一致。"
+    },
+    {
+      "id": "R02-W05",
+      "severity": "non_blocking",
+      "paths": [
+        "_internal/research/selling_points.md:41"
+      ],
+      "warning": "R2P2仍写‘官方称既定任务完成，可讲操作完成；逐项结果未知’。建议改为‘可引述官方整体任务完成；逐项操作清单、科研数据与科学结论在本包已核公开来源中未见’，以免把整体完成拆读成逐项操作均有公开证据。现有官方整体完成通报支持该句基本方向，且F28/F20等正式条目已准确，因此列为警告而非必改。"
+    },
+    {
+      "id": "R02-W06",
+      "severity": "non_blocking",
+      "paths": [
+        "_internal/research/dossier.md:101"
+      ],
+      "warning": "‘独立事实核查：待审，当前版本不能当作已核通过’是r02之前的旧状态。作者后续应同步为指向facts_review_r02的讨论结论及剩余警告；该状态残留不反转本轮独立审查结论。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U01",
+      "unknown": "四项实验逐项操作完成度、原始数据与科学结论仍未知；材料实验仍需暴露、回收和分析。"
+    },
+    {
+      "id": "U02",
+      "unknown": "朱杨柱一年期任务仍在进行，长期人体、健康、工作与生活保障结论未知；继续留轨人员本身不再是未知。"
+    },
+    {
+      "id": "U03",
+      "unknown": "05:21至06:13之间各回收步骤的公开分钟级分解未取得；52分钟不能解释为异常等待或固定标准流程。"
+    },
+    {
+      "id": "U04",
+      "unknown": "四项实验在轨操作原始视频仍未取得；训练图、合影和返回视频不能替代。"
+    },
+    {
+      "id": "U05",
+      "unknown": "B站历史计数、CTR、留存、频道基线和英文社媒热度未在本轮独立复核；不作传播效果结论。"
+    }
+  ],
+  "candidate_discussion_ready": true,
+  "readiness_note": "r01的MF01—MF03均已解决，must_fix=0。当前候选包可进入共同策划讨论；剩余warnings为非阻断的措辞、状态同步及素材内容验收事项，unknowns必须继续保留。可讨论不等于最终卖点已选定，也不等于素材可跳过模块三验收。",
+  "production_approved": false,
+  "path_base": "C:/workspace/micro-drama-platform/edu_videos/redian_xiangying/2026-11-30/02_topic/t07_shenzhou23_return",
+  "files_read": [
+    {
+      "path": "_internal/claims.json",
+      "sha256": "241ca9aee29c474caac84cf236f34f0db4f83f81295b2c9a2e16bd0089b5b0e7"
+    },
+    {
+      "path": "_internal/event_contract.json",
+      "sha256": "0a79c4b44e60374e6ef4738941e238177ffc43f66b0113ab0790568cff2e1835"
+    },
+    {
+      "path": "_internal/selection.json",
+      "sha256": "807d426b8b0041534a598eb635da07d808d5868dae6f318c28d9ccb74ff2b595"
+    },
+    {
+      "path": "_internal/media_ledger.json",
+      "sha256": "d9bca9168b270fae0cb602fa94856d9b3ebeee7448b13f860eca2e4f6f103b25"
+    },
+    {
+      "path": "_internal/research/selling_points.md",
+      "sha256": "e56652b170e36d5a6d9253ac7d92348780ece7ff89ea0403b43c5791a7a00650"
+    },
+    {
+      "path": "_internal/research/dossier.md",
+      "sha256": "eb1bcb599b52de8705a2d82875cc72ee118e6ba65dff9363d680f3ba3b2239f3"
+    },
+    {
+      "path": "_internal/research/angles/01_crew_rotation.md",
+      "sha256": "4b0f210110e7672bba020f7a733d7e265993004b453cee738604f4107142c24b"
+    },
+    {
+      "path": "_internal/research/angles/02_joint_experiments.md",
+      "sha256": "cae7026940e79f5d5eebca3592c69bb511b522d87112632f71eb6778f1633b58"
+    },
+    {
+      "path": "_internal/research/angles/03_year_stay.md",
+      "sha256": "7bdc023134f53bf5ad1bae39f981185739e295e17b8d1bdc5ca0102ebaf21de3"
+    },
+    {
+      "path": "_internal/research/module1_feedback.md",
+      "sha256": "90f9fa5dd12944166adc146af2605c8919377a06d9dc15ebddec7c3687ff0476"
+    },
+    {
+      "path": "assets/source/01_crew_rotation/cmse_handover.pdf",
+      "sha256": "a4158673230b7943ffb3a16a084d9178164f9730c94634c3e75f038102eb5781"
+    }
+  ]
+}

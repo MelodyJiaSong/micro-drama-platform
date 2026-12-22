@@ -1,0 +1,535 @@
+1
+00:00:00,600 --> 00:00:01,560
+You’re choosing a coding
+
+2
+00:00:01,560 --> 00:00:03,320
+assistant for your team.
+
+3
+00:00:03,320 --> 00:00:05,080
+Look at these simulated results.
+
+4
+00:00:05,080 --> 00:00:07,704
+Twelve attempts each, six passes each.
+
+5
+00:00:07,704 --> 00:00:08,504
+Looks like a tie.
+
+6
+00:00:08,854 --> 00:00:10,900
+Give me three patches per task
+
+7
+00:00:10,900 --> 00:00:13,900
+and a reliable way to pick a good one
+
+8
+00:00:13,900 --> 00:00:15,260
+and I’ll take A.
+
+9
+00:00:15,260 --> 00:00:17,120
+But count only the tasks an agent
+
+10
+00:00:17,120 --> 00:00:19,040
+got right all three times
+
+11
+00:00:19,040 --> 00:00:20,050
+and B wins.
+
+12
+00:00:20,400 --> 00:00:22,780
+How can that flip the ranking?
+
+13
+00:00:22,780 --> 00:00:24,860
+Let’s look at one patch.
+
+14
+00:00:24,860 --> 00:00:26,900
+Our assistant can read code
+
+15
+00:00:26,900 --> 00:00:29,680
+edit files and run tests on its own.
+
+16
+00:00:29,680 --> 00:00:30,997
+That makes it an AI agent.
+
+17
+00:00:31,347 --> 00:00:33,200
+Give it a repeatable task
+
+18
+00:00:33,200 --> 00:00:34,660
+record what it does
+
+19
+00:00:34,660 --> 00:00:35,980
+and check the result against
+
+20
+00:00:35,980 --> 00:00:37,740
+the user’s requirements.
+
+21
+00:00:37,740 --> 00:00:39,620
+That’s an agent eval.
+
+22
+00:00:39,620 --> 00:00:41,158
+Let’s start with a misleading
+
+23
+00:00:41,158 --> 00:00:41,958
+green check mark.
+
+24
+00:00:50,267 --> 00:00:52,360
+Here’s the task.
+
+25
+00:00:52,360 --> 00:00:54,360
+Remove duplicate tags.
+
+26
+00:00:54,360 --> 00:00:55,180
+Keep them in the order
+
+27
+00:00:55,180 --> 00:00:56,940
+they first appeared.
+
+28
+00:00:56,940 --> 00:00:59,868
+For A, B, A, we want A, B.
+
+29
+00:01:00,218 --> 00:01:02,400
+Suppose the agent removes duplicates
+
+30
+00:01:02,400 --> 00:01:04,200
+then sorts the tags alphabetically.
+
+31
+00:01:04,200 --> 00:01:06,940
+It runs just that test. Green.
+
+32
+00:01:06,940 --> 00:01:07,769
+Would you merge the patch?
+
+33
+00:01:08,119 --> 00:01:10,260
+Try B, A, B.
+
+34
+00:01:10,260 --> 00:01:11,540
+We want B first
+
+35
+00:01:11,540 --> 00:01:13,760
+but the patch puts A first.
+
+36
+00:01:13,760 --> 00:01:15,400
+In our original example
+
+37
+00:01:15,400 --> 00:01:17,251
+the two orders just happened to match.
+
+38
+00:01:17,601 --> 00:01:20,420
+So a bad patch can pass.
+
+39
+00:01:20,420 --> 00:01:22,100
+Can a good patch fail just because
+
+40
+00:01:22,100 --> 00:01:23,525
+of the way the test was written?
+
+41
+00:01:27,633 --> 00:01:29,660
+It can. When OpenAI reviewed
+
+42
+00:01:29,660 --> 00:01:30,980
+a coding benchmark
+
+43
+00:01:30,980 --> 00:01:32,320
+they found a task about using
+
+44
+00:01:32,320 --> 00:01:33,320
+Python type hints
+
+45
+00:01:33,320 --> 00:01:34,512
+to generate diagrams.
+
+46
+00:01:34,862 --> 00:01:36,840
+The task never specified a name
+
+47
+00:01:36,840 --> 00:01:39,280
+for an internal function.
+
+48
+00:01:39,280 --> 00:01:41,620
+But the test imported it by name.
+
+49
+00:01:41,620 --> 00:01:42,960
+Pick a different name and
+
+50
+00:01:42,960 --> 00:01:44,260
+a working solution
+
+51
+00:01:44,260 --> 00:01:45,060
+could fail
+
+52
+00:01:45,060 --> 00:01:46,446
+before the test even runs.
+
+53
+00:01:46,796 --> 00:01:47,860
+So I test the code
+
+54
+00:01:47,860 --> 00:01:50,080
+that scores the patches, too.
+
+55
+00:01:50,080 --> 00:01:51,440
+Take our tag example.
+
+56
+00:01:51,440 --> 00:01:52,580
+A different fix that keeps
+
+57
+00:01:52,580 --> 00:01:55,400
+the original order should pass.
+
+58
+00:01:55,400 --> 00:01:56,577
+The patch that sorts the tags
+
+59
+00:01:56,577 --> 00:01:57,377
+should fail.
+
+60
+00:01:57,727 --> 00:02:00,160
+Now we can score our two contenders.
+
+61
+00:02:00,160 --> 00:02:02,220
+We prepared twelve simulated patches
+
+62
+00:02:02,220 --> 00:02:03,020
+for each and
+
+63
+00:02:03,020 --> 00:02:05,640
+ran actual Python tests on them.
+
+64
+00:02:05,640 --> 00:02:06,518
+That’s where our opening
+
+65
+00:02:06,518 --> 00:02:07,318
+scores came from.
+
+66
+00:02:11,433 --> 00:02:14,320
+Four tasks, three attempts each.
+
+67
+00:02:14,320 --> 00:02:16,260
+Read across each row.
+
+68
+00:02:16,260 --> 00:02:19,280
+A got every task right at least once.
+
+69
+00:02:19,280 --> 00:02:20,400
+B missed two tasks
+
+70
+00:02:20,400 --> 00:02:21,331
+on all three attempts.
+
+71
+00:02:21,681 --> 00:02:23,960
+Give the agent a point for each task
+
+72
+00:02:23,960 --> 00:02:26,180
+where at least one patch passes.
+
+73
+00:02:26,180 --> 00:02:29,280
+That’s four points for A and two for B.
+
+74
+00:02:29,280 --> 00:02:30,280
+If we can reliably
+
+75
+00:02:30,280 --> 00:02:32,368
+pick a passing patch, A wins.
+
+76
+00:02:32,718 --> 00:02:34,724
+Now which tasks passed
+
+77
+00:02:34,724 --> 00:02:36,412
+three times in a row?
+
+78
+00:02:36,412 --> 00:02:37,257
+For A, none.
+
+79
+00:02:37,257 --> 00:02:38,057
+For B, two.
+
+80
+00:02:38,057 --> 00:02:39,368
+This time B wins.
+
+81
+00:02:39,718 --> 00:02:40,720
+So far we’ve looked
+
+82
+00:02:40,720 --> 00:02:43,000
+at three tries per task.
+
+83
+00:02:43,000 --> 00:02:44,500
+What if we pick just one of each
+
+84
+00:02:44,500 --> 00:02:46,640
+agent’s twelve attempts at random?
+
+85
+00:02:46,640 --> 00:02:48,355
+Either way, it’s fifty-fifty.
+
+86
+00:02:52,467 --> 00:02:54,080
+Four simulated tasks can’t
+
+87
+00:02:54,080 --> 00:02:56,520
+tell us which agent to ship.
+
+88
+00:02:56,520 --> 00:02:57,600
+In a real eval
+
+89
+00:02:57,600 --> 00:02:59,480
+the agent writes the patches.
+
+90
+00:02:59,480 --> 00:03:00,280
+Start every run
+
+91
+00:03:00,280 --> 00:03:01,760
+from the same clean checkout
+
+92
+00:03:01,760 --> 00:03:03,252
+with no previous solutions.
+
+93
+00:03:03,602 --> 00:03:05,940
+Which files did it read?
+
+94
+00:03:05,940 --> 00:03:08,480
+What did it change?
+
+95
+00:03:08,480 --> 00:03:10,680
+Which tests did it run?
+
+96
+00:03:10,680 --> 00:03:12,160
+Put those events in order
+
+97
+00:03:12,160 --> 00:03:13,176
+and you’ve got a trace.
+
+98
+00:03:13,526 --> 00:03:14,760
+Remember our simulated
+
+99
+00:03:14,760 --> 00:03:17,040
+patch that sorted the tags?
+
+100
+00:03:17,040 --> 00:03:18,060
+Suppose the agent tried
+
+101
+00:03:18,060 --> 00:03:21,060
+only the first example. It passed.
+
+102
+00:03:21,060 --> 00:03:23,560
+Our B, A, B test failed.
+
+103
+00:03:23,560 --> 00:03:24,617
+What would you change first?
+
+104
+00:03:24,967 --> 00:03:26,380
+We could ask the agent to
+
+105
+00:03:26,380 --> 00:03:27,680
+find a counterexample
+
+106
+00:03:27,680 --> 00:03:30,420
+to its own fix before submitting it.
+
+107
+00:03:30,420 --> 00:03:32,840
+Change just that instruction.
+
+108
+00:03:32,840 --> 00:03:36,020
+Run both versions several times.
+
+109
+00:03:36,020 --> 00:03:37,520
+Until we test it
+
+110
+00:03:37,520 --> 00:03:38,543
+we don’t know if it helps.
+
+111
+00:03:42,667 --> 00:03:44,320
+To build your first eval
+
+112
+00:03:44,320 --> 00:03:45,520
+pull a few real failures
+
+113
+00:03:45,520 --> 00:03:47,800
+and remove private data.
+
+114
+00:03:47,800 --> 00:03:48,740
+For each one
+
+115
+00:03:48,740 --> 00:03:50,580
+write down what the user wanted
+
+116
+00:03:50,580 --> 00:03:51,719
+and what actually happened.
+
+117
+00:03:52,069 --> 00:03:54,400
+Group similar mistakes.
+
+118
+00:03:54,400 --> 00:03:56,040
+Pick one worth fixing and turn
+
+119
+00:03:56,040 --> 00:03:58,860
+it into a task you can run again.
+
+120
+00:03:58,860 --> 00:04:00,580
+Then change what the user asks
+
+121
+00:04:00,580 --> 00:04:02,791
+for and see if the agent does too much.
+
+122
+00:04:03,141 --> 00:04:05,420
+If the user asks for sorted tags,
+
+123
+00:04:05,420 --> 00:04:06,900
+sort them.
+
+124
+00:04:06,900 --> 00:04:08,680
+If they ask to remove duplicates
+
+125
+00:04:08,680 --> 00:04:11,320
+and preserve order, don’t sort.
+
+126
+00:04:11,320 --> 00:04:14,120
+Run both tests on every change.
+
+127
+00:04:14,120 --> 00:04:16,286
+Save some fresh tasks for release day.
+
+128
+00:04:16,636 --> 00:04:18,160
+Next time someone says
+
+129
+00:04:18,160 --> 00:04:20,660
+“We gave it three tries on each task
+
+130
+00:04:20,660 --> 00:04:21,959
+and it got every one right
+
+131
+00:04:21,959 --> 00:04:23,080
+at least once,”
+
+132
+00:04:23,080 --> 00:04:23,880
+ask them this.
+
+133
+00:04:23,880 --> 00:04:25,956
+Who picks a working patch
+
+134
+00:04:25,956 --> 00:04:26,756
+for the user?

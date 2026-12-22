@@ -1,0 +1,2049 @@
+{
+ "run": "engineering_r1",
+ "round": 1,
+ "generated_at": "2026-12-13T18:17:37",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 1,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 1,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 2,
+    "P4": 1,
+    "P5": 2,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 2,
+     "P4": 1,
+     "P5": 2,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 2,
+    "P4": 1,
+    "P5": 2,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 2,
+     "P4": 1,
+     "P5": 2,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "2b350be4c267",
+   "item": "screen_en",
+   "where": "c_lens",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "c_lens"
+   ],
+   "evidence": [
+    "Trace the failure"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Check results and trace failures",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Trace the failure",
+   "problem": "This promises an immediate trace, but l13 compares database states. The trace begins on l14.",
+   "suggest": "Check results and trace failures",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "5dde4947242d",
+   "item": "screen_en",
+   "where": "l01",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l01"
+   ],
+   "evidence": [
+    "HTTP 200 / 15:00"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“API success” with the calendar icon and “Database · 15:00” with the database icon",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "HTTP 200 / 15:00",
+   "problem": "The database icon labels an HTTP status, and the calendar icon carries the value stored in the database. A developer has to reverse the pairing in the opening shot.",
+   "suggest": "“API success” with the calendar icon and “Database · 15:00” with the database icon",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "3781b9705aee",
+   "item": "screen_en",
+   "where": "l08",
+   "dim": "P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "Look it up / Use the ID"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Look up first / Update directly",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Look it up / Use the ID",
+   "problem": "Both paths can use the ID. What differs is the lookup.",
+   "suggest": "Look up first / Update directly",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "c241fa2ffdb5",
+   "item": "screen_en",
+   "where": "l10",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "None / Sent / None"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “Time and alerts”. Keep the three values",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "None / Sent / None",
+   "problem": "“None” lacks a referent beside a timestamp. Make the heading identify what was sent.",
+   "suggest": "Title “Time and alerts”. Keep the three values",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "d42e45a4977e",
+   "item": "screen_en",
+   "where": "l11",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "Reply / Calendar / Calendar and log"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “Calendar and log checks”. Cards “3 / 3 Reply”, “2 / 3 Calendar”, “1 / 3 Both”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Reply / Calendar / Calendar and log",
+   "problem": "Six numbers and five label words put the grouped row at 11. Name both checks in the heading so the final label is unambiguous.",
+   "suggest": "Title “Calendar and log checks”. Cards “3 / 3 Reply”, “2 / 3 Calendar”, “1 / 3 Both”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "b8687f3377d8",
+   "item": "screen_en",
+   "where": "l12",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "Same task / Repeat runs / Track variation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Repeat the task / Compare outcomes",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Same task / Repeat runs / Track variation",
+   "problem": "This transition mixes a noun phrase with two commands. “Repeat runs” leaves the task implicit.",
+   "suggest": "Repeat the task / Compare outcomes",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "a5ce3b7044e0",
+   "item": "screen_en",
+   "where": "l15",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "Second call"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Run 02",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Second call",
+   "problem": "Run 02 is the second attempt. Calls are events inside an attempt.",
+   "suggest": "Run 02",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "d8747ad849bb",
+   "item": "screen_en",
+   "where": "l18",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "Request / Default / Muted / No alerts / Alert all / Passed / 1 / 2 / 1 / 2"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “Both pass 1 of 2”. Headers “Alerts”, “Default”, “Off”. Rows “None”, “One each”. Keep the marks and remove the totals row",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Request / Default / Muted / No alerts / Alert all / Passed / 1 / 2 / 1 / 2",
+   "problem": "The table uses 12 words. “Alert all” misses exactly one per attendee. Move the shared score to the title.",
+   "suggest": "Title “Both pass 1 of 2”. Headers “Alerts”, “Default”, “Off”. Rows “None”, “One each”. Keep the marks and remove the totals row",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "98c15f43d1c2",
+   "item": "screen_en",
+   "where": "l19",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "Pass the user’s choice / Forwarded"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “User choice passes both tests”. Headers “Alerts”, “Default”, “Off”, “User choice”. Rows “None”, “One each”. Keep the marks and remove the totals row",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Pass the user’s choice / Forwarded",
+   "problem": "The table uses 15 words. “Forwarded” could mean the alerts were forwarded. The last column represents the user's preference.",
+   "suggest": "Title “User choice passes both tests”. Headers “Alerts”, “Default”, “Off”, “User choice”. Rows “None”, “One each”. Keep the marks and remove the totals row",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "key": "f21c6112ce0b",
+   "item": "screen_en",
+   "where": "l20",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "Model decisions / Repeat both versions / Compare by task"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Let the model choose / Rerun both / Compare by task",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Model decisions / Repeat both versions / Compare by task",
+   "problem": "Developers rerun software. The first card should also use a verb.",
+   "suggest": "Let the model choose / Rerun both / Compare by task",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "key": "ab001735a2ff",
+   "item": "screen_en",
+   "where": "l21",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "One anonymized failure"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Anonymize one failed run",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "One anonymized failure",
+   "problem": "The record holds the identifying data. The failure itself is an event.",
+   "suggest": "Anonymize one failed run",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "key": "ca2b1066b08b",
+   "item": "screen_en",
+   "where": "l22",
+   "dim": "P3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P3",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "Unwanted sends / Clarity / Human calibration"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Unwanted alerts / Clarity · Compare human and AI ratings",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Unwanted sends / Clarity / Human calibration",
+   "problem": "The first label sounds like analytics jargon. The third obscures the human–AI comparison involved in grading clarity.",
+   "suggest": "Unwanted alerts / Clarity · Compare human and AI ratings",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "key": "2aaca1783d8e",
+   "item": "screen_en",
+   "where": "l23",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "Before release / Regression tests / Held-out tasks"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “When to test”. Cards “Every change · Regression tests”, “Before release · Held-out tasks”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Before release / Regression tests / Held-out tasks",
+   "problem": "One timing label covers both groups. The first should run on every change.",
+   "suggest": "Title “When to test”. Cards “Every change · Regression tests”, “Before release · Held-out tasks”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "key": "c65db37e26a8",
+   "item": "screen_zh",
+   "where": "c_lens",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "c_lens"
+   ],
+   "evidence": [
+    "追到出错的那一步"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "核对结果，追查原因",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "追到出错的那一步",
+   "problem": "章卡直接承诺追查出错步骤，接着 l13 却先讲如何比较数据库状态，到 l14 才转入追查。",
+   "suggest": "核对结果，追查原因",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "key": "2356b7a447e8",
+   "item": "screen_zh",
+   "where": "l01",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l01"
+   ],
+   "evidence": [
+    "HTTP 200／15:00"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "接口成功／库中 15:00",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "HTTP 200／15:00",
+   "problem": "开场把 HTTP 200 标在数据库图标下，容易误读为数据库返回 HTTP 状态码。口播只说明接口成功。",
+   "suggest": "接口成功／库中 15:00",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "key": "239d626f7021",
+   "item": "screen_zh",
+   "where": "l09",
+   "dim": "P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "先测评分器"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "先测打分程序",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "先测评分器",
+   "problem": "口播和 l21 都用打分程序，第一次出现时统一名称更好认。",
+   "suggest": "先测打分程序",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I17",
+   "key": "e161c91b1761",
+   "item": "screen_zh",
+   "where": "l15",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "第二次调用／notify 缺省"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "第 2 次运行／未传 notify",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第二次调用／notify 缺省",
+   "problem": "l10 的 02 指运行序号。单次运行可以有多次工具调用。「缺省」还可能被读作传了默认值。",
+   "suggest": "第 2 次运行／未传 notify",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I18",
+   "key": "8788245738a3",
+   "item": "screen_zh",
+   "where": "l16",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "单测工具"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "单独测工具",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "单测工具",
+   "problem": "可读成一种单元测试工具，动作不明确。",
+   "suggest": "单独测工具",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I19",
+   "key": "f5776022da4b",
+   "item": "screen_zh",
+   "where": "l17",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "强制静音／静音题通过"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "一律不发／不通知这题通过",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "强制静音／静音题通过",
+   "problem": "静音容易让人理解成消息送达但手机不响。",
+   "suggest": "一律不发／不通知这题通过",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I20",
+   "key": "60043d90a0a9",
+   "item": "screen_zh",
+   "where": "l18",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "需求、默认、静音／不通知／通知全员／通过、1 / 2、1 / 2"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "表头「通知／默认／静音」，行名「不发」「各 1 条」，末行「✓／1 / 2／1 / 2」，保留原勾叉",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "需求、默认、静音／不通知／通知全员／通过、1 / 2、1 / 2",
+   "problem": "表头 6 字、两行 7 字、合计行 6 字，共 19 字。「通知全员」没体现每人一条。",
+   "suggest": "表头「通知／默认／静音」，行名「不发」「各 1 条」，末行「✓／1 / 2／1 / 2」，保留原勾叉",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I21",
+   "key": "fb1b7b756e23",
+   "item": "screen_zh",
+   "where": "l19",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "需求、默认、静音、透传／不通知／通知全员／通过、1 / 2、1 / 2、2 / 2"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "标题「按用户要求传参，两题都过」，表头「通知／默认／静音／按需」，行名「不发」「各 1 条」，保留勾叉，删合计行",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "需求、默认、静音、透传／不通知／通知全员／通过、1 / 2、1 / 2、2 / 2",
+   "problem": "表头 8 字、两行 7 字、合计行 8 字，共 23 字。「透传」也没点出传的是用户选择。",
+   "suggest": "标题「按用户要求传参，两题都过」，表头「通知／默认／静音／按需」，行名「不发」「各 1 条」，保留勾叉，删合计行",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I22",
+   "key": "c2d6e0990ac7",
+   "item": "screen_zh",
+   "where": "l22",
+   "dim": "P3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P3",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "误发次数／表达清晰度／人工校准"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "误发次数／清晰度：人机对照",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "误发次数／表达清晰度／人工校准",
+   "problem": "校准是判清晰度时要做的事，口播还强调比较人和 AI 的分歧。",
+   "suggest": "误发次数／清晰度：人机对照",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I23",
+   "key": "859201ccbafb",
+   "item": "screen_zh",
+   "where": "l23",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "上线前／回归测试／留出题"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "何时测试？／每次改动：跑回归／上线前：测预留题",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "上线前／回归测试／留出题",
+   "problem": "同一标题让两组测试看起来都要等到上线前才跑，且「留出题」不好懂。",
+   "suggest": "何时测试？／每次改动：跑回归／上线前：测预留题",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "调整章节卡、图标和断言词，明确第2次运行及日志语义，缩减矩阵、补足每次改动与上线两种测试时机。",
+   "reason": "",
+   "files": [
+    "package.json",
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:32",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I24",
+   "key": "13e14bf6e63e",
+   "item": "voice_en",
+   "where": "l04",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "Decide what counts as success. Give the agent the same task several times in a test environment. Check each attempt against those criteria. That’s an agent eval."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So how do we test the agent? First we agree on what counts as a win. Then we give it the same task a few times in a test environment and check each run against the same rules. That’s an agent eval.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Decide what counts as success. Give the agent the same task several times in a test environment. Check each attempt against those criteria. That’s an agent eval.",
+   "problem": "The opening abruptly turns into instructions. “Those criteria” has no clear spoken list to point back to.",
+   "suggest": "So how do we test the agent? First we agree on what counts as a win. Then we give it the same task a few times in a test environment and check each run against the same rules. That’s an agent eval.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I25",
+   "key": "3128b9ad312d",
+   "item": "voice_en",
+   "where": "l06",
+   "dim": "V1、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "First assertion. Copy the starting calendar. Set meeting seventeen to start at three. Compare the entire final calendar with that copy. Even one extra meeting fails the test."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What should the calendar look like? Make a copy of the original and move meeting number seventeen to three in that copy. Once the agent’s done, the whole calendar has to match the copy. Even one extra meeting means it fails.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "First assertion. Copy the starting calendar. Set meeting seventeen to start at three. Compare the entire final calendar with that copy. Even one extra meeting fails the test.",
+   "problem": "The fragment sounds like a slide heading. Which calendar do I edit to set up the test?",
+   "suggest": "What should the calendar look like? Make a copy of the original and move meeting number seventeen to three in that copy. Once the agent’s done, the whole calendar has to match the copy. Even one extra meeting means it fails.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I26",
+   "key": "494b46fc969e",
+   "item": "voice_en",
+   "where": "l07",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l07"
+   ],
+   "evidence": [
+    "Second assertion. This run’s send log must be empty. We only append to the log, so even a retracted alert would leave a record."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "And remember, we asked it to keep quiet. The send log for this run has to be empty. We only ever add entries, so even if the agent takes an alert back, we’ll know it sent one.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Second assertion. This run’s send log must be empty. We only append to the log, so even a retracted alert would leave a record.",
+   "problem": "The second numbered fragment interrupts the explanation again. Link the checks through the user's request.",
+   "suggest": "And remember, we asked it to keep quiet. The send log for this run has to be empty. We only ever add entries, so even if the agent takes an alert back, we’ll know it sent one.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I27",
+   "key": "e5f359ada0b0",
+   "item": "voice_en",
+   "where": "l08",
+   "dim": "V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V3",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "With the meeting ID available, the agent can update it directly or look it up first. Require the lookup and you’d reject a valid solution."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "The agent already has the meeting ID. It can change the meeting right away or look it up first. If we insist on that lookup, we’ll mark a perfectly good answer wrong.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "With the meeting ID available, the agent can update it directly or look it up first. Require the lookup and you’d reject a valid solution.",
+   "problem": "The closest antecedent of “it” is the ID. The meeting is what changes. The inverted conditional sounds stiff.",
+   "suggest": "The agent already has the meeting ID. It can change the meeting right away or look it up first. If we insist on that lookup, we’ll mark a perfectly good answer wrong.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I28",
+   "key": "e81960324e8b",
+   "item": "voice_en",
+   "where": "l09",
+   "dim": "V4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V4",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "Let’s test the grader. We’ll simulate three runs. Two fail the task, but all three replies say “Done.”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Can our grader tell the difference? Let’s make up three runs where the agent always says “Done.”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Let’s test the grader. We’ll simulate three runs. Two fail the task, but all three replies say “Done.”",
+   "problem": "Cut “Two fail the task” to give the listener a chance to work it out.",
+   "suggest": "Can our grader tell the difference? Let’s make up three runs where the agent always says “Done.”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I29",
+   "key": "210b5050294f",
+   "item": "voice_en",
+   "where": "l13",
+   "dim": "V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "Researchers check databases too. In Tau Bench, another AI plays the customer. After the conversation, one check compares the database state with the expected result."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So what do you check after each run? Take a test called Tau Bench. Another AI plays the customer. Once they’re done talking, one thing the test checks is whether the database looks the way it should.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Researchers check databases too. In Tau Bench, another AI plays the customer. After the conversation, one check compares the database state with the expected result.",
+   "problem": "“Too” reaches past the reliability point to an earlier idea. Give the listener a reason to hear the example.",
+   "suggest": "So what do you check after each run? Take a test called Tau Bench. Another AI plays the customer. Once they’re done talking, one thing the test checks is whether the database looks the way it should.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I30",
+   "key": "370b73f29ee1",
+   "item": "voice_en",
+   "where": "l17",
+   "dim": "V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2、V3",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "Now let’s test just the code that sets the arguments. Try switching alerts off for every request. Rerun the silent case. It passes."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Let’s just test the code that fills in the arguments. What if we turn alerts off for every request? Try that first task again, the one where nobody should get an alert. It passes.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Now let’s test just the code that sets the arguments. Try switching alerts off for every request. Rerun the silent case. It passes.",
+   "problem": "“Silent case” is a new label at a chapter boundary. It could mean muting the phone. Bring the original request back.",
+   "suggest": "Let’s just test the code that fills in the arguments. What if we turn alerts off for every request? Try that first task again, the one where nobody should get an alert. It passes.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I31",
+   "key": "96e571a2b526",
+   "item": "voice_en",
+   "where": "l18",
+   "dim": "V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V5",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "Now require exactly one alert per attendee. The old version passes. Our fix fails. Each passes one of the two tests. The overall score hides the regression."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Now ask for one alert per person. The old version gets that right, but our fix breaks it. They both score one out of two, so you’d never spot the problem from the total.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Now require exactly one alert per attendee. The old version passes. Our fix fails. Each passes one of the two tests. The overall score hides the regression.",
+   "problem": "The four short beats ending in “hides the regression” flatten the surprise of the broken test.",
+   "suggest": "Now ask for one alert per person. The old version gets that right, but our fix breaks it. They both score one out of two, so you’d never spot the problem from the total.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I32",
+   "key": "7f42ee3c41ef",
+   "item": "voice_en",
+   "where": "l20",
+   "dim": "V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2、V3",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "That only tests the argument handling. Now let the model choose tools and arguments. Run both agents repeatedly under the same conditions. Compare them task by task."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So far we’ve only tested how the code fills in the arguments. What happens when the model picks the tools and arguments itself? Run the old and new versions of the agent several times under the same conditions, then compare them one task at a time.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "That only tests the argument handling. Now let the model choose tools and arguments. Run both agents repeatedly under the same conditions. Compare them task by task.",
+   "problem": "“Both agents” introduces a second agent out of nowhere at the transition. Name the two versions.",
+   "suggest": "So far we’ve only tested how the code fills in the arguments. What happens when the model picks the tools and arguments itself? Run the old and new versions of the agent several times under the same conditions, then compare them one task at a time.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I33",
+   "key": "11841e26d62c",
+   "item": "voice_en",
+   "where": "l21",
+   "dim": "V1、V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V5",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "Start with one failure. Remove personal data. Capture the starting state, the request, and the checks. Test your grader with one good result and one bad one."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Got a run that went wrong? Strip out any personal details. Write down how things started, what the user asked for and how you’ll know it worked. Then see if your grader can tell a good result from a bad one.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Start with one failure. Remove personal data. Capture the starting state, the request, and the checks. Test your grader with one good result and one bad one.",
+   "problem": "Four commands in a row. “Capture the starting state” sounds like documentation.",
+   "suggest": "Got a run that went wrong? Strip out any personal details. Write down how things started, what the user asked for and how you’ll know it worked. Then see if your grader can tell a good result from a bad one.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I34",
+   "key": "d9fabd80c6b3",
+   "item": "voice_en",
+   "where": "l22",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "Track unwanted alerts separately. For something subjective, like clarity, have people and an AI grade the same replies. Use disagreements to refine the scoring rules."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Count unwanted alerts separately. How about something harder to judge, like how clear a reply is? Have people and an AI grade the same replies. When they disagree, see which part of the grading rules could be clearer.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Track unwanted alerts separately. For something subjective, like clarity, have people and an AI grade the same replies. Use disagreements to refine the scoring rules.",
+   "problem": "The last instruction is abstract. Show how one disagreement helps.",
+   "suggest": "Count unwanted alerts separately. How about something harder to judge, like how clear a reply is? Have people and an AI grade the same replies. When they disagree, see which part of the grading rules could be clearer.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I35",
+   "key": "137c0771d9d0",
+   "item": "voice_en",
+   "where": "l23",
+   "dim": "V1、V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V5",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "Add past failures to automated tests. Run them on every code change. Hold back some representative tasks for release testing. Keep them out of the tuning loop."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Turn past failures into tests that run whenever you change the code. Save a few typical tasks for the final check before you ship. Leave those out while you’re tweaking the agent.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Add past failures to automated tests. Run them on every code change. Hold back some representative tasks for release testing. Keep them out of the tuning loop.",
+   "problem": "The final advice sounds like release notes. “Tuning loop” lands without an explanation.",
+   "suggest": "Turn past failures into tests that run whenever you change the code. Save a few typical tasks for the final check before you ship. Leave those out while you’re tweaking the agent.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "用问题带出两条断言，明确副本和逐人日志，区分两个版本及只测传参与整套评测，收尾改口语。",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I36",
+   "key": "168a5df9a761",
+   "item": "voice_zh",
+   "where": "l03",
+   "dim": "V1、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l03"
+   ],
+   "evidence": [
+    "这个 AI 助手能自己选接口、填参数。我们叫它智能体。单测接口，测不到它怎么选。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "这个 AI 助手能自己选接口、填参数。咱们叫它智能体。你要是只测接口本身，怎么知道助手会不会选错？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这个 AI 助手能自己选接口、填参数。我们叫它智能体。单测接口，测不到它怎么选。",
+   "problem": "开场「单测」有两种断法，两个「测」挤在一起。",
+   "suggest": "这个 AI 助手能自己选接口、填参数。咱们叫它智能体。你要是只测接口本身，怎么知道助手会不会选错？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I37",
+   "key": "507ddc019f6f",
+   "item": "voice_zh",
+   "where": "l06",
+   "dim": "V1、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "第一条断言，复制一份初始日历，只把编号为十七的会议改成三点开始。跑完后，拿整份日历跟副本比。多一场也算错。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "先看日历对不对。咱们把原来的日历复制一份，在副本里只把编号是十七的那场会挪到三点。助手跑完，整份日历都得跟这个副本一样。多一场也算错。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第一条断言，复制一份初始日历，只把编号为十七的会议改成三点开始。跑完后，拿整份日历跟副本比。多一场也算错。",
+   "problem": "复制是准备动作。没听明白在哪份日历上改，容易以为先替助手完成了任务。",
+   "suggest": "先看日历对不对。咱们把原来的日历复制一份，在副本里只把编号是十七的那场会挪到三点。助手跑完，整份日历都得跟这个副本一样。多一场也算错。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I38",
+   "key": "98ce90e576d2",
+   "item": "voice_zh",
+   "where": "l07",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1",
+   "shots": [
+    "l07"
+   ],
+   "evidence": [
+    "第二条断言，这次的发送日志必须为空。咱们的日志只追加，不删除。这样，就算发完又撤回，也会留下记录。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "再看有没有发通知。这次的发送日志里得一条记录都没有。咱们这份日志只能往里加，不能删。就算发完又撤回，也能查到。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第二条断言，这次的发送日志必须为空。咱们的日志只追加，不删除。这样，就算发完又撤回，也会留下记录。",
+   "problem": "前句改成直接说检查目标，这里也顺着说更自然。",
+   "suggest": "再看有没有发通知。这次的发送日志里得一条记录都没有。咱们这份日志只能往里加，不能删。就算发完又撤回，也能查到。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I39",
+   "key": "1fe8fe299693",
+   "item": "voice_zh",
+   "where": "l08",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "已知会议编号，助手可以直接改，也可以先查列表再改。要是规定必须先查列表才给分，直接改对的那次就被误判了。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "助手已经知道会议编号了。它可以直接改，也可以先查列表再改。要是非得先查列表才给分，直接改对的那次就判错了。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "已知会议编号，助手可以直接改，也可以先查列表再改。要是规定必须先查列表才给分，直接改对的那次就被误判了。",
+   "problem": "「已知」像数学题起手式。",
+   "suggest": "助手已经知道会议编号了。它可以直接改，也可以先查列表再改。要是非得先查列表才给分，直接改对的那次就判错了。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I40",
+   "key": "7ada2187b8c7",
+   "item": "voice_zh",
+   "where": "l09",
+   "dim": "V4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V4",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "咱们先测打分程序。造三条模拟记录，其中两次没完成任务，可三次回复都说改好了。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "咱们先测测打分程序。编三条记录，三次助手都说改好了。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "咱们先测打分程序。造三条模拟记录，其中两次没完成任务，可三次回复都说改好了。",
+   "problem": "提前报出下一步要算的结果，删掉不损失信息。",
+   "suggest": "咱们先测测打分程序。编三条记录，三次助手都说改好了。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I41",
+   "key": "ce6113ffb8c9",
+   "item": "voice_zh",
+   "where": "l12",
+   "dim": "记录没变，变的是打分规则。真要看助手稳不稳，同一道题得让它自己多跑几次。",
+   "level_zh": "记录",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "记录没变，变的是打分规则。真要看助手稳不稳，同一道题得让它自己多跑几次。",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "自然"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "l13",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "自然",
+   "problem": "",
+   "suggest": "l13",
+   "judge_note": "",
+   "status": "wontfix",
+   "solution": "保留原句。",
+   "reason": "复述表中“记录”触发了问题解析，该句原报告确认为自然。",
+   "files": [],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I42",
+   "key": "ed4dfff575ef",
+   "item": "voice_zh",
+   "where": "l13",
+   "dim": "V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V2",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "研究里也会查数据库。比如在 Tau Bench 里，另一个 AI 扮演顾客。对话结束后，有一项检查就是看数据库里的结果跟预期是否一致。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "那每跑完一次，怎么判断它做对了没？拿一个叫 Tau Bench 的测试来说，另一个 AI 来扮演顾客。聊完了，就查数据库，看结果跟事先写好的一不一样。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "研究里也会查数据库。比如在 Tau Bench 里，另一个 AI 扮演顾客。对话结束后，有一项检查就是看数据库里的结果跟预期是否一致。",
+   "problem": "接在重复试验后像另起话题，紧接着又离开。用提问接住重复试验。",
+   "suggest": "那每跑完一次，怎么判断它做对了没？拿一个叫 Tau Bench 的测试来说，另一个 AI 来扮演顾客。聊完了，就查数据库，看结果跟事先写好的一不一样。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I43",
+   "key": "d2530f7d0acb",
+   "item": "voice_zh",
+   "where": "l16",
+   "dim": "V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "如果助手明明传了不发送，通知还是出去了呢？先拿同样的参数单测工具。别一看到失败，就去改提示词。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "要是助手明明把通知开关关了，通知还是发出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "如果助手明明传了不发送，通知还是出去了呢？先拿同样的参数单测工具。别一看到失败，就去改提示词。",
+   "problem": "「传了不发送」听不出引号。",
+   "suggest": "要是助手明明把通知开关关了，通知还是发出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I44",
+   "key": "90050dc6d96b",
+   "item": "voice_zh",
+   "where": "l17",
+   "dim": "V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "现在只测填参数这段代码。先试个简单的修法，一律关掉通知。把刚才要求静音的那道题再跑一遍，过了。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "现在只测填参数的那段代码。先试试把通知全关了。再跑刚才那道不许发通知的题，过了。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "现在只测填参数这段代码。先试个简单的修法，一律关掉通知。把刚才要求静音的那道题再跑一遍，过了。",
+   "problem": "静音后照样能发消息，混淆了此处唯一的判断条件。",
+   "suggest": "现在只测填参数的那段代码。先试试把通知全关了。再跑刚才那道不许发通知的题，过了。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I45",
+   "key": "73f33a2dd223",
+   "item": "voice_zh",
+   "where": "l20",
+   "dim": "V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V5",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "这只验证了传参逻辑。要测整套助手，还得让模型自己选工具、填参数。固定测试条件，新旧两版都重复跑，逐题对照。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "这只能说明传参那段代码对了。要测整个助手，得让模型自己选工具、填参数。让新旧两版在同样的条件下各跑几遍，再一道题一道题地比。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这只验证了传参逻辑。要测整套助手，还得让模型自己选工具、填参数。固定测试条件，新旧两版都重复跑，逐题对照。",
+   "problem": "最后一句是连续三条短指令。",
+   "suggest": "这只能说明传参那段代码对了。要测整个助手，得让模型自己选工具、填参数。让新旧两版在同样的条件下各跑几遍，再一道题一道题地比。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I46",
+   "key": "065460c56069",
+   "item": "voice_zh",
+   "where": "l21",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "你可以从一条脱敏的失败记录开始。写清初始状态、用户要求和验收条件。再拿一对正反例，先验证打分程序。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "你手上有没有一条失败记录？先把里面的私人信息去掉。原来是什么样，用户让它做什么，做到什么程度才算过，都写下来。拿一次成功、一次失败的结果，看看程序能不能判对。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "你可以从一条脱敏的失败记录开始。写清初始状态、用户要求和验收条件。再拿一对正反例，先验证打分程序。",
+   "problem": "收尾转成念名词，「再」「先」连用费解。",
+   "suggest": "你手上有没有一条失败记录？先把里面的私人信息去掉。原来是什么样，用户让它做什么，做到什么程度才算过，都写下来。拿一次成功、一次失败的结果，看看程序能不能判对。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I47",
+   "key": "72be05605d67",
+   "item": "voice_zh",
+   "where": "l22",
+   "dim": "V1、V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V5",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "像误发通知这种错，单独统计。至于助手有没有把话解释清楚，可以让人和 AI 给同一批回答打分，找出分歧，校准评分标准。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "误发了几次通知，咱们单独数。那助手把话讲清楚了没？让人和 AI 给同一批回答打分。哪条打得不一样，就拿出来看看，评分规则哪儿还要写得更清楚。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "像误发通知这种错，单独统计。至于助手有没有把话解释清楚，可以让人和 AI 给同一批回答打分，找出分歧，校准评分标准。",
+   "problem": "书面词挤在末尾，听不出如何做。",
+   "suggest": "误发了几次通知，咱们单独数。那助手把话讲清楚了没？让人和 AI 给同一批回答打分。哪条打得不一样，就拿出来看看，评分规则哪儿还要写得更清楚。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "去掉单测歧义，澄清日历副本与不得发送，修订研究过渡与动手步骤。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:18:33",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

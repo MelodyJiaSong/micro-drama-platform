@@ -1,0 +1,97 @@
+{
+  "worker_id": "visual_review122_statin128_cards",
+  "stage": "followup",
+  "role": "reviewer",
+  "status": "complete",
+  "confidence": "high",
+  "purpose": "补充说明初审与重绘期间的来源竞态及证据边界，不改写已冻结r1或r2报告，不生成或恢复媒体。",
+  "reports_checked": {
+    "reviews/statin128/cards_visual_r1.json": "bcc9c4c83a5fd55fa945d403cbad96552c38ab8863c11eddd01e67d5b1bf9305",
+    "reviews/statin128/cards_visual.json": "d6b957ad7211b5ebea67b68ee36b36d532224db5d34973be1a86c9bb2e27b8ad"
+  },
+  "observed_current_state": {
+    "r1_and_r2_hashes_equal_count": 0,
+    "r1_and_r2_hashes_different_count": 8,
+    "r2_hashes_matching_current_files": 8,
+    "r1_current_file_matches": 0,
+    "reported_same_hash_anomaly_reproduced": false,
+    "explanation": "按绝对路径读取冻结r1和完成后的r2，8项输入SHA全部不同；当前8图全部与r2一致。主代理随后明确确认，先前读到相同哈希的是r2写入前的中间态，不据此判定旧哈希有误。完成态没有发现r1历史SHA记录错误或被换绑。"
+  },
+  "r1_historical_binding": {
+    "old_media_bytes_archived": false,
+    "historical_observation_or_hash_error_found": false,
+    "reason": "初审实际看过旧8图，并在当时读取记录了SHA；r1保留这些正确的历史观察与读数。没有另存旧8图的不可变字节副本，源路径后来被重绘覆盖，因此现在不能重新计算旧图哈希。没有旧副本属于可复验范围的限制，不等于历史观察失败或已记录SHA错误。",
+    "permitted_use": "r1可作为初审实际观察和当时哈希读数的审计记录；不能声称另有不可变旧媒体副本可供现在重算。",
+    "not_done": ["未重造旧哈希", "未重新生成旧媒体", "未将当前图SHA写回r1", "未改写r1的原始观察"],
+    "report_bytes_preserved": true
+  },
+  "r2_current_binding": {
+    "all_8_new_files_actually_viewed_again": true,
+    "all_8_current_sha_verified": true,
+    "visual_verdict_remains": "pass",
+    "reason": "在保存r1后，审稿人再次逐张view_image查看重绘后的8图，实际看到全部内部key消失、英文警号用两处大写OR连接、英文末句改成含明确宾语的短句。随后记录并复核当前8图SHA。当前静帧可读性通过来自这次独立重看，不是把初审通过直接换绑新哈希。",
+    "scope": "只通过本轮静帧布局与可读性，不认证医学事实、实际音频或动态视频。"
+  },
+  "clarification_of_frozen_r2_statement": {
+    "field": "previous_revision.preservation",
+    "original_statement": "初审按原始字节与旧8图SHA冻结，不改写或重绑。本报告在再次实际查看当前8张新图后独立作出复核结论。",
+    "clarification": "冻结指r1报告原始字节和其中当时实际读取的SHA文本已保留，不表示另存了旧媒体不可变副本。没有发现正确历史观察或哈希读数需要撤回。",
+    "corrected_meaning": "r1正确记录初审旧图观察及当时哈希；旧图字节无不可变副本，无法现在重算。r2实际重新查看当前8图并核对新SHA，独立有效。",
+    "correction_method": "以本独立附注限定来源声明；不编辑已冻结r1或r2。"
+  },
+  "per_file_comparison": [
+    {
+      "file": "storyboard/diagrams/v10_1/zh/particles.png",
+      "r1_observed_hash_not_recomputable_now": "b0cbe332268996b5ede050beb18315c7c8ffe9a0924bdb28bf5ce2e62e3297c4",
+      "r2_and_current_sha256": "175eecd87b2b5a505927809f2885091d239366b69d5a524573ce4711d254bcb8",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/zh/effects.png",
+      "r1_observed_hash_not_recomputable_now": "a1bc41e10736615f73e921697626c0e4e45f5780127303e6dea9bd7586d207b9",
+      "r2_and_current_sha256": "f7babc5dd34862f02e2519d29ef7f6b48450e2714be6f591379216f78bdc8eca",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/zh/plan.png",
+      "r1_observed_hash_not_recomputable_now": "28a9bd4f403f615a6cf945bf09ef0ed3640d175810a6c6947ea15ca55558efdd",
+      "r2_and_current_sha256": "9740b10a1e60cde31a33d647b84763ec93b55c46d7a401174ffccd12c0df98f5",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/zh/urgent.png",
+      "r1_observed_hash_not_recomputable_now": "4b387041c3eb60ed9628bba02184ce459f24bbe663717aac9ee2f88970a70107",
+      "r2_and_current_sha256": "ae326a295b28943910b84ef5bbdb4cead7c790b2c3b035f725cba1f4f58d9777",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/en/particles.png",
+      "r1_observed_hash_not_recomputable_now": "8ecc8a1621880765e4975bc19010d74d535dd5be1bea5afc378423b90cda36c1",
+      "r2_and_current_sha256": "d9420074c6231003efd459721d7e3690e15191adb7a1a88f9237def80491e272",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/en/effects.png",
+      "r1_observed_hash_not_recomputable_now": "e0eaf80905713f553327fbe6367f47c92ada87c8210d05a7556fbe97906119e1",
+      "r2_and_current_sha256": "feb8ad75985aecfac358f2fe925b1bed9cc9c39a863f68cfac799c694f46b351",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/en/plan.png",
+      "r1_observed_hash_not_recomputable_now": "eca039052410ff7925e11e1f1b84231a0da93d7a36a2d7f09442a19b13c1dad4",
+      "r2_and_current_sha256": "c8a26d14a7709f1af88a74425141a44812e29e0b572dc3fa2889bc914d1c00df",
+      "equal": false
+    },
+    {
+      "file": "storyboard/diagrams/v10_1/en/urgent.png",
+      "r1_observed_hash_not_recomputable_now": "b911f3a9669c2017afeec14b350055ed91b81d0327a9a7abb971563dc949d273",
+      "r2_and_current_sha256": "be5eee8e6049ec2265bf950dcf1d4fe252247719dfae5fe9279f7f05f2c43d01",
+      "equal": false
+    }
+  ],
+  "limitations": [
+    "无法恢复或重算已被覆盖的旧图；不补造初审媒体快照。",
+    "主代理已确认先前检查的是r2写入前中间态；本附注只绑定完成后的r1、r2及当前文件，不改写中间态为错误审查。",
+    "此附注只澄清来源可信度，不新增医学、音频或视频通过结论。"
+  ]
+}

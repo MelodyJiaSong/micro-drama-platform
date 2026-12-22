@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/cr450_jinghu_visual_recovery",
+  "attested_by": "/root/cr450_jinghu_visual_recovery",
+  "runtime": "codex",
+  "status": "partial",
+  "scope": "当前最终编码的离散抽帧视觉审查：字幕安全、素材身份、画面数值、AI标签、裁切",
+  "motion_reviewed": false,
+  "full_motion": "未审：工具只能向模型提供离散图片，未连续观看MP4",
+  "audio_listened": false,
+  "visual_final_registered": false,
+  "visible_scope_conclusion": "已看范围未发现未处理必改；不构成visual.final通过",
+  "visible_scope_blockers": [],
+  "completion_blockers": [
+    "full_motion_unreviewed"
+  ],
+  "findings": [
+    {
+      "check": "subtitle_safety",
+      "status": "passed_in_samples_and_bounds_evidence",
+      "evidence": "已看最终原生帧字幕均处画内，最多两行，无截字；另读当前rendered_bounds.json的43条libass实测矩形，全部在指定安全区。此机器证据不是连续动态观看。"
+    },
+    {
+      "check": "subtitle_repair",
+      "status": "verified_in_current_encoded_frames",
+      "evidence": "zh39.560秒显示三百二十公里运营。；en4.240秒显示its CR450 train.；en51.905秒显示kilometers an hour.。此前纯句号及孤立尾词已改，不改配音或台词。"
+    },
+    {
+      "check": "media_identity",
+      "status": "no_blocker_seen",
+      "evidence": "V01/V05/V08历史样车资料标识存在；V07为CR400已运营，V08为CR450运营目标；V12标历史试验资料。没有在已看帧中把资料照片当成本次400运营实测。"
+    },
+    {
+      "check": "numbers_and_AI_labels",
+      "status": "no_blocker_seen",
+      "evidence": "V03显示1318公里、350→400、约28分钟、匀速及非时刻表，AI空间示意标签可见；V02/V04/V09–11/V13有AI或示意身份，V09–11保留干燥平直及非实测条件、6500上限与共同界标。"
+    },
+    {
+      "check": "crop_and_occlusion",
+      "status": "no_blocker_seen_in_samples",
+      "evidence": "双语标题、数字、来源及条件在已看帧中无裁断或字幕覆盖；新闻素材近景虽裁切车体边缘，车型仍可辨，未把主体关键识别部位裁没。生成镜头的瞬时形变和运动中裁切未验。"
+    }
+  ],
+  "unverified": [
+    "全片连续动作与主体/轨道稳定性",
+    "运镜、转场自然度及全片视觉节奏",
+    "采样时点之间的短暂形变、闪帧或遮挡",
+    "实际声画同步与完整音轨听感",
+    "未实际打开的其余抽帧与其他未采样时点"
+  ],
+  "method_note": "实际使用view_image逐图查看当前final_frames下27张1080×1920原生抽帧及2张contact。接触表仅作镜头概览，不宣称观看完整动态。报告绑定当前最终MP4与edit_timeline的SHA，不引用prior_subtitle_layout旧证据。",
+  "frozen_at": "2026-12-06T09:01:08.847373+00:00",
+  "videos": {
+    "zh": {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/final/cr450_jinghu_zh.mp4",
+      "sha256": "25b76684a9752ed204ef9ca18c425d6d61de197afc007cdf2e591db3fdf3887f",
+      "edit_timeline": {
+        "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/renders/final_277/zh/edit_timeline.json",
+        "sha256": "b4dcfa1493d9c4cebddb900cd44c8d98638657683d0083425b40db8adf8fc988"
+      },
+      "duration_seconds": 80.0,
+      "continuous_ranges_watched": []
+    },
+    "en": {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/final/cr450_jinghu_en.mp4",
+      "sha256": "a1e568a2ee55a6fbe3a9c753ba6b2fc3ea5ecc6c4181ecd153f5c8f70b650a33",
+      "edit_timeline": {
+        "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/renders/final_277/en/edit_timeline.json",
+        "sha256": "15d71911fdbdc056ca0a925fbd2e4d12934d16c4427a419ae1827068160d9d00"
+      },
+      "duration_seconds": 86.0,
+      "continuous_ranges_watched": []
+    }
+  },
+  "viewed_images": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/001_3.500.jpg",
+      "sha256": "a924232a1ef310a938fe3c561f9cfb6ad9f42d9ac22e12e64d92d7ff0c01e532",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 3.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/005_10.000.jpg",
+      "sha256": "fe0040fec452906d6ff61df3d4c4bdccd0d32de499a1c1c811140873c28502b1",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 10.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/009_18.000.jpg",
+      "sha256": "c3d8c275c8e6ac3aaaf85d4f926ccc796f09e12171a154ebcd71504686e527b6",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 18.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/014_25.500.jpg",
+      "sha256": "d7e44b2c5257f1eca9e82ac3116dd11acf140ed9696445bf54b4806e8adfb1bc",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 25.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/018_31.500.jpg",
+      "sha256": "9c2c6a5450812fd86a75e2cb2a8c7845449babd3a508217f87da947b8c278a3e",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 31.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/023_39.560.jpg",
+      "sha256": "3ba8f52d4fcc5cc318a2627f2ecf2895611f7d45282798061a20ecfa8157a69d",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 39.56
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/027_44.000.jpg",
+      "sha256": "2e586079ff78a6410c2b368cd6c4b4dd38f4d94691b11084a82c25be5c444317",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 44.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/031_49.000.jpg",
+      "sha256": "82d102e26d51c0aed121c1309aa8701fb0ec8aee86135ea72b1a72e717c1bed7",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 49.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/035_55.000.jpg",
+      "sha256": "df68aac69012b6bdbc0209513fdc32faf79186a71914e0dc6a4ba7236491cce8",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 55.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/040_62.500.jpg",
+      "sha256": "1f2108ec40e7100b310f927e20565de2a2158aa835c4116bddafae7c9ad8d705",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 62.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/045_68.000.jpg",
+      "sha256": "271a16c464574cd37cda9584aa78b18b16955c5ca366c89030a75cb7fe0fef0f",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 68.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/049_72.000.jpg",
+      "sha256": "3a6f89f1bf30cb3b6653f74dada70db057457018ad19f55b9dfb0df127d3a4f7",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 72.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/053_77.000.jpg",
+      "sha256": "7a63f3d070e0fa9774c157dfd21bc26ff75127d37940cb7e2f1f68732a192c04",
+      "lang": "zh",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 77.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/zh/contact.jpg",
+      "sha256": "cc6d0df119b7e44cb30c2a6070e4e22145d6aa07d13844d3ea2c76167efa0678",
+      "lang": "zh",
+      "kind": "contact_sheet",
+      "dimensions": [
+        1080,
+        1224
+      ],
+      "timestamp_seconds": null
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/001_2.500.jpg",
+      "sha256": "d95178760910e5061724984e78e31b3c5bf1805dd626b52c0af540b7330dee3c",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 2.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/002_4.240.jpg",
+      "sha256": "9c076135cf8db7a1a5f3b9058f5c1782b30ab9a15f8a96c5b537d8c7e89155bd",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 4.24
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/006_8.500.jpg",
+      "sha256": "c28f664291b1edb94876c7ab5fef673be30652c53e96bf98877fcbe70a9f4511",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 8.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/012_17.500.jpg",
+      "sha256": "335c94ea4e6e418858d583c77e018c22c165199666a18ca341640cb4f51f4fda",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 17.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/017_26.000.jpg",
+      "sha256": "958ee927cd41ce0cc02618d292929812eed9ad4d1e3c8dfd9b3f254312256084",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 26.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/022_32.000.jpg",
+      "sha256": "7abc01d7be475e64f86ff1c117bc9a4ee68efad9141e53f4c24bedcd546b3c8d",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 32.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/027_38.500.jpg",
+      "sha256": "1965b409f9192246c5c0f3ef44f7d120e4d7ae988ca5a64be67cab839614dbb1",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 38.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/032_45.000.jpg",
+      "sha256": "d0fabe88db682e8bae89a6418e18d753d5abaa767761ddb249533bf92a7d4c49",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 45.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/038_51.905.jpg",
+      "sha256": "775370ee4fae9ae99719ee08eb1b9ca0118868ea97b6be52af9c4f917e87082f",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 51.905
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/042_58.500.jpg",
+      "sha256": "12b7aafe5c0f775080214024cbcd24e26eddc3efedfe004376cb1b92e5643ae2",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 58.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/047_67.500.jpg",
+      "sha256": "f3a08c5ae34289187178fc2753244f1bdba7fffee75ce576f7251f09798b6b6c",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 67.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/052_73.000.jpg",
+      "sha256": "d94ec2a08b727056c584d2427aa7e55089f467334c327fdde921057d0b40680c",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 73.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/056_77.000.jpg",
+      "sha256": "7472dccd15c7bbb14a6e694bf01d111c31102cb369424afc9327d7e99f0d36d1",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 77.0
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/060_82.500.jpg",
+      "sha256": "290a0906e556545ca38bf5511dc9874e5d495cbbd4cc7d5de8f26d60328630cf",
+      "lang": "en",
+      "kind": "native_encoded_frame",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "timestamp_seconds": 82.5
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/final_frames/en/contact.jpg",
+      "sha256": "a8e6f2990bf174ac8df5e64ad56afe6dcddb4d6b65ddb30973b91038fea09aa9",
+      "lang": "en",
+      "kind": "contact_sheet",
+      "dimensions": [
+        1080,
+        1224
+      ],
+      "timestamp_seconds": null
+    }
+  ],
+  "subtitle_bounds_evidence": {
+    "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/subtitles/rendered_bounds.json",
+    "sha256": "440b23d464b851fe97ef54e009668e0a73ed2cafb0b82bc263c5ee8e0227fa29",
+    "cue_count": 43,
+    "safe_rectangle": [
+      84,
+      1620,
+      952,
+      1810
+    ],
+    "actual_union": [
+      206,
+      1680,
+      830,
+      1784
+    ],
+    "passed": true,
+    "method": "Each ASS cue rendered by libass at native1080x1920 against a flat background; all glyph/box pixels measured"
+  },
+  "subtitle_files": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/subtitles/zh.ass",
+      "sha256": "d9b8b0b9f2552863ae892584351ccaabcde470adff36a2df683f6a276c134a27"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/subtitles/zh.srt",
+      "sha256": "9d71af9d9a673bcc086013ddd2dce99596d56358bd02f040e56a76eb3dd28ff4"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/subtitles/en.ass",
+      "sha256": "67d1d3203b0a2ff61b1b8c79b2d06bbdeb6fc366306b7fb23f1b6bba7bc8bbf5"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/final_277/subtitles/en.srt",
+      "sha256": "e7b0a71f3dd3984d8efdda40200d7d252347a2fbdbadc911a321db20c2282558"
+    }
+  ]
+}

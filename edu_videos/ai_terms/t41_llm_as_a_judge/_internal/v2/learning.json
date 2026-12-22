@@ -1,0 +1,55 @@
+{
+  "vision": "看完能把一位资深审核员的判断写成模型可执行、同事可复核的检查。",
+  "audience": "工程师与开发者，无需 AI 背景",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "说出人和模型面对同一任务时可见材料、业务经验和批量成本的区别",
+      "en": "Compare context, judgment and review at scale."
+    },
+    {
+      "id": "g2",
+      "zh": "给出证据、评分标准及可复核的判定",
+      "en": "Provide evidence, a rubric and an auditable verdict."
+    },
+    {
+      "id": "g3",
+      "zh": "用独立人工样例检验漏放和误拦",
+      "en": "Check missed errors and false alarms against human labels."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "人工有后台，模型没接后台。为何两者不能直接比？",
+      "en": "Why compare on the same records?",
+      "answer": "信息不同，先提供回复时点的一致证据，再比较判断。"
+    },
+    {
+      "id": "q2",
+      "zh": "订位申请待确认，回复说座位已留好。写规则和判定。",
+      "en": "A table request is pending. The bot says a table is reserved. Rule and verdict?",
+      "answer": "无确认不得声称订位成功。此条不通过。"
+    },
+    {
+      "id": "q3",
+      "zh": "只有回复，记录缺失，能否判为错误？",
+      "en": "Should a missing record produce a fail?",
+      "answer": "无法判断真伪，送人工核查。"
+    },
+    {
+      "id": "q4",
+      "zh": "验证裁判时，为什么要另留样例？",
+      "en": "Why hold out cases?",
+      "answer": "只看调标准用过的题可能高估效果。分开查漏判和误拦。"
+    }
+  ],
+  "teach_back": "人能查什么、在意什么、如何复核。用同一条回复走通错误和正确流程。",
+  "misconceptions": [
+    "给模型一个角色就会知道订单状态",
+    "人工判断天生统一",
+    "出现取消两字就说明已取消",
+    "判定等于业务动作"
+  ],
+  "human_test": "待真人听审与迁移测验"
+}

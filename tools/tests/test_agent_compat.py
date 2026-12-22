@@ -64,7 +64,7 @@ def test_skill_check_requires_frontmatter(skill_repo: Path) -> None:
 
 def test_kimi_mcp_and_hook_plugin_are_valid() -> None:
     mcp = json.loads((REPO / ".kimi-code" / "mcp.json").read_text(encoding="utf-8"))
-    assert {"codegraph", "suno-browser"} <= set(mcp["mcpServers"])
+    assert {"codegraph", "media-generation"} <= set(mcp["mcpServers"])
     manifest = json.loads((REPO / ".kimi-code" / "plugin" / "kimi.plugin.json").read_text(encoding="utf-8"))
     hooks = manifest["hooks"]
     assert {hook["event"] for hook in hooks} == {"UserPromptSubmit", "Stop"}

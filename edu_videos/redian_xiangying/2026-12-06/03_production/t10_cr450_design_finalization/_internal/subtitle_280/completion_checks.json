@@ -1,0 +1,84 @@
+[
+  {
+    "command": [
+      "python",
+      "tools/sync_agent_config.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "stdout": "Kimi / Codex MCP 配置一致\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/check_agent_skills.py"
+    ],
+    "returncode": 0,
+    "stdout": "8 shared Kimi / Codex skills checked\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/workflow_catalog.py",
+      "--fix"
+    ],
+    "returncode": 0,
+    "stdout": "已整理：11 组 / 260 源；变更 0 处\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/workflow_catalog.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "stdout": "工作流目录：11 组 / 260 源，编号连续\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/followup.py",
+      "done",
+      "edu_videos",
+      "280",
+      "--updated",
+      "edu_videos\\redian_xiangying\\2026-12-06\\03_production\\t10_cr450_design_finalization",
+      "--updated",
+      "CONVENTIONS.md",
+      "--updated",
+      ".agents/references/project/subtitle_style.json",
+      "--updated",
+      ".agents/references/project/ai_video_workflow.md",
+      "--updated",
+      "tools/subtitle_style.py",
+      "--updated",
+      "tools/edu_video.py",
+      "--updated",
+      "tools/edu_native_assemble.py",
+      "--verified",
+      "中96/英88（279版缩小20%），字幕锚点上移120像素，底边距260；101条原生边界、文字/起止端点/音轨SHA不变、双语完整解码和实际播放/场镜跳转通过；局部独立视觉无未处理必改。SRT/ASS字号及垂直位置实际标定通过，相关16测试通过；完整动态仍未审，候选未锁片。",
+      "--cost",
+      "无收费请求、无生成；本地字幕布局修订与编码。",
+      "--no-conflict",
+      "保留其他会话改动及旧版影片/证据，按用户持续授权仅更新本片字幕与跨剧默认。"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "FOLLOWUP edu_videos 280 已收尾\n"
+  },
+  {
+    "command": [
+      "python",
+      "tools/followup.py",
+      "check",
+      "--all"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "· [caomei_dangao] 未收尾：Follow-up 001 还有「待补」（会话 trend-fi，已 203.9 小时）\n· [chuanyue_yiri] 未收尾：Follow-up 073 还有「待补」（会话 未知，已 514.6 小时）\n· [dota_yingxiong] 未收尾：Follow-up 316 还有「待补」（已 841.3 小时，汇聚前的旧条目，归属不明，只提示）\n· [dota_yingxiong] 未收尾：Follow-up 286 还有「待补」（会话 03f1c086，已 963.4 小时）\n· [paihangbang] 未收尾：Follow-up 065 还有「待补」（会话 12a1d931，已 708.2 小时）\n· [ai_video_management] 未收尾：Follow-up 316 还有「待补」（会话 3009a92d，已 841.0 小时）\n· [edu_videos] 未收尾：Follow-up 220 还有「待补」（会话 session_，已 172.0 小时）\n· [edu_videos] 未收尾：Follow-up 252 还有「待补」（会话 session_，已 94.6 小时）\n· [edu_videos] 未收尾：Follow-up 281 还有「待补」（会话 01a24b7b，已 0.2 小时）\nfollow-up 日志检查通过：本会话没有要收尾的（34 个项目，2026-10-26 起；· 为其他会话或旧条目，只提示）\n"
+  }
+]

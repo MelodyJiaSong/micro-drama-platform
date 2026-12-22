@@ -1,0 +1,2734 @@
+{
+  "worker_id": "/root/en211_concept",
+  "stage": "english222_concept_initial",
+  "role": "validator",
+  "level": "concept/science_actual_encoded_text",
+  "runtime": "Codex",
+  "model": "not exposed by this runtime",
+  "independent": true,
+  "status": "complete",
+  "checked_by_reviewer": true,
+  "reviewed_at": "2026-11-29T09:40:27.024247+00:00",
+  "verdict": "hold_one_unresolved_final_mix_acronym_risk",
+  "summary": "当前最终混音的 48 行实际 ASR 已完整核对。47 行未见科学含义错误，l42 的 VLDL 两次被识别为 VLDD，属于尚未关闭的最终声音听辨风险；不能据此直接断言真实语义或发音错误，也不能用源片 ASR 正确代替最终混音证据。所有关键否定、机制顺序和临床限定保留。453 秒实际编码画面的免责声明已核。本人实际听审为 0 秒。",
+  "confidence": "high for actual ASR text coverage; actual hearing not performed",
+  "inputs": {
+    "timeline": "production_timeline.english215.json",
+    "timeline_sha256": "a349b7560e9e087f16676453e5962898bd2b70b0832956652fb8264b5380db62",
+    "final_video": "renders/exports/english215/t11_inside_an_artery.en.english215.music.mp4",
+    "final_video_sha256_verified": "d17420701aa6fa4f19cf861876e86032c47f0f70b533e6a68452c6c80400fdda",
+    "final_duration_seconds": 457.625,
+    "inspection": "reviews/english215_final/cases/full215/inspection.json",
+    "inspection_sha256": "0a011496ce71ff5409982e03a28ff50a78a676a973f06d73e7ba20c35b796823",
+    "actual_transcript": "reviews/english215_final/cases/full215/transcript.json",
+    "actual_transcript_sha256": "dff47bccf40f21dc433c78045ab32fde8eccb7e43bde66ac252bdd9d16897247",
+    "transcribed_audio_sha256": "329e66e19ad5c22af1ca52c98648beee2a57c1f931fe61d56f793fc6c1b51ea6",
+    "ASR_provider": "elevenlabs",
+    "ASR_model": "scribe_v2",
+    "ASR_audio_duration_seconds": 455.7938125
+  },
+  "coverage": {
+    "dialogue_lines": 48,
+    "actual_ASR_words": 989,
+    "chapters": 7,
+    "reviewed_line_ids": [
+      "l01",
+      "l57",
+      "l02",
+      "l03",
+      "l04",
+      "l05",
+      "l06",
+      "l07",
+      "l08",
+      "l09",
+      "l10",
+      "l11",
+      "l12",
+      "l13",
+      "l14",
+      "l15",
+      "l16",
+      "l17",
+      "l18",
+      "l19",
+      "l20",
+      "l23",
+      "l24",
+      "l25",
+      "l26",
+      "l27",
+      "l52",
+      "l30",
+      "l42",
+      "l31",
+      "l53",
+      "l54",
+      "l41",
+      "l32",
+      "l56",
+      "l44",
+      "l45",
+      "l46",
+      "l47",
+      "l48",
+      "l49",
+      "l50",
+      "l51",
+      "l34",
+      "l35",
+      "l36",
+      "l39",
+      "l40"
+    ],
+    "actual_hearing_seconds": 0,
+    "actual_hearing_performed": false,
+    "actual_visual_review": [
+      {
+        "artifact": "reviews/english222/frames/disclaimer_453.png",
+        "sha256": "d1e447b4aaa60a6347290dd14866077d530dcd84daafb5c6aa159db1a7073b8d",
+        "time_seconds": 453,
+        "scope": "disclaimer only"
+      }
+    ]
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "kind": "unresolved_final_mix_acronym_intelligibility",
+      "case_id": "L16",
+      "line_id": "l42",
+      "scene": "s5",
+      "severity": "medium",
+      "actual_speech_error_confirmed": false,
+      "expected": "VLDL",
+      "recognized": [
+        "VLDD",
+        "VLDD"
+      ],
+      "ASR_clock_windows_seconds": [
+        [
+          256.1,
+          256.86
+        ],
+        [
+          268.02,
+          268.62
+        ]
+      ],
+      "timeline_case_window_seconds": [
+        254.875,
+        272.95833333333337
+      ],
+      "finding": "最终混音两处缩写末字母均识别为 D，正确末字母应是 L。全称及 VLDL 部分转化关系仍完整，因此不是已证实的机制错误；但面向初学者首次定义缩写时，未解决的字母听辨风险不能放行。",
+      "minimal_fix": "先只在 L16 段对背景音乐试降约 6 dB 或临时静音做对照，保持原生对白完整；在实际最终混音中独立核听两次缩写的末字母。真实听辨清楚为 V-L-D-L 时可记 ASR 误报并关闭；若仍模糊，再将 L16 音乐压低并复核；若确实说成 D，则降低音乐不能修正音素，需依现有授权用清楚说出 V-L-D-L 的完整原生句替换，不剪接单个字母。",
+      "music_reduction": {
+        "recommended_as_first_local_test": true,
+        "starting_test_gain_db": -6,
+        "cause_confirmed": false,
+        "scope": "L16 的 254.875–272.958 秒，边界作短平滑过渡；具体压低量由对照听辨决定。"
+      },
+      "letter_emphasis": {
+        "conditional": true,
+        "scope": "只在最终两次缩写的末字母 L 仍不可辨时需要明确 V-L-D-L；不要全片加重字母，也不要用字幕正确替代音频核听。"
+      },
+      "source_comparison_limit": "源 r2 L16 的实际 ASR 为 VLDL，只提供对照线索；它不证明最终混音声音准确。",
+      "required_verification": "只复核两次最终实际缩写及 L16 章节新指纹；不用重复全文事实审查。"
+    }
+  ],
+  "confirmed_semantic_errors": [],
+  "nonblocking_differences": [
+    {
+      "line_id": "l01",
+      "difference": "Lin/Lynn",
+      "finding": "name spelling only; no medical meaning change"
+    },
+    {
+      "line_id": "l54",
+      "difference": "extra an before LDL",
+      "finding": "grammatical article; physiological meaning unchanged"
+    }
+  ],
+  "normalized_word_differences": [
+    {
+      "operation": "replace",
+      "line_ids": [
+        "l01"
+      ],
+      "expected_tokens": [
+        "lin"
+      ],
+      "recognized_tokens": [
+        "lynn"
+      ]
+    },
+    {
+      "operation": "replace",
+      "line_ids": [
+        "l42"
+      ],
+      "expected_tokens": [
+        "vldl"
+      ],
+      "recognized_tokens": [
+        "vldd"
+      ]
+    },
+    {
+      "operation": "replace",
+      "line_ids": [
+        "l42"
+      ],
+      "expected_tokens": [
+        "vldl"
+      ],
+      "recognized_tokens": [
+        "vldd"
+      ]
+    },
+    {
+      "operation": "insert",
+      "line_ids": [
+        "l54"
+      ],
+      "expected_tokens": [],
+      "recognized_tokens": [
+        "an"
+      ]
+    }
+  ],
+  "concept_findings": [
+    {
+      "id": "C01",
+      "lines": [
+        "l01",
+        "l57",
+        "l02",
+        "l03"
+      ],
+      "finding": "最终 ASR 先完整说出 low-density lipoprotein 及胆固醇载运颗粒定义，再使用 LDL 缩写；年轻与不超重只作为风险问题，没有排除个体风险。",
+      "source_ids": [
+        "S1",
+        "S12"
+      ]
+    },
+    {
+      "id": "C02",
+      "lines": [
+        "l04",
+        "l05",
+        "l06",
+        "l07",
+        "l08",
+        "l09",
+        "l10",
+        "l11"
+      ],
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ]
+    },
+    {
+      "id": "C03",
+      "lines": [
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l16"
+      ],
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "id": "C04",
+      "lines": [
+        "l17",
+        "l18",
+        "l19",
+        "l20"
+      ],
+      "finding": "最终文本完整保留 ApoB100、LDL、proteoglycans、电荷结合；doesn't mean 否定确保摄取不等于清除，脂质供入超过处理/外运可累积。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "C05",
+      "lines": [
+        "l23",
+        "l24",
+        "l25",
+        "l26",
+        "l27"
+      ],
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ]
+    },
+    {
+      "id": "C06",
+      "lines": [
+        "l52",
+        "l30",
+        "l42"
+      ],
+      "finding": "肝脏来源、very low density lipoproteins 全称、甘油三酯载运与 some particles 的部分转化均保留；但两次缩写识别为 VLDD，VLDL 听辨风险未关闭。",
+      "source_ids": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "id": "C07",
+      "lines": [
+        "l31",
+        "l53",
+        "l54",
+        "l41"
+      ],
+      "finding": "肝细胞受体结合与摄取在引入他汀之前解释，自行合成与 LDL 来源的胆固醇两路完整。l54 多出 an 是语法层差异，不改变机制。",
+      "source_ids": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C08",
+      "lines": [
+        "l32",
+        "l56"
+      ],
+      "finding": "Statins 正确识别；抑制肝细胞胆固醇合成关键酶、细胞内胆固醇减少、表面 LDL 受体增加、血中 LDL 摄取增加的链条完整，不是单纯停止制造 LDL。",
+      "source_ids": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C09",
+      "lines": [
+        "l44",
+        "l45",
+        "l46"
+      ],
+      "finding": "他汀耐受性、肌痛归因 doesn't automatically mean、肝酶不必然等于损伤 doesn't necessarily mean、血糖 may 与糖尿病 small increase 的限定均保留。",
+      "source_ids": [
+        "S5",
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "id": "C10",
+      "lines": [
+        "l47",
+        "l48",
+        "l49",
+        "l50",
+        "l51"
+      ],
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C11",
+      "lines": [
+        "l34",
+        "l35",
+        "l36"
+      ],
+      "finding": "试验临床事件与个体获益分开；average、might 和 own situation 保留，没有把试验组平均结果直接套给人物。",
+      "source_ids": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "C12",
+      "lines": [
+        "l39",
+        "l40"
+      ],
+      "finding": "既往病史、早发家族史、旧报告和暴露持续时间用来与医生讨论，没有诊断或用药保证。",
+      "source_ids": [
+        "S10",
+        "S12"
+      ]
+    }
+  ],
+  "line_findings": [
+    {
+      "line_id": "l01",
+      "case_id": "V01",
+      "scene": "s1",
+      "expected": "Lin, my report says 'low-density lipoprotein cholesterol' is high. What does that mean?",
+      "actual_ASR": "Lynn, my report says low-density lipoprotein cholesterol is high. What does that mean?",
+      "ASR_word_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ASR_clock_start": 0.72,
+      "ASR_clock_end": 8.22,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C01",
+      "finding": "最终 ASR 先完整说出 low-density lipoprotein 及胆固醇载运颗粒定义，再使用 LDL 缩写；年轻与不超重只作为风险问题，没有排除个体风险。",
+      "source_ids": [
+        "S1",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l57",
+      "case_id": "V01",
+      "scene": "s1",
+      "expected": "Low-density lipoprotein is a type of particle that carries cholesterol through your blood. We call it LDL for short.",
+      "actual_ASR": "Low density lipoprotein is a type of particle that carries cholesterol through your blood. We call it LDL for short.",
+      "ASR_word_indexes": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "ASR_clock_start": 13.42,
+      "ASR_clock_end": 22.36,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C01",
+      "finding": "最终 ASR 先完整说出 low-density lipoprotein 及胆固醇载运颗粒定义，再使用 LDL 缩写；年轻与不超重只作为风险问题，没有排除个体风险。",
+      "source_ids": [
+        "S1",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l02",
+      "case_id": "V02",
+      "scene": "s1",
+      "expected": "But I'm only twenty-eight, and I'm not overweight. Could this still affect my arteries?",
+      "actual_ASR": "But I'm only 28, and I'm not overweight. Could this still affect my arteries?",
+      "ASR_word_indexes": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ASR_clock_start": 23.5,
+      "ASR_clock_end": 28.9,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C01",
+      "finding": "最终 ASR 先完整说出 low-density lipoprotein 及胆固醇载运颗粒定义，再使用 LDL 缩写；年轻与不超重只作为风险问题，没有排除个体风险。",
+      "source_ids": [
+        "S1",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l03",
+      "case_id": "V03",
+      "scene": "s1",
+      "expected": "It can. Let's follow one LDL particle into the artery wall and see why it might stay there.",
+      "actual_ASR": "It can. Let's follow one LDL particle into the artery wall and see why it might stay there.",
+      "ASR_word_indexes": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "ASR_clock_start": 29.84,
+      "ASR_clock_end": 35.14,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C01",
+      "finding": "最终 ASR 先完整说出 low-density lipoprotein 及胆固醇载运颗粒定义，再使用 LDL 缩写；年轻与不超重只作为风险问题，没有排除个体风险。",
+      "source_ids": [
+        "S1",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l04",
+      "case_id": "V04",
+      "scene": "s2",
+      "expected": "I can see the red blood cells. Where's the LDL?",
+      "actual_ASR": "I can see the red blood cells. Where's the LDL?",
+      "ASR_word_indexes": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "ASR_clock_start": 39.78,
+      "ASR_clock_end": 42.44,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l05",
+      "case_id": "V04",
+      "scene": "s2",
+      "expected": "LDL particles are much smaller than red blood cells. We can't see them at this scale. Let's zoom in more and slow things down.",
+      "actual_ASR": "LDL particles are much smaller than red blood cells. We can't see them at this scale. Let's zoom in more and slow things down.",
+      "ASR_word_indexes": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "ASR_clock_start": 43.6,
+      "ASR_clock_end": 50.68,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l06",
+      "case_id": "V06A",
+      "scene": "s2",
+      "expected": "What are all these little dots? And what's that stuff inside them?",
+      "actual_ASR": "What are all these little dots, and what's that stuff inside them?",
+      "ASR_word_indexes": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "ASR_clock_start": 51.54,
+      "ASR_clock_end": 56.02,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l07",
+      "case_id": "V06B",
+      "scene": "s2",
+      "expected": "Those are lipoprotein particles. Cholesterol and triglycerides don't dissolve easily in blood plasma, so they travel in these particles.",
+      "actual_ASR": "Those are lipoprotein particles. Cholesterol and triglycerides don't dissolve easily in blood plasma, so they travel in these particles.",
+      "ASR_word_indexes": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "ASR_clock_start": 57.04,
+      "ASR_clock_end": 66.64,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l08",
+      "case_id": "V08",
+      "scene": "s2",
+      "expected": "LDL is one type. See this protein on its surface? It's called ApoB100. We'll see what it does when the particle enters the artery wall.",
+      "actual_ASR": "LDL is one type. See this protein on its surface? It's called ApoB 100. We'll see what it does when the particle enters the artery wall.",
+      "ASR_word_indexes": [
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "ASR_clock_start": 67.76,
+      "ASR_clock_end": 78.44,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l09",
+      "case_id": "V10",
+      "scene": "s2",
+      "expected": "LDL-C measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDL-C. It isn't a count of LDL particles.",
+      "actual_ASR": "LDL-C measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDL-C. It isn't a count of LDL particles.",
+      "ASR_word_indexes": [
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "ASR_clock_start": 79.58,
+      "ASR_clock_end": 93.66,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l10",
+      "case_id": "V11A",
+      "scene": "s2",
+      "expected": "But doesn't the body need cholesterol? Why do people call LDL ‘bad cholesterol,’ then?",
+      "actual_ASR": "But doesn't the body need cholesterol? Why do people call LDL bad cholesterol then?",
+      "ASR_word_indexes": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197
+      ],
+      "ASR_clock_start": 94.4,
+      "ASR_clock_end": 99.12,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l11",
+      "case_id": "V11B",
+      "scene": "s2",
+      "expected": "Your body uses cholesterol to build cell membranes and do other useful jobs. It isn't harmful just because it's there. The concern is having too much LDL year after year—that raises the chance of plaque building up in artery walls.",
+      "actual_ASR": "Your body uses cholesterol to build cell membranes and do other useful jobs. It isn't harmful just because it's there. The concern is having too much LDL year after year. That raises the chance of plaque building up in artery walls.",
+      "ASR_word_indexes": [
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ],
+      "ASR_clock_start": 99.94,
+      "ASR_clock_end": 115.6,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C02",
+      "finding": "尺度、脂蛋白载运、ApoB100、LDL-C 与颗粒计数区别完整；can't、don't 和 isn't 均保留，胆固醇生理用途与长期 LDL 暴露风险分开。",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l12",
+      "case_id": "V12A",
+      "scene": "s3",
+      "expected": "That lining doesn't look damaged. How did the LDL get through?",
+      "actual_ASR": "That lining doesn't look damaged. How did the LDL get through?",
+      "ASR_word_indexes": [
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "ASR_clock_start": 116.24,
+      "ASR_clock_end": 119.44,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C03",
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l13",
+      "case_id": "V12B",
+      "scene": "s3",
+      "expected": "This layer is the endothelium. LDL can cross it even when there's no damage.",
+      "actual_ASR": "This layer is the endothelium. LDL can cross it even when there's no damage.",
+      "ASR_word_indexes": [
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "ASR_clock_start": 120.68,
+      "ASR_clock_end": 126.0,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C03",
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l14",
+      "case_id": "V13",
+      "scene": "s3",
+      "expected": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell and releases it on the other side. That's called transcytosis.",
+      "actual_ASR": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell, and releases it on the other side. That's called transcytosis.",
+      "ASR_word_indexes": [
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "ASR_clock_start": 126.7,
+      "ASR_clock_end": 143.68,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C03",
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l15",
+      "case_id": "V14A",
+      "scene": "s3",
+      "expected": "Wait, they all got in. Some are heading back out… but this one's just stopped. Why?",
+      "actual_ASR": "Wait, they all got in. Some are heading back out, but this one's just stopped. Why?",
+      "ASR_word_indexes": [
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "ASR_clock_start": 144.66,
+      "ASR_clock_end": 149.56,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C03",
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l16",
+      "case_id": "V14B",
+      "scene": "s3",
+      "expected": "Some LDL binds to material in the artery wall and stays here. Particles that aren't retained, or don't bind as strongly, may still leave.",
+      "actual_ASR": "Some LDL binds to material in the artery wall and stays here. Particles that aren't retained or don't bind as strongly may still leave.",
+      "ASR_word_indexes": [
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330
+      ],
+      "ASR_clock_start": 152.12,
+      "ASR_clock_end": 161.3,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C03",
+      "finding": "endothelium、endothelial、LDL、vesicle 和 transcytosis 在最终混音识别文本中正确；no damage、aren't retained、don't bind 和 may leave 保留，穿越与滞留没有混同。",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l17",
+      "case_id": "V15A",
+      "scene": "s4",
+      "expected": "What's it stuck to? Is that protein on the outside involved?",
+      "actual_ASR": "What's it stuck to? Is that protein on the outside involved?",
+      "ASR_word_indexes": [
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341
+      ],
+      "ASR_clock_start": 162.32,
+      "ASR_clock_end": 165.8,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C04",
+      "finding": "最终文本完整保留 ApoB100、LDL、proteoglycans、电荷结合；doesn't mean 否定确保摄取不等于清除，脂质供入超过处理/外运可累积。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l18",
+      "case_id": "V15B",
+      "scene": "s4",
+      "expected": "See how the ApoB100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+      "actual_ASR": "See how the ApoB 100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+      "ASR_word_indexes": [
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375
+      ],
+      "ASR_clock_start": 167.94,
+      "ASR_clock_end": 181.0,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C04",
+      "finding": "最终文本完整保留 ApoB100、LDL、proteoglycans、电荷结合；doesn't mean 否定确保摄取不等于清除，脂质供入超过处理/外运可累积。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l19",
+      "case_id": "V16",
+      "scene": "s4",
+      "expected": "Look, this cell has taken up the LDL that stayed behind.",
+      "actual_ASR": "Look, this cell has taken up the LDL that stayed behind.",
+      "ASR_word_indexes": [
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386
+      ],
+      "ASR_clock_start": 186.16,
+      "ASR_clock_end": 189.5,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C04",
+      "finding": "最终文本完整保留 ApoB100、LDL、proteoglycans、电荷结合；doesn't mean 否定确保摄取不等于清除，脂质供入超过处理/外运可累积。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l20",
+      "case_id": "V16",
+      "scene": "s4",
+      "expected": "But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it.",
+      "actual_ASR": "But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it.",
+      "ASR_word_indexes": [
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415
+      ],
+      "ASR_clock_start": 191.6,
+      "ASR_clock_end": 200.08,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C04",
+      "finding": "最终文本完整保留 ApoB100、LDL、proteoglycans、电荷结合；doesn't mean 否定确保摄取不等于清除，脂质供入超过处理/外运可累积。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l23",
+      "case_id": "V18",
+      "scene": "s4",
+      "expected": "Over many years, lipids build up here. Together with cells and fibrous tissue, they can form a plaque like this.",
+      "actual_ASR": "Over many years, lipids build up here. Together with cells and fibrous tissue, they can form a plaque like this.",
+      "ASR_word_indexes": [
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435
+      ],
+      "ASR_clock_start": 200.86,
+      "ASR_clock_end": 209.62,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C05",
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l24",
+      "case_id": "V19",
+      "scene": "s4",
+      "expected": "What happens if that layer on top tears?",
+      "actual_ASR": "What happens if that layer on top tears?",
+      "ASR_word_indexes": [
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443
+      ],
+      "ASR_clock_start": 211.94,
+      "ASR_clock_end": 214.1,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C05",
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l25",
+      "case_id": "V19",
+      "scene": "s4",
+      "expected": "When some plaques rupture, a blood clot can form here. That clot can block blood flow.",
+      "actual_ASR": "When some plaques rupture, a blood clot can form here. That clot can block blood flow.",
+      "ASR_word_indexes": [
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "ASR_clock_start": 215.42,
+      "ASR_clock_end": 221.08,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C05",
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l26",
+      "case_id": "V20A",
+      "scene": "s4",
+      "expected": "So if I lower my LDL, will fewer of those particles get into the artery wall and stay there?",
+      "actual_ASR": "So if I lower my LDL, will fewer of those particles get into the artery wall and stay there?",
+      "ASR_word_indexes": [
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478
+      ],
+      "ASR_clock_start": 221.94,
+      "ASR_clock_end": 227.52,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C05",
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l27",
+      "case_id": "V20B",
+      "scene": "s4",
+      "expected": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time.",
+      "actual_ASR": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time.",
+      "ASR_word_indexes": [
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502
+      ],
+      "ASR_clock_start": 228.8,
+      "ASR_clock_end": 239.46,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C05",
+      "finding": "多年斑块形成、部分破裂后可形成血栓、血栓可阻流的顺序完整；降低颗粒负担只说 can reduce buildup over time，没有保证清除斑块。",
+      "source_ids": [
+        "S4",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l52",
+      "case_id": "V23A",
+      "scene": "s5",
+      "expected": "So if I want less LDL in my blood, where do I start?",
+      "actual_ASR": "So if I want less LDL in my blood, where do I start?",
+      "ASR_word_indexes": [
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515
+      ],
+      "ASR_clock_start": 240.7,
+      "ASR_clock_end": 244.3,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C06",
+      "finding": "肝脏来源、very low density lipoproteins 全称、甘油三酯载运与 some particles 的部分转化均保留；但两次缩写识别为 VLDD，VLDL 听辨风险未关闭。",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l30",
+      "case_id": "V23B",
+      "scene": "s5",
+      "expected": "To understand what can lower it, let's start with the liver. We'll see how LDL gets into your blood and how the liver takes it out.",
+      "actual_ASR": "To understand what can lower it, let's start with the liver. We'll see how LDL gets into your blood and how the liver takes it out.",
+      "ASR_word_indexes": [
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541
+      ],
+      "ASR_clock_start": 245.38,
+      "ASR_clock_end": 253.14,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C06",
+      "finding": "肝脏来源、very low density lipoproteins 全称、甘油三酯载运与 some particles 的部分转化均保留；但两次缩写识别为 VLDD，VLDL 听辨风险未关闭。",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l42",
+      "case_id": "L16",
+      "scene": "s5",
+      "expected": "The liver releases particles called VLDL, or very-low-density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+      "actual_ASR": "The liver releases particles called VLDD, or very low density lipoproteins. They mainly carry triglycerides but also carry cholesterol. As triglycerides are broken down in the blood, some VLDD particles change further and become LDL.",
+      "ASR_word_indexes": [
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576
+      ],
+      "ASR_clock_start": 254.18,
+      "ASR_clock_end": 271.52,
+      "result": "hold_acronym_intelligibility",
+      "concept_id": "C06",
+      "finding": "肝脏来源、very low density lipoproteins 全称、甘油三酯载运与 some particles 的部分转化均保留；但两次缩写识别为 VLDD，VLDL 听辨风险未关闭。",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l31",
+      "case_id": "L25",
+      "scene": "s5",
+      "expected": "How does the liver take back LDL that's already in the blood?",
+      "actual_ASR": "How does the liver take back LDL that's already in the blood?",
+      "ASR_word_indexes": [
+        577,
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588
+      ],
+      "ASR_clock_start": 272.28,
+      "ASR_clock_end": 275.24,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C07",
+      "finding": "肝细胞受体结合与摄取在引入他汀之前解释，自行合成与 LDL 来源的胆固醇两路完整。l54 多出 an 是语法层差异，不改变机制。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l53",
+      "case_id": "L25",
+      "scene": "s5",
+      "expected": "LDL binds to LDL receptors on the surface of liver cells and is taken into the cells.",
+      "actual_ASR": "LDL binds to LDL receptors on the surface of liver cells and is taken into the cells.",
+      "ASR_word_indexes": [
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605
+      ],
+      "ASR_clock_start": 276.32,
+      "ASR_clock_end": 281.48,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C07",
+      "finding": "肝细胞受体结合与摄取在引入他汀之前解释，自行合成与 LDL 来源的胆固醇两路完整。l54 多出 an 是语法层差异，不改变机制。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l54",
+      "case_id": "L25",
+      "scene": "s5",
+      "expected": "Liver cells need cholesterol too. They make some themselves and get some from LDL in the blood this way.",
+      "actual_ASR": "Liver cells need cholesterol, too. They make some themselves and get some from an LDL in the blood this way.",
+      "ASR_word_indexes": [
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625
+      ],
+      "ASR_clock_start": 283.08,
+      "ASR_clock_end": 289.16,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C07",
+      "finding": "肝细胞受体结合与摄取在引入他汀之前解释，自行合成与 LDL 来源的胆固醇两路完整。l54 多出 an 是语法层差异，不改变机制。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l41",
+      "case_id": "L15A",
+      "scene": "s5",
+      "expected": "Is there a way to make the liver cells take up more LDL?",
+      "actual_ASR": "Is there a way to make the liver cells take up more LDL?",
+      "ASR_word_indexes": [
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638
+      ],
+      "ASR_clock_start": 290.32,
+      "ASR_clock_end": 294.02,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C07",
+      "finding": "肝细胞受体结合与摄取在引入他汀之前解释，自行合成与 LDL 来源的胆固醇两路完整。l54 多出 an 是语法层差异，不改变机制。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l32",
+      "case_id": "L15B",
+      "scene": "s5",
+      "expected": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it.",
+      "actual_ASR": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol so the cells make less of it.",
+      "ASR_word_indexes": [
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666
+      ],
+      "ASR_clock_start": 295.6,
+      "ASR_clock_end": 309.4,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C08",
+      "finding": "Statins 正确识别；抑制肝细胞胆固醇合成关键酶、细胞内胆固醇减少、表面 LDL 受体增加、血中 LDL 摄取增加的链条完整，不是单纯停止制造 LDL。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l56",
+      "case_id": "L26",
+      "scene": "s5",
+      "expected": "With less cholesterol inside, the cells put more LDL receptors on their surface. More receptors let them take more LDL out of the blood.",
+      "actual_ASR": "With less cholesterol inside, the cells put more LDL receptors on their surface. More receptors let them take more LDL out of the blood.",
+      "ASR_word_indexes": [
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690
+      ],
+      "ASR_clock_start": 310.24,
+      "ASR_clock_end": 319.08,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C08",
+      "finding": "Statins 正确识别；抑制肝细胞胆固醇合成关键酶、细胞内胆固醇减少、表面 LDL 受体增加、血中 LDL 摄取增加的链条完整，不是单纯停止制造 LDL。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l44",
+      "case_id": "L19",
+      "scene": "s5",
+      "expected": "Could taking it affect my body in other ways?",
+      "actual_ASR": "Could taking it affect my body in other ways?",
+      "ASR_word_indexes": [
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699
+      ],
+      "ASR_clock_start": 325.18,
+      "ASR_clock_end": 327.16,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C09",
+      "finding": "他汀耐受性、肌痛归因 doesn't automatically mean、肝酶不必然等于损伤 doesn't necessarily mean、血糖 may 与糖尿病 small increase 的限定均保留。",
+      "source_ids": [
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l45",
+      "case_id": "L19",
+      "scene": "s5",
+      "expected": "Most people tolerate statins well. Some have muscle pain, but things like exercise can cause it too. Pain while you're taking a statin doesn't automatically mean the drug caused it.",
+      "actual_ASR": "Most people tolerate statins well. Some have muscle pain, but things like exercise can cause it, too. Pain while you're taking a statin doesn't automatically mean the drug caused it.",
+      "ASR_word_indexes": [
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721,
+        722,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729
+      ],
+      "ASR_clock_start": 328.54,
+      "ASR_clock_end": 339.68,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C09",
+      "finding": "他汀耐受性、肌痛归因 doesn't automatically mean、肝酶不必然等于损伤 doesn't necessarily mean、血糖 may 与糖尿病 small increase 的限定均保留。",
+      "source_ids": [
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l46",
+      "case_id": "L20",
+      "scene": "s5",
+      "expected": "Liver enzymes can rise too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise, with a small increase in the risk of developing diabetes.",
+      "actual_ASR": "Liver enzymes can rise, too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise with a small increase in the risk of developing diabetes.",
+      "ASR_word_indexes": [
+        730,
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741,
+        742,
+        743,
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        752,
+        753,
+        754,
+        755,
+        756,
+        757,
+        758
+      ],
+      "ASR_clock_start": 340.58,
+      "ASR_clock_end": 352.48,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C09",
+      "finding": "他汀耐受性、肌痛归因 doesn't automatically mean、肝酶不必然等于损伤 doesn't necessarily mean、血糖 may 与糖尿病 small increase 的限定均保留。",
+      "source_ids": [
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l47",
+      "case_id": "L21A",
+      "scene": "s5",
+      "expected": "If my doctor recommends it someday, what would I need to do?",
+      "actual_ASR": "If my doctor recommends it someday, what would I need to do?",
+      "ASR_word_indexes": [
+        759,
+        760,
+        761,
+        762,
+        763,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770
+      ],
+      "ASR_clock_start": 353.4,
+      "ASR_clock_end": 356.68,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C10",
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l48",
+      "case_id": "L21B",
+      "scene": "s5",
+      "expected": "First, tell your doctor about your medicines and supplements so they can check for interactions. Follow-up checks on your cholesterol, liver enzymes and blood sugar should be planned around your situation.",
+      "actual_ASR": "First, tell your doctor about your medicines and supplements so they can check for interactions. Follow-up checks on your cholesterol, liver enzymes, and blood sugar should be planned around your situation.",
+      "ASR_word_indexes": [
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801
+      ],
+      "ASR_clock_start": 357.8,
+      "ASR_clock_end": 369.32,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C10",
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l49",
+      "case_id": "L22",
+      "scene": "s5",
+      "expected": "What if I get muscle pain after starting it?",
+      "actual_ASR": "What if I get muscle pain after starting it?",
+      "ASR_word_indexes": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810
+      ],
+      "ASR_clock_start": 370.46,
+      "ASR_clock_end": 372.32,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C10",
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l50",
+      "case_id": "L22",
+      "scene": "s5",
+      "expected": "Contact your doctor about unexplained muscle pain or weakness. They can assess it and order tests if needed. They may adjust the dose, change the statin or consider another cholesterol-lowering medicine.",
+      "actual_ASR": "Contact your doctor about unexplained muscle pain or weakness. They can assess it and order tests if needed. They may adjust the dose, change the statin, or consider another cholesterol-lowering medicine.",
+      "ASR_word_indexes": [
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        833,
+        834,
+        835,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841
+      ],
+      "ASR_clock_start": 372.96,
+      "ASR_clock_end": 384.22,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C10",
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l51",
+      "case_id": "L24",
+      "scene": "s5",
+      "expected": "Serious muscle injury is rare. But get medical help promptly for severe muscle pain, marked weakness or tea-colored urine. Don't try to push through it. Discuss your treatment with your doctor rather than stopping it long-term without follow-up.",
+      "actual_ASR": "Serious muscle injury is rare, but get medical help promptly for severe muscle pain, marked weakness, or tea-colored urine. Don't try to push through it. Discuss your treatment with your doctor rather than stopping it long-term without follow-up.",
+      "ASR_word_indexes": [
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        865,
+        866,
+        867,
+        868,
+        869,
+        870,
+        871,
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879
+      ],
+      "ASR_clock_start": 385.38,
+      "ASR_clock_end": 401.72,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C10",
+      "finding": "医生推荐前提、相互作用、按情况随访、评估不明肌痛、严重症状及时就医与 Don't push through 都保留；没有给出个体剂量或让观众自行调整。",
+      "source_ids": [
+        "S5"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l34",
+      "case_id": "V29A",
+      "scene": "s6",
+      "expected": "Does lowering LDL actually mean fewer heart attacks? Have trials looked at that?",
+      "actual_ASR": "Does lowering LDL actually mean fewer heart attacks? Have trials looked at that?",
+      "ASR_word_indexes": [
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891,
+        892
+      ],
+      "ASR_clock_start": 402.86,
+      "ASR_clock_end": 408.1,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C11",
+      "finding": "试验临床事件与个体获益分开；average、might 和 own situation 保留，没有把试验组平均结果直接套给人物。",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l35",
+      "case_id": "V29B",
+      "scene": "s6",
+      "expected": "Yes. Clinical trials have measured that. Groups receiving treatment that lowered LDL had fewer heart attacks and other cardiovascular problems.",
+      "actual_ASR": "Yes. Clinical trials have measured that. Groups receiving treatment that lowered LDL had fewer heart attacks and other cardiovascular problems.",
+      "ASR_word_indexes": [
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912
+      ],
+      "ASR_clock_start": 409.24,
+      "ASR_clock_end": 418.36,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C11",
+      "finding": "试验临床事件与个体获益分开；average、might 和 own situation 保留，没有把试验组平均结果直接套给人物。",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l36",
+      "case_id": "V33",
+      "scene": "s6",
+      "expected": "But that's the average result across people in those studies. How much benefit you might get depends on your own situation.",
+      "actual_ASR": "But that's the average result across people in those studies. How much benefit you might get depends on your own situation.",
+      "ASR_word_indexes": [
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933
+      ],
+      "ASR_clock_start": 419.26,
+      "ASR_clock_end": 426.5,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C11",
+      "finding": "试验临床事件与个体获益分开；average、might 和 own situation 保留，没有把试验组平均结果直接套给人物。",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l39",
+      "case_id": "V35",
+      "scene": "s7",
+      "expected": "A doctor will also ask whether you've had cardiovascular disease, and whether anyone in your family developed it at a young age. Those details help them judge how much lowering LDL might benefit you.",
+      "actual_ASR": "A doctor will also ask whether you've had cardiovascular disease and whether anyone in your family developed it at a young age. Those details help them judge how much lowering LDL might benefit you.",
+      "ASR_word_indexes": [
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940,
+        941,
+        942,
+        943,
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963,
+        964,
+        965,
+        966,
+        967
+      ],
+      "ASR_clock_start": 427.58,
+      "ASR_clock_end": 439.96,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C12",
+      "finding": "既往病史、早发家族史、旧报告和暴露持续时间用来与医生讨论，没有诊断或用药保证。",
+      "source_ids": [
+        "S10",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    },
+    {
+      "line_id": "l40",
+      "case_id": "V36",
+      "scene": "s7",
+      "expected": "I'll take my older reports too, and ask how long my LDL's been high and what that means for my risk.",
+      "actual_ASR": "I'll take my older reports, too, and ask how long my LDL's been high and what that means for my risk.",
+      "ASR_word_indexes": [
+        968,
+        969,
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988
+      ],
+      "ASR_clock_start": 441.12,
+      "ASR_clock_end": 447.54,
+      "result": "pass_actual_ASR_scientific_meaning",
+      "concept_id": "C12",
+      "finding": "既往病史、早发家族史、旧报告和暴露持续时间用来与医生讨论，没有诊断或用药保证。",
+      "source_ids": [
+        "S10",
+        "S12"
+      ],
+      "normalization_note": "punctuation/capitalization, 28/twenty-eight and ApoB100/ApoB 100 normalized only; no negation or VLDL correction applied"
+    }
+  ],
+  "chapter_fingerprints": [
+    {
+      "scene": "s1",
+      "title": "A high LDL result",
+      "timeline_range": [
+        0,
+        35.916666666666664
+      ],
+      "line_ids": [
+        "l01",
+        "l57",
+        "l02",
+        "l03"
+      ],
+      "expected_text_sha256": "aa60d860d25118295621bac92fd4b6540b3f901ba1d4b28004bd5d92837a8632",
+      "actual_ASR_text_sha256": "4a0684fb54aeac4077af82fd043b8dbc2406077d05bebc2983226dd9b9509947",
+      "edit_input_fingerprint_sha256": "5c7b47b8a21ca38a1bfcd6c679699b916ad10424b85d04b8290a4bb53d7df03e",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V01",
+          "fingerprint_sha256": "8da86ce978f34920abc4c4da11b715648bc05a1628802c823a16cdbafc9a02bd"
+        },
+        {
+          "case_id": "V02",
+          "fingerprint_sha256": "5410527fe499f194b34f178cef9fd935202a6b4b63267656c8af3b83ada6526f"
+        },
+        {
+          "case_id": "V03",
+          "fingerprint_sha256": "22107187102212e29f42b7b2beae6b43c98b68c012de048e6560d66388ac2407"
+        }
+      ]
+    },
+    {
+      "scene": "s2",
+      "title": "What LDL carries",
+      "timeline_range": [
+        35.916666666666664,
+        116.33333333333333
+      ],
+      "line_ids": [
+        "l04",
+        "l05",
+        "l06",
+        "l07",
+        "l08",
+        "l09",
+        "l10",
+        "l11"
+      ],
+      "expected_text_sha256": "e99efaf82f77ece9855893f470c4b934a429f73ea4ab6940978562fa48021663",
+      "actual_ASR_text_sha256": "6b3e9750d5231aa90fad5679baec748441be5c59b89a9c56782cc4dc3de1bfcb",
+      "edit_input_fingerprint_sha256": "80308c8dfdb63ed76c62525100b7d141378df042dd60ca9298b7e5ca8ec12e52",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V04",
+          "fingerprint_sha256": "8b8ee4453dc85f133ec96dfad31e49cbffe0c3e8d577cc28d6d82b81833fc6f1"
+        },
+        {
+          "case_id": "V06A",
+          "fingerprint_sha256": "79ade7e4551e685e15fba9f2049d01e67a280540a1cdd15e4dee781fad043763"
+        },
+        {
+          "case_id": "V06B",
+          "fingerprint_sha256": "6ea8c465149c0d3734559f999f096b565d813eee5b4a616049187fb0d9ab2295"
+        },
+        {
+          "case_id": "V08",
+          "fingerprint_sha256": "9fca0adafa704dd537204bebde822a4f49069d422b1053de6c6deee966b86f95"
+        },
+        {
+          "case_id": "V10",
+          "fingerprint_sha256": "fdb3e8a5c473ab71a13da3682dcc662bff53fe20dd2b4680d52c7c415f794fb0"
+        },
+        {
+          "case_id": "V11A",
+          "fingerprint_sha256": "0d3fe392d26e51bacacd983942bc690f3093798f9d0131f6c8df1cf7740567b2"
+        },
+        {
+          "case_id": "V11B",
+          "fingerprint_sha256": "006c2267ef4805fd3b67ad0a09bd3568ffd9f46e557aaa3d2cf2b03a24a725cc"
+        }
+      ]
+    },
+    {
+      "scene": "s3",
+      "title": "Entering the artery wall",
+      "timeline_range": [
+        116.33333333333333,
+        162.66666666666669
+      ],
+      "line_ids": [
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l16"
+      ],
+      "expected_text_sha256": "427ce4231785429f463d7cf947ee1343ce93a846bd0fea262226f1f7b07fa347",
+      "actual_ASR_text_sha256": "b6fc541b13e0a214628856b24d2c5ad9232c09ce549c11b5c011b279a8b21342",
+      "edit_input_fingerprint_sha256": "077f5e6b8cfedf2e8851c4b5ab784da7c0ad896678fe4682238fc4e51d51e43e",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V12A",
+          "fingerprint_sha256": "e3bfc5534704d9d81fc07119b070b8bfee4d0effd0da8a357b90ce5f91cdaf0f"
+        },
+        {
+          "case_id": "V12B",
+          "fingerprint_sha256": "e82134f9685bd0ee7c6bf645a049fcc7a354f344fa446810f8bb2a9ceffb8e0b"
+        },
+        {
+          "case_id": "V13",
+          "fingerprint_sha256": "d572b1530ba2e6fd7f5c3f9d2b620e60d2f828014a901f2bc37e4cab0a570a16"
+        },
+        {
+          "case_id": "V14A",
+          "fingerprint_sha256": "d7aea87e677298e2694f95f7d876eba847e55e83c996411b817851325f606d18"
+        },
+        {
+          "case_id": "V14B",
+          "fingerprint_sha256": "f78d09b60021ffb8f9308ffcea339931322cde9d6a0d12823ca90fdd4ddd4e33"
+        }
+      ]
+    },
+    {
+      "scene": "s4",
+      "title": "Retention and plaque",
+      "timeline_range": [
+        162.66666666666669,
+        241.25000000000006
+      ],
+      "line_ids": [
+        "l17",
+        "l18",
+        "l19",
+        "l20",
+        "l23",
+        "l24",
+        "l25",
+        "l26",
+        "l27"
+      ],
+      "expected_text_sha256": "837daeffecbbbf07a8e829955e2fb8e9b946b28bd4d8cc810d4040bc0aab3ef8",
+      "actual_ASR_text_sha256": "84fdd6902a85563af3a0582fb8b503eb412ee0614337f503d1707bf523104515",
+      "edit_input_fingerprint_sha256": "56bf0d4c9a6cc751810ec5c3f4d3e0e090c936af2641b5971f789a5d579c1911",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V15A",
+          "fingerprint_sha256": "6318c640043d5badb8d2045a4f887cc91767f9d2438ebe4c3001466a0330d9cb"
+        },
+        {
+          "case_id": "V15B",
+          "fingerprint_sha256": "1d86fbf38fc408197d2388a164eb26b69f79a3ce259501919b45d30886f0c0f7"
+        },
+        {
+          "case_id": "V16",
+          "fingerprint_sha256": "3f5e208aa6e5bc29bb3054de1ce14259aa37bc2a654888a34565f9c51c8e366d"
+        },
+        {
+          "case_id": "V18",
+          "fingerprint_sha256": "7104865337b97009e9c0b60a10f33f5786f79b083fc529aaeecb8e0147322669"
+        },
+        {
+          "case_id": "V19",
+          "fingerprint_sha256": "586eb55bd288a1c9e9c4ba39f1c39da4e763bf1e146d2b74a5e1d8d3125efc6c"
+        },
+        {
+          "case_id": "V20A",
+          "fingerprint_sha256": "35167b8b12d6326f0fe279c0848f354dee19f84445b7cfa170e05f1048beed1f"
+        },
+        {
+          "case_id": "V20B",
+          "fingerprint_sha256": "c3126beb2941e38c1516b54949ddd2ced5fb7563219daf9c8f11d372ac35fc5c"
+        }
+      ]
+    },
+    {
+      "scene": "s5",
+      "title": "The liver and statins",
+      "timeline_range": [
+        241.25000000000006,
+        403.9583333333333
+      ],
+      "line_ids": [
+        "l52",
+        "l30",
+        "l42",
+        "l31",
+        "l53",
+        "l54",
+        "l41",
+        "l32",
+        "l56",
+        "l44",
+        "l45",
+        "l46",
+        "l47",
+        "l48",
+        "l49",
+        "l50",
+        "l51"
+      ],
+      "expected_text_sha256": "e5acb4ac32e8f20089da21207f1bb7fc41ef271388f1d8db702b0ed3709069b3",
+      "actual_ASR_text_sha256": "02785d16712f661557e4cf0366af9b1cf20013f4596b28a25107f454e6895f16",
+      "edit_input_fingerprint_sha256": "9e48a1cd8ae5b5dc2f67e5dc0257c4cd4f23cd7752335d94038c436263a27765",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "hold_L16_acronym",
+      "case_fingerprints": [
+        {
+          "case_id": "V23A",
+          "fingerprint_sha256": "24a5123b0e7bfc86544c591c5890b6bd6f4b9a262ad1802c3bee1d03e20fee17"
+        },
+        {
+          "case_id": "V23B",
+          "fingerprint_sha256": "f80bd548007b4e7bd4dd2b2e544c37b0686eb51bbb21b20f6c926a1c21628f42"
+        },
+        {
+          "case_id": "L16",
+          "fingerprint_sha256": "ae2d6d021415b2dffd8910ef5c629a7a5c8d56bc45fb6ec27379b226e8995734"
+        },
+        {
+          "case_id": "L25",
+          "fingerprint_sha256": "e88067fe60a372d319109af2e8cb634e416815c9a38b0e4d93cfa20dcdd249ee"
+        },
+        {
+          "case_id": "L15A",
+          "fingerprint_sha256": "18642e1332911d4760fec46a69d746e53c02bcc8b9028889614315bca0c2b22e"
+        },
+        {
+          "case_id": "L15B",
+          "fingerprint_sha256": "635ad1af1936d0528e768a95fa51bc72bdd294fa6cfceb989116953b30709bda"
+        },
+        {
+          "case_id": "L26",
+          "fingerprint_sha256": "d50108ce7aaa7343a26831152943a739ee452e5f7c2737fdd5655181ece442aa"
+        },
+        {
+          "case_id": "L19",
+          "fingerprint_sha256": "2c80b89a900165eafab532d3f45ac28f40d48cfda0a8150327597b880bc9f201"
+        },
+        {
+          "case_id": "L20",
+          "fingerprint_sha256": "54bede62e210ce7bf52224081cc9ad0e6688ac730343539f90a0674cd4155b25"
+        },
+        {
+          "case_id": "L21A",
+          "fingerprint_sha256": "055d4e0a58f20976092b54986d1944c9ace244310c1d6d5a262ff1087840fba3"
+        },
+        {
+          "case_id": "L21B",
+          "fingerprint_sha256": "f7c7ed2c535fedd953ba7f8d10288fed13faf0fb5a921865817ac6af283045c6"
+        },
+        {
+          "case_id": "L22",
+          "fingerprint_sha256": "659faf2b9c1014997e23c83c78df0711fc27fd8254c12464f3ba3bee02970104"
+        },
+        {
+          "case_id": "L24",
+          "fingerprint_sha256": "cabde10540e833c296134094abc41e02f14557898d5147e30059b4f2d69a4b4a"
+        }
+      ]
+    },
+    {
+      "scene": "s6",
+      "title": "Evidence and individual risk",
+      "timeline_range": [
+        403.9583333333333,
+        428.8333333333333
+      ],
+      "line_ids": [
+        "l34",
+        "l35",
+        "l36"
+      ],
+      "expected_text_sha256": "932aafa865af87e467c73efeccf0c8017d77e97dbf8bec9213cd629f64d13211",
+      "actual_ASR_text_sha256": "932aafa865af87e467c73efeccf0c8017d77e97dbf8bec9213cd629f64d13211",
+      "edit_input_fingerprint_sha256": "236af04056bdfcc1c2a2cc733f6f7fb4ccc37c0b805f03b96a076f8273ae0fac",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V29A",
+          "fingerprint_sha256": "fcc09833aa51a20e16e4ef46dfff577239a1393cebb416de77dd9f4d0da0c41f"
+        },
+        {
+          "case_id": "V29B",
+          "fingerprint_sha256": "638e2395ae09a70228d90f4b61005e293d356e119e011cb22847bc5bef055d1c"
+        },
+        {
+          "case_id": "V33",
+          "fingerprint_sha256": "a1cede652ea223a944a0326eb4597ecfa13b080be4d8c813057557cdbe9c1fc1"
+        }
+      ]
+    },
+    {
+      "scene": "s7",
+      "title": "Discussing your results",
+      "timeline_range": [
+        428.8333333333333,
+        457.625
+      ],
+      "line_ids": [
+        "l39",
+        "l40"
+      ],
+      "expected_text_sha256": "a45e4f7f7bee2bc3eee0188e48ee5e79cf4f8d054afa3022cae4ea31c81b10ef",
+      "actual_ASR_text_sha256": "7ee45f1448d3a6f1077d7f3c907e8175973607a10780fd5c08c13c0ac64ecc09",
+      "edit_input_fingerprint_sha256": "2294dbf99e44acf433dbe16f50f068637ac67133f4ebacfffd276d31c814522c",
+      "fingerprint_scope": "descriptive edit inputs and aligned ASR text; not an independent encoded chapter audio hash",
+      "result": "pass_ASR_content",
+      "case_fingerprints": [
+        {
+          "case_id": "V35",
+          "fingerprint_sha256": "29daab81324387abaca3d22783e8b4424d39be02d76a16f40d13e623baf700e1"
+        },
+        {
+          "case_id": "V36",
+          "fingerprint_sha256": "9aee627458784d0dda126046c0aa2d36e9764d1f596b7291a1732c91caa9f705"
+        },
+        {
+          "case_id": "V38",
+          "fingerprint_sha256": "f3f26561059ec355da48b4a32deac7122c4a02ec3c75611b0d7643140531dd8c"
+        }
+      ]
+    }
+  ],
+  "disclaimer_review": {
+    "time_seconds": 453,
+    "text": [
+      "FOR EDUCATION ONLY",
+      "NOT MEDICAL ADVICE",
+      "For personal care, consult a clinician."
+    ],
+    "finding": "在实际编码画面中清楚存在，说明教育用途、非医疗建议及个人就医路径。没有把它误记为口播。"
+  },
+  "source_evidence_reused": {
+    "artifact": "reviews/en211/concept.json",
+    "sha256": "dba3a68dfd7683bda88ae384fd2077cd0f91f4b165cc198514e713f8ade70396",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Clinical implications of discordance between low-density lipoprotein cholesterol and particle number (2011)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21392724/",
+        "type": "original cohort analysis (MESA)",
+        "access": "PubMed/PMC indexed abstract and results excerpts",
+        "supports": "LDL-C 与颗粒浓度可不一致，每颗粒胆固醇含量有差别。"
+      },
+      {
+        "id": "S2",
+        "title": "SR-B1 drives endothelial cell LDL transcytosis via DOCK4 to promote atherosclerosis (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6631346/",
+        "type": "original mechanistic study",
+        "access": "PMC author manuscript plus journal abstract",
+        "supports": "细胞和小鼠研究支持内皮中的囊泡跨胞运输，并不要求血管壁先破损。"
+      },
+      {
+        "id": "S3",
+        "title": "Identification of the principal proteoglycan-binding site in LDL (1998)",
+        "url": "https://www.jci.org/articles/view/2265",
+        "type": "original mechanistic study",
+        "access": "publisher abstract",
+        "supports": "apoB100 碱性位点参与结合带负电蛋白聚糖，与 LDL 受体结合可区分。"
+      },
+      {
+        "id": "S4",
+        "title": "Subendothelial retention of atherogenic lipoproteins in early atherosclerosis (2002)",
+        "url": "https://www.nature.com/articles/nature00804",
+        "type": "original mechanistic study",
+        "access": "indexed publisher abstract; full-page retrieval blocked",
+        "supports": "apoB100 颗粒内皮下滞留是早期动脉粥样硬化的重要步骤。"
+      },
+      {
+        "id": "S5",
+        "title": "Atorvastatin calcium prescribing information, sections 5, 12 and patient information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d841ca90-a8dc-4bf2-ade3-51e03e828027",
+        "type": "official US prescribing information",
+        "access": "full official label, relevant sections read",
+        "supports": "HMG-CoA reductase 抑制、肝合成与 LDL 受体清除；肌肉、肝酶、血糖风险、相互作用与按临床情况检测。"
+      },
+      {
+        "id": "S6",
+        "title": "Conversion of very low density lipoprotein to low density lipoprotein. A metabolic study of apolipoprotein B kinetics in human subjects",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC333126/",
+        "type": "original human tracer study",
+        "access": "indexed study metadata; direct full page returned captcha",
+        "supports": "原始人类 VLDL 到 LDL 代谢研究；部分转化另由 S7 支持。"
+      },
+      {
+        "id": "S7",
+        "title": "Metabolism of apolipoprotein B in large triglyceride-rich very low density lipoproteins of normal and hypertriglyceridemic subjects",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC425410/",
+        "type": "original human kinetic study",
+        "access": "indexed original-study results",
+        "supports": "不同 VLDL 亚群到达 LDL 区间的比例不同，并非全部 VLDL 都变成 LDL。"
+      },
+      {
+        "id": "S8",
+        "title": "Effect of statin therapy on muscle symptoms (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7613583/",
+        "type": "original individual participant data analysis of randomized double-blind trials",
+        "access": "full text, abstract and interpretation read",
+        "supports": "他汀可造成少量肌肉症状；用药期间报告的多数肌肉症状并非药物所致。"
+      },
+      {
+        "id": "S9",
+        "title": "Effects of statin therapy on diagnoses of new-onset diabetes and worsening glycaemia (2024)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38554713/",
+        "type": "original individual participant data analysis of randomized blinded trials",
+        "access": "PubMed abstract/indexed original analysis; PMC direct access returned captcha",
+        "supports": "平均血糖轻度上升，糖尿病风险随强度和基线情况变化。"
+      },
+      {
+        "id": "S10",
+        "title": "Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia (1995)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7566020/",
+        "type": "original randomized controlled trial (WOSCOPS)",
+        "access": "original trial abstract",
+        "supports": "随机试验中 LDL-C 降低伴随冠脉事件下降；特定中年男性结果不能直接当作 28 岁个体获益。"
+      },
+      {
+        "id": "S11",
+        "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease (2017)",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1615664",
+        "type": "original randomized controlled trial (FOURIER)",
+        "access": "indexed publisher results/abstract; direct full text forbidden",
+        "supports": "已有心血管病患者试验中，进一步降低 LDL-C 减少心血管事件。"
+      },
+      {
+        "id": "S12",
+        "title": "Atherosclerosis ? What Is Atherosclerosis?",
+        "url": "https://www.nhlbi.nih.gov/health/atherosclerosis",
+        "type": "official NIH public health document",
+        "access": "full official page, disease definition section read",
+        "supports": "斑块位于动脉壁，破裂可触发血栓和阻塞；形成是长期过程。"
+      }
+    ],
+    "new_browsing": false
+  },
+  "targeted_recheck_policy": "以本报告章节输入指纹和实际 ASR 文字指纹识别范围。字幕或画面变更不自动要求重审未变科学台词；对白裁切、重排或该章混音变化应局部核对实际输出。L16 两次字母与其因果句必须在精剪后的实际输出中核清，源片正确不能替代。",
+  "limits": [
+    "实际听审 0 秒；只阅读实际远程 ASR 和查看最终编码 453 秒免责声明静帧。未评价发音听感、声线、音乐遮蔽或接句听感。",
+    "VLDD 是 ASR 不确定风险，不是已听证的错误；音乐是否造成遮蔽也未证实。",
+    "ASR 词时间戳属于服务返回的音频时钟，不能不经核对就当作精剪帧点。实际 ASR 报告音频长度 455.7938125 秒，最终媒体 457.625 秒；章节定位以制作时间轴为准，语义对齐以词序为准。",
+    "其余 47 行在文本含义上通过，不等于整片听审或视听验收通过。",
+    "后续精剪只应失效并复核受影响章节、实际词与混音范围；未变章节可沿用本次内容证据。若改全片混音，所有受影响章节的听辨证据均需相应复核。",
+    "事实依据复用已读取的原始论文和官方文档，本次无新外部检索、付费调用、ASR 调用或生成。"
+  ],
+  "external_calls_performed": false,
+  "author_files_modified": false,
+  "artifact_frozen": true
+}

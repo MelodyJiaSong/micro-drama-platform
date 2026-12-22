@@ -1,0 +1,1 @@
+你是独立屏幕审稿人，只复核上一份报告的两个未完成项，不做第二位全片审稿人。读取 `reviews/final_spot/reports/screen.md`，查看最新 `renders/web_check/s2_l18.png` 与 `renders/web_check/s5_l42.png`，并只读当前 `scenes/web/s2.html`、`scenes/web/s5.html` 核对文字确实绑定当前画面。确认「老师判断不一定对」「并非每项都达 BERT 的 97%」是否已显示、无重叠歧义且解决旧必改。写 `reviews/final_spot/reports/screen_recheck.md`，首行 `结论：PASS` 或 `结论：FAIL`，逐项证据；不得改源文件。

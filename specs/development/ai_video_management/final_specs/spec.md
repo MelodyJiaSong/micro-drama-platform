@@ -1,5 +1,95 @@
 # Final spec — ai_video_management
 
+## 游戏逐场取材（follow-up 464、465、467、470）
+
+采集方按剧内规范交付原始实录和有来源时码的批次清单。使用者在剧导航进入素材库，每次审一个游戏场景。固定链接可恢复场景、类别和选中的素材。页面展示场界与停点，独立展示取景参考、现用素材和已替换的旧版。允许按类别、人物、台词或补采标记查找，支持放大图片、逐页核字、播放视频和原声、查看来源及下载原件。
+
+本机目录中每场只追加新批次。导入先校验场号、文件边界、媒体和字段，按类检查重复内容。按人物分别统计正、侧、背，保留实际斜向和缺向说明。可要求单件或整场补采，记录理由，并将问题同步到复制给采集会话的交接单。替换要明确关联到有效旧件，保留原件和原顺序。保留单件不会自动通过整场。未解决的缺项、文件异常或补采意见阻止通过。通过后留在本场，由用户决定是否继续。
+
+此入口由剧显式开启，属于调研。逐场审阅不改变剧集制作状态、审查结论或游戏存档。
+
+默认定位最早尚未通过的场。剧内索引可用 `preview_scene` 点名紧邻的一场。只有前一场已完整入库且待审时才打开相邻场的预采和预览，不能连续越过两场。页面与写入端都按顺序控制整场通过，前场未通过时保留本场补采和单件标记。不同勘景批次的时码分别对应本批原片，不能拿支线时间去定位主线。
+
+多场试剪里，素材库进入故事板、声音排练和有声试片时定位本场。指定场内镜号时从该镜开始，排练与剪辑分别按自己的时间轴定位。重复镜号按场区分，反馈文本同时保留场名、镜号和本次画面出现的时刻。单场试片继续使用原标签。
+
+左栏展示关卡、地点、场景、类别及人物筛选。当前场可从原件或动作关键帧回看整段实录，时间取采集时码减去对应实录的起点。材料的图像和视频尺寸由文件读取。按需提供场内 `continuity.json`，校验登记批次、动作引用、原片时段、关键帧顺序和文件指纹。对照数据损坏时提示并停用对照，原批次可继续查看。对照图不占用收件数。
+
+试片和故事板可与游戏原件双向定位。音频预览可进入 `<集>/previews/<版本>`，以 `kind: "storyboard"` 声明有声试片。场、镜、镜中静帧和字幕统一使用音轨上的绝对秒数。多条混音切换时保持当前时间与播放状态，支持全屏、字幕、左右切镜和窄屏时间线。网页意见按试片版本和每次画面出现的时刻暂存，允许跳回并导出文本。下载仅使用当前版本下列出的 ZIP 文件。原有剧集、教学片和普通对白预览沿用原模式。此处不渲染视频，不写入制作或审阅结论。
+
+## 逐场人物试镜（follow-up 468、469）
+
+素材库按剧和场号读取独立的试镜清单，将人物试镜和角色筛选放在当前游戏场景的左栏。页头显示试镜轮次和当前筛选范围的试镜照张数，试片定妆仅作对照，不计入张数。提供编号、大图、双图对照、试片定妆和游戏人物回看。每个角色在同一组内只选一张。意向只存于使用者的浏览器，按版本、编号和文件指纹恢复，可复制给制作会话。清单或候选有误时提示异常，原始游戏素材与试片仍可访问。候选不参与游戏素材的计数、批次、审核与正式定妆。
+
+## 媒体服务中文文件（follow-up 466）
+
+HTTP 客户端为服务返回的文件地址做路径编码，保留既有转义、查询参数和分隔符。已完成任务即使首次下载失败也可沿用原任务号取回，避免重复生成。
+
+## Eval Suite 与首个 Test Case（follow-up 447，澄清446）
+
+- follow-up 549 收紧[公共用例的通用性复核](../../../../projects/ai_video_management/README.md#公共用例的通用性复核follow-up-549)。以实际判据跨作品仍然成立为准。项目特定的叙事、导演偏好和固定脚本参数退出公共目录，冻结历史只读。新用例和改版须有匹配本版的通用性复核。过往编号和入口要求仅适用于仍在用的命题。
+
+- follow-up 540–542 将通用命题与样本绑定分开。每条命题有唯一永久 ID、直达地址和一个主测对象。目录按对象分组。定义无需了解原剧，样本背景按需展开。同一材料的不同任务分别定位，旧链接继续可用。Prompt 只看文字，图片只看画面或可核对的画面审查意见，跨类型的独立判断须拆分。
+- follow-up 543–545 更新为标准 v2。每个用例必须提供多维观察、证据、分档、权重、关键项和通过线。模型仅作必要的独立语义观察，Python 分开计分和裁决。页面简列规则，样本和执行结果分开。TC-0019 按原始道具清单核对数量和位置，并区分样本是否合格与验证器是否有效。
+- follow-up 538 对存量及后续用例统一执行 [Test Case 统一准入标准 v2](../../../../projects/ai_video_management/README.md#test-case-统一准入标准-v2)。缺命题、可定位证据、期望、判据、正反例、边界或评分流程不得发布。重复、指纹失配和程序复跑不一致均阻断。工作区写入与新运行都须验证，失败记录不能直接复制入库。历史隔离只保留追溯能力。
+
+- follow-up 535 将每条 Test Case 直接列在左栏，按缺陷命名。每例在 `ai_videos/_internal/eval_cases/<id>/` 自持所需输入、图像、规则及可下载副本。剧集路径只保留为溯源信息。不得通过软链接、硬链接或读取当前剧集文件代替副本。
+- follow-up 536、537、539 要求用例对没有看过原作的人也完整可读。左栏和链接按通用问题命名，旧链接保留跳转。详情和离线说明先写任务、已知输入、角色关系与场景前提，再写可观察的问题、具体期望、逐项评分标准、通过条件与判定边界。原剧人名、集号和镜号不作为理解前提。样本中必须精确匹配的原文或代号另附解释。
+- 图片要能支持旁边的描述。检查道具来源时应直接展示两份资料包中实际用于参考的道具图片。文字、时间轴与清单检查优先展示被核对的数据，场面示意单独折叠。每例 `guide.json` 保存完整说明，`case.zip` 随附相同内容、可阅读的 README 和本例材料，保留 Runner 原始输入包及历史指纹。判定用程序或人工须明确标识。
+- 新增程序回归须以固定正负例验证，解压到仓库外并各复跑两次。用例声明适用范围，受控负例与原始缺陷分开标记。脚本仅判断可复算的条件，原有人工观察保持独立。每条回归有独立数据集和执行记录。当前制作输入另行复核，不能用冻结样本通过替代当集验收。
+
+- follow-up 480 以 ST17 单帧检出为首例，将期望拆成逐项锚点、权重、关键项和引文证据。Test Case 只展示规则，Runner 与 Report 对照原文重评并独立显示分数、关键项、历史与可比版本。规则按案例冻结，未知不计总分，关键项未满分不得通过。语义评审不覆盖自动判定。
+
+- 当前MVP按follow-up452收敛为Test Case、Runner、Report三入口，替代此前五模块导航。Expectation和案例评分标准归Test Case，通用grader保留为底层能力，被测配置与评分记录归每次运行。
+- Dataset下提供「Test Case · 图片占比」条目，点击后右侧主面板直接并排展示「错误 / 正确」及简短原因，路径为 `/evals/dataset/image-proportion`。
+- 当前只呈现图片占比这一例：左侧冻结原帧，右侧用同一素材作正确方向的构图示意，标为待用户确认；原生产预览不变。
+- 图片占比规则仅适用于9:16竖屏内容画布，如1080×1920、360×640（follow-up454）。画布比例是评分的适用性前提，不以网页播放器或照片自身比例替代；其他画幅不套用本规则判定通过/失败。范围说明在案例目录和子页均可见，不改写历史冻结版本或评分。
+- 第二个Test Case为素材性质提示（follow-up457/458），入口`/evals/dataset/no-material-labels`。规则适用所有画幅：正文图片/视频不得叠加真实发掘照片、真实拼合图、AI生成图等制作身份提示（含同义改写/其他位置）；只允许片头/片尾的独立提醒页，首尾正文镜头不豁免。普通知识标注、标题、台词和比例尺不按此类提示处理。
+- 新案例以`previews/zh455ep01`的34秒实际视频为输入，定义唯一源为作品`_internal/eval_cases/no_material_labels_v1/case.json`；保留视频、预览描述、1/7/17秒原帧及SHA清单，六个边界样例区分正文与提醒页。任一确定正文命中即不合格，完整核验且仅合法例外才通过，材料或覆盖不足为待审。已知AI标签未在该片观察到，不补造命中；右侧移除提示行的网页构图只作示意。此轮只新增案例，不修视频、不产生运行/评分结果。
+- 素材提示案例实际首轮验收（follow-up459）评测已有视频，不重新生成。独立上下文只收到规则、例外与均匀抽帧，不传已知负例锚点、旧报告或评分结果。任一确定正文违规足以FAIL；每秒取样无命中不能证明逐帧通过。观察原文、取样/原尺寸观看的区别、原帧和计数来源显式保留，未知费用和完整观看覆盖率保持null。
+- 已导入的真实独立评分可经`assess_reviewed_evidence`/CLI `review`形成不可覆盖assessment；聚合不自造语义结论，需核验来源、当前trial输出和正文违规镜头计数。未评分待审、来源或计数失效为INVALID，原run历史不覆盖。新run的案例链接与文案按实际目标显示，不能套用旧图片占比V01规则；Report无run参数时选择API最新运行。
+- Test Case目录及子页只展示案例输入、错对对比与验收标准，不读取run接口，不含运行ID、时间、测量结果、评分历史或执行结果链接（follow-up450）；页面只读，无配置、评分或执行表单。
+- Runner左导航按北京时间YYYY-MM-DD分文件夹，新日期/运行在前，同名运行按ID区分；点击具体运行才读取其详情，首页不默认打开最新记录。直接链接与刷新绑定该ID，读取失败不得回退其他运行。实际运行与其grader重评严格区分，不用重评数量扩充运行列表（follow-up451）。
+- 运行详情及Report以最新评分结论开场：醒目PASS/FAIL，其他状态显式PENDING/INVALID，接Summary和关键测量，再列评分依据、Observations、Measurements（follow-up453）。摘要原因来自评分记录，测量绑定assessment.evidence_id；历史通过不替代缺失的新评分。来源、运行配置/原始输出、评分规则/版本/历史默认折叠，精确测量原值仍可展开查看；不得把原样本质量结论混为流程评测结论。
+- 验证三个入口、案例不读run、首个案例点击、图片实际加载、双列布局、日期分组/运行切换、报告绑定及无写请求。旧Target/Grader链接分别跳转Runner/案例定义。
+- 首次审查检出eval（follow-up 448）：以单trial真实运行冻结任务，目标上下文不含作者反馈与oracle；另一独立上下文核验输出和证据。Report只读呈现该run结果、原图判断、评分项及证据，明确测试通过与样本合格的区别；不自动把待确认构图示意标成正例，不执行制作重放。
+
+### 显式证据和首个MVP grader（follow-up 449）
+
+- 每个run的observations与measurements先落不可覆盖记录，再供grader使用。observation保留源输出原文、镜头、JSON位置、观察者和未知/已知观察时刻；measurement记录数值/null、单位、实测/推导/未测、方法、公式、输入、源SHA、限制。事后补录显式标记，不伪造历史采集。
+- 首次输出补录3条观察、10项测量。原文逐项覆盖、来源指纹及trial输出绑定均核对；缺失记录明确`not_recorded`，未测项不填0。自报看图覆盖与实际工具轨迹、几何比例与吸引力、墙钟时长与纯模型耗时必须区别。
+- 第一版可执行grader限定V01与`image_dominance_insufficient`。重新核对照片矩形与原素材像素、面积公式；仅V11同类问题不能代替V01。原输出未报告V01则未通过；V01被提及但语义类型不明则待审；来源或测量冲突为记录失效；全项通过才通过。面积不作为全作品通用阈值。
+- 新规则评分原输出，另存assessment及定义/实现SHA和源码快照，保留旧规则原结论；`target_rerun=false`，不冒充第二次模型运行。
+- Test Case不依赖run；Runner详情读取被选run的冻结输入、Target实际配置、观察测量与来源、Grader规则/版本/结果及评分历史，Report显式绑定run显示结论；不增加前端写入表单（follow-up450–452）。
+- 本例验证视觉审查的已知缺陷检出能力，不代表生成能力或整个视频流程验收。有效性来自固定题目、明确标准和真实证据，仍须通过认可正例及保留样本校准grader的误报/漏报，不把单负例通过率当通用可靠性。
+
+Reader图片预览提供浅/深背景切换，透明素材可读且原媒体URL/像素不变；视频与PDF行为保持（follow-up421）。
+
+热点模块二素材按两个卖点子目录展示，每项媒体有独立树叶与现有Reader预览入口（图片、视频、PDF）；未采用旧素材另列，不计正式素材。逐项预览检查应验证媒体真正加载，视频可播放及跳转，不能仅凭阅读页HTTP200判通过（edu_videos follow-up131）。
+
+热点追踪左导航（follow-up 418、419）：对启用 `hotspot_tracking.json` 的系列，根为系列，第二层为 `YYYY-MM-DD`（新到旧），第三层固定三个模块。模块 1 直接展示当天唯一报告/JSON/JSONL，重复研究 consolidate + overwrite，URL 不变，不建时间批次目录；新模块 2 的每个选题独立保存于 `YYYY-MM-DD/02_topic/tNN_<slug>/`，展示研究、事实和素材；模块 3 独立位于同日 `03_production/tNN_<slug>/`，展示讲稿、制作、预览、成片与审查，绑定模块二输入散列。已有根目录各期无需搬迁，仍按明确日期登记投影，文件点击与媒体/预览 URL 使用原始路径。未登记/非法日期不能猜测或隐藏作品；其他教学系列的课程表/直接列期行为保持。符号链接、越界和排除目录仍不得展示。
+
+创作导航（follow-up 380）：图片、视频、配音、音乐作为左侧「创作工作台」的四个子入口；页面不再显示创作类型 tabs。当前入口高亮，URL 保持 `?mode=`，切换保留已输入内容与结果。
+
+## Follow-up 376 — 按创作能力组织的工作台（替代 373 / 375 的脚本目录 UI）
+
+`/tools` 主界面只提供图片、视频、配音、音乐四类创作入口，左侧填写提示词、模型支持的参数，右侧展示当前任务状态、媒体与下载。导航不枚举内部脚本，不展示脚本数量、源码或 CLI 使用说明。切换类别保留本页输入和结果，刷新后的任务恢复通过原任务 ID 查询。各类型页提供持久历史、图片/视频/音频预览与下载、搜索和分页；历史来自已保存任务与产物，不重新生成。配音页提供统一原文音色试听库，按音色名或 ID 搜索，同名不同 ID 分别保留，显示批量完成数量。
+
+复用现有生成接口：图片使用 Codex，视频使用 Seedance 2.5 480P 文生视频，配音提供文本朗读和全能配音纯文本，音乐使用 SeedMusic。仅展示已接通的参数，不提供未实现的素材上传、多模型切换。登录状态分为缓存存在与服务端验证；收费操作由人确认，视频与音乐提交前离线参数预览，修改参数使待提交预览失效；配音由一个明确标注积分的生成按钮授权，后台沿用 prepare/submit，前端自动查询同一任务最多 60 次，每次间隔 5 秒，完成后展示音频，异常或达到上限后保留原任务供恢复；超时与未知结果只查原任务，不自动重提。请求审计、Origin/Host 校验、下载路径限制与底层工具维护接口继续有效。验证使用模拟生成，不扣积分。
+
+## Follow-up 369 — 当前会话单审与原生交接
+
+当前规则覆盖 366 / 368 的固定 Kimi 运行时：审查单、单镜头 QC、教学台词审和专家任务书按当前会话选 Kimi 或 Codex，每项一个独立上下文。共用 resolver 只依据会话标记，不靠安装状态推断；显式 `--reviewer` / `--runner` 优先，识别冲突或缺失报错，无静默 fallback。新名册可声明单 a 位 `runner/model=auto`，新建时解析；未完成派单切换保留历史，已完成不得改写来源。教学台词审以本人 tick 和当前材料 / 报告指纹为完成依据，历史来源不重标。
+
+`qc_review.py --review-run --native-handoff --item <id>` 只准备一项 Codex 原生 fresh-context 任务及派单审计，不调用 CLI、模型或 tick。协调者以 `fork_turns=none` 委派一位审稿人，实际代理 ID 与原始回复经 `dispatch --reply-file` 保存；由审稿人自行读材料、写本人报告 / work、执行本人 tick。未完成重派备份原报告，不伪称恢复旧线程；仍拒绝材料漂移、路径越界、已完成重审或双审单。权限是当前会话能力与任务契约，不宣称原生委派有额外 OS 隔离。
+
+CLI `--resume-id` 只接受当前项最近实际 `thread.started` 的线程；调用启动失败无新线程时保留原绑定。Codex 正式任务权限 profile 只给仓库 / 工具安装目录读取、当前审查 / 临时任务 / 单项审计目录写入，禁止工具联网。不改全局权限、不复制可执行程序、不关闭 sandbox；为兼容旧用户权限配置，仅本次忽略冲突配置层并原样保留非权限模型 / 推理强度 / 服务档。2026-11-15 本机 MXC 文件读取 helper 缺 SYSTEMROOT，正式 shell 环境设置未修复 `exec/resume`，仍记录为运行时能力缺口；不得把 sandbox 命令探测通过当作完成独立审稿。
+
+验收覆盖自动 / 显式运行时、历史来源、未完成切换与已完成拒改、教学本人 tick、原生交接无 CLI / 无代勾、权限范围、材料漂移 / 报告 SHA、失败停止队列。评分、盲审范围、收轮与人工批准不放宽。
+
+## Follow-up 368 — 独立审查单恢复
+
+`qc_review.py --review-run` 承载现有 `review_run` 的 Kimi 单审任务：每项独立空工作目录与新上下文，只给该项任务书；保留材料指纹与原报告校验，已审项目不重跑。报告写入和本人 `tick` 均由 Kimi 完成；协调执行器不能代勾。进程错误、超时、未自勾均记录为失败，不等于审过。最多并发三项，原始输出、任务与执行结果逐项保存到 `.audit/`。专用 agent 排除委派和收费服务工具；其读写/命令范围是显式任务契约，不宣称操作系统级隔离。原有单镜头 JSON 审稿入口与评分、收轮和人工确认规则不变。
+
 ## 地图通行研究增量 · follow-up 308
 
 现有地图资产页面读取可选 navigation 清单。整图与16区使用同一原版坐标，在原图和数据地形重建图上同步开关静态禁行、树木保守占地、地形层变化、坡道候选及单位缓冲。两点直线路段检查只报告静态证据与32游戏单位方形余量，不自动寻路、不批准角色通过。所有机位保留本区约束，默认俯视与原图对照继续有效。出图审查结论绑定SHA；未通过或未配准的候选不替换现用机位，显示返工对照及来源说明。
@@ -23,6 +113,8 @@ Inputs consumed: `revised_prompt.md`, `interview/qa.md`, `findings/dossier.md`, 
 > **Follow-up 039 amendment (2026-05-13):** wherever this spec says `backend/`, read `apps/api/`. Wherever it says `frontend/`, read `apps/ui/`. Wherever it says `backend/libs/`, read `libs/{infrastructure,domain,application,common}/` per the DDD+CQRS layering in `.agents/references/project/development.md` §1–6. Wherever it says `backend/static/`, read `apps/api/static/`. HTTP routes, JSON request/response shapes, and externally observable behavior are unchanged. New blocker added at stage 5: cross-layer imports violating the dependency arrows defined in `development.md` §1.
 
 ## Goal
+
+教学整集预览与导航（follow-up 416）：有场镜元数据的教学成片在播放器下提供 Scene 与场内 st 标签，左侧提供对应目录层级及镜头素材。场镜选择须跳到当前语言成片的对应时间，切换语言仍定位同一场镜；保留生产素材编号与磁盘引用。未知场镜的数据不补造编号。
 
 Build an interactive viewer/editor SPA + FastAPI backend at `projects/ai_video_management/`, paralleling `projects/spec_driven/` for the **ai_video** half of the spec-driven workflow. The webapp visualizes and manages two trees side-by-side: `ai_videos/{name}/` (output artifacts — character bibles, Seedream立绘 prompts, style guides, scripts, shotlists, dual Kling+Seedance shot prompts, publish metadata) and `specs/ai_video/{name}/` (workflow trail — intake, interview, findings, final_specs, validation, changelog, follow_ups). It reuses spec_driven's security posture (Origin/Host gate, EXPOSED_TREE sandbox, RFC 7232 mtime concurrency, IPv4 loopback only) and pinning model (`<stage>/promoted.md` sidecars). It adds three ai_video-specific view modes (ShotPairView, ShotlistTableView, ImageRefView) and an ai_video-specific regen-scope axis (`scope=project | episode N | episodes M..N` for novels; shorts force `project`). It manages two cross-drama asset pools under `ai_videos/`: `_actors/` (face + body identity, follow-up 014+) and `_voices/` (auditory identity — follow-up 115; prompt-only, no external HTTP). Bound port: **8766** (parallels spec_driven's 8765 for simultaneous run).
 
@@ -401,8 +493,8 @@ Mirror of the actor pool (FR-9f – FR-91 / FR-95) for the auditory identity leg
 - **FR-104** Error mapping (app_factory handlers): not under `episodes/ep{NN}/` → `400 {kind:"not_an_episode"}`; malformed/sandbox-rejected path → `400 {kind:"invalid_path"}`; missing episode dir → `404 {kind:"not_found"}`; no shots/ or empty → `400 {kind:"no_shots"}`; no shot has a render → `400 {kind:"no_shot_videos"}`; ffmpeg binary missing → `500 {kind:"ffmpeg_missing"}`; concat failure → `500 {kind:"concat_failed"}`.
 - **FR-105** (drama production console) `POST /api/select-drama-takes` — **全局定版**: lock every episode's takes in one drama-wide pass. Body `{path}` (any file/folder under `ai_videos/{drama}`; drama-scope validation reuses `InvalidBatchScopeError` → `400 invalid_batch_scope`, like FR for export-production). `DramaTakesCommand.select_all` → `DramaTakesSelector` walks `episodes/ep{NN}/` (via `drama_layout.episodes_dir`, both flat-root and staged `5_6_分镜与prompt/` layouts) and delegates each episode to the SAME per-episode `EpisodeTakesSelector` the single-episode 定版 uses (no drift) — each shot's newest `renders/` mp4 is copied to a stable `shot{NN}.mp4` (`renders/` untouched). A single episode failing (no shots / no render mp4) is reported, not fatal — the other episodes still lock. Does NOT concat. Response: `{drama, outcomes:[{episode, episode_rel, ok, selected, skipped, reason}]}` (`reason` = the per-episode `EpisodeDomainError` class name when `ok=false`). Status: `200` (even on partial per-episode failure), `400 invalid_batch_scope`, `405 method_not_allowed`. Surfaced as the `🔒 全局定版` button on the `DramaDashboard` main page.
 - **FR-106** (drama production console) `POST /api/list-drama-episodes` — list a drama's episodes to drive the dashboard's per-episode 拼接成片 rows. Body `{path}` (same drama scope + validation as FR-105). `DramaEpisodesQuery.list` → read-only `DramaEpisodesReader` walks `episodes/ep{NN}/` and reports `{episode, episode_rel, shots, locked, has_master}` per episode — `shots` = `shot{NN}` subfolder count, `locked` = shots with a 定版 `shot{NN}.mp4`, `has_master` = stitched `ep{NN}.mp4` exists. Response: `{drama, episodes:[…]}`. Status: `200`, `400 invalid_batch_scope`, `405 method_not_allowed`. The `DramaDashboard` renders one row per episode (status + a `🎬 拼接成片` button that calls `POST /api/concat-episode` (FR-102) with that episode's `episode_rel`, defaults `lang=original, rife=false, plan=null`; disabled when `locked=0`).
-- **FR-107** (follow-up 280) Lazy tree. `GET /api/tree?lazy=1` returns the navigation skeleton plus the first real folder levels — two below a drama root, one below a shot folder; any deeper folder is a stub `{type:"directory", path, children:[], lazy:true}` (listed only when a full walk would list it; keeps its label and obsolete mark). `GET /api/tree/subtree?path=ai_videos/…&depth=N` returns that folder with `N` levels expanded (`depth=0` = everything); `400 not_in_ai_videos` outside `ai_videos/` or with `..`, `404 not_found` for a missing / excluded / symlinked folder. Without `lazy` `/api/tree` is unchanged. The SPA loads the lazy tree, fills a stub when it is opened (sidebar), on the way to an opened file (plus that file's own sub-folders for the sibling panel), for the character gallery (each character folder) and the recycle bin (`_deleted` in full); a link into a still-unloaded folder is not flagged broken.
-- **FR-108** (follow-up 280) Live changes. `GET /api/events` is a server-sent-event stream: one background watcher per process (watchfiles) on `ai_videos/`, debounced ~0.7 s, sends `event: change` with `{"paths":[repo-relative…]}` (`.git` / `__pycache__` / `node_modules` / `*.part` / `*.tmp` dropped; a subscriber that falls 64 batches behind gets `["*"]` = refresh everything), a `retry: 3000` line first and a `: ping` comment every 15 s. The SPA keeps one shared `EventSource`: the tree refetches the base when a change lands outside every lazy stub and refetches each opened folder that contains a changed path; the episode page refetches its data quietly (no blank, playing videos keep playing — the media cache-buster is not bumped on live updates); the edit panel refetches cuts; the reader reloads an open text file.
+- **FR-107** (follow-up 280) Lazy tree. `GET /api/tree?lazy=1` returns the navigation skeleton plus the first real folder levels — two below a drama root; shot folders list their direct entries with deeper folders as stubs; any deeper folder is a stub `{type:"directory", path, children:[], lazy:true}` (listed only when a full walk would list it; keeps its label and obsolete mark). `GET /api/tree/subtree?path=ai_videos/…&depth=N` returns that folder with `N` levels expanded (`depth=0` = everything); `400 not_in_ai_videos` outside `ai_videos/` or with `..`, `404 not_found` for a missing / excluded / symlinked folder. Without `lazy` `/api/tree` is unchanged. The SPA loads the lazy tree, fills a stub when it is opened (sidebar), on the way to an opened file (plus that file's own sub-folders for the sibling panel), for the character gallery (each character folder) and the recycle bin (`_deleted` in full); a link into a still-unloaded folder is not flagged broken.
+- **FR-108** (follow-up 280) Live changes. `GET /api/events` is a server-sent-event stream: one background watcher per process (watchfiles) on `ai_videos/`, debounced ~0.7 s, sends `event: change` with `{"paths":[repo-relative…]}` (`.git` / `__pycache__` / `node_modules` / `*.part` / `*.tmp` dropped; a subscriber that falls 64 batches behind gets `["*"]` = refresh everything), a `retry: 3000` line first and a `: ping` comment every 15 s. The SPA shares one `EventSource` across same-origin tabs through a SharedWorker (follow-up 456), with one-per-page fallback when unavailable. Page exit/return releases/resumes its port; the last subscriber closes the stream. The dev proxy closes its upstream SSE when the browser disconnects. Multi-tab playback checks keep real events enabled. Update behavior: the tree refetches the base when a change lands outside every lazy stub and refetches each opened folder that contains a changed path; the episode page refetches its data quietly (no blank, playing videos keep playing — the media cache-buster is not bumped on live updates); the edit panel refetches cuts; the reader reloads an open text file.
 - **FR-109** (follow-up 284) 人物与道具的一层分组目录。`characters/` 与 `props/` 下的卡目录可直接放，也可放在一层不带键的分组目录下（`characters/近卫_sentinel/c65_Axe/`、`props/中立_neutral/p1_极速神符/`）；分组本身不是资产。判定只在 `libs/common/asset_group.py`（`grouped_dirs` / `character_dirs`，生产工具 `tools/*.py` 也引用它；前端 `lib/dramas.ts` `characterFolders`）：带键子目录是资产，不带键且含带键子目录的是分组（只下钻一层），不带键也不含带键子目录的照旧当资产，平铺剧行为不变。角色画廊列表与一键重生、三视图提取按钮判定、Downloads 导入候选、镜头参考解析（人物卡、道具卡）、系列冲突扫描都按此列卡；角色画廊按分组分段显示，文件树照常显示分组层。`background/` 本已任意嵌套，不变。
 - **FR-110** (follow-up 286) 人物卡「样片与正片」。`GET /api/character-reel?path={人物目录}`（`…/characters/[{分组}/]{cN|mN}_…`，否则 `400 {kind:"not_a_character_dir"}`）返回 `{name, path, turntable, skills[], cuts:{draft[], final[]}, watch[]}`：`turntable` ＝ `{卡}_turntable.mp4`；`skills` 按 `skills/k{号}_…` 键号排，每个带技能名（`{目录}.md` 首个 `# ` 行）、图标（`icon/{键}_icon*.png`）、峰值图（`{目录}_peak.png`，否则版本号最大的 `_peak_v{N}.png`）、`drafts` 全部草稿与 `finals` 全部正式条（新的在前，读法同镜头生成记录 `ShotRendersReader`）、`final` ＝ 最新正式条；每条带 submit_id 前 8 位、积分、生成时间（`downloaded_at`，否则目录名时间戳）、时长（`duration_s`，没有为 null）。`cuts` ＝ 人物目录 `demo/edit/{draft,final}/cut_v{N}.json` 全部版本（follow-up 288：没有分集的剧把英雄 demo 放人物目录；`episode: "demo"`、`own: true`，排在前面）＋ `{剧}/episodes/ep*/edit/{draft,final}/cut_v{N}.json` 中任一 `events[].clip` 在人物目录下的版本（各组内新版本在前；剧没有 `episodes/` 照常），带 `note`、时长、成片（`output.file` 或 `output.files.clean.path`，文件不在为空）。SPA 在人物卡正文页（`{卡}/{卡}.md`）顶部显示「样片与正片」三个标签：正片 / 样片（按技能分组，含峰值图）/ 剪辑拼接（正片剪辑、草稿剪辑分开，人物目录的剪辑标「人物 demo」）；视频走 `/api/media`，时长缺省由播放器元数据补；`watch` 下的文件变化自动重取。只读；没有任何技能草稿或正式条的人物不显示。
 - **FR-111** (follow-up 293) 资产总览。`GET /api/asset-overview?drama={剧根}`（`ai_videos/{剧}` 或系列成员；否则 `400 {kind:"invalid_drama_path"}`，不存在 `404`）返回 `{drama, sections[], watch[]}`：`sections` 固定为人物 / 背景 / 道具三节，人物与道具取 `{characters|props}/[{分组}/]{键}_{名}/`（有 `{目录}.md` 或图片 / 视频才算），背景取 `background/` 下任意深度的 `bg{N}_{主体}/`，系列成员连同 `_series/` 的（分组名前缀 `_series`）。节内按分组排（分组按组内最小键：英雄 c 在 m 前，再按号），组内按键号；每格 `{key, folder, path, card, name, title, portrait, images[], videos[], meta[]}`：`title` 是卡首个 `# ` 行，`name` 取其 ` · ` 前一段（没有卡用目录名），`meta` 是标题前的 `> ` 行；图片与视频只看目录顶层，封面为 `{目录}.{ext}`，否则以目录名开头的图，否则第一张，图片封面在前其余按自然序，视频新的在前。SPA `/assets?drama=`（剧页「🗂 资产总览」；六模块剧侧栏「1_资产库」点名字也进这里并展开，点箭头只展开，follow-up 294）：每个资产一格（封面 + 键 + 名，有视频标 ▶），可按键 / 名字过滤，顶部按节跳转；点一格开预览（`?open={资产目录}` 可直接打开）：大图可放大，切换该目录全部图片与视频，显示 `meta`，人物另取 `GET /api/character-reel` 列技能（点开看最新正片，没有则峰值图），← / → 按当前过滤顺序切换、Esc 关闭，「打开卡片」进卡正文；`watch` 下的文件变化自动重取。只读；角色画廊（三视图重提）保留不变。
@@ -594,3 +686,54 @@ Follow-up311：三面图的左右顺序与侧视方向以 `views.panels` 为准�
 ### 商店货单（follow-up 316）
 
 剧的 `2_世界观人设/props/shop_items.json` 存在时，资产总览与地图资产页抬头显示「🛒 商店货单」入口，路由 `/shop-items?drama=...&seller=...&item=...`。左栏列出售方（键、中文名、类型、位置、件数），右侧为该出售方物品格（缩略图、中英文名、价格、合成路线），点物品显示「哪些出售方卖它」并可跳转。后端 `GET /api/shop-items?drama=...` 只读该 JSON，路径限制在剧目录内；无文件返回空 `source`，坏 JSON 在 `error` 中说明。地图区域中属于出售方的资产附「🛒 货单」深链接。
+
+
+## Follow-up 388 — 独立发布后端
+
+发布代码、平台流程与任务账本唯一归属 `C:/workspace/media_publisher_service`，提供 HTTP API、MCP、CLI 和 Python SDK。管理 UI 新增 `/publisher`；同源 API 只转发到 PUBLISHER_URL，不 import 发布服务或读取其数据目录。视频和封面经 HTTP 上传。制作侧保留素材、章节、署名、AI 事实、QC 和交付适配；发布状态只认独立 SQLite 账本，旧 uploads.json 只读历史并可幂等导入。生成后端 media_generation_service 与发布后端分离。
+
+prepare 不调用平台；execute 才执行。默认私享、浏览器人工发布、未知结果不自动重提。同平台并发受原子锁约束；文件哈希与 QC 绑定。验收覆盖独立安装、HTTP 文件上传、幂等、认证、指纹漂移、执行状态、未知结果、历史导入与 UI 集成，平台调用均 mock。
+
+
+## 独立教学主题（follow-up 424）
+
+教学系列可通过无分季的 `课程表.md` 表格首列 `[主题标题](topic_slug.md)` 登记独立内容。左侧在系列下直接显示标题，打开同目录的 Markdown，不添加季、课次、前置关系或制作状态；对应入口称「主题列表」。仅接受存在且不是符号链接的同目录 Markdown，外链、跨目录及缺失目标不生成导航项。其他系列原有分季与知识点目录导航继续适用。当前使用者为 `edu_videos/data_history` 的 SCD1 与 SCD2。
+
+
+### 无编号教学主题与制作目录（follow-up 425）
+
+无分季主题表的同目录 Markdown 可与同名 `tNN_` 制作目录配对。左导航仅显示主题标题一次，展开现有故事板与真实材料；内部编号不出现在主题显示名。目录有成片预览时优先使用其预览地址，否则回到原主题文档。仅接受存在的本地非符号链接文件与目录，分季课程解析保持现有规则。
+
+
+### ?????follow-up 439?
+
+?????????????????3D ????????????????????????????`/api/tree/subtree` ???????????????????? `edu_videos/`?????????????????????????????????????????????????????????????????????????????????????????????
+
+
+## 471 · 剧内连续性卡片
+
+已启用游戏取材的剧在 `2_世界观人设/_internal/continuity.json` 提供分组卡片时，AI Video 左侧剧目树增加关卡分组、逐镜故事板和试剪入口。剧首页沿用 `/drama`，用 `deck` 和 `id` 定位。原游戏链接和带 `screen=1` 的试剪深链保留完整应用导航。镜头定位使用场号和镜号组合，离开试剪可从人物、场地、道具反查使用它的镜头。
+
+卡片只读，图片、原作对照、试音、对戏、规划图和镜头代理需位于本剧目录。分组里用唯一卡号定位，鸟瞰图使用比例坐标关联场地。切换试音时暂停上一条，不自动替换整集台词或提交审批。没有卡片的剧保留原有目录。
+
+## 472 · 故事板和有声预览共用剧页
+
+有连续性卡片的游戏取材剧使用 AI Video 原有的剧目树。进入剧名默认打开「故事板与预览」。左栏的关卡下保留这一个审片入口、游戏素材和卡片分组。剧本原稿、分镜编辑及其他制作模块归入默认折叠的「制作与文件」。未启用此功能的剧沿用原页面。
+
+- `/drama?drama=…&deck=board` 同时显示播放器、分场镜头列表与选中镜头的资料。用场号加镜号定位。点击缩略图从该镜播放，播放时列表跟随，保留字幕、音轨和逐镜意见。
+- `deck=game` 沿用同一左栏，按游戏场景、类别、适用时按人物、单件展开。右侧显示素材、回放与审阅功能。切到游戏时暂停试片，点回故事板保留位置。切换分支后只突出一个当前项。
+- 原故事板、对应版本的试剪和游戏素材链接在剧内解析，保留选中的镜头、素材或原片时码。其他集、其他版本和独立对白排练不改。此次调整不改采集登记、角色定稿和审批状态。
+
+## 473 · 恢复编号模块和剧内资产库
+
+本节取代 472 中有关左栏分组的安排。保留 0 至 7 一级模块，素材采集在调研下，故事板与有声试片合并在影视改编下。原剧集工作流、导入、审核和资料维护入口仍可用。未提供连续性清单的剧保持原导航。
+
+「1_资产库」在剧页提供缩略图和按名称、身份、台词检索的能力。分组字段 `kind` 支持人物、道具、场景背景和其他资产。人物卡的可选 `audition` 引用剧内 MP4，`lines` 按场和镜索引署名对白。播放一个声样或试镜时暂停其他声音。人物试镜、试剪配音和正式视频审批各自保留状态。游戏系统提示不计作演员台词。
+
+「4_Prompt编译与出片」保留现有视频编译，另按场镜读取故事板已有的首帧与插入画面提示词，支持复制和返回播放位置。这些画面提示词不能作为已编译视频包的凭证。
+
+## 474、475 · 试音比较与统一资产卡
+
+《仙剑奇侠传》的两位人物使用 `voiceTest` 展示同词试音，编号试听默认隐藏音色名。点击连听依次播放五个新版本，单点编号跳出连听。可单独播放相同台词的 Seedance 试镜原声，或者接上该场稳定的李逍遥回应。新版本只用于比较，标签页内的首选不改变角色定稿和试剪。
+
+已有剧内卡片用 `origins` 关联本剧原始目录，一个实物或场景的多个角度可指向同一张卡。每个目录只能归入一张卡。原始资产清单里暂时没有注释的条目也显示在所属分类。保留导入、单人和批量重提功能。旧资产总览、角色画廊和具体资产链接在已启用的剧里直接解析到统一资产库或对应卡片。其他剧与共享库不变。

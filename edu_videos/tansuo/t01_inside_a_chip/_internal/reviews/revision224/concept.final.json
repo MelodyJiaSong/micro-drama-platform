@@ -1,0 +1,92 @@
+{
+  "worker_id": "agent-26",
+  "reviewer": "kimi",
+  "runtime": "kimi",
+  "independent": true,
+  "perspective": "独立零背景普通观众，非作者；v8.0浅显版完整概念链复核",
+  "scope": "v8_0_bilingual_script_beats_plan_plain_language_and_concept_chain",
+  "input_sha256": "b318d7d12cc8e225b091419c648484dc385a15518ff6b634230e86129729f4e4",
+  "inputs": {
+    "script_zh": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "b318d7d12cc8e225b091419c648484dc385a15518ff6b634230e86129729f4e4"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "b6f341aca7e499e0c8b67c50e4571c979612938085f4eb34251166eb06596168"
+    },
+    "beats": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "392748d5081c4439b25de8165d114809ac4a00149b36376e5a618d1a7792d4bb"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "ca9057f50336ce15e7ebe0792515f27cc5517fad8bc31c4cd427717cf4ccebca"
+    }
+  },
+  "checks": {
+    "shots": 28,
+    "lines_per_language": 51,
+    "bilingual_line_ids_match": true,
+    "plan_line_references_match_scripts": true,
+    "removed_static_voltage_complex_contacts_route_and_six_nanometer_lines_absent": true,
+    "removed_branch_shots_absent": true
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "range": "l10-l29 / c02-c03",
+      "status": "pass",
+      "evidence": "开场后直接从许多小开关中挑一个并放大；用墙开关作对照，只保留两头和控制端。开是电好走，关是电难走，材料不动，前面的电变化能带动后面的开关。中英双稿均不再展开静电、电压和电子分布。",
+      "reason": "观众能在功能层面理解小开关控制什么、为什么不需要机械接点，以及它怎样自动影响下一个开关。此处不再回答微观物理机理，符合浅显版删减目标，不构成断链。"
+    },
+    {
+      "id": "F2",
+      "range": "l30-l37，重点l34→l36",
+      "status": "pass",
+      "evidence": "l30先定义好走为一、难走为零；l32说明几个状态一起能表示不同的数，颜色也可先换成数；l34用同一像素绿色180给出具体例子，l35明确不用背一排状态。l36随后指出表示颜色还不够，下一步要定做法让状态按要求改变，l37自然追问做法来源。",
+      "reason": "180是“一排状态共同表示一个数”的示例，不要求观众掌握二进制换算；从表示数到按规则改变数的转折清楚，l34→l36没有跳跃。"
+    },
+    {
+      "id": "F3",
+      "range": "l38-l46 / c05",
+      "status": "pass",
+      "evidence": "相同两个开关先后相接时两个都开才亮，改成并排路后开一个就亮；l42-l43明确开关没变、接法改变规则，l44把按下的选择与灯的结果连到计算，l45再用一加一降低核对难度。",
+      "reason": "“做法从哪里来”由实体接法对照回答，仍然解释了规则不是开关自己知道答案，且只保留必要串并联直觉。"
+    },
+    {
+      "id": "F4",
+      "range": "l47-l56，重点l52→l55",
+      "status": "pass",
+      "evidence": "l47规定2的灯、1的灯及相加读法；l48先核对0+0、1+0、0+1。l51确立两个都选1时2的灯才亮，l52确立两个选择不同时1的灯才亮。l55把两个都选1代入两条规则，得到1的灯灭、2的灯亮，所以结果为2；l56再核对其他三种选法。",
+      "reason": "l52已经提供推出l55所需的最小规则，两个选择相同意味着1的灯不亮，不需要恢复复杂接点才能理解。四种选择全部核对，结论来自一致规则和接法，不是只背1+1的灯态。浅显版选择不展开1的灯内部接法，抽象层级一致。"
+    },
+    {
+      "id": "F5",
+      "range": "l57-l62，重点l62照片闭环",
+      "status": "pass",
+      "evidence": "l57-l58把更多规则连接与更大的数、照片处理联系起来；l59-l60展示颜色数值逐道规则改变并伴随暗处变亮，同时限定真实夜景更复杂。l62由凯总结颜色先变成数、开关照规则改变数、新的数再变回照片。",
+      "reason": "闭环覆盖表示、处理和输出三步，直接回答开场夜景问题；省略路线和额外术语没有损害回扣。"
+    },
+    {
+      "id": "F6",
+      "range": "全片删减与双语一致性",
+      "status": "pass",
+      "evidence": "机检确认28镜、每版51句，双稿句号和plan引用完全一致；静电、电压分布、复杂接点、路线和六纳米支线对应句与镜均已移除。英文保留与中文相同的功能解释、180示例、两条灯规则和照片闭环。",
+      "reason": "删减没有留下悬空指代或缺失先修。剩余控制端、接法、数值等词语都立即对应眼前操作，整体足够浅显，同时仍解释开关与计算。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "passed",
+  "summary": "v8.0在功能层面足够浅平地解释了开关与计算。删减五条技术或支线内容后概念链仍完整；l34→l36由表示数自然转向按规则改变数，l52→l55可由两条灯规则推出结果，l62完整闭环照片。当前范围0 blocker，通过。",
+  "nonblocking_notes": [
+    "plan的action仍有电子、二进制、进位等制作侧术语；实际画面应继续执行浅显版口播与日常短标签，不把这些词扩成新的讲解或术语卡。",
+    "本轮接受对开关只做功能解释、不展开微观机理，也接受对1的灯只给规则、不展开复杂接法；这是浅显版的有意抽象，不是科学性或概念性豁免。"
+  ],
+  "limits": [
+    "本报告只审当前双稿、beats与plan的文字概念和镜头设计。",
+    "文字审不等于成片审、配音听审、口型审或动态画面验收；实际画面是否浅显、能否一遍看懂仍须后续独立冷看与用户听审。"
+  ]
+}

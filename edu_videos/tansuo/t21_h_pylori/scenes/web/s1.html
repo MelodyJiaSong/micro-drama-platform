@@ -1,0 +1,26 @@
+<style>
+#stage { background: #101820; overflow: hidden; font-family: MiSans, Inter, sans-serif; }
+.shot { position: absolute; inset: 0; opacity: 0; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,15,22,.72) 0%, rgba(8,15,22,.06) 36%, rgba(8,15,22,.08) 58%, rgba(8,15,22,.88) 100%); }
+.scale { position: absolute; right: 84px; top: 44px; max-width: 650px; color: #f4f0e8; font-size: 26px; line-height: 1.35; text-align: right; text-shadow: 0 2px 12px #000; }
+.headline { position: absolute; left: 88px; top: 68px; width: 1230px; margin: 0; opacity: 0; color: #fffaf0; font-size: 56px; line-height: 1.15; letter-spacing: -1px; text-shadow: 0 3px 18px #000; }
+.chips { position: absolute; left: 88px; right: 88px; bottom: 190px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.chip { opacity: 0; max-width: 1420px; padding: 18px 26px; border-radius: 18px; background: rgba(13,24,32,.90); border: 2px solid rgba(244,183,94,.78); color: #fff; font-size: 36px; line-height: 1.28; box-shadow: 0 8px 28px rgba(0,0,0,.32); }
+.truth { position: absolute; right: 84px; top: 112px; max-width: 520px; text-align: right; color: rgba(255,255,255,.82); font-size: 24px; line-height: 1.35; text-shadow: 0 2px 8px #000; }
+html[lang="en"] .headline { font-size: 52px; width: 1320px; }
+html[lang="en"] .chip { font-size: 34px; }
+</style>
+<section class="shot" id="V01"><img class="frame" src="img/keyframes/V01_v1.png"><div class="shade"></div><div class="scale" data-zh="1 m" data-en="1 m"></div><h1 class="headline" id="V01_headline_l01" data-zh="没症状，也会阳性？" data-en="Positive without symptoms?"></h1><div class="chips"><div class="chip" id="V01_beat_0" data-zh="无症状≠无感染" data-en="No symptoms ≠ no infection"></div><div class="chip" id="V01_beat_1" data-zh="呼气阳性：提示现症感染" data-en="Positive breath test → active infection"></div></div></section><section class="shot" id="V02"><img class="frame" src="img/keyframes/V02_v3.png"><div class="shade"></div><div class="scale" data-zh="1 m → 1 cm" data-en="1 m → 1 cm"></div><h1 class="headline" id="V02_headline_l03" data-zh="阳性≠胃炎或溃疡" data-en="Positive test ≠ gastritis or an ulcer"></h1><div class="chips"><div class="chip" id="V02_beat_0" data-zh="在哪里 / 做什么" data-en="Where it settles · what it does"></div></div></section>
+<div class="truth" data-zh="画面为示意" data-en="Illustrative"></div>
+<script>
+EDU.in("#V01_beat_0", EDU.t("l01", 0), {d: 0.25});
+EDU.out("#V01_beat_0", EDU.t("l02", 0), {d: 0.2});
+EDU.in("#V01_beat_1", EDU.t("l02", 0), {d: 0.25});
+EDU.in("#V01_headline_l01", 0, {d: 0.3});
+EDU.in("#V01", 0, {d: 0.3});
+EDU.out("#V01", EDU.t("l03", 0) - 0.25, {d: 0.2});
+EDU.in("#V02_beat_0", EDU.t("l04", 0), {d: 0.25});
+EDU.in("#V02_headline_l03", EDU.t("l03", 0), {d: 0.3});
+EDU.in("#V02", EDU.t("l03", 0), {d: 0.3});
+</script>

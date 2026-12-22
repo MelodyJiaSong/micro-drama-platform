@@ -1,0 +1,30 @@
+{
+  "worker_id": "kai_final_review",
+  "runtime": "codex",
+  "character": "凯",
+  "rewrite_first": true,
+  "source": "kai_blind.json",
+  "source_sha256": "9e33847a1dd40297706896555b3dcc11e972f1a01d054d240e67783f2390c018",
+  "limitations": ["盲稿没有场景、动作、视线提示；不从后句逆推已见画面。", "无角色卡，按已知同行探索关系处理，不另造人设。"],
+  "encoding_recovery": "先开口全文在读script之前的实际工具调用中已写出；首次PowerShell管道把中文损坏为问号。损坏文件已保留审计，本文件仅从该实际工具调用逐字恢复字符，未按原剧本改变先开口内容。",
+  "rows": [
+    {"id":"l01","heard_or_seen":"我还没有听见任何话；盲稿没有地点、动作、视线或出行交代。","intent":"我想先问林我们要去哪儿。","natural_zh":"我们这是要去哪儿？","natural_en":"Where are we going?","reason":"开场信息不足，只提出最基本的目的地问题，不先知道挑战者深渊。"},
+    {"id":"l03","heard_or_seen":"我听见林说我们要去海洋已知最深的挑战者深渊。","intent":"我想知道到底有多深。","natural_zh":"有多深啊？","natural_en":"How deep is it?","reason":"地点与最深已交代，追问量级自然，不复述专名。"},
+    {"id":"l05","heard_or_seen":"我听见大约十点九公里，下降时光会渐渐变暗；没有看到当下窗外。","intent":"我想知道什么时候就看不见阳光了。","natural_zh":"下到多深就看不见阳光了？","natural_en":"How far down before the sunlight disappears?","reason":"已知光会变暗，追问消失的深度；不冒认已经变暗。"},
+    {"id":"l07","heard_or_seen":"我听见两百米以下阳光很弱，往下还会更暗；盲稿没有鱼的视觉提示。","intent":"我想问这种暗处还有没有鱼。","natural_zh":"这么暗的地方也有鱼吗？","natural_en":"Are there fish down where it gets that dark?","reason":"无法凭空问一条未被我看见的发光鱼，只能从已知暗处接问。"},
+    {"id":"l09","heard_or_seen":"我听见灯笼鱼腹部会发光，能让下方的天敌更难发现它。","intent":"我想弄明白发光为何反而能隐藏它。","natural_zh":"它亮着，下面的鱼怎么反而看不见它？","natural_en":"How does lighting up make it harder to see from below?","reason":"这与日常直觉相反，追问原因是真实疑惑；不装作不知道刚说的腹部位置。"},
+    {"id":"l11","heard_or_seen":"我听见已经到一千米以下，没有太阳光，颗粒是艇灯照亮的。","intent":"我想到下降这么深后水压是否会影响我们，想请林说明。","natural_zh":"下这么深，外面的水压得有多大？","natural_en":"How much pressure is there outside this far down?","reason":"深度引起合理的安全疑问；不先报一千多倍。"},
+    {"id":"l14","heard_or_seen":"我听见艇壳承受外面水压，最深有一千多倍；看见的演示由林口述为泡沫杯因气泡受压而缩小。","intent":"我想确认舱里仍然是正常气压。","natural_zh":"那我们舱里的气压还跟海面差不多吧？","natural_en":"But the pressure in here is still about the same as at the surface, right?","reason":"在听到壳承压之后作合理推断，确认不等于预知尚未说明的结构细节。"},
+    {"id":"l16","heard_or_seen":"我听见舱壳承受内外压差，舱内接近海面气压；此前也听到过灯光中的颗粒。","intent":"我想回到先前看到但尚未解释的颗粒。","natural_zh":"刚才那些颗粒是什么？","natural_en":"What were those particles we saw earlier?","reason":"盲稿没有当下新画面，用刚才明确指回l10已介绍的颗粒。"},
+    {"id":"l19","heard_or_seen":"我听见林介绍重建画面：在海沟另一处八千米附近拍到过狮子鱼。","intent":"我想知道我们要去的更深处是否也有鱼。","natural_zh":"最底下也有鱼吗？","natural_en":"Are there fish right at the bottom too?","reason":"对照八千米与已知十点九公里，问题成立；不先否定最深处鱼类记录。"},
+    {"id":"l21","heard_or_seen":"我听见最深处还没有确认鱼类记录，但有别的动物；到后可以找。","intent":"我想知道还要下降多久。","natural_zh":"我们还要多久才到底？","natural_en":"How much longer till we reach the bottom?","reason":"从未来到了再找接问进程，不提前认出海床。"},
+    {"id":"l24","heard_or_seen":"我听见灯照到海床，林停艇避免搅泥沙，并宣布到达大约十点九公里深处。","intent":"我想就停在这里开始找动物。","natural_zh":"就停这儿找吗？","natural_en":"Do we look for animals from here?","reason":"刚到目的地，问搜索怎么开始；不凭空报告窗外景象。"},
+    {"id":"l25","heard_or_seen":"我刚说完开始找的问题；盲稿在两句凯之间没有动作或新话。","intent":"我想请林先保持位置，给我时间观察。","natural_zh":"先别动，我再找找。","natural_en":"Hold still a second. Let me look.","reason":"没有新视觉线索，不能编造有东西动；此句只是继续搜索。"},
+    {"id":"l28","heard_or_seen":"我听见林说他也看见了并放大画面，接着认出端足类，说明相近深度采到过几厘米个体。","intent":"我想知道这么小的动物怎样在高压下活着。","natural_zh":"这么大的水压，它怎么还能活着？","natural_en":"How can it live under all that pressure?","reason":"压力演示仍在记忆里，问存活机制合理；不把杯子变化当动物已发生的事实。"},
+    {"id":"l30","heard_or_seen":"我听见泡沫杯因气泡受压而缩小，动物已适应高压，不能照杯子推断身体反应。","intent":"我想知道这个动物在没有阳光的底部吃什么。","natural_zh":"那它在这儿吃什么？","natural_en":"What does it eat down here?","reason":"承接眼前端足类，把尚未解决的生活问题交给林。"},
+    {"id":"l32","heard_or_seen":"我听见海雪能带食物但会中途被吃掉或分解，坡面也能送来有机碎屑。","intent":"我想问这条沟为什么能这么深。","natural_zh":"这儿怎么会这么深？","natural_en":"How did it get this deep?","reason":"食物问题已回答，我把注意力转回我们所在的深沟，不自报板块知识。"},
+    {"id":"l34","heard_or_seen":"我听见太平洋板块弯下去，移到另一块下方，形成海沟。","intent":"我准备离开，想问返回办法。","natural_zh":"我们怎么上去？","natural_en":"How do we get back up?","reason":"地点成因已经回答，直接问返航，不凭空先给推进器方案。"},
+    {"id":"l36","heard_or_seen":"我听见不必全程开推进器，放掉配重，浮力就能使艇上浮。","intent":"我接受这个办法，想开始返航。","natural_zh":"那就回去吧。","natural_en":"Okay. Let’s head back up.","reason":"回应操作决定即可，不把林的浮力解释再总结一次。"},
+    {"id":"l37","heard_or_seen":"我已请林开始返航；盲稿没有浮升完成或抵达海面提示。","intent":"我想知道返程还要多久。","natural_zh":"要多久能到海面？","natural_en":"How long will it take to reach the surface?","reason":"最后一拍仍只能按已知返航状态问；不能先说回到阳光中。"}
+  ]
+}

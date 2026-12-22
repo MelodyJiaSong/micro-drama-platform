@@ -40,7 +40,7 @@
     {
       "id": "sound",
       "title": "声音与音乐",
-      "description": "音频生成默认 Suno API/MCP/UI；对白、环境声与音效、音乐、混音，完整后期流程待设计。",
+      "description": "音频统一经 media_generation_service；对白、环境声与音效、音乐、混音，完整后期流程待设计。",
       "number": "1.5",
       "category": "ai-video"
     },
@@ -464,6 +464,18 @@
       "view": "code"
     },
     {
+      "path": "tools/qc_review_run.py",
+      "title": "审查单独立 Kimi 执行与接续",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/tests/test_qc_review_run.py",
+      "title": "独立审查单执行边界回归测试",
+      "group": "tools",
+      "view": "code"
+    },
+    {
       "path": "projects/ai_video_management/libs/common/production_key.py",
       "group": "app",
       "view": "code"
@@ -504,27 +516,7 @@
       "view": "code"
     },
     {
-      "path": ".agents/skills/agent-team/playbooks/interview.md",
-      "group": "agents",
-      "view": "document"
-    },
-    {
-      "path": ".agents/skills/agent-team/playbooks/research.md",
-      "group": "agents",
-      "view": "document"
-    },
-    {
-      "path": ".agents/skills/agent-team/playbooks/validation.md",
-      "group": "agents",
-      "view": "document"
-    },
-    {
       "path": ".agents/references/validation/general.md",
-      "group": "agents",
-      "view": "document"
-    },
-    {
-      "path": ".agents/skills/agent-team/SKILL.md",
       "group": "agents",
       "view": "document"
     },
@@ -543,6 +535,18 @@
       "path": "tools/workflow_catalog.py",
       "title": "工作流目录编号整理",
       "group": "agents",
+      "view": "code"
+    },
+    {
+      "path": "tools/agent_memory.py",
+      "title": "跨会话经验读回入口",
+      "group": "agents",
+      "view": "code"
+    },
+    {
+      "path": "tools/internal_archive.py",
+      "title": "内部资料归档入口",
+      "group": "tools",
       "view": "code"
     },
     {
@@ -820,7 +824,7 @@
     },
     {
       "path": ".agents/skills/ai-videos-pipeline/modules/sound.md",
-      "title": "声音与音乐：Suno 默认生成",
+      "title": "声音与音乐：统一媒体服务生成",
       "group": "sound"
     },
     {
@@ -946,16 +950,6 @@
     },
     {
       "path": "tools/skill_pack.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "tools/voice_design.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "tools/local_sfx.py",
       "group": "tools",
       "view": "code"
     },
@@ -1087,128 +1081,8 @@
       "view": "code"
     },
     {
-      "path": "tools/local_voice.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "tools/local_voice_clone.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/README.md",
-      "title": "Suno 浏览器服务：运行与接入",
-      "group": "tools"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/api/main.py",
-      "title": "Suno 服务启动与平滑停止",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/api/routes/job__route.py",
-      "title": "Suno 任务接口",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/login/main.py",
-      "title": "Suno 专用浏览器登录",
-      "group": "tools",
-      "view": "code"
-    },
-    {
       "path": "tools/tests/test_service_request.py",
       "title": "收费服务请求日志验证",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "tools/tests/test_suno_request_audit.py",
-      "title": "Suno 独立归属与 WebSocket 脱敏验证",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": ".agents/skills/suno-music/SKILL.md",
-      "title": "Suno 音乐：Kimi 调用",
-      "group": "production"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/cli/main.py",
-      "title": "Suno JSON 命令行",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/mcp/main.py",
-      "title": "Suno stdio MCP 工具",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/install-agents.ps1",
-      "title": "Suno 双代理 MCP 注册",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/examples/instrumental.json",
-      "title": "Suno 器乐请求示例",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/examples/song.json",
-      "title": "Suno 歌曲请求示例",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/examples/sound-loop.json",
-      "title": "Suno 环境循环请求示例",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/api/app_factory.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/ui/package.json",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/ui/tsconfig.json",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/ui/vite.config.ts",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/apps/ui/index.html",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/setup.ps1",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/start.ps1",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "projects/suno_browser_service/stop.ps1",
       "group": "tools",
       "view": "code"
     },
@@ -1218,17 +1092,18 @@
       "group": "production"
     },
     {
+      "path": "tools/media_audio.py",
+      "title": "统一媒体服务音频客户端",
+      "group": "tools",
+      "view": "code"
+    },
+    {
       "path": "tools/edu_video.py",
       "group": "tools",
       "view": "code"
     },
     {
       "path": "tools/edu_manim.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "path": "tools/edu_voxcpm.py",
       "group": "tools",
       "view": "code"
     },
@@ -1416,6 +1291,295 @@
       "title": "Codex 用户指令",
       "scope": "user",
       "group": "agents"
+    },
+    {
+      "path": "tools/character_dialogue.py",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/tests/test_character_dialogue.py",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "edu_videos/_shared/review/roles.json",
+      "title": "教学视频 · 专家审稿角色",
+      "group": "production"
+    },
+    {
+      "path": ".agents/references/project/jimeng_api.md",
+      "title": "即梦七种创作模式 API 存档",
+      "group": "production"
+    },
+    {
+      "path": "tools/jimeng.py",
+      "title": "即梦统一命令行",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/jimeng_session.py",
+      "title": "即梦自动登录与会话检查",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/jimeng_session_store.py",
+      "title": "即梦当前用户加密会话存储",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/jimeng_api.py",
+      "title": "即梦 Python 调用入口",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/jimeng_request.py",
+      "title": "即梦请求构造与参数校验",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/creation.py",
+      "title": "统一创作接口与作品恢复",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/media_client.py",
+      "title": "独立媒体生成服务 HTTP 客户端",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/publisher_client.py",
+      "title": "Publisher HTTP client",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": ".agents/references/project/production_checklist_template.md",
+      "title": "production_checklist_template.md",
+      "group": "production",
+      "view": "document"
+    },
+    {
+      "path": ".agents/references/project/production_checklist_template.json",
+      "title": "production_checklist_template.json",
+      "group": "production",
+      "view": "document"
+    },
+    {
+      "path": "tools/production_checklist.py",
+      "title": "production_checklist.py",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/edu_native_review.py",
+      "title": "教学原生试片与修补检查",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/edu_native_video.py",
+      "title": "教学原生视频出片",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/edu_native_assemble.py",
+      "title": "教学原生视频合成",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/edu_audio_repair.py",
+      "title": "教学声音修补",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "tools/tests/test_media_audio.py",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/ToolsPage.tsx",
+      "title": "?????????",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/lib/toolWorkbench.ts",
+      "title": "????????????",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/SKILL.md",
+      "title": "热点追踪：三个独立模块与交接",
+      "group": "production"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/references/storage-navigation.md",
+      "title": "热点追踪：日期归档与左侧导航",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/SKILL.md"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/hotspot_tracking.json",
+      "title": "热点相迎：期与日期映射",
+      "group": "production"
+    },
+    {
+      "path": "projects/ai_video_management/libs/common/hotspot_tracking.py",
+      "title": "热点追踪：导航模块定义",
+      "group": "app",
+      "view": "constants"
+    },
+    {
+      "path": "projects/ai_video_management/libs/infrastructure/readers/hotspot_tree__reader.py",
+      "title": "热点追踪：日期与模块文件树读取",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/libs/common/game_capture.py",
+      "title": "游戏素材库的场景、批次与媒体格式",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/libs/domain/entities/game_capture__entity.py",
+      "title": "游戏素材的逐人朝向、版本与审阅规则",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/libs/infrastructure/readers/capture_media__reader.py",
+      "title": "游戏实录文件的校验与指纹",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/lib/gameCapture.ts",
+      "title": "逐场采集交接单与补采意见",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/libs/infrastructure/readers/game_capture__reader.py",
+      "title": "实机批次与动作关键帧的来源校验",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/gameCapture/CaptureNavigation.tsx",
+      "title": "关卡、地点与逐场取材导航",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/gameCapture/CastingGallery.tsx",
+      "title": "逐场人物试镜、双图对照与选择",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/gameCapture/CaptureMedia.tsx",
+      "title": "实机动作、原片时码与试片对照",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/lib/episodePreview.ts",
+      "title": "剧集预览与逐镜时码格式",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/StoryboardPlayer.tsx",
+      "title": "静帧试片的音轨、画面和字幕同步",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": "projects/ai_video_management/apps/ui/src/components/StoryboardFeedback.tsx",
+      "title": "试片逐帧意见与本地导出",
+      "group": "app",
+      "view": "code"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/references/research-metrics.md",
+      "title": "模块 1 · 可观测性与选题指标",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/modules/01-research.md"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/modules/01-research.md",
+      "title": "模块 1 · Research：最近三天热点扫描",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/modules/02-topic.md",
+      "title": "模块 2 · Topic：选题、深研与素材下载",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/modules/03-production.md",
+      "title": "模块 3 · Production：9:16 短热点",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/references/cold-audience-review.md",
+      "title": "模块 2 · 冷眼观众审查与卖点表达",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/modules/02-topic.md"
+    },
+    {
+      "path": "tools/hotspot_layout.py",
+      "title": "热点追踪：读者目录边界与迁移原件核对",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": ".agents/skills/hotspot-tracking/references/production-audience-reviews.md",
+      "title": "热点追踪：三审机制（概念表达、口语表达、视觉吸引力）",
+      "group": "production",
+      "parent": ".agents/skills/hotspot-tracking/modules/03-production.md"
+    },
+    {
+      "path": "tools/hotspot_review_gate.py",
+      "title": "热点追踪：三审机制独立身份与当前版本闸门",
+      "group": "tools",
+      "view": "code"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/README.md",
+      "title": "热点相迎：系列定位、研究与叙事标准",
+      "group": "production"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/_shared/dossier_template.md",
+      "title": "热点相迎：单 topic 研究档案模板",
+      "group": "production"
+    },
+    {
+      "path": ".agents/references/project/subtitle_style.json",
+      "group": "delivery",
+      "view": "code"
+    },
+    {
+      "path": "tools/subtitle_style.py",
+      "group": "tools",
+      "view": "code"
     }
   ],
   "discover": [
@@ -1438,30 +1602,6 @@
     {
       "glob": ".agents/references/validation/*.md",
       "group": "agents"
-    },
-    {
-      "glob": ".agents/skills/agent-team/**/*.md",
-      "group": "agents"
-    },
-    {
-      "glob": "projects/suno_browser_service/libs/**/*.py",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "glob": "projects/suno_browser_service/apps/ui/src/*.ts",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "glob": "projects/suno_browser_service/apps/ui/src/*.tsx",
-      "group": "tools",
-      "view": "code"
-    },
-    {
-      "glob": "projects/suno_browser_service/apps/ui/src/*.css",
-      "group": "tools",
-      "view": "code"
     },
     {
       "glob": ".agents/agents/*.md",
@@ -1573,6 +1713,7 @@
     "repo:.agents/skills/ai-videos-pipeline/modules/sound.md": "1.5.1",
     "repo:.agents/skills/ai-videos-pipeline/modules/delivery.md": "1.6.1",
     "repo:.agents/skills/youtube-channel/SKILL.md": "1.6.2",
+    "repo:.agents/references/project/subtitle_style.json": "1.6.3",
     "repo:.agents/skills/ai-videos-char-assets/SKILL.md": "1.7.1",
     "repo:.agents/references/project/paid_services.md": "1.7.2",
     "repo:.agents/skills/ai-videos-pipeline/resources/research.md": "1.7.3",
@@ -1589,68 +1730,82 @@
     "repo:ai_videos/_shared/xianxia/systems.md": "1.7.8.6",
     "repo:ai_videos/_shared/xianxia/visual_guide.md": "1.7.8.7",
     "repo:ai_videos/_shared/xianxia/STATUS.md": "1.7.8.8",
-    "repo:.agents/skills/suno-music/SKILL.md": "1.7.9",
-    "repo:.agents/skills/ai-videos-self-check/SKILL.md": "1.7.10",
-    "repo:edu_videos/README.md": "1.7.11",
-    "repo:edu_videos/ai_terms/README.md": "1.7.12",
-    "repo:edu_videos/linear_algebra/README.md": "1.7.13",
-    "repo:ai_videos/_shared/xihuan/README.md": "1.7.14",
-    "repo:ai_videos/_shared/xihuan/STATUS.md": "1.7.14.1",
-    "repo:ai_videos/_shared/xihuan/appendix.md": "1.7.14.2",
-    "repo:ai_videos/_shared/xihuan/research/report.md": "1.7.14.3",
-    "repo:ai_videos/_shared/xihuan/systems.md": "1.7.14.4",
-    "repo:ai_videos/_shared/xihuan/visual_guide.md": "1.7.14.5",
-    "repo:edu_videos/quant_mft/README.md": "1.7.15",
-    "repo:edu_videos/_shared/research/explainer_benchmark.md": "1.7.16",
-    "repo:ai_videos/xihuan/framework/README.md": "1.7.17",
-    "repo:edu_videos/_shared/design/design_system.md": "1.7.18",
-    "repo:edu_videos/_shared/review/line_review.json": "1.7.19",
-    "repo:ai_videos/_shared/xianxia/qc/deep_review.md": "1.7.20",
-    "repo:ai_videos/_shared/xihuan/adoption_template.json": "1.7.21",
-    "repo:ai_videos/_shared/xihuan/research/works/w01_dnd_pathfinder.md": "1.7.22",
-    "repo:ai_videos/_shared/xihuan/research/works/w02_warcraft.md": "1.7.23",
-    "repo:ai_videos/_shared/xihuan/research/works/w03_dota_diablo_lol.md": "1.7.24",
-    "repo:ai_videos/_shared/xihuan/research/works/w04_tes_witcher_dragonage.md": "1.7.25",
-    "repo:ai_videos/_shared/xihuan/research/works/w05_tolkien_asoiaf_wot.md": "1.7.26",
-    "repo:ai_videos/_shared/xihuan/research/works/w06_warhammer_souls_mtg.md": "1.7.27",
-    "repo:ai_videos/_shared/xihuan/research/works/w07_european_traditions.md": "1.7.28",
-    "repo:ai_videos/_shared/xihuan/research/works/w08_progression_fantasy.md": "1.7.29",
-    "repo:ai_videos/_shared/xihuan/research/works/w09_asian_west_fantasy.md": "1.7.30",
-    "repo:ai_videos/_shared/xihuan/research/works/w10_verification.md": "1.7.31",
-    "repo:edu_videos/ai_terms/课程表.md": "1.7.32",
-    "repo:edu_videos/tansuo/README.md": "1.7.33",
-    "repo:ai_videos/_shared/xianxia/qc/deep_review.json": "1.7.34",
-    "repo:ai_videos/_shared/xianxia/qc/repair_queue.md": "1.7.35",
+    "repo:.agents/skills/ai-videos-self-check/SKILL.md": "1.7.9",
+    "repo:edu_videos/README.md": "1.7.10",
+    "repo:edu_videos/ai_terms/README.md": "1.7.11",
+    "repo:edu_videos/linear_algebra/README.md": "1.7.12",
+    "repo:ai_videos/_shared/xihuan/README.md": "1.7.13",
+    "repo:ai_videos/_shared/xihuan/STATUS.md": "1.7.13.1",
+    "repo:ai_videos/_shared/xihuan/appendix.md": "1.7.13.2",
+    "repo:ai_videos/_shared/xihuan/research/report.md": "1.7.13.3",
+    "repo:ai_videos/_shared/xihuan/systems.md": "1.7.13.4",
+    "repo:ai_videos/_shared/xihuan/visual_guide.md": "1.7.13.5",
+    "repo:edu_videos/quant_mft/README.md": "1.7.14",
+    "repo:edu_videos/_shared/research/explainer_benchmark.md": "1.7.15",
+    "repo:ai_videos/xihuan/framework/README.md": "1.7.16",
+    "repo:edu_videos/_shared/design/design_system.md": "1.7.17",
+    "repo:edu_videos/_shared/review/line_review.json": "1.7.18",
+    "repo:ai_videos/_shared/xianxia/qc/deep_review.md": "1.7.19",
+    "repo:ai_videos/_shared/xihuan/adoption_template.json": "1.7.20",
+    "repo:ai_videos/_shared/xihuan/research/works/w01_dnd_pathfinder.md": "1.7.21",
+    "repo:ai_videos/_shared/xihuan/research/works/w02_warcraft.md": "1.7.22",
+    "repo:ai_videos/_shared/xihuan/research/works/w03_dota_diablo_lol.md": "1.7.23",
+    "repo:ai_videos/_shared/xihuan/research/works/w04_tes_witcher_dragonage.md": "1.7.24",
+    "repo:ai_videos/_shared/xihuan/research/works/w05_tolkien_asoiaf_wot.md": "1.7.25",
+    "repo:ai_videos/_shared/xihuan/research/works/w06_warhammer_souls_mtg.md": "1.7.26",
+    "repo:ai_videos/_shared/xihuan/research/works/w07_european_traditions.md": "1.7.27",
+    "repo:ai_videos/_shared/xihuan/research/works/w08_progression_fantasy.md": "1.7.28",
+    "repo:ai_videos/_shared/xihuan/research/works/w09_asian_west_fantasy.md": "1.7.29",
+    "repo:ai_videos/_shared/xihuan/research/works/w10_verification.md": "1.7.30",
+    "repo:edu_videos/ai_terms/课程表.md": "1.7.31",
+    "repo:edu_videos/tansuo/README.md": "1.7.32",
+    "repo:ai_videos/_shared/xianxia/qc/deep_review.json": "1.7.33",
+    "repo:ai_videos/_shared/xianxia/qc/repair_queue.md": "1.7.34",
+    "repo:edu_videos/_shared/review/roles.json": "1.7.35",
+    "repo:.agents/references/project/jimeng_api.md": "1.7.36",
+    "repo:.agents/references/project/media_generation_service.md": "1.7.37",
+    "repo:.agents/references/project/production_checklist_template.json": "1.7.38",
+    "repo:.agents/references/project/production_checklist_template.md": "1.7.39",
+    "repo:.agents/references/project/preview_standard.md": "1.7.40",
+    "repo:.agents/skills/hotspot-tracking/SKILL.md": "1.7.41",
+    "repo:.agents/skills/hotspot-tracking/modules/01-research.md": "1.7.41.1",
+    "repo:.agents/skills/hotspot-tracking/references/research-metrics.md": "1.7.41.1.1",
+    "repo:.agents/skills/hotspot-tracking/modules/02-topic.md": "1.7.41.2",
+    "repo:.agents/skills/hotspot-tracking/references/cold-audience-review.md": "1.7.41.2.1",
+    "repo:.agents/skills/hotspot-tracking/modules/03-production.md": "1.7.41.3",
+    "repo:.agents/skills/hotspot-tracking/references/production-audience-reviews.md": "1.7.41.3.1",
+    "repo:.agents/skills/hotspot-tracking/references/storage-navigation.md": "1.7.41.4",
+    "repo:edu_videos/redian_xiangying/README.md": "1.7.42",
+    "repo:edu_videos/redian_xiangying/_shared/dossier_template.md": "1.7.43",
+    "repo:edu_videos/redian_xiangying/hotspot_tracking.json": "1.7.44",
     "repo:AGENTS.md": "2.1.1",
     "repo:CONVENTIONS.md": "2.1.2",
     "repo:.agents/references/project/general.md": "2.1.3",
     "repo:.agents/references/project/development.md": "2.1.4",
     "repo:.agents/references/validation/development.md": "2.1.5",
     "repo:.agents/references/project/workflow_catalog.json": "2.1.6",
-    "repo:.agents/skills/agent-team/SKILL.md": "2.1.7",
-    "repo:.agents/skills/ai-videos-pipeline/SKILL.md": "2.1.8",
-    "repo:.agents/references/project/ai_video_workflow.md": "2.1.9",
-    "repo:tools/workflow_catalog.py": "2.1.10",
-    "repo:.agents/references/validation/general.md": "2.1.11",
-    "repo:.agents/skills/agent-team/playbooks/interview.md": "2.1.12",
-    "repo:.agents/skills/agent-team/playbooks/research.md": "2.1.13",
-    "repo:.agents/skills/agent-team/playbooks/validation.md": "2.1.14",
-    "repo:.agents/references/interview/general.md": "2.1.15",
-    "repo:.agents/references/research/general.md": "2.1.16",
-    "repo:.agents/agents/qc-reviewer.md": "2.1.17",
-    "repo:.kimi-code/mcp.json": "2.1.18",
-    "repo:.kimi-code/plugin/hooks/repo_hook.py": "2.1.19",
-    "repo:.kimi-code/plugin/kimi.plugin.json": "2.1.20",
-    "user:.kimi-code/AGENTS.md": "2.1.21",
-    "user:.kimi-code/config.toml": "2.1.22",
-    "user:.kimi-code/mcp.json": "2.1.23",
-    "user:.kimi-code/tui.toml": "2.1.24",
-    "repo:tools/check_agent_skills.py": "2.1.25",
-    "repo:.agents/mcp.json": "2.1.26",
-    "repo:.codex/config.toml": "2.1.27",
-    "repo:tools/sync_agent_config.py": "2.1.28",
-    "user:.codex/AGENTS.md": "2.1.29",
-    "user:.codex/config.toml": "2.1.30",
+    "repo:.agents/skills/ai-videos-pipeline/SKILL.md": "2.1.7",
+    "repo:.agents/references/project/ai_video_workflow.md": "2.1.8",
+    "repo:tools/workflow_catalog.py": "2.1.9",
+    "repo:.agents/references/validation/general.md": "2.1.10",
+    "repo:.agents/references/interview/general.md": "2.1.11",
+    "repo:.agents/references/research/general.md": "2.1.12",
+    "repo:.agents/agents/qc-reviewer.md": "2.1.13",
+    "repo:.kimi-code/mcp.json": "2.1.14",
+    "repo:.kimi-code/plugin/hooks/repo_hook.py": "2.1.15",
+    "repo:.kimi-code/plugin/kimi.plugin.json": "2.1.16",
+    "user:.kimi-code/AGENTS.md": "2.1.17",
+    "user:.kimi-code/config.toml": "2.1.18",
+    "user:.kimi-code/mcp.json": "2.1.19",
+    "user:.kimi-code/tui.toml": "2.1.20",
+    "repo:tools/check_agent_skills.py": "2.1.21",
+    "repo:.agents/mcp.json": "2.1.22",
+    "repo:.codex/config.toml": "2.1.23",
+    "repo:tools/sync_agent_config.py": "2.1.24",
+    "user:.codex/AGENTS.md": "2.1.25",
+    "user:.codex/config.toml": "2.1.26",
+    "repo:.agents/agents/review-run-reviewer.md": "2.1.27",
+    "repo:tools/agent_memory.py": "2.1.28",
     "repo:projects/ai_video_management/libs/common/production_key.py": "2.2.1",
     "repo:projects/ai_video_management/libs/domain/entities/episode_workflow__entity.py": "2.2.2",
     "repo:projects/ai_video_management/libs/common/episode_workflow.py": "2.2.3",
@@ -1665,6 +1820,21 @@
     "repo:projects/ai_video_management/libs/infrastructure/readers/shot_renders__reader.py": "2.2.12",
     "repo:projects/ai_video_management/README.md": "2.2.13",
     "repo:projects/ai_video_management/libs/infrastructure/readers/tree__reader.py": "2.2.14",
+    "repo:projects/ai_video_management/apps/ui/src/components/ToolsPage.tsx": "2.2.15",
+    "repo:projects/ai_video_management/apps/ui/src/lib/toolWorkbench.ts": "2.2.16",
+    "repo:projects/ai_video_management/libs/common/hotspot_tracking.py": "2.2.17",
+    "repo:projects/ai_video_management/libs/infrastructure/readers/hotspot_tree__reader.py": "2.2.18",
+    "repo:projects/ai_video_management/apps/ui/src/lib/gameCapture.ts": "2.2.19",
+    "repo:projects/ai_video_management/libs/common/game_capture.py": "2.2.20",
+    "repo:projects/ai_video_management/libs/domain/entities/game_capture__entity.py": "2.2.21",
+    "repo:projects/ai_video_management/libs/infrastructure/readers/capture_media__reader.py": "2.2.22",
+    "repo:projects/ai_video_management/apps/ui/src/components/StoryboardFeedback.tsx": "2.2.23",
+    "repo:projects/ai_video_management/apps/ui/src/components/StoryboardPlayer.tsx": "2.2.24",
+    "repo:projects/ai_video_management/apps/ui/src/components/gameCapture/CaptureMedia.tsx": "2.2.25",
+    "repo:projects/ai_video_management/apps/ui/src/components/gameCapture/CaptureNavigation.tsx": "2.2.26",
+    "repo:projects/ai_video_management/apps/ui/src/lib/episodePreview.ts": "2.2.27",
+    "repo:projects/ai_video_management/libs/infrastructure/readers/game_capture__reader.py": "2.2.28",
+    "repo:projects/ai_video_management/apps/ui/src/components/gameCapture/CastingGallery.tsx": "2.2.29",
     "repo:tools/previz/review.py": "2.3.1",
     "repo:tools/shot_overhead.py": "2.3.2",
     "repo:tools/gen_turntable_videos.py": "2.3.3",
@@ -1710,100 +1880,59 @@
     "repo:tools/episode_post.py": "2.3.43",
     "repo:projects/ai_video_management/libs/common/asset_group.py": "2.3.44",
     "repo:tools/skill_pack.py": "2.3.45",
-    "repo:tools/voice_design.py": "2.3.46",
-    "repo:tools/local_sfx.py": "2.3.47",
-    "repo:ai_videos/_shared/xianxia/maintenance.py": "2.3.48",
-    "repo:tools/local_voice.py": "2.3.49",
-    "repo:tools/local_voice_clone.py": "2.3.50",
-    "repo:projects/suno_browser_service/README.md": "2.3.51",
-    "repo:projects/suno_browser_service/apps/api/main.py": "2.3.52",
-    "repo:projects/suno_browser_service/apps/api/routes/job__route.py": "2.3.53",
-    "repo:projects/suno_browser_service/apps/login/main.py": "2.3.54",
-    "repo:projects/suno_browser_service/libs/application/commands/job__command.py": "2.3.55",
-    "repo:projects/suno_browser_service/libs/application/commands/runtime__command.py": "2.3.56",
-    "repo:projects/suno_browser_service/libs/application/commands/session__command.py": "2.3.57",
-    "repo:projects/suno_browser_service/libs/application/dtos/job__dto.py": "2.3.58",
-    "repo:projects/suno_browser_service/libs/application/mappers/job__mapper.py": "2.3.59",
-    "repo:projects/suno_browser_service/libs/application/queries/auth__query.py": "2.3.60",
-    "repo:projects/suno_browser_service/libs/application/queries/job__query.py": "2.3.61",
-    "repo:projects/suno_browser_service/libs/common/errors.py": "2.3.62",
-    "repo:projects/suno_browser_service/libs/common/settings.py": "2.3.63",
-    "repo:projects/suno_browser_service/libs/domain/entities/job__entity.py": "2.3.64",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/audit__client.py": "2.3.65",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/browser__client.py": "2.3.66",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/database__client.py": "2.3.67",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/lock__client.py": "2.3.68",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/suno__client.py": "2.3.69",
-    "repo:projects/suno_browser_service/libs/infrastructure/daos/job__dao.py": "2.3.70",
-    "repo:projects/suno_browser_service/libs/infrastructure/readers/job__reader.py": "2.3.71",
-    "repo:projects/suno_browser_service/libs/infrastructure/readers/runtime__reader.py": "2.3.72",
-    "repo:projects/suno_browser_service/libs/infrastructure/readers/token__reader.py": "2.3.73",
-    "repo:projects/suno_browser_service/libs/infrastructure/writers/audio__writer.py": "2.3.74",
-    "repo:projects/suno_browser_service/libs/infrastructure/writers/job__writer.py": "2.3.75",
-    "repo:projects/suno_browser_service/libs/infrastructure/writers/private_directory__writer.py": "2.3.76",
-    "repo:projects/suno_browser_service/libs/infrastructure/writers/runtime__writer.py": "2.3.77",
-    "repo:tools/tests/test_service_request.py": "2.3.78",
-    "repo:tools/tests/test_suno_request_audit.py": "2.3.79",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/manual_browser__client.py": "2.3.80",
-    "repo:projects/suno_browser_service/libs/application/commands/agent__command.py": "2.3.81",
-    "repo:projects/suno_browser_service/libs/application/commands/asset__command.py": "2.3.82",
-    "repo:projects/suno_browser_service/libs/application/queries/agent__query.py": "2.3.83",
-    "repo:projects/suno_browser_service/libs/application/queries/capability__query.py": "2.3.84",
-    "repo:projects/suno_browser_service/libs/common/generation.py": "2.3.85",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/asset__client.py": "2.3.86",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/form__client.py": "2.3.87",
-    "repo:projects/suno_browser_service/libs/infrastructure/clients/service__client.py": "2.3.88",
-    "repo:projects/suno_browser_service/apps/cli/main.py": "2.3.89",
-    "repo:projects/suno_browser_service/apps/mcp/main.py": "2.3.90",
-    "repo:projects/suno_browser_service/examples/instrumental.json": "2.3.91",
-    "repo:projects/suno_browser_service/examples/song.json": "2.3.92",
-    "repo:projects/suno_browser_service/examples/sound-loop.json": "2.3.93",
-    "repo:projects/suno_browser_service/install-agents.ps1": "2.3.94",
-    "repo:projects/suno_browser_service/apps/api/app_factory.py": "2.3.95",
-    "repo:projects/suno_browser_service/apps/ui/index.html": "2.3.96",
-    "repo:projects/suno_browser_service/apps/ui/package.json": "2.3.97",
-    "repo:projects/suno_browser_service/apps/ui/src/App.tsx": "2.3.98",
-    "repo:projects/suno_browser_service/apps/ui/src/Composer.tsx": "2.3.99",
-    "repo:projects/suno_browser_service/apps/ui/src/JobPanel.tsx": "2.3.100",
-    "repo:projects/suno_browser_service/apps/ui/src/Options.tsx": "2.3.101",
-    "repo:projects/suno_browser_service/apps/ui/src/api.ts": "2.3.102",
-    "repo:projects/suno_browser_service/apps/ui/src/main.tsx": "2.3.103",
-    "repo:projects/suno_browser_service/apps/ui/src/style.css": "2.3.104",
-    "repo:projects/suno_browser_service/apps/ui/src/types.ts": "2.3.105",
-    "repo:projects/suno_browser_service/apps/ui/tsconfig.json": "2.3.106",
-    "repo:projects/suno_browser_service/apps/ui/vite.config.ts": "2.3.107",
-    "repo:projects/suno_browser_service/setup.ps1": "2.3.108",
-    "repo:projects/suno_browser_service/start.ps1": "2.3.109",
-    "repo:projects/suno_browser_service/stop.ps1": "2.3.110",
-    "repo:tools/followup.py": "2.3.111",
-    "repo:tools/qc.py": "2.3.112",
-    "repo:tools/qc_review.py": "2.3.113",
-    "repo:tools/qc_pre.py": "2.3.114",
-    "repo:tools/scale_table.py": "2.3.115",
-    "repo:tools/skill_run.py": "2.3.116",
-    "repo:tools/youtube_analytics.py": "2.3.117",
-    "repo:tools/youtube_upload.py": "2.3.118",
-    "repo:tools/edu_manim.py": "2.3.119",
-    "repo:tools/edu_video.py": "2.3.120",
-    "repo:ai_videos/_shared/xihuan/build.py": "2.3.121",
-    "repo:ai_videos/_shared/xihuan/gen_images.py": "2.3.122",
-    "repo:tools/edu_voxcpm.py": "2.3.123",
-    "repo:tools/edu_package.py": "2.3.124",
-    "repo:tools/edu_review.py": "2.3.125",
-    "repo:ai_videos/xihuan/framework/check.py": "2.3.126",
-    "repo:tools/edu_web.py": "2.3.127",
-    "repo:tools/audio_preview.py": "2.3.128",
-    "repo:tools/edit_blind_test.py": "2.3.129",
-    "repo:tools/filming_lint.py": "2.3.130",
-    "repo:tools/local_3d.py": "2.3.131",
-    "repo:tools/mcp_request_log.py": "2.3.132",
-    "repo:tools/motion_check.py": "2.3.133",
-    "repo:tools/person_motion.py": "2.3.134",
-    "repo:tools/review_run.py": "2.3.135",
-    "repo:tools/scene_board.py": "2.3.136",
-    "repo:tools/shot_junctions.py": "2.3.137",
-    "repo:tools/character_review.py": "2.3.138",
-    "repo:tools/tests/test_asset_groups.py": "2.3.139",
-    "repo:tools/tests/test_review_run.py": "2.3.140"
+    "repo:ai_videos/_shared/xianxia/maintenance.py": "2.3.46",
+    "repo:tools/tests/test_service_request.py": "2.3.47",
+    "repo:tools/followup.py": "2.3.48",
+    "repo:tools/qc.py": "2.3.49",
+    "repo:tools/qc_review.py": "2.3.50",
+    "repo:tools/qc_pre.py": "2.3.51",
+    "repo:tools/scale_table.py": "2.3.52",
+    "repo:tools/skill_run.py": "2.3.53",
+    "repo:tools/youtube_analytics.py": "2.3.54",
+    "repo:tools/youtube_upload.py": "2.3.55",
+    "repo:tools/edu_manim.py": "2.3.56",
+    "repo:tools/edu_video.py": "2.3.57",
+    "repo:ai_videos/_shared/xihuan/build.py": "2.3.58",
+    "repo:ai_videos/_shared/xihuan/gen_images.py": "2.3.59",
+    "repo:tools/edu_package.py": "2.3.60",
+    "repo:tools/edu_review.py": "2.3.61",
+    "repo:ai_videos/xihuan/framework/check.py": "2.3.62",
+    "repo:tools/edu_web.py": "2.3.63",
+    "repo:tools/audio_preview.py": "2.3.64",
+    "repo:tools/edit_blind_test.py": "2.3.65",
+    "repo:tools/filming_lint.py": "2.3.66",
+    "repo:tools/local_3d.py": "2.3.67",
+    "repo:tools/mcp_request_log.py": "2.3.68",
+    "repo:tools/motion_check.py": "2.3.69",
+    "repo:tools/person_motion.py": "2.3.70",
+    "repo:tools/review_run.py": "2.3.71",
+    "repo:tools/scene_board.py": "2.3.72",
+    "repo:tools/shot_junctions.py": "2.3.73",
+    "repo:tools/character_review.py": "2.3.74",
+    "repo:tools/tests/test_asset_groups.py": "2.3.75",
+    "repo:tools/tests/test_review_run.py": "2.3.76",
+    "repo:tools/qc_review_run.py": "2.3.77",
+    "repo:tools/tests/test_qc_review_run.py": "2.3.78",
+    "repo:tools/character_dialogue.py": "2.3.79",
+    "repo:tools/tests/test_character_dialogue.py": "2.3.80",
+    "repo:tools/jimeng.py": "2.3.81",
+    "repo:tools/jimeng_api.py": "2.3.82",
+    "repo:tools/jimeng_request.py": "2.3.83",
+    "repo:tools/jimeng_session.py": "2.3.84",
+    "repo:tools/jimeng_session_store.py": "2.3.85",
+    "repo:tools/creation.py": "2.3.86",
+    "repo:tools/media_client.py": "2.3.87",
+    "repo:tools/publisher_client.py": "2.3.88",
+    "repo:tools/production_checklist.py": "2.3.89",
+    "repo:tools/media_audio.py": "2.3.90",
+    "repo:tools/tests/test_media_audio.py": "2.3.91",
+    "repo:tools/hotspot_layout.py": "2.3.92",
+    "repo:tools/hotspot_review_gate.py": "2.3.93",
+    "repo:tools/edu_audio_repair.py": "2.3.94",
+    "repo:tools/edu_native_assemble.py": "2.3.95",
+    "repo:tools/edu_native_review.py": "2.3.96",
+    "repo:tools/edu_native_video.py": "2.3.97",
+    "repo:tools/internal_archive.py": "2.3.98",
+    "repo:tools/subtitle_style.py": "2.3.99"
   }
 }

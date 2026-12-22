@@ -1,0 +1,31 @@
+{
+  "goals": [
+    "构造反例区分金额去重与订单去重",
+    "将代码正确性与解释质量分开验收",
+    "还原候选身份，分别计算换序一致率、自动裁决覆盖率和人工一致率"
+  ],
+  "misconceptions": [
+    "一致即准确",
+    "冲突等于平局"
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "监控按请求汇总耗时，连接重试明细后用 SUM(DISTINCT latency_ms) 修复。设计一个反例。",
+      "en": "A request log is joined to retry records. Give a counterexample to SUM(DISTINCT latency_ms).",
+      "answer": "两个不同请求都是 50ms，其中一个有两条重试。正确总和 100，按值去重得到 50。"
+    },
+    {
+      "id": "q2",
+      "zh": "两次都选第一位，能否计入稳定胜场？",
+      "en": "After a swap the judge again chooses the first slot. Does that count as a stable win?",
+      "answer": "换序后身份相反，转人工。单次反转不能确定原因。"
+    }
+  ],
+  "explain_back": {
+    "prompt": {
+      "zh": "稳定判错会怎样影响版本决策？",
+      "en": "How could a consistently wrong judgment affect a release decision?"
+    }
+  }
+}

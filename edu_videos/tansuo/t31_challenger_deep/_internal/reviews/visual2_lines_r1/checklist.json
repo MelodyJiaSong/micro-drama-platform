@@ -1,0 +1,981 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "visual2_lines_r1",
+ "chain": "_internal/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "_internal · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/tansuo/t31_challenger_deep/_internal",
+ "episode": "_internal",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-12-06T23:55:37",
+ "author": "codex",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l12“照着另一次调查的旧记录重建的”、l18“按马里亚纳另一处八千米左右的调查记录重建的”，都像插入制作说明；l02“从发出、碰到海底到传回来的时间”也有句法绊口。对应问题见下表。"
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "l12从海雪跳到水母时先说“给你看只水母”，继而解释重建；l15又复述“另一个地方的调查记录”。来源交代有必要，但两次解释使串场显得端着。l18再次出现同类转场问题，按串场从严规则列必改。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l06“两百米以下，阳光就很弱了”先说现象再说深度，容易跟上；l30用泡沫杯提问、l31用气泡和水作答，指代可追。小瑕疵是l24“实际得一条一条地测过去”，耳朵听不到“一条”指什么；l12的“重建”也需要更具体的动作说明。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l15“刚才看的是另一个地方的调查记录”重复l12的异地来源提示；l31“身体也得适应这里的压力”没有再解释怎样适应，可合并为更明确的限制说明。其余提问基本都引出后文答案，没有目录式罗列。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l21“林，看，海底！”和l36“存好了，回去再看”短促自然；l17、l31虽长，但各有多个可停顿的完整句子。l12、l18反复插入“调查记录重建”的书面句，使同一讲解者的亲切口吻短暂变成资料声明。实际配音节奏未验证。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "逐句表覆盖l01–l36，7句“有点怪”均在问题表给出直接替换文本；下文把l12、l18、l02、l24、l20列为最别扭的5句并排序。改写完成度通过，不代表原稿无问题。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-07T00:03:16",
+       "runner": "codex",
+       "model": "codex",
+       "context": "原生Codex fresh-context待委派；fork_turns=none；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "只准备任务；未完成项可重派，非CLI resume；实际独立代理ID和回复须归档；本人tick前不算已审",
+       "reply": "已完成36句复述与评分。最低V1/V2各1分；最严重为l12、l18资料式转场及l15重复交代来源。3处必改、4处建议。非实际听审。报告visual2_lines_r1/reports/voice_zh__a.md。本人tick已写入：首次末尾打印遇编码异常；UTF-8重试返回已完成报告不能重新打勾或改写来源，确认已完成。",
+       "replied_at": "2026-12-07T00:13:53"
+      }
+     ],
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-12-07T00:07:35",
+     "report_sha": "1e61cc10ede2ff35aa90b295615cf3a1d91247d22f516d55136ad84a9c935383",
+     "rows": 7
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 1,
+     "a_ev": "l12“照着另一次调查的旧记录重建的”、l18“按马里亚纳另一处八千米左右的调查记录重建的”，都像插入制作说明；l02“从发出、碰到海底到传回来的时间”也有句法绊口。对应问题见下表。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 1,
+     "a_ev": "l12从海雪跳到水母时先说“给你看只水母”，继而解释重建；l15又复述“另一个地方的调查记录”。来源交代有必要，但两次解释使串场显得端着。l18再次出现同类转场问题，按串场从严规则列必改。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 2,
+     "a_ev": "l06“两百米以下，阳光就很弱了”先说现象再说深度，容易跟上；l30用泡沫杯提问、l31用气泡和水作答，指代可追。小瑕疵是l24“实际得一条一条地测过去”，耳朵听不到“一条”指什么；l12的“重建”也需要更具体的动作说明。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 2,
+     "a_ev": "l15“刚才看的是另一个地方的调查记录”重复l12的异地来源提示；l31“身体也得适应这里的压力”没有再解释怎样适应，可合并为更明确的限制说明。其余提问基本都引出后文答案，没有目录式罗列。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l21“林，看，海底！”和l36“存好了，回去再看”短促自然；l17、l31虽长，但各有多个可停顿的完整句子。l12、l18反复插入“调查记录重建”的书面句，使同一讲解者的亲切口吻短暂变成资料声明。实际配音节奏未验证。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "逐句表覆盖l01–l36，7句“有点怪”均在问题表给出直接替换文本；下文把l12、l18、l02、l24、l20列为最别扭的5句并排序。改写完成度通过，不代表原稿无问题。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 2,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 7,
+   "ticked_by_list": [
+    "codex/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l12 “This reconstruction is based on an earlier survey recording” and l18 “a baited research device” sound like production notes or a report entering otherwise conversational dialogue; l15 is an especially conspicuous routing instruction."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "l01–l04 establish a clear question and departure, but l12/l15 introduce and dismiss a detour in administrative language; l36 “when we're back” leaves the ending's destination/time unspecified. These linking and closing lines meet the strict must-fix rule."
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l07–l09 explain the belly lights before their camouflage function, and l28–l31 connect food and pressure to earlier observations. l17 packs cabin pressure, a pressure hull, a new demonstration, and foam compression into one turn; l36 supplies no destination for “back.”"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l13 repeats the waiting posture with “staying there” and “tentacles out like that”; l33 repeats “bends downward” as “bends down”; l35/l36 repeat “watch it again” without advancing the exchange."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l21 “Lin, look! There's the bottom!” and l26 “I see it. I'll zoom in” give the pair a warm, speakable rhythm. l17's 20-second explanatory block needs clear sentence breaks; l12/l18's source announcements interrupt that conversational register. This is a text-ear judgment, not a check of recorded breathing or delivery."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every line marked off below has a complete drop-in rewrite in the issue table: l09, l12, l13, l15, l17, l18, l24, l29, l33, l36. The five most awkward are ranked explicitly; all 36 lines receive a friend-style retell."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-07T00:04:45",
+       "runner": "codex",
+       "model": "codex",
+       "context": "原生Codex fresh-context待委派；fork_turns=none；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "只准备任务；未完成项可重派，非CLI resume；实际独立代理ID和回复须归档；本人tick前不算已审",
+       "reply": "最低V1/V2=1。必改：l15转场像流程指令；l12/l18重建说明偏报告腔；l36片尾when we are back指代悬空。已完成36句朋友口语复述及改写；仅文本耳感，未听音频。本人tick成功。报告visual2_lines_r1/reports/voice_en__a.md。",
+       "replied_at": "2026-12-07T00:13:56"
+      }
+     ],
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-12-07T00:10:28",
+     "report_sha": "bf2a612b8d9cb474968d7503744b8e33b723d96b3dcfc4042aaee3cc74e5d96e",
+     "rows": 10
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 1,
+     "a_ev": "l12 “This reconstruction is based on an earlier survey recording” and l18 “a baited research device” sound like production notes or a report entering otherwise conversational dialogue; l15 is an especially conspicuous routing instruction.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 1,
+     "a_ev": "l01–l04 establish a clear question and departure, but l12/l15 introduce and dismiss a detour in administrative language; l36 “when we're back” leaves the ending's destination/time unspecified. These linking and closing lines meet the strict must-fix rule.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 2,
+     "a_ev": "l07–l09 explain the belly lights before their camouflage function, and l28–l31 connect food and pressure to earlier observations. l17 packs cabin pressure, a pressure hull, a new demonstration, and foam compression into one turn; l36 supplies no destination for “back.”",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "l13 repeats the waiting posture with “staying there” and “tentacles out like that”; l33 repeats “bends downward” as “bends down”; l35/l36 repeat “watch it again” without advancing the exchange.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 2,
+     "a_ev": "l21 “Lin, look! There's the bottom!” and l26 “I see it. I'll zoom in” give the pair a warm, speakable rhythm. l17's 20-second explanatory block needs clear sentence breaks; l12/l18's source announcements interrupt that conversational register. This is a text-ear judgment, not a check of recorded breathing or delivery.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every line marked off below has a complete drop-in rewrite in the issue table: l09, l12, l13, l15, l17, l18, l24, l29, l33, l36. The five most awkward are ranked explicitly; all 36 lines receive a friend-style retell.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 2,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 10,
+   "ticked_by_list": [
+    "codex/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "l17/V07 的“各个方向的水压”等图内文字合计 17 字；l29/V16 24 字、l31/V15b 实际截图 22 字、l32–l33/V17 24 字。按任务书“整张图合算 1 块”，这四处超过每块 16 字；各屏总字数均未超过 36 字，其余主体标题不超过 7 字，普通屏最多 3 块。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l07–l08 用“灯笼鱼／腹侧发光器”标明对象，口播解释发光；l12 的“Enigma海山 · 约3700 m／他处记录重建”与另一次调查的口播分工一致；l27 的“端足类／放大 · 几厘米长”突出对象与尺寸，没有把甲壳动物的解释全文印出。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l02、l03、l15、l23 均为左上主标题、次行来源或示意说明、右上补充标签；l31 的“气泡／水／细胞”三列结构清楚，l32–l33 的“海沟”箭头标签能直接对应图形位置，未见第四层文字层级。"
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "开场“马里亚纳海沟”、串场“返回下潜路线”、片尾“回到海面”读起来顺；“舱内与舱外”“伸展的触手”“海沟的形成”均自然明确，截图文字无句末句号或乱码。Enigma 与 ETOPO 是专名和来源标识，不按无端中英混写判错。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "R01 的 12 字有 8 秒，R02 的 19 字有 16 秒；R14/V07 的 17 字有 17 秒，R22/V16 的 24 字有 20 秒，R23/V15b 的 22 字有 23 秒，R24/V17 的 24 字有 15 秒。即使 R20 将 l25 与 l26 的 11＋8 字合看，也为 10 秒，均低于约 6 字/秒，留有看图与字幕的计划余量。本分只确认当前截图及计划区间的阅读负担。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "问题表为 V07、V16、V15b、V17 分别提供合计 12、15、16、15 字的完整替换文字；删除的是重复标题或可由箭头与口播解释的标签，没有通过缩字号解决超限。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-07T00:04:46",
+       "runner": "codex",
+       "model": "codex",
+       "context": "原生Codex fresh-context待委派；fork_turns=none；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "只准备任务；未完成项可重派，非CLI resume；实际独立代理ID和回复须归档；本人tick前不算已审",
+       "reply": "最低P1=1：V16、V17各24字，V15b实见22字，均超整图一块16字；V07为17字，也须精简。已给完整替换方案。P5=3仅针对计划停留时间，最终字幕动态共读仍待后审。报告visual2_lines_r1/reports/screen_zh__a.md。本人tick成功。",
+       "replied_at": "2026-12-07T00:14:00"
+      }
+     ],
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-12-07T00:12:05",
+     "report_sha": "748572fd366b3f3dddd1c0146c0ddef095a1b5495cd2de82dbaf765c330afbbd",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 1,
+     "a_ev": "l17/V07 的“各个方向的水压”等图内文字合计 17 字；l29/V16 24 字、l31/V15b 实际截图 22 字、l32–l33/V17 24 字。按任务书“整张图合算 1 块”，这四处超过每块 16 字；各屏总字数均未超过 36 字，其余主体标题不超过 7 字，普通屏最多 3 块。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 3,
+     "a_ev": "l07–l08 用“灯笼鱼／腹侧发光器”标明对象，口播解释发光；l12 的“Enigma海山 · 约3700 m／他处记录重建”与另一次调查的口播分工一致；l27 的“端足类／放大 · 几厘米长”突出对象与尺寸，没有把甲壳动物的解释全文印出。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "l02、l03、l15、l23 均为左上主标题、次行来源或示意说明、右上补充标签；l31 的“气泡／水／细胞”三列结构清楚，l32–l33 的“海沟”箭头标签能直接对应图形位置，未见第四层文字层级。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 3,
+     "a_ev": "开场“马里亚纳海沟”、串场“返回下潜路线”、片尾“回到海面”读起来顺；“舱内与舱外”“伸展的触手”“海沟的形成”均自然明确，截图文字无句末句号或乱码。Enigma 与 ETOPO 是专名和来源标识，不按无端中英混写判错。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 3,
+     "a_ev": "R01 的 12 字有 8 秒，R02 的 19 字有 16 秒；R14/V07 的 17 字有 17 秒，R22/V16 的 24 字有 20 秒，R23/V15b 的 22 字有 23 秒，R24/V17 的 24 字有 15 秒。即使 R20 将 l25 与 l26 的 11＋8 字合看，也为 10 秒，均低于约 6 字/秒，留有看图与字幕的计划余量。本分只确认当前截图及计划区间的阅读负担。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表为 V07、V16、V15b、V17 分别提供合计 12、15、16、15 字的完整替换文字；删除的是重复标题或可由箭头与口播解释的标签，没有通过缩字号解决超限。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "codex/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "l01–l36 contain short labels rather than narration sentences. All visible titles are at most four words. Counted raster lettering as well as DOM text: V07/l17 has a four-word title and four chart-label words; V16/l28–29 has a four-word title and eight chart-label words; V15b/l30–31 has a three-word title and eight chart-label words; V17/l32–33 has a four-word title and six chart-label words. Each diagram body is one block, with its separately styled slide title counted as the title. The largest screen has 12 substantive words, below 22; no non-title block exceeds nine words and no screen exceeds four blocks. Small provenance labels are exempt under the supplied rule; even the supplied conservative DOM totals remain below 22."
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l02 uses “Sonar mapping” while Lin explains echo timing; l23–24 uses “Near-bottom mapping” while Lin explains strips and regional-map integration; l30–31 contrasts “Compressible,” “Less compressible” and “Pressure adaptations” while Lin supplies the causal explanation. These are useful structure and contrasts, not copied narration sentences. The location/depth labels at l12, l18 and l21 match the spoken locations and approximate depths."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l01, l07 and l27 consistently place the main subject upper left, a small provenance note below it and an optional fact upper right. l17, l28, l30 and l32 use a clear title and associated diagram labels, with no fourth hierarchy level. “Back to the dive” at l15 clearly returns from the separate survey; “Back at the surface” at l35 clearly closes the journey. No visible chapter numbering or agenda mismatch was found."
+      },
+      "P4": {
+       "score": 1,
+       "evidence": "l21–22 “Seafloor reveal” reads like an edit instruction rather than a viewer-facing arrival heading; under the strict heading rule this needs replacement. l12–14/l19–20 “Other-dive reconstruction” and l07–08 “Belly light organs” are understandable but unnecessarily compressed. The remaining titles, including “How a trench forms” and the outro “Back at the surface,” read naturally; sentence case and fragment punctuation are otherwise consistent."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "Judged the actual stills against planned shot intervals, not the estimated speech times beside lNN. R13 gives six supplied DOM words eight seconds; R12 gives ten supplied DOM words ten seconds; the more demanding diagram R22 gives 12 substantive words 22 seconds. At roughly three words per second these leave substantial time to inspect the image, and the screenshots have legible title/label contrast. R17 is 12 seconds, so l21's two-second speech estimate is not a two-second screen exposure. This score accepts the current static pre-audio text plan only; actual recorded timing, subtitle clearance and dynamic simultaneous reading remain untested."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "Every flagged phrase below has a shorter drop-in English replacement: l21 “Challenger Deep”; l12/l19 “Prior dive (recreated)”; l07 “Light organs.” Each retains the subject or provenance needed for the corresponding narration and fits the current limits."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-07T00:04:48",
+       "runner": "codex",
+       "model": "codex",
+       "context": "原生Codex fresh-context待委派；fork_turns=none；不继承作者会话",
+       "prompt": "agents/screen_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "只准备任务；未完成项可重派，非CLI resume；实际独立代理ID和回复须归档；本人tick前不算已审",
+       "reply": "最低P4=1，其余均3。必改：Seafloor reveal改Challenger Deep；建议优化Other-dive reconstruction、Belly light organs。已实际看图并按计划镜长审P5，最终字幕共读留后审。报告visual2_lines_r1/reports/screen_en__a.md。本人tick成功。",
+       "replied_at": "2026-12-07T00:14:03"
+      }
+     ],
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-12-07T00:10:24",
+     "report_sha": "9d1352261062012c2d375d46e91785183797b49a2d437406ca31aee4027352fc",
+     "rows": 3
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 3,
+     "a_ev": "l01–l36 contain short labels rather than narration sentences. All visible titles are at most four words. Counted raster lettering as well as DOM text: V07/l17 has a four-word title and four chart-label words; V16/l28–29 has a four-word title and eight chart-label words; V15b/l30–31 has a three-word title and eight chart-label words; V17/l32–33 has a four-word title and six chart-label words. Each diagram body is one block, with its separately styled slide title counted as the title. The largest screen has 12 substantive words, below 22; no non-title block exceeds nine words and no screen exceeds four blocks. Small provenance labels are exempt under the supplied rule; even the supplied conservative DOM totals remain below 22.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 3,
+     "a_ev": "l02 uses “Sonar mapping” while Lin explains echo timing; l23–24 uses “Near-bottom mapping” while Lin explains strips and regional-map integration; l30–31 contrasts “Compressible,” “Less compressible” and “Pressure adaptations” while Lin supplies the causal explanation. These are useful structure and contrasts, not copied narration sentences. The location/depth labels at l12, l18 and l21 match the spoken locations and approximate depths.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "l01, l07 and l27 consistently place the main subject upper left, a small provenance note below it and an optional fact upper right. l17, l28, l30 and l32 use a clear title and associated diagram labels, with no fourth hierarchy level. “Back to the dive” at l15 clearly returns from the separate survey; “Back at the surface” at l35 clearly closes the journey. No visible chapter numbering or agenda mismatch was found.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 1,
+     "a_ev": "l21–22 “Seafloor reveal” reads like an edit instruction rather than a viewer-facing arrival heading; under the strict heading rule this needs replacement. l12–14/l19–20 “Other-dive reconstruction” and l07–08 “Belly light organs” are understandable but unnecessarily compressed. The remaining titles, including “How a trench forms” and the outro “Back at the surface,” read naturally; sentence case and fragment punctuation are otherwise consistent.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 3,
+     "a_ev": "Judged the actual stills against planned shot intervals, not the estimated speech times beside lNN. R13 gives six supplied DOM words eight seconds; R12 gives ten supplied DOM words ten seconds; the more demanding diagram R22 gives 12 substantive words 22 seconds. At roughly three words per second these leave substantial time to inspect the image, and the screenshots have legible title/label contrast. R17 is 12 seconds, so l21's two-second speech estimate is not a two-second screen exposure. This score accepts the current static pre-audio text plan only; actual recorded timing, subtitle clearance and dynamic simultaneous reading remain untested.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every flagged phrase below has a shorter drop-in English replacement: l21 “Challenger Deep”; l12/l19 “Prior dive (recreated)”; l07 “Light organs.” Each retains the subject or provenance needed for the corresponding narration and fits the current limits.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 1,
+    "P5": 3,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 3,
+   "ticked_by_list": [
+    "codex/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-12-07T00:14:07",
+ "result": "结果.md",
+ "verdict": {
+  "result": "不通过",
+  "text": "不通过：4 项未过；已按问题清单修改，开下一轮复核"
+ },
+ "log": [
+  {
+   "at": "2026-12-07T00:03:16",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-07T00:04:45",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-07T00:04:46",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-07T00:04:48",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-07T00:07:35",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-12-07T00:10:24",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  },
+  {
+   "at": "2026-12-07T00:10:28",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-12-07T00:12:05",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen_en.md": "bf8e5951161459a5e46bad2d3653a526a6daa1b1f2f4c7c3bdde89081bdab2a4",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen_zh.md": "0c0c659592bd00fe496bd948420325d9bdcc103bb014afb26824a19754e4885a",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/voice_en.md": "29c6f51055e19f0e9ca51e8c44269144b55b87e029693c94a5e59147ed40118c",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/voice_zh.md": "9dd56553bd1773dd5016dbfdd83583b5aba0f15010b4a603184309a2b432434d",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s1_l01.png": "f17d07bd3bb34bdab309224b19fd3d27571ff00c67dbc7dc2e867a2eb548e92c",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s1_l02.png": "ea9f62022a236135ee10faf24751caae822934ac614ff0036f2d8a06f5634bb0",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s1_l03.png": "9aa2a6110e3cb477e029be3112d618d4aacf1fa815a71b056d273746ef90a2cf",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s1_l04.png": "fac6afc368f8471a2e1f2bbce3824589ba220cae6955f96ba52d08167ff5f34e",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l05.png": "071ac5f4376d3bdd2d83bc293b301f146d160e78fd707666feb4d35f7991c839",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l06.png": "071ac5f4376d3bdd2d83bc293b301f146d160e78fd707666feb4d35f7991c839",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l07.png": "82c3e63a8422fc9deed35089f54dc33922ba54f9bc7b8a7068173600b651fa0a",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l08.png": "82c3e63a8422fc9deed35089f54dc33922ba54f9bc7b8a7068173600b651fa0a",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l09.png": "2c2aec8d3ea424abc7cffdfa58c3a46ffb784cb6a137d02650ce3e528f2b7424",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l10.png": "8ad294e2defd0998f855dcf1a1527978813d97c466b59be83c62d31766e5de17",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s2_l11.png": "8ad294e2defd0998f855dcf1a1527978813d97c466b59be83c62d31766e5de17",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s3_l12.png": "f4f40e2db5e55933985b41cd1c3214770c0982a0587da69e277dfc2410c835be",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s3_l13.png": "8cb5b6d687fee65ea2fd955c7191427f3da3958e98615f79d4700de3062627ed",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s3_l14.png": "8cb5b6d687fee65ea2fd955c7191427f3da3958e98615f79d4700de3062627ed",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s3_l15.png": "76199b1969ad75ef4f8e88b4ec25fc60c9ff80f724769eebf4083dee05c08d29",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s4_l16.png": "dd71cbc5a575d6da7292ec84f4e378b64f4fe73c53072a456275d0e0d986b78e",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s4_l17.png": "901946796f9840436cf43ce6395f39105a823c1fef8ba7100b5e01cfdccf2067",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s4_l18.png": "cbed00674b1eb53a1862b2e64b6cb6bd8706bfde1ad24e12393e9db05fc3af2c",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s4_l19.png": "3bbbc763c44b3d45dc9e4a693af5691fa9bb104aea09cbb9fa7b4208d65ed3a2",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s4_l20.png": "3bbbc763c44b3d45dc9e4a693af5691fa9bb104aea09cbb9fa7b4208d65ed3a2",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l21.png": "2df1f19e8f4490f2247cf7b5da1c3b95c18d10f7058a487f1d70b374c3e2d4f0",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l22.png": "2df1f19e8f4490f2247cf7b5da1c3b95c18d10f7058a487f1d70b374c3e2d4f0",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l23.png": "28a1141214f38a315b8c3b953626dbb100e9cab0d457cdba25b14d94d6688ff7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l24.png": "28a1141214f38a315b8c3b953626dbb100e9cab0d457cdba25b14d94d6688ff7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l25.png": "35195fe850c3e4c57cffc8c1e015f3194195fcc50592dca67ad0e1f7aeb764ca",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l26.png": "35195fe850c3e4c57cffc8c1e015f3194195fcc50592dca67ad0e1f7aeb764ca",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l27.png": "a54606041172e6b3987de916deeb1447a5f703621b6da10eca62ef3ffa13a5bf",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l28.png": "e51ca78961040c636dec16d27a3e435339a4ec9ff943a957b8c6e04ae6351bbf",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l29.png": "e51ca78961040c636dec16d27a3e435339a4ec9ff943a957b8c6e04ae6351bbf",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l30.png": "d881a0cf374038a33a1c60083b24b1debdc22de637da351271cc84e25b6ad035",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s5_l31.png": "d881a0cf374038a33a1c60083b24b1debdc22de637da351271cc84e25b6ad035",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s6_l32.png": "1de627a089dbb22dd79a6f5fb9c68619f1cf34878f94e46ccb5e5353a4f7a5d9",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s6_l33.png": "1de627a089dbb22dd79a6f5fb9c68619f1cf34878f94e46ccb5e5353a4f7a5d9",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s6_l34.png": "18da29ccc8d3bccbefa776d0cd86814c10e9117d4027e8386ae472f89f8d3720",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s6_l35.png": "89f7d6a57507ec750168b83e8be8688c549459793ff10e1b28231ea5d8a24bba",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/en/s6_l36.png": "89f7d6a57507ec750168b83e8be8688c549459793ff10e1b28231ea5d8a24bba",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s1_l01.png": "09092c34dd550ff55fc7ca41d11835e1e8d213ad1679e06193ce84a25c475722",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s1_l02.png": "929088df5f3f374433df5be7b6a039d78594111a2ebd9a3d8347f9fc4b14d7cf",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s1_l03.png": "9d22cfb64a122da68ba7abe198e3a2858bd6b1203ebb0608f72553927e6a707d",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s1_l04.png": "503f493a8b20d68f6faf3e69a0b13ab120e326824f2daf1cfbba761059740a89",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l05.png": "137ad83b7e549ad09f3e8ca5a882abeee2e0f3c56f62ecbc1b9af5627f0258e3",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l06.png": "137ad83b7e549ad09f3e8ca5a882abeee2e0f3c56f62ecbc1b9af5627f0258e3",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l07.png": "293cb724f618d9df0188dfb24720fe5dacf80d9d2bc74f25595c5cd42469a7b7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l08.png": "293cb724f618d9df0188dfb24720fe5dacf80d9d2bc74f25595c5cd42469a7b7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l09.png": "5b1fcddc556ee990bc4881db155244627c5cc3dabbc0ea44485ac774e7a9e6db",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l10.png": "5b1fcddc556ee990bc4881db155244627c5cc3dabbc0ea44485ac774e7a9e6db",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s2_l11.png": "1d2aeb259dcd7403080aee5c3e00280c66c43c100be636720fb4f3a993db7ecc",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s3_l12.png": "0cff7e4725ddbba97a7c20f353e4399d78cac9326b67fdbabddb2602b88e6997",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s3_l13.png": "a5f5f902f5ae6f4120ab149bf977ebfea28a91316d11cd387aaba9d26d814ed9",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s3_l14.png": "a5f5f902f5ae6f4120ab149bf977ebfea28a91316d11cd387aaba9d26d814ed9",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s3_l15.png": "b725b993dfb2f1502decf74c53b6129e090d4d53e7474fa4f7aa79d17a88d404",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s4_l16.png": "ed5196df176f086dc78d5eb7a4fa44251b89375703bcd6c877148302bbbd99bd",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s4_l17.png": "ba161e0416058f1e2e3188da1b91e1c2fddc53ebe7d754dac4cd2a185fc64fd7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s4_l18.png": "f19a9592d4f787d38c86348f3bd713e4c55234bcab6d2b25e6366316abdece32",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s4_l19.png": "f19a9592d4f787d38c86348f3bd713e4c55234bcab6d2b25e6366316abdece32",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s4_l20.png": "266289e106cd0be824b54d7fa127ea7ebcb3ddc2e03d13f1f45baf7d15f2d1c2",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l21.png": "e46ef5ea1b395f3b4a840a203d253c599dbc6e35a2880bf014f621deb8b842a7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l22.png": "e46ef5ea1b395f3b4a840a203d253c599dbc6e35a2880bf014f621deb8b842a7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l23.png": "e6d3700b31a7df29b143792fd98d6b7b692e36dd5472814875d8f83c1d0a01a5",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l24.png": "e6d3700b31a7df29b143792fd98d6b7b692e36dd5472814875d8f83c1d0a01a5",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l25.png": "c44fb6680b8e3049dc99d8c56a1838bc3c0484f6940b2d07b2bad26d30887dee",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l26.png": "e030914fbdd53ffb58695c9541b1870c5f1bbcd0ea0fd6ad977d1cc5894c7b25",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l27.png": "b2d9bda373597be77d2ec387867c166ac5ad7eedfc33e8351365bd9e0cd1c7b8",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l28.png": "b2d9bda373597be77d2ec387867c166ac5ad7eedfc33e8351365bd9e0cd1c7b8",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l29.png": "e60569a8c47ed99ad72839de6e4d3de532d0c75fa7a19fb6c6a5f1c2376dc906",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l30.png": "e60569a8c47ed99ad72839de6e4d3de532d0c75fa7a19fb6c6a5f1c2376dc906",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s5_l31.png": "104b87187aa8df317e8260bc2d8ae29e260525be79eb87d622b0ceef1f4c391e",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s6_l32.png": "952ca296a05411777a8188b96cd83a19a568f397de71f075015dde74647476c5",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s6_l33.png": "952ca296a05411777a8188b96cd83a19a568f397de71f075015dde74647476c5",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s6_l34.png": "4e32a64b437e1bea8fd420db18b82dda1ea73adc63d43fd55004f9368ce177f2",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s6_l35.png": "5a2fdda7cc01563e0b4a3b5bb8f941d5132cb0a083800d760017609ca46dd4a7",
+  "edu_videos/tansuo/t31_challenger_deep/_internal/reviews/visual2_lines_r1/materials/screen/zh/s6_l36.png": "5a2fdda7cc01563e0b4a3b5bb8f941d5132cb0a083800d760017609ca46dd4a7",
+  "edu_videos/tansuo/t31_challenger_deep/script.en.md": "bc87172c1b2fc820a97560f5a57492391a6f8519a0edd502ebd4acd39cdd26f3",
+  "edu_videos/tansuo/t31_challenger_deep/script.md": "296ce930a2f91242dfd6cafe47be7a000286d521b2da119c1906463a9c483d29",
+  "edu_videos/tansuo/t31_challenger_deep/learning.json": "30cf685c04a575483d6b1c9dbed1468b273f08ccd2781a5b19beef331c3cd4d5"
+ }
+}

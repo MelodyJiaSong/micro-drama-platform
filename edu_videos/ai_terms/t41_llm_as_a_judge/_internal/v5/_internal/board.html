@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM as a Judge · 第 41 讲</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1017;color:#f6f7fa;margin:0;font:16px "Microsoft YaHei",sans-serif}main{width:min(1160px,98vw,calc((100vh - 202px)*1.7778));min-width:min(98vw,660px);margin:auto}header,footer,nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:15px 2px}header strong{font:600 20px Segoe UI}small,footer{color:#a4b2c7;font-size:14px}#screen{position:relative;container-type:inline-size;aspect-ratio:16/9;background:radial-gradient(ellipse at 80% 0%,#102333,#04070c 68%);overflow:hidden;cursor:pointer;user-select:none}#screen:fullscreen{margin:auto;width:100vw;height:100vh}#frame{position:absolute;inset:0;margin:auto;width:min(100%,177.7778vh);aspect-ratio:16/9;container-type:inline-size;height:fit-content}#canvas{height:56.25cqw;padding:3.2cqw 5cqw;background:linear-gradient(90deg,#83d8eb08 1px,transparent 1px),linear-gradient(#83d8eb08 1px,transparent 1px);background-size:4cqw 4cqw}
+.row{font:1.55cqw Consolas,"Microsoft YaHei";color:#76e6d6;letter-spacing:.07em}h1{font-size:4.15cqw;line-height:1.27;margin:2.2cqw 0 2.8cqw;letter-spacing:.005em}
+#lesson{animation:appear .38s ease-out}#work{display:grid;gap:1.15cqw;font-size:2.5cqw}#work>div{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;align-items:center;gap:1.5cqw;min-height:5.6cqw;padding:.7cqw 1.6cqw;background:#132031;border-left:.32cqw solid #344862;border-radius:.4cqw;transition:.35s}#work>div.active{border-color:#63e8cf;background:#103437}#work span{line-height:1.45}#work span:last-child:not(:only-child){text-align:right}#work .muted{opacity:.14;transform:translateY(.5cqw)}#work .bad{color:#ffad87}b{color:#6cf2ce}code{font:1em Consolas;color:#a8caff}#note{margin:1.65cqw 0 0;font-size:1.95cqw;color:#b2c2d6}#sub{position:absolute;bottom:2.3cqw;left:2%;width:96%;text-align:center;font-size:3.1cqw;line-height:1.4;color:white;text-shadow:0 2px 5px black;text-wrap:balance}#start{position:absolute;inset:0;background:#05091233;display:grid;align-content:end;justify-content:center;padding-bottom:2.6cqw}#start button{font-size:2.45cqw;padding:1cqw 3cqw;border-radius:5cqw;background:#78efd5;color:#092225;font-weight:bold}button,select{font:inherit;border:none;border-radius:5px;background:#202b3a;color:inherit;padding:7px 12px;cursor:pointer}button:hover,button.on{background:#265551;color:#91ffdf}input{width:100%;margin:13px 0;accent-color:#6de7ce;cursor:pointer}.bar{justify-content:start;font-size:14px}.bar #time{margin-right:auto;font:15px Consolas}nav{gap:4px;margin:12px 0}nav button{flex:1;font-size:14px;white-space:nowrap;padding:9px 0}footer{font-size:13px}#bar{display:flex;gap:2px;height:8px}#bar button{padding:0;border-radius:0}#bar .on{background:#6cf2ce}#bar button:hover{background:white}
+@keyframes appear{from{opacity:.2;transform:translateY(1cqw)}}@media(max-width:700px){header strong{font-size:16px}small,footer{font-size:11px}nav{display:grid;grid-template-columns:repeat(3,1fr)}.bar{gap:4px}.bar button,select{padding:7px}.bar #time{font-size:12px}footer{flex-wrap:wrap}}
+</style>
+<main><header><strong>41　LLM as a Judge</strong><small>v5　中文动态分镜 · 无声审阅</small></header>
+<div id="screen"><div id="frame"><div id="canvas"><div class="row"><span id="section"></span><span>AI TERMS　 /　41</span></div><div id="lesson"></div><div id="sub"></div><div id="start"><button>▶　播放整集</button></div></div></div></div>
+<div id="bar"></div><input id="seek" type="range" aria-label="播放进度" step=".01" min="0" value="0"><div class="bar"><button id="play">播放</button><span id="time"></span><button id="prev">上一镜</button><button id="next">下一镜</button><select id="speed" aria-label="速度"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option><option>2×</option></select><button id="full">全屏</button></div><nav></nav><footer><span id="pos"></span><span>空格 播放 / 暂停　　← → 跳转 5 秒　　双击全屏</span></footer></main>
+<script>
+const S=/*DATA*/,D=S.at(-1).end,$=x=>document.getElementById(x)
+const B=[
+['大语言模型如何比较两份回答？','<code>LLM as a Judge</code>|大语言模型裁判','回答甲　＋　回答乙|同一套评分标准','成对比较|<b>哪份更好？</b>','Pairwise comparison　·　一次只比较一对回答'],
+['代码评审能交给模型吗？','工程师|追问作者，补充测试','模型裁判|每次发版，批量重评','限制条件|只能看到给定材料','怎样验证裁判的判断？'],
+['两种修复都通过了测试','<code>SUM(amount)</code>|<em>总额偏高</em>','修复 A|<b>PASS</b>','修复 B|<b>PASS</b>','评审问题　/　你会批准哪一种？'],
+['粒度变化发生在连接时','<code>orders</code>|一行一笔订单','<code>JOIN items</code>|一笔订单 ≥ 一条明细','<code>ON orders.id = items.order_id</code>','金额为非空整数　·　目标是每笔订单只计一次'],
+['连接后，同一订单出现两次','订单 1　·　100 元|明细 a|明细 b','订单 2　·　60 元|明细 c|','<code>100 + 100 + 60</code>|<em>260 元</em>','SQLite 实测　/　基准 160 元，多算 100 元'],
+['只改一个金额，能让结果不同吗？','<code>1 → 100　　2 → 60</code>|基准 160','A　<code>SUM(DISTINCT amount)</code>|<b>160</b>','B　保留一行一单后求和|<b>160</b>','思考　/　金额和订单编号，哪一个能标识一笔订单？'],
+['反例　两笔订单金额相同','订单 1　100 元|订单 2　60 → <b>100 元</b>','按金额去重|<code>{100}</code>|<em>100 元</em>','按订单去重|<code>{1, 2}</code>|<b>200 元</b>','函数依赖　/　id → amount 成立，反向不成立'],
+['先确定要评什么','程序断言|<code>assert total == 200</code>','两位助手都建议|按订单编号去重','模型要比较|<b>谁把理由讲清楚了？</b>','先把数值正确性与解释质量分开'],
+['读两条代码评审意见','甲　连接后订单会重复，先按订单编号去重再求和。','乙　同一订单每条明细占一行。两笔订单都是一百，','　　按金额去重只剩一百，漏了一笔。按订单编号去重。','两条都给出了相同的修复建议　·　屏幕摘录'],
+['评分标准改变，结论也会改变','只看修复建议|甲 ✓|乙 ✓','说清重复行的来源|甲 —|乙 ✓','给出等额订单反例|甲 —|乙 ✓','Rubric　/　技术正确是前提，两个解释维度上乙胜'],
+['把一次评审写成接口','输入|需求 · SQL · 测试 · 标准 · 评论','判定|<code>1 / 2 / tie / abstain</code>','证据|<code>quote ∈ review</code>','程序能核验引文出处，语义仍需复核'],
+['两次都选第一条，算一致吗？','顺序|位置 1|位置 2','第一次|<b>甲　✓</b>|乙','新会话|<b>乙　✓</b>|甲','模拟判决　/　只交换评论位置，其他输入保持不变'],
+['先把位置换回作者身份','换序　甲乙 → 乙甲|<em>甲胜 → 乙胜</em>','对照　甲乙 → 甲乙|测量自然波动','重复多轮|比较两组改判频率','仅凭一次改判无法确定原因'],
+['论文实验　位置偏差','题目|MT-Bench 首轮问题','生成候选|GPT-3.5 采样两次','充当裁判|GPT-4 正序与逆序','Zheng et al. (2023)　·　Table 2　·　default prompt'],
+['交换顺序之后，判定如何分布？','<b>65%</b>　判定一致|<i style="width:65%"></i>','30%　两次都选首位|<i style="width:30%;background:#ffbd87"></i>','5%　两次都选末位|<i style="width:5%;background:#a8bafa"></i>','Zheng et al. (2023)　·　Table 2　·　GPT-4 default'],
+['一致率能当准确率吗？','甲乙　选第一条|甲胜','乙甲　选第二条|甲胜','换序一致 ✓|<em>按本题标准应选乙</em>','回到 SQL 算例　/　同一个错误可以重复出现'],
+['留出集　给裁判做验收','100 对评论|调提示词时未使用','人工参考|独立盲评 → 分歧仲裁','模型判决|隐藏人工结论 · 双向评审','以下均为模拟验收数据'],
+['问题一　裁判和自己一致吗？','赢家相同|80 对','两次平局|10 对','前后冲突|10 对','换序一致率　(80 + 10) ÷ 100 = 90%　·　模拟数据'],
+['问题二　自动判决与人工一致吗？','转人工|10 平局 + 10 冲突 = 20','自动采纳|80 / 100 = 80%','自动采纳中符合人工|<b>72 / 80 = 90%</b>','策略　/　仅自动采纳赢家稳定的判决　·　模拟数据'],
+['两个 90%，分母不同','换序一致率|90 / 100|全部样本','与人工一致|72 / 80|自动采纳部分','自动采纳却与人工不符|<em>80 − 72 = 8 对</em>','模拟数据　/　还需要逐条复查这 8 对'],
+['回到那条评审意见','甲　“连接后订单会重复，先按订单编号去重再求和。”','哪句话解释了等额订单为何会漏算？|<em>无对应引文</em>','下一轮测试|控制修复建议，只改变解释质量','让裁判接受和被评模型一样严格的测试']
+]
+const chapters=['成对比较','SQL 反例','评分标准','换序对照','论文实测','验收裁判']
+let t=0,playing=false,idx=-1,last=performance.now(),started=false
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
+$('seek').max=D
+function jump(x){started=true;t=Math.min(D,Math.max(0,x));last=performance.now();draw()}
+S.forEach((s,i)=>{
+ let b=document.createElement('button');b.style.flex=s.end-s.start;b.title=s.id+' '+s.title;b.onclick=()=>jump(s.start);$('bar').append(b)
+ if(!i||S[i-1].scene!==s.scene){let n=document.querySelector('nav'),c=document.createElement('button');c.textContent='0'+(n.children.length+1)+' '+chapters[n.children.length];c.onclick=()=>jump(s.start);n.append(c)}
+})
+function draw(){
+ let j=Math.max(0,S.findLastIndex(s=>s.start<=t)),s=S[j],p=(t-s.start)/(s.end-s.start)
+ if(idx!==j){
+ idx=j;let [title,...rows]=B[j],note=rows.pop()
+ $('section').textContent='S0'+s.scene.slice(1)+'　 /　'+s.title
+ $('lesson').innerHTML='<h1>'+title+'</h1><div id="work">'+rows.map(r=>'<div>'+r.split('|').map(a=>'<span>'+a+'</span>').join('')+'</div>').join('')+'</div><div id="note">'+note+'</div>'
+ Array.from($('bar').children).forEach((b,i)=>b.classList.toggle('on',i===j))
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i+1===+s.scene.slice(1)))
+ $('pos').textContent=s.scene.toUpperCase()+' · '+s.id.toUpperCase()+'　'+s.title
+ }
+ let phase=p<.28?0:p<.56?1:2
+ Array.from($('work').children).forEach((r,i)=>r.className=i===phase?'active':i>phase?'muted':'')
+ $('note').style.visibility=p>.68?'visible':'hidden'
+ $('start').style.display=started?'none':'grid'
+ $('sub').textContent=started?s.cues.filter(c=>c[0]<=t).at(-1)?.[1]||'':''
+ $('seek').value=t;$('time').textContent=fmt(t)+' / '+fmt(D)
+ $('play').textContent=playing?'暂停':t>=D?'重播':'播放'
+}
+function toggle(){if(t>=D)t=0;started=true;playing=!playing;last=performance.now();draw()}
+$('play').onclick=toggle;$('screen').onclick=toggle
+$('seek').oninput=e=>jump(+e.target.value)
+$('next').onclick=()=>jump(S[idx+1]?.start??D)
+$('prev').onclick=()=>jump(S[Math.max(0,idx-1)].start)
+$('full').onclick=$('screen').ondblclick=()=>document.fullscreenElement?document.exitFullscreen():$('screen').requestFullscreen()
+document.onkeydown=e=>{if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else jump(t+(e.code==='ArrowLeft'?-5:5))}}
+draw()
+setInterval(()=>{if(playing){let now=performance.now();t=Math.min(D,t+(now-last)*parseFloat($('speed').value)/1000);last=now;if(t>=D)playing=false;draw()}},60)
+</script><style>i{display:inline-block;height:1.6cqw;background:#69ebca}em{font-style:normal;color:#ffb58d}#work>div:has(span:nth-child(2):last-child){grid-template-columns:1.05fr 1fr}#work>div:has(span:nth-child(3)){grid-template-columns:1.6fr 1fr 1fr}#work>div:has(code):has(span:nth-child(2)) span{font-size:2.2cqw}#work>div:has(i) span:last-child{text-align:left}#work>div:has(span:only-child){font-size:2.35cqw}</style></html>

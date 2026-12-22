@@ -1,0 +1,120 @@
+{
+  "worker_id": "elephant_factcheck",
+  "stage": 2,
+  "role": "validator",
+  "status": "partial",
+  "blockers": ["FC01", "FC02"],
+  "confidence": "medium",
+  "report_type": "初审意见的UTF-8编码修复；初审版本指纹存在缺口",
+  "as_of": "2026-12-11",
+  "provenance": {
+    "encoding_repair": "原round1.json和round1.md经PowerShell管道写入时中文实际变为问号；实测CJK字符数均为0。原件保留，不可作为可交付中文报告。本文件由原审本人按实际已完成审查及本会话原始意见重建，不代表新增全文重审。",
+    "initial_review_input_sha256": {
+      "03_handoff.md": null,
+      "_internal/research/dossier.md": null
+    },
+    "fingerprint_gap": "初审首次读取了修改前正文，并据此指出FC01/FC02；但没有在作者修订前冻结这两个文件的SHA。原round1写入时取得的SHA实际已是修订版，随后recheck仍为同一SHA。不能将这些数值冒称初审前版本，也不能从终端文本补造原文件字节。下列legacy_report_input_sha256只原样保留旧报告采样值。当前修订版的有效定点复核另见recheck_utf8。",
+    "legacy_report_input_sha256": {
+      "03_handoff.md": "413fa9ad6980605c21807a185f61a478925e9855fc64b36de68884188e42b2d9",
+      "_internal/research/dossier.md": "ffe31f9a107990cc80e596e97784ac0388895a818a13d488b6ea722cc078fca5",
+      "_internal/claims.json": "a093c440f9e34fa343ac6b6c9cb4c9659acfc0b287e04e5aee8b5f7c0df7cd1e"
+    },
+    "damaged_original_report_sha256": {
+      "round1.json": "4f058e03380b20240acdaf16690efed0f028bdc418432fe1a9547bae9e5e7a32",
+      "round1.md": "623e30d5d1155cdd4b5a63a7fe5200ea1780dce84b5678fd745e7999d31f6e0e"
+    }
+  },
+  "scope": "仅t11模块2共同策划事实核查；未读父会话、未看观众评分、不写剧本、不生成媒体、不修改作者正文。首次审阅对象为03_handoff.md、dossier.md、claims.json。",
+  "overall_initial_opinion": "R2事实路线成立；R1能力关联成立，但原措辞有一处证据跨越。初审两项最小修正不要求撤销路线。此处记录历史意见，当前是否解决以recheck_utf8为准。",
+  "must_fix_at_initial_read": [
+    {
+      "id": "FC01",
+      "location": "初次读取03_handoff.md:13",
+      "original_wording": "现代试验确实用小石片切开象皮；本次肋骨的切痕把这种能力落到遗址证据上。",
+      "problem": "后半句紧接切开象皮，容易把现代实验能力当作AT2具体切皮步骤的遗址证明。肋骨切痕支持石器切割处理象尸，不直接识别切皮步骤。",
+      "minimal_fix": "分别说明现代象足实验表明小石片可以切开象皮，AT2肋骨切痕支持切割处理象尸；注明未直接记录切皮这一步。",
+      "source_location": "paper.txt:501起，Zooarchaeology切痕形态与位置；现代实验合著者公开摘要。",
+      "source_urls": ["https://www.nature.com/articles/s41586-026-11386-7", "https://oeaw.academia.edu/ViolaCSchmid/Papers"]
+    },
+    {
+      "id": "FC02",
+      "location": "初次读取_internal/research/dossier.md:25",
+      "original_wording": "论文不同段落对短期可利用窗口与大象尸体一般可持续时间有不同表述。",
+      "problem": "一般可持续时间容易将张力解释为已确定是不同对象或范围。Discussion明确以像AT2这样大的象尸为比较对象，推测至少持续一月；同文又将取用期推为短于一月。持续存在、营养可用与活动时段可能不同，但所核段落没有清楚调和，不能替作者完成解释。",
+      "minimal_fix": "明确列出短于一月与像AT2这样大的象尸至少持续一月的原文范围，承认未解决张力；本片不用精确倒计时。",
+      "source_location": "paper.txt:566起的Zooarchaeology，以及Discussion的短期取用段、667起至少一月与腐肉段。",
+      "source_url": "https://www.nature.com/articles/s41586-026-11386-7"
+    }
+  ],
+  "verified_findings": [
+    {
+      "claims": ["F01", "F14"],
+      "finding": "论文2026年12月9日发表；AT2约260万年前。Methods列发掘季为2018年2月与2020年2月至3月，不应说成当天新挖到。",
+      "source_location": "paper.txt Published、Main及791起"
+    },
+    {
+      "claims": ["F02"],
+      "finding": "十吨是粗略模型估计：由寰椎关节面宽间接估肢骨长度，再估质量并平均得10,433kg。无完整肢骨，不是称重；约十吨合适，不宜使用虚假的精确度。",
+      "source_location": "paper.txt:763–767，Methods"
+    },
+    {
+      "claims": ["F03", "F04"],
+      "finding": "513件最大径大于20mm的剥片石器，另2件锤石。788件大于10mm的骨齿中11件排除Unit9分析，余777含15件被判断源自Unit9侵蚀的地表标本。777不能全称同一头象的可鉴定骨；数百件石器的口播安全。",
+      "source_location": "paper.txt:314起、455起"
+    },
+    {
+      "claims": ["F05", "F09"],
+      "finding": "右肋319839清理后显出四条平行、V形截面且具内部条纹的痕迹，作者解释为石器切痕。Discussion明写同一肋兼有切痕和牙痕。另3件标本有鳄类特征牙痕；不能因此把同根肋骨的牙痕强定为鳄类。整体到场先后不能确定，但切痕位置支持古人类取用时肋部仍有部分肉。钙结壳限制观察，切痕少不能直接等于处理少。",
+      "source_location": "paper.txt:501起、Fig4及652"
+    },
+    {
+      "claims": ["F06", "F07", "F08", "F10"],
+      "finding": "17组技术拼合、岩料偏好、较低扰动和空间聚集联合支持现场造刃并与象尸处理相连。17至65枚原石来自拼合、色度与体积等方法推估，不是确定65枚、65人或65把刀。作者认为多个个体取用比单个个体更合理，但可同时或重复到访；猎杀、合作分食、精确人数和社群结构均未证实。不证明每片石器都切过肉。",
+      "source_location": "paper.txt:410起、605起、665–674"
+    },
+    {
+      "claims": ["F11"],
+      "finding": "区域Homo和Australopithecus化石背景不是AT2行为者种属身份证；继续称古人类，不指定智人、直立人或确定Homo。象类暂定E.shungurensis，不应称猛犸象。",
+      "source_location": "paper.txt Main区域背景与Methods分类段"
+    },
+    {
+      "claims": ["F12"],
+      "finding": "合著者公开论文页摘要报告印度象后腿下段实验，小石片能够切开象皮；仅支持任务能力，不能倒推AT2切皮动作、四分钟效率、完整十吨象处理流程或古人类人数。卷期为2020，线上发表2021年2月12日；称2021论文可接受。",
+      "source_location": "https://oeaw.academia.edu/ViolaCSchmid/Papers，公开摘要lines99–103；出版方搜索题录"
+    },
+    {
+      "claims": ["F13", "F15"],
+      "finding": "现代航拍和发掘图不能代表古环境录像；不用一个月腐败倒计时合理，但原文时间张力必须保留。",
+      "source_location": "presskit.html Images/Videos；paper.txt:566及667起"
+    }
+  ],
+  "nonblocking_notes": [
+    {
+      "id": "N01",
+      "finding": "媒体包一个发掘图caption称上缘象牙属本次骨架；论文Fig2b明说Unit9c–10接触面的孤立象牙属更晚事件、与考古层无关。所审交接未作该特定误认，当前不构成必改；制作时不能将画面中每根象牙都归入本次象尸。",
+      "source_location": "paper.txt:333；presskit.html Images第五张caption"
+    }
+  ],
+  "source_access": {
+    "nature": "已读本地公开HTML所抽取的正文相关段、Methods和Fig3/Fig4图说；已实际打开Fig3/Fig4本地图像。",
+    "experiment": "出版方直接打开工具失败；搜索题录可读，合著者公开论文页可读摘要。本轮仅摘要判断。",
+    "experiment_pdf.pdf": "实测为DOCTYPE html开头的ORBi Request Item页面，不是PDF，不作为已读实验全文证据。"
+  },
+  "source_sha256": {
+    "paper.html": "6222f5514a56e36023e6cdbf6f1b028d00908e20a6d862c6070fcc76e8ad9bf3",
+    "paper.txt": "6ecc126dffaaff160539f8a970addb67099e933ab2764f4d40e503350b31386c",
+    "presskit.html": "e4e35580b826c66ca3215fe7667c06004d675b3c3ecda3899f950e0f0cfd0063",
+    "experiment.html": "abbc72f707974b0c397d04d52c71e0e52db24bb54dbe1af661260a8be8b53df9",
+    "experiment_pdf.pdf": "7094f596ecf5b31d3b85d75bee1da1d596d7aa7b28fd3bce6677cd73aef514e2",
+    "paper_fig3.png": "f013b9da57cdac5be5b2d163f756cd61cf32dd6adaf933b01de1a67cd36158e4",
+    "paper_fig4.png": "9713021a1c588303096791bf3572ffbf8ebfdefeeaf7c2f07fca6e28dc0fa355"
+  },
+  "unreviewed": [
+    "未独立重算原始空间、石器、测年数据或复现统计，未阅读全文补充材料。",
+    "未读现代实验全文、未看原始实验录像，未核工具石料和操作者技术细节。",
+    "未逐项预览assets全部图片或播放视频，未做生产验收。",
+    "未核传播表现、观众评价、选题排重、CTR和留存，不对吸引力作事实背书。",
+    "未取得论文发现的独立重复验证；本团队新闻稿不是独立证据。"
+  ],
+  "author_files_modified": false
+}

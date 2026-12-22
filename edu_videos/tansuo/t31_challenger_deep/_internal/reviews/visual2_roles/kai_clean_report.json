@@ -1,0 +1,1122 @@
+{
+  "review_version": 2,
+  "worker_id": "/root/v2_role_kai_clean",
+  "improv_worker_id": "v2_kai_writer",
+  "runtime": "codex",
+  "character": "凯",
+  "independent": true,
+  "review_materials": [
+    "script.md",
+    "script.en.md"
+  ],
+  "rewrite_first": true,
+  "status": "complete",
+  "verdict": "pass",
+  "input_sha256": {
+    "script.md": "296ce930a2f91242dfd6cafe47be7a000286d521b2da119c1906463a9c483d29",
+    "script.en.md": "bc87172c1b2fc820a97560f5a57492391a6f8519a0edd502ebd4acd39cdd26f3"
+  },
+  "method": "独立上下文只代入凯；按播放顺序逐次取屏蔽本角色全部措辞的过去对话包，每句先落盘第一人称heard_or_seen/intent/natural_zh/en，15句冻结SHA后才首次揭双稿和校验器。未读旧审稿报告，未读研究稿，未联网、未调用收费服务、未再委派，未修改主稿。",
+  "blind_evidence": {
+    "file": "kai_clean/blind_all15.frozen.jsonl",
+    "sha256": "25decfc95c6c068197b9be2ced4c6168ea80a7cde8ddc8d5931691c3b47f9387",
+    "first_seven_file": "kai_clean/blind_first7.frozen.jsonl",
+    "first_seven_sha256": "0c5dde780424177a6045d1b35a49526219c2f3d4642b637da7b22718075d42f8",
+    "natural_fields_are_frozen_blind_improvisation": true
+  },
+  "source_version_boundaries": [
+    {
+      "ids": [
+        "l01",
+        "l04",
+        "l05",
+        "l07",
+        "l10",
+        "l13",
+        "l16"
+      ],
+      "state": "原稿未冻结阶段逐次包；当时未读取文件指纹，不补造当时SHA。揭稿后核对before_oral_fixes保留稿与包中已见过去林话轮。",
+      "retained_original_sha256": {
+        "script.md": "26b0c3a153a53bc1b3978b8518e67fa51ab9e90ea094668462eac6ff650a2e5d",
+        "script.en.md": "480c19425734a169384e2b05f8424f7302311ef0198176aa9270ecb75aabe5e9"
+      }
+    },
+    {
+      "ids": [
+        "l19",
+        "l21",
+        "l23",
+        "l25",
+        "l28",
+        "l30"
+      ],
+      "state": "主代理第一次通知冻结后逐次包。",
+      "notified_sha256": {
+        "script.md": "b89c67c4ce140b8cd2664aea821f50eb9f9e7aac0fd9ea518fe46544024297ff",
+        "script.en.md": "5bca752c095e793a2341f13d103870ae6c8b6fbfdb0c970e1d2dd1dbb02774ca"
+      }
+    },
+    {
+      "ids": [
+        "l32",
+        "l35"
+      ],
+      "state": "l32包发现l14尾句删除、英文l02指代微调，立即通知主代理；收到最终冻结通知后完成余句。最终揭稿SHA与通知一致。",
+      "input_sha256": {
+        "script.md": "296ce930a2f91242dfd6cafe47be7a000286d521b2da119c1906463a9c483d29",
+        "script.en.md": "bc87172c1b2fc820a97560f5a57492391a6f8519a0edd502ebd4acd39cdd26f3"
+      }
+    }
+  ],
+  "post_reveal_local_recheck": [
+    {
+      "opponent_id": "l02",
+      "affected_role_ids": [
+        "l04",
+        "l05",
+        "l07",
+        "l10",
+        "l13",
+        "l16",
+        "l23"
+      ],
+      "result": "最终中文明确声波完整往返计时、英文明确map来自旧调查；不改变凯已知有声呐地图、不知道水下画面外信息的边界。l23仍只是问能否测远处。"
+    },
+    {
+      "opponent_id": "l12",
+      "affected_role_ids": [
+        "l13",
+        "l16"
+      ],
+      "result": "改成明确旧调查记录并拆句；仍先介绍水母、地点与深度，l13观察姿态并提问成立。"
+    },
+    {
+      "opponent_id": "l14",
+      "affected_role_ids": [
+        "l16",
+        "l19",
+        "l21",
+        "l23",
+        "l25",
+        "l28",
+        "l30",
+        "l32",
+        "l35"
+      ],
+      "result": "删除未核验的没拍到捕食尾句；凯后面没有任何一句依赖这项否定观察，最终逐句自然度判断不受影响。盲写l16的heard保留当时实际听到的旧句，不回写成最终稿。"
+    },
+    {
+      "opponent_id": "l15",
+      "affected_role_ids": [
+        "l16"
+      ],
+      "result": "不再说已回到航线上，改为另处旧记录后接着往下；凯的压力体感问题不需地图位置，顺接成立。"
+    },
+    {
+      "opponent_id": "l18",
+      "affected_role_ids": [
+        "l19"
+      ],
+      "result": "最终明确研究者当时用诱饵装置拍鱼，不要求当前画面显示装置；l19只由已给八千米鱼记录问更深目的地，不依赖装置可见性。"
+    }
+  ],
+  "limitations": [
+    "这是中英文字代入与逐句说出口推演，非真实朗读、非音频听审；不替代母语、事实、配音、画面与成片审查。",
+    "盲包无具体镜头动作，因此l07/l10/l21/l25等观察性台词的自然度按双稿给出的指向和对手承接判断；未宣称已核验实际画面。",
+    "盲写中的natural字段是未见原句时的真实第一反应，不是逐句修稿建议；与正式稿差异不自动构成fail。场标题不等于当前画面，尤其l32盲写误推已见阳光，揭稿后已明确修正判断依据。",
+    "当前工具目录无lookup_dictionary；字典MCP未验证。D1判断只属当前语言判断，没有冒称字典查询通过。"
+  ],
+  "dictionary_mcp": {
+    "available": false,
+    "status": "未验证",
+    "tool_search": "ALL_TOOLS中查lookup_dictionary无匹配；未联网补查"
+  },
+  "actual_audio_listening": false,
+  "blocking_issues": [],
+  "rows": [
+    {
+      "id": "l01",
+      "heard_or_seen": "我只知道这一段要找海面下的目的地；没人给我报过位置、深度或任务细节。",
+      "intent": "我想让同行的人告诉我这次要去海里的哪里。",
+      "natural_zh": "我们这次要下到哪儿？",
+      "natural_en": "Where are we going down to?",
+      "reason": "原句从看不见海底提出定位问题；l02随即介绍声呐，答到了“怎么知道”。我的盲写只问目的地，因为首包没有实际海面画面；揭稿后原句提供了更明确的眼前困惑，不是未来知识。",
+      "spoken_reason": "中“从这里根本看不见”给出提问缘由，后半直接问方法；英先说看不见，再问How do we know，两个短意群像人在船上开口，不背声呐知识。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“怎么知道/How do we know”字面就是索取定位方法，无暗示。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "“看不见”与“怎么知道”是因果提问，无对仗装饰。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "未用声呐等尚未介绍的术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“最深的地方/the deepest part”以海底为显式范围，不是陆地最低点。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "两分句各有观察与问题信息，未同义重复。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先看不见，再问如何知道，l02随后回答。"
+        }
+      },
+      "original": {
+        "script.md": "从这里根本看不见海底，我们怎么知道最深的地方在哪儿？",
+        "script.en.md": "We can't see the bottom from here. How do we know where the deepest part is?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": null,
+          "next": {
+            "id": "l02",
+            "text": "看，这是以前用声呐测出来的。我们量出声波从发出、碰到海底到传回来的时间，再算出水有多深。把很多次测量合起来，就有了这张立体地图。"
+          }
+        },
+        "script.en.md": {
+          "previous": null,
+          "next": {
+            "id": "l02",
+            "text": "Look, this map comes from earlier sonar surveys. We send sound down and time how long it takes to bounce back from the bottom. Put lots of those measurements together, and we get this three-dimensional map."
+          }
+        }
+      }
+    },
+    {
+      "id": "l04",
+      "heard_or_seen": "我刚听林说地图是声呐测出来的；我们的目的地是十点九公里深的挑战者深渊。",
+      "intent": "我想弄明白十点九公里到底有多远，好判断这趟要下多深。",
+      "natural_zh": "十点九公里？有东西能比一下吗？我想不出那有多深。",
+      "natural_en": "Ten point nine kilometers? What can we compare that to? I can't picture how deep that is.",
+      "reason": "l03已交代目的地和深度，原句直接接受去看；不必像我的盲写再问尺度。下一个对手话轮l06已属下潜后的光线问答，接受出发能接上场景推进。",
+      "spoken_reason": "“那就下去看看/Let’s go down and have a look”是听完目的地后对同行人的提议，不替观众总结勇气，也没空喊口号；短是因为此处事情已经说清。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“下去看看/go down and have a look”直接提出行动。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "没有为抖梗追加整齐表态。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "日常行动词，不引入新术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“下去/down”承接l03十点九公里海底目的地。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "一句接受即可，无重复深度数字。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先听目的地，后建议出发，顺序清楚。"
+        }
+      },
+      "original": {
+        "script.md": "那就下去看看。",
+        "script.en.md": "Let's go down and have a look."
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l03",
+            "text": "我们要去这里，马里亚纳海沟的挑战者深渊。大约十点九公里深，是目前发现的海洋最深处。"
+          },
+          "next": {
+            "id": "l06",
+            "text": "两百米以下，阳光就很弱了。越往下越暗，到一千米左右，再往下就没有太阳光了。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l03",
+            "text": "We're heading here, to Challenger Deep in the Mariana Trench. It's about ten point nine kilometers down, the deepest place we've found in the ocean."
+          },
+          "next": {
+            "id": "l06",
+            "text": "Below about two hundred meters, the sunlight gets very faint. It keeps fading as we go down. By around a thousand meters, there's no sunlight left."
+          }
+        }
+      }
+    },
+    {
+      "id": "l05",
+      "heard_or_seen": "我进入了标为黑暗的一段；林还没解释光线为什么变化，我也没有新的深度数字。",
+      "intent": "我想让林解释眼前变暗是不是下潜造成的。",
+      "natural_zh": "外面怎么这么暗了？阳光照不到这儿了吗？",
+      "natural_en": "Why is it so dark out there now? Does sunlight not reach this far down?",
+      "reason": "进入黑暗后问阳光深度，l06正面回答两百米与一千米；和我盲写同属观察变暗后寻因。问句不提前使用l06的分层数字。",
+      "spoken_reason": "中“外面越来越暗了”后接具体疑问，英It’s getting darker后问How far down，像正在下潜的人把眼前变化问出来；没有先说学术分区名。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "阳光“照到多深/reach”按实际光线范围发问，无拟人。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "一项观察接一项问题，无排比。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "不用透光带等未讲术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“外面/out there”与舱内所在位置形成明确边界。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "变暗观察解释了为什么现在问，不是冗余铺垫。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先变暗，后问深度，l06回答。"
+        }
+      },
+      "original": {
+        "script.md": "外面越来越暗了，阳光能照到多深？",
+        "script.en.md": "It's getting darker out there. How far down does sunlight reach?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l03",
+            "text": "我们要去这里，马里亚纳海沟的挑战者深渊。大约十点九公里深，是目前发现的海洋最深处。"
+          },
+          "next": {
+            "id": "l06",
+            "text": "两百米以下，阳光就很弱了。越往下越暗，到一千米左右，再往下就没有太阳光了。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l03",
+            "text": "We're heading here, to Challenger Deep in the Mariana Trench. It's about ten point nine kilometers down, the deepest place we've found in the ocean."
+          },
+          "next": {
+            "id": "l06",
+            "text": "Below about two hundred meters, the sunlight gets very faint. It keeps fading as we go down. By around a thousand meters, there's no sunlight left."
+          }
+        }
+      }
+    },
+    {
+      "id": "l07",
+      "heard_or_seen": "我听林说一千米左右就没有太阳光了，而我们的目的地还在更深处。",
+      "intent": "我想知道接下来怎么在黑暗里看清周围。",
+      "natural_zh": "那后面都得靠我们的灯了？灯能照多远？",
+      "natural_en": "So we'll need our own lights from here? How far can they reach?",
+      "reason": "前句l06讲太阳光减弱，原句转向看见的鱼腹亮点，l08回答是鱼自己发光。我的盲包没有鱼的动作描述，所以盲写问灯；这份差异不能当作原句不自然，也不能冒称我实际看到了鱼。仅就双稿，观察性问题和对手回答吻合。",
+      "spoken_reason": "“那些亮点，是它自己在发光吗”把陌生现象问给林；英破折号只是指出亮点后接问句，实际说话可顺势停一拍，不是念术语或预知发光器。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“自己在发光/coming from the fish itself”直问光的来源。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "指出部位再提问，不做文人对仗。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "“亮点/little lights”用可见特征，未抢说发光器。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "中文“它”需画面里有当前鱼这一锚点；英明说fish。双稿l08紧接灯笼鱼，文字指向明确；实画锚点尚未核验。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "“自己”区分自身光和照射反光，保留有信息。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先指腹部亮点，再问来源，l08答“对”。"
+        }
+      },
+      "original": {
+        "script.md": "它肚子下面那些亮点，是它自己在发光吗？",
+        "script.en.md": "Those little lights under its belly—are they coming from the fish itself?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l06",
+            "text": "两百米以下，阳光就很弱了。越往下越暗，到一千米左右，再往下就没有太阳光了。"
+          },
+          "next": {
+            "id": "l08",
+            "text": "对，是这些灯笼鱼自己发的光。它们肚子上有一排排小小的发光器。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l06",
+            "text": "Below about two hundred meters, the sunlight gets very faint. It keeps fading as we go down. By around a thousand meters, there's no sunlight left."
+          },
+          "next": {
+            "id": "l08",
+            "text": "Yes, these lanternfish make that light themselves. They have rows of tiny light-producing organs along their bellies."
+          }
+        }
+      }
+    },
+    {
+      "id": "l10",
+      "heard_or_seen": "我听林说这些灯笼鱼腹部发光，亮度接近上方微光时，下面的天敌就不容易看见鱼身黑影。",
+      "intent": "我想确认我刚理解的发光用途：这样反而能少被发现。",
+      "natural_zh": "原来它肚子亮一点，下面的鱼反倒更难看见它啊。",
+      "natural_en": "Oh, so lighting up its belly actually makes it harder for a fish below to see it.",
+      "reason": "l09解释鱼腹光，凯注意另一个运动现象，l11再为白点命名海雪。我的盲写原本继续确认鱼的用途；揭稿后转向眼前新现象也合理，原句不提前知道碎屑或食物来源。",
+      "spoken_reason": "中“那些一直往下飘的小白点”是能当场指出的形状与运动；英white bits drifting down through the light同样把观察讲清，简单问What而非背答案。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“小白点/white bits”字面描述物体外观，不把真实雪借来作修辞。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "颜色与下飘共同定位，不为整齐堆词。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "不知道名称就用白点，未说marine snow。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“那些/those”由往下飘、灯光中的白点限定；需后续镜头提供对应锚点。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "“一直”承载持续运动信息，不是多余副词堆叠。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先指出新见现象，l11随后解释组成。"
+        }
+      },
+      "original": {
+        "script.md": "那些一直往下飘的小白点，是什么？",
+        "script.en.md": "What are those little white bits drifting down through the light?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l09",
+            "text": "从下面看，如果肚子上的光和上面的微光差不多亮，鱼身的黑影就不那么明显了。下面的天敌也就更难发现它。"
+          },
+          "next": {
+            "id": "l11",
+            "text": "这叫海雪，里面有上层生物的残骸、排泄物这些碎屑。有些深海动物就吃它们。我们开着灯，才看得这么清楚。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l09",
+            "text": "Look from underneath. If that belly light matches the faint light above, the fish's dark outline is harder to make out. That makes it harder for a predator below to spot it."
+          },
+          "next": {
+            "id": "l11",
+            "text": "That's marine snow: little bits of dead organisms, waste, and other debris from the waters above. Some deep-sea animals feed on it. Our lights are what make it so easy to see."
+          }
+        }
+      }
+    },
+    {
+      "id": "l13",
+      "heard_or_seen": "我先听了海雪是生物碎屑；林现在给我看另一次调查重建的深海水母，地点是Enigma海山，约三千七百米。",
+      "intent": "我想让林帮我辨认眼前这只水母的动作，而不是把别次调查当成本次现场。",
+      "natural_zh": "它就这么停在水里吗？它在等什么？",
+      "natural_en": "Is it just staying there in the water? What's it waiting for?",
+      "reason": "l12先给水母调查记录，凯据静止与伸触手提出等猎物的猜测，l14用“可能”回答，不把行为定论说在凯嘴里。最终l14删去没拍到捕食的尾句，不改变凯的疑问性质。",
+      "spoken_reason": "原句比我的“在等什么”多一个可理解的猜测，但仍以“吗/waiting for prey?”向林求证；触手和猎物是日常可理解词，不是突然背捕食机制。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“等猎物/waiting for prey”对动物行为提出真实猜测，没有拟人感情。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "“伸着触手停在那里”是姿态与位置，不是装饰排比。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "触手/tentacles与猎物/prey在水母语境可理解，无长嵌套。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“它/it”直接承接l12这只水母。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "停留姿态是猜测的依据，并非把“等待”重复两遍。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先看姿态，再猜用途，林再限定“可能”。"
+        }
+      },
+      "original": {
+        "script.md": "它就这么伸着触手停在那里，是在等猎物过来吗？",
+        "script.en.md": "Is it staying there with its tentacles out like that, waiting for prey?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l12",
+            "text": "给你看只水母。这是照着另一次调查的旧记录重建的。当时在马里亚纳的Enigma海山，大约三千七百米深的地方发现了它。"
+          },
+          "next": {
+            "id": "l14",
+            "text": "可能是。触手这样伸开，经过的小动物就可能碰上来。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l12",
+            "text": "Have a look at this jellyfish. This reconstruction is based on an earlier survey recording. It was found near Enigma Seamount in the Marianas, about thirty-seven hundred meters down."
+          },
+          "next": {
+            "id": "l14",
+            "text": "It could be. With its tentacles spread out like that, a passing animal might swim into them."
+          }
+        }
+      }
+    },
+    {
+      "id": "l16",
+      "heard_or_seen": "我听林说水母可能在等小动物碰到触手，但记录没拍到捕食；我们已经回到自己继续向下的航线。",
+      "intent": "我想知道更深处还能不能找到动物。",
+      "natural_zh": "再往下还能看见动物吗？",
+      "natural_en": "Will we still see animals farther down?",
+      "reason": "原句比较外部水压与自己舱内感觉，l17解释舱压和壳。我的盲写问更深动物，因包中没有当前体感任务；揭稿后原句的困惑具体且可对答。水越深水压越大的普通认识不等于提前掌握l17的舱壳机制；凯并没有说出泡沫杯实验。l15最终只说继续下潜，不再依赖已经展示路线地图，也能接此问。",
+      "spoken_reason": "中“可舱里感觉没什么变化”把自己不明白的反差说给林；英How come单独收尾很口语。问的是为什么自己没感觉，不是替林念压力适应结论。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "外压增大、舱内感觉不变都是直接陈述和疑问，无隐喻。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "内外比较承载实际困惑，不是只为句式对称。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "“水压/pressure”是本次下潜的普通物理词，没有引入细胞机制。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“舱里/in here”与“外面/outside”分别给明示锚点。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "保留内外反差才能成立“为什么”，无同义并列。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先提出反差，后问原因，l17回答。"
+        }
+      },
+      "original": {
+        "script.md": "外面的水压越来越大，可舱里感觉没什么变化，这是为什么？",
+        "script.en.md": "The pressure outside keeps going up, but it feels the same in here. How come?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l15",
+            "text": "刚才看的是另一个地方的调查记录。我们接着往下吧。"
+          },
+          "next": {
+            "id": "l17",
+            "text": "因为舱里的气压还跟海面上差不多，外面的水压由这层壳承受。你看演示里的泡沫杯，水从各个方向压它，泡沫里的小气泡被压小，杯子也跟着变小了。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l15",
+            "text": "That survey was at another location. Let's get back to our descent."
+          },
+          "next": {
+            "id": "l17",
+            "text": "Because the air pressure in here stays close to what it is at the surface. This shell holds back the water pressure outside. Watch the foam cup in the demonstration: water presses on it from every direction, squeezing the tiny air bubbles in the foam, so the cup gets smaller."
+          }
+        }
+      }
+    },
+    {
+      "id": "l19",
+      "heard_or_seen": "我听林解释舱壳承受外部水压，看了泡沫杯压小的演示；现在他给我看另一处八千米左右调查记录重建的狮子鱼，提到研究者用带诱饵的装置拍到它。",
+      "intent": "我想知道这种鱼为什么能在这么大的水压下活动。",
+      "natural_zh": "它在八千米深还能游？它的身体怎么受得了那儿的水压？",
+      "natural_en": "It can swim around eight thousand meters down? How does its body cope with that pressure?",
+      "reason": "l18已明说另一处约八千米发现鱼；凯联想到自己十点九公里的目的地，问能否更深，l20用“尚未确认”回应。我的盲写问身体抗压也是可能方向，但原句问活动深度更直接服务当前目的地，不是已经知道最深处无鱼。",
+      "spoken_reason": "“那这些鱼能游到……吗/Can these fish go all the way down”是看完鱼后顺口追问范围，英文where we’re headed帮助对方锁定地点，不强行背发现纪录。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“能游到/can go”直问到达能力，无暗示。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "未把鱼与人的勇气作对仗。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "不说尚未学的生理深度极限术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“我们要去的最深处/where we’re headed”用既定挑战者深渊消歧。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "地点重复以关系从句澄清去处，有实际信息。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先给八千米鱼记录，后问更深目的地，l20再限定证据。"
+        }
+      },
+      "original": {
+        "script.md": "那这些鱼能游到我们要去的最深处吗？",
+        "script.en.md": "Can these fish go all the way down to the deepest part, where we're headed?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l18",
+            "text": "再看这条狮子鱼。这是按马里亚纳另一处八千米左右的调查记录重建的。研究者当时用带诱饵的调查装置拍到了这种鱼。"
+          },
+          "next": {
+            "id": "l20",
+            "text": "我们要去的最深处，目前还没有确认看到鱼。不过那里有别的小动物，到了我们找找看。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l18",
+            "text": "Now look at this snailfish. This reconstruction is based on a survey at another spot in the Marianas, about eight thousand meters down. Researchers filmed these fish using a baited research device."
+          },
+          "next": {
+            "id": "l20",
+            "text": "So far, no one has confirmed seeing fish at the deepest point we're heading to. But there are other small animals there. Let's see what we can find when we arrive."
+          }
+        }
+      }
+    },
+    {
+      "id": "l21",
+      "heard_or_seen": "我听林说目的地最深处还没有确认看到鱼，但有别的小动物；现在这一段来到最深处海床，我还没有听到具体动物名称。",
+      "intent": "我想确认是否已经到底，并让林和我一起找找动物。",
+      "natural_zh": "到底了吗？那些小动物在哪儿？我找找。",
+      "natural_en": "Have we reached the bottom? Where are those little animals? Let me look.",
+      "reason": "l20答应到了找动物，凯先看见海底呼叫林，l22确认到达。我的盲写问到没到，原句则以可见海底发出呼叫；这是实际视觉需实现的观察性句，不是替林提前报测量值。",
+      "spoken_reason": "中“林，看，海底！”和英Lin, look! There’s the bottom!都像人在期待已久后让同伴一起看，不添加“世界最深”知识总结或刻意抖梗。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“看/look”字面要求同伴看海底。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "感叹与呼名用于争取注意，不做装饰。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "只说海底/bottom，无新术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "具体目标“海底/the bottom”明说，镜头需配合可见底。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "短呼叫即可传递发现，无重复确认。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先发现、呼叫，林随后确认到达和停艇。"
+        }
+      },
+      "original": {
+        "script.md": "林，看，海底！",
+        "script.en.md": "Lin, look! There's the bottom!"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l20",
+            "text": "我们要去的最深处，目前还没有确认看到鱼。不过那里有别的小动物，到了我们找找看。"
+          },
+          "next": {
+            "id": "l22",
+            "text": "到了，挑战者深渊。我先把艇停稳，别把底下的泥搅起来。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l20",
+            "text": "So far, no one has confirmed seeing fish at the deepest point we're heading to. But there are other small animals there. Let's see what we can find when we arrive."
+          },
+          "next": {
+            "id": "l22",
+            "text": "We've made it. Challenger Deep. Let me hold us steady so we don't stir up the mud."
+          }
+        }
+      }
+    },
+    {
+      "id": "l23",
+      "heard_or_seen": "我听林确认已到挑战者深渊，他要先停稳艇，免得把底泥搅起来；我还没听见对眼前动物的指认。",
+      "intent": "我想趁停稳后仔细看看海底，寻找林先前提过的小动物。",
+      "natural_zh": "好，我看看底下。那些小动物会在泥上吗？",
+      "natural_en": "Okay, let me look at the bottom. Would those little animals be on the mud?",
+      "reason": "l22为避免搅泥而停艇后，凯由灯光有限提出远处地形测量问题，l24答用声呐。声呐在l02早已介绍过；这里凯只问能不能测，不会未学先知。我的盲写找动物是另一合理方向，不构成拒绝原句的理由。",
+      "spoken_reason": "中先说“一小块”再问远处，英beyond them too承接lights范围；是人在视野受限时要求办法，不是在镜头外念地图功能。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“测出来/map the shape”直接问测量范围，不是把海底拟人。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "近与远用于真实视野差异，没有为整齐造句。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "“海底形状/shape of the seabed”用已知地形概念，无新缩写。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“远处/beyond them”明确指灯光照明范围之外。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "“灯只能照到”说明问题的缘由，删掉会弱化当下动机。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "由当前光照限制提出问题，l24解释测量过程。"
+        }
+      },
+      "original": {
+        "script.md": "灯只能照到这一小块，远处海底的形状也能测出来吗？",
+        "script.en.md": "The lights only reach this little patch. Can we map the shape of the seabed beyond them too?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l22",
+            "text": "到了，挑战者深渊。我先把艇停稳，别把底下的泥搅起来。"
+          },
+          "next": {
+            "id": "l24",
+            "text": "还是用声呐，测出我们附近海底的高低，再加到原来的区域地图上。屏幕上把测量过程放快了，实际得一条一条地测过去。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l22",
+            "text": "We've made it. Challenger Deep. Let me hold us steady so we don't stir up the mud."
+          },
+          "next": {
+            "id": "l24",
+            "text": "We use sonar again to measure the rises and dips around us, then add that to the regional map we already have. We're watching a sped-up version of that process here. In practice, we have to measure one strip at a time."
+          }
+        }
+      }
+    },
+    {
+      "id": "l25",
+      "heard_or_seen": "我听林说现在的声呐测量把附近海底高低补到旧区域地图上，屏幕加速播放，实际要逐条测。",
+      "intent": "我想分清屏幕上能看见的地形和还需要我们用灯找的动物。",
+      "natural_zh": "那地图能看出这些小动物在哪儿吗，还是得我们自己找？",
+      "natural_en": "Can the map show where those little animals are, or do we still need to look for them ourselves?",
+      "reason": "l24说明地图后，凯注意到一个尚未识别的活动小点，l26说看见并拉近，l27才命名。原句没有提前知道端足类；我的盲写继续问地图用途也可能，但发现新运动是自然的注意切换。",
+      "spoken_reason": "“有个小东西在动，你看见了吗/There’s something tiny moving… Do you see it?”对同行人发出共同观察邀请，没把未知小东西说成专业类别。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“小东西/something tiny”直接称尚未辨认的生物，不作比喻。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "观察加确认是实际交互，不是同义反复。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "未用端足类/amphipod。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“那里/over there”需要同一活动目标；l26回应与拉近在双稿中明确承接，实际镜头尚未审。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "“你看见了吗”请求对手确认，不能按冗余删除。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先看见，后共同确认和放大，最后命名。"
+        }
+      },
+      "original": {
+        "script.md": "那里有个小东西在动，你看见了吗？",
+        "script.en.md": "There's something tiny moving over there. Do you see it?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l24",
+            "text": "还是用声呐，测出我们附近海底的高低，再加到原来的区域地图上。屏幕上把测量过程放快了，实际得一条一条地测过去。"
+          },
+          "next": {
+            "id": "l26",
+            "text": "看见了。我把镜头拉近一点，艇就停在这儿。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l24",
+            "text": "We use sonar again to measure the rises and dips around us, then add that to the regional map we already have. We're watching a sped-up version of that process here. In practice, we have to measure one strip at a time."
+          },
+          "next": {
+            "id": "l26",
+            "text": "I see it. I'll zoom in. We'll keep the sub right here."
+          }
+        }
+      }
+    },
+    {
+      "id": "l28",
+      "heard_or_seen": "我听林说他看见了小动物、把镜头拉近，艇停住；他认出这是跟虾蟹同属甲壳动物的端足类，研究者在差不多深处发现过几厘米长的。",
+      "intent": "我想知道这些动物在这么深的海底吃什么。",
+      "natural_zh": "那它在这儿吃什么？也是刚才说的海雪吗？",
+      "natural_en": "What does it eat down here? That marine snow you told me about?",
+      "reason": "l11已经把下沉碎屑解释为部分深海动物食物；l27刚认出端足类，凯问它们是否也吃先前看过的碎屑，l29答“也是”并补充并非全部沉底。原句以疑问表达联想，没有先知道端足类食谱。",
+      "spoken_reason": "中“是不是我们刚才看见的”把提问连到自己的经历；英Do they eat those bits…是简单食物问题，与我盲写的海雪联想相同，避免了突然说专业营养来源。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“吃/eat”与“碎屑/bits”按实际食物问，无修辞。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "没有借食物问题排比总结生命。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "使用已看过碎屑，不强迫说新学分类名。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“它们/they”指l27端足类，“那些”由下沉与刚才所见限定。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "保留过去看到的运动特征有助共同回忆，不重复l29答案。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先认动物，再用已有食物知识提问，林补限定。"
+        }
+      },
+      "original": {
+        "script.md": "它们吃的，是不是我们刚才看见的那些往下沉的碎屑？",
+        "script.en.md": "Do they eat those bits we saw drifting down on the way here?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l27",
+            "text": "这是端足类，跟虾、蟹一样，都是甲壳动物。研究者在差不多这么深的地方，找到过几厘米长的端足类。"
+          },
+          "next": {
+            "id": "l29",
+            "text": "对，那些碎屑也是它们的食物。不过很多在路上就被吃掉或分解了，只有一部分能沉到底。还有一些食物会顺着斜坡来到这里。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l27",
+            "text": "That's an amphipod. Like shrimp and crabs, it's a crustacean. Researchers have found amphipods a few centimeters long at roughly this depth."
+          },
+          "next": {
+            "id": "l29",
+            "text": "Yes, that debris is part of their food supply. A lot gets eaten or breaks down on the way, so only some of it reaches the bottom. Food can also come down the slopes into here."
+          }
+        }
+      }
+    },
+    {
+      "id": "l30",
+      "heard_or_seen": "我听林说碎屑是端足类食物的一部分，很多在下沉路上被吃掉或分解，只有部分沉底；斜坡也能送来食物。",
+      "intent": "我想知道食物来源是不是能用采样确认。",
+      "natural_zh": "我们能取一点海底的泥看看吗？里面也会有那些碎屑吧？",
+      "natural_en": "Can we take a little mud from the bottom to look at? Would some of that debris be in it?",
+      "reason": "泡沫杯在l17已经明确演示被压小，端足类在l27已经认出，所以凯有两个实际已知对象可比较。先问食物、再问为什么动物没像杯子一样压小，并非答非所问；l31直接说明气泡与水、细胞适应。不能把l31后来的答案当成凯此刻已知。",
+      "spoken_reason": "“刚才那个泡沫杯……这个小家伙怎么……”是由旧演示提出眼前疑问；英The pressure shrank that foam cup后接Why doesn’t it shrink…把疑问说得很直，未替林念细胞。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "杯被压小、动物没有同样变小是实际比较；“小家伙/little creature”作当前动物称呼，不承载活比喻。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "两对象比较是提问所需，不为美感对仗。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "泡沫杯是l17已介绍对象，不用可压缩性等术语。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“刚才那个/that”锚定杯演示，“这个/this”锚定当前端足类；英it指上一句pressure，宾语this creature明示。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "两对象都需说出才说明矛盾，非同义重复。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先回忆已演示杯，再问当前动物，l31解释差异。"
+        }
+      },
+      "original": {
+        "script.md": "刚才那个泡沫杯被水压压小了，这个小家伙怎么没被压小？",
+        "script.en.md": "The pressure shrank that foam cup. Why doesn't it shrink this little creature too?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l29",
+            "text": "对，那些碎屑也是它们的食物。不过很多在路上就被吃掉或分解了，只有一部分能沉到底。还有一些食物会顺着斜坡来到这里。"
+          },
+          "next": {
+            "id": "l31",
+            "text": "泡沫里有很多气泡，很容易被压小。它身体里主要是水，就没那么容易压缩了。不过高压还是会影响细胞，它能在这里生活，身体也得适应这里的压力。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l29",
+            "text": "Yes, that debris is part of their food supply. A lot gets eaten or breaks down on the way, so only some of it reaches the bottom. Food can also come down the slopes into here."
+          },
+          "next": {
+            "id": "l31",
+            "text": "Foam is full of air bubbles that squeeze down easily. This animal's body is mostly water, which is much harder to compress. High pressure still affects its cells, but they've adapted to work under it."
+          }
+        }
+      }
+    },
+    {
+      "id": "l32",
+      "heard_or_seen": "我听林解释泡沫的气泡容易压小，动物身体大部分是水，不容易压缩，高压仍影响细胞而它已适应；现在这一段是回到阳光里。",
+      "intent": "我想确认下潜观察结束、我们正在回到海面。",
+      "natural_zh": "我们往上走了吗？外面又能见到光了。",
+      "natural_en": "Are we heading back up now? I can see light out there again.",
+      "reason": "凯已到十点九公里海底并问过小动物，现回到海沟本身追问形成原因，l33用板块剖面回答。我的盲写误把场标题“回到阳光里”当作眼前已上浮；正式原句并不作这个假设，且l34才开始返航，原句更符合真正对话顺序。",
+      "spoken_reason": "“这么深的一条海沟，是怎么形成的/How did this trench get so deep?”像人在到过深处后想问成因，英一句短问也自然；没有提前说板块俯冲或替观众念结论。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“怎么形成/How did…get so deep”字面索取成因。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "没有抒情升华或形容词排比。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "只用已知海沟/trench，不抢说板块。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“这么深/so deep”锚定l03数字及已到海底经历，不指另一海沟。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "一句成因问题，无客套或专业限定堆叠。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "先完成下潜体验，再问成因，l33回答后l34返航。"
+        }
+      },
+      "original": {
+        "script.md": "这么深的一条海沟，是怎么形成的？",
+        "script.en.md": "How did this trench get so deep?"
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l31",
+            "text": "泡沫里有很多气泡，很容易被压小。它身体里主要是水，就没那么容易压缩了。不过高压还是会影响细胞，它能在这里生活，身体也得适应这里的压力。"
+          },
+          "next": {
+            "id": "l33",
+            "text": "看这个剖面。太平洋板块在这里向下弯，慢慢移到另一块板块下面，海沟就在它向下弯的地方形成。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l31",
+            "text": "Foam is full of air bubbles that squeeze down easily. This animal's body is mostly water, which is much harder to compress. High pressure still affects its cells, but they've adapted to work under it."
+          },
+          "next": {
+            "id": "l33",
+            "text": "Look at this cross-section. The Pacific Plate bends downward here and slowly moves beneath another plate. The trench forms where it bends down."
+          }
+        }
+      }
+    },
+    {
+      "id": "l35",
+      "heard_or_seen": "我刚听林用剖面解释板块下弯形成海沟，又说放掉艇下面的配重让艇变轻、上浮。",
+      "intent": "我想在离开前再看一眼刚找到的小动物。",
+      "natural_zh": "先让我再看它一眼。好，我们回去吧。",
+      "natural_en": "Let me have one more look at it. Okay, let's go back up.",
+      "reason": "l34宣布返航，凯想继续看刚才端足类录像，向林提出保存请求；l36明确已存并约回去看。我的盲写只想再看一眼，原句更具体地给林可执行的事，不凭空赋予凯保存装置知识。",
+      "spoken_reason": "中“帮我存一下吧，我还想再看看”是带理由的实际请求；英Could you save…? I’d like to watch it again语气自然，不写宏大的感悟，也没有为结尾硬造金句。",
+      "verdict": "pass",
+      "language_verdicts": {
+        "zh": "pass",
+        "en": "pass"
+      },
+      "talkstyle": {
+        "D1": {
+          "verdict": "pass",
+          "reason": "“帮我存/save”字面请求保存视频，没有委婉暗示别的意图；礼貌问式仍明确请求。"
+        },
+        "D2": {
+          "verdict": "pass",
+          "reason": "未用对仗或口号收尾。"
+        },
+        "D3": {
+          "verdict": "pass",
+          "reason": "“录像/video”日常词，不引入硬件操作细节。"
+        },
+        "D4": {
+          "verdict": "pass",
+          "reason": "“刚才那只/the little creature”指刚看过的端足类，l36的Saved it承接录像。"
+        },
+        "D5": {
+          "verdict": "pass",
+          "reason": "“还想再看看”说明保存目的，非重复“存一下”。"
+        },
+        "D6": {
+          "verdict": "pass",
+          "reason": "返航引出保存请求，林随后确认完成。"
+        }
+      },
+      "original": {
+        "script.md": "刚才那只小动物的录像，帮我存一下吧，我还想再看看。",
+        "script.en.md": "Could you save that video of the little creature? I'd like to watch it again."
+      },
+      "adjacent_opponent_turns": {
+        "script.md": {
+          "previous": {
+            "id": "l34",
+            "text": "好了，我们回去吧。艇下面的重物叫配重。现在把它们放掉，艇变轻了，就能往上浮。"
+          },
+          "next": {
+            "id": "l36",
+            "text": "存好了，回去再看。"
+          }
+        },
+        "script.en.md": {
+          "previous": {
+            "id": "l34",
+            "text": "All right, let's head back up. I'll release the weights underneath us. That makes the sub lighter so it can rise."
+          },
+          "next": {
+            "id": "l36",
+            "text": "Saved it. We can watch it again when we're back."
+          }
+        }
+      }
+    }
+  ]
+}

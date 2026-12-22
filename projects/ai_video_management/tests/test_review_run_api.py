@@ -10,10 +10,11 @@ from libs.common.origin import BoundOrigin
 from libs.common.repo_root import RepoRoot
 from libs.infrastructure.readers.review_run__reader import ReviewRunReader
 from tests.conftest import make_app
+from tools.internal_archive import InternalArchive
 
 
 def write_run(tmp_path, drama, name, **extra):
-    d = tmp_path / "ai_videos" / drama / "reviews" / name
+    d = tmp_path / "ai_videos" / drama / "_internal" / "reviews" / name
     d.mkdir(parents=True)
     run = {"id": name, "title": name, "episode": "ep01", "loop": 1, "state": "已完成", "created_at": name.split("_")[1],
            "items": [{"status": "done", "findings": {"重出": 2, "记录": 1}}, {"status": "failed"}, {"status": "pending"}], **extra}
@@ -24,8 +25,8 @@ def write_run(tmp_path, drama, name, **extra):
 def test_lists_runs_of_flat_and_series_dramas_newest_first(tmp_path):
     old = write_run(tmp_path, "demo", "ep01_20261101-080000_pregen_r1")
     new = write_run(tmp_path, "series/demo2", "ep02_20261102-080000_pregen_r2", loop=2, chain="ep02_x_r1")
-    (tmp_path / "ai_videos" / "demo" / "reviews" / "broken").mkdir()
-    (tmp_path / "ai_videos" / "demo" / "reviews" / "broken" / "checklist.json").write_text("{", encoding="utf-8")
+    (tmp_path / "ai_videos" / "demo" / "_internal" / "reviews" / "broken").mkdir()
+    (tmp_path / "ai_videos" / "demo" / "_internal" / "reviews" / "broken" / "checklist.json").write_text("{", encoding="utf-8")
     runs = ReviewRunReader(ExposedTree(tmp_path)).list().runs
     assert [r["dir"] for r in runs] == [new, old]
     assert runs[0]["drama"] == "ai_videos/series/demo2" and runs[0]["loop"] == 2 and runs[0]["chain"] == "ep02_x_r1"
@@ -65,20 +66,38 @@ def test_checklist_endpoint_reads_runs_over_the_file_size_cap(tmp_path):
     client = TestClient(make_app(RepoRoot(path=tmp_path), BoundOrigin(host="127.0.0.1", port=8766)), base_url="http://127.0.0.1:8766")
     ok = client.get("/api/review-runs/checklist", params={"path": rel})
     assert ok.status_code == 200 and ok.json()["id"] == "ep01_20261108-153205_pregen_r2"
-    for bad in ("ai_videos/demo", "ai_videos/demo/reviews/missing", "ai_videos/demo/reviews/../reviews/x", "../x/reviews/y"):
+    for bad in ("ai_videos/demo", "ai_videos/demo/_internal/reviews/missing", "ai_videos/demo/_internal/reviews/../reviews/x", "../x/reviews/y"):
         assert client.get("/api/review-runs/checklist", params={"path": bad}).status_code == 404, bad
 
 
 def test_lists_and_reads_edu_video_line_reviews(tmp_path):
-    """教学视频台词审（tools/edu_review.py）的审查单在 edu_videos/<系列>/<知识点>/reviews/lines_rN/（用户 2026-11-08：审查结果记录在审查单下面）。"""
-    d = tmp_path / "edu_videos" / "ai_terms" / "t01_overfitting" / "reviews" / "lines_r1"
+    """教学视频台词审（tools/edu_review.py）的审查单在 edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/（用户 2026-11-08：审查结果记录在审查单下面）。"""
+    d = tmp_path / "edu_videos" / "ai_terms" / "t01_overfitting" / "_internal" / "reviews" / "lines_r1"
     d.mkdir(parents=True)
     run = {"id": "lines_r1", "title": "t01 · 台词审 第 1 轮", "episode": "t01_overfitting", "loop": 1, "stage": "lines",
            "state": "已收轮", "created_at": "2026-11-08T22:28:00", "items": [{"status": "done"}]}
     (d / "checklist.json").write_text(json.dumps(run, ensure_ascii=False), encoding="utf-8")
     reader = ReviewRunReader(ExposedTree(tmp_path))
     runs = reader.list().runs
-    assert [r["dir"] for r in runs] == ["edu_videos/ai_terms/t01_overfitting/reviews/lines_r1"]
+    assert [r["dir"] for r in runs] == ["edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1"]
     assert runs[0]["drama_name"] == "t01_overfitting" and runs[0]["stage"] == "lines"
-    assert reader.checklist("edu_videos/ai_terms/t01_overfitting/reviews/lines_r1")["title"] == "t01 · 台词审 第 1 轮"
-    assert reader.checklist("edu_videos/ai_terms/reviews/lines_r1") is None
+    assert reader.checklist("edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1")["title"] == "t01 · 台词审 第 1 轮"
+    assert reader.checklist("edu_videos/ai_terms/_internal/reviews/lines_r1") is None
+
+
+def test_archived_reports_and_corrections_remain_readable(tmp_path):
+    rel = write_run(tmp_path, "demo", "ep01_20261101-080000_pregen_r1")
+    run = tmp_path / rel
+    report = run / "reports" / "physics__a.md"
+    report.parent.mkdir()
+    report.write_text("报告原文", encoding="utf-8")
+    corrections = run / "corrections.json"
+    corrections.write_text('{"summary": {}}', encoding="utf-8")
+    InternalArchive.pack(run, run / "archive.jsonl", files=[report, corrections])
+    report.unlink()
+    corrections.unlink()
+
+    client = TestClient(make_app(RepoRoot(path=tmp_path), BoundOrigin(host="127.0.0.1", port=8766)), base_url="http://127.0.0.1:8766")
+    response = client.get("/api/file", params={"path": f"{rel}/reports/physics__a.md"})
+    assert response.status_code == 200 and response.json()["content"] == "报告原文"
+    assert ReviewRunReader(ExposedTree(tmp_path)).list().runs[0]["corrections"] is True

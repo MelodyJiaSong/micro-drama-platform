@@ -1,0 +1,465 @@
+{
+ "version": 1,
+ "lang": "en",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.en.json",
+ "total": 287.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "Same P&L, different sector?",
+   "start": 0.0,
+   "duration": 12,
+   "speech_need": 11.82,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "How can January's profit move from Technology to Financials without changing total profit? Watch what happens when we update a sector label.",
+     "start": 0.6,
+     "end": 10.02,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "Sector results after a backtest",
+   "start": 12.0,
+   "duration": 12,
+   "speech_need": 11.52,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Say we've tested a trading strategy on past data. Now we want to see how much it made or lost in each sector, using the sector each stock belonged to when we traded it.",
+     "start": 0.6,
+     "end": 10.72,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "One stock, changing sector",
+   "start": 24.0,
+   "duration": 14,
+   "speech_need": 13.26,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Our made-up stock is STAR. We'll call it EQ001 throughout. It moves from Technology to Financials on February first, 2026. For now, assume we knew about the change that day.",
+     "start": 0.6,
+     "end": 12.46,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st4",
+   "src": "s1_st4",
+   "title": "Unchanged trades",
+   "start": 38.0,
+   "duration": 15,
+   "speech_need": 14.21,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "A January twentieth trade made 1000 yuan. A February tenth trade lost four hundred. Total profit: six hundred yuan. These are simulated records. We'll only change how sector labels are stored.",
+     "start": 0.6,
+     "end": 13.41,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "Changed labels: two storage choices",
+   "start": 53.0,
+   "duration": 15,
+   "speech_need": 14.48,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "This is called a slowly changing dimension, or S C D. It's how we keep track of details that change, like a stock's sector. We can replace the old label, or keep it and add a new version.",
+     "start": 0.6,
+     "end": 13.68,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "SCD1: overwrite",
+   "start": 68.0,
+   "duration": 11,
+   "speech_need": 10.01,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD1, we replace Technology with Financials in the same row for EQ001. The old sector value is gone from that row.",
+     "start": 0.6,
+     "end": 9.21,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "Both use today's sector",
+   "start": 79.0,
+   "duration": 11,
+   "speech_need": 10.86,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Connect both trades to that current sector, and both land in Financials: six hundred yuan in total. Technology gets zero. Neither trade's profit or loss changed.",
+     "start": 0.6,
+     "end": 10.06,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st4",
+   "src": "s2_st4",
+   "title": "Which moment matters?",
+   "start": 90.0,
+   "duration": 10,
+   "speech_need": 9.79,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "That tells us where the past trades go if we use today's sector labels. But what sector was the stock actually in when each trade happened?",
+     "start": 0.6,
+     "end": 8.99,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD2: keep versions",
+   "start": 100.0,
+   "duration": 9,
+   "speech_need": 8.93,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD2 keeps the Technology version and adds a Financials version. Each has a time interval showing when that description applies.",
+     "start": 0.6,
+     "end": 8.13,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "Adjacent effective intervals",
+   "start": 109.0,
+   "duration": 12,
+   "speech_need": 11.74,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "The Technology version starts on January first and ends just before February first. That's when the Financials version begins. So one version ends exactly where the next one starts.",
+     "start": 0.6,
+     "end": 10.94,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "One stock, two versions",
+   "start": 121.0,
+   "duration": 16,
+   "speech_need": 15.12,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "EQ001 tells us which stock it is. Each sector record has its own number: one hundred one for the old record, one hundred two for the new one. Those are the version keys. It's still one stock.",
+     "start": 0.6,
+     "end": 14.31,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st4",
+   "src": "s3_st4",
+   "title": "Another change, another version",
+   "start": 137.0,
+   "duration": 12,
+   "speech_need": 11.76,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "When a detail you want to track changes, save another version. “Type two” doesn't mean just two versions. And a price change doesn't mean you need a new sector record.",
+     "start": 0.6,
+     "end": 10.96,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "January profit: Technology",
+   "start": 149.0,
+   "duration": 8,
+   "speech_need": 7.19,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "The January twentieth trade falls in the Technology period. So its thousand-yuan profit goes to Technology.",
+     "start": 0.6,
+     "end": 6.39,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "February loss: Financials",
+   "start": 157.0,
+   "duration": 10,
+   "speech_need": 9.25,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "February tenth falls inside the Financials interval. Its four hundred yuan loss belongs to Financials. Keep that minus sign: this sector lost money.",
+     "start": 0.6,
+     "end": 8.45,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "Same total, different groups",
+   "start": 167.0,
+   "duration": 10,
+   "speech_need": 9.99,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Both ways still add up to six hundred yuan. Keeping the old versions means we can use the sector each stock was in when we traded it.",
+     "start": 0.6,
+     "end": 9.19,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st4",
+   "src": "s4_st4",
+   "title": "Start inclusive, end exclusive",
+   "start": 177.0,
+   "duration": 10,
+   "speech_need": 9.4,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Include the interval's start and exclude its end. A trade on February first matches Financials only, so the boundary doesn't count it twice.",
+     "start": 0.6,
+     "end": 8.6,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st1",
+   "src": "s5_st1",
+   "title": "Don't count a trade twice",
+   "start": 187.0,
+   "duration": 18,
+   "speech_need": 17.71,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "If we match by stock ID alone, each trade gets paired with both sector records. Now we've counted every trade twice, so total profit incorrectly comes out as twelve hundred yuan. Use the trade date to pick the right record—or save that record's version key with the trade.",
+     "start": 0.6,
+     "end": 16.91,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st2",
+   "src": "s5_st2",
+   "title": "Versions need historical data",
+   "start": 205.0,
+   "duration": 8,
+   "speech_need": 7.86,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Keeping versions only helps if you have the old information to begin with. Here, we're assuming we knew about the sector change on the day it happened.",
+     "start": 0.6,
+     "end": 7.06,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st3",
+   "src": "s5_st3",
+   "title": "Effective then, known then?",
+   "start": 213.0,
+   "duration": 21,
+   "speech_need": 20.41,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "If you're testing which stocks you would have picked, there's another date to record: when the information was actually available. A sector change might apply from February first but only reach you later. Using it in a test of what you could have known on February first would let future information slip into the test.",
+     "start": 0.6,
+     "end": 19.61,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st4",
+   "src": "s5_st4",
+   "title": "History also supports today's view",
+   "start": 234.0,
+   "duration": 8,
+   "speech_need": 7.19,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Keeping the old records also lets you check today's sector. Just select the version that's effective now.",
+     "start": 0.6,
+     "end": 6.39,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st1",
+   "src": "s6_st1",
+   "title": "March: Industrials. January's profit?",
+   "start": 242.0,
+   "duration": 13,
+   "speech_need": 12.81,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Now suppose STAR changes to Industrials in March. Where does January's profit go under the current classification, and under the classification at trade time?",
+     "start": 0.6,
+     "end": 9.01,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st2",
+   "src": "s6_st2",
+   "title": "Industrials now, Technology then",
+   "start": 255.0,
+   "duration": 11,
+   "speech_need": 10.97,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Under the current classification, Industrials. At trade time, still Technology. The label changes. The total trading profit stays the same.",
+     "start": 0.6,
+     "end": 9.17,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st3",
+   "src": "s6_st3",
+   "title": "Question first, storage second",
+   "start": 266.0,
+   "duration": 12,
+   "speech_need": 11.57,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "S C D one replaces the old label. S C D two keeps versions and says when each one applies. Which one should you use? That depends on what you're trying to find out.",
+     "start": 0.6,
+     "end": 10.77,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st4",
+   "src": "s6_st4",
+   "title": "Current sector or historical sector?",
+   "start": 278.0,
+   "duration": 9,
+   "speech_need": 8.53,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Before you group your results, ask: do you want today's sector, or the sector each stock was in when you traded it?",
+     "start": 0.6,
+     "end": 7.73,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

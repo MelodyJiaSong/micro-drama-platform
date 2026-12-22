@@ -1,0 +1,100 @@
+{
+  "worker_id": "pilot_take",
+  "stage": "post_generation_pilot_visual_rereview",
+  "role": "validator",
+  "level": "science_and_director_visual",
+  "status": "complete",
+  "overall_verdict": "no_blocker_seen_in_static_samples",
+  "confidence": "high",
+  "reviewer_runtime": "same Codex independent reviewer as original review",
+  "review_date": "2026-11-28",
+  "scope": "V16两语 video_edit01.mp4 的全段静态采样及9秒剪点复核；不替代完整动态播放、音频听审或最终成片审查",
+  "previous_report": {
+    "path": "reviews/release146/pilot_take_visual.json",
+    "sha256": "4861f1ba21bd0991d0d13d40c2b3615e99043b4a325da45adc3f08e14570f069",
+    "original_blocked_verdict_preserved": true,
+    "note": "原片双语尾段回退拒绝结论继续有效，本报告仅绑定派生take。"
+  },
+  "edit_spec": "reviews/release146/pilot_edit.json",
+  "method": {
+    "actual_image_inspection": true,
+    "sheets_viewed": 6,
+    "nominal_sample_frames_viewed_in_sheets": 64,
+    "frames_per_second": 2,
+    "full_resolution_cut_frames_viewed": [
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_zh_edit01_8_95.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_zh_edit01_9_0.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_zh_edit01_9_05.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_en_edit01_8_95.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_en_edit01_9_0.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_en_edit01_9_05.png"
+    ],
+    "cut_frame_method": "ffmpeg从两条派生原文件各抽8.95s、9.00s、9.05s的1280x720帧，再逐张view_image。",
+    "sha256_recomputed": true,
+    "compressed_audio_packet_check": "独立运行ffmpeg -map 0:a:0 -c copy -f hash -hash sha256；同语原/派生输出哈希一致。该验证不解读对白、不代替听审。",
+    "full_continuous_motion_playback": "not_done",
+    "audio_listening": "not_done",
+    "remote_asr": "not_run_unavailable",
+    "local_models_or_local_gpu": "not_used"
+  },
+  "blockers": [],
+  "resolved_original_findings": [
+    {"id": "V16_EN_END_STATE_RESET", "status": "resolved_in_edit01_static_samples_only"},
+    {"id": "V16_ZH_END_STATE_RESET", "status": "resolved_in_edit01_static_samples_only"}
+  ],
+  "takes": [
+    {
+      "task": "V16/zh/edit01",
+      "source": "renders/release146_720p/V16/zh/video_edit01.mp4",
+      "sha256": "e052e08296b4eb1a504a5fdf01238cce790c0bac73f46d9b25dd03f7fa9be4e1",
+      "original_sha256": "6d47bc61438cef5e1514801166db10080b92c173763a6713b44a5fa43286494b",
+      "manifest": "renders/release146_720p/V16/zh/inspection_edit01/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg", "sheet_03.jpg"],
+      "nominal_samples_seconds": "0.0–14.5，每0.5秒；30格",
+      "verdict": "no_blocker_seen_in_static_samples",
+      "observations": [
+        "0–4.5s保留完整颗粒与膜内陷封口；5.5–7.5s完整LDL有独立透明囊泡边界，8–8.95s原外壳和白带失去完整性，形成小滴/示踪点，未直接把完整ApoB球原样变成储存脂滴。",
+        "8.95s仍是处理腔内的散解结果；9.00s清楚硬切到透明细胞包住多个无白带的光滑金色脂滴的外景，9.05s继续此状态。未在这些切点帧见黑帧、白闪或两个空间混叠。",
+        "9–14.5s拉远后，含脂滴细胞持续在内皮下纤维基质内，红细胞只在上方血流侧；没有回退到旧LDL膜杯或出现胞外大型LDL。",
+        "尾段两人回到左下平台观察，衣着、发型和包仍与本次身份参考相容；未见进入细胞或接触分子。"
+      ],
+      "audio_packet_sha256_original_and_derived": "7dbfc576c0ca8993d667f5cfec73a92401c9d0eddb41dbdf8a4099bcf4167473",
+      "format_duration_original_seconds": 15.071995,
+      "format_duration_derived_seconds": 15.083333
+    },
+    {
+      "task": "V16/en/edit01",
+      "source": "renders/release146_720p/V16/en/video_edit01.mp4",
+      "sha256": "c3e478322f558f8e5237ba00a12371708aa67e5e9a4bafa9a1aea9a9d63e17e5",
+      "original_sha256": "e9cfee59a6da9adf58f0298dba577ccf0ef1a13e0b034b1819996fac81097347",
+      "manifest": "renders/release146_720p/V16/en/inspection_edit01/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg", "sheet_03.jpg"],
+      "nominal_samples_seconds": "0.0–16.5，每0.5秒；34格",
+      "verdict": "no_blocker_seen_in_static_samples",
+      "observations": [
+        "0–4.5s保留膜包裹并封口，5.5–7s保留囊泡边界；7.5–8.95s完整颗粒外壳/白带逐步散解，未见完整LDL裸露于胞质的确定证据。",
+        "8.95s是处理腔中的示踪点/小滴；9.00s硬切至被透明细胞包住的光滑脂滴近景，9.05s仍为同一状态。没有完整LDL白带转移到新脂滴。",
+        "9–16.5s拉远持续保留胞内脂滴、含滴细胞与壁内纤维基质；13.5s后上方连续内皮与血侧红细胞明确，未再出现原片15s起的完整LDL回退。",
+        "末段平台人物回画，动作仍为观察和指示，未形成斑块或与分子互动。"
+      ],
+      "audio_packet_sha256_original_and_derived": "4e59ba804b638837d85e8de78b16e2074d8e60c010d502b6bbab6c297c41acb7",
+      "format_duration_original_seconds": 17.056009,
+      "format_duration_derived_seconds": 17.083333
+    }
+  ],
+  "flags_and_remaining_scope": [
+    "9秒剪点是清楚的时间/尺度省略：处理腔直接切整细胞，不能将这版称为一镜连续穿越细胞或生化反应的完整逐秒重现。科学含义可读，但最终后期须准确标注处理过程简化、时间压缩/结构示意。当前派生视频尚无这些后期文字，未验收其实际排字。",
+    "处理区室与胞质转运之间的详细再酯化机制未完整展现；当前剪辑只支持简化的摄取、处理后储存及脂质仍在壁内这一点。",
+    "同语原/派生压缩音频包内容相同；容器时长zh增加约11ms、en增加约27ms，均不足一24fps视频帧，不能宣称容器时长逐位不变。",
+    "未完整连续播放；半秒采样与剪点帧不能证明所有中间帧的运动平滑、口型及穿模都已通过。各片最后采样点至文件末尾余段未逐帧查看。",
+    "未听音频、未运行远程ASR；发音、音色、声线性别、对白准确性、词尾完整性及音画同步仍未验收。",
+    "本报告没有复核后续拼接V17时的重复拉远与整集节奏，也没有批准最终人工剪辑。"
+  ],
+  "repository_checks": {
+    "sync_agent_config_check": "pass",
+    "check_agent_skills": "pass, 9 shared skills",
+    "workflow_catalog_check": "pass, 11 groups / 254 sources, continuous numbering",
+    "followup_check_all": "本子会话通过；命令同时提示其他会话或历史待补条目，未冒称全库待补清零。"
+  },
+  "freeze": "本报告仅绑定上述两条派生SHA；原片拒绝报告保持原样。"
+}

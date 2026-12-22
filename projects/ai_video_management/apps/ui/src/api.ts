@@ -20,13 +20,18 @@ async function readJson<T>(response: Response): Promise<T> {
   return JSON.parse(text) as T;
 }
 
-export async function fetchTree(): Promise<TreeNode> {
+let treeRequest: Promise<TreeNode> | null = null;
+
+export function fetchTree(): Promise<TreeNode> {
+  if (!treeRequest) treeRequest = loadTree().finally(() => { treeRequest = null; });
+  return treeRequest;
+}
+
+async function loadTree(): Promise<TreeNode> {
   // `no-store`: after a delete/rename the left-nav tree must reflect the
   // current filesystem. Without it the browser can serve a cached /api/tree
   // and a deleted file keeps showing in the sidebar.
-  // `lazy=1` (follow-up 280): navigation plus the first folder levels; deeper
-  // folders are `lazy` stubs filled by `fetchSubtree` when opened.
-  const response = await fetch("/api/tree?lazy=1", {
+  const response = await fetch("/api/tree/index", {
     method: "GET",
     headers: { Accept: "application/json" },
     cache: "no-store",
@@ -34,9 +39,14 @@ export async function fetchTree(): Promise<TreeNode> {
   return readJson<TreeNode>(response);
 }
 
+export async function fetchBranch(path: string): Promise<TreeNode> {
+  const response = await fetch(`/api/tree/branch?path=${encodeURIComponent(path)}`, { cache: "no-store" });
+  return readJson<TreeNode>(response);
+}
+
 /** One lazy folder's contents, `depth` folder levels deep (0 = everything). */
 export async function fetchSubtree(path: string, depth = 1): Promise<TreeNode> {
-  const response = await fetch(`/api/tree/subtree?path=${encodeURIComponent(path)}&depth=${depth}`, {
+  const response = await fetch(`/api/tree/subtree?path=${encodeURIComponent(path)}&depth=${depth}&shallow=1`, {
     method: "GET",
     headers: { Accept: "application/json" },
     cache: "no-store",
@@ -279,4 +289,107 @@ export async function fetchReviewChecklist<T = unknown>(dir: string): Promise<T>
 export async function fetchReviewRuns(): Promise<{ runs: ReviewRunSummary[] }> {
   const response = await fetch("/api/review-runs", { method: "GET", headers: { Accept: "application/json" }, cache: "no-store" });
   return readJson<{ runs: ReviewRunSummary[] }>(response);
+}
+
+export async function fetchTools(): Promise<import("./lib/toolWorkbench").ToolCatalog> {
+  const response = await fetch("/api/tools", { headers: { Accept: "application/json" }, cache: "no-store" });
+  return readJson<import("./lib/toolWorkbench").ToolCatalog>(response);
+}
+
+export interface CreationHistoryItem {
+  id: string;
+  mode: import("./lib/toolWorkbench").CreationMode;
+  state: string;
+  prompt: string;
+  created_at: number;
+  voice_name?: string;
+  voice_gender?: "male" | "female" | "unknown";
+  model?: string;
+  retry_of?: string;
+  voice_id?: string;
+  collection?: string;
+  sample_profile?: string;
+  sample_label?: string;
+  voice_settings?: { stability?: number; similarity_boost?: number };
+  failure?: string;
+  artifacts: { name: string; kind: string; submit_id?: string; path?: string }[];
+}
+
+export interface VoiceModel {
+  id: string; name: string; provider: string; available: boolean; reason: string;
+  modes: string[]; description?: string; parameters: { key: string; type: string; label?: string; max_length?: number; min?: number; max?: number; step?: number; default?: number }[];
+  voices: { id: string; name: string }[];
+}
+export async function fetchVoiceModels(): Promise<{ default_model: string; models: VoiceModel[] }> {
+  return readJson(await fetch("/api/tools/voice-models", { cache: "no-store" }));
+}
+
+export async function fetchCreationHistory(mode: string, offset = 0, search = "", auditions = false, model = ""): Promise<{ items: CreationHistoryItem[]; total: number; completed: number }> {
+  const filter = `&search=${encodeURIComponent(search)}&auditions=${auditions}&model=${encodeURIComponent(model)}`;
+  const limit = auditions ? 100 : 12;
+  async function fetchResult(start: number): Promise<Response> {
+    return fetch(`/api/tools/history?mode=${encodeURIComponent(mode)}&offset=${start}&limit=${limit}${filter}`, { cache: "no-store" });
+  }
+  const result = await readJson<{ items: CreationHistoryItem[]; total: number; completed: number }>(await fetchResult(auditions ? 0 : offset));
+  if (auditions) for (let start = limit; start < result.total; start += limit) {
+    const next = await readJson<{ items: CreationHistoryItem[] }>(await fetchResult(start));
+    result.items.push(...next.items);
+  }
+  return result;
+}
+
+export async function runTool(toolId: string, action: string, search = ""): Promise<import("./lib/toolWorkbench").ToolRunResult> {
+  const response = await fetch("/api/tools/run", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ tool_id: toolId, action, search }),
+  });
+  return readJson<import("./lib/toolWorkbench").ToolRunResult>(response);
+}
+
+export async function prepareJimeng(mode: string, options: Record<string, unknown>): Promise<import("./lib/toolWorkbench").CreationTaskResult> {
+  const response = await fetch("/api/tools/jimeng/prepare", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ mode, options }),
+  });
+  return readJson<import("./lib/toolWorkbench").CreationTaskResult>(response);
+}
+
+export async function submitJimeng(submitId: string, authorization: string, productionTarget?: string): Promise<import("./lib/toolWorkbench").CreationTaskResult> {
+  const response = await fetch("/api/tools/jimeng/submit", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ submit_id: submitId, authorization, production_target: productionTarget }),
+  });
+  return readJson<import("./lib/toolWorkbench").CreationTaskResult>(response);
+}
+
+export async function queryJimeng(mode: string, submitId: string, waitS: number, download: boolean): Promise<import("./lib/toolWorkbench").CreationTaskResult> {
+  const response = await fetch("/api/tools/jimeng/query", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ mode, submit_id: submitId, wait_s: waitS, download }),
+  });
+  return readJson<import("./lib/toolWorkbench").CreationTaskResult>(response);
+}
+
+
+export async function checkJimengSession(): Promise<import("./lib/toolWorkbench").ToolSessionResult> {
+  const response = await fetch("/api/tools/session/check", {
+    method: "POST", headers: { Accept: "application/json" },
+  });
+  return readJson<import("./lib/toolWorkbench").ToolSessionResult>(response);
+}
+
+export async function generateCodexImage(prompt: string, aspect: string, transparent: boolean): Promise<import("./lib/toolWorkbench").CodexImageResult> {
+  const response = await fetch("/api/tools/image/generate", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ prompt, aspect, transparent }),
+  });
+  return readJson<import("./lib/toolWorkbench").CodexImageResult>(response);
+}
+
+export async function generateMedia(requestId: string, kind: string, prompt: string, options: Record<string, unknown>, authorization: string): Promise<import("./lib/toolWorkbench").CreationTaskResult> {
+  const response = await fetch("/api/tools/generate", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ request_id: requestId, kind, prompt, options, authorization }),
+  });
+  return readJson<import("./lib/toolWorkbench").CreationTaskResult>(response);
 }

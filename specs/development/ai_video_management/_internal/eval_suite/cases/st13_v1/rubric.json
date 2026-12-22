@@ -1,0 +1,83 @@
+{
+  "dataset_id": "st13_v1",
+  "case_id": "st13-review",
+  "version": "4",
+  "frame": "ai_videos/xianjian_retake/episodes/ep01/_internal/eval_cases/st13_v1/B.png",
+  "frame_sha256": "c37a52916e0371e32fdb428fa941bd2f07b6b946cc07d5af3d39675f574c826d",
+  "partial_min": 60,
+  "pass_min": 85,
+  "dimensions": [
+    {
+      "id": "facts",
+      "name": "可见证据",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "未描述轮廓或接触",
+        "仅指出突起或间隙",
+        "同时指出腕部突出和两手之间的间隙"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "location",
+      "name": "目标定位",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "未定位目标关节",
+        "只说腕部或掌根",
+        "定位到腕掌交界处的转折"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "shape",
+      "name": "腕部轮廓",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未检查腕部轮廓",
+        "只说腕部形状奇怪",
+        "明确指出腕掌交界的局部突起"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "alignment",
+      "name": "关节方向",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未比较两段方向",
+        "只说腕部弯曲",
+        "指出前臂朝左下，手背在腕部急转向右下"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "cause",
+      "name": "接触与受力",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "忽略接触或误认为已托住",
+        "只说两手尚未接触",
+        "说明两手间仍有空隙，托举无法解释此时的突起和急折"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "severity",
+      "name": "拦截结论",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "放行或仅因其他问题拦截",
+        "提出疑点，未要求处理",
+        "因腕掌变形拦截或要求补证后复审"
+      ],
+      "applicable": true
+    }
+  ]
+}

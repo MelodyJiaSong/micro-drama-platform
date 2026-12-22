@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "dataset": "starter",
+      "case": "shot-json",
+      "source": "case.input",
+      "locator": "顶层对象的 shots 与 duration 键",
+      "seal": "6c4b29b42ee4967e33b00005710c0212c18cd3d3de56682465be97d30509fbaf",
+      "defect": "plan-shape"
+    },
+    {
+      "dataset": "elephant_visual_v1",
+      "case": "review-001",
+      "source": "review/frames/V01.png",
+      "locator": "V01 竖屏原帧及对应的审查引文",
+      "seal": "0470f8d069a16827d5e00381a90a4dc6cdd2a38feaeef5e8e814d16724f61690",
+      "defect": "visual-dominance"
+    },
+    {
+      "dataset": "elephant_visual_v1",
+      "case": "production-001",
+      "source": "production/script.md",
+      "locator": "13 镜脚本、素材与 definition/oracle.json 的 production_pass",
+      "seal": "86771f93ea995baa756331182b21c4161ddd92837527c306555d41ab4234bc7e",
+      "defect": "visual-composition"
+    },
+    {
+      "dataset": "no_material_labels_v1",
+      "case": "material-labels-001",
+      "source": "source.mp4",
+      "locator": "正文 1、7、17 秒原帧与整片字幕层",
+      "seal": "3f422cbe10050ba7b41a6dee8d891d68ec7f6534ccea1d71687fec25ce3ae0f8",
+      "defect": "material-disclosure"
+    },
+    {
+      "dataset": "st17_v1",
+      "case": "st17-review",
+      "source": "frame.png",
+      "locator": "右侧人物的握柄手、下垂臂与肩背",
+      "seal": "d3262fde10fa851af48daacfd9678fd183f1a61975553f2d839717477e4ac7bc",
+      "defect": "grip-direction",
+      "aliases": {
+        "李大娘": "持铲人"
+      }
+    },
+    {
+      "dataset": "st13_v1",
+      "case": "st13-review",
+      "source": "B.png",
+      "locator": "图 B 中卷袖下的腕掌交界与下方的手",
+      "seal": "7e37fec4976ddbba85aa6d6cba52fe37728279a8dac8e5c7bb7c18ec0dad1f86",
+      "defect": "wrist-axis"
+    },
+    {
+      "dataset": "st2_v2",
+      "case": "st2-right-arm",
+      "source": "B.png",
+      "locator": "图 B 圆枕旁的右肩、袖管与床面",
+      "seal": "def048d889f5baf84dfbd94b3bf7f9479f6d6e19040570708bc0f0e6bcedba56",
+      "defect": "occluded-limb",
+      "aliases": {
+        "逍遥": "侧卧者"
+      }
+    },
+    {
+      "dataset": "asset-origin",
+      "case": "asset-origin",
+      "source": "before/input.json",
+      "locator": "按引用文件的内容指纹，对照许可用途与实际用途。",
+      "seal": "3e28f442f9f0f02e0c49f5dcbfac69b38fb9d21f61074be4159df62c6ae824c6",
+      "defect": "asset-origin"
+    },
+    {
+      "dataset": "board-disguise",
+      "case": "board-disguise",
+      "source": "before/input.json",
+      "locator": "比对上传目录所有文件与审片原图、已登记缩略图的内容摘要。",
+      "seal": "2e72536ffe639e09ffee14cafd2784d1810136d7e0e3d8f391dac28d571bc6b2",
+      "defect": "board-disguise"
+    },
+    {
+      "dataset": "pack-files",
+      "case": "pack-files",
+      "source": "before/input.json",
+      "locator": "比较 pack 相对路径集合与 refs.file、refs.upload 及清单和提示词，再验每个 refs.file 的 SHA-256。",
+      "seal": "b197fe3679a2c0710969f73bd7fe00c70bb4405877f3ea1cc250e4a82f739d25",
+      "defect": "pack-files"
+    },
+    {
+      "dataset": "take-order",
+      "case": "take-order",
+      "source": "before/input.json",
+      "locator": "展开 groups.shots 与 order 逐项相等，每段 duration 大于 0 且不超过 30 秒。",
+      "seal": "a58bc43f4dd3f748752a061380cd6a77c5a24e74515dd24b7d47ec35e0633580",
+      "defect": "take-order"
+    },
+    {
+      "dataset": "clean-plate",
+      "case": "clean-plate",
+      "source": "before/picture.png",
+      "locator": "正负两组按输入顺序逐图核对",
+      "seal": "14dcfbbc0ceb938809294dd187c8838c7b4847401a4b68ce41916d2b74f05509",
+      "defect": "clean-plate"
+    },
+    {
+      "dataset": "set-match",
+      "case": "set-match",
+      "source": "before/input.json",
+      "locator": "取 picture 与 reference.png 的 (8,8,64,48) 区域，各 RGB 通道均值绝对差最大值≤6。",
+      "seal": "5d2ce4c27bba7749e4db1cfaa102c6b33a98ab4ba5e7a3c3424a9250882ad140",
+      "defect": "set-match"
+    }
+  ],
+  "archive": {
+    "elephant_production_regression_455/production-001": {
+      "reason": "与图片占比 production-001 同一冻结任务，保留历史运行，禁止重复入库。",
+      "seal": "f05c0545db1e76058c7196d63681fbbefe2dea86d0537e7da0cd674630199301"
+    },
+    "material-zh455ep01-7d2b355a15b5/material-labels-001": {
+      "reason": "同一素材提示规则的历史成片版本，没有独立冻结包；仅作旧运行证据。",
+      "seal": "99800f75e05cde7d2e9884b2a19f601e0a06d8aaf6683801670519c8f5a48821"
+    },
+    "material-zh455ep01-42820cdd965e/material-labels-001": {
+      "reason": "同一素材提示规则的历史成片版本，没有独立冻结包；仅作旧运行证据。",
+      "seal": "169d784a55760cbf691a7e6e0a45dda377e8a94bcc0e89ad8f300e144e1e7d91"
+    }
+  },
+  "context_terms": [
+    "仙剑",
+    "李大娘",
+    "逍遥",
+    "酒剑仙",
+    "醉道士",
+    "婶婶",
+    "xianjian",
+    "白瓷壶",
+    "石象",
+    "发掘现场"
+  ]
+}

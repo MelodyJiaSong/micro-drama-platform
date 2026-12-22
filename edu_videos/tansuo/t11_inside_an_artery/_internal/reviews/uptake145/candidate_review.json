@@ -1,0 +1,39 @@
+{
+  "worker_id":"uptake_review",
+  "stage":"static_science_review",
+  "role":"validator",
+  "level":"scientific_visual",
+  "status":"complete",
+  "confidence":"high",
+  "review_date":"2026-11-28",
+  "reviewer":"同一独立Codex审稿人 /root/uptake145_review",
+  "scope":{"image_viewed_with":"view_image","image":"storyboard/keyframes/V16_uptake145_v1.png","design_read":"storyboard/vfx/uptake145.json","static_only":true,"dynamic_reviewed":false},
+  "input_sha256":{
+    "storyboard/keyframes/V16_uptake145_v1.png":"37762cb7b7ba11dde4451ba01a26815d70af07826b05aed400954640dff555d8",
+    "storyboard/vfx/uptake145.json":"5319861e6f6e8540d6a0818d480ec58d1048a1eec929c6d3565d4fda5a076595",
+    "script.md":"fefb2aa4c423b18d5f07b7589eaf42df13a86e7b9fc8c7b7704c5ae21ae50e5c",
+    "script.en.md":"963df21143d8954cd690bd6cf5da714fe8e31e665413f5503b8c0ab0fd5bd7cd",
+    "storyboard/shot_plan.json":"37836fee58fcdfcb0242e1f1bb57ecf19eaa594ddc96c8be2eeb5b78eb129c8c"
+  },
+  "overall":{"verdict":"revise_before_formal_adoption","blockers":["C145-02","C145-03"],"summary":"比旧图清楚显示膜杯包围，但仍为未封口的摄取中画面；不能配合已摄取完成的结果台词验收。可见线粒体样结构与LDL尺度冲突，剖切核心又未明确为视图效果，须修复后再作为正式首帧。"},
+  "sources_reference":"independent_review.v2.json 的 S1–S5；本轮沿用同一审稿人本次实际浏览的原始研究，不宣称另做独立审查或看过动态。",
+  "items":[
+    {"id":"C145-01","topic":"摄取拓扑","verdict":"open_cup_readable_not_internalized","severity":"scope_limit","visible_evidence":"紫色连续膜在目标颗粒上下弯成深杯，左上仍有开口通向外部纤维/糖链空间；未见闭合颈口后独立囊泡。细胞主体向右下延出画框。","scientific_constraint":"深杯可仍在拓扑上的胞外；封口后才是分离囊泡。","source_ids":["S2"],"conclusion":"可以读成摄取中局部膜杯，不能读作已吞入完成。左上膜唇不能当嘴或破口；动态须保持膜连续并展示封口。","uncertainty":"单个2D视图不能证明3D膜口完整形状；没有看连续封口运动。"},
+    {"id":"C145-02","topic":"颗粒剖切核心","verdict":"revise","severity":"blocker","visible_evidence":"金色目标颗粒正面缺失一块表面，可直接看见脂质核心和内侧分子细节，边缘有白色ApoB样带。画面未标这是虚拟剖视。","scientific_constraint":"摄取开始前完整LDL不是物理上敞口的空壳；剖视可以展示结构，但不能让观众误读为摄取先切开颗粒。","source_ids":["S4","S5"],"conclusion":"该剖切与前镜编码有连续性，却削弱本镜完整颗粒被膜包裹的解释。正式摄取首帧应恢复封闭外表面，把内部处理留到明确虚拟剖视之后。","uncertainty":"若未来明确整体剖视标注，暴露核心本身可作教学视图；当前无此可见标记，不能据计划代替已完成标注。"},
+    {"id":"C145-03","topic":"细胞器提供错误尺度参照","verdict":"revise","severity":"blocker","visible_evidence":"右下胞质内有带内部折叠的紫红椭圆线粒体样结构，其长轴明显小于目标单颗LDL；不止一处重复。","scientific_constraint":"单颗LDL约20nm量级，线粒体是远大于单颗LDL的细胞器；同一局部胞质透视中把LDL画得更大，产生实质尺度误导。","source_ids":["S4"],"conclusion":"细胞延出画框只避免全细胞比例错误，不能消除可见细胞器反向比例。须移除这些尺度参照或正确调整其相对大小；不能以笼统示意标签掩盖。","uncertainty":"无法由静图证明其作者命名就是线粒体，但折叠椭圆形给观众明确的线粒体语义；报告不捏造实际比例尺。"},
+    {"id":"C145-04","topic":"细胞/颗粒及前后镜区分","verdict":"improved_with_continuity_limits","severity":"major_risk","visible_evidence":"紫色双层膜和胞质不同于金色LDL白带，可分清细胞与颗粒；基质糖链延续V15。图无内皮血腔定位，也无储存脂滴，不能单帧接成V17已积存结果。","scientific_constraint":"同一颗粒摄取、处理和储存需保持因果联系，最终仍在壁内；不能将完整带ApoB颗粒直接变脂滴。","source_ids":["S1","S2","S5"],"conclusion":"作为局部开头比旧图可读，但正式采用仍取决于C145-02/03修复及后续动作。V17的原有比例风险保留，当前首帧修复不自动修复V17。","uncertainty":"没有看动态或后期叠字，不能评价吸引力、时间压缩或完整衔接。"}
+  ],
+  "design_review":{
+    "verdict":"scientifically_acceptable_as_plan_only",
+    "sha256":"5319861e6f6e8540d6a0818d480ec58d1048a1eec929c6d3565d4fda5a076595",
+    "checked":[
+      {"item":"仅表征一条摄取路径","conclusion":"合适；原始研究存在胞外消化等路径，不把本镜推广为唯一机制。"},
+      {"item":"膜封口与胞内区室","conclusion":"合适；先封口再称胞内囊泡，处理发生于区室而非颗粒裸穿胞质。"},
+      {"item":"脂质转运和再酯化储存","conclusion":"合适；修订已去除含糊的再包装，明确ApoB不能完整迁移到新脂滴、不重建LDL外壳。"},
+      {"item":"摄入超过处理/外排才积存","conclusion":"作为简化供需条件合适；不能演成任何摄取都必成泡沫细胞，也不能把处理本身等同脂质已清出壁。"},
+      {"item":"尺度切换与结尾壁内定位","conclusion":"设计要求正确，但新图的可见细胞器反比例仍违背其意图；计划不替代图片证据。"}
+    ],
+    "not_proven":["Seedance实际封口","处理过程","脂滴形成","外排示踪","时间压缩","结尾回到内皮下","成片吸引力"]
+  },
+  "freeze":{"revision":"candidate_v1","frozen":true,"next_review":"candidate_review.v2.json","do_not_overwrite":true}
+}

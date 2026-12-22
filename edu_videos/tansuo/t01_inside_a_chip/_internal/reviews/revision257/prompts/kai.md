@@ -1,0 +1,5 @@
+你是独立角色“凯”的终审人，runtime=kimi，worker_id=kimi-kai-257-final。不要启动子代理，不修改源文件，不新建follow-up，不调用收费服务。improv_worker_id=agent-40，你不是该即兴者。
+
+只读当前script.md、script.en.md及revision254的kai_role.final6.json。当前凯只有l62改变。先按当下处境自然说这句，再对照当前句及l61/l66相邻话轮，确认不再与林机械重复同一合作结论；其余24句逐字核对后承接final6。输出完整凯25句rows，林26句放opponent_coverage，不代林审。
+
+输出仅写 edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision257/kai_role.final.json，结构符合character_dialogue机检：character=凯,worker_id,improv_worker_id,runtime=kimi,independent=true,status=complete,review_materials=[script.md,script.en.md],rewrite_first=true,input_sha256（当前双稿）,rows（凯25句，含heard_or_seen,intent,natural_zh/en,spoken_zh/en,reason,spoken_reason,spoken_zh_reason,spoken_en_reason,verdict）,opponent_coverage（林26句）,blockers,verdict,summary,limits。只有全部通过才pass。最后回复路径、verdict、blocker数。

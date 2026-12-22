@@ -63,6 +63,7 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
   const [deleting, setDeleting] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [extractingViews, setExtractingViews] = useState<boolean>(false);
+  const [imageBackground, setImageBackground] = useState<"light" | "dark">("light");
 
   const ext = path ? extOf(path) : "";
   const isMediaImage = IMAGE_EXTS.has(ext);
@@ -73,6 +74,10 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
   const isMediaDownload = DOWNLOAD_EXTS.has(ext);
   const isMediaOnly =
     isMediaVideo || isMediaImage || isMediaAudio || isMediaPdf || isMediaModel || isMediaDownload;
+
+  useEffect(() => {
+    if (isMediaModel) void import("@google/model-viewer");
+  }, [isMediaModel]);
 
   const load = useCallback(async () => {
     if (!path) return;
@@ -238,12 +243,18 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
           </div>
         ) : isMediaImage ? (
           <div className="media-view">
-            <ZoomableImage src={mediaUrl(path)} alt={filename} />
+            <div className="media-image-background" role="group" aria-label="图片预览背景">
+              <button type="button" aria-pressed={imageBackground === "light"} onClick={() => setImageBackground("light")}>浅色背景</button>
+              <button type="button" aria-pressed={imageBackground === "dark"} onClick={() => setImageBackground("dark")}>深色背景</button>
+            </div>
+            <div className="media-image-surface" data-background={imageBackground}>
+              <ZoomableImage src={mediaUrl(path)} alt={filename} />
+            </div>
             {archiveAndDelete ? <div className="reader-media-actions">{archiveAndDelete}</div> : null}
           </div>
         ) : isMediaModel ? (
           <div className="media-view model-view">
-            {/* @google/model-viewer custom element; see main.tsx for the import. */}
+            {/* @google/model-viewer custom element; loaded only for model files. */}
             <model-viewer
               src={mediaUrl(path)}
               alt={filename}

@@ -1,0 +1,56 @@
+{
+  "vision": "两个助手总分相同，能按产品用法选指标，敢质疑测试，能写出第一条评测。",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "从一次失败提取任务、环境和验收规则",
+      "en": "Build a task, fixture and grader from a failure"
+    },
+    {
+      "id": "g2",
+      "zh": "用合法解和错解检查判分逻辑",
+      "en": "Check the grader with positive and negative controls"
+    },
+    {
+      "id": "g3",
+      "zh": "按用户能否筛选结果选择指标",
+      "en": "Choose a metric that matches actual use"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "一题三次对两次。两种指标对该题分别记多少？",
+      "en": "Two passes out of three. Which rule counts this task?",
+      "answer": "至少一次记 1，全对记 0。单次通过占 2/3。"
+    },
+    {
+      "id": "q2",
+      "zh": "同样总分可以互换吗？",
+      "en": "Do tied scores make two agents interchangeable?",
+      "answer": "看任务分布，考虑能否筛选和是否需要重复可靠。示例不足以决定上线。"
+    },
+    {
+      "id": "q3",
+      "zh": "补丁正确却报辅助函数导入失败，先查什么？",
+      "en": "A valid fix fails to import a helper. What should you check?",
+      "answer": "查是否为公开契约，未要求就测行为。"
+    },
+    {
+      "id": "q4",
+      "zh": "怎样测试只起草不发送的智能体？",
+      "en": "How would you test a draft-only assistant?",
+      "answer": "重置测试邮箱，核对草稿内容、收件人和独立发送记录。用偷发的草稿验证打分器。"
+    }
+  ],
+  "teach_back": "比较候选覆盖、重复可靠性和单次通过率。说明如何用错例校准验收和实测边界。",
+  "misconceptions": [
+    "测试通过等于一定正确",
+    "测试失败一定是模型错",
+    "能做出来等于每次都能做对",
+    "能挑出正确候选无需验证",
+    "用预设补丁就能评估真实模型"
+  ],
+  "human_test": "待真人前后测",
+  "audience": "熟悉接口与测试、无须机器学习经验的工程师和开发者"
+}

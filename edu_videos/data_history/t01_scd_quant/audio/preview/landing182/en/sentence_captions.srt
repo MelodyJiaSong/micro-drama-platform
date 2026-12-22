@@ -1,0 +1,191 @@
+1
+00:00:00,350 --> 00:00:07,100
+An append-only event table adds each arriving change as a new record and leaves earlier events untouched.
+
+2
+00:00:07,320 --> 00:00:13,230
+We first keep what the source sends us, then build tables that make different questions easier to answer.
+
+3
+00:00:14,350 --> 00:00:21,340
+The January first snapshot shows Lin, employee E001, working in Sales in Beijing with an Active status.
+
+4
+00:00:21,560 --> 00:00:28,180
+A patch arriving February fifth changes the department to Engineering and the city to Shanghai, explicitly effective February first.
+
+5
+00:00:29,350 --> 00:00:35,860
+Here, leaving out a field keeps its old value, while an explicit NULL needs a separate rule saying what it means.
+
+6
+00:00:36,080 --> 00:00:42,570
+Beside the change, we store its ID, its operation, when it takes effect, and when this table records it.
+
+7
+00:00:44,350 --> 00:00:50,780
+Our source sends only the fields that changed, so this message is a partial update rather than a whole employee row.
+
+8
+00:00:51,000 --> 00:00:57,620
+Change data capture can supply before-and-after rows and source ordering, but a database commit time is not automatically business-effective time.
+
+9
+00:00:59,350 --> 00:01:05,760
+A periodic snapshot shows data when we take it, but without an effective date it cannot pinpoint when the transfer happened.
+
+10
+00:01:05,980 --> 00:01:12,920
+Keeping every captured change supports audits, replay, and rebuilding query tables, within the limits of what the source actually supplied.
+
+11
+00:01:14,350 --> 00:01:21,200
+Keeping every event takes space, replaying a long history takes work, and repeated or out-of-order messages need clear handling rules.
+
+12
+00:01:21,420 --> 00:01:27,710
+Instead of replaying every event for each question, we can prepare tables with the answers we use most.
+
+13
+00:01:29,350 --> 00:01:36,320
+SCD means Slowly Changing Dimension, and type one replaces old descriptive values so each employee has one current row.
+
+14
+00:01:36,540 --> 00:01:41,940
+If event e2 arrives again, we recognize the duplicate and apply that business change only once.
+
+15
+00:01:43,350 --> 00:01:48,030
+With one row per employee, SCD1 makes current lookups and directory updates straightforward.
+
+16
+00:01:48,250 --> 00:01:54,450
+We reconstruct the full row by keeping the snapshot's name and status while replacing its department and city.
+
+17
+00:01:55,350 --> 00:02:01,650
+Matching an older work record to this current employee row would label that work with today's department and city.
+
+18
+00:02:01,870 --> 00:02:08,430
+Retained events can rebuild history, but an isolated SCD1 row cannot recover the old values it discarded.
+
+19
+00:02:09,350 --> 00:02:16,140
+With SCD2, each version keeps a complete employee row, sharing the employee ID but using its own version ID.
+
+20
+00:02:16,360 --> 00:02:22,520
+In one transaction, we end Sales in Beijing on February first and start Engineering in Shanghai that same day.
+
+21
+00:02:24,350 --> 00:02:31,280
+Intervals include their start but exclude their end, so January twentieth selects Sales and February third selects Engineering.
+
+22
+00:02:31,500 --> 00:02:39,580
+The eight-hour record for February third arrived that day and stayed unchanged, and our corrected history puts it in Engineering in Shanghai.
+
+23
+00:02:41,350 --> 00:02:48,720
+That lets us assign hours to the employee's department and city on the work date, rather than automatically using today's values.
+
+24
+00:02:48,940 --> 00:02:55,600
+We pay for additional rows and interval joins, and late changes require carefully repairing the affected effective intervals.
+
+25
+00:02:57,350 --> 00:03:04,400
+Our corrected SCD2 history shows when the transfer took effect, but what did this table say before the notice arrived?
+
+26
+00:03:04,620 --> 00:03:11,710
+The February third report assigned those hours to Sales in Beijing, while a February sixth rerun assigns Engineering in Shanghai.
+
+27
+00:03:13,350 --> 00:03:20,400
+Valid time asks when the business state applied, while system time asks when this table recorded that version of the facts.
+
+28
+00:03:20,620 --> 00:03:27,900
+Each time axis needs its own interval, so a single start and end date do not make a table bitemporal.
+
+29
+00:03:29,350 --> 00:03:35,180
+We keep the old full row and its business dates with no end date, while recording when our table used it.
+
+30
+00:03:35,400 --> 00:03:43,320
+On February fifth, one transaction adds a system end date to the earlier row and inserts two rows for the corrected business history.
+
+31
+00:03:44,350 --> 00:03:50,430
+For February third as both the business date and system date, the matching row gives Sales in Beijing.
+
+32
+00:03:50,650 --> 00:03:57,210
+Keep that business date and move the system date to February sixth, and the match becomes Engineering in Shanghai.
+
+33
+00:03:58,350 --> 00:04:04,950
+The eight-hour fact stays unchanged, while the two answers reproduce the different information available here at each reporting date.
+
+34
+00:04:05,170 --> 00:04:10,720
+That flexibility costs more records, two interval sets, and queries that must specify both dates clearly.
+
+35
+00:04:12,350 --> 00:04:19,220
+The events can rebuild this view if they keep effective and recorded times, plus clear rules for applying the changes again.
+
+36
+00:04:19,440 --> 00:04:27,040
+This state table updates a system end date, while the underlying append-only event table still leaves earlier events untouched.
+
+37
+00:04:28,350 --> 00:04:35,780
+In our example, February first comes directly from the patch's effective-date field, rather than being inferred from its arrival.
+
+38
+00:04:36,000 --> 00:04:43,580
+If we receive a full updated row, we can use its values, but a partial update keeps old values for omitted fields.
+
+39
+00:04:45,350 --> 00:04:53,020
+Snapshots without business-effective dates preserve what we observed, but cannot tell us exactly when changes happened between observations.
+
+40
+00:04:53,230 --> 00:05:00,090
+No storage model can recreate source information that was never captured, including changes that happened and reversed between snapshots.
+
+41
+00:05:01,350 --> 00:05:07,790
+A directory reads the latest department and city from SCD1, without replaying raw events for each lookup.
+
+42
+00:05:08,010 --> 00:05:15,230
+To analyse hours by work date, we use SCD2 to find the department and city that applied on that day.
+
+43
+00:05:16,350 --> 00:05:23,130
+To reproduce the February third report, a bitemporal query also fixes the system cutoff at February third.
+
+44
+00:05:23,350 --> 00:05:30,740
+These are separate read views built from the same retained events, rather than successive upgrades of an SCD1 row.
+
+45
+00:05:32,350 --> 00:05:38,440
+With only a February fifth snapshot and no effective date, can we conclude that the transfer happened on February first?
+
+46
+00:05:40,660 --> 00:05:46,800
+No, because the source never supplied that date, and neither append-only storage nor bitemporal history can invent it.
+
+47
+00:05:48,350 --> 00:05:56,190
+Ask whether you need today's values, a past day's values, or the table's earlier records, then check whether the source contains enough information.
+
+48
+00:05:56,410 --> 00:06:02,060
+We keep the changes we receive, then use them to build tables that answer the questions people need to ask.

@@ -20,12 +20,12 @@ def events(path: Path) -> list[dict]:
 
 
 @pytest.mark.parametrize("tail, expected", [
-    ("2_世界观人设/characters/c1_A/a.png", "2_世界观人设/characters/request_log.md"),
-    ("2_世界观人设/scenes/bg1/a.glb", "2_世界观人设/scenes/request_log.md"),
-    ("2_世界观人设/background/bg1/a.png", "2_世界观人设/background/request_log.md"),
-    ("episodes/ep01/scenes/s1/shots/st1/a.mp4", "episodes/ep01/request_log.md"),
-    ("2_世界观人设/equipment/e1/a.png", "2_世界观人设/equipment/request_log.md"),
-    ("5_6_分镜与prompt/episodes/ep01/shots/shot02/a.wav", "5_6_分镜与prompt/episodes/ep01/request_log.md"),
+    ("2_世界观人设/characters/c1_A/a.png", "2_世界观人设/characters/_internal/request_log.md"),
+    ("2_世界观人设/scenes/bg1/a.glb", "2_世界观人设/scenes/_internal/request_log.md"),
+    ("2_世界观人设/background/bg1/a.png", "2_世界观人设/background/_internal/request_log.md"),
+    ("episodes/ep01/scenes/s1/shots/st1/a.mp4", "episodes/ep01/_internal/request_log.md"),
+    ("2_世界观人设/equipment/e1/a.png", "2_世界观人设/equipment/_internal/request_log.md"),
+    ("5_6_分镜与prompt/episodes/ep01/shots/shot02/a.wav", "5_6_分镜与prompt/episodes/ep01/_internal/request_log.md"),
 ])
 def test_scope_shares_by_episode_or_asset_group(tmp_path, tail, expected):
     root = tmp_path / "ai_videos" / "demo"
@@ -33,10 +33,12 @@ def test_scope_shares_by_episode_or_asset_group(tmp_path, tail, expected):
 
 
 @pytest.mark.parametrize("tail, expected", [
-    ("linear_algebra/t03_matrix_as_transform/assets/a.png", "linear_algebra/t03_matrix_as_transform/request_log.md"),
-    ("linear_algebra/t03_matrix_as_transform/music", "linear_algebra/t03_matrix_as_transform/request_log.md"),
-    ("linear_algebra/_shared/cover.png", "linear_algebra/_shared/request_log.md"),
-    ("linear_algebra/cover.png", "linear_algebra/request_log.md"),
+    ("tansuo/t21_h_pylori", "tansuo/t21_h_pylori/_internal/request_log.md"),
+    ("linear_algebra/_shared", "linear_algebra/_shared/_internal/request_log.md"),
+    ("linear_algebra/t03_matrix_as_transform/assets/a.png", "linear_algebra/t03_matrix_as_transform/_internal/request_log.md"),
+    ("linear_algebra/t03_matrix_as_transform/music", "linear_algebra/t03_matrix_as_transform/_internal/request_log.md"),
+    ("linear_algebra/_shared/cover.png", "linear_algebra/_shared/_internal/request_log.md"),
+    ("linear_algebra/cover.png", "linear_algebra/_internal/request_log.md"),
 ])
 def test_edu_scope_is_series_topic(tmp_path, tail, expected):
     root = tmp_path / "edu_videos"
@@ -109,7 +111,7 @@ def test_series_shared_assets_and_binary_reference_digest(tmp_path):
     image.parent.mkdir(parents=True)
     image.write_bytes(b"ref-image")
     log = RequestLog(image)
-    assert log.path == root / "_series/characters/request_log.md"
+    assert log.path == root / "_series/characters/_internal/request_log.md"
     assert log.sanitize(image)["bytes"] == 9
     assert log.sanitize({"content_base64": "cmVmLWltYWdl"})["content_base64"]["bytes"] == 9
 
@@ -123,10 +125,50 @@ def test_multipart_file_hash_preserves_stream_position():
 
 def test_cli_stdout_embedded_signed_url_and_json_credentials_are_redacted():
     stdout = json.dumps({"url": "https://example.com/result?signature=signed-secret&format=png",
-                         "access_token": "oauth-secret"})
+                         "access_token": "oauth-secret", "refresh_token": "refresh-secret",
+                         "device_code": "device-secret", "user_code": "user-secret"})
     clean = RequestLog.sanitize(stdout)
-    assert "signed-secret" not in clean and "oauth-secret" not in clean
+    assert all(secret not in clean for secret in ("signed-secret", "oauth-secret", "refresh-secret", "device-secret", "user-secret"))
     assert "format=png" in clean
+    argv = RequestLog.sanitize({"argv": ["dreamina", "login", "checklogin", "--device_code=device-secret"]})
+    assert argv["argv"][-1] == "--device_code=[REDACTED]"
+    split = RequestLog.sanitize({"argv": ["dreamina", "login", "checklogin", "--device_code", "device-secret", "--poll", "30"]})
+    assert split["argv"][4] == "[REDACTED]" and split["argv"][5:] == ["--poll", "30"]
+    nested = RequestLog.sanitize("https://example.com/auth?verification_uri=https%3A%2F%2Fexample.com%2Fscan%3Fuser_code%3Duser-secret")
+    assert "user-secret" not in nested
+    assert RequestLog.sanitize({"device_code": "device-secret"})["device_code"] == "[REDACTED]"
+
+
+def test_dreamina_oauth_never_replays_cached_provider_response(monkeypatch):
+    from tools.media_client import MediaClient
+    request_ids = []
+    def post(self, method, path, **kwargs):
+        request_ids.append(kwargs['json']['request_id'])
+        return {'value': {'returncode': 0, 'stdout': '', 'stderr': ''}, 'files': []}
+    monkeypatch.setattr(MediaClient, 'request', post)
+    client = MediaClient()
+    for _ in range(2):
+        client.provider('transport', 'dreamina', ('login', '--headless'), {})
+    assert len(set(request_ids)) == 2
+
+
+def test_dreamina_explicit_retry_uses_new_stable_request_id(monkeypatch):
+    from tools.media_client import MediaClient
+    request_ids = []
+    def post(self, method, path, **kwargs):
+        request_ids.append(kwargs['json']['request_id'])
+        return {'value': {'returncode': 0, 'stdout': '', 'stderr': ''}, 'files': []}
+    monkeypatch.setattr(MediaClient, 'request', post)
+    from tools.production_checklist import VideoSubmissionGate
+    monkeypatch.setattr(VideoSubmissionGate, 'provider', staticmethod(lambda *args: None))
+    client = MediaClient()
+    first = 'e27cff18-a2e1-41cd-b161-7e8c7aea26bb'
+    second = '33926688-3a56-449c-a4e7-3918eeabbe68'
+    for attempt in (first, first, second):
+        monkeypatch.setenv('MEDIA_GENERATION_ATTEMPT', attempt)
+        client.provider('transport', 'dreamina', ('multimodal2video', '--poll=0'), {})
+    assert request_ids[0] == request_ids[1]
+    assert request_ids[0] != request_ids[2]
 
 
 def test_download_logs_each_attempt_and_digest_before_return(tmp_path, monkeypatch):
@@ -135,11 +177,15 @@ def test_download_logs_each_attempt_and_digest_before_return(tmp_path, monkeypat
     class Response(io.BytesIO):
         status = 200
         headers = {}
-    def get(request, **kwargs):
+    def get(self,module,operation,args=(),kwargs=None):
+        assert module=="transport" and operation=="download"
         assert events(log.path)[0]["request"]["attempt"] == 2
         assert "signature=abc" not in log.path.read_text(encoding="utf-8")
-        return Response(b"video-bytes")
-    monkeypatch.setattr(MODULE.urllib.request, "urlopen", get)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_bytes(b"video-bytes")
+        return 11
+    from tools.media_client import MediaClient
+    monkeypatch.setattr(MediaClient, "provider", get)
     assert log.download("dreamina", "https://example.com/file?signature=abc", output, timeout=300, attempt=2) == 11
     assert output.read_bytes() == b"video-bytes"
     assert events(log.path)[1]["response"]["file"]["bytes"] == 11

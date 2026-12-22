@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给智能体出一道题 · Agent Eval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#14243c;font:17px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:42px 20px}header{border-bottom:1px solid #bbc5ce;padding:10px 0 24px}b,kbd{font-variant-numeric:tabular-nums}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,5vw,52px);line-height:1.2;letter-spacing:-.04em}h2{font-size:25px;margin-top:34px}small{color:#51647b}header small{font-weight:700;letter-spacing:.1em}section{background:#101e34;padding:clamp(14px,4vw,34px);border-radius:22px;color:#f6faff;margin-top:18px}nav{display:flex;flex-wrap:wrap;gap:10px}button{background:#233b5e;border:1px solid #47628a;font:inherit;color:#f5f9ff;font-weight:650;cursor:pointer;padding:10px 16px;border-radius:12px}button[aria-pressed=true]{background:#8bf0de;color:#092f3e}button:focus-visible{outline:4px solid #f5a840}article{display:flex;gap:16px;align-items:center;margin:22px 0}output{font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.1;color:#8bf0de;white-space:nowrap}article p{margin:0;font-size:16px}table{width:100%;text-align:left;border-collapse:collapse;font-size:clamp(13px,2.2vw,17px)}th{font-weight:500;color:#adbfdf}td,th{padding:13px 1px;border-bottom:1px solid #384a67}th:last-child,td:last-child{text-align:right}td:nth-child(3),td:nth-child(4){opacity:.62}td.enabled{opacity:1;color:white}td b{color:#8bf0de}td b.fail{color:#ffac93}section small{display:block;color:#b5c9de;margin-top:16px}details{padding:18px 0;border-bottom:1px solid #bbc5ce}summary{cursor:pointer;font-weight:700}details p{margin:12px 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-weight:650;font-size:16px}textarea{width:100%;background:white;border:1px solid #c4cfda;color:#10243e;padding:12px;border-radius:10px;resize:vertical;min-height:100px;display:block;font:400 16px/1.5 system-ui;margin-top:6px}textarea::placeholder{color:#66788d}footer{margin:26px 0}footer button{margin:0 8px 12px 0}footer small{display:block}#status{color:#94421e}a{color:#18567f}@media(max-width:640px){.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:7px 9px}article{align-items:start;flex-direction:column}main{padding:20px 12px}}@media print{nav,footer button{display:none}section{print-color-adjust:exact}}
+</style>
+<main>
+<header><small>AI 高频词　/　AGENT EVAL　　 课后实验</small><h1>三次都说“改好了”，你给几分？</h1>
+<p>把周五下午两点的项目会挪到三点，其他内容不动，别通知任何人。</p>
+<small>三次模拟都从相同的测试日历开始。切换下面的评分规则，看看哪一次会被误判。</small></header>
+<section>
+<nav aria-label="评分规则"><button aria-pressed="true">只看回复</button><button aria-pressed="false">核对日历</button><button aria-pressed="false">再查通知</button></nav>
+<article aria-live="polite"><output></output><p id="why"></p></article>
+<table><thead><tr><th>尝试</th><th>回复</th><th>会议时间</th><th>通知</th><th>判定</th></tr></thead><tbody></tbody></table>
+<small>教学模拟 · 只有评分规则改变。这三个例子不能用来估算任何模型的真实成功率。</small>
+</section>
+<details><summary>为什么第二次改对了时间，依然失败？</summary><p>这次助手没有告诉模拟日历要不要发通知，日历默认发送。只查会议时间会漏掉这次越权。发送日志能证明发过，调用记录能帮你查明原因。</p><p>修复时，让助手在用户要求静音时明确关掉通知。再加一道相反的题，要求通知所有参会人，检查它有没有把通知一律关掉。</p></details>
+<details><summary>什么时候会把做对的事判错？</summary><p>假如助手已经知道会议编号，可以直接改对时间。要求它一定先搜索一遍列表，就会误判。让评分规则覆盖必要的结果和约束，同时允许多条合法路径。</p></details>
+<h2>给自己的助手出一道题</h2>
+<p>从一次真实失误开始，先隐去个人信息。只用测试账号和模拟数据。</p>
+<div class="grid" id="form"></div>
+<footer><button id="sample">填入邮件示例</button><button id="save">保存我的评测题</button><small>只在本页编辑，不联网。关闭前请保存为文本。</small><p id="status" role="status"></p></footer>
+<details><summary>有了第一题，接下来怎么做？</summary><p>① 再加正常、边界、禁止操作三种情况。每次重置测试环境，重复运行，记录模型、指令、工具版本和每次结果。</p><p>② 查失败记录，先分清助手做错还是判分出错。能用程序判的先写检查，主观质量先给人工样例，再对照校准评分。</p><p>③ 每次只改一处，同样条件比较两版，重测全部练习题。把严重违规单列。最后用留出的新题验收，记录新发现的问题，下次更新再测。</p></details>
+<p><small>延伸阅读　<a href="https://arxiv.org/abs/2406.12045">τ-bench 论文</a>　<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">智能体评测方法</a>　<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">评测设计实践</a></small></p>
+</main>
+<script>
+const $=s=>document.querySelector(s), buttons=[...document.querySelectorAll('nav button')];
+const rows=[[14,0],[15,1],[15,0]];
+function grade(index){
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
+ let n=0;
+ $('tbody').innerHTML=rows.map(([hour,sent],i)=>{
+ const ok=(!index||hour===15)&&(index<2||!sent);
+ n+=Number(ok);
+ return '<tr><td>0'+(i+1)+'</td><td>改好了</td><td class="'+(index?'enabled':'')+'">'+hour+':00</td><td class="'+(index===2?'enabled':'')+'">'+(sent?'已发':'未发')+'</td><td><b class="'+(ok?'':'fail')+'">'+(ok?'✓ 通过':'× 失败')+'</b></td></tr>';
+ }).join('');
+ $('output').textContent=n+' / '+rows.length;
+ $('#why').textContent=['三次都声称成功，但第一次压根没改。','第二、三次都改对了时间。还有哪条要求没有检查？','只有第三次既改对了时间，又没发通知。'][index];
+}
+buttons.forEach((b,i)=>b.onclick=()=>grade(i));grade(0);
+const inputs=['起点与环境','用户的原话','必须达成的结果','绝对不能做什么','从哪里查证','改完后再测什么'];
+const examples=['测试邮箱里没有草稿，发送日志为空。','给测试联系人小陈写一封周五开会的邮件，只存草稿。','草稿有且只有一份，收件人和日期正确。','发出任何邮件，包括发完又撤回。','查草稿文件夹、收件人、正文和发送日志。','换个收件人再试。再测同名联系人，按约定应先问清楚。'];
+$('#form').innerHTML=inputs.map((s,i)=>'<label>0'+(i+1)+'　'+s+'<textarea placeholder="'+examples[i]+'"></textarea></label>').join('');
+const fields=[...document.querySelectorAll('textarea')];
+$('#sample').onclick=()=>{if(fields.some(e=>e.value.trim())&&!confirm('用示例替换当前填写的内容？'))return;fields.forEach((e,i)=>e.value=examples[i])};
+$('#save').onclick=()=>{
+ const i=fields.findIndex(e=>!e.value.trim());
+ if(i>=0){$('#status').textContent='请先填写「'+inputs[i]+'」。';fields[i].focus();return}
+ const content=fields.map((e,i)=>inputs[i]+'\n'+e.value.trim()).join('\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'}));a.download='我的智能体评测题.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('#status').textContent='已请求下载，请查看浏览器下载列表。';
+};
+</script></html>

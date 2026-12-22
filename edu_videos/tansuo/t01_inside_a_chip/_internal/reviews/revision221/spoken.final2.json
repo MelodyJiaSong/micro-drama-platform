@@ -1,0 +1,243 @@
+{
+  "review_id": "revision221.spoken.final2",
+  "worker_id": "agent-27",
+  "runtime": "kimi",
+  "independent": true,
+  "reviewer_role": "独立中文口语审稿人（非作者）",
+  "source_version": "v7.1",
+  "review_round": "B01 定点复核：l10/l11 重复提议是否消除",
+  "verdict": "passed",
+  "passed": true,
+  "summary": {
+    "reviewed_lines": [
+      "l10",
+      "l11"
+    ],
+    "passed_lines": [
+      "l10",
+      "l11"
+    ],
+    "failed_lines": [],
+    "remaining_blocker_count": 0,
+    "l10_l11_transition": "passed"
+  },
+  "inputs": [
+    {
+      "language": "zh",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "fdbdbd1541f510870318ab4b8d0fbd67854a4498631ad4500c083f04384806f6"
+    },
+    {
+      "language": "en",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "09961520add3f9f4c4a5242de2e286e043bbf63ec68bf5e02b9100cd7fd4cabf"
+    }
+  ],
+  "previous_review": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision221/spoken.final.json",
+    "review_id": "revision221.spoken.final",
+    "resolved_blockers": [
+      "B01"
+    ],
+    "usage": "只复核 B01 及当前相邻话轮；首轮文件保留，不覆盖。",
+    "not_reopened": [
+      "l01/l02 与开场节奏",
+      "l12-l69 的覆盖结论",
+      "真实配音与听感"
+    ]
+  },
+  "method": {
+    "skill": "project talkstyle-skill v0.1",
+    "sequence": "先按当前处境写自然接话，再对照 l10/l11；逐句检查 D1–D6、重复是否消除及中英文语义。",
+    "natural_opening_medium": "文本即兴，不是发声朗读；未合成或播放音频。",
+    "dictionary_validation": {
+      "zh_dict_mcp_available": false,
+      "performed": false,
+      "qualification": "未调用 zh-dict-mcp；D1 是保守文本语义判断，不宣称完成字典验证。"
+    },
+    "d6_boundary": "D6 判句内顺序；跨话轮是否重复另列 adjacent_flow。"
+  },
+  "change_verification": {
+    "l10_selection_decision_unchanged": {
+      "zh": "我们就挑一个来看",
+      "en": "Let's ... just pick one",
+      "confirmed": true
+    },
+    "l11_removed_repeated_selection": {
+      "zh_removed": "先挑一个晶体管",
+      "en_removed": "Can we pick one transistor",
+      "confirmed": true
+    },
+    "l11_retained_reaction": {
+      "zh": "这些线已经够乱了。",
+      "en": "These wires already look like a maze.",
+      "confirmed": true
+    },
+    "l11_only_new_observation_action": {
+      "zh": "沿着这个晶体管接的线看",
+      "en": "follow the wires connected to this transistor",
+      "confirmed": true,
+      "evidence": "当前 l11 不再提出第二个挑选动作，只把观察方式具体化为沿选定晶体管的接线看。"
+    },
+    "question_scope": {
+      "passed": true,
+      "evidence": "中文‘行吗’和英文 Can we 现在都询问沿线观察是否可行，不再询问是否重复挑选一个晶体管。"
+    },
+    "repetition_eliminated": true,
+    "only_follow_wires_added": true
+  },
+  "line_reviews": [
+    {
+      "line": "l10",
+      "speaker": "林",
+      "zh": "这片薄硅片上有很多晶体管，金属线把它们彼此连起来，也接到芯片外面。先别管有多少个，我们就挑一个来看。",
+      "en": "This thin piece of silicon holds many transistors. Metal lines connect them to one another and to the outside of the chip. Let's forget the count for now and just pick one.",
+      "natural_opening_first": "这片硅上有很多晶体管，金属线把它们连起来，也连到芯片外面。先别管总数，我们挑一个看。",
+      "intent": {
+        "passed": true,
+        "evidence": "向导先交代整体结构，再把观察范围收束到一个晶体管，当前意图明确。"
+      },
+      "spoken_naturalness": {
+        "passed": true,
+        "evidence": "‘我们就挑一个来看’直接作出共同观察决定，没有无锚点指代或书面铺垫。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "硅片、晶体管、金属线、连接和挑选都按字面使用，无活比喻或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "无对仗、排比、押韵、字数对齐或装饰性反复。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "无生僻字、文言、未展开缩写或长嵌套；晶体管是当前直接观察对象。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "‘它们’回指晶体管；‘一个’由后句 l11 的‘这个晶体管 / this transistor’继续承接。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "整体结构与收束观察范围各自承载信息，无客套或句内同义反复。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "按‘整体结构→暂时忽略数量→挑一个’排列，主次顺序清楚。"
+        }
+      },
+      "adjacent_flow": {
+        "passed": true,
+        "evidence": "本句负责决定挑选一个，下一句不再重复该决定，而是补充沿线观察。"
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "Let's forget the count ... and just pick one 是自然的向导决定，和后续 follow the wires 形成具体化关系。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "中英均交代晶体管及互连，再决定暂时忽略数量并挑选一个。"
+      },
+      "verdict": "passed"
+    },
+    {
+      "line": "l11",
+      "speaker": "凯",
+      "zh": "这些线已经够乱了。我们就沿着这个晶体管接的线看，行吗？",
+      "en": "These wires already look like a maze. Can we follow the wires connected to this transistor?",
+      "natural_opening_first": "行，那我们就顺着这个晶体管接的线看。",
+      "intent": {
+        "passed": true,
+        "evidence": "凯接受已选定的观察对象，并提出沿其接线继续看，当前意图成立。"
+      },
+      "spoken_naturalness": {
+        "passed": true,
+        "evidence": "‘这个晶体管’承接 l10 的选择；‘沿着……看，行吗’只确认下一步看法，不再重复征求挑选许可。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "中文‘线乱’直陈视觉复杂，‘沿着……线看’直陈观察动作，无活比喻或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "无对仗、排比、押韵或装饰性反复；与 l10 的‘我们就’是共同行动的自然承接，不构成形式装饰。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "句法和词汇直接，无生僻字、古汉语、未展开缩写或长嵌套。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "‘这个晶体管 / this transistor’回指 l10 决定挑选的对象；‘行吗 / Can we’的询问对象是沿线观察。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "‘线乱’说明观察困难，后半句新增沿线观察办法；已删除重复挑选，没有遗留同义请求。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "句内按‘当前困难→提出观察路径’排列；跨话轮按‘选定对象→沿其接线看’递进。"
+        }
+      },
+      "adjacent_flow": {
+        "passed": true,
+        "evidence": "l10 决定挑一个，l11 只补充沿该晶体管接线观察；不再有第二次 pick one，也不存在先采纳后提议。"
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "Can we follow ... 自然承接 Let's ... pick one，询问的是 follow，而非再次 pick；maze 与中文‘够乱’对应自然。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "中英都保留线路复杂的反应，并只新增沿选定晶体管接线观察的请求。"
+      },
+      "verdict": "passed"
+    }
+  ],
+  "resolved_blockers": [
+    {
+      "id": "B01",
+      "status": "resolved",
+      "blocker_remaining": false,
+      "lines": [
+        "l10",
+        "l11"
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "evidence": [
+        "l10 仍是唯一一次挑选决定。",
+        "l11 已删除‘先挑一个晶体管 / Can we pick one transistor’。",
+        "l11 只新增‘沿着这个晶体管接的线看 / follow the wires connected to this transistor’。",
+        "当前接话为挑选对象→沿线观察，重复请求已消除。"
+      ],
+      "minimum_fix": null
+    }
+  ],
+  "blockers": [],
+  "remaining_blockers": [],
+  "scope": {
+    "detailed_reviewed_lines": [
+      "l10",
+      "l11"
+    ],
+    "script_modified": false,
+    "first_report_preserved": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision221/spoken.final.json"
+  },
+  "audio_review": {
+    "performed": false,
+    "statement": "未真实听审",
+    "not_reviewed": [
+      "真实配音及旧配音",
+      "音色与发音",
+      "实际语速与停顿",
+      "口型与音画同步",
+      "整集音频试听"
+    ]
+  },
+  "qualification": "passed 表示当前双稿 SHA 下 B01 定点复核无剩余 blocker：重复挑选已消除，l11 只新增沿线观察。l01/l02、开场和其余句子沿用首轮已注明范围，本轮未重新展开；未真实听审，不代表配音、发音、实际节奏、口型或用户试听通过。"
+}

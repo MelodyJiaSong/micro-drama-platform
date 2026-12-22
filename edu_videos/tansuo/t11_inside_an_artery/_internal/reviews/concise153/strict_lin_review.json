@@ -1,0 +1,563 @@
+{
+  "review_type": "逐角色先说出口再对照原句的盲态文字审查",
+  "role": "林",
+  "actual_independent_worker": {
+    "task": "/root/strict153_lin",
+    "provider": "Codex",
+    "role_exclusivity": "仅代入林，不替阿凯判定"
+  },
+  "input_sha256": "3377f507eac70a2f4e3300ae695211ece7010f59bf8822809d9c9de4c5bf6e7a",
+  "method": [
+    "仅经strict_cases153.py show/reveal逐步取得已发生对话与下一对手句的文字上下文。",
+    "每句先以林的第一人称意图及中英文自然说法落盘before，再以该文件调用reveal获得本句原文。",
+    "见到本句后才写after，对具体措辞和接话理由分别给出中英文结论；未为时长重写。",
+    "全部before在reveal之后保持原字节；逐项核对receipt中的前置记录SHA。",
+    "未读取README、源稿、plan、Vision、旧审稿或直接dialogue_input.json；未沿用旧诊断。",
+    "仅依据文字，未实际听取音频；此结论仅覆盖林的角色说出口与接话审查。"
+  ],
+  "verification": {
+    "command": "python -X utf8 .audit/adhoc_agents/2026-11-28/t11-release146/strict_cases153.py check lin",
+    "cases": 29,
+    "before_reveal_records_valid": true,
+    "input_sha256": "3377f507eac70a2f4e3300ae695211ece7010f59bf8822809d9c9de4c5bf6e7a"
+  },
+  "coverage": {
+    "cases": 29,
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "language_verdicts": 58,
+    "pass": 58,
+    "blockers": 0
+  },
+  "case_00_copy_note": "case_00_before canonical副本与receipt所指审计目录原文件字节相同；receipt保留实际原路径。",
+  "cases": [
+    {
+      "case_index": 0,
+      "key": "V03:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我会用一起跟着颗粒看作邀请，承接凯的为什么；怎么进去和留住把宽泛问题拆成可观察问题，朋友间能自然说出口。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Let's follow邀请一起观察，gets in/stay there口语直接，呼应斑块形成疑问。",
+        "blockers": []
+      },
+      "before_file": ".audit/adhoc_agents/2026-11-28/t11-release146/reviews/concise153/strict/lin/case_00_before.json",
+      "before_sha256": "8a30fbca51b32ee284be8d567105d501de3db2751155d60969b12806093c81ea",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_00_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_00_after.json"
+    },
+    {
+      "case_index": 1,
+      "key": "V04:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "先答看不到的原因，再提出放大和放慢，我能顺着凯找颗粒的动作说；句子直接。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "at this scale说明当前可见范围，zoom in和slow things down是自然的共同观察指令。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_01_before.json",
+      "before_sha256": "360f79b2f6f6927f57c3265a1a399f522f8ea487c8ac8a32bd0849030f3b16eb",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_01_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_01_after.json"
+    },
+    {
+      "case_index": 2,
+      "key": "V06:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我先认物再解释为什么里面装东西，脂蛋白虽是新词，后句立即给出运送作用；像给朋友说明眼前画面。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Those明确指小点；don't dissolve easily到travel的因果完整，术语在这里有解释作用，能顺畅说出口。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_02_before.json",
+      "before_sha256": "67ebe4293e4df628f943b770e7e23883ad434a9f8da45d34602edea8bcfcfb93",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_02_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_02_after.json"
+    },
+    {
+      "case_index": 3,
+      "key": "V08:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我从脂蛋白自然缩到LDL，再指表面蛋白给名字；后半句约定稍后看作用，符合共同追踪颗粒的说话目的。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "See this protein是直接指认，It's called给术语，We'll see承接先前follow的约定，口吻可说。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_03_before.json",
+      "before_sha256": "4efece51a9e1bf0b79d174351e15fa097c125d0213119825e1cebe182f37f7f1",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_03_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_03_after.json"
+    },
+    {
+      "case_index": 4,
+      "key": "V10:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "虽然我预想接功能说明，眼前还有凯自己的化验单，因此转回报告有可见动机；同样多的血和不是数颗粒把量讲得直白。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "从颗粒讲回报告数值有初始情境支撑，same volume及isn't a count清楚区分两个量，完整口语说明可成立。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_04_before.json",
+      "before_sha256": "0ce516c49765ea5a1eab52a9b31dce2fd246c84abfa67bb79bd4fa43c240960b",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_04_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_04_after.json"
+    },
+    {
+      "case_index": 5,
+      "key": "V11:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我先顺着身体需要胆固醇给具体例子，再解释长期偏多的风险，回答坏这个称呼的疑问；做别的东西虽泛，非本句必须展开的信息。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Your body直接回应朋友，year after year强调累计时间，The concern把问题落在过量上，没有绕开他的反问。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_05_before.json",
+      "before_sha256": "345619f2606c8577459e6b2ecf58cd3a9dab013822cf265d72c4cea88f8f9530",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_05_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_05_after.json"
+    },
+    {
+      "case_index": 6,
+      "key": "V12:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "这层承接凯所指，先补内皮名称再直答不需要破口；作为下一句细讲机制前的回答自然。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "This layer复指眼前内衬，even when正面回应doesn't look damaged，口语语义清楚。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_06_before.json",
+      "before_sha256": "f353d5e3f53d1bc5394c347988f9b6b295eeee56b2f131f8ef30013412398175",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_06_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_06_after.json"
+    },
+    {
+      "case_index": 7,
+      "key": "V13:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我指一个细胞，按包进去、送过去、放出的顺序说，最后才给过程名称，能陪凯看懂动作。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Watch引导注意，三个动词按可见过程排列，That's called在解释之后命名，接话自然。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_07_before.json",
+      "before_sha256": "0852715df84e088b0928c60dc106e6e04a0417176d31a15956681b674c9e1187",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_07_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_07_after.json"
+    },
+    {
+      "case_index": 8,
+      "key": "V14:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我对准凯看到的两种结果，先说结合留下，再说没留住还能离开；虽未立刻点这颗，原因和对象都可理解。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "binds/stays与may leave对应凯的观察，aren't retained略专业但上下句已解释留住的意思，能自然接问。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_08_before.json",
+      "before_sha256": "65aacc2445203a1c191d58b12909bc2ace0c7295db9e63a81fdc523ddfd03406",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_08_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_08_after.json"
+    },
+    {
+      "case_index": 9,
+      "key": "V15:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我用看接他的追问，先说ApoB100和眼前糖链，再解释糖链属于什么和为何能留住，信息按他所见推进。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "See how先指结合动作，随后解释chains和charge attraction；名词连续但有明确指代，能回答两问。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_09_before.json",
+      "before_sha256": "e3a42dbb90375b796a4e0d72664f71912fc9d98c821be115bcffd5a07de605f7",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_09_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_09_after.json"
+    },
+    {
+      "case_index": 10,
+      "key": "V16:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我可以先随眼前动作提醒凯看细胞吞入颗粒；刚才留下准确回扣追踪对象，句子短且有当下动机。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Look及this cell给共同注意对象，stayed behind衔接前句滞留，taken up是直接描述。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_10_before.json",
+      "before_sha256": "318f60f20c336711fbeb53aaddb103bf7281cb5073845ccb61bf11a70495b918",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_10_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_10_after.json"
+    },
+    {
+      "case_index": 11,
+      "key": "V16:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "但吞进去紧接自己的观察，主动防止把吞入理解为清除；进来的比能处理的多是能当面讲清的积累条件。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "But taking it in承接刚才动作，more comes in than…结构自然说明收支不平衡，it指细胞不难辨认。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_11_before.json",
+      "before_sha256": "770d22bec4a40bbf31c5beaef6c5a7eee707588d3221443e302f9b36ecb4a390",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_11_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_11_after.json"
+    },
+    {
+      "case_index": 12,
+      "key": "V18:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "很多年下来给刚才细胞积累补上时间，指这样的斑块让凯从微观转到眼前整体，因果和说话顺序都清楚。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Over many years接积累，like this指眼前结果，Together with添加组织成分时主语仍清楚，表达可说。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_12_before.json",
+      "before_sha256": "0c6dc3abb5255ddb8b80cfbd80e51d97cefcd98183dda23723ebee94a140bf4a",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_12_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_12_after.json"
+    },
+    {
+      "case_index": 13,
+      "key": "V19:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我直接答裂开的后果，血栓再到挡住血流，不为吓他添结局；有些和可能保留条件，朋友间能说。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "When接他的if，clot再复指that clot，因果简明，语气能成立。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_13_before.json",
+      "before_sha256": "b0b51cced878adfbe0920f2fca09124829d2221d7c248f7bae7a0aa2dd499b75",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_13_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_13_after.json"
+    },
+    {
+      "case_index": 14,
+      "key": "V20:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "对先确认凯推论，再重复进入和留下两个关键动作，减少以后的积累准确承接长期过程；是自然回应。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Yes先回应，With less到fewer让机制一听可跟上，over time衔接多年积累，口语清楚。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_14_before.json",
+      "before_sha256": "fcce3fd01aa3b2eefefef1e8c0d05d0b9ce7ae29d689e4e9007803292823e5a3",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_14_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_14_after.json"
+    },
+    {
+      "case_index": 15,
+      "key": "V23:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我用去肝脏看承接一起观察的方式，先弄清来和收走说明为何暂缓具体行动建议，能对凯的从哪下手作引导。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Let's go延续共同探索，comes from/get taken out给出与降低血中量相关的两问，接话有动机。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_15_before.json",
+      "before_sha256": "467c787c0b1178d58fa220569d315c4012a2cda0492531587a2a7adebfc07c84",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_15_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_15_after.json"
+    },
+    {
+      "case_index": 16,
+      "key": "L16:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我按装进去、放到血里、运送、分解后变化讲来源，名称放在颗粒之后；虽信息较多，句间因果可跟，不因长度判错。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "先release和命名，再carry，再as变化，正面兑现where LDL comes from，没有无来由换题，能分句说。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_16_before.json",
+      "before_sha256": "54e0df11ff04075522d497f721eb4be984ef614cdfb3f1aafae15547dc19b222",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_16_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_16_after.json"
+    },
+    {
+      "case_index": 17,
+      "key": "L25:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "先结合再收进是凯问怎么收回的直接答案，肝细胞表面给受体位置，术语未压过动作。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "binds到is taken into按过程说明，surface of liver cells定位清楚，简洁完整可当面说。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_17_before.json",
+      "before_sha256": "4d52ffc8dec193a6d4ff39969a4adf72874df39bc9aeafba8023e65f0be84fa0",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_17_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_17_after.json"
+    },
+    {
+      "case_index": 18,
+      "key": "L25:3",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我补肝细胞为何要收LDL，也回扣此前身体需要胆固醇；一部分自己合成一部分从血里得到，能直接说清两个来源。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "too联系已知细胞需要胆固醇，themselves与from LDL对照自然，this way紧接上一句收进细胞的过程。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_18_before.json",
+      "before_sha256": "c8ca0c44669333e8b432215b34463de0ffdde4148ae975b56ec3306f2913cb2a",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_18_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_18_after.json"
+    },
+    {
+      "case_index": 19,
+      "key": "L15:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "可以先回答有没有，随后以他汀举例；它先明确后面还会讲步骤，抑制合成的酶虽是机制词，后半句立即讲少合成的结果。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Yes和one example避免把药物例子当唯一办法，block a key enzyme后接make less直白交代第一步，能对朋友说。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_19_before.json",
+      "before_sha256": "701f373e496bacd2e32089f7a4312956dcfefb5644f30b671c7bcc0db2d03477",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_19_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_19_after.json"
+    },
+    {
+      "case_index": 20,
+      "key": "L26:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我接上少合成带来的细胞内变化，再讲受体多和收走更多，刚好补全凯问多收的机制，重复受体帮助接住因果。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "With less cholesterol明确承接上句结果，More receptors第二句直接回到take more，口语结构自然。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_20_before.json",
+      "before_sha256": "8f96ed76226cde9d19416e0bee3a4e14478a33916deefdb31cf0ccb74e44d72e",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_20_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_20_after.json"
+    },
+    {
+      "case_index": 21,
+      "key": "L19:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我先回答多数人感受，再给肌肉疼这个具体例子；不能一疼就认定是在说明归因要谨慎，虽语气偏提醒，未说凯已疼或已乱归因，可自然讲。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Most people先定大体情况，Some给例子，doesn't automatically mean针对因果判断而非否定不适，能回应其他影响。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_21_before.json",
+      "before_sha256": "33643b243529418744ed1b59a990d53c70bd405acfc2fd5fb5a8888ea0dbb375",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_21_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_21_after.json"
+    },
+    {
+      "case_index": 22,
+      "key": "L20:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "还有顺接药物其他影响，肝酶后立即说明不等于肝损伤，血糖后说小幅风险，表达直接且未把可能当凯已发生的事。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "too和also连续补充同一问题，doesn't necessarily mean对指标含义作澄清，完整句子适合说明风险。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_22_before.json",
+      "before_sha256": "7b3433bd25ead112432743cca455bebed7f6d5d25fc350cefe2cd850e0962805",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_22_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_22_after.json"
+    },
+    {
+      "case_index": 23,
+      "key": "L21:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "先告诉医生药和补充剂是可做的具体事，查相互影响解释原因；复查项目承接已说影响，按你的情况保留个体安排。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "First给清楚起点，so they can check说明目的，后句复查安排虽稍正式，仍是对朋友该做什么的直接回答。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_23_before.json",
+      "before_sha256": "b64ad444ed3b4b3c6c25ff3cd5c50b872724c9161b41f3d88463d0e19bf60c45",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_23_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_23_after.json"
+    },
+    {
+      "case_index": 24,
+      "key": "L22:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我回答发生疼痛后的动作，先联系评估，再讲医生可调整的几种办法；说不清原因接前面归因不一定，能把担心转成具体步骤。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Contact开头直接答what if，assess/tests到may adjust按先判断后处理排列，朋友能理解。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_24_before.json",
+      "before_sha256": "145c013dc1362d417ca7749ca0cfe3e5c6deb4ab946f87dd71720f57f67b9bf2",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_24_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_24_after.json"
+    },
+    {
+      "case_index": 25,
+      "key": "L24:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我把一般疼痛处理补到严重警讯，先说少见再给明显症状和就医动作；别硬撑及别长期停药不管是朋友的具体提醒，未假定凯已经这么做。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "rare与But连接风险和动作，Don't try to push through it像朋友劝告，最后把后续治疗拉回医生，句间逻辑清楚。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_25_before.json",
+      "before_sha256": "b55a72ddbee5abe99f154c6cc034a794e7ae08d4b7f5cfc81c3c62549f000590",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_25_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_25_after.json"
+    },
+    {
+      "case_index": 26,
+      "key": "V29:2",
+      "zh": {
+        "verdict": "pass",
+        "reason": "有先回答有无试验，那组人和问题少了把证据说成人群结果，能直接回应真的能少心梗吗；口吻像对朋友解释。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "Yes及measured that正面答试验，Groups receiving treatment具体指受试人群，fewer接对方的问题，表达完整自然。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_26_before.json",
+      "before_sha256": "fbc4de8f13381053de25cbd663d71b42136955d57af2348ab2e18c3b629f4e14",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_26_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_26_after.json"
+    },
+    {
+      "case_index": 27,
+      "key": "V33:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "不过把刚讲试验的平均结果限定清楚，放到你身上把关心落回朋友本人，获益虽稍正式但语义直达，可说。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "But that's回指试验结果，you might get顺势转个体，own situation易懂，符合提醒朋友别把平均数当个人保证的目的。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_27_before.json",
+      "before_sha256": "3e65c52316fe5c9fc257ac908384bd96129147c6f45c4f198cc8a48b9f19fd60",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_27_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_27_after.json"
+    },
+    {
+      "case_index": 28,
+      "key": "V35:1",
+      "zh": {
+        "verdict": "pass",
+        "reason": "我把具体情况展开成自己的病史和家人早发病史，问法是日常能理解的年纪很轻，不会只丢风险术语；结合这些说明为何要问，能收回个人决策。",
+        "blockers": []
+      },
+      "en": {
+        "verdict": "pass",
+        "reason": "also承接个人情况，whether并列两项就医信息，Those details解释这些问题的用途，明确对你可能获益的判断。",
+        "blockers": []
+      },
+      "before_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_28_before.json",
+      "before_sha256": "7b8e84589fe6f4e3b44af5d3456cfa42a2746e1541f3e427919bb4a248ebee35",
+      "reveal_receipt": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_28_reveal.json",
+      "after_file": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/strict/lin/case_28_after.json"
+    }
+  ],
+  "blockers": [],
+  "verdict": "pass",
+  "frozen": true,
+  "frozen_at_utc": "2026-11-28T10:20:25.929274+00:00"
+}

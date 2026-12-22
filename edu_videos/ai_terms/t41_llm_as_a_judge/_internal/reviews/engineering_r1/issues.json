@@ -1,0 +1,2175 @@
+{
+ "run": "engineering_r1",
+ "round": 1,
+ "generated_at": "2026-12-18T19:01:23",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 1,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 2,
+     "V5": 1,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 3,
+    "P4": 2,
+    "P5": 3,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 3,
+     "P4": 2,
+     "P5": 3,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 1,
+    "P4": 1,
+    "P5": 2,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 1,
+     "P4": 1,
+     "P5": 2,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "de6c3e09f7a4",
+   "item": "screen_en",
+   "where": "intro",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "intro"
+   ],
+   "evidence": [
+    "LLM as a Judge"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "LLM as a judge",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "LLM as a Judge",
+   "problem": "The title card changes the capitalization of the term introduced at l01. Keep sentence case across the cut.",
+   "suggest": "LLM as a judge",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "把英文片头和定义统一为 LLM as a judge，第二章标题改为 What counts as a pass?，章名、口播提问与页眉对应。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "ad940b4642d4",
+   "item": "screen_en",
+   "where": "l02",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "Does the fix explain the bug?"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Does this comment explain why?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Does the fix explain the bug?",
+   "problem": "The cold open switches the object being graded. The working fix is already established. The judge evaluates the quoted comment.",
+   "suggest": "Does this comment explain why?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "aa3219eca8ae",
+   "item": "screen_en",
+   "where": "l03",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l03"
+   ],
+   "evidence": [
+    "The fix works / No explanation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Working fix / No explanation",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "The fix works / No explanation",
+   "problem": "The first card repeats a spoken clause while the second uses a noun phrase. Parallel labels fit the comparison.",
+   "suggest": "Working fix / No explanation",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "9e0b3978495c",
+   "item": "screen_en",
+   "where": "l04",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "Engineer / Can ask for context · Our judge / Sees supplied inputs"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “Who can get more context?” / Chart “Engineer / Can ask · Our judge / No tools” (7)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Engineer / Can ask for context · Our judge / Sees supplied inputs",
+   "problem": "The comparison has 10 chart words. The heading also duplicates the eyebrow. Show the limitation that distinguishes this particular judge.",
+   "suggest": "Title “Who can get more context?” / Chart “Engineer / Can ask · Our judge / No tools” (7)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "fd5672b4e354",
+   "item": "screen_en",
+   "where": "l05",
+   "dim": "P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l05"
+   ],
+   "evidence": [
+    "How many people logged in today?"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Ticket · Today’s unique users",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "How many people logged in today?",
+   "problem": "The full ticket question also appears in the subtitles. A brief ticket label would distinguish the requirement from the slide’s own question.",
+   "suggest": "Ticket · Today’s unique users",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "da21abc9280c",
+   "item": "screen_en",
+   "where": "l06",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "Lin 09:00 / Lin 14:00 / Zhou 16:00 plus SQL and results"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Lin ●● · Zhou ● / COUNT(*) → 3 / COUNT(DISTINCT user_id) → 2 (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Lin 09:00 / Lin 14:00 / Zhou 16:00 plus SQL and results",
+   "problem": "The chart has 16 words. The times are row data. They count even though they look numeric. Group login dots by user to preserve the repeated event.",
+   "suggest": "Lin ●● · Zhou ● / COUNT(*) → 3 / COUNT(DISTINCT user_id) → 2 (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "363f9de5b1f2",
+   "item": "screen_en",
+   "where": "l09",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "“Count each user ID once” · Correct fix / Pass · Explains the bug / Fail"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Count each user ID once” · Fix / Pass · Explanation / Fail (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Count each user ID once” · Correct fix / Pass · Explains the bug / Fail",
+   "problem": "The quote and the two verdict cards total 12 chart words. Parallel labels make the two criteria easier to scan.",
+   "suggest": "“Count each user ID once” · Fix / Pass · Explanation / Fail (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "3317f78318ec",
+   "item": "screen_en",
+   "where": "l10",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "Cause / Counted twice · Effect / Total too high · Pass / Both stated"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Cause / User counted twice · Effect / Inflated count · Pass / Both (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Cause / Counted twice · Effect / Total too high · Pass / Both stated",
+   "problem": "The chart has 10 words. Name what got counted twice.",
+   "suggest": "Cause / User counted twice · Effect / Inflated count · Pass / Both (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "c36ad47d4ea0",
+   "item": "screen_en",
+   "where": "l12",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "Context / Ticket · Query · Data · Tests, Criteria / Cause + effect, Input / Review comment, Judge"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Context / Ticket · Query · Data · Results, Criteria / Cause + effect, Comment → unlabeled judge icon (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Context / Ticket · Query · Data · Tests, Criteria / Cause + effect, Input / Review comment, Judge",
+   "problem": "The chart has 12 words. “Tests” could mean test code. The narration supplies results. The title already names the judge.",
+   "suggest": "Context / Ticket · Query · Data · Results, Criteria / Cause + effect, Comment → unlabeled judge icon (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "key": "1e00099c345c",
+   "item": "screen_en",
+   "where": "l13",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "Verdict / FAIL · Quote / Count each user ID once. · Reason / Fix without explanation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “JSON verdict — FAIL” / Table “Quote / Count each user ID once · Reason / No explanation” (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Verdict / FAIL · Quote / Count each user ID once. · Reason / Fix without explanation",
+   "problem": "The table has 12 words. The extra period changes the visible string just before the exact-quote check. Keep the same excerpt as l02 and l09.",
+   "suggest": "Title “JSON verdict — FAIL” / Table “Quote / Count each user ID once · Reason / No explanation” (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "key": "7ea2bc0807e2",
+   "item": "screen_en",
+   "where": "l14",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l14"
+   ],
+   "evidence": [
+    "“Actual 3, expected 2” · From the test → Not in review → Invalid"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Actual 3, expected 2” · Test output → Wrong source → Invalid (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Actual 3, expected 2” · From the test → Not in review → Invalid",
+   "problem": "The chart has 11 words. “Not in review” can suggest a pull request status. Identify the source error directly.",
+   "suggest": "“Actual 3, expected 2” · Test output → Wrong source → Invalid (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "key": "e1d84489366d",
+   "item": "screen_en",
+   "where": "l15",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "Missing ticket → Abstain"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Insufficient evidence → Abstain",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Missing ticket → Abstain",
+   "problem": "The slide implies every missing ticket forces abstention. The narration makes sufficiency of evidence the deciding condition.",
+   "suggest": "Insufficient evidence → Abstain",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "key": "773f576e6e03",
+   "item": "screen_en",
+   "where": "l17",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "Agreement 90 / 100 90% · False passes 10 / 10 100% · False fails 0 / 90 0%"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Title “90% agreement by passing everything?” / Chart “Failures missed 10 / 10 · Passes blocked 0 / 90” (8)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Agreement 90 / 100 90% · False passes 10 / 10 100% · False fails 0 / 90 0%",
+   "problem": "The chart has 14 words. Keep both error denominators and put agreement in the headline.",
+   "suggest": "Title “90% agreement by passing everything?” / Chart “Failures missed 10 / 10 · Passes blocked 0 / 90” (8)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "key": "07e473084af1",
+   "item": "screen_en",
+   "where": "l19",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "Just a fix / Fail · Explains why / Pass · Fresh cases / Retest"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Fix alone / Fail · Cause + effect / Pass · Fresh cases / Retest (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Just a fix / Fail · Explains why / Pass · Fresh cases / Retest",
+   "problem": "The chart has 10 words. Reuse the two criteria introduced at l10.",
+   "suggest": "Fix alone / Fail · Cause + effect / Pass · Fresh cases / Retest (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "key": "73368229fb52",
+   "item": "screen_en",
+   "where": "l20",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "Same code / Two versions · Same judge / Grade each · Changed verdicts / Spot-check"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Same code / Both versions · Judge / Grade separately · Changes / Spot-check (9)",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Same code / Two versions · Same judge / Grade each · Changed verdicts / Spot-check",
+   "problem": "The chart has 11 words. The heading already establishes the frozen judge.",
+   "suggest": "Same code / Both versions · Judge / Grade separately · Changes / Spot-check (9)",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "key": "459fefd1d08f",
+   "item": "screen_en",
+   "where": "l21",
+   "dim": "P3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P3",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "Correct fix, no explanation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What earns a pass?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Correct fix, no explanation",
+   "problem": "The headline repeats the two verdict labels word for word. Use the headline for the closing decision and keep the labels as the answer choices.",
+   "suggest": "What earns a pass?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I17",
+   "key": "4c07e6950742",
+   "item": "screen_zh",
+   "where": "l02、l09、l14、l21",
+   "dim": "P1",
+   "level_zh": "记录",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l02、l09、l14、l21"
+   ],
+   "evidence": [
+    "上方独立引文框和下方图均标为 chart"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "保留独立引文框。若版式并成单图，应将原话上移为标题，分别保留下方 8、13、13、8 字的图",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "上方独立引文框和下方图均标为 chart",
+   "problem": "按标记机械相加为 17、22、21、17 字。截图中的引文框有完整边界，与下图没有连线，分别计块后为 9＋8、9＋13、8＋13、9＋8。仍计入全屏总字数。",
+   "suggest": "保留独立引文框。若版式并成单图，应将原话上移为标题，分别保留下方 8、13、13、8 字的图",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I18",
+   "key": "638babb2855f",
+   "item": "screen_zh",
+   "where": "l04",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "工程师／查需求，能追问，本例的裁判／只看传入的材料"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“工程师／查需求、追问”“本例裁判／只看输入”，共 16 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "工程师／查需求，能追问，本例的裁判／只看传入的材料",
+   "problem": "成对比较图共 21 字，保留“本例”的限定即可避免泛化。",
+   "suggest": "“工程师／查需求、追问”“本例裁判／只看输入”，共 16 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I19",
+   "key": "36e287f1cf00",
+   "item": "screen_zh",
+   "where": "l06",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "小林 09:00、小林 14:00、小周 16:00 及两条 SQL 和结果"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "左边三行“小林”“小林”“小周”，右边保留 COUNT(*) → 3 和 COUNT(DISTINCT user_id) → 2，共 13 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "小林 09:00、小林 14:00、小周 16:00 及两条 SQL 和结果",
+   "problem": "整图 19 字。三个时间是记录值，不能当作坐标刻度豁免。",
+   "suggest": "左边三行“小林”“小林”“小周”，右边保留 COUNT(*) → 3 和 COUNT(DISTINCT user_id) → 2，共 13 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I20",
+   "key": "49d206e84155",
+   "item": "screen_zh",
+   "where": "l10",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "原因／重复计数 → 影响／人数偏高 → 通过／两点都说清"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“原因／重复计数 → 影响／人数偏高 → ✓ 缺一不可”，共 16 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "原因／重复计数 → 影响／人数偏高 → 通过／两点都说清",
+   "problem": "连成一张图共 19 字。通过条件须保留“两点都要”。",
+   "suggest": "“原因／重复计数 → 影响／人数偏高 → ✓ 缺一不可”，共 16 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I21",
+   "key": "559c5df33d0a",
+   "item": "screen_zh",
+   "where": "l11",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "人数多算一个"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“多算一人”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "人数多算一个",
+   "problem": "“人数”和“一个”搭配略拗口。",
+   "suggest": "“多算一人”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I22",
+   "key": "32f15730202b",
+   "item": "screen_zh",
+   "where": "l12",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "背景／需求·查询·数据·测试，标准／原因＋影响，待评内容／助手评论 → 裁判"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“背景材料”“评分标准”“待评评论”三栏指向“裁判”，共 14 字。背景细项交给口播",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "背景／需求·查询·数据·测试，标准／原因＋影响，待评内容／助手评论 → 裁判",
+   "problem": "三栏连同终点共 26 字。标题已问输入是什么，图跟着列字段即可。",
+   "suggest": "“背景材料”“评分标准”“待评评论”三栏指向“裁判”，共 14 字。背景细项交给口播",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I23",
+   "key": "745c2779aecf",
+   "item": "screen_zh",
+   "where": "l13",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "判定／FAIL，引文／“按用户编号去重就行。”，理由／只给改法，没解释"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "把“引文”与“按用户编号去重就行。”做成独立引文框，共 11 字。下方两行“判定／FAIL”“理由／没解释为何多算”，共 12 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "判定／FAIL，引文／“按用户编号去重就行。”，理由／只给改法，没解释",
+   "problem": "字段名和值共 23 字。此处要教工程师验证引文，不能为了压字数截改原文。",
+   "suggest": "把“引文”与“按用户编号去重就行。”做成独立引文框，共 11 字。下方两行“判定／FAIL”“理由／没解释为何多算”，共 12 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I24",
+   "key": "eee7228e3442",
+   "item": "screen_zh",
+   "where": "l15",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "缺关键依据／弃判，引文不符／输出无效，评论没解释／不通过"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“缺依据／弃判”“引文错／无效”“没解释／不通过”，共 16 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "缺关键依据／弃判，引文不符／输出无效，评论没解释／不通过",
+   "problem": "同排三个条件和处理结果共 23 字，关键是区分三种结果。",
+   "suggest": "“缺依据／弃判”“引文错／无效”“没解释／不通过”，共 16 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I25",
+   "key": "4acb00c20864",
+   "item": "screen_zh",
+   "where": "l17",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "一致率 90/100 90%，误放率 10/10 100%，误拦率 0/90 0%"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "行名改成“一致”“误放”“误拦”，保留所有分数与百分比，共 15 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "一致率 90/100 90%，误放率 10/10 100%，误拦率 0/90 0%",
+   "problem": "18 字。三行分母不同，删除分母会损失本页的教学重点。",
+   "suggest": "行名改成“一致”“误放”“误拦”，保留所有分数与百分比，共 15 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "原话与图分开，l09 原话升为标题。l10 原因和影响用加号并列。l12–15 去掉重复解释，把 JSON 判定移到标题、区分依据不足及输出无效。l17 一致率移入标题，保留两组分母。逐张计入图中文字核对上限。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I26",
+   "key": "b58bbb67ae63",
+   "item": "screen_zh",
+   "where": "l19",
+   "dim": "P2、P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P1",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "只给改法／不通过，说清原因／通过，新题／重新验收"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "标题“补正反例，换题验收”，图中只留“只给改法／不通过”“原因＋影响／通过”，图共 13 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "只给改法／不通过，说清原因／通过，新题／重新验收",
+   "problem": "正例少了“影响”，与 l10 和本句口播冲突。三张同构卡合计 19 字，第三张讲下一步，混入了正反例。",
+   "suggest": "标题“补正反例，换题验收”，图中只留“只给改法／不通过”“原因＋影响／通过”，图共 13 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I27",
+   "key": "5d499e4da35e",
+   "item": "screen_zh",
+   "where": "l20",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "同一批代码／新旧助手 → 同一裁判／逐条评 → 判定有变／人工抽查"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“新旧版／同批代码 → 裁判／逐条评 → 抽查差异”，共 16 字",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "同一批代码／新旧助手 → 同一裁判／逐条评 → 判定有变／人工抽查",
+   "problem": "箭头连成一张 24 字的图。“固定裁判”已在标题。",
+   "suggest": "“新旧版／同批代码 → 裁判／逐条评 → 抽查差异”，共 16 字",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I28",
+   "key": "5291e5a7675f",
+   "item": "screen_zh",
+   "where": "l21",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "改法对，原因没讲"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "标题“先验收，再批量评”，保留下方原话和两项判断",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "改法对，原因没讲",
+   "problem": "片尾标题照搬口播，下排再写一遍“改法正确／缺少解释”。观众最后只看到旧例，没看到批量使用的前提。",
+   "suggest": "标题“先验收，再批量评”，保留下方原话和两项判断",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l19 正例明确原因与影响缺一不可，先对照再换新题。l20 收短三列，l21 标题回到先验收再批量评。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:45",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I29",
+   "key": "bb0029af74f3",
+   "item": "voice_en",
+   "where": "l02",
+   "dim": "V1, V2, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V3",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "A second model call grades that comment."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "A coding assistant writes, “Count each user ID once.” The fix works. But does that comment explain the bug? Let’s ask a model to grade it.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "A second model call grades that comment.",
+   "problem": "“A second model call” makes an API operation the speaker’s main character. On a first hearing the word “second” sent me looking for a first call. Keep the cold open on the comment.",
+   "suggest": "A coding assistant writes, “Count each user ID once.” The fix works. But does that comment explain the bug? Let’s ask a model to grade it.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I30",
+   "key": "eae40333b232",
+   "item": "voice_en",
+   "where": "l02 (screen)",
+   "dim": "V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V3",
+   "shots": [
+    "l02 (screen)"
+   ],
+   "evidence": [
+    "Does the fix explain the bug?"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Does the comment explain the bug?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Does the fix explain the bug?",
+   "problem": "The spoken test is whether the comment explains the bug. A working fix and an explanatory comment are precisely the two things the episode asks us to separate.",
+   "suggest": "Does the comment explain the bug?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "主语改为 comment。两位工程师下方用并列短语，压缩角色说明。三条记录用同人同色两点和另一人一点呈现，保留两个 SQL 表达式和实跑返回值。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I31",
+   "key": "7f70da3cf214",
+   "item": "voice_en",
+   "where": "l04",
+   "dim": "V1, V2, V3, V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V3, V4",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "Our judge has no tools, so you have to supply it. Rereading hundreds of comments takes time."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "A teammate can ask you what the code should do or look up the ticket. This judge can’t, so we’ll give it the ticket. It can review hundreds of comments in a batch. Give it a vague rule, though, and it might make the same mistake hundreds of times.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Our judge has no tools, so you have to supply it. Rereading hundreds of comments takes time.",
+   "problem": "“It” could mean the ticket, the information, or the judge itself. The jump to rereading assumes someone has already read all the comments. We lose the connection between a missing ticket and a bad decision at scale.",
+   "suggest": "A teammate can ask you what the code should do or look up the ticket. This judge can’t, so we’ll give it the ticket. It can review hundreds of comments in a batch. Give it a vague rule, though, and it might make the same mistake hundreds of times.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I32",
+   "key": "81abf242de4a",
+   "item": "voice_en",
+   "where": "l05",
+   "dim": "V1, V2, V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V4",
+   "shots": [
+    "l05"
+   ],
+   "evidence": [
+    "Let’s build a judge in four steps. First, gather examples and evidence."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Let’s build a judge. We’ll start with our example and pull up the ticket. It asks, “How many people logged in today?” Without that question, counting logins would make sense too.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Let’s build a judge in four steps. First, gather examples and evidence.",
+   "problem": "The transition repeats the silent heading and announces a list before the ticket gives us a reason to care. The question on the ticket is the natural bridge from l04.",
+   "suggest": "Let’s build a judge. We’ll start with our example and pull up the ticket. It asks, “How many people logged in today?” Without that question, counting logins would make sense too.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I33",
+   "key": "b620b62bd441",
+   "item": "voice_en",
+   "where": "l08",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "Reserve some tickets for testing and keep them out of prompt tuning."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Keep each ticket with its code and comments. Set some tickets aside for testing. Don’t use those while you’re writing the prompt that tells the judge what to do. Have engineers grade the rest independently, then compare notes.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Reserve some tickets for testing and keep them out of prompt tuning.",
+   "problem": "A developer can follow the data split without knowing what “prompt tuning” means. The practical rule is easier to hear as an action.",
+   "suggest": "Keep each ticket with its code and comments. Set some tickets aside for testing. Don’t use those while you’re writing the prompt that tells the judge what to do. Have engineers grade the rest independently, then compare notes.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I34",
+   "key": "b3abe50bf527",
+   "item": "voice_en",
+   "where": "l09",
+   "dim": "V1, V2, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V3",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "Second, define a pass. … the original Chinese comment two ways. Correct fix?"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So what counts as a pass? We gave the model that same comment in the original Chinese and asked two questions. Would the fix work? Yes. Did the comment explain why the count was too high? No.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Second, define a pass. … the original Chinese comment two ways. Correct fix?",
+   "problem": "“Define a pass” sounds like a slide heading. The language switch made me wonder whether we had moved on to a different comment. “Correct fix?” has the clipped rhythm of a form field.",
+   "suggest": "So what counts as a pass? We gave the model that same comment in the original Chinese and asked two questions. Would the fix work? Yes. Did the comment explain why the count was too high? No.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I35",
+   "key": "4c14d4f2cf07",
+   "item": "voice_en",
+   "where": "l09 (chapter card)",
+   "dim": "V1, V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2",
+   "shots": [
+    "l09 (chapter card)"
+   ],
+   "evidence": [
+    "Define a pass"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What counts as a pass?",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Define a pass",
+   "problem": "As a chapter title this sounds like a technical definition of a pass. The next example asks which question the reviewer cares about.",
+   "suggest": "What counts as a pass?",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "把英文片头和定义统一为 LLM as a judge，第二章标题改为 What counts as a pass?，章名、口播提问与页眉对应。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:44",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I36",
+   "key": "357ddafabcd7",
+   "item": "voice_en",
+   "where": "l10",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "Our rubric requires … Repeat logins count the same person more than once."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Ask “Was it helpful?” and a fix alone might pass. Our rule is stricter. The comment has to explain two things. The query counts the same person again each time they log in. That makes the total too high.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Our rubric requires … Repeat logins count the same person more than once.",
+   "problem": "The query does the counting. Making the logins the actor briefly makes the bug sound like a property of the data. “Our rule” is easier on the ear than introducing “rubric” here.",
+   "suggest": "Ask “Was it helpful?” and a fix alone might pass. Our rule is stricter. The comment has to explain two things. The query counts the same person again each time they log in. That makes the total too high.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I37",
+   "key": "80cf250445a1",
+   "item": "voice_en",
+   "where": "l12",
+   "dim": "V1, V2, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V5",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "Third, call the judge and check its response. Send … Keep … Put …"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What do we send the judge? The ticket, query, data and test results give it the background. We keep the grading rules separate. The comment goes in its own field so the judge can tell it’s data.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Third, call the judge and check its response. Send … Keep … Put …",
+   "problem": "Four commands in succession make the chapter change sound like a procedure read aloud. The comment as data is worth keeping, especially for developers.",
+   "suggest": "What do we send the judge? The ticket, query, data and test results give it the background. We keep the grading rules separate. The comment goes in its own field so the judge can tell it’s data.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I38",
+   "key": "42e01b36b060",
+   "item": "voice_en",
+   "where": "l15",
+   "dim": "V1, V3, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3, V5",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "abstain, say what’s missing and allow a null quote"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "If the judge needs the missing ticket to decide, it should abstain and say why. Then we can accept a null quote. Count abstentions and invalid replies separately. Have people review both. If the evidence is there but the comment never explains the bug, it fails.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "abstain, say what’s missing and allow a null quote",
+   "problem": "Who abstains and who accepts null? The subject silently switches from the model to the developer. By the time the listener sorts that out, the narration has moved to a third outcome.",
+   "suggest": "If the judge needs the missing ticket to decide, it should abstain and say why. Then we can accept a null quote. Count abstentions and invalid replies separately. Have people review both. If the evidence is there but the comment never explains the bug, it fails.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "区分模型弃判和程序接受空值。重申验收查重复计数及影响，工程师各自评，人工结论不交给模型。用人工两组作分母，只有明确通过或不通过计入覆盖。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I39",
+   "key": "edd9c7e5069c",
+   "item": "voice_en",
+   "where": "l16",
+   "dim": "V2, V3, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V2, V3, V5",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "Fourth, test the judge. … using both criteria. … hide the labels"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Even a real quote can back up the wrong verdict. How do we test for that? Have engineers grade the cases we saved, each on their own. Does the comment explain the double count and its effect on the total? Settle any disagreements. Give the judge the same evidence, keep the engineers’ answers hidden, then compare.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Fourth, test the judge. … using both criteria. … hide the labels",
+   "problem": "Two pairs are still in play. I could check the fix and the explanation from l09, or the cause and the effect from l10–l11. “Labels” has no spoken introduction. The chapter starts as another checklist.",
+   "suggest": "Even a real quote can back up the wrong verdict. How do we test for that? Have engineers grade the cases we saved, each on their own. Does the comment explain the double count and its effect on the total? Settle any disagreements. Give the judge the same evidence, keep the engineers’ answers hidden, then compare.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "区分模型弃判和程序接受空值。重申验收查重复计数及影响，工程师各自评，人工结论不交给模型。用人工两组作分母，只有明确通过或不通过计入覆盖。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I40",
+   "key": "f52a23b725d0",
+   "item": "voice_en",
+   "where": "l17",
+   "dim": "V1, V3, V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3, V5",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "Of the comments engineers rejected, what fraction … Of the ones they approved, what fraction … Say ninety passed and ten failed."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What share of the comments the engineers rejected did the judge let through? And what share of the ones they approved did it block? Say the engineers passed ninety and failed ten. Pass everything and you agree with them ninety percent of the time, even though you miss all ten failures.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Of the comments engineers rejected, what fraction … Of the ones they approved, what fraction … Say ninety passed and ten failed.",
+   "problem": "Two front-loaded questions are hard to retain together. Who passed the ninety matters, since two graders are active in this example. Keep the two denominators distinct.",
+   "suggest": "What share of the comments the engineers rejected did the judge let through? And what share of the ones they approved did it block? Say the engineers passed ninety and failed ten. Pass everything and you agree with them ninety percent of the time, even though you miss all ten failures.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "区分模型弃判和程序接受空值。重申验收查重复计数及影响，工程师各自评，人工结论不交给模型。用人工两组作分母，只有明确通过或不通过计入覆盖。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I41",
+   "key": "8edb2203a690",
+   "item": "voice_en",
+   "where": "l20",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "freeze the judge version and prompt. When you update the assistant, run both versions"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Once you can live with both error rates and the amount of human review, keep the judge model and its prompt fixed. Run the old and new assistants on the same code. Grade each comment separately and spot-check cases where the verdict changed.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "freeze the judge version and prompt. When you update the assistant, run both versions",
+   "problem": "“Both versions” comes right after “judge version.” Naming the old and new assistants prevents a brief misreading of what stays fixed.",
+   "suggest": "Once you can live with both error rates and the amount of human review, keep the judge model and its prompt fixed. Run the old and new assistants on the same code. Grade each comment separately and spot-check cases where the verdict changed.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "限定同一工单两版裁判结论不同的由人抽查，结尾重申只给改法与解释原因和影响的区别。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I42",
+   "key": "3ecadeb601e2",
+   "item": "voice_zh",
+   "where": "l04",
+   "dim": "V1、V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V5",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "同事能翻需求单……咱们这个裁判没接工具……人工反复读几百条评论很费时。模型能批量评"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "同事能翻需求单，也能追问。可几百条评论挨个看，太费时间。模型倒是能一次评很多条。可咱们这个裁判没接工具，你没给它的需求，它就看不到。标准要是没说清，同一个错还可能犯上几百次。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "同事能翻需求单……咱们这个裁判没接工具……人工反复读几百条评论很费时。模型能批量评",
+   "problem": "人、模型、人、模型来回切换，一口气要跟四次。",
+   "suggest": "同事能翻需求单，也能追问。可几百条评论挨个看，太费时间。模型倒是能一次评很多条。可咱们这个裁判没接工具，你没给它的需求，它就看不到。标准要是没说清，同一个错还可能犯上几百次。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I43",
+   "key": "200dd9e154a6",
+   "item": "voice_zh",
+   "where": "l05",
+   "dim": "V1、V2、V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2、V4",
+   "shots": [
+    "l05"
+   ],
+   "evidence": [
+    "分四步就能搭起这个裁判。第一步，准备样本和依据。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "咱们分四步来。头一步，得弄清这段代码本来该算什么。需求单上问的是，「今天有多少人登录过？」少了这句话，数登录次数也说得通。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "分四步就能搭起这个裁判。第一步，准备样本和依据。",
+   "problem": "「搭起这个裁判」搭配生硬。听完两句还不知道要拿什么来判那条评论。",
+   "suggest": "咱们分四步来。头一步，得弄清这段代码本来该算什么。需求单上问的是，「今天有多少人登录过？」少了这句话，数登录次数也说得通。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I44",
+   "key": "7acd1f7905f9",
+   "item": "voice_zh",
+   "where": "l08",
+   "dim": "V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "找些真实的代码和评论，按需求单分两批。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "找些真实的代码和评论，分成两批。同一张需求单下的代码和评论，都放在同一批里。一批拿来调试，请工程师各自评一遍，看看分歧在哪儿。另一批留到验收再用，调提示词时先别碰。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "找些真实的代码和评论，按需求单分两批。",
+   "problem": "听得懂要分两批，但没说透同一张需求单下面的几条评论该怎么分。",
+   "suggest": "找些真实的代码和评论，分成两批。同一张需求单下的代码和评论，都放在同一批里。一批拿来调试，请工程师各自评一遍，看看分歧在哪儿。另一批留到验收再用，调提示词时先别碰。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I45",
+   "key": "a845dd0de2c3",
+   "item": "voice_zh",
+   "where": "l09",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "第二步，写清评分标准。我们让模型按两种标准评同一句话……改法对不对？通过。有没有解释人数为什么偏高？不通过。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "有了样本，第二步得定清楚，什么样的评论才算过。我们让模型把「按用户编号去重就行」评了两遍。只看改法对不对，模型就让它过了。要看评论有没有解释人数为什么偏高，这句话就没过。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第二步，写清评分标准。我们让模型按两种标准评同一句话……改法对不对？通过。有没有解释人数为什么偏高？不通过。",
+   "problem": "串场照念标题，两组问答又像在读两列数据。耳朵刚等着听「对」或「没解释」，先听到了判决。",
+   "suggest": "有了样本，第二步得定清楚，什么样的评论才算过。我们让模型把「按用户编号去重就行」评了两遍。只看改法对不对，模型就让它过了。要看评论有没有解释人数为什么偏高，这句话就没过。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I46",
+   "key": "c59b04c99ed7",
+   "item": "voice_zh",
+   "where": "l12",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "第三步，调用裁判，检查结果。把需求、原查询、数据和测试结果作为背景。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "到第三步，咱们把开头那条评论发给模型，看看它怎么判。先把需求、原查询、数据和测试结果交代清楚。评分标准单独写。评论另放一个字段，告诉模型，你只需要评这里面这段话。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第三步，调用裁判，检查结果。把需求、原查询、数据和测试结果作为背景。",
+   "problem": "章节过渡连续两个动作名，接着列输入，没接住上一句讲到的两条评论。",
+   "suggest": "到第三步，咱们把开头那条评论发给模型，看看它怎么判。先把需求、原查询、数据和测试结果交代清楚。评分标准单独写。评论另放一个字段，告诉模型，你只需要评这里面这段话。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "保留四步路标，每步用上一句引出具体动作。明确哪条评论、无工具就要传工单、同工单同组，先谈改法后谈解释。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I47",
+   "key": "9d1511b79a7d",
+   "item": "voice_zh",
+   "where": "l16",
+   "dim": "V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V2、V3",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "第四步，验收裁判。引文对得上，判定也可能错。让工程师按这两条标准独立评验收题"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "最后一步，得试试裁判判得准不准。原话引对了，也可能判错。拿出留好的那批评论，请工程师各自看两点。讲没讲为什么多算？说没说人数会偏高？意见不同，就翻回原文一起核对。模型看同样的材料，先不告诉它人怎么判。等它判完，再一条条比。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第四步，验收裁判。引文对得上，判定也可能错。让工程师按这两条标准独立评验收题",
+   "problem": "隔了好几段才说「这两条」，会把 l09 的改法和解释都算进去，跟 l11 没提改法照样通过撞上。开头也像在念标题。",
+   "suggest": "最后一步，得试试裁判判得准不准。原话引对了，也可能判错。拿出留好的那批评论，请工程师各自看两点。讲没讲为什么多算？说没说人数会偏高？意见不同，就翻回原文一起核对。模型看同样的材料，先不告诉它人怎么判。等它判完，再一条条比。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "区分模型弃判和程序接受空值。重申验收查重复计数及影响，工程师各自评，人工结论不交给模型。用人工两组作分母，只有明确通过或不通过计入覆盖。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I48",
+   "key": "245ba5c69192",
+   "item": "voice_zh",
+   "where": "l18",
+   "dim": "V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "再看全部评论里，有几成拿到了有效判定。要是全都弃判"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "还得看，所有评论里，有几成被明确判了通过或不通过。要是全都弃判，倒是一条也没放错、没拦错，可人工一条也没少看。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "再看全部评论里，有几成拿到了有效判定。要是全都弃判",
+   "problem": "l14 明说可以弃判，l15 又强调弃判和无效输出分开记。听到「有效判定」时，我会把合规的弃判也算进去。",
+   "suggest": "还得看，所有评论里，有几成被明确判了通过或不通过。要是全都弃判，倒是一条也没放错、没拦错，可人工一条也没少看。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "区分模型弃判和程序接受空值。重申验收查重复计数及影响，工程师各自评，人工结论不交给模型。用人工两组作分母，只有明确通过或不通过计入覆盖。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I49",
+   "key": "276f87bad947",
+   "item": "voice_zh",
+   "where": "l20",
+   "dim": "V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "咱们再抽查两版结果不同的那些评论。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "误放率、误拦率和人工复核的工作量都能接受了，就把裁判的模型版本和提示词固定下来。升级助手时，让新旧两版审同一批代码。裁判逐条评，咱们把同一段代码的两条评论放在一起比。裁判给的结论不同，就从这些例子里抽几组复查。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "咱们再抽查两版结果不同的那些评论。",
+   "problem": "前面既有助手写评论，又有裁判给结论。「结果不同」可能听成两版助手写的内容不同。",
+   "suggest": "误放率、误拦率和人工复核的工作量都能接受了，就把裁判的模型版本和提示词固定下来。升级助手时，让新旧两版审同一批代码。裁判逐条评，咱们把同一段代码的两条评论放在一起比。裁判给的结论不同，就从这些例子里抽几组复查。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "限定同一工单两版裁判结论不同的由人抽查，结尾重申只给改法与解释原因和影响的区别。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I50",
+   "key": "77474202873e",
+   "item": "voice_zh",
+   "where": "l21",
+   "dim": "V1、V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2、V3",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "人先定好要查什么，再用样本验证裁判也分得清，最后才让它批量评。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "「按用户编号去重就行。」改法对，原因没讲。什么算讲清楚，得由人先定。拿一批评论试试，看模型能不能分清，哪条只给了改法，哪条把原因和影响都讲清了。分得准，再让它批量评。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "人先定好要查什么，再用样本验证裁判也分得清，最后才让它批量评。",
+   "problem": "片尾最该点明「分清什么」的地方省掉了宾语。「用样本验证裁判」也比前半句更像书面总结。",
+   "suggest": "「按用户编号去重就行。」改法对，原因没讲。什么算讲清楚，得由人先定。拿一批评论试试，看模型能不能分清，哪条只给了改法，哪条把原因和影响都讲清了。分得准，再让它批量评。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "限定同一工单两版裁判结论不同的由人抽查，结尾重申只给改法与解释原因和影响的区别。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:02:46",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

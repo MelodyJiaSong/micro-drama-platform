@@ -1,0 +1,60 @@
+{
+  "followup": 189,
+  "validation_mode": "partial",
+  "user_choice": "局部验证后 ready",
+  "full_validation_run": false,
+  "scope": [
+    "v6_24中文两段首帧、分段动作、术语、声样与执行范围",
+    "v6_23至v6_25静态科学和观众理解",
+    "当前中文网页193.056929至229.269830秒连续播放与v6_24/v6_25点击",
+    "中文整集音频SHA与用户实际听审确认"
+  ],
+  "unchanged_scope": "未改的双语文字、角色与整段会话沿用dialogue_review.json及现有指纹；英文生成不在本轮范围。",
+  "rounds": {
+    "round1": {
+      "science": "reviews/native187/local_validation/round1_science.md",
+      "cold": "reviews/native187/local_validation/round1_cold.md",
+      "result": "fail：首帧提前测量、分段动作越界、发音说话者串镜、原子厚度不可读"
+    },
+    "round2": {
+      "science": "reviews/native187/local_validation/round2_science.md",
+      "cold": "reviews/native187/local_validation/round2_cold.md",
+      "result": "科学pass；冷看仍有同物放大连续性blocker"
+    },
+    "accept_fixes": {
+      "science": "reviews/native187/local_validation/round2_science_accept_fixes.md",
+      "cold": "reviews/native187/local_validation/round2_cold_accept_fixes.md",
+      "result": "pass：同一阶梯剖口与放大引导建立同物连续性"
+    }
+  },
+  "dynamic_cold_review": {
+    "report": "reviews/native189/cold_browser/report.md",
+    "evidence": "reviews/native189/cold_browser/evidence.json",
+    "reviewer": "agent-4，独立review-run-reviewer",
+    "verdict": "pass",
+    "blockers": [],
+    "playback": "193.056929–229.269830秒，1倍速，123个连续样本，无暂停或媒体错误",
+    "click_v6_24": "207.192824秒，Scene 7 st1高亮一致",
+    "click_v6_25": "220.166142秒，Scene 7 st2高亮一致",
+    "limits": "当前网页是试听/本地视觉示意，不是最终生成视频；音频自然度由用户另行听审"
+  },
+  "machine": {
+    "native_tool_tests": "17 passed",
+    "production_plan": "2 planned / 0 submitted / 0 completed / 0 failed；只有中文",
+    "keyframe_v6_24_sha256": "03f51d7b9c745e1ca7c257c466ac3045049b8037c919eec401f7a21a21e5928a",
+    "keyframe_v6_25_sha256": "17ad71e952c10dec6a0f6c874f389d41bb1ec495cdd28ff28bcd789308b6c0fe",
+    "audio_sha256": "0735e5aecebd667fd8d2982afea19c2103fa048c4965a5d0b25ce21b22c3bce9",
+    "audio_same_as_user_reviewed": true,
+    "browser_evidence_sha256": "b4ea02be044c3398bd3cc02abdd7a4384cfc3235a361d3267c6375e27f845cb7"
+  },
+  "authorization": "reviews/native189/authorization.json",
+  "blockers": [],
+  "ready": true,
+  "ready_scope": "仅v6_24中文segment_01与segment_02的720p原生试片提交；英文、其他镜头、重试、发布与锁片不在ready范围。",
+  "not_complete": [
+    "生成后完整解码与末帧连续性",
+    "生成后远程ASR、实际回听与口型检查",
+    "最终动态三镜连续审查",
+    "英文版、整集与发布"
+  ]
+}

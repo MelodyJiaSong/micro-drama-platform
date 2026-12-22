@@ -322,7 +322,7 @@ function RunList({ target }: { target: string }): JSX.Element {
       .catch(() => { if (live) setRuns([]); });
     return () => { live = false; };
   }, [scope.reviews, scope.episode]);
-  const drama = scope.reviews.replace(/\/reviews$/, "");
+  const drama = scope.reviews.replace(/\/_internal\/reviews$/, "");
   return <>
     <p className="rr-crumb"><Link to={`/drama?drama=${encodeURIComponent(drama)}`}>← 回到剧页</Link> · <Link to={REVIEW_STRATEGY_PATH}>审查机制</Link></p>
     <h1>审查单 · {drama.split("/").slice(-1)[0]}{scope.episode ? ` · ${scope.episode}` : ""}</h1>

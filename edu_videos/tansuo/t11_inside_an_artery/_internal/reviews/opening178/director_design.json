@@ -1,0 +1,87 @@
+{
+  "worker_id": "opening178_director",
+  "stage": "preproduction_design",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "independent_context": true,
+  "reviewed_at": "2026-11-28",
+  "scope": "V01局部出片设计；V02/V03仅用于相邻文字与时间衔接。不是动态成片、音频听感或整片验收。",
+  "verdict": "fail",
+  "confidence": "high",
+  "summary": "21秒对白安排、报告名称和LDL定义、人物参考分配及接话方向可行；林服装文字与两张可见参考冲突，应在提交前统一。",
+  "blockers": [
+    {
+      "id": "lin_costume_reference_conflict",
+      "location": "renders/revision178/V01/pack/prompt.txt 第3行",
+      "evidence": "提示词写‘灰色连体衣’；实际看过的02_lin_identity.png为灰色拉链外套、白色内搭和深灰长裤，01_composition.png也为分体外套与长裤。",
+      "impact": "本轮要求保持原服装；文字与身份参考冲突会引导模型换装，属于付费生成前可直接消除的设计缺陷。",
+      "minimum_fix": "把‘灰色连体衣’改为与参考一致的‘灰色拉链外套、白色内搭、深灰长裤’，保留低发髻、左腕圆表、琥珀袖口条。更新prompt和manifest指纹后局部复核。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "dialogue_duration_design",
+      "result": "pass",
+      "evidence": "当前timeline的V01：凯0.550–6.2621667秒（5.7121667秒）；林6.7621667–19.9781667秒（13.216秒）。开头0.55秒、换人间隔0.5秒、结尾1.0218333秒，合计21秒。prompt四舍五入到两位小数无实质冲突。",
+      "reason": "第一句是日常求助和报告项目名，第二句由定义转条件式风险，时间配置没有明显要求抢说或截断。",
+      "limit": "只核当前文字、时间安排与timeline记载的prepared speech duration；没有播放音频，不能据此确认实际自然度、声调、停顿或未来Seedance原声时长。"
+    },
+    {
+      "id": "report_label_and_ldl_link",
+      "result": "pass",
+      "evidence": "计划与prompt一致要求后期准确叠加‘低密度脂蛋白胆固醇（LDL-C）’；凯读出中文全称，林定义‘低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒’。",
+      "reason": "报告项目名、中文提问、LDL颗粒定义能建立关联；没有直接把LDL定义为胆固醇，也没有声称LDL-C为颗粒数。‘这项’在当前场景指报告项目。V02沿用LDL口语简称不构成新的计数定义。",
+      "limit": "本次不重新核查外部医学来源；仅按plan已列来源和限定范围检查术语混淆，不给治疗建议。plan所述V10后续解释不在本次审查范围，未据此为V10签字。"
+    },
+    {
+      "id": "reference_assignment",
+      "result": "pass",
+      "evidence": "manifest与prompt均为图片1医院构图、图片2林、图片3凯；音频1凯、音频2林。composition实际是凯左林右、单张报告，符合文字调度。两角色身份图为同一人物的四个视角；prompt明确只提取一人、不生成分格。",
+      "limit": "仅核音频角色映射文字；没有试听声样或校验嗓音身份。服装冲突另列blocker。"
+    },
+    {
+      "id": "beginning_and_adjacent_transition",
+      "result": "pass",
+      "evidence": "0–3.5秒报告近景先给提问对象，3.5–5.5秒后退到双人中景，凯说完再由林回答；末段回到凯左林右，林19.978秒说完，V02从21秒开始，凯21.606秒追问，二者之间约1.628秒。V02提‘怎么会长斑块’，V03答‘跟着一颗LDL看看，它怎么进到血管壁里，又为什么会留在那儿’，因果与空间指向连续。",
+      "limit": "未看V02/V03原视频或首尾帧；轴线、视线、手位、报告角度、真实剪接流畅度及V03新音频与原画口型仍未审。"
+    },
+    {
+      "id": "live_action_style",
+      "result": "pass",
+      "evidence": "实际查看的三张参考图均为真人写实外观，身份图与医院构图的人物轮廓、发型、主色一致；prompt指定真实皮肤衣料、自然微运动、稳定近景转后退调度，拒绝静帧推拉、分格与动画人偶。",
+      "limit": "这是风格设计判断，不能确认尚未生成的视频是否保持真实运动与身份。"
+    },
+    {
+      "id": "foreseeable_text_overlap",
+      "result": "pass_with_followup_risk",
+      "evidence": "当前composition的纸张在画面中部，与两人面部及底部常规字幕区有空间分离；prompt禁止生成底字，开头另给接近正面的报告近景，具备后期准确叠字条件。",
+      "risk": "仅有设计没有实际叠字样张：长标签在0–3.5秒近景应清晰可读；后退后的报告会缩小，不能默认继续维持同一字号。林指同一行时的手指与文字、金色光点与报告/字幕仍可能相撞。",
+      "followup": "成片后按实际纸面跟踪叠字，核对近景读完时间、字号、纸面透视和手指遮挡；对白字幕保持在纸面与脸之外。可省略可选金色光点，避免凭装饰承担解释任务。没有实际重叠证据，不将此风险冒充已发生缺陷。"
+    }
+  ],
+  "inputs": [
+    {"path": "reviews/opening178/revision_plan.r3.json", "sha256": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888"},
+    {"path": "audio/opening178/timeline.json", "sha256": "4625cbfa0bd9e3f97a76f6148016c696ddc17548cca76324d338b6372623812c", "reviewed_sections": ["V01", "V02", "V03"], "note": "文件由JSON工具读取；结论仅依据这三镜的shots与subtitles。其他段落未作审查。"},
+    {"path": "renders/revision178/V01/pack/manifest.json", "sha256": "0946ba15f06d1a407b7057b437903f8d31717b07582cf0ce1eb0d07fbab022c5"},
+    {"path": "renders/revision178/V01/pack/prompt.txt", "sha256": "add0533fb3dcb125802999154c9da72e2b9c4e82714b4babd993022857d3b420"}
+  ],
+  "viewed_reference_images": [
+    {"path": "renders/revision178/V01/pack/01_composition.png", "sha256": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b", "method": "view_image"},
+    {"path": "renders/revision178/V01/pack/02_lin_identity.png", "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b", "method": "view_image"},
+    {"path": "renders/revision178/V01/pack/03_kai_identity.png", "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1", "method": "view_image"}
+  ],
+  "generation_prerequisites_observed": [
+    "manifest.submitted=false；current_user_audio_listening仍pending",
+    "manifest中的preproduction_checklist_gate仍pending",
+    "当前音频预览不是未来原生视频声音，本设计审不代替用户听审"
+  ],
+  "limitations": [
+    "本次没有调用任何生成、收费、转写、回听或外部服务。",
+    "没有实际播放音频；没有确认LDL字母读法、脂/血的声调、音色、响度、音乐或音画同步。",
+    "没有生成后视频、报告叠字成品或相邻原片，故没有动态质量与最终剪接放行。",
+    "其余31镜原片未提供完整审查材料，不重审、不代签；读取整份timeline不构成其他镜头通过。",
+    "本报告仅为本轮指定输入的局部导演设计审，不能把story、audience、audio或锁片验收标为complete。"
+  ],
+  "reviewer_self_attestation": "我已自行阅读指定计划、提示词、manifest和V01/V02/V03相邻文字时间数据，使用view_image实际查看三张参考图，并以本人判断列出结论与限制。"
+}

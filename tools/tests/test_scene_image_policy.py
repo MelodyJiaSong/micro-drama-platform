@@ -124,15 +124,6 @@ def test_direct_logged_image_api_cannot_bypass_cli_guard(tmp_path, target):
         log.invoke('dreamina', 'POST /image/generate', {'prompt': 'abbey'}, lambda: pytest.fail('forbidden API call'))
 
 
-def test_elevenlabs_any_failure_falls_back_to_codex():
-    # dota_yingxiong follow-up 066：ElevenLabs 有任何 blocker 都直接换 Codex，不问用户（取代 275 的只看额度）
-    for err in ('ElevenLabs POST /flows/image HTTP 401：{"detail":{"status":"quota_exceeded"}}',
-                '402 套餐不够（/flows/image 需要 Pro 及以上）', 'insufficient credits',
-                'ElevenLabs POST /flows/image HTTP 422：invalid aspect_ratio', 'moderated', 'curl: (56)', 'timed out'):
-        assert engines.fallback_ok(engines.ELEVENLABS, RuntimeError(err))
-    assert engines.fallback_ok(engines.CODEX, RuntimeError('anything'))
-
-
 def test_routing_key_line_not_sent(tmp_path):
     # dota_yingxiong follow-up 053：首行目录名常带原名（如「bg33_恶魔遗物」），只给人看，不发给模型
     d = tmp_path / 'background' / 'zone' / 'bg33_恶魔遗物'

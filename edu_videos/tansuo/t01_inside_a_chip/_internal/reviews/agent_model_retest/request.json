@@ -1,0 +1,147 @@
+{
+  "request_id": "f9ed7ffb-a9ac-4855-a49c-54eb3727141c",
+  "model": "jimeng_agent_text",
+  "input": {
+    "task": "storyboard_check",
+    "brief": "对以下按播放顺序排列的7镜科普分镜做一次短审。检查动作状态连续性、人物发言是否对应眼前动作、中英文语义是否一致。只报有镜号或句号证据的问题，最多4条；没有证据的担忧写missing_information，不强找问题。建议须具体且简短。未提供可播放素材与完整音频计时，不宣称看过或听过，不因缺计时断言超时。仅返回文本JSON。",
+    "context": {
+      "characters": {
+        "林/Lin": "向导，演示晶体管模型",
+        "凯/Kai": "成年新手，观察并提问"
+      },
+      "shots": [
+        {
+          "id": "v6_12",
+          "action": "凯质疑一直相连的结构；林不指机械零件，只让他观察电子，并从关调到开。",
+          "camera": "固定机位开关演示",
+          "note": "两端供电保持，只改变控制电压。",
+          "tail": 3,
+          "dialogue": {
+            "l11": {
+              "zh": "[凯] 等等，中间不是一直连着吗？这也叫开关？",
+              "en": "[Kai] Hang on—the middle stays connected. How is that a switch?"
+            },
+            "l12": {
+              "zh": "[林] 别找会动的零件。你盯着电子，我把它从关调到开。",
+              "en": "[Lin] Don't look for a moving part. Watch the electrons while I switch it from off to on."
+            }
+          },
+          "science_requirement": "增强型N沟道GAA示例；保持VDS=VD-VS>0，栅相对源由0升过阈值；电子净运动S到D。关态硅仍在，开关不机械移动。"
+        },
+        {
+          "id": "v6_13",
+          "action": "完整导通过程在台词前展示；凯先发现电子能过而固体不动，林再总结开关含义。",
+          "camera": "电子细节到双人反应",
+          "note": "不是机械接合或断开。",
+          "lead": 3,
+          "dialogue": {
+            "l13": {
+              "zh": "[凯] 电子能过了！可它真的一点都没动。",
+              "en": "[Kai] The electrons are getting through! But nothing actually moved."
+            },
+            "l14": {
+              "zh": "[林] 所以这里的开和关，说的是电子难走还是好走，不是把中间接上又断开。",
+              "en": "[Lin] Here, on and off describe how easily electrons can pass. Nothing in the middle is physically connecting or disconnecting."
+            }
+          },
+          "science_requirement": "先完整显示关到开，再出现人物反应；固体结构不动，导通表现为电子更容易通过。"
+        },
+        {
+          "id": "v6_14",
+          "action": "凯追问控制来源；观察窗出现带静电的气球吸起纸屑，只解释不接触也能产生影响。",
+          "camera": "简洁观察窗信息图",
+          "note": "类比不表示电子被隔空从一端拉到另一端。",
+          "dialogue": {
+            "l15": {
+              "zh": "[凯] 可你都没碰到中间，怎么让它变的？",
+              "en": "[Kai] But you never touched the middle. How did you change it?"
+            },
+            "l16": {
+              "zh": "[林] 见过气球把小纸屑吸起来吗？那就是静电在起作用，不用碰到纸屑，也能把它们吸过来。",
+              "en": "[Lin] Ever seen a balloon pick up little bits of paper? That's static electricity—it can pull them in without touching them."
+            }
+          },
+          "science_requirement": "静电吸纸屑只类比不接触也能产生电作用；不得画成气球机制就是晶体管完整机制。"
+        },
+        {
+          "id": "v6_15",
+          "action": "观察窗右侧电子分布与真实模型匹配；只改变外部电压，电子向中间聚集，通道由难通过变容易通过。",
+          "camera": "信息图匹配到模型",
+          "note": "口播不依赖栅极、沟道等名称。",
+          "dialogue": {
+            "l17": {
+              "zh": "[凯] 所以这里也是不用碰到，就能影响那些电子？",
+              "en": "[Kai] So here, too, the electrons are affected without anything touching them?"
+            },
+            "l18": {
+              "zh": "[林] 对。只改变外面的电压，电子就聚到中间，这条路就变得好走了。",
+              "en": "[Lin] Yes. Change only the voltage outside, and electrons gather in the middle. The path becomes easier to pass through."
+            }
+          },
+          "science_requirement": "源为参考电位，源漏供电保持；只升栅相对源电压。栅电场隔介质影响硅内电子分布，不是把电子从源端隔空直接吸到漏端。"
+        },
+        {
+          "id": "v6_16",
+          "action": "同一模型内电子从源端补入并通过，固体结构不动，无对白留观察时间。",
+          "camera": "固定机位",
+          "note": "不画固体桥生长。",
+          "min": 5,
+          "dialogue": {},
+          "science_requirement": "电子从源端补入，源到漏净流动；电子不从栅穿介质；通道是导电条件变化，不造固体桥。"
+        },
+        {
+          "id": "v6_17",
+          "action": "凯提出恢复电压，林开始把外部电压调回。",
+          "camera": "固定对比",
+          "note": "源漏条件保持。",
+          "tail": 2,
+          "dialogue": {
+            "l19": {
+              "zh": "[凯] 那把电压调回去，就又难走了？",
+              "en": "[Kai] And if you put the voltage back, it gets harder again?"
+            }
+          },
+          "science_requirement": "降低栅相对源电压回0，保持正VDS；电流减少表现为通过数量或事件减少，不是机械断路。"
+        },
+        {
+          "id": "v6_18",
+          "action": "电子通过大幅减少，只保留极少量关态漏电；材料仍在，林确认关态。",
+          "camera": "同机位关态",
+          "note": "不声称关态绝对零电流。",
+          "dialogue": {
+            "l20": {
+              "zh": "[林] 对，路还在，只是又难通过了。你看，这就是关。",
+              "en": "[Lin] Right. The path is still there, just harder to pass through. That's off."
+            }
+          },
+          "science_requirement": "只显示少量关态漏电，不暗示所有电子消失或绝对零。"
+        }
+      ],
+      "scope": "全片片段，不独立承担整片开场或结尾。纳米模型有示意标注；静电类比只解释非接触影响。"
+    },
+    "constraints": {
+      "preserve": [
+        "源稿、编号和事实约束",
+        "仅审查建议"
+      ],
+      "forbid": [
+        "生成图片视频音频",
+        "执行工具"
+      ]
+    }
+  },
+  "parameters": {
+    "language": "zh-CN",
+    "candidate_count": 1,
+    "focus": [
+      "continuity",
+      "dialogue",
+      "bilingual"
+    ],
+    "severity": "all",
+    "max_suggestions": 4,
+    "target_length": 700,
+    "language_model": "qwen_3_8_max"
+  },
+  "authorization": "用户明确允许中英文均使用Agent辅助，并在更新默认模型后要求再试一次。本次用前轮同一7镜双语样本做一次storyboard_check比较，使用目录当前默认语言模型，可能消耗积分；不生成媒体，不重提旧unknown任务。"
+}

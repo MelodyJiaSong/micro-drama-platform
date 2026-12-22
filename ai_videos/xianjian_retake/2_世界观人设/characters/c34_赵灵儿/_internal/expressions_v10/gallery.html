@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赵灵儿 · 眉眼含春</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#202f34;font:15px/1.55 'Microsoft YaHei',sans-serif}main{max-width:1690px;margin:auto;padding:0 3% 34px}
+h1,h2,b{font-family:'STSong','SimSun',serif}h1{letter-spacing:.06em;margin:4px 0;font-size:clamp(28px,3.2vw,43px);font-weight:600}header,nav,aside,figcaption,.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.toolbar,figcaption,dialog nav{justify-content:space-between}
+header{padding:26px 0 18px;border-bottom:1px solid #ded7c9}small{color:#94623c;letter-spacing:.21em}p{margin:0;color:#63716a}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button,header a,aside a{border:1px solid #c9c7bb;border-radius:7px;background:transparent;padding:6px 11px;font-size:14px}button:hover,header a:hover,aside a:hover{background:#f3e9d7}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button.strong{background:#22594f;color:white;border-color:#22594f}
+.toolbar{padding:14px 0;position:sticky;top:0;background:#faf7f0f7;z-index:2}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 15px}
+figure{margin:0}figure[hidden]{display:none}img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 37%}
+.cover{border-radius:6px;display:block;aspect-ratio:4/5;overflow:hidden;background:#f2ebdf;cursor:zoom-in}
+.cover:hover img{opacity:.94}figcaption{margin-top:9px;gap:3px}figcaption strong{font:16px Georgia,serif;color:#975635;margin-right:7px}b{font-size:18px;letter-spacing:.05em}.note{font-size:13px;color:#606f65;padding-top:3px}figure button{font-size:13px;padding:4px 8px}figure aside{gap:4px}footer{font-size:13px;color:#676356;border-top:1px solid #ded7c9;margin-top:22px;padding-top:14px}
+dialog{color:#223b39;border:0;border-radius:12px;background:#faf7f0;max-width:96vw;max-height:96dvh;padding:15px}dialog::backdrop{background:#0d191cdd}dialog nav{margin-bottom:12px}#viewer{display:flex;gap:12px;align-items:center;justify-content:center}#viewer section{text-align:center;line-height:2}#viewer img{object-fit:contain;width:auto;max-width:89vw;max-height:78dvh;height:auto;border-radius:5px}#viewer.pair img{max-width:43vw;max-height:73dvh}#viewer .base img{aspect-ratio:4/5;object-fit:cover;width:min(43vw,58.4dvh);height:auto;object-position:center 45%}#viewer a{color:#24564a}#picked{font-size:13px}
+@media(max-width:1180px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}body{font-size:13px}header{padding-top:17px}header a,button{font-size:12px;padding:5px 7px}nav,aside{gap:5px}figure button{font-size:12px;padding:3px 6px}figure aside{width:100%;padding-top:2px}b{font-size:16px}figcaption strong{font-size:14px}.note{font-size:12px}.toolbar{padding:10px 0}dialog{padding:10px}dialog nav{gap:5px}#viewer.pair{flex-direction:column;gap:4px}#viewer.pair img{max-height:32dvh;max-width:86vw}#viewer .base img{width:min(86vw,25.6dvh)}#viewer section{line-height:1.6}#title{font-size:14px}}
+</style>
+<main><header><div><small>仙剑奇侠传　 /　 赵灵儿试妆　 06</small><h1>赵灵儿 · 眉眼含春</h1><p>以 ZL60 为底图，看看她从浅浅的笑意到开怀大笑的样子。</p></div>
+<aside><a href="ZL60.png" target="_blank">定版原图 ↗</a><a href="lineup.jpg" target="_blank">十张总览 ↗</a><a href="linger.zip" download>下载原图 ↓</a></aside></header>
+<div class="toolbar"><nav id="filter"></nav><aside><span id="picked"></span><button class="strong" id="compare" disabled>并排放大</button><button id="clear" hidden>清空</button></aside></div>
+<div id="grid"></div>
+<footer>点照片看大图，点「对原版」和 ZL60 的正脸比较。也可勾选任意两张并排查看。左右方向键可以切换。原定妆与故事板保持不变。</footer></main>
+<dialog id="modal"><nav><b id="title"></b><aside><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭 ×</button></aside></nav><div id="viewer"></div></dialog>
+<script>
+const data=DATA, $=s=>document.querySelector(s), modal=$('#modal'),viewer=$('#viewer'), nums=data.map((v,i)=>i+61), picked=new Set();
+const label=i=>'ZL'+i+'　'+(i===60?'原定妆':data[i-61][0]);
+let visible=nums,current=[];
+function refresh(){
+ document.querySelectorAll('button.pick').forEach((b,i)=>{let yes=picked.has(i+61);b.setAttribute('aria-pressed',yes);b.textContent=yes?'已选':'选中';b.disabled=!yes&&picked.size===2});
+ $('#compare').disabled=picked.size!==2;$('#clear').hidden=!picked.size;$('#picked').textContent=[...picked].map(i=>'ZL'+i).join(' / ');
+}
+function show(ii){
+ current=ii;viewer.classList.toggle('pair',ii.length===2);viewer.replaceChildren();
+ $('#prev').hidden=$('#next').hidden=ii.length===2&&ii[0]!==60;$('#title').textContent=ii.map(label).join('　·　');
+ ii.forEach(i=>{let sec=document.createElement('section');sec.className=i===60?'base':'';let path=i===60?'base.png':'ZL'+i+'.png';sec.innerHTML='<a href="'+path+'" target="_blank"><img alt="'+label(i)+'" src="'+path+'">'+label(i)+' ↗</a>';viewer.append(sec)});
+ if(!modal.open)modal.showModal()
+}
+function move(s){let i=current.at(-1);show([...current.slice(0,-1),visible[(visible.indexOf(i)+s+visible.length)%visible.length]])}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#close').onclick=()=>modal.close();modal.onkeydown=e=>{if(!$('#prev').hidden){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}};
+$('#clear').onclick=()=>{picked.clear();refresh()};$('#compare').onclick=()=>show([...picked]);
+nums.forEach((i,j)=>{
+ const el=document.createElement('figure');const im='ZL'+i+'.png';
+ el.innerHTML='<a class="cover" href="'+im+'"><img src="'+im+'" alt="'+label(i)+'"></a><figcaption><div><strong>ZL'+i+'</strong><b>'+data[j][0]+'</b><div class="note">'+data[j][1]+'</div></div><aside><button class="vs">对原版</button><button class="pick">选中</button></aside></figcaption>';
+ el.querySelector('.cover').onclick=e=>{e.preventDefault();show([i])};el.querySelector('.vs').onclick=()=>show([60,i]);el.querySelector('.pick').onclick=()=>{if(picked.has(i))picked.delete(i);else picked.add(i);refresh()};$('#grid').append(el)
+});
+function filter(i){
+ visible=i===1?nums.slice(0,5):i===2?nums.slice(5):nums;
+ document.querySelectorAll('#grid figure').forEach((v,j)=>v.hidden=!visible.includes(61+j));
+ document.querySelectorAll('#filter button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+['全部十张','浅笑','欢喜'].forEach((v,i)=>{let el=document.createElement('button');el.textContent=v;el.onclick=()=>filter(i);$('#filter').append(el)});
+filter(0);refresh();
+let pair=(new URLSearchParams(location.search).get('pair')||'').split(',').map(Number).filter(i=>[60,...nums].includes(i));
+if(pair.length===2&&pair[0]!==pair[1]&&pair[1]!==60)show(pair);
+</script></html>

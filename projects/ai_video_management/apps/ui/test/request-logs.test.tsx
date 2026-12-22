@@ -10,7 +10,7 @@ it("按归属查看完整请求并分页，不发起生成", async () => {
   const fetch = vi.fn(async (url: string) => {
     calls.push(url);
     const body = url === "/api/request-logs"
-      ? { logs: [{ path: "ai_videos/demo/episodes/ep01/request_log.md", bytes: 9, modified_at: 1 }], entries: [], total: 1 }
+      ? { logs: [{ path: "ai_videos/demo/episodes/ep01/_internal/request_log.md", bytes: 9, modified_at: 1 }], entries: [], total: 1 }
       : { logs: [], entries: [{ request_id: "r1", event: "request", provider: "dreamina", operation: "text2image", request: { prompt: "完整对白\n真实请求" } }], total: 75 };
     return { ok: true, json: async () => body };
   });

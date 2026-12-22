@@ -1,0 +1,60 @@
+{
+  "request_id": "62424b1f-1a6b-49be-9dba-bbc4b51a4a02",
+  "model": "jimeng_agent_text",
+  "input": {
+    "task": "storyboard_draft",
+    "brief": "Produce ONE candidate with ONE scene containing exactly TWO shots, ids micro_1 and micro_2, durations 4 and 6 seconds respectively. Keep it compact: scene and shot fields only, no explanatory prose. Both shots use a fixed camera. Dialogue must be empty arrays; no spoken lines. Preserve the supplied facts and two existing characters. First show the change, then the novice reaction. Do not invent devices or generate media.",
+    "context": {
+      "vision": "Let a novice viewer SEE why this switch can turn on without solid parts moving.",
+      "cast": {
+        "Lin": "guide, controls an existing voltage knob",
+        "Kai": "adult novice, watches the channel"
+      },
+      "space": "Both remain beside the same enlarged N-channel transistor model.",
+      "facts": [
+        "Source-drain voltage stays positive.",
+        "Only gate voltage changes.",
+        "Electrons pass S to D when channel conductivity increases.",
+        "All solid structures remain fixed. Amber dots are illustrative electrons."
+      ],
+      "sequence": [
+        "Lin turns the existing gate-voltage knob; a few electrons begin crossing.",
+        "More electrons pass S to D; Kai looks from the flowing dots to the unchanged solid structure."
+      ],
+      "continuity": "No teleportation, no new props, no solid bridge, no material growth."
+    },
+    "constraints": {
+      "preserve": [
+        "two characters",
+        "fixed solid geometry",
+        "S to D electron motion",
+        "no dialogue"
+      ],
+      "forbid": [
+        "extra shots",
+        "extra characters",
+        "media generation",
+        "physical bridge growth"
+      ]
+    }
+  },
+  "parameters": {
+    "language_model": "doubao_v21_turbo_pro",
+    "language": "en",
+    "candidate_count": 1,
+    "camera_preference": "fixed",
+    "shot_count_range": [
+      2,
+      2
+    ],
+    "shot_duration_range_s": [
+      4,
+      6
+    ],
+    "target_duration_s": 10,
+    "target_length": 900,
+    "max_suggestions": 1,
+    "creativity": "conservative"
+  },
+  "authorization": "用户要求继续尝试以寻找Agent文本API高效使用方式。本次为本轮3次新提交中的第三次：Doubao Pro两镜无对白候选，独立于未知的检查任务，可能消耗积分；不生成媒体，不重提unknown。"
+}

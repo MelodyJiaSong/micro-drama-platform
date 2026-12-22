@@ -1,0 +1,86 @@
+{
+  "worker_id": "uptake_review",
+  "stage": "static_science_review",
+  "role": "validator",
+  "level": "scientific_visual",
+  "status": "complete",
+  "confidence": "high",
+  "review_date": "2026-11-28",
+  "reviewer": "Codex 独立上下文 /root/uptake145_review",
+  "revision_reason": "首版经 PowerShell 管道写入时中文丢失为问号。本版由原审稿人用 apply_patch 重写科学结论，保留首版独立文件；修复写入编码，不改变旧图科学结论。",
+  "scope": {
+    "images_viewed_with": "view_image",
+    "images": ["V15_content122_v1.png", "V16_content122_v1.png", "V17_eleven080_v1.png"],
+    "text": "当前 shot_plan V15–V18 与双语 script 对应 l17–l23",
+    "author_review_files_read": false,
+    "not_reviewed": ["动态视频", "声音", "V18图片", "整片验收"]
+  },
+  "input_sha256": {
+    "storyboard/keyframes/V15_content122_v1.png": "dab1185b0ce433a380d93ff4a78ecaee71019f6f49943091b47f328843707eab",
+    "storyboard/keyframes/V16_content122_v1.png": "3395fca060ac02162c6f26676d246e78ea81727f141b2c9c14b1f0b5c7eead19",
+    "storyboard/keyframes/V17_eleven080_v1.png": "479a5513396faf991ae2d35757b4133316332f7e976bebefd5a04d86052264af",
+    "script.md": "fefb2aa4c423b18d5f07b7589eaf42df13a86e7b9fc8c7b7704c5ae21ae50e5c",
+    "script.en.md": "963df21143d8954cd690bd6cf5da714fe8e31e665413f5503b8c0ab0fd5bd7cd",
+    "storyboard/shot_plan.json": "37836fee58fcdfcb0242e1f1bb57ecf19eaa594ddc96c8be2eeb5b78eb129c8c"
+  },
+  "overall": {
+    "verdict": "fail_for_V16_uptake_demonstration",
+    "blockers": ["U145-01"],
+    "summary": "旧V16只清楚展示胞外三颗LDL，未展示摄取完成；V17不能倒推V16已摄取。不得据静帧放行动态。"
+  },
+  "sources": [
+    {"id":"S1","title":"Brown et al. 1979, Reversible accumulation of cholesteryl esters in macrophages incubated with acetylated lipoproteins","url":"https://pubmed.ncbi.nlm.nih.gov/229107/","doi":"10.1083/jcb.82.3.597","type":"原始研究：乙酰化LDL/巨噬细胞模型","access":"本次浏览搜索摘要；后续open降为HHS页，未假称读到全文","supports":"摄入胆固醇酯在溶酶体水解，释放胆固醇再酯化并储入胞质脂滴；不能将整颗LDL原样视为脂滴。"},
+    {"id":"S2","title":"Haka et al. 2009, Macrophages Create an Acidic Extracellular Hydrolytic Compartment to Digest Aggregated Lipoproteins","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2785736/","doi":"10.1091/mbc.e09-07-0559","type":"原始研究：细胞实验及成像","access":"本次浏览全文相关段和图注；未播放附带影片","supports":"基质结合的聚集LDL可在与表面相连的胞外酸性隔室消化；深内陷不必已在胞内。部分颗粒也可摄入独立囊泡。"},
+    {"id":"S3","title":"Phagocytosis of lipase-aggregated low density lipoprotein promotes macrophage foam cell formation. Sequential morphological and biochemical events (1991)","url":"https://pubmed.ncbi.nlm.nih.gov/1657129/","doi":"10.1161/01.ATV.11.6.1643","type":"原始研究：脂酶聚集LDL模型","access":"本次浏览PubMed摘要","supports":"该模型聚集LDL可被吞噬、在次级溶酶体消化，随后形成胞质胆固醇酯脂滴；不代表所有滞留LDL的唯一路径。"},
+    {"id":"S4","title":"Van Antwerpen and Gilkey 1994, Cryo-electron microscopy reveals human low density lipoprotein substructure","url":"https://www.jlr.org/article/S0022-2275%2820%2939928-4/fulltext","doi":"10.1016/S0022-2275(20)39928-4","type":"原始研究：冷冻电镜","access":"本次浏览期刊摘要","supports":"该实验LDL盘直径约21.4nm；单颗LDL是纳米对象，实验特定形态不是所有LDL固定外观。"},
+    {"id":"S5","title":"The structure of apolipoprotein B100 from human low-density lipoprotein","url":"https://pubmed.ncbi.nlm.nih.gov/39662503/","doi":"10.1038/s41586-024-08467-w","type":"原始研究：整合结构解析","access":"本次浏览搜索摘要；随后open降为HHS页，未假称读到PubMed全文","supports":"ApoB100连续带状结构环绕LDL；脂滴不能保留LDL的ApoB带。"}
+  ],
+  "items": [
+    {
+      "id":"U145-01","topic":"V16摄取完成是否可见","severity":"blocker","verdict":"fail","dialogue_ids":["l19","l20"],
+      "visible_evidence":"中央至右侧是三颗带浅白蛋白、剖切脂质核心的金色LDL，均置于纤维基质上。左上仅失焦半透明起伏边缘；没有可闭合追踪的细胞轮廓、膜杯封口或胞内独立囊泡。",
+      "scientific_constraint":"摄取完成必须区分胞外颗粒与有膜边界的胞内隔室；靠近细胞不证明摄取，深内陷也可能仍连通胞外。",
+      "source_ids":["S2"],"conclusion":"旧V16不能支持台词“吞进去了”，只适合作接触前建立图。",
+      "uncertainty":"未看未来动画，不能判定未来摄取动作必然失败。",
+      "minimum_fix":"明确细胞局部膜、胞外开口及封口后的独立囊泡；结果台词落在可辨摄取完成之后。"
+    },
+    {
+      "id":"U145-02","topic":"壁内位置和拓扑","severity":"major_risk","verdict":"partial",
+      "visible_evidence":"V15/V16有纤维和糖链样结构，但无血腔参照。V17上方红细胞与下方细胞/纤维区由连续内皮隔开。",
+      "scientific_constraint":"过程位于内皮下壁内，不能把细胞包围等同胞内封闭。",
+      "source_ids":["S2"],"conclusion":"V17壁内分区成立；V16需靠相邻镜头定位，摄取拓扑仍未展示。",
+      "uncertainty":"未看动态换尺度后的空间连续性。","minimum_fix":"保留基质锚点，结束拉回仍在内皮下。"
+    },
+    {
+      "id":"U145-03","topic":"LDL与细胞尺度","severity":"major_risk","verdict":"schematic_exaggeration",
+      "visible_evidence":"V16无完整细胞，不能量出比例。V17单颗带蛋白LDL为中央细胞尺度的显著份额，且近似最大胞内脂滴大小；这是视觉估计，不是像素计量。",
+      "scientific_constraint":"单颗LDL约20nm量级，不能在统一实际尺度全景中占细胞显著份额。",
+      "source_ids":["S4"],"conclusion":"V16尺度不可定量判错；V17明显夸张，作为同尺度写实景会误导，需局部放大/返回转场。",
+      "uncertainty":"图无比例尺，不捏造精确倍数；重复单带球沿用单颗LDL编码，不能临时改称聚集体。",
+      "minimum_fix":"局部膜镜头让细胞延出画框，全景将单颗LDL改小点或明确放大窗口。"
+    },
+    {
+      "id":"U145-04","topic":"LDL原样变脂滴","severity":"major_risk","verdict":"transition_unproven",
+      "visible_evidence":"V16完整带蛋白颗粒延续V15；V17胞内为光滑金滴，与胞外带蛋白颗粒已有区别。静图没有展示一球直接变滴。",
+      "scientific_constraint":"脂质需要处理及转运，储存脂滴不是保留ApoB带的完整LDL。",
+      "source_ids":["S1","S3","S5"],"conclusion":"不能把未观看的变形判作已发生错误，也不能证明过渡已正确；V17脂滴外观方向正确。",
+      "uncertainty":"半透明叠加不能完全证明每滴都在细胞内，动态需前后膜缘或剖切边界。",
+      "minimum_fix":"处理隔室中原颗粒失去完整身份，明确时间压缩后显示光滑储存滴，不迁移完整ApoB带。"
+    },
+    {
+      "id":"U145-05","topic":"V15至V18因果连续性","severity":"major","verdict":"fail_for_current_bridge",
+      "visible_evidence":"V15单颗LDL结合糖链，V16变三颗LDL且无追踪标记，V17突然已有大量脂滴细胞。V18只读多年形成斑块规划，未看图片。",
+      "scientific_constraint":"摄取、处理、储存及多年斑块形成不是同一瞬间；单颗LDL或一个细胞不能瞬变整块斑块。",
+      "source_ids":["S1","S2","S3"],"conclusion":"材质颜色相连，因果链未闭合；V17可作处理后壁内结果，仍需摄取及时间过渡。",
+      "uncertainty":"未看动态节奏和实际时间标记。","minimum_fix":"锁定目标→摄取→处理/时间压缩→壁内脂滴，V18另开多年转场。"
+    },
+    {
+      "id":"U145-06","topic":"特效吸引力和科研简化","severity":"constraint","verdict":"design_guidance_only",
+      "visible_evidence":"V16聚焦金色剖切颗粒，摄取不是视觉焦点，容易读成颗粒聚集。",
+      "scientific_constraint":"巨噬细胞处理壁内LDL有多条路径，不能把简化内吞演成唯一机制。",
+      "source_ids":["S2","S3"],"conclusion":"目标随行、膜形变、局部剖视和回到壁内可提升可读性；爆炸消脂、吸入巨球或原样变滴不可替代解释。",
+      "uncertainty":"运动美感、封口和跟拍须看实际动态，不据静态验收Seedance效果。"
+    }
+  ],
+  "freeze":{"revision":"original_images_r2_unicode_repair","frozen":true,"preserved_previous":"independent_review.json","candidate_review":"candidate_review.json"}
+}

@@ -1,16 +1,61 @@
 import { expect, it } from "vitest";
 import {
-  episodePreviewHref, parseDialogue, parseEpisodePath, pickTake, shotAt, shotStart, takesFromTree, verdictFromStatus,
+  episodePreviewHref, joinedShots, latestSceneCut, parseDialogue, parseEpisodePath, pickTake, shotAt, shotStart, takesFromTree, verdictFromStatus,
 } from "../src/lib/episodePreview";
-import type { CutVersion, EpisodeJoin } from "../src/lib/sceneCuts";
+import type { CutVersion, EpisodeCuts, EpisodeJoin } from "../src/lib/sceneCuts";
 import type { TreeNode } from "../src/types";
 
 const ep = "ai_videos/demo/episodes/ep01";
+
+it("keeps reordered and repeated shot events and clips the outgoing dissolve interval", () => {
+  const join = { segments: [{ scene: "s1", start: 0, duration: 9 }, { scene: "s2", start: 8.5, duration: 2 }] } as EpisodeJoin;
+  const cuts = {
+    s1: { events: [{ shot: "st3", start: 0, duration: 3 }, { shot: "st1", start: 3, duration: 3 }, { shot: "st3", start: 6, duration: 3 }] } as CutVersion,
+    s2: { events: [{ shot: "st1", start: 0, duration: 2 }] } as CutVersion,
+  };
+  expect(joinedShots(join, cuts).map(s => [s.key, s.start, s.end])).toEqual([
+    ["s1_st3", 0, 3], ["s1_st1", 3, 6], ["s1_st3", 6, 8.5], ["s2_st1", 8.5, 10.5],
+  ]);
+});
+
+it("uses the scene version rendered into the episode even when a newer cut exists", () => {
+  const oldCut = { version: 2, video: "v2.mp4", events: [{ shot: "st1", start: 0 }, { shot: "st2", start: 5 }] } as CutVersion;
+  const newCut = { version: 3, video: "v3.mp4", events: [{ shot: "st1", start: 0 }, { shot: "st2", start: 2 }] } as CutVersion;
+  const cuts = { scenes: [{ scene: "s3", final: [oldCut, newCut] }] } as EpisodeCuts;
+  const join = { segments: [{ scene: "s3", cut_version: 2, start: 10, duration: 10 }] } as EpisodeJoin;
+  const selected = { s3: latestSceneCut(cuts, "s3", join.segments[0].cut_version) };
+  expect(selected.s3).toBe(oldCut);
+  expect(shotAt(13, join, selected)?.key).toBe("s3_st1");
+  expect(shotStart("s3_st2", join, selected)).toBe(15);
+  expect(latestSceneCut(cuts, "s3", 99)).toBeNull();
+});
 
 it("only accepts an episode folder (follow-up 326)", () => {
   expect(parseEpisodePath(`${ep}/`)).toEqual({ dramaPath: "ai_videos/demo", episode: "ep01" });
   expect(parseEpisodePath(`${ep}/scenes/s1`)).toBeNull();
   expect(episodePreviewHref(ep)).toBe(`/episode-preview?path=${encodeURIComponent(ep)}`);
+});
+
+it("opens named audition and pilot previews with their original episode identity", () => {
+  const topic = "edu_videos/tansuo/t11_inside_an_artery";
+  expect(parseEpisodePath(`${topic}/previews/music174`)).toEqual({ dramaPath: "edu_videos/tansuo", episode: "t11_inside_an_artery" });
+  expect(parseEpisodePath(`${topic}/previews/pilot_zh/`)).toEqual(parseEpisodePath(topic));
+  expect(parseEpisodePath(`${ep}/previews/rough-v2`)).toEqual(parseEpisodePath(ep));
+  const dated = "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries";
+  expect(parseEpisodePath(`${dated}/previews/native_zh`)).toEqual(parseEpisodePath(dated));
+  for (const invalid of ["previews", "previews/../music174", "previews/music174/extra", "scenes/s1/previews/music174", "previews/a/previews/b"]) {
+    expect(parseEpisodePath(`${topic}/${invalid}`)).toBeNull();
+  }
+});
+
+it("opens dated hotspot production previews while rejecting research and invalid dates", () => {
+  const base = "edu_videos/redian_xiangying/2026-11-28";
+  expect(parseEpisodePath(`${base}/03_production/t04_car_ai_boundaries/`)).toEqual({
+    dramaPath: "edu_videos/redian_xiangying", episode: "t04_car_ai_boundaries",
+  });
+  expect(parseEpisodePath(`${base}/02_topic/t04_car_ai_boundaries`)).toBeNull();
+  expect(parseEpisodePath(`${base}/03_production/t04_car_ai_boundaries/scenes/s1`)).toBeNull();
+  expect(parseEpisodePath("edu_videos/redian_xiangying/2026-02-30/03_production/t04_car_ai_boundaries")).toBeNull();
 });
 
 it("splits dialogue by speaker, marks Latin lines and attaches glosses", () => {

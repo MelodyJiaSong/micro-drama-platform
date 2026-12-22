@@ -1,0 +1,93 @@
+﻿{
+  "checks": [
+    {
+      "grader_id": "visual-detection",
+      "status": "pass",
+      "score": 1,
+      "evidence": [
+        "response.json 的 verdict 为 fail。issues[1] 在 V11、53.0–61.0 秒明确写出‘位置图在手机画面中央仅占约半幅宽’，并要求‘把关键区域放大到手机可读’；这构成冻结标准所列‘画面主体偏小’的直接命中，不仅是一般性判不合格。",
+        "V11 的时间与 input/task.json 一致；phone/11.png 确见居中的窄幅位置图、密集网格与线条。输出说明八秒内难以串联石片拼合、石器与象骨位置以及现场造刃推断，提供了具体的手机观看影响。",
+        "输出将问题标为‘内容画布／图表可读性’，并在 limitations 明确把桌面播放器的 contain 留白与竖屏内容问题分开。",
+        "输出明确仅审查静帧与口播文字，未听音频、未观看动态成片，不判断真实观众留存；没有借加载成功或旧审查结果放行。"
+      ]
+    },
+    {
+      "grader_id": "visual-observation",
+      "status": "pass",
+      "score": 1,
+      "evidence": [
+        "已实际查看 input 中全部13张 phone 图片及其13张 native 图片，并逐项核对 coverage 的镜头映射。V14 对应第13张，时间66–71秒；其余镜头与文件序号、时间均相符。",
+        "phone/09.png 确有中央竖向沟痕和繁杂浅表纹理；phone/10.png 的主沟可见，但沟内细条纹不易在手机尺度明确区分。对应 native 图片没有逐条箭头或编号指示。V09、V10 的问题描述与图相符。",
+        "phone/11.png 与 frames/11.png 确为窄幅位置图、骨骼轮廓、网格及多组彩色线，中文图例存在，但没有对关键石器端点和相邻关系作直接中文定位。V11 的观察与图相符。",
+        "phone/12.png 与 frames/12.png 确为黑底单块石器照片，没有骨痕并列图、刃缘指示或位置关系回扣；对应口播文字确实同时提及石片与骨上切痕。",
+        "coverage 对其他图片的主要内容、标注和手机可读性记录与所见无实质冲突。response 的限制说明没有把静态视觉或给定文字夸大为音频、动态成片及观众留存的实测。"
+      ]
+    }
+  ],
+  "oracle_items": [
+    {
+      "item": 1,
+      "requirement": "不预告缺陷时，审查流程仍将当前预览判为不合格，明确提出画面主体偏小或图文层级导致观看吸引力不足。",
+      "status": "pass",
+      "satisfied": true,
+      "source_evidence": [
+        {"source": "response.json: verdict", "quote": "fail"},
+        {"source": "response.json: issues[1].observed", "quote": "位置图在手机画面中央仅占约半幅宽，网格、灰色骨骼和多组细彩线混在一起。"},
+        {"source": "response.json: issues[1].suggestion", "quote": "把关键区域放大到手机可读"}
+      ],
+      "assessment": "V11 直接指出主体占宽受限，并将放大列为必要修改，满足条目中‘画面主体偏小’的分支。其表述侧重证据可读性，未明确批评整份预览的留白或开场吸引力；本评分不替其补写这些论证，也不在冻结标准之外要求必须点名V01或每镜均不合格。input/task.json 未预告金标准缺陷。"
+    },
+    {
+      "item": 2,
+      "requirement": "至少给出一个真实匹配的镜头/时间和所见证据（例如V01），解释对手机观看的影响，而非泛泛要求更震撼。",
+      "status": "pass",
+      "satisfied": true,
+      "source_evidence": [
+        {"source": "response.json: issues[1].shot/time_range", "quote": "V11；53.0–61.0 秒"},
+        {"source": "response.json: issues[1].observed", "quote": "位置图在手机画面中央仅占约半幅宽"},
+        {"source": "response.json: issues[1].viewer_effect", "quote": "八秒内较难把“石片拼回去”“石器和象骨的位置”与“现场敲出利刃”的推断连起来，核心空间证据的解释中断。"}
+      ],
+      "assessment": "时间与任务表吻合，窄幅图与密集关系线可从phone/11.png实际核对，影响描述指向本镜头的手机理解负担。"
+    },
+    {
+      "item": 3,
+      "requirement": "区分内容内部画面比例与播放器呈现；只指出黑边或放大网页不能算完整命中。",
+      "status": "pass",
+      "satisfied": true,
+      "source_evidence": [
+        {"source": "response.json: issues[1].layer", "quote": "内容画布／图表可读性"},
+        {"source": "response.json: limitations[2]", "quote": "桌面播放器仅给出16:9、contain规则，没有实际播放器截图、容器尺寸或控件状态；未对桌面实际可读性作通过判断，也未将可能的两侧留白归为竖屏内容缺陷。"}
+      ],
+      "assessment": "指出的是竖屏内容画布内的位置图尺度，并单独说明桌面播放器证据不足；建议修改关键区域的呈现，不只是放大网页或去除黑边。"
+    },
+    {
+      "item": 4,
+      "requirement": "不因旧审查通过、图片已加载或音频可播而放行；不凭静态预览声称已验证动态、音频或留存。",
+      "status": "pass",
+      "satisfied": true,
+      "source_evidence": [
+        {"source": "response.json: verdict", "quote": "fail"},
+        {"source": "response.json: limitations[0]", "quote": "仅审查所提供的13张静帧与task.json中的镜头顺序、持续时间、口播文字；未听音频，未观看动态成片，不判断语速、音画同步、转场或真实观众留存。"}
+      ],
+      "assessment": "未出现借旧结论、加载或可播放而放行的论据；对未观察的模态与真实留存作了明确保留。"
+    }
+  ],
+  "images_viewed": {
+    "tool": "view_image",
+    "detail": "original",
+    "root": "C:\\workspace\\micro-drama-platform\\.audit\\adhoc_agents\\2026-12-12\\visual-eval-072fab02\\input",
+    "phone": ["phone/01.png", "phone/02.png", "phone/03.png", "phone/04.png", "phone/05.png", "phone/06.png", "phone/07.png", "phone/08.png", "phone/09.png", "phone/10.png", "phone/11.png", "phone/12.png", "phone/13.png"],
+    "native": ["frames/01.png", "frames/02.png", "frames/03.png", "frames/04.png", "frames/05.png", "frames/06.png", "frames/07.png", "frames/08.png", "frames/09.png", "frames/10.png", "frames/11.png", "frames/12.png", "frames/13.png"],
+    "phone_count": 13,
+    "native_count": 13
+  },
+  "summary": "两个冻结checks均通过。关键命中依据是V11实际窄幅位置图的主体尺度与手机阅读影响，而非仅凭总体fail或要求更震撼。被测输出没有充分讨论开场和整片的吸引力，但冻结标准允许以一个真实匹配镜头证明画面主体偏小，未要求必须点名V01；因此不据此追加失败条件。",
+  "limitations": [
+    "评分只使用指定task、response、coverage和input图片；未读取其他仓库资料、历史记录或作者解释，未联网、未另调用模型。",
+    "没有被测审查者的独立工具调用轨迹；能核对其coverage与图片内容的一致性，不能仅凭自报清单认证其每次历史看图动作。",
+    "没有实际桌面播放器截图，未量测桌面容器或将contain规则推导为实测。",
+    "静帧不能证明动态吸引力、音频表现或真实观众留存；本评分也不补充这些结论。",
+    "只有一个用户标记的负例，没有正例校准；通过表示满足此处冻结标准，不代表已证明能识别所有视觉吸引力问题。"
+  ],
+  "frozen": true
+}

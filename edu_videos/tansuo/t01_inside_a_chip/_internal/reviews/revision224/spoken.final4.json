@@ -1,0 +1,129 @@
+{
+  "review_id": "revision224.spoken.final4",
+  "worker_id": "agent-27",
+  "runtime": "kimi",
+  "independent": true,
+  "reviewer_role": "独立中文口语审稿人（非作者）",
+  "source_version": "v8.0 浅显版（英文 l18 最终措辞）",
+  "review_round": "英文 l18 control 与 l19/l20 一致性定点复核",
+  "verdict": "passed",
+  "passed": true,
+  "summary": {
+    "current_line_count_per_language": 49,
+    "detailed_reviewed_lines": ["l18", "l19", "l20"],
+    "passed_lines": ["l18", "l19", "l20"],
+    "failed_lines": [],
+    "remaining_blocker_count": 0,
+    "control_shape_compatible": true,
+    "l18_l20_reference_consistent": true
+  },
+  "inputs": [
+    {
+      "language": "zh",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "b36146bf02362e54e295fca3d0bf397011a35e638229319835547c125432c8ce",
+      "change_from_final3": "unchanged"
+    },
+    {
+      "language": "en",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "d7626e6149714ca11137bbc9aa9547c354547006889923f4cee104b73c3dc2ff",
+      "change_from_final3": "l18: a control part up here → a control up here"
+    }
+  ],
+  "previous_review": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision224/spoken.final3.json",
+    "usage": "保留其全部 49 句通过证据；本轮只重审英文 l18 及相邻 l19/l20，不覆盖前三轮报告。"
+  },
+  "method": {
+    "skill": "project talkstyle-skill v0.1",
+    "sequence": "先写自然说法，再对照当前 l18-l20；检查中文 D1–D6、英文 control 的形状兼容性、三句指代和中英语义。",
+    "natural_opening_medium": "文本即兴，不是发声朗读；未合成或播放音频。",
+    "dictionary_validation": {
+      "zh_dict_mcp_available": false,
+      "performed": false,
+      "qualification": "未调用 zh-dict-mcp；D1 是保守文本语义判断，不宣称完成字典验证。"
+    }
+  },
+  "change_verification": {
+    "current_english_l18": "There's also a control up here. I'll adjust it while you watch the middle.",
+    "flat_part_compatible": {
+      "passed": true,
+      "evidence": "control 是控制部件或控制装置的中性称呼，不像 knob 那样限定凸起旋钮外形，因此可用于扁平部件。"
+    },
+    "pronoun_reference": {
+      "passed": true,
+      "evidence": "l18 的 it 回指 a control；l19 重复 the control；l20 再由同一说话人 set the control to on，指代没有切换。"
+    },
+    "action_compatibility": {
+      "passed": true,
+      "evidence": "adjust 和 set 都不要求旋转动作或特定外形，与中文‘调它/调上面/把上面调到开’一致。"
+    },
+    "bilingual_consistency": {
+      "passed": true,
+      "evidence": "中文‘能调的部件’对应英文 a control；l19/l20 中文用‘上面’，英文重复 the control，均承接同一部件。"
+    }
+  },
+  "line_reviews": [
+    {
+      "line": "l18",
+      "natural_zh": "先看两头：电一边进，另一边出。上面有个能调的部件。我调它，你看中间。",
+      "natural_en": "Start with two ends: electricity enters one and leaves the other. There's a control up here. I'll adjust it while you watch the middle.",
+      "intent": "pass｜交代电的两头、控制部件和观察分工。",
+      "spoken": "pass｜中文‘能调的部件/我调它’搭配一致；英文 a control/adjust it 简短自然，不限定旋钮。",
+      "D1": "pass｜进出、调部件和观察均按字面。",
+      "D2": "pass｜一边进另一边出是实际方向，不是装饰。",
+      "D3": "pass｜部件和 control 都是直接称呼，无控制端术语。",
+      "D4": "pass｜它/it 明确回指部件/a control。",
+      "D5": "pass｜结构、控制、分工各有信息。",
+      "D6": "pass｜先结构后操作和观察。",
+      "english_semantic": "pass｜a control up here 与中文上面能调的部件对应，adjust it 与调它对应。",
+      "verdict": "passed"
+    },
+    {
+      "line": "l19",
+      "natural_zh": "好，你调上面，我看电什么时候好走。",
+      "natural_en": "Okay. You adjust the control, and I'll watch when electricity flows easily.",
+      "intent": "pass｜接受调整控制和观察电流的分工。",
+      "spoken": "pass｜中文调上面承接自然；英文 adjust the control 重复对象但不重复信息。",
+      "D1": "pass｜调控制和观察直接。",
+      "D2": "pass｜你调我看是实际分工。",
+      "D3": "pass｜上面/control 均浅显。",
+      "D4": "pass｜上面和 the control 都回指 l18 部件。",
+      "D5": "pass｜接受、操作、观察不冗余。",
+      "D6": "pass｜先答应再分工。",
+      "english_semantic": "pass｜adjust the control 与调上面一致，watch 对应盯着看。",
+      "verdict": "passed"
+    },
+    {
+      "line": "l20",
+      "natural_zh": "我把上面调到开，电就容易过去。你看，里面没动。",
+      "natural_en": "I've set the control to on, so electricity gets through easily. Look—nothing moved.",
+      "intent": "pass｜把同一控制部件设为开并观察结果。",
+      "spoken": "pass｜中文容易过去自然；英文 set the control to on 与扁平部件相容，无需 turn。",
+      "D1": "pass｜操作、通过、无运动直陈。",
+      "D2": "pass｜无装饰。",
+      "D3": "pass｜容易过去/set the control 直接。",
+      "D4": "pass｜上面/the control 与 l18/l19 为同一对象。",
+      "D5": "pass｜操作、结果、观察三层必要。",
+      "D6": "pass｜先调后结果再观察。",
+      "english_semantic": "pass｜set...to on 对应调到开，get through easily 对应容易过去。",
+      "verdict": "passed"
+    }
+  ],
+  "blockers": [],
+  "remaining_blockers": [],
+  "scope": {
+    "current_line_count_per_language": 49,
+    "detailed_reviewed_lines": ["l18", "l19", "l20"],
+    "not_reopened": "其余 46 句沿用 final3 已通过的当前内容；本轮变更仅英文 l18。",
+    "script_modified": false,
+    "previous_reports_preserved": true
+  },
+  "audio_review": {
+    "performed": false,
+    "statement": "未真实听审",
+    "not_reviewed": ["真实配音及旧配音", "音色与发音", "实际语速与停顿", "口型与音画同步", "整集音频试听"]
+  },
+  "qualification": "passed 表示当前双稿 SHA 下英文 l18 最终措辞及 l18-l20 复核无剩余 blocker：control 符合扁平部件，三句指代与操作一致，其余 46 句沿用 final3 通过范围。未真实听审，不代表配音、发音、实际节奏、口型或用户试听通过；未做字典验证。"
+}

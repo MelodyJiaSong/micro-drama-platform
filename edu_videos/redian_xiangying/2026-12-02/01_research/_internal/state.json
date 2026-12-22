@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "module": 1,
+  "status": "partial",
+  "requested_modules": [1],
+  "daily_id": "redian-2026-12-02",
+  "daily_version": 1,
+  "run_count": 1,
+  "updated_at": "2026-12-02T08:30:47+08:00",
+  "window": {
+    "start": "2026-11-29T08:22:30+08:00",
+    "end": "2026-12-02T08:22:30+08:00",
+    "timezone": "CST/UTC+8",
+    "observation_cutoff": "2026-12-02T08:30:47+08:00"
+  },
+  "inputs": [
+    {
+      "path": ".agents/skills/hotspot-tracking/references/research-metrics.md",
+      "sha256": "726d9d955d304e9770359769d3dfecfcc2edeaa71d78f8a1c611f9e498c7d350"
+    }
+  ],
+  "input_parameters": {
+    "languages": ["zh", "en"],
+    "regions": ["CN", "US-page-sample", "GB", "CA", "ES", "WWW"],
+    "planned_platforms": ["Douyin", "Bilibili", "Weibo", "Zhihu", "Chinese news", "YouTube", "TikTok", "Reddit", "English news"],
+    "domain": "unrestricted",
+    "lookback_hours": 72
+  },
+  "outputs": [
+    {"path": "edu_videos/redian_xiangying/2026-12-02/01_research/report.md", "sha256": "d311fd40863b3c9fea4dd8023d40eb1d1f1b05e7507359d8d3c66090ebb3f83b"},
+    {"path": "edu_videos/redian_xiangying/2026-12-02/01_research/_internal/topics.json", "sha256": "c56502437aedbe1efd4d841068fc03d3a0c850fba82d60ebad2e0438840ba4ad"},
+    {"path": "edu_videos/redian_xiangying/2026-12-02/01_research/_internal/metrics.json", "sha256": "124ae71d3225689c083302f62dce4ec79eed42c28f08297015a04e95c96c67eb"},
+    {"path": "edu_videos/redian_xiangying/2026-12-02/01_research/_internal/discoveries.jsonl", "sha256": "db441fbc525b7edef878c58e2304fa1046cd1f4c00f4e4289b9329e781008fa4"},
+    {"path": "edu_videos/redian_xiangying/2026-12-02/01_research/_internal/search_log.jsonl", "sha256": "1ee1269b55bc719a77b872e2366b463f4cdc74855475c41bb7935cdfaddb5268"}
+  ],
+  "review": {
+    "required": false,
+    "requested": false,
+    "conclusion": "not_required_for_module1",
+    "evidence_paths": []
+  },
+  "blockers": [
+    "抖音、知乎、Reddit原页未获得有效榜单；TikTok未返回可读结果。",
+    "B站和微博只有有限搜索或页面证据，不能宣称完整实时热榜。",
+    "H06、H11热度只有第三方聚合快照；H07—H10未记录到可用热度观测。",
+    "Q001—Q073未逐次保存起止时刻，已明确标记，未补造精确时间。"
+  ],
+  "next_action": "向用户交付13个候选并结束模块1；若用户后续选择某题进入模块2，绑定daily_id redian-2026-12-02、daily_version 1、topic ID及对应输入SHA，先补核该题关键未知。",
+  "run_history": [
+    {
+      "run_id": "research-20261202-082230",
+      "sequence": 1,
+      "started_at": "2026-12-02T08:22:30+08:00",
+      "ended_at": "2026-12-02T08:30:47+08:00",
+      "status": "partial",
+      "execution_mode": "parent-direct",
+      "query_count": 93,
+      "discovery_count": 32,
+      "topic_count": 17,
+      "shortlisted_count": 13,
+      "notes": "当天首次扫描；59次成功、18次无结果、6次访问失败、10次有限页面。"
+    }
+  ],
+  "scope": {
+    "formal_topic_selected": false,
+    "production_assets_downloaded": false,
+    "module2_started": false,
+    "module3_started": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "agent_id": "agent-19",
+  "worker_id": "chip102_cold",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "actual_url": "http://127.0.0.1:5174/episode-preview?path=edu_videos/tansuo/t01_inside_a_chip&audio=1",
+  "muted": true,
+  "playback_rate": 1,
+  "scope": "0:00 through v6_04b and the first line of v6_05; targeted endpoint recheck after removing loop",
+  "coverage": [
+    {"id":"v6_01","start":0.05,"end":14.122,"screenshot":"cold_v6_01.png","observed":"桌面、拆开的手机、托盘和芯片同框；拍照引出芯片与上百亿个开关。"},
+    {"id":"v6_02","start":14.122,"end":25.322,"screenshot":"cold_v6_02.png","observed":"14.671秒出现新l03；19.951秒林提出进去找答案并先放回托盘。"},
+    {"id":"v6_03","start":25.322,"end":29.22,"screenshot":"cold_v6_03.png","observed":"女性触碰手表，芯片已置于灰色托盘。"},
+    {"id":"v6_04","start":29.22,"end":33.238,"screenshot":"cold_v6_04.png","observed":"两人缩小后站在托盘上，黑色芯片与桌面环境可辨。"},
+    {"id":"v6_04b","start":33.238,"end":41.225,"screenshot":"cold_v6_04b.png","observed":"HTML video持续推进，非poster；冷白蓝与琥珀图例区分信号变化和电子漂移，结构保持不动。"},
+    {"id":"v6_05","start":41.225,"end":45.694,"screenshot":"cold_v6_05.png","observed":"看到封装分层与薄硅片，并听完/看完首句后暂停；本镜未完整播放。"}
+  ],
+  "opening_15s": "能知道主题和探究动机：拍照引出芯片与上百亿个开关，14.671秒已接到“手机怎么靠这个算东西”。明确“进去找答案”在19.951秒，稍晚但不构成 blocker。",
+  "l03_text_review": "“可开关不就是开一下、关一下吗？手机怎么靠这个算东西？”像普通人顺着上百亿个开关接话，疑问具体、口语自然、无术语。静音只评文字，不评价配音。",
+  "vfx_review": "能帮助理解芯片正在工作；不同位置的光迹与琥珀点、标题和图例共同区分现象并标注示意，未见明显科学误导；切镜不突兀。",
+  "next_scene_transition": "线路工作状态后进入封装/硅片分层，首句承接“这么多开关”，空间与问题连得上。",
+  "endpoint_recheck": {
+    "status": "pass",
+    "loop": false,
+    "observations": ["video从7.5629连续推进至8，期间无回卷", "到8后paused=true、ended=true并保持末帧", "audioTime=41.277788切入v6_05并移除video元素"],
+    "screenshot": "cold_v6_04b_end.png"
+  },
+  "unresolved_questions": [],
+  "blockers": [],
+  "overall_verdict": "pass",
+  "audio_preview_sha256": "4ba390551520662cfc388a925fc359c2e3402cede9aa71d02ad9625554ffe704",
+  "limits": "本机Chrome + Playwright，1440×1000，首轮从0:00按1倍速静音顺序播放，无跳镜；起止为约60ms轮询观测。六张指定截图与结尾截图均实际查看。只审当前音频预览和本地示意动画，不是用户听审、配音评价、本地ASR或未来Seedance成片验收；v6_05仅看首句。去除loop后只对结尾做局部复核，未重跑完整validation。"
+}

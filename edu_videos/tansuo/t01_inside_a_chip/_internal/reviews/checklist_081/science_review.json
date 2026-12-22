@@ -1,0 +1,184 @@
+{
+  "worker_id": "chip081_science",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/script.md": "65acc0313c98fdaba884cf199b758ae264bf2664eda09c2c428cf2e2687086c7",
+    "edu_videos/tansuo/t01_inside_a_chip/script.en.md": "95b0a55249ff0c79ad90b111acdc34c2da211a59dca82c7c2d652199192bd127",
+    "edu_videos/tansuo/t01_inside_a_chip/claims.json": "6a26faa8d7adbe980413fd58e5f719b3263e851588509ceb60863d2c5fbd819f",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v5.json": "3eea1418d40b2f558b5b0735c0196f101812688500fcbf0e513a88553e0e96fb",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json": "4842011cfa37415e085116291948aaa2e99027017bb8f08d9e4ded515fd616e3",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/photo_data_v5_zh.png": "59947ee3ec3a7a67512056a2f6d36ac41beb3a27b741110ebad7327d6502e79f",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/photo_data_v5_en.png": "85ddc27888823a1e1eb0e0b02848e1e1e2918edb3c4140e82d9edc8f171c459d"
+  },
+  "round1_archive": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/checklist_081/science_review.round1.json",
+    "sha256": "c3aa35737af7309f6a31bc76c5d7567e376710258da92df3bd2f8734bdde2f9e"
+  },
+  "pre_cold_fix_archive": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/checklist_081/science_review.pre_cold_fix.json",
+    "sha256": "48b81c60d274932bb38dc234f0a7d94707e5b366be9f31d6bada1fda662a44c3"
+  },
+  "checks": [
+    {
+      "topic": "手机多芯片与‘有些’数量限定",
+      "verdict": "pass",
+      "evidence": "中文 l02 明确‘手机里还有别的芯片，各管一摊’，英文 l02 对应 It works alongside the other chips in your phone，未把当前样品说成手机中唯一芯片。中文‘有些手机芯片里’与英文 Some phone chips 都把上百亿/tens of billions 限定为部分手机芯片的实例，不泛指所有芯片，也不锁定当前样品型号。",
+      "line_ids": ["l01", "l02"],
+      "must_fix": ""
+    },
+    {
+      "topic": "晶体管位于硅片",
+      "verdict": "pass",
+      "evidence": "中文 l05-l06 与英文 l05-l06 说明开关做在这片薄硅上；plan_v5 v5_05 以同一封装剖层露出硅片，claims C_l06 将其限定为晶体管制作于硅上。此处‘在硅上/做在上面’是器件制造位置的通俗表达，没有把晶体管说成后装进封装的独立零件。",
+      "line_ids": ["l05", "l06"],
+      "must_fix": ""
+    },
+    {
+      "topic": "焊球供电与信号连接",
+      "verdict": "pass",
+      "evidence": "中文 l07 明确圆球叫焊球，芯片靠它们接电、接信号；英文 l07 对应 They're solder balls 和 gets power and signals through them。当前 BGA 封装语境下该功能表述成立；plan_v5 v5_06 说明并非所有焊球承担同一种信号，claims C_l07 保留供电、地和信号连接及非同质功能边界。",
+      "line_ids": ["l07"],
+      "must_fix": ""
+    },
+    {
+      "topic": "交叉绝缘与跨层连接柱",
+      "verdict": "pass",
+      "evidence": "中文 l08-l09 与英文 l08-l09 均区分交叉导线之间的绝缘材料和另一处跨层连接柱。plan_v5 v5_09 要求切面同时显出实体绝缘材料与导电连接柱，claims C_l09 保留通孔跨层连接边界，未把视觉交叉等同电连接。",
+      "line_ids": ["l08", "l09"],
+      "must_fix": ""
+    },
+    {
+      "topic": "放大示意的光学理由与模型边界",
+      "verdict": "pass",
+      "evidence": "中文 l10‘晶体管实物用普通光根本看不清’和英文 l10 couldn't see a real transistor clearly with ordinary light 都以普通光无法清楚分辨纳米结构解释放大模型，符合可见光成像受衍射极限约束的理由。science_overlays 在 l10 要求‘放大示意 · 非桌面样品实测’及英文对应文案；plan_v5 v5_11 同样声明模型不是桌面样品实测。",
+      "line_ids": ["l10"],
+      "must_fix": ""
+    },
+    {
+      "topic": "GAA 栅极、绝缘层与电场",
+      "verdict": "pass",
+      "evidence": "中英文 l16-l18 依次说明外圈栅极、栅与硅之间的绝缘层及隔层电场控制；plan_v5 v5_14 要求绝缘材料完整贴合，science_overlays v5_15/v5_16 规定栅驱动非悬空、栅电场隔介质影响硅内电子且电子不穿栅介质。中文 l19 的‘更多电子’与英文 more electrons 一致，不表示全部电子。",
+      "line_ids": ["l16", "l17", "l18", "l19"],
+      "must_fix": ""
+    },
+    {
+      "topic": "源漏供电与只调栅压",
+      "verdict": "pass",
+      "evidence": "中英文 l18 均说两端已经接电、只提高栅极电压；plan_v5 v5_12/v5_15 和 science_overlays v5_12/v5_15 进一步限定源为参考电位、VDS>0、源漏供电保持且栅相对源由 0 升过阈值。因此口语中的‘调高’有明确的相对源电压含义，不是在源漏未偏置时凭空制造电流。",
+      "line_ids": ["l18"],
+      "must_fix": ""
+    },
+    {
+      "topic": "电子从源端补入",
+      "verdict": "pass",
+      "evidence": "中文 l20 的‘从这一头补进来’由 plan_v5 v5_16 明指源端；英文 l20 对应 they come in from this end。science_overlays v5_16 要求电子从源端补入并呈源到漏净流动，同时禁止电子从栅穿介质；易通过的路是导电条件变化而非固体桥。",
+      "line_ids": ["l19", "l20"],
+      "must_fix": ""
+    },
+    {
+      "topic": "‘几乎过不去’与非零关态漏电",
+      "verdict": "pass",
+      "evidence": "中文 l22‘几乎过不来’和英文 Almost no electrons can get through 均不是绝对零，和关态仍有极少量漏电一致。plan_v5 v5_18 与 science_overlays v5_17/v5_18 要求栅压降回、正 VDS 保持、通过事件大幅减少但保留少量关态漏电，禁止机械断路、所有电子消失或绝对零。",
+      "line_ids": ["l21", "l22"],
+      "must_fix": ""
+    },
+    {
+      "topic": "颜色→数字→开关状态及180的二进制示例",
+      "verdict": "pass",
+      "evidence": "中英文 l24 均把数字照片的颜色编码为数字、再以开/关状态模式表示二进制信息，作为数字电路的信息表示成立。两张新图均以‘一个小点的绿色分量/One pixel · green channel’限定只举例一个颜色通道，并未声称单独的180足以指定完整RGB颜色。8位无符号分量可表示0–255，180在范围内；180=128+32+16+4，因此从最高位到最低位为10110100，图中分组写作1011 0100不改变数值。中文图8个状态依次为1开、0关、1开、1开、0关、1开、0关、0关，英文图依次为1 ON、0 OFF、1 ON、1 ON、0 OFF、1 ON、0 OFF、0 OFF，与各位逐一对应。两图均注明‘信息表示示例/representation example’，science_overlays v5_19 的数值、位序及1开0关契约与图片一致。",
+      "line_ids": ["l23", "l24"],
+      "must_fix": ""
+    },
+    {
+      "topic": "成组数字处理、显示驱动与单管单像素边界",
+      "verdict": "pass",
+      "evidence": "中文 l25 和英文 l25 都主动核对开关处理照片背后的数字而非直接命令像素点亮；l26 明确很多开关用不同接法共同把数字算成结果，再交给屏幕侧电路控制颜色。plan_v5 v5_19 规定小例只说明信息表示，v5_20 从例子扩到多组开关共同处理并区分信息表示、处理、传输和显示驱动；science_overlays v5_19/v5_20 明确禁止一个开关对应一个像素、单管直驱像素和单电子飞到像素。两张图的箭头只连接颜色、数字和概念开关状态，没有把8个状态图标画成8颗晶体管与像素的物理驱动连线；结合对白和后续成组处理，不构成单管单像素断言。claims C_l24/C_l26 也保留‘信息编码示例’及‘不是一位数据只对应一个物理开关’边界。当前中英文 l27 分别为‘嗯，这一串我总算能跟上了’和 Okay, I can follow the whole chain now，均为自然理解反应，不增加科学断言，也不改变上述信息处理与显示边界。",
+      "line_ids": ["l24", "l25", "l26", "l27"],
+      "must_fix": ""
+    },
+    {
+      "topic": "6nm 模型厚度与几十层原子",
+      "verdict": "pass",
+      "evidence": "中英文 l29 都把 6nm 限定为‘这个模型里’的硅片厚度，l31 只称几十层原子；plan_v5 v5_22 和 science_overlays v5_22 明确它不是栅长或工艺节点。science_overlays v5_23 按金刚石结构 Si 沿 [001] 的 a/4 投影层示意：a/4 约 0.136nm，6nm 对应约 44 个层间距，44 层跨 43 个间距约 5.84nm，故‘几十层’在数量级上成立，且未把球显示大小当真实原子直径。",
+      "line_ids": ["l28", "l29", "l30", "l31"],
+      "must_fix": ""
+    },
+    {
+      "topic": "绝缘、接线、大量结构正确集成与成批制造",
+      "verdict": "pass",
+      "evidence": "中文 l32‘外面还得包上绝缘层、把线接好’和英文 l32 add the insulation and connect all those wires，承接前文栅绝缘及层间互连，指向实际器件介质和金属互连的制造要求，并未虚构具体工艺。plan_v5 v5_24 要求同一薄片的绝缘层和外围连接重新显现，与该难点一致。中英文 l33 进一步指出大量结构都要正确形成，并明确在硅上成批制造、不是分别做完再逐个装入，符合晶圆集成制造中大量器件和互连须共同满足良率要求的基本事实。claims C_l33 将‘同时做对’限定为同一芯片上的整体正确集成，不解释为所有器件在同一工艺步骤形成或同时开关；因此该口语没有形成科学错误。",
+      "line_ids": ["l32", "l33"],
+      "must_fix": ""
+    },
+    {
+      "topic": "中英文限定一致与口语科学精度",
+      "verdict": "pass",
+      "evidence": "最终 l24 的颜色编码和开关状态模式、l25 的非直接像素控制、l26 的成组数字运算及显示驱动，在中英文间一致。中文 l27 现为‘嗯，这一串我总算能跟上了’，英文 l27 对应 Okay, I can follow the whole chain now；两者都只是对前述讲解的自然理解反应，不涉及科学断言，中英文科学内容仍由 l24-l26 承载。l32-l33 的绝缘、接线、大量结构正确形成及批量制造也相互对应。既有多芯片、焊球、光学模型、GAA、源端补入、非零漏电、模型厚度等限定保持一致，未发现因追求口语造成的科学错误。",
+      "line_ids": ["l02", "l07", "l09", "l10", "l18", "l19", "l20", "l22", "l24", "l25", "l26", "l27", "l29", "l31", "l32", "l33"],
+      "must_fix": ""
+    },
+    {
+      "topic": "claims.json 当前事实映射与来源",
+      "verdict": "pass",
+      "evidence": "claims.json 包含 C_l01 至 C_l35 共35条，所有 text 与当前 script.md 对应编号的完整台词一致；本轮 C_l24 仅将‘数字；这些数字’同步为‘数字。这些数字’，其余映射保持现状。其 script_sha256=65acc0313c98fdaba884cf199b758ae264bf2664eda09c2c428cf2e2687086c7，与当前中文讲稿实测一致，line_count=35 与双语讲稿和 plan_v5 一致。science_overlays.json 当前保存的 script_sha256 也为 65acc0313c98fdaba884cf199b758ae264bf2664eda09c2c428cf2e2687086c7，与当前中文讲稿和 claims 一致；本轮只改标点，既有 v5_19/v5_20 科学契约不受影响。C_l24/C_l26 的信息编码、成组运算及非单管单像素含义，C_l32/C_l33 的绝缘、互连和整体正确集成边界均保持，原有 research/dossier、science_overlays 与 Intel 制造来源均保留。",
+      "line_ids": ["l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09", "l10", "l11", "l12", "l13", "l14", "l15", "l16", "l17", "l18", "l19", "l20", "l21", "l22", "l23", "l24", "l25", "l26", "l27", "l28", "l29", "l30", "l31", "l32", "l33", "l34", "l35"],
+      "must_fix": ""
+    }
+  ],
+  "blockers": [],
+  "dynamic_checks": [
+    {
+      "topic": "开关演示中的偏置与固体稳定性",
+      "status": "pending_animation_review",
+      "line_ids": ["l12", "l18", "l21", "l22"],
+      "shot_ids": ["v5_12", "v5_15", "v5_17", "v5_18"],
+      "required": "生成后确认源漏供电和正 VDS 在演示中保持，只有栅相对源电压变化；固体硅、栅和绝缘层不机械开合，关态不是物理断路。"
+    },
+    {
+      "topic": "电子来源、净运动方向与栅介质边界",
+      "status": "pending_animation_review",
+      "line_ids": ["l19", "l20"],
+      "shot_ids": ["v5_16"],
+      "required": "生成后确认电子从源端补入并呈源到漏净运动，不从栅穿绝缘层；通道形成不是固体桥生长。"
+    },
+    {
+      "topic": "关态漏电的非零表现",
+      "status": "pending_animation_review",
+      "line_ids": ["l22"],
+      "shot_ids": ["v5_18"],
+      "required": "生成后确认通过事件仅大幅减少并保留极少量漏电，不能因画面剪辑而表现为绝对零或所有电子消失。"
+    },
+    {
+      "topic": "编码例子、成组处理到显示驱动的动态边界",
+      "status": "pending_animation_review",
+      "line_ids": ["l24", "l25", "l26", "l27"],
+      "shot_ids": ["v5_19", "v5_20", "v5_21"],
+      "required": "生成后确认180→10110100→1开0关的位序和状态始终一致，小例只作信息表示；成组活动不等于所有器件同时翻转，不把单脉冲当完整运算，无一位数据固定对应一个物理开关、单管直连像素或单电子飞入像素的误导；处理、传输和显示驱动阶段可区分。"
+    },
+    {
+      "topic": "原子层扫光与尺度模型",
+      "status": "pending_animation_review",
+      "line_ids": ["l29", "l31"],
+      "shot_ids": ["v5_22", "v5_23"],
+      "required": "生成后确认 6nm 尺标跨同一模型硅片上下表面，原子位置保持固定，扫光只突出层次，不让原子剥离飞走。"
+    },
+    {
+      "topic": "制造难点镜头的结构边界",
+      "status": "pending_animation_review",
+      "line_ids": ["l32", "l33"],
+      "shot_ids": ["v5_24", "v5_26"],
+      "required": "生成后确认绝缘层与外围互连作为需要制造的真实结构呈现；‘同时做对’不被画成所有器件同时开关，也不出现分别制造后逐颗插装器件的暗示。"
+    }
+  ],
+  "summary": {
+    "overall_verdict": "pass",
+    "science_blocker_count": 0,
+    "conclusion": "在既有完整科学复核基础上，本轮内容变化仅为中文 l24 的分号改句号；已同步 claims 与哈希绑定，全部科学检查保持通过，未发现科学错误，blockers=[]。",
+    "encoding_note": "8位无符号绿色分量180=10110100；双语图片的位序和1开0关状态完全一致。该例只表示一个通道的信息编码，未声称完整颜色仅由一个数决定，也未暗示单管单像素。",
+    "manufacturing_note": "绝缘、接线以及大量结构须在同一芯片上正确集成的难点成立；成批在硅上制造而非逐颗装入的边界保持准确。",
+    "claims_note": "35条text与当前讲稿同步，编码和制造相关claim已更新，可靠来源保留，script_sha256与line_count=35正确。",
+    "animation_note": "完整科学复核已查看两张静态新图及其原生分辨率局部，但未观看动画；6项dynamic_checks全部保持pending_animation_review，待出片后另审。"
+  }
+}

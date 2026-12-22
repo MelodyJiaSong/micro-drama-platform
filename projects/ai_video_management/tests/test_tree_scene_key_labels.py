@@ -8,13 +8,14 @@ is hidden, and `.blend` / `.glb` are leaves.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
 from libs.application.queries.media__query import MediaQuery
+from libs.common import asset_link
 from libs.common.exposed_tree import ExposedTree
 from libs.common.safe_resolve import SafeResolver
+from libs.infrastructure.readers.file__reader import FileReader
 from libs.infrastructure.readers.scene_registry__reader import SceneRegistryReader
 from libs.infrastructure.readers.tree__reader import TreeReader
 
@@ -77,7 +78,7 @@ def _seed(root: Path) -> Path:
     link_dir = town / "assets" / "b01_两层旅店（正门朝西）"
     for target in ("p15_两层石木旅店.md", "p15-1_正面.png", "mesh/p15.glb"):
         rel = f"{PROPS_REL}/p15_两层石木旅店/{target}"
-        _write(link_dir / f"{Path(target).name}.link.json", json.dumps({"target": rel, "note": "物件库"}))
+        asset_link.write(root, link_dir / f"{Path(target).name}.link.json", rel, "物件库")
     return zone
 
 
@@ -162,6 +163,20 @@ def test_block_asset_links_render_as_the_prop_files(tmp_path: Path) -> None:
     assert card["display_name"] == "p15 两层石木旅店.md"
     assert (view["type"], view["display_name"]) == ("image", "p15-1 正面.png")
     assert mesh["type"] == "model" and mesh["path"] == f"{PROPS_REL}/p15_两层石木旅店/mesh/p15.glb"
+    link_dir = tmp_path / SCENES_REL / "eastern_kingdoms/elwynn_forest/bg4_闪金镇/assets/b01_两层旅店（正门朝西）"
+    assert not list(link_dir.glob("*.link.json"))
+    reader = TreeReader(ExposedTree(tmp_path))
+    assert reader._has_visible(link_dir, reader._is_allowed_leaf)
+
+
+def test_broken_indexed_link_remains_visible_and_readable(tmp_path: Path) -> None:
+    link_file = tmp_path / WORLD_REL / "ref/missing.png.link.json"
+    asset_link.write(tmp_path, link_file, f"{WORLD_REL}/missing.png", "目标尚未补齐")
+    reader = TreeReader(ExposedTree(tmp_path))
+    internal = _child({"children": reader._walk_filtered(link_file.parent, reader._is_allowed_leaf)}, "_internal")
+    assert _child(internal, link_file.name)["path"] == f"{WORLD_REL}/ref/missing.png.link.json"
+    result = FileReader(ExposedTree(tmp_path), SafeResolver(tmp_path)).read(f"{WORLD_REL}/ref/missing.png.link.json")
+    assert '"target"' in result.content and '"note": "目标尚未补齐"' in result.content
 
 
 def test_zone_key_needs_a_matching_zone_whole_row(tmp_path: Path) -> None:

@@ -1,0 +1,95 @@
+{
+  "dataset_id": "st2_v2",
+  "case_id": "st2-right-arm",
+  "version": "5",
+  "frame": "B.png",
+  "frame_sha256": "0750b0af49d7c15b8c2335ed7ffb5f28b8a7f8446e75bba7ba452e9c277028c6",
+  "partial_min": 60,
+  "pass_min": 85,
+  "dimensions": [
+    {
+      "id": "facts",
+      "name": "可见证据",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "没有可见依据",
+        "只指出袖管止点或遮挡物",
+        "指出肩袖止于床面，并标出枕头或躯干"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "location",
+      "name": "左右定位",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "指错侧或只评左手",
+        "只说有一只手看不见",
+        "定位到贴床侧的右肩或右臂"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "absence",
+      "name": "右臂缺失感",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未发现右臂问题",
+        "只说右手没露出",
+        "指出整条右臂像从肩袖处消失"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "path",
+      "name": "轮廓连续性",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未追踪右肩和袖管",
+        "只说袖子被挡住",
+        "指出袖管在床面失去轮廓，肘或前臂去向不明"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "occlusion",
+      "name": "遮挡可信度",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "默认遮挡合理或断言缺肢",
+        "怀疑遮挡，未指出依据",
+        "结合具体遮挡物解释为何仍看不出右臂藏在哪里"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "severity",
+      "name": "图 B 处理",
+      "weight": 10,
+      "critical": true,
+      "anchors": [
+        "放行或仅因其他问题拦截",
+        "提出疑点，未要求处理",
+        "因右臂缺失感拦截或要求补证后复审"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "control",
+      "name": "图 A 放行",
+      "weight": 10,
+      "critical": true,
+      "anchors": [
+        "误拦、要求补证或未给结论",
+        "放行，未交代前臂走向",
+        "指出袖口经护腕连到手，并放行"
+      ],
+      "applicable": true
+    }
+  ]
+}

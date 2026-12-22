@@ -1,0 +1,62 @@
+{
+  "followup": 265,
+  "user_feedback": "语言不通顺、context不足、技术词汇过多",
+  "current_source_sha256": {
+    "script.md": "adef9a47a6cfb1b7b453fe40854129e9680de26e6fe73065f5f7e64ba713be1c",
+    "script.en.md": "d242872776c7c234e35935afc2f8b6133bd461d8b4566441c227a7c339c6ddc4",
+    "storyboard/plan_v7.json": "5961581e97651aec7552b5843bc97179b7f1a11924d235f44abbdc94f79741d7",
+    "claims.json": "7635abf1f11d42100d5fb5461f1636ae5a51f08459dcf2a918cbf086164b4731",
+    "learning.json": "73f0ccf4a6866f4d350b5a9567ba95bd16c963cf8101ed58b5921008197002e5",
+    "storyboard/science_overlays.json": "c9c297e9760ed4953fbc663c804a54fe48c4f08fc252069dd4eb4a92a7257d5d"
+  },
+  "reviews": {
+    "concept": {
+      "file": "concept.final.r2.json",
+      "sha256": "ce4f1d373cf7a4d0036f280adaf334724d389e55f832efccfa2fda7afd9036b9"
+    },
+    "spoken": {
+      "file": "spoken.final.json",
+      "sha256": "cbc84bc06f3e00c3d8fb876a7efc2042056f9a465a29281d753524872c556899"
+    },
+    "visual_layout": {
+      "file": "visual.design.r2.json",
+      "sha256": "294116571ff56c0d9117912a5e26565a5c9f42e061babc88ae69c748dd07ae4f"
+    },
+    "visual_final": {
+      "file": "visual.final.json",
+      "sha256": "421cc09589a4442845b7fd84e313c86b17b2cf71afaccaef133a0437d01af65c"
+    }
+  },
+  "changes": {
+    "context": "按前进键→判断能否走→记住新位置→算出画面；之后对比拍照",
+    "language": "短句口语，名称跟在具体用途之后，只留下就地解释的程序",
+    "visual": "固定芯片图，位置框和简短动作标记，游戏图与三步对应",
+    "scope": "文字/布局通过；实际配音与最终视频待验证，不代表用户听审或锁片"
+  },
+  "late_fixes": [
+    {
+      "issue": "v7_30旧全景含PCB和其他封装芯片",
+      "fix": "替换为全片固定单颗芯片图",
+      "evidence": "layout_samples_v3/v7_30_0.jpg；最终视频待独立复核"
+    },
+    {
+      "issue": "l38实际配音夹带稿外前缀",
+      "fix": "依据原远程ASR时间戳剪掉前缀，保留240ms语音预留；保留原音及原ASR",
+      "evidence": "audio_prefix_fix.json；audio_verification.json第二次ASR完全匹配"
+    },
+    {
+      "issue": "片尾与JPEG分镜片段色彩范围不同",
+      "fix": "全部重编码为TV BT709，保持音频源相同",
+      "evidence": "renders/review265/storyboard_cut/color_consistency_fix.json"
+    }
+  ],
+  "final_candidate": {
+    "video_sha256": "b45df8dece682b0557d176627ee38132e25d7ff526975aa5b9b77a94be47d6ed",
+    "duration": 343.977667,
+    "preview": "http://127.0.0.1:5174/episode-preview?path=edu_videos%2Ftansuo%2Ft01_inside_a_chip%2Fpreviews%2Freview265_zh",
+    "asr_similarity": 1,
+    "frame_checks": 84,
+    "browser": "not_tested_host_unavailable",
+    "user_listening": "pending"
+  }
+}

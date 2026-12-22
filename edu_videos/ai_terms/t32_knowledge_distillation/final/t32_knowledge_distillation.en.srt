@@ -1,0 +1,551 @@
+1
+00:00:00,600 --> 00:00:02,294
+Big models can predict well, 
+
+2
+00:00:02,294 --> 00:00:03,987
+but they're expensive to run.
+
+3
+00:00:04,337 --> 00:00:05,978
+A smaller model can fit on a phone, 
+
+4
+00:00:05,978 --> 00:00:07,254
+but it may not know as much.
+
+5
+00:00:07,604 --> 00:00:10,234
+What if, instead of shrinking the big model, 
+
+6
+00:00:10,234 --> 00:00:11,988
+we let it teach the small one?
+
+7
+00:00:12,338 --> 00:00:14,427
+We can. It's called knowledge distillation.
+
+8
+00:00:14,777 --> 00:00:15,646
+The trick is in
+
+9
+00:00:15,646 --> 00:00:17,616
+how the teacher gives its answers.
+
+10
+00:00:25,933 --> 00:00:28,053
+The big model has already been
+
+11
+00:00:28,053 --> 00:00:30,314
+trained and acts as the teacher.
+
+12
+00:00:30,314 --> 00:00:32,010
+We train a smaller model
+
+13
+00:00:32,010 --> 00:00:33,352
+called the student.
+
+14
+00:00:33,702 --> 00:00:35,340
+The teacher provides answers.
+
+15
+00:00:35,340 --> 00:00:37,599
+After training, the student works alone.
+
+16
+00:00:37,949 --> 00:00:39,513
+Distillation isn't removing
+
+17
+00:00:39,513 --> 00:00:40,787
+parts of the big model
+
+18
+00:00:40,787 --> 00:00:42,061
+or shrinking its file.
+
+19
+00:00:42,411 --> 00:00:43,438
+We train the student
+
+20
+00:00:43,438 --> 00:00:45,235
+to make judgments like its teacher.
+
+21
+00:00:45,585 --> 00:00:47,676
+Why bother? A hard label alone usually
+
+22
+00:00:47,676 --> 00:00:49,492
+offers less training information.
+
+23
+00:00:49,492 --> 00:00:50,868
+A useful soft answer adds
+
+24
+00:00:50,868 --> 00:00:52,959
+relationships among the other options.
+
+25
+00:00:53,309 --> 00:00:55,283
+Let's look at one handwritten digit.
+
+26
+00:00:59,400 --> 00:01:00,892
+Suppose the correct answer
+
+27
+00:01:00,892 --> 00:01:02,155
+for this image is two.
+
+28
+00:01:02,505 --> 00:01:04,241
+An ordinary label just says, 
+
+29
+00:01:04,241 --> 00:01:06,097
+"It's a two," and nothing else.
+
+30
+00:01:06,447 --> 00:01:08,180
+But the teacher might say, 
+
+31
+00:01:08,180 --> 00:01:10,298
+"I think it's most likely a two, 
+
+32
+00:01:10,298 --> 00:01:12,415
+though a one is almost as likely.
+
+33
+00:01:12,415 --> 00:01:14,790
+A three or a seven is very unlikely."
+
+34
+00:01:15,140 --> 00:01:17,479
+A soft answer gives a confidence score
+
+35
+00:01:17,479 --> 00:01:18,771
+for every possibility
+
+36
+00:01:18,771 --> 00:01:20,741
+instead of just naming a winner.
+
+37
+00:01:21,091 --> 00:01:22,718
+A soft answer adds detail
+
+38
+00:01:22,718 --> 00:01:24,867
+about this particular image: here
+
+39
+00:01:24,867 --> 00:01:26,364
+the teacher finds a two
+
+40
+00:01:26,364 --> 00:01:28,252
+and a one hard to tell apart.
+
+41
+00:01:28,602 --> 00:01:31,383
+The student learns how the scores compare, 
+
+42
+00:01:31,383 --> 00:01:34,100
+rather than simply learning to choose two.
+
+43
+00:01:34,100 --> 00:01:35,588
+That doesn't mean every
+
+44
+00:01:35,588 --> 00:01:36,946
+two looks like a one.
+
+45
+00:01:37,296 --> 00:01:38,846
+These judgments can be wrong.
+
+46
+00:01:38,846 --> 00:01:40,075
+"Teacher" and "student"
+
+47
+00:01:40,075 --> 00:01:41,144
+are just metaphors— 
+
+48
+00:01:41,144 --> 00:01:42,320
+the models don't teach
+
+49
+00:01:42,320 --> 00:01:43,710
+or understand like people.
+
+50
+00:01:47,833 --> 00:01:50,340
+Now let's run an actual distillation experiment.
+
+51
+00:01:50,690 --> 00:01:53,771
+We have 1,797 handwritten digits, 
+
+52
+00:01:53,771 --> 00:01:55,856
+each just 8 × 8 pixels.
+
+53
+00:01:56,206 --> 00:01:58,533
+We'll train on 1,078 digits
+
+54
+00:01:58,533 --> 00:02:01,119
+and use 360 to choose settings
+
+55
+00:02:01,119 --> 00:02:03,705
+The remaining 359 are reserved
+
+56
+00:02:03,705 --> 00:02:05,343
+for the final test.
+
+57
+00:02:05,693 --> 00:02:07,726
+Parameters are the numbers
+
+58
+00:02:07,726 --> 00:02:10,228
+a model uses in its calculations
+
+59
+00:02:10,228 --> 00:02:11,949
+The teacher has 17,226
+
+60
+00:02:11,949 --> 00:02:13,982
+the student has only 1,210
+
+61
+00:02:13,982 --> 00:02:16,093
+ninety-three percent fewer.
+
+62
+00:02:16,443 --> 00:02:18,653
+Both students start from the same point
+
+63
+00:02:18,653 --> 00:02:20,410
+with the same structure, images
+
+64
+00:02:20,410 --> 00:02:22,053
+and number of training steps.
+
+65
+00:02:22,403 --> 00:02:23,723
+One gets hard labels.
+
+66
+00:02:23,723 --> 00:02:25,356
+The other gets hard labels
+
+67
+00:02:25,356 --> 00:02:26,927
+and soft teacher answers.
+
+68
+00:02:27,277 --> 00:02:28,773
+We use validation images
+
+69
+00:02:28,773 --> 00:02:29,833
+never test images
+
+70
+00:02:29,833 --> 00:02:31,329
+to tune the soft answers
+
+71
+00:02:31,329 --> 00:02:33,636
+and decide how much they should count
+
+72
+00:02:33,636 --> 00:02:35,693
+compared with the correct labels.
+
+73
+00:02:36,043 --> 00:02:37,467
+On the final test, 
+
+74
+00:02:37,467 --> 00:02:40,090
+the teacher gets 350 answers right.
+
+75
+00:02:40,440 --> 00:02:42,761
+The label-only student gets 346.
+
+76
+00:02:43,111 --> 00:02:46,526
+The student with soft answers gets 348.
+
+77
+00:02:46,876 --> 00:02:48,530
+All three accuracies are within
+
+78
+00:02:48,530 --> 00:02:49,971
+about one percentage point.
+
+79
+00:02:50,321 --> 00:02:52,349
+That's only two extra correct answers, 
+
+80
+00:02:52,349 --> 00:02:53,337
+so it doesn't prove
+
+81
+00:02:53,337 --> 00:02:54,949
+that distillation always helps.
+
+82
+00:02:55,299 --> 00:02:56,391
+Yet with ninety-three
+
+83
+00:02:56,391 --> 00:02:57,638
+percent fewer parameters
+
+84
+00:02:57,638 --> 00:02:59,666
+the student nearly matches the teacher.
+
+85
+00:03:03,767 --> 00:03:06,148
+How might soft answers help the student?
+
+86
+00:03:06,148 --> 00:03:08,291
+A label points to the right answer, 
+
+87
+00:03:08,291 --> 00:03:10,374
+while the teacher shows which other
+
+88
+00:03:10,374 --> 00:03:12,576
+answers are plausible for this image.
+
+89
+00:03:12,926 --> 00:03:15,587
+Some methods use a setting called temperature
+
+90
+00:03:15,587 --> 00:03:17,716
+to make confidence scores more even.
+
+91
+00:03:17,716 --> 00:03:18,781
+Despite the name, 
+
+92
+00:03:18,781 --> 00:03:20,614
+it has nothing to do with heat.
+
+93
+00:03:20,964 --> 00:03:22,567
+A higher temperature makes
+
+94
+00:03:22,567 --> 00:03:24,108
+the scores less extreme, 
+
+95
+00:03:24,108 --> 00:03:25,650
+so the top option doesn't
+
+96
+00:03:25,650 --> 00:03:27,746
+stand out as much.; After training
+
+97
+00:03:27,746 --> 00:03:29,472
+the student is normally used
+
+98
+00:03:29,472 --> 00:03:31,507
+with temperature set back to one.
+
+99
+00:03:31,857 --> 00:03:33,117
+Usually, students learn
+
+100
+00:03:33,117 --> 00:03:35,419
+from both correct labels and soft answers.
+
+101
+00:03:35,769 --> 00:03:36,946
+The student can inherit
+
+102
+00:03:36,946 --> 00:03:38,123
+the teacher's mistakes.
+
+103
+00:03:38,473 --> 00:03:40,098
+A weak teacher, tiny student, 
+
+104
+00:03:40,098 --> 00:03:40,965
+or poor settings
+
+105
+00:03:40,965 --> 00:03:42,861
+can keep distillation from helping.
+
+106
+00:03:46,967 --> 00:03:49,211
+The digits showed us how this works.
+
+107
+00:03:49,211 --> 00:03:52,016
+Now let's see it in practice with DistilBERT.
+
+108
+00:03:52,366 --> 00:03:53,891
+In 2019, DistilBERT learned
+
+109
+00:03:53,891 --> 00:03:55,360
+from BERT's answers during
+
+110
+00:03:55,360 --> 00:03:56,772
+its own initial training.
+
+111
+00:03:57,122 --> 00:03:58,812
+The authors reported that it used
+
+112
+00:03:58,812 --> 00:04:00,349
+forty percent fewer parameters
+
+113
+00:04:00,349 --> 00:04:01,629
+and generated predictions
+
+114
+00:04:01,629 --> 00:04:02,705
+sixty percent faster.
+
+115
+00:04:03,055 --> 00:04:05,041
+On nine GLUE language-understanding tests, 
+
+116
+00:04:05,041 --> 00:04:06,519
+it achieved ninety-seven percent
+
+117
+00:04:06,519 --> 00:04:07,628
+of BERT's overall score.
+
+118
+00:04:07,978 --> 00:04:09,439
+That compares macro-averaged
+
+119
+00:04:09,439 --> 00:04:10,691
+development-set scores, 
+
+120
+00:04:10,691 --> 00:04:12,099
+not accuracy on every task.
+
+121
+00:04:12,449 --> 00:04:14,136
+Quantization represents a model's
+
+122
+00:04:14,136 --> 00:04:15,567
+numbers with less precision.
+
+123
+00:04:15,567 --> 00:04:17,407
+Distillation trains a smaller model.
+
+124
+00:04:17,407 --> 00:04:18,582
+They can work together.
+
+125
+00:04:18,932 --> 00:04:20,069
+Running the student
+
+126
+00:04:20,069 --> 00:04:21,386
+saves computing power.
+
+127
+00:04:21,386 --> 00:04:23,661
+Training the teacher still isn't free.
+
+128
+00:04:25,167 --> 00:04:26,799
+Distillation doesn't directly
+
+129
+00:04:26,799 --> 00:04:27,982
+shrink the big model.
+
+130
+00:04:27,982 --> 00:04:29,276
+It trains a smaller one
+
+131
+00:04:29,276 --> 00:04:30,740
+to make similar judgments.
+
+132
+00:04:31,090 --> 00:04:32,175
+In this experiment, 
+
+133
+00:04:32,175 --> 00:04:34,398
+the student learns both the correct label
+
+134
+00:04:34,398 --> 00:04:35,917
+and the teacher's confidence
+
+135
+00:04:35,917 --> 00:04:36,947
+across the options.
+
+136
+00:04:37,297 --> 00:04:38,854
+Check how good the teacher is
+
+137
+00:04:38,854 --> 00:04:40,894
+and whether the student is big enough.
+
+138
+00:04:41,244 --> 00:04:44,023
+Next time, we'll look at; mixture-of-experts models.

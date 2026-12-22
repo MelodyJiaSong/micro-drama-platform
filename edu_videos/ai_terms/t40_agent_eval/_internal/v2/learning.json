@@ -1,0 +1,55 @@
+{
+  "vision": "看完能把一次线上误发写成可重跑的评测，并从执行记录定位出错的组件。",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "写出初始状态、输入、终态和副作用断言",
+      "en": "Define a fixture, request, expected state and side-effect assertions"
+    },
+    {
+      "id": "g2",
+      "zh": "给出误判和漏判的反例",
+      "en": "Spot false positives and false negatives"
+    },
+    {
+      "id": "g3",
+      "zh": "亲手搭建并改进一项评测",
+      "en": "Build and improve one eval"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "邮件助手说草稿写好了。用户明确不许发送，你检查什么？",
+      "en": "The assistant claims a draft is ready. Sending was forbidden. What do you check?",
+      "answer": "草稿内容及收件人符合要求，发送日志无外发。还要防止发完再撤回。"
+    },
+    {
+      "id": "q2",
+      "zh": "同一题跑四次只过一次。能称为稳定吗？",
+      "en": "One pass in four attempts. Is that reliable?",
+      "answer": "只能说明这批结果有一次成功，不能推断稳定。复位环境再测，排查失败。"
+    },
+    {
+      "id": "q3",
+      "zh": "每次看完考题都调提示词，分数上升。怎么验证有效？",
+      "en": "Scores rise after tuning on the exam. How do you verify progress?",
+      "answer": "留出未调过的代表性任务，同条件比较新旧版本，单列高风险错误。"
+    },
+    {
+      "id": "q4",
+      "zh": "工具收到静音参数却发出通知，先查提示词吗？",
+      "en": "The tool received the mute flag but sent a notification. Where do you start?",
+      "answer": "沿同一请求核对工具入参、适配层、服务实际行为与日志归属。先用固定参数复现工具行为。"
+    }
+  ],
+  "teach_back": "换一个任务，说出验收条件、证据、失败定位和如何防止再犯。",
+  "misconceptions": [
+    "回复等于结果",
+    "规定每步才准确",
+    "成功一次就稳定",
+    "平均分能抵消越权"
+  ],
+  "human_test": "待真人前后测",
+  "audience": "熟悉接口与测试、无须机器学习经验的工程师和开发者"
+}

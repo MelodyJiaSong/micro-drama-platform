@@ -1,0 +1,933 @@
+{
+  "worker_id": "take_early",
+  "stage": "post_generation_visual_review",
+  "role": "validator",
+  "status": "complete",
+  "status_meaning": "已完成指派24条原片及明确请求的修订采样审查；不代表视频验收或生产闸门通过。",
+  "acceptance_status": "blocked_pending_repairs",
+  "scope": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V06",
+    "V08",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "method": "独立上下文单审；实际查看全部已登记2fps全段采样拼图，疑点另抽1280关键帧。采样不是全动态回放。",
+  "not_checked": [
+    "实际听审",
+    "原声性别与音色",
+    "ASR与逐字音频核验",
+    "采样间隙的连续运动",
+    "最终字幕及后期图形",
+    "整片理解与最终交付闸门"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "reviews": [
+        {
+          "key": "V02/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–6.5秒：凯与林坐医院长椅，单张报告由凯双手持有后放低；凯转向林，林听。2.5秒后纸面上方浮出血管剖面，金色团块有管壁剖面包围。人物身份、灰衣低发髻与深蓝连帽衫连续，所见手部未见额外肢体或报告串人。不是整页PPT。",
+          "blockers": [],
+          "notes": [
+            "额外血管全息效果超出原定仅提问动作，后期必须按机制示意处理，不指称凯本人的真实影像；当前没有具体病例文字或父亲报告。",
+            "所见团块不能凭本镜证明完整成斑机制；后续仍需壁内定位。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V02_zh_4s.png"
+          ],
+          "video_sha256": "6dba8c1483e527659126397c4efd4204a96276fcdcc2095ad1338ad4203f96b2",
+          "video": "renders/release146_720p/V02/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 14,
+          "prompt_sha256": "4a99ef99d015534f1cb29c10dba5f325aa48710aa64a0081fde0cb45416cdc81",
+          "reviewed_at": "2026-11-28T16:16:00.192213+08:00"
+        },
+        {
+          "key": "V02/en",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–7.5秒：医院长椅双人连续，凯拿单张报告、林听，人物与物件基本稳定。2.5秒后蓝色管状全息体出现；3.5秒后游离金球朝中部聚成一堆，6秒关键帧两侧可见褐色壁状轮廓，但球堆与流动球处在同一透明管视觉轴线。",
+          "blockers": [
+            {
+              "id": "early-V02-en-space",
+              "interval_seconds": [
+                3.5,
+                8.0
+              ],
+              "severity": "visual_science_clarity",
+              "finding": "金球从流动状态在管中聚堆，缺可辨识的内皮分隔与壁内归属，容易读成LDL直接在血管腔内堆堵。关键帧存在壁状轮廓，不能断言完全没有壁；此项是空间解释不清，不据此直接判重出。",
+              "suggested_repair": "优先局部遮挡全息体或换入有明确内皮边界的正确壁内剖面，保留人物提问及原声；仅添加LDL字样不足以修复空间归属。若剪至约2秒前必须另解决完整对白覆盖。"
+            }
+          ],
+          "notes": [
+            "没有仅因小幅外观偏差建议重出。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V02_en_6s.png"
+          ],
+          "video_sha256": "f565200a01e0997009fe0bdf08dd5f36952a95e78bc913a173ad2eb466ce1d0b",
+          "video": "renders/release146_720p/V02/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 16,
+          "prompt_sha256": "6b6f03863e27d93cdd2e0243d973886c1df4dc224dda6a5f371e552447482f66",
+          "reviewed_at": "2026-11-28T16:16:00.204387+08:00"
+        },
+        {
+          "key": "V03/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–6.5秒：林抬左腕表，琥珀涟漪展开为血管入口；镜头进入红色管腔，红细胞有双凹盘状外形并随透视变化，人物在远端入口可辨。所见无多手、穿模或物件易主，无生成数字与文字。写实人物加空间特效，有实际动作和景深。",
+          "blockers": [],
+          "notes": [
+            "管内还出现透明圆球，尚无标签认定其为LDL；本镜不能用于说明红细胞与LDL同尺度。后续尺度切换与LDL外观必须清楚。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "48bd43fa635de1e0831cad2f503de2cb6c4fe4b9f16090e8ebe88c7a7f31780b",
+          "video": "renders/release146_720p/V03/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 14,
+          "prompt_sha256": "70e9d3395cc4180259a398fee11bdde70657e70d4c4ae24b6ec335dbfb67f475",
+          "reviewed_at": "2026-11-28T16:16:00.220027+08:00"
+        },
+        {
+          "key": "V03/en",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–6.5秒：双人医院场景、林腕表启动后转入血管隧道，人物动作与身份可辨；2.5秒后画面左下出现微小伪文字；5.5秒起右侧蓝色面板，6秒1280关键帧可辨伪英文与225%、167%等数值。",
+          "blockers": [
+            {
+              "id": "early-V03-en-fake-text",
+              "interval_seconds": [
+                5.3,
+                7.0
+              ],
+              "severity": "generated_false_scientific_text",
+              "finding": "生成面板含伪造医学词及任意百分比，违反本镜无文字数字约束，也会作为科学数据误导。",
+              "suggested_repair": "遮挡/移除右侧约画面右三分之一面板，或以约5.2秒前干净尾帧/可用镜头接续至对白结束；如直接裁尾须核对白完整性。"
+            },
+            {
+              "id": "early-V03-en-small-text",
+              "interval_seconds": [
+                2.5,
+                7.0
+              ],
+              "severity": "generated_gibberish",
+              "finding": "左下角有生成微小伪字，1280关键帧确认。",
+              "suggested_repair": "局部去字或用合规示意角标覆盖该小区域，复核修复没有新文字残留。"
+            }
+          ],
+          "notes": [
+            "面板修复可局部完成，不因本问题直接要求付费重出。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V03_en_6s.png"
+          ],
+          "video_sha256": "105a925a6f788edc815d4d40587af5a1455a3abdc0e28748e90983de6832f74f",
+          "video": "renders/release146_720p/V03/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 14,
+          "prompt_sha256": "5361f6f8cf827f392027a1303af29e8235d0b5726229cb881ca689ced4a1a000",
+          "reviewed_at": "2026-11-28T16:16:00.232485+08:00"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reviews": [
+        {
+          "key": "V01/en",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–7.5秒：凯背侧持同一单张报告，右手食指指向报告一行，林在对面托腮听；人物身份与衣着稳定，双手归属明确，没有支架、第二患者单据或具体病例影像。写实摄影与手势表情有变化，非PPT。",
+          "blockers": [],
+          "notes": [
+            "2.5秒后报告出现可读LDL-C字样，字母本身正确，未见任意数值；仍需后期准确标高箭头与该行关系，当前原片不代表该信息已完成。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "d6e70a2b95633043b388277d72711bb3b071e32b428a428c62011107098ca032",
+          "video": "renders/release146_720p/V01/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V01/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V01/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 16,
+          "prompt_sha256": "d2205f14759a412e57244c881ca59d01b9ace8aa7d79fa854b7990aaebfa9546",
+          "reviewed_at": "2026-11-28T16:16:35.563958+08:00"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reviews": [
+        {
+          "key": "V01/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–5.5秒：凯拿单张报告给林，右手指向同一报告行；林由看人转为低头看纸。两人衣着、手腕与手指归属正常，无第二患者纸张、病例影像或支架。5秒起红色LDL-C及向上箭头正确可辨，未出现任意数值。真人动作、表情与景深变化明确。",
+          "blockers": [],
+          "notes": [
+            "生成了原计划留待后期的LDL-C与箭头，当前字形正确，无需仅为生成文字直接重出；最终仍核对后期标注不重叠。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "40eeef9d972b9390e227dc29b6ff624f059f11c135b731fb04f1e44a33bf1a83",
+          "video": "renders/release146_720p/V01/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V01/zh/inspection/sheet_01.jpg"
+          ],
+          "frames_sampled": 12,
+          "prompt_sha256": "fdd45add8cd5ee1adb6c095ca49353a1a5e5c4fdc6adf3b48e0b1f8f9c89990f",
+          "reviewed_at": "2026-11-28T16:16:54.528856+08:00"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "reviews": [
+        {
+          "key": "V06/en",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–12.5秒：对象微距，白色表面颗粒缓慢转动，4.5秒起局部表面打开，6秒后清楚显示金色分子状内核与表面层，白色串珠带保留在外侧。未出现游离油滴溢出，未变成有核细胞，无人物凭空加入与生成文字。结构展开和背景红细胞位置变化使本镜不是静图缩放。",
+          "blockers": [],
+          "notes": [
+            "背景红细胞仍可见，不能当成同尺度大小比较；按当前pack在转入本镜处明确叠加局部放大、非同比例，并核对与V04的尺度转换衔接。",
+            "本镜是代表性脂蛋白的示意，后续V08继续核对同型LDL及ApoB100表面归属。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "937c17f34a28d150bb8d6b72975b17c7c37ab14e3578a96358181380b0a7078d",
+          "video": "renders/release146_720p/V06/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/en/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/en/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 26,
+          "prompt_sha256": "8b8b42724fbda7254ca2e481a48eb9b8b1887862335870e41cd8827efd9471aa",
+          "reviewed_at": "2026-11-28T16:19:32.611001+08:00"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "reviews": [
+        {
+          "key": "V02/en",
+          "variant": "edit01",
+          "inspection_folder": "inspection_edit01",
+          "video": "renders/release146_720p/V02/en/video_edit01.mp4",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "实际查看edit01的两张全段拼图及6秒1280关键帧。2秒后确实变为凯的近景，但右边血管投影仍可辨；4.5秒至7.5秒仍有清楚的金球聚堆，并非已移除。视频SHA与派生清单、manifest相符。",
+          "blockers": [
+            {
+              "id": "early-V02-en-space",
+              "interval_seconds": [
+                4.5,
+                8.0
+              ],
+              "finding": "原空间归属不清的金球堆仍在画面右侧，edit01尚未修复。",
+              "suggested_repair": "继续往左收紧裁切或局部遮挡投影，核对整段右边不残留球堆。"
+            }
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V02_en_edit01_6s.png"
+          ],
+          "video_sha256": "bee58dc48ed2be79aa490619206a99703b423b50d71706b46a7befa7c1bfa783",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection_edit01/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection_edit01/sheet_02.jpg"
+          ],
+          "frames_sampled": 16,
+          "reviewed_at": "2026-11-28T16:20:40.949080+08:00"
+        },
+        {
+          "key": "V03/en",
+          "variant": "edit01",
+          "inspection_folder": "inspection_edit01",
+          "video": "renders/release146_720p/V03/en/video_edit01.mp4",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "实际查看edit01两张全段拼图及6秒1280关键帧。2.5秒后左下微字已去掉；5.5–6.5秒右侧仍残留蓝面板和多行伪字，6秒可读LDDL-C等。百分比主体被裁去但并未完全去掉伪面板。视频SHA与派生清单、manifest相符。",
+          "blockers": [
+            {
+              "id": "early-V03-en-fake-text",
+              "interval_seconds": [
+                5.3,
+                7.0
+              ],
+              "finding": "右侧伪科学面板残留，原阻断项未清零。",
+              "suggested_repair": "进一步排除原画右侧面板区域，复核5.3秒后所有采样及边缘；保留血管隧道主体即可。"
+            }
+          ],
+          "resolved_blockers": [
+            "early-V03-en-small-text"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V03_en_edit01_6s.png"
+          ],
+          "video_sha256": "12570704df388b42732ca3f2bb4c659af29a318cfee5126f36263ef312a642ad",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection_edit01/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection_edit01/sheet_02.jpg"
+          ],
+          "frames_sampled": 14,
+          "reviewed_at": "2026-11-28T16:20:40.953591+08:00"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "reviews": [
+        {
+          "key": "V04/zh",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–10.5秒两人在观察台看血流，双凹红细胞掠过且后景有红细胞群；未见已辨认LDL。1.5秒1280关键帧确认林的头颈位于前景红细胞表面前方，肩躯干却又被其穿过，凯的头被遮住，空间遮挡层级矛盾。3.5秒后人物与血流关系恢复。",
+          "blockers": [
+            {
+              "id": "early-V04-zh-occlusion",
+              "interval_seconds": [
+                1.0,
+                3.1
+              ],
+              "finding": "前景红细胞与林头肩穿插，形成可见穿模/错误遮挡。",
+              "suggested_repair": "局部替换或剪过这段遮挡，保留完整原声；可用同条较干净的红细胞近景覆盖，不必重出整镜。"
+            }
+          ],
+          "notes": [
+            "补微米尺度、慢动作与示意角标；转V06需明确局部放大。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V04_zh_1.5s.png"
+          ],
+          "video_sha256": "cd7e8c66281eb64ecd7fcb3eb1df1c1fefe8abb30115a10e7855c35566ddd9d6",
+          "video": "renders/release146_720p/V04/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V04/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V04/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "cbcd5c711a11a9fb460871cc2476ca33a60b15494b04038aae151c030e34dca5",
+          "reviewed_at": "2026-11-28T16:21:46.719419+08:00"
+        },
+        {
+          "key": "V04/en",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–14.5秒两位写实主角站观察台，凯随前景红细胞有后退反应；红细胞以双凹盘状缓慢掠过，再露出后景血流群体。人物服装和身体归属连续，未见中文条目中的头肩穿插。无可辨LDL、生成文字或错误数字。",
+          "blockers": [],
+          "notes": [
+            "后期仍需标微米尺度、慢动作与示意；本镜末尾仍在红细胞尺度，接V06时需明确局部放大、非同比例。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "06b0f0cfb196c35c8e0402421cf7719a5cc400f3a53afbc865066360e0371d18",
+          "video": "renders/release146_720p/V04/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V04/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V04/en/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V04/en/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 30,
+          "prompt_sha256": "8e705ac95e041b4d63c5d3906915613619920156ef3271194a48c96b691d4c7e",
+          "reviewed_at": "2026-11-28T16:21:46.753549+08:00"
+        },
+        {
+          "key": "V08/en",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–10.5秒延续金色分子内核与浅白表面带，两人靠近对象，镜头推进。早期手指靠白色表面，3–5.5秒转向金色球头并高亮，约6秒后在该球头前出现独立浅白短串珠。8秒1280关键帧确认手指指向这段小串珠，但它与原有表面白带的连续关系不清。没有指向内部金色货物。",
+          "blockers": [
+            {
+              "id": "early-V08-en-identity-target",
+              "interval_seconds": [
+                3.0,
+                10.8
+              ],
+              "finding": "目标由表面白带切到金色球头，再出现独立白色短链，未锁定同一条表面ApoB100；容易把磷脂球头或指尖新生物当作ApoB100。未听审，不能断言与某个词的实际发音时刻错位。",
+              "suggested_repair": "局部画面/标注修复让手指与高光始终锁在原浅白表面蛋白；如保留短链，须以清楚的局部放大连线表明它来自该蛋白，不让金色球头成为名称指认对象。"
+            }
+          ],
+          "notes": [
+            "人物未见多手，颗粒仍是V06同型；补局部放大、非同比例角标。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V08_en_8s.png"
+          ],
+          "video_sha256": "b9d619bb355c0b829b8d2af9190cb3f058b7ebfbd62706d3bdfbfd3bf5546ebc",
+          "video": "renders/release146_720p/V08/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V08/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V08/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "bb8e672fdd7537afa5abd5fd76263e8999f2e52f0ce5af16a746211d2a55aac0",
+          "reviewed_at": "2026-11-28T16:21:46.775134+08:00"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "reviews": [
+        {
+          "key": "V08/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–10.5秒保持同型LDL剖面，林抬手后一直指向同一浅白表面串珠带并高亮；镜头推进只放大这条表面蛋白，未指向内核或金色磷脂球头。人物脸型衣着可辨，无多手或生成文字，空间摄影与人物动作明确。",
+          "blockers": [],
+          "notes": [
+            "补局部放大、非同比例与ApoB100准确后期标签。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "32a2e35d737688e4e6668834a4cf3ffee8509c285bec5352b4c7921bbf352450",
+          "video": "renders/release146_720p/V08/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V08/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V08/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "a7b104b800e6d253804a77ecee1919c5221941efd1bcbd617951a4aeb9aec13b",
+          "reviewed_at": "2026-11-28T16:22:49.695214+08:00"
+        },
+        {
+          "key": "V10/en",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–11.5秒两人站颗粒前，凯指向多栏半透明UI，林掌心出现透明泡包单颗LDL并放大，镜头进入金色分子内核。1秒1280关键帧确认UI有多行伪英文；后段未见粒子计数，但也没有可辨固定血量观察体及货物浓度对照。",
+          "blockers": [
+            {
+              "id": "early-V10-en-fake-ui",
+              "interval_seconds": [
+                0,
+                6.5
+              ],
+              "finding": "多栏报告UI包含生成伪字，与准确后期排字约束冲突。",
+              "suggested_repair": "移除或用准确简短报告信息完全替换UI，避免多栏小字。"
+            },
+            {
+              "id": "early-V10-en-volume",
+              "interval_seconds": [
+                0,
+                12
+              ],
+              "finding": "透明泡随单颗LDL放大，不能直接代表同样多血的固定体积；画面没有建立LDL-C是该体积内胆固醇载荷的口径。",
+              "suggested_repair": "后期加入明确固定血量观察体/体积框并追踪内部胆固醇载荷，少量文字标货物量、非颗粒数；不以单颗放大动画冒充浓度比较。"
+            }
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V10_en_1s.png"
+          ],
+          "video_sha256": "b6f44a1aad86dc0a85e21d5c2da03f384491b82c32feaaf7605b6dfa3a2ce5b7",
+          "video": "renders/release146_720p/V10/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V10/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V10/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 24,
+          "prompt_sha256": "93c1962be886c46987bb3963f8adf64f1db515c2823687556cb848c661368270",
+          "reviewed_at": "2026-11-28T16:22:49.729453+08:00"
+        },
+        {
+          "key": "V02/en",
+          "variant": "edit02",
+          "video": "renders/release146_720p/V02/en/video_edit02.mp4",
+          "inspection_folder": "inspection_edit02",
+          "conclusion": "sampled_visual_pass",
+          "observed": "实际查看两张全段2fps拼图。开头双人同一报告，后段收紧到凯头部，原金球堆被完全排除；所见没有新增文字或身份变形。",
+          "blockers": [],
+          "resolved_blockers": [
+            "early-V02-en-space"
+          ],
+          "notes": [
+            "只放行该SHA的采样视觉修复，不是音频听审或连续动态验收。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "dfac995dbfc26ae0dc33aff34ee54887cc8a6136537008ddfbc9b59c4dc09a2a",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection_edit02/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V02/en/inspection_edit02/sheet_02.jpg"
+          ],
+          "frames_sampled": 16,
+          "prompt_sha256": "6b6f03863e27d93cdd2e0243d973886c1df4dc224dda6a5f371e552447482f66",
+          "reviewed_at": "2026-11-28T16:22:49.747400+08:00"
+        },
+        {
+          "key": "V03/en",
+          "variant": "edit02",
+          "video": "renders/release146_720p/V03/en/video_edit02.mp4",
+          "inspection_folder": "inspection_edit02",
+          "conclusion": "sampled_visual_pass",
+          "observed": "实际查看两张全段2fps拼图。人物开场和探索表动作保留，后段收紧隧道主体；全部所见采样未残留底部伪字或右侧医学面板。",
+          "blockers": [],
+          "resolved_blockers": [
+            "early-V03-en-fake-text",
+            "early-V03-en-small-text"
+          ],
+          "notes": [
+            "只放行该SHA的采样视觉修复，不是音频听审或连续动态验收。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "28e7865deeed3221c897edfa5ee29be299c5575a74bdf63350bac3e8d2d3d2e1",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection_edit02/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V03/en/inspection_edit02/sheet_02.jpg"
+          ],
+          "frames_sampled": 14,
+          "prompt_sha256": "5361f6f8cf827f392027a1303af29e8235d0b5726229cb881ca689ced4a1a000",
+          "reviewed_at": "2026-11-28T16:22:49.768442+08:00"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "reviews": [
+        {
+          "key": "V10/zh",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–11.5秒双人写实场景，凯持蓝色面板，林掌心形成透明泡与紫灰小球团，球团放大；8秒后出现伪中文和滚动数字。10秒1280关键帧确认伪中文、任意小数及mh单位，名义采样拼图另可见46.37等滚动读数。球团不延续V06/V08金核白带LDL；所见没有固定血量范围，也没有辨认货物在LDL内部的关系。",
+          "blockers": [
+            {
+              "id": "early-V10-zh-fake-data",
+              "interval_seconds": [
+                8.0,
+                12.0
+              ],
+              "finding": "伪中文、任意数值和单位作为科学读数出现，须移除。",
+              "suggested_repair": "局部替换伪读数区域，准确后期排字，必要时换正确观察体画面。"
+            },
+            {
+              "id": "early-V10-zh-volume-cargo",
+              "interval_seconds": [
+                4.0,
+                12.0
+              ],
+              "finding": "紫灰球团与同型LDL不一致，金球在团表面亮起；没有建立固定血量及LDL内胆固醇载荷，不能作为浓度而非颗数的演示。",
+              "suggested_repair": "正确固定血量观察体内保留可辨LDL和内部货物，高亮货物总量，避免用紫灰球团与任意读数替代。"
+            }
+          ],
+          "notes": [
+            "开头蓝面板也含生成微字，修复时一并处理；没有以视觉推断实际对白或听感通过。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V10_zh_10s.png"
+          ],
+          "video_sha256": "f1b7ef534a5be5f1458b972ae795b3b590a49c739ec9a49f31cd60859749ae4e",
+          "video": "renders/release146_720p/V10/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V10/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V10/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 24,
+          "prompt_sha256": "6acf18bd0bb2e6ecd8d33fe18fac503b697b89842a184b3cd6706240ff60853f",
+          "reviewed_at": "2026-11-28T16:23:25.748167+08:00"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "reviews": [
+        {
+          "key": "V06/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–13.5秒白色表面颗粒转动，高光扫过后局部剖面打开，后段完整显露金色分子内核、表面层及白色带，未溢出自由油滴，未变成有核细胞，未加入人物或伪字。对象展开与后景位置变化明确，非静图缩放。",
+          "blockers": [],
+          "notes": [
+            "背景红细胞不能作同尺度比较；转入此镜仍需局部放大、非同比例角标。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "30c9859b9aa5cd18b5d76664d684cb3585cffedddea142e4332e2babccd66226",
+          "video": "renders/release146_720p/V06/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/zh/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V06/zh/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 28,
+          "prompt_sha256": "17b8d2bd2f046a82fde0c58774a5d788b8b091959c0dee92c85ef9848f90f1ea",
+          "reviewed_at": "2026-11-28T16:24:17.464788+08:00"
+        },
+        {
+          "key": "V12/en",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–10.5秒两人在左侧观察连续完整的内皮及壁下纤维，林抬手指向内皮。金色可辨颗粒从开头一直停在内皮上方，约为整枚细胞长度的八分之一；7秒后细胞表面又出现并放大红色球团高亮。无伪字，人物基本连续。",
+          "blockers": [
+            {
+              "id": "early-V12-en-resolved-particle",
+              "interval_seconds": [
+                0,
+                11
+              ],
+              "finding": "整枚内皮细胞尺度下出现可辨金色LDL候选，违背本镜只建立完整内皮、至V13再局部放大的明确科学尺度约束。",
+              "suggested_repair": "局部去掉金色颗粒；仅保留完整内皮与壁内/血侧空间，下一镜再放大追颗粒。"
+            },
+            {
+              "id": "early-V12-en-red-growth",
+              "interval_seconds": [
+                7,
+                11
+              ],
+              "finding": "内皮表面红色球团逐步隆起，超出单纯指示完整内皮的动作，容易被读作病灶或巨型颗粒。",
+              "suggested_repair": "移除红球团或用平面边缘高亮代替，保持膜完整连续。"
+            }
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "496953cde7fb28aba55af470b2cf732f72dcb917fcf8de88138f3cc35286fcaf",
+          "video": "renders/release146_720p/V12/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "178be929c3890504a96c730fb808bf3ca6e9e8a044212403d41a0b912e9b7a4c",
+          "reviewed_at": "2026-11-28T16:24:17.489582+08:00"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "reviews": [
+        {
+          "key": "V12/en",
+          "review_kind": "same_sha_clarification_after_1280_frames",
+          "supersedes_interpretation_round": 9,
+          "conclusion": "hold_for_local_visual_clarity",
+          "observed": "追加实际查看0、8.5、10秒1280关键帧。内皮层前后外缘持续连续，未见贯穿破口。红色团块被发光椭圆边包住，压在膜表面，可能是未标明的局部放大窗，也可能被读成新生肿块；不能凭颜色或采样直接判破膜。金色颗粒与整枚细胞在同一视图可辨。",
+          "design_deviations": [
+            "原pack要求本镜不显示可辨LDL、至V13才放大；原片未遵此调度。这一偏差本身不等同科学错误。"
+          ],
+          "blockers": [
+            {
+              "id": "early-V12-en-scale-clarity",
+              "interval_seconds": [
+                0,
+                11
+              ],
+              "finding": "未标放大的金色颗粒与整枚内皮细胞共享透视，观众容易读作真实相对尺寸；当前未清楚分开整细胞空间与纳米局部示意。",
+              "suggested_repair": "可以去颗粒恢复原设计，也可用准确局部放大/非同比例标示及独立视觉边界交代尺度，不要求只因可辨颗粒而重出。"
+            },
+            {
+              "id": "early-V12-en-inset-clarity",
+              "interval_seconds": [
+                7,
+                11
+              ],
+              "finding": "带亮边的红色球团虽未破膜，但放大窗与膜表面新生物的归属不清，可能被当作内皮肿块。",
+              "suggested_repair": "明确做悬浮局部放大窗，连线定位内皮并标局部放大示意；或移除该插入物。修后核对膜轮廓持续完整。"
+            }
+          ],
+          "not_found": [
+            "未见贯穿内皮破口；不再用表面隆起推定真实新病灶。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V12_en_0s.png",
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V12_en_8.5s.png",
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V12_en_10s.png"
+          ],
+          "video_sha256": "496953cde7fb28aba55af470b2cf732f72dcb917fcf8de88138f3cc35286fcaf",
+          "video": "renders/release146_720p/V12/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "178be929c3890504a96c730fb808bf3ca6e9e8a044212403d41a0b912e9b7a4c",
+          "reviewed_at": "2026-11-28T16:25:41.402702+08:00"
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "reviews": [
+        {
+          "key": "V11/zh",
+          "conclusion": "hold_for_local_visual_clarity",
+          "observed": "0–19.5秒双人观察蓝色膜受体，金球结合后约9.5秒膜内陷，约11秒形成闭合囊泡；13.5秒后同一膜表面逐渐长红色小团、蓝受体泛红且循环金球增多。人物与手部连续，未见伪字。",
+          "design_deviations": [
+            "受体采用二叉三叶粗团功能模型，偏离pack不画Y形外观要求；它不是细长抗体典型画法，不仅凭二叉轮廓推定观众必然认作抗体。"
+          ],
+          "blockers": [
+            {
+              "id": "early-V11-zh-time-separation",
+              "interval_seconds": [
+                13.0,
+                20.0
+              ],
+              "finding": "正常一次摄取与同一膜表面红团出现、金球增多直接连续，缺原要求的独立长期暴露分隔，容易读成正常利用本身马上形成病变。",
+              "suggested_repair": "约13秒处明确切换/过渡并准确标长期暴露独立示意；后段红团只能作为长期风险示意，不能指一次摄取的直接结果。"
+            }
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V11_zh_9s.png",
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V11_zh_17s.png"
+          ],
+          "video_sha256": "2c9b74a69262bf27accd0d13d4a49e29e68680360633108d9c4aa54af8f57f65",
+          "video": "renders/release146_720p/V11/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/zh/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/zh/inspection/sheet_03.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/zh/inspection/sheet_04.jpg"
+          ],
+          "frames_sampled": 40,
+          "prompt_sha256": "ea62830bb97abb9ed519f540f721468be1354425d28dd5cce08015b6cc8658ee",
+          "reviewed_at": "2026-11-28T16:26:53.322936+08:00"
+        },
+        {
+          "key": "V12/zh",
+          "conclusion": "hold_for_local_visual_clarity",
+          "observed": "0–9.5秒双人观察并指向连续内皮与壁下纤维，金色颗粒在整细胞上方持续可辨；后段镜头推近核样深色结构并给亮边。8.5秒1280帧确认膜外缘完整，没有贯穿破口；核样结构的高亮不作为破膜证据。",
+          "design_deviations": [
+            "可辨金颗粒与整枚内皮细胞同屏，偏离本镜不画LDL的调度。"
+          ],
+          "blockers": [
+            {
+              "id": "early-V12-zh-scale-clarity",
+              "interval_seconds": [
+                0,
+                10
+              ],
+              "finding": "金色颗粒与整细胞共享透视而未标示局部放大，容易误读真实相对尺度。",
+              "suggested_repair": "准确标内皮完整、粒子放大示意/非同比例；后段标局部观察，不将高亮核样结构称为LDL或破口。也可移除颗粒恢复原设计。"
+            }
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V12_zh_8.5s.png"
+          ],
+          "video_sha256": "212c5266182daa6dc3e7bd856efe0bbc955220f425c496a7beb8814cbfdb62b9",
+          "video": "renders/release146_720p/V12/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V12/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 20,
+          "prompt_sha256": "460d0aee2b144c81f3257becf44a5e24858114506b8c66aaa804a037b32415ab",
+          "reviewed_at": "2026-11-28T16:26:53.344997+08:00"
+        },
+        {
+          "key": "V13/en",
+          "conclusion": "hold_for_mechanism_repair",
+          "observed": "0–10.5秒同型金色LDL被蓝色膜包围，约3.5秒囊泡闭合并脱离，随后胞内移动，保持单颗无残影。9秒1280帧囊泡仍在胞内、未到基底膜；9.5秒原帧LDL已从囊泡裸放在胞质边缘；后续采样裸LDL跨基底膜到壁内，空囊泡环留在胞内。",
+          "blockers": [
+            {
+              "id": "early-V13-en-basal-fusion",
+              "interval_seconds": [
+                8.5,
+                11.0
+              ],
+              "finding": "囊泡没有先到基底膜融合，而是先向胞质释放裸LDL再裸穿基底膜；违反转胞吞核心机制。",
+              "suggested_repair": "保留前段闭合与胞内移动，只修尾段囊泡到达基底膜、与膜连续融合后向壁内放出同一颗粒；字幕不能修复当前运动路径。"
+            }
+          ],
+          "notes": [
+            "未见贯通长颈；后期仍需血侧/胞内/壁内及局部放大非同比例标注。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V13_en_9s.png",
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V13_en_9.5s.png"
+          ],
+          "video_sha256": "d7eea9206a282170320135deea3d1ced2e1789f3810b2b7dd1f8d44475bed421",
+          "video": "renders/release146_720p/V13/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V13/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V13/en/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 22,
+          "prompt_sha256": "c0f3f6693391cffd18b19746437370d38f9c5f4ad2b765e5ccc618351ef5d622",
+          "reviewed_at": "2026-11-28T16:26:53.366170+08:00"
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "reviews": [
+        {
+          "key": "V11/en",
+          "conclusion": "hold_for_local_visual_clarity",
+          "observed": "0–21.5秒双人在膜剖视窗旁；金球进入视窗与蓝色受体邻接，约11.5秒透明泡包住金球并移动，15.5秒后同一窗口内直接出现更多金球，至片尾堆满。人物面貌衣着与手部归属连续，无伪字。窗口可以是剖切观察，未据其开口形状直接断言真实膜破损。",
+          "blockers": [
+            {
+              "id": "early-V11-en-time-separation",
+              "interval_seconds": [
+                15.0,
+                22.0
+              ],
+              "finding": "正常摄取后同一窗口金球从一颗增为几十颗，没有独立长期暴露分隔，容易读作正常摄取后细胞内颗粒自行增殖。",
+              "suggested_repair": "15秒前明确转到独立长期暴露示意，准确标时间与风险；必要时局部更换循环颗粒增加画面，避免复用同一泡内增殖运动。"
+            }
+          ],
+          "not_checked": [
+            "采样中未清楚显示囊泡来自膜内陷；仅见透明泡在金球外形成，不将本条标记为完整内吞机制已验证。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "8c5dd9b0b2d59e13f00d4f42d28d5746017852280f79b986e520732285549fc6",
+          "video": "renders/release146_720p/V11/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/en/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/en/inspection/sheet_03.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V11/en/inspection/sheet_04.jpg"
+          ],
+          "frames_sampled": 44,
+          "prompt_sha256": "b7c2b8d2697a630bc565ac3d61c8aec90199d12fbf745fb032d1330737065d6b",
+          "reviewed_at": "2026-11-28T16:27:29.587011+08:00"
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "reviews": [
+        {
+          "key": "V13/zh",
+          "conclusion": "hold_for_mechanism_repair",
+          "observed": "0–9.5秒从已在胞内的大囊泡开始，约5.5秒小透明泡包着LDL从原大囊泡出来，原空环留在胞质；小泡下移，8.5秒后与空大环拉成贯通长颈至基底侧，释放颗粒。9秒1280关键帧确认长颈连接及双重囊泡残留。",
+          "blockers": [
+            {
+              "id": "early-V13-zh-vesicle-path",
+              "interval_seconds": [
+                0,
+                10
+              ],
+              "finding": "没有建立血侧膜内陷，胞内分成空大泡与含颗粒小泡，尾段出现贯通长颈，未完成同一闭合囊泡跨胞、基底侧融合的路径。",
+              "suggested_repair": "用正确单囊泡的转胞吞动作替换核心段；确保闭合脱离、胞质移动、基底膜局部融合依次可辨，不靠字解释当前错误运动。"
+            }
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V13_zh_9s.png"
+          ],
+          "video_sha256": "80bf3389b1a9d58ce3b6b5a20b3edad3f968d8e7d169decfc38f226f1eeb9420",
+          "video": "renders/release146_720p/V13/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V13/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V13/zh/inspection/sheet_02.jpg"
+          ],
+          "frames_sampled": 20,
+          "prompt_sha256": "965348cbecc278efe974b94706d8aefdf718d6527793b8723ae300274e6765cf",
+          "reviewed_at": "2026-11-28T16:29:11.369602+08:00"
+        },
+        {
+          "key": "V14/zh",
+          "conclusion": "hold_for_local_visual_repair",
+          "observed": "0–15.5秒壁内纤维空间有三颗同型LDL，没有红细胞；一颗细蓝链相连的颗粒逐步上移，链拉长后脱开，另颗靠近基质，符合弱结合仍可能离开的方向。11.5秒后透明胶状包裹从纤维上长出并将中心LDL包住，13.5秒关键帧确认不是单一糖链与表面蛋白局部接触。",
+          "blockers": [
+            {
+              "id": "early-V14-zh-gel-retention",
+              "interval_seconds": [
+                11.5,
+                16
+              ],
+              "finding": "用透明胶囊/胶团整体包住LDL表现滞留，容易替代并误导ApoB与蛋白聚糖糖链结合机制。",
+              "suggested_repair": "优先保留前约10.5秒，尾段用正确已结合颗粒近景覆盖；后期只标选择性滞留及命运示意，不称实际固定出口。"
+            }
+          ],
+          "notes": [
+            "前段弱结合者离开与对白限定并不冲突；不因这一点重出。"
+          ],
+          "keyframes_viewed": [
+            ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_early/V14_zh_13.5s.png"
+          ],
+          "video_sha256": "e642d69703ca259f3e9c704bc10dc5dd25ec50669778e9cae25c12fc8d2c0335",
+          "video": "renders/release146_720p/V14/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/zh/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/zh/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 32,
+          "prompt_sha256": "d5ceeee9943433d8c7c0e4c06002262dbb7e00631ecee57ddc3cdff72a685d08",
+          "reviewed_at": "2026-11-28T16:29:11.399764+08:00"
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "reviews": [
+        {
+          "key": "V14/en",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–16.5秒同型LDL在紫蓝纤维围成的壁内微空间移动，没有红细胞；远处一颗逐渐淡出，前景一颗在纤维接触处停留，接触处轻微高亮。末段没有中文原片的透明胶团整体包裹，无伪字或数字。颗粒移动、景深与摄影变化明确。",
+          "blockers": [],
+          "notes": [
+            "纤维围成隧道的画法需准确标血管壁内/命运示意，离开方向为概念路径，不应标成固定生理出口或以三颗推留存比例。",
+            "具体ApoB与细糖链结合由后续V15近景说明，本镜不把粗基质纤维本体标成糖链。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "42e7393b895d7c53be39751bc210f97e6182cf73e5dc6e394cb0838363bcd95f",
+          "video": "renders/release146_720p/V14/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/en/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V14/en/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 34,
+          "prompt_sha256": "6f6b6d2a4177ba752ec0767505134cffc8c802ae3791e90fe432543181deacc9",
+          "reviewed_at": "2026-11-28T16:30:54.668748+08:00"
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "reviews": [
+        {
+          "key": "V15/en",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–17.5秒先在壁内纤维交代金色颗粒与凯，约5秒林进入并指向细蓝分支糖链接触点；后续表面透明过渡为同型金核白带局部剖视，蓝糖链末端接触浅白表面蛋白并高亮。末段焦点留在同一表面接触点，背景游离金球存在且没有被全部吸入。人物身份稳定，无多手或伪字。",
+          "blockers": [],
+          "notes": [
+            "糖链是细分支串珠结构，没有演成粗触手、吸盘或整体网兜。",
+            "开场平滑金球到局部剖视属于外观过渡，后期标结构及颜色示意；准确标浅白ApoB100与蓝糖链及局部电荷位点，不将粗基质纤维本体标糖链。",
+            "原计划从已接触开始，实际前段稍晚揭示接触链；此为调度偏差，不据此要求重出。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "d32271d3c033b8d05736358fb27921c9c4ac6f9a282135c849c06ba48db9d6d8",
+          "video": "renders/release146_720p/V15/en/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/en/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/en/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/en/inspection/sheet_03.jpg"
+          ],
+          "frames_sampled": 36,
+          "prompt_sha256": "c34755d3a547a4d7c8df6416fc93f54790c9a8f7a288edaf5ea5207466d55659",
+          "reviewed_at": "2026-11-28T16:32:39.013410+08:00"
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "reviews": [
+        {
+          "key": "V15/zh",
+          "conclusion": "sampled_visual_pass",
+          "observed": "0–18.5秒同型金核白带LDL在壁内纤维空间，细蓝分支糖链从开头已接触浅白表面蛋白，镜头沿接触点逐步推近，高光只在该点。无红细胞、细胞核、粗触手、吸盘或整体包裹，无伪字和数字；背景小颗粒仍独立，不演成吸走全群。对象与景深有变化，非整页静态PPT。",
+          "blockers": [],
+          "notes": [
+            "本条为对象微距，没有两人入画，问答预期为画外音，未据画面替实际听审。",
+            "后期准确标浅白ApoB100、蛋白聚糖细糖链及正负电位点，结构和颜色为示意；不把粗基质纤维标成糖链。"
+          ],
+          "keyframes_viewed": [],
+          "video_sha256": "e391cab631fbe20aa2614ec5e3acee44eaf1e3603cf6a05dc75dade82fb67773",
+          "video": "renders/release146_720p/V15/zh/video.mp4",
+          "sheets_viewed": [
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/zh/inspection/sheet_01.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/zh/inspection/sheet_02.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/zh/inspection/sheet_03.jpg",
+            "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V15/zh/inspection/sheet_04.jpg"
+          ],
+          "frames_sampled": 38,
+          "prompt_sha256": "0cc3d7f145fa511173802dde57fb68cc1d820887ea966eb1e65cb66e51292023",
+          "reviewed_at": "2026-11-28T16:35:02.370360+08:00"
+        }
+      ]
+    }
+  ]
+}

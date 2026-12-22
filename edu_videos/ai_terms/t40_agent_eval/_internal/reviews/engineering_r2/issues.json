@@ -1,0 +1,355 @@
+{
+ "run": "engineering_r2",
+ "round": 2,
+ "generated_at": "2026-12-13T18:21:37",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 2,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3,
+    "R": 1
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 2,
+     "V4": 3,
+     "V5": 2,
+     "V6": 3,
+     "R": 1
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 1,
+    "V2": 2,
+    "V3": 2,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3,
+    "R": 1
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 2,
+     "V3": 2,
+     "V4": 3,
+     "V5": 2,
+     "V6": 3,
+     "R": 1
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 3,
+     "P2": 3,
+     "P3": 3,
+     "P4": 3,
+     "P5": 3,
+     "P6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 3,
+     "P2": 3,
+     "P3": 3,
+     "P4": 3,
+     "P5": 3,
+     "P6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "9811d661b85e",
+   "item": "voice_en",
+   "where": "l04",
+   "dim": "V1、V2、V3、R",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、V2、V3、R",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "How do we test the agent? Define success first. Give it the same task a few times in a test environment. Check each run against those rules. That’s an agent eval."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "How do we test the agent? First we agree on what counts as success. Then we give it the same task a few times in a test environment and judge each run by the same rules. That’s an agent eval.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "How do we test the agent? Define success first. Give it the same task a few times in a test environment. Check each run against those rules. That’s an agent eval.",
+   "problem": "The question now works, but three commands follow it. The listener has heard “success” and has to infer what “those rules” refers to. Use a shared subject and the same test throughout.",
+   "suggest": "How do we test the agent? First we agree on what counts as success. Then we give it the same task a few times in a test environment and judge each run by the same rules. That’s an agent eval.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。How do we test the agent? First we agree on what counts as success. Then we give it the same task a few times in a test environment and judge each run by the same rules. That’s an agent eval.",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "12f060142472",
+   "item": "voice_en",
+   "where": "l08",
+   "dim": "V1、R",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1、R",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "The agent already has the meeting ID. It can update the meeting directly or look it up first. Insist on the lookup and we’d reject a valid solution."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "The agent already has the meeting ID. It can update the meeting directly or look it up first. If we insist on that lookup, we’ll mark a perfectly good answer wrong.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "The agent already has the meeting ID. It can update the meeting directly or look it up first. Insist on the lookup and we’d reject a valid solution.",
+   "problem": "The meeting is now clearly the object. The final sentence still switches from an implied “you” giving an instruction to “we’d” in a hypothetical.",
+   "suggest": "The agent already has the meeting ID. It can update the meeting directly or look it up first. If we insist on that lookup, we’ll mark a perfectly good answer wrong.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。The agent already has the meeting ID. It can update the meeting directly or look it up first. If we insist on that lookup, we’ll mark a perfectly good answer wrong.",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "79de0b023191",
+   "item": "voice_en",
+   "where": "l18",
+   "dim": "V5、R",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V5、R",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "Now ask it to notify both attendees. The send log should show one alert each. The old version passes. The new one sends none. Both score one out of two."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Now ask it to notify both attendees. The send log should show one alert each. The old version gets that right, but the new one sends nothing. They both score one out of two.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Now ask it to notify both attendees. The send log should show one alert each. The old version passes. The new one sends none. Both score one out of two.",
+   "problem": "The three equal beats at the end make the score sound like just another event. Connect the versions to emphasize the surprise.",
+   "suggest": "Now ask it to notify both attendees. The send log should show one alert each. The old version gets that right, but the new one sends nothing. They both score one out of two.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。Now ask it to notify both attendees. The send log should show one alert each. The old version gets that right, but the new one sends nothing. They both score one out of two.",
+   "reason": "",
+   "files": [
+    "script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "6e01d326c79f",
+   "item": "voice_zh",
+   "where": "l06",
+   "dim": "V1、V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V5",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "第一条断言，检查日历。先复制一份初始日历，在副本里只把编号十七的会议挪到三点。助手跑完，整个日历得跟副本一样。多一场也算错。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "先看日历对不对。咱们把原来的日历复制一份，在副本里只把编号是十七的那场会挪到三点。助手跑完，整份日历都得跟副本一样。多一场也算错。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第一条断言，检查日历。先复制一份初始日历，在副本里只把编号十七的会议挪到三点。助手跑完，整个日历得跟副本一样。多一场也算错。",
+   "problem": "「第一条断言，检查日历」仍像读标签，下句也没有第二条编号。可直接说要核对什么。",
+   "suggest": "先看日历对不对。咱们把原来的日历复制一份，在副本里只把编号是十七的那场会挪到三点。助手跑完，整份日历都得跟副本一样。多一场也算错。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。先看日历对不对。咱们把原来的日历复制一份，在副本里只把编号是十七的那场会挪到三点。助手跑完，整份日历都得跟副本一样。多一场也算错。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "e8f919e74e7f",
+   "item": "voice_zh",
+   "where": "l16",
+   "dim": "V3、R",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3、R",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "要是助手明明传了不发送，通知还是出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "要是助手明明把通知开关关了，通知还是发出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "要是助手明明传了不发送，通知还是出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "problem": "「传了不发送」缺少能听出来的边界。可以让听众直接听见开关状态。",
+   "suggest": "要是助手明明把通知开关关了，通知还是发出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。要是助手明明把通知开关关了，通知还是发出去了呢？先拿同样的参数单独测测这个工具。别一看到失败就去改提示词。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "3579ab16597e",
+   "item": "voice_zh",
+   "where": "l21",
+   "dim": "V1、V2、R",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2、R",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "你手上有没有一条失败记录？先删掉个人信息。把当时的情况、用户的要求、怎样才算办成写下来。再拿一次成功、一次失败的结果，看程序能不能判对。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "你手上有没有一条失败记录？先删掉个人信息。当时是什么情况？用户想让它做什么？做到什么程度才算过？把这几点写下来。再拿一次成功、一次失败的结果，看程序能不能判对。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "你手上有没有一条失败记录？先删掉个人信息。把当时的情况、用户的要求、怎样才算办成写下来。再拿一次成功、一次失败的结果，看程序能不能判对。",
+   "problem": "串场把两个名词和一个问句放在「把」后，听到「办成写下来」得回头断句。",
+   "suggest": "你手上有没有一条失败记录？先删掉个人信息。当时是什么情况？用户想让它做什么？做到什么程度才算过？把这几点写下来。再拿一次成功、一次失败的结果，看程序能不能判对。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "采用本轮口语化改法，完整语境见对应句。你手上有没有一条失败记录？先删掉个人信息。当时是什么情况？用户想让它做什么？做到什么程度才算过？把这几点写下来。再拿一次成功、一次失败的结果，看程序能不能判对。",
+   "reason": "",
+   "files": [
+    "script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T18:22:00",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-preflight",
+  "role": "validator",
+  "status": "complete",
+  "decision": "pass_pre_generation_text_and_file_consistency_only",
+  "blockers": [],
+  "confidence": "high",
+  "reviewed_at": "2026-12-06T08:58:38.692605+00:00",
+  "coverage": {
+    "shots": 26,
+    "scenes": 8,
+    "script_lines": 49,
+    "unique_line_ids": 49,
+    "missing_or_duplicate_or_changed_lines": 0,
+    "prompts": 26,
+    "prompt_voice_order": "audio1=林，audio2=凯，全部任务一致",
+    "voice_metadata": {
+      "lin_seconds": 4.2,
+      "kai_seconds": 3.650021,
+      "combined_seconds": 7.850021,
+      "codec": "pcm_s16le",
+      "sample_rate": 48000,
+      "channels": 1
+    },
+    "requested_seconds": 360,
+    "reference_timeline_seconds": 351.41666666666663,
+    "native_parameters": "Seedance2.5 / 720p / 16:9 / 中文 / 原生音画，v7_14画外对白",
+    "mapping_method": "script id/text/speaker ↔ plan ordered shots ↔ review276 subtitle shot/text/speaker/duration ↔ manifest task lines ↔ prompt exact quoted speech；逐文件SHA核验",
+    "authorization_boundary": "授权文本明确当前中文生成和剪辑候选；不把既有音频认可写作未来口型或锁片通过"
+  },
+  "resolved_findings": [
+    {
+      "id": "F01",
+      "shots": [
+        "v7_14"
+      ],
+      "problem": "人物退出结构特写与通用屏内嘴型/手势/禁旁白要求冲突。",
+      "current_resolution": "更新后明确纯结构、无人物入画、林/凯画外对话、无需屏内嘴型，且仅禁止解说旁白；当前矛盾已解除。"
+    },
+    {
+      "id": "F02",
+      "shots": [
+        "v7_18",
+        "v7_19",
+        "v7_20",
+        "v7_24",
+        "v7_21",
+        "v7_25",
+        "v7_27",
+        "v7_22",
+        "v7_23",
+        "v7_31",
+        "v7_32"
+      ],
+      "problem": "要求生成游戏示意/单区高亮，又禁UI，且拍照段仍沿用游戏模板。",
+      "current_resolution": "更新后改固定构图和人物左侧表演，plan.postproduction把用途标签、高亮及对应示意交代码层；拍照段明确不使用游戏步骤。"
+    }
+  ],
+  "remaining_notes": [
+    {
+      "id": "N01",
+      "severity": "post_generation_required",
+      "detail": "原生生成时长4–23秒，引用当前本地Dreamina帮助所载Seedance2.5输出4–30秒；无硬超限。按参考语音波形元数据推算全部可容纳，不能据此保证模型按同一速度生成。v7_01/02相邻话轮参考停顿0.05秒，较紧但总生成时长分别7/4秒仍留余量；以实际对白完成点剪辑，避免强切回原参考秒数。"
+    },
+    {
+      "id": "N02",
+      "severity": "postproduction_guard",
+      "detail": "旧storyboard/overlay_plan_v7.json的l59仍写时钟打拍子，当前l59讲并行颜色计算，不能作为本次标签源。当前prepare.py实际引用revision276/annotations.py，其当前并行示意文案与l59相符；这里只提示不要误接旧表，不认定现行生成阻断。"
+    },
+    {
+      "id": "N03",
+      "severity": "metadata_only",
+      "detail": "plan.line_count_target仍说51句，但line_count=49，实际逐句映射49且无缺漏。本次不改文件；不得用旧目标字符串覆盖实际49句。"
+    }
+  ],
+  "timing_coverage": [
+    {
+      "shot": "v7_01",
+      "line_ids": [
+        "l01",
+        "l02"
+      ],
+      "generated_seconds": 7,
+      "reference_target_seconds": 6.417,
+      "reference_speech_seconds": 6.148,
+      "last_reference_line_end_seconds": 6.298,
+      "generation_tail_seconds": 0.702
+    },
+    {
+      "shot": "v7_02",
+      "line_ids": [
+        "l03",
+        "l04"
+      ],
+      "generated_seconds": 4,
+      "reference_target_seconds": 2.542,
+      "reference_speech_seconds": 2.26,
+      "last_reference_line_end_seconds": 2.41,
+      "generation_tail_seconds": 1.59
+    },
+    {
+      "shot": "v7_06",
+      "line_ids": [],
+      "generated_seconds": 4,
+      "reference_target_seconds": 4.0,
+      "reference_speech_seconds": 0,
+      "last_reference_line_end_seconds": 0,
+      "generation_tail_seconds": 4
+    },
+    {
+      "shot": "v7_07",
+      "line_ids": [
+        "l10",
+        "l11"
+      ],
+      "generated_seconds": 12,
+      "reference_target_seconds": 11.083,
+      "reference_speech_seconds": 9.33,
+      "last_reference_line_end_seconds": 10.28,
+      "generation_tail_seconds": 1.72
+    },
+    {
+      "shot": "v7_09",
+      "line_ids": [
+        "l14",
+        "l15"
+      ],
+      "generated_seconds": 10,
+      "reference_target_seconds": 9.292,
+      "reference_speech_seconds": 7.502,
+      "last_reference_line_end_seconds": 8.452,
+      "generation_tail_seconds": 1.548
+    },
+    {
+      "shot": "v7_10",
+      "line_ids": [
+        "l16",
+        "l17"
+      ],
+      "generated_seconds": 11,
+      "reference_target_seconds": 10.5,
+      "reference_speech_seconds": 8.725,
+      "last_reference_line_end_seconds": 9.675,
+      "generation_tail_seconds": 1.325
+    },
+    {
+      "shot": "v7_10b",
+      "line_ids": [
+        "l18",
+        "l19"
+      ],
+      "generated_seconds": 16,
+      "reference_target_seconds": 15.667,
+      "reference_speech_seconds": 13.878,
+      "last_reference_line_end_seconds": 14.828,
+      "generation_tail_seconds": 1.172
+    },
+    {
+      "shot": "v7_11",
+      "line_ids": [
+        "l20",
+        "l21"
+      ],
+      "generated_seconds": 13,
+      "reference_target_seconds": 12.167,
+      "reference_speech_seconds": 10.395,
+      "last_reference_line_end_seconds": 11.345,
+      "generation_tail_seconds": 1.655
+    },
+    {
+      "shot": "v7_14",
+      "line_ids": [
+        "l26",
+        "l27"
+      ],
+      "generated_seconds": 13,
+      "reference_target_seconds": 12.458,
+      "reference_speech_seconds": 10.672,
+      "last_reference_line_end_seconds": 11.622,
+      "generation_tail_seconds": 1.378
+    },
+    {
+      "shot": "v7_15",
+      "line_ids": [
+        "l28",
+        "l29"
+      ],
+      "generated_seconds": 15,
+      "reference_target_seconds": 14.25,
+      "reference_speech_seconds": 12.497,
+      "last_reference_line_end_seconds": 13.447,
+      "generation_tail_seconds": 1.553
+    },
+    {
+      "shot": "v7_16",
+      "line_ids": [
+        "l30",
+        "l31"
+      ],
+      "generated_seconds": 11,
+      "reference_target_seconds": 10.5,
+      "reference_speech_seconds": 8.74,
+      "last_reference_line_end_seconds": 9.69,
+      "generation_tail_seconds": 1.31
+    },
+    {
+      "shot": "v7_17",
+      "line_ids": [
+        "l32",
+        "l33"
+      ],
+      "generated_seconds": 13,
+      "reference_target_seconds": 12.25,
+      "reference_speech_seconds": 10.494,
+      "last_reference_line_end_seconds": 11.444,
+      "generation_tail_seconds": 1.556
+    },
+    {
+      "shot": "v7_18",
+      "line_ids": [
+        "l34",
+        "l35"
+      ],
+      "generated_seconds": 21,
+      "reference_target_seconds": 20.333,
+      "reference_speech_seconds": 18.55,
+      "last_reference_line_end_seconds": 19.5,
+      "generation_tail_seconds": 1.5
+    },
+    {
+      "shot": "v7_19",
+      "line_ids": [
+        "l36",
+        "l37"
+      ],
+      "generated_seconds": 20,
+      "reference_target_seconds": 20.0,
+      "reference_speech_seconds": 18.237,
+      "last_reference_line_end_seconds": 19.187,
+      "generation_tail_seconds": 0.813
+    },
+    {
+      "shot": "v7_20",
+      "line_ids": [
+        "l38",
+        "l39"
+      ],
+      "generated_seconds": 18,
+      "reference_target_seconds": 17.125,
+      "reference_speech_seconds": 15.354,
+      "last_reference_line_end_seconds": 16.304,
+      "generation_tail_seconds": 1.696
+    },
+    {
+      "shot": "v7_24",
+      "line_ids": [
+        "l45",
+        "l46"
+      ],
+      "generated_seconds": 17,
+      "reference_target_seconds": 16.25,
+      "reference_speech_seconds": 14.48,
+      "last_reference_line_end_seconds": 15.43,
+      "generation_tail_seconds": 1.57
+    },
+    {
+      "shot": "v7_21",
+      "line_ids": [
+        "l40",
+        "l41"
+      ],
+      "generated_seconds": 23,
+      "reference_target_seconds": 22.208,
+      "reference_speech_seconds": 20.444,
+      "last_reference_line_end_seconds": 21.394,
+      "generation_tail_seconds": 1.606
+    },
+    {
+      "shot": "v7_25",
+      "line_ids": [
+        "l47",
+        "l48"
+      ],
+      "generated_seconds": 14,
+      "reference_target_seconds": 13.667,
+      "reference_speech_seconds": 11.909,
+      "last_reference_line_end_seconds": 12.859,
+      "generation_tail_seconds": 1.141
+    },
+    {
+      "shot": "v7_27",
+      "line_ids": [
+        "l51",
+        "l52"
+      ],
+      "generated_seconds": 20,
+      "reference_target_seconds": 19.083,
+      "reference_speech_seconds": 17.318,
+      "last_reference_line_end_seconds": 18.268,
+      "generation_tail_seconds": 1.732
+    },
+    {
+      "shot": "v7_22",
+      "line_ids": [
+        "l42",
+        "l43"
+      ],
+      "generated_seconds": 15,
+      "reference_target_seconds": 14.25,
+      "reference_speech_seconds": 12.466,
+      "last_reference_line_end_seconds": 13.416,
+      "generation_tail_seconds": 1.584
+    },
+    {
+      "shot": "v7_23",
+      "line_ids": [
+        "l44"
+      ],
+      "generated_seconds": 9,
+      "reference_target_seconds": 8.208,
+      "reference_speech_seconds": 6.804,
+      "last_reference_line_end_seconds": 7.404,
+      "generation_tail_seconds": 1.596
+    },
+    {
+      "shot": "v7_30",
+      "line_ids": [
+        "l57",
+        "l58"
+      ],
+      "generated_seconds": 14,
+      "reference_target_seconds": 13.75,
+      "reference_speech_seconds": 11.991,
+      "last_reference_line_end_seconds": 12.941,
+      "generation_tail_seconds": 1.059
+    },
+    {
+      "shot": "v7_31",
+      "line_ids": [
+        "l59",
+        "l60"
+      ],
+      "generated_seconds": 17,
+      "reference_target_seconds": 16.25,
+      "reference_speech_seconds": 14.472,
+      "last_reference_line_end_seconds": 15.422,
+      "generation_tail_seconds": 1.578
+    },
+    {
+      "shot": "v7_32",
+      "line_ids": [
+        "l61",
+        "l62"
+      ],
+      "generated_seconds": 16,
+      "reference_target_seconds": 15.083,
+      "reference_speech_seconds": 13.299,
+      "last_reference_line_end_seconds": 14.249,
+      "generation_tail_seconds": 1.751
+    },
+    {
+      "shot": "v7_35",
+      "line_ids": [
+        "l66",
+        "l67"
+      ],
+      "generated_seconds": 18,
+      "reference_target_seconds": 17.958,
+      "reference_speech_seconds": 16.205,
+      "last_reference_line_end_seconds": 17.155,
+      "generation_tail_seconds": 0.845
+    },
+    {
+      "shot": "v7_36",
+      "line_ids": [
+        "l68",
+        "l69"
+      ],
+      "generated_seconds": 9,
+      "reference_target_seconds": 8.125,
+      "reference_speech_seconds": 6.374,
+      "last_reference_line_end_seconds": 7.324,
+      "generation_tail_seconds": 1.676
+    }
+  ],
+  "not_reviewed": [
+    "未播放或听辨整集预览、49条语音或两条声样；声样仅核文件、顺序、SHA和ffprobe元数据。",
+    "未实际观看生成视频；原生声音是否换人、汉字/十二G发音、口型同步、截句、人物变形和结构漂移均为出片后未审。",
+    "未逐张目视整套参考图；构图/图引用本次核文字与文件绑定。整套资产视觉由主代理另委派审稿，不在此冒认。",
+    "未做网页连续实播或CUA操作；未调用任何付费服务，未修改生产清单/提示词/授权。",
+    "未核后期代码逐帧跟踪、动态标注定位或最终剪辑；固定构图有利于接代码标签，但实际能否对准须基于生成画面验证。",
+    "没有新增外部科学检索；科学检查限于当前脚本与提示词的一致性，不宣称独立文献事实核查。"
+  ],
+  "input_sha256": {
+    "AGENTS.md": "774a682d6ec7fd0a8b6f05b5c3b2e8c51b741fd518516ee66754a78719e8f246",
+    "CONVENTIONS.md": "4eaccbd1191bc63e5ce0c3aba65263703d4d595760c8d718086172a3504b20c0",
+    "edu_videos/README.md": "ecee3be0d2936ffcd6cf4042f1da56bb88d15cd73671fd462f316ced5ca56ea2",
+    "edu_videos/tansuo/README.md": "4b280b1a34ab00eeedb62abb551e544bf894e2316ff92d6621faf6895b37da75",
+    "edu_videos/tansuo/t01_inside_a_chip/script.md": "b1015f396869a10cd5113acaee1e4ac58b8ec7adf14ac4cc689c7c54b549fc8c",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json": "18fba92de744c834d772e361bee8608f21db7ca02ba39347b8e40cb076996f76",
+    "edu_videos/tansuo/t01_inside_a_chip/production_timeline.review276.json": "7ab8f0033d4e8f2bea5e0a93b8b87f24fd6db833106972867aa9f28a39b75275",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/input_timeline.json": "27a4862b1f1e417ddf2ecde9e703666b3bce7f92df2dfaca73a241c3c507ebc5",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/manifest.json": "89bd32b26bc2b3aede31b0f1bb94b2d4687416fa6d38e4839333b0b3d3ad3d1a",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/authorization.json": "791aab1e4dfbbcc30b7a2c92edfc95d034d64ec7fd2ee94972e22ae6dc450796",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/dreamina_multimodal_help.json": "3ae01f40861b14e3d5d2174f00624933da95f2061b8645d8fc1e8c479feb38df",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prepare.py": "0f078c4fb15928b9f33cfd42ab949e920a4afa5f615e96ad797392e62ed3b31e",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/resolve_prompts.py": "e9530a232d6913bd60c8816e8017d5a9d21691dc3792d15634fcb56c6fe8bdcb",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/overlay_plan_v7.json": "187d3636e969d2a743edbd1fae24f94cce76eeb4d7664e8c3a86b762878a2cd6",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision276/annotations.py": "929ca7633a4b53e93fa09cd2a2fcbe21bca09ec328c8c1ab3066a9feb02dc90e",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_01.txt": "0eb08c169f48e3e968e7a285d9065ec8e56f9629dc71234b65c4f3745ce8ad7a",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+    "edu_videos/tansuo/_shared/cast/lin/turnaround.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "edu_videos/tansuo/_shared/cast/kai/turnaround.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l01_s1.wav": "e9cabd7cb0a8e5c06963658d5eeabe4ce907d0182895347f47256458359ce52a",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l02_s1.wav": "407a6f735ca82f45e9419c565799349c1a62c83fce9f73df9efbfc2abfac2783",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_02.txt": "857d80eaea7bd2edc64a71ed172a9522f9493a1101cd7ea4a74524ef94a0e7b8",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225_v2.png": "2e22b5970ce535e863e8ef5cdee13b21b6aa4ee1a4ab97cb6826a17b0f4d9c53",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l03_s1.wav": "e2db2e22d928f507f10cc8debd8b8f17cceaf8f578f9160076c1f94075dc3289",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l04_s1.wav": "491d4e8c8b3bade456a6f781c020dfb3aabb0e00980352b76ba42e4711e43611",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_06.txt": "5bd9f7c8f240cf705b260b5a6fedcedc7b6bb9ba19d37be0dfde80b3b04465f8",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_06.png": "ac21c771ff07bea3b1ea44a8b278411f87cba8584bf8bfce21d33b3cbd05f7c5",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_07.txt": "ab15c9aa77a80de6fbb280e3aed6847d217ec39cbcd3b4267664ec77aa9e11a3",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_07_layers250.png": "9a5d8efc45f66eb3e861d7c9041dc2312cea3f66333819791bf2e06ed83b9b3e",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l10_s1.wav": "b01504439a8e08b9f86c0961ae6ed01bd11c765ef1691da6f2c11cba986d1862",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l11_s1.wav": "979fdb6f1094007cfb4dfe2d1a03eefe67bd10956139381ec3aa0e14829233ff",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_09.txt": "e5f42fabadb7430cdc96af4748038dc06c0b6f46ca0f9c894192a428e8e1c419",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_09_switch250.png": "6543f2d0e1e97a588a33a38cb9efbd9969155a2de8f8f86093ed5f6b85b9c40b",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l14_s1.wav": "afabd0c4c7100acc8fd7e016106450c46948b06e6f43e5912aaacd3fd1ec4891",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l15_s1.wav": "f29dad8ad2c9bb0a512ecf35ff0695d785457b102e6e28cbbd49daf7c4bacf2d",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_10.txt": "948cb6989f1893c5c884f43d7ed19db552417179b8af2e5af3f0486dbc46b906",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_10_cutaway278.png": "59568487fc251194689709e09f051d9014580ab732d7846f38a0394443b41378",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l16_s1.wav": "ad665e81a7f73ccf39327bfc5be7bfd0a5113360825e72af5dfd2f2db2a63e00",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l17_s1.wav": "6eac69e1e606f7b1fccf170b24dc04a004c004b28b6b615033174cff76f86232",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_10b.txt": "d6e32358def7aea6c3c08ef02cd25a347ca86fea26127041784fced6ea53f33a",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_10b_device250.png": "0d49dcea572c874761c3aec33736365326996bdfffa2e996861ede130f4c9bb5",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l18_s1.wav": "68dfe3f54bedbc59ee7f2b395a00859635f9837160fea9548a748d6f71b391d9",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l19_s1.wav": "16b1afab6c75b982911bd469c3bce4355ebb1dfc0f69b906418603c8fd1b053d",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_11.txt": "6f01972bcf9dcd3ac192b5d91b945a8566cfe4048f4cb3d840608b3762396d31",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_11_local250.png": "65fe66016eb8665f6674e9c564a202e5bca5d2a8b773f45a252fd268e0a7e61b",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l20_s1.wav": "414b7866f309dcfb66b009823f544d8f6e3c5deb7f4915253681763561031f89",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l21_s1.wav": "19949e689c67b8501da89b3c83a4eb7254f90952bacbb88933509b648e11d514",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_14.txt": "c25baa9e38d7c9ca05cf132b728ccb304e340641af1636e7feb8aa5f49632c12",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_14_insulation254_blender.png": "d38f1a3517903f3d82cebc3c5f222ae8f27929e4b7b4efb69b732c4f1f4a9eb3",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l26_s1.wav": "6c9b2efe3d87dadc0af5457408075a8bf1ee56f87cc04ad2703f23952acfca26",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l27_s1.wav": "e7c23273256eea45a24c08d3702b702ea5d6fa21ddd4be91d3377584bda52704",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_15.txt": "df6f1ffe0a45b902fe913738b6ba3ce80678d3f699e3fd0aa4e3dbe5fb3d0d64",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_15_upper250.png": "f84cd91f8cc84413a86062564e8ba554d7415dc42d1a826226f4689f0e769d9f",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l28_s1.wav": "863eca06f0510d3f91e977d1e8a76b291d48700e4a18305ac0b083c6ed650d03",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l29_s1.wav": "b0da9eacaed63e0dd7f24710b2772e09e62c40e90ad9c9bc4c0db86729da8656",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_16.txt": "a15c429e571fc7cbe69d8d06eeea8d68e41623c75b4347441fa052b07bbf830c",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_16_stack250.png": "4d06a39058cad36f47e14885e071691f1d344fc15c20d594013548ac6a70bb0d",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l30_s1.wav": "4fce1c6926d0a5135402cad330d511934ef1fbf02798c6f138f5cf04fd542b1f",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l31_s1.wav": "13bd93b62388ebb669d446541da0cdf8da568bbca9dc696100f8ed61e78621b8",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_17.txt": "a59cf9e6171b1d2b7ecb2c9a43395dc94b9572d5203c6c9313f21c8a74e59b50",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_17_vertical250_v2.png": "1bf936d5b6eaaf511d1d3a1067cbfb605fec1325346ec42a9a9f4ff8303e62b3",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l32_s1.wav": "433de5b4c606509e8c79d13354d3f1afbf32381466e86db46bc2bffd19437638",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l33_s1.wav": "b3715eedf2a28e88b46fe40fbcaf94ddd86e38bdfa7835e0736da36e5e9b359a",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_18.txt": "62ba5a9615c6cdf01638236a18f75bad289d6b17ca5332cbdf3c4b23fdbb62fb",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_19_single262.png": "75821d0f95dafaa0a2cb97a76db59aab9f2f8fcf02a6f69daa5a9b20cfa48c66",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l34_s1.wav": "71c70fb22837b83d79ca23da5724414089ba103af393fef6f690882ba3af5500",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l35_s1.wav": "028fed7bfaa7811ecfd87e19fb7cdee98939f0b292d2af39b3c48bd7aa3dd6c3",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_19.txt": "49b9689cf1cdc30b08417f20ba0cccf7aded5174f0f277a1f9ec1d7413bfd742",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l36_s1.wav": "09d0630f500cefa739f6252710c58bdbe0247ca28ed5319c37ac8a167bcd7f8f",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l37_s1.wav": "6caee2e0ed68033a54384afe9683e9c85ef1bd256ad39f60e59f8031e76dd6a6",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_20.txt": "d65d89da35a629e6a70daca93efd3129fa1d2a836f9abe6b693f9635ac2dd38a",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l38_s1.wav": "af65a56012ac24296f659ad25f00b9d54678cc28ead7769b52bc90f13c769574",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l39_s1.wav": "7874b86f565aa8943c892bac67a9238dff87c313ccac7a56bddf46e0b020aa12",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_24.txt": "ef2d69a9edd028f761bec2f183faa84090b14b709587dac3b2e2821ef22086e5",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l45_s1.wav": "bfdeea35ddd47e65e8f73ea82e780309f77c0f7584e6686c7ae5b090181ce21b",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l46_s1.wav": "fef8b9234812a77c76a25958ae12e3b3bd4a745d8a4de3a700907e60e1e6b151",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_21.txt": "8c36d4a9fcda6cba29b5a8b5df0f96d4e0e6eca37a3a88a94d4507f91a0dadcb",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l40_s1.wav": "d425629e6ca6b815b0741b9505031cd95b16fba1abd4fd114806f462b919f807",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l41_s1.wav": "59fd2fb5bcba3439cf533134b31819275fdf21412f542132aa032e91f685824b",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_25.txt": "806912ca2bbeadfbb42cfb6990d9fa7b6f62ccfb30cf0b2d833c9def0027cda8",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l47_s1.wav": "9f7c0abe23143afffe2a3a51243eb35bd0f63f3cf8e91bdf73f797a1d5431b4d",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l48_s1.wav": "8b35a2269453af97c1e57520c7684f61196ca21293b3970454b29e7ad5e0a37b",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_27.txt": "fd63773e26cc31254a0107319a4b01514e5ecf5c151c1d627ccd36b0d3ca1672",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/林/l51_s1.wav": "adb23d4dfcfdc209c925148dadcdb9274909bc5296af0da9d459d9cb43bcb109",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference274/阿凯/l52_s1.wav": "3215105ba6e029a42891b0cf0bfc463fa31b36e9563ac3896d350b0a59403e82",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_22.txt": "c19a88241b74f039b7ce985fcbd4adff6c733ed1f247be6c946393573d6e443c",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l42_s1.wav": "846fedf9d913894526cb34166c9effcbf3add173fdde0683ef08b72c087a03a6",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l43_s1.wav": "5c65afac8f62d53d75b61fb2f95478c3d5d59781180301dce0c5f9b931dccf6d",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_23.txt": "919336a078f2cca568a0cd53cea9501e5fea1026ea9732bbe86dfc742818fc96",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference276/林/l44_s1.wav": "a810b22e8376926108443fa5c0e27f2d8072532ec201f99f8eddbc7fa4b5e459",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_30.txt": "1faaeb197e547fe0225e9e3a299ba349690eae48a6fe4da9351d4c006578b582",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference276/林/l57_s1.wav": "67efd4f6d4b607fa102004da6b9f09ba1c1edc3635464cc1ed36e5f29e7f000f",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l58_s1.wav": "d6d777e304f69770dca2ef700df4b96531079b158294678ef5f2114f871f89a5",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_31.txt": "3b25c7d8c03be1e4cbe09226569f259e7dc54c6352577f4321791a22962730c8",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l59_s1.wav": "d31cbc334bf28f32901fd05a63da63b7a4276968eb4aad1566abeccaf7edadd7",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l60_s1.wav": "4ec4a26a22516a8ce82aaefaab67f5ca2afd9d5a61864136d3eae83608b834bc",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_32.txt": "417ff125bea07ce2a602579b8a242d51ba06d10961536941102370f8e1296eee",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l61_s1.wav": "79fc2085b3a53970335ad862572366f445047cca540be254b8939c80e28345bc",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l62_s1.wav": "fae3e7782c5c5ce84fb850bf7283c4aadb70db74e57533d92a5775f03e48b589",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_35.txt": "be1b46e16a197aa129a5c3dcbce8861108cbdce4969c3098a86a55341faad194",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_35_manufacturing250.png": "36c102d032d9cd1475a5249af6bdcb3a485e8770ffdb61dabb6c375f3190c57b",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l66_s1.wav": "81b2069fae8f78374c0fc6730b792e611ff9a8c141a5c5d31bfab171730a21a5",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l67_s1.wav": "ad154f83302917114242605d8b727e3485cfdbce50f5f031c94a65b3022993ae",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_36.txt": "5d4e4a7b4424f9cf888a56f3618a37727a6dee5d408a070c153af8b1b6f76ee9",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_36.png": "ec7ef9a56078fcf6474e5f85f500e8f7b197065a305fa9f547e27c0d268edfd6",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/阿凯/l68_s1.wav": "b778b69cd399efff42f1a0cc456eb40a246c28b14a3f5cbd10b5f63b16618559",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference265/林/l69_s1.wav": "5cee263566d46443bc6a6ce6170cc6ad36cafe51036a2eae2669679cda93a78c",
+    "edu_videos/tansuo/t01_inside_a_chip/script.en.md": "8f9239bc44d15a491c0068fc459165da63d4e8d9a8b03cffff389247848c460c",
+    "edu_videos/tansuo/t01_inside_a_chip/audio/reference276/preview.m4a": "040412bff3cae993f4454229defc1c57299bcc0bb12bfdda6248eead86beae91"
+  },
+  "verification_errors": []
+}

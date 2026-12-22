@@ -1,0 +1,521 @@
+让最快高铁列车跑得快、停得住（创新故事）
+function nTabs (tabObj, obj) {
+			var tabList = document.getElementById(tabObj).getElementsByTagName("li");
+			for (i = 0; i < tabList.length; i++) {
+				if (tabList[i].id == obj.id) {
+					document.getElementById(tabObj + "_Title" + i).className = "active";
+					document.getElementById(tabObj + "_Content" + i).style.display = "block";
+				} else {
+					document.getElementById(tabObj + "_Title" + i).className = "normal";
+					document.getElementById(tabObj + "_Content" + i).style.display = "none";
+				}
+			}
+		}
+		function CopyAll () {
+
+			var obj = document.getElementById("articleContent");
+
+			if (obj != null) {
+
+				var content = obj.innerText;
+
+				window.clipboardData.setData("Text", content);
+
+				alert("复制成功");
+
+			}
+
+		}
+
+		function zoomIn () {
+			newZoom = parseInt(ozoom.style.zoom) + 10 + '%'
+			ozoom.style.zoom = newZoom;
+		}
+		function zoomOut () {
+			newZoom = parseInt(ozoom.style.zoom) - 10 + '%'
+			ozoom.style.zoom = newZoom;
+		}
+var focus_width = 260;
+		var focus_height = 180;
+		var text_height = 20;
+		var swf_height = focus_height + text_height;
+		var pics = "";
+		var links = "";
+		var texts = "";
+		var resCount = 0;
+		function showArtPics () {
+			if (resCount > 0) {
+				pics = pics.substring(0, pics.length - 1);
+				links = links.substring(0, links.length - 1);
+				texts = texts.substring(0, texts.length - 1);
+				var content = "";
+				content += '<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0" width="' + focus_width + '" height="' + swf_height + '">';
+				content += '<param name="allowScriptAccess" value="sameDomain"><param name="movie" value="../../../tplimg/picflash.swf"><param name="quality" value="high"><param name="bgcolor" value="#ffffff">';
+				content += '<param name="menu" value="false"/><param name="wmode" value="opaque"/>';
+				content += '<param name="FlashVars" value="pics=' + pics + '&links=' + links + '&texts=' + texts + '&borderwidth=' + focus_width + '&borderheight=' + focus_height + '&textheight=' + text_height + '">';
+				content += '<embed src="../../../tplimg/picflash.swf" wmode="opaque" FlashVars="pics=' + pics + '&links=' + links + '&texts=' + texts + '&borderwidth=' + focus_width + '&borderheight=' + focus_height + '&textheight=' + text_height + '" menu="false" bgcolor="#ffffff" quality="high" width="' + focus_width + '" height="' + focus_height + '" allowScriptAccess="sameDomain" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" />';
+				content += '<\/object>';
+				document.getElementById("showArtPicsDiv").innerHTML = content;
+			}
+		}
+body,
+		div {
+			font-family: '宋体';
+		}
+
+		.main .article-box .article h1,
+		.main .article-box .article h2,
+		.main .article-box .article h3 {
+			font-family: Microsoft YaHei, SimSun, sans-serif, '宋体';
+		}
+
+		.main .right-main .title {
+			font-weight: bold;
+		}
+
+		.pci_c {
+			margin: 10px auto;
+			width: 410px
+		}
+
+		table {
+			border-spacing: 0;
+		}
+
+		table td {
+			text-align: center;
+			border-spacing: 0;
+		}
+
+		.pci_c td img {
+			width: auto;
+		}
+
+		.top img {
+			padding-top: 15px;
+			margin-left: 0px;
+		}
+
+		.nav {
+			margin-right: 0;
+		}
+
+		.pci_c td {
+			width: 100%;
+		}
+
+		.pci_c td p {
+			text-align: left;
+			font-size: 14px;
+			width: auto;
+			padding-top: 15px;
+			line-height: 160%;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide {
+			text-align: center;
+			background: #d00;
+			color: #fff;
+			width: 19.5%;
+			float: left;
+			margin-bottom: 1px;
+			margin-right: 1px;
+			text-indent: 0;
+			height: 34px;
+			line-height: 34px;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide a {
+			color: #fff;
+		}
+
+		.curr-news span {
+			display: inline-block;
+			color: #fff;
+			background: #d00;
+			padding: 5px 15px;
+			font-size: 16px;
+			height: 25px;
+			line-height: 25px;
+		}
+
+		.main .right-main .date-box span {
+			cursor: pointer;
+		}
+
+		.ribao,
+		.zhoubao,
+		.zazhi {
+			background: none;
+			padding: 10px 15px;
+			width: 140px;
+			z-index: 3;
+			position: absolute;
+			top: 60px;
+			left: -30px;
+			display: none;
+		}
+
+		.ribao li,
+		.zhoubao li,
+		.zazhi li {
+			border: 1px solid #e2e2e2;
+			color: #333;
+			padding: 3px 10px;
+			border-top: none;
+			width: 150px;
+			background: #fff;
+		}
+
+		.ribao li:nth-child(1),
+		.zhoubao li:nth-child(1),
+		.zazhi li:nth-child(1) {
+			border-top: 1px solid #e2e2e2;
+		}
+
+		.nav li {
+			cursor: pointer;
+		}
+
+		.ribao li a,
+		.zhoubao li a,
+		.zazhi li a {
+			color: #333;
+		}
+
+		.main .news .news-list li span {
+			font-size: 20px;
+			margin-right: 5px;
+		}
+
+		.main .article-box .art-btn span {
+			padding: 0 15px;
+		}
+
+		.main .article-box .art-btn strong {
+			font-weight: normal;
+			float: right;
+			margin-right: 15px;
+		}
+
+		.main .article-box .art-btn strong span {
+			padding: 0px;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide {
+			font-size: 12px;
+			width: 24.5%;
+		}
+		#ozoom > p{
+    line-height: 170%;
+    padding: 5px 0;
+}
+
+		/* .main .swiper-box .swiper-container .swiper-slide:nth-child(4){
+        line-height:129%;padding:8px 1% 0 1%;height:36px;width:22.5%
+    } */
+		@media (min-device-width: 320px) and (max-width: 689px),
+		(max-device-width: 480px) {
+			body {
+				overflow: auto;
+			}
+		}
+日报
+人民日报
+人民日报海外版
+环球时报
+证券时报
+周报
+国际金融报
+中国能源报
+健康时报
+讽刺与幽默
+中国城市报
+杂志
+新闻战线
+人民论坛
+人民周刊
+中国经济周刊
+民生周刊
+国家人文历史
+中国报业
+第06版：要闻
+本版新闻
+·
+智能技术赋能古老灌区（我在重大工程一线）
+·
+让最快高铁列车跑得快、停得住（创新故事）
+·
+朱镕基同志生平
+·
+澳门迈向高质量发展新阶段
+·
+民族地区家庭学用国家通用语言文字展示活动举办
+·
+江苏出台举措助力科技成果转化
+·
+本版责编：康  岩  宋  宇  张智琪
+人民日报
+2026年08月19日
+							Wed
+for (i = 2006; i < 2051; i++)
+																						document.write('<option>' + i + '</option>')
+for (i = 1; i < 13; i++) document.write('<option>' + i + '</option>')
+日
+一
+二
+三
+四
+五
+六
+var gNum;
+															for(i=0;i<6;i++)
+															{
+																document.write('<tr align=center>');
+																for(j=0;j<7;j++)
+																{
+																	gNum = i*7+j;
+																	document.write('<td  bgcolor="#FFFFFF" class="default" align=center id="GD' + gNum +'" style="cursor: default;" width="14%"><a href="" id="CD' + gNum + '"><span class="date" style="font-family:Verdana, Arial;font-size:11px;"><font _onMouseOver="mOvr(' + gNum +')" onMouseOut="mOut()" id="SD' + gNum +'"');
+																	document.write('></font></span></a><br><font id="LD' + gNum + '" size=2 class=pt9 style=display:none></font></td>');
+																}
+																document.write('</tr>');
+															}
+关闭
+01版：要闻
+02版：要闻
+03版：要闻
+04版：要闻
+05版：评论
+06版：要闻
+07版：要闻
+08版：经济
+09版：理论
+10版：文件
+11版：文化
+12版：广告
+13版：社会
+14版：生态
+15版：国际
+16版：广告
+17版：国际
+18版：产经
+19版：消费
+20版：副刊
+返回目录
+放大
+缩小
+全文复制
+上一篇
+下一篇
+CR450动车组是国铁集团组织研制的最新一代高速动车组列车，试验速度时速450公里，运营速度时速400公里。对动车组制动系统而言，这是一次巨大的挑战，也是一次全新的探索。
+攻克动车组的制动技术尤为关键。CR450动车组研发伊始，国铁集团从国家战略、市场需求等出发，制定了四大顶层技术指标，其中之一就是制动指标，即动车组从时速400公里降至0公里，在干燥平直轨道上的紧急制动距离不得超过6500米。
+这一要求，与CR400动车组从时速350公里降至时速0公里的紧急制动距离一样。速度更快，紧急制动距离不变，对制动系统提出了极高要求。就拿制动能量来说，速度提升15%，制动能量会多出32%，如果处理不当，会使制动盘的温度快速升高，从而大幅降低其材料力学性能，带来安全隐患。
+这给制动系统创新团队带来了巨大挑战。曾有国外企业表示，这一技术指标是不可能实现的。
+但我们没有气馁，朝着6500米紧急制动距离的目标努力，我们选择从两方面入手。
+一方面，从制动控制方面想办法。首先，为CR450动车组设计一条以系统最优为目标的制动减速度曲线。其次，设计一套安全可靠的控制系统来实现这条曲线。
+相较于橡胶轮胎与沥青地面，动车组轮对与钢轨间的摩擦力要小，若一次刹车力度过大，会出现滑行现象。这就好比在冰面上开车，采取重刹方式，会出现溜车，只有通过点刹减少滑行，才能更好地把车停下来。
+创新团队前后花了两年时间，才算出这条最佳制动减速度曲线，既能避免过多使用轮轨之间的摩擦力，又确保制动距离满足要求，还能让制动系统的各关键部件均处在理想工况。
+此后，创新团队又用了3年多时间，经过多次迭代和大量试验，研制出一套高可靠性的制动控制系统，把这条纸面上的曲线变成紧急制动时充入制动缸压缩空气的控制压力。
+另一方面，从制动盘设计方面想办法。创新团队通过研发新的合金配方、优化热处理工艺等方式，不断提高制动盘的性能，使其能经受住短时间内升温700摄氏度的考验，能高效率吸收并消散制动时产生的能量。
+满打满算，整个CR450动车组制动系统的研发经历了6年。我们尝试了两条技术路径，共推出6个大版本迭代方案。其中，光制动盘就研发了3代，每一代都在1∶1试验台上完成了至少1000次疲劳试验，最终上车的产品完成了超2000次疲劳试验。关键的气动部件完成了百万次的疲劳试验，还开展了零下40摄氏度和零上70摄氏度的环境适应性试验。
+CR450动车组样车下线后，在国铁集团的组织下，我们的制动系统又在整车上完成了不同环境、不同工况、不同速度等级的试验。其中，我们完成了数十次时速400公里紧急制动试验，试验制动距离误差不超过2%，且制动过程平稳。
+经过整车的实际运行测试，我可以非常自豪地告诉大家，我们真正做到了让全球最快高铁列车跑得快、停得住。
+眼下，CR450动车组样车正在进行60万公里的运行考核。这相当于动车组的试用期，我们将利用这一年时间对制动系统的可靠性、稳定性、安全性、可维护性进行考察，确保动车组的安全性。
+非常期待CR450动车组与大家见面，希望新一代高速动车组列车能为大家带来更便捷、更安全、更舒适的体验。
+（作者为中国铁道科学研究院机车车辆研究所副研究员、制动开发部副主任，本报记者李心萍采访整理）
+延伸阅读
+CR450动车组有何特点
+CR450动车组试验速度时速450公里，运营速度时速400公里，未来投入商业运营后可进一步压缩时空距离，让旅客出行更加便捷高效。
+从主要指标看，CR450动车组处于国际领先地位。看安全性，动车组制动距离更短，运行稳定性更优；看能耗，动车组整车运行阻力降低22%，减重10%；看舒适性，车内噪声降低2分贝，客室服务空间增加4%，可为旅客提供多样化、便利化、个性化服务，乘坐体验更好。
+CR450动车组样车在北京发布后，完成不同速度级别、不同运用场景中的多项型式试验。今年上半年，动车组样车在渝厦高铁渝黔段完成运用考核，目前继续在雄商高铁完成剩余考核里程。完成60万公里运行考核后，CR450动车组才能正式投入商业运营。
+（本报记者李心萍整理）
+让最快高铁列车跑得快、停得住（创新故事）
+蔡  田
+《人民日报》（
+2026年08月19日
+第 06 版）
+.attachment {
+								margin-top: 20px;
+								text-align: center;
+							}
+							.attachment img{
+								margin:0 auto;
+							}
+							.attachment .att-content{
+								text-align:justify;
+								line-height: 140%;
+								width:90%;
+								font-size: 14px;
+								width:400px;
+								margin:10px auto 15px auto;
+							}
+CR450动车组是国铁集团组织研制的最新一代高速动车组列车，试验速度时速450公里，运营速度时速400公里。对动车组制动系统而言，这是一次巨大的挑战，也是一次全新的探索。
+攻克动车组的制动技术尤为关键。CR450动车组研发伊始，国铁集团从国家战略、市场需求等出发，制定了四大顶层技术指标，其中之一就是制动指标，即动车组从时速400公里降至0公里，在干燥平直轨道上的紧急制动距离不得超过6500米。
+这一要求，与CR400动车组从时速350公里降至时速0公里的紧急制动距离一样。速度更快，紧急制动距离不变，对制动系统提出了极高要求。就拿制动能量来说，速度提升15%，制动能量会多出32%，如果处理不当，会使制动盘的温度快速升高，从而大幅降低其材料力学性能，带来安全隐患。
+这给制动系统创新团队带来了巨大挑战。曾有国外企业表示，这一技术指标是不可能实现的。
+但我们没有气馁，朝着6500米紧急制动距离的目标努力，我们选择从两方面入手。
+一方面，从制动控制方面想办法。首先，为CR450动车组设计一条以系统最优为目标的制动减速度曲线。其次，设计一套安全可靠的控制系统来实现这条曲线。
+相较于橡胶轮胎与沥青地面，动车组轮对与钢轨间的摩擦力要小，若一次刹车力度过大，会出现滑行现象。这就好比在冰面上开车，采取重刹方式，会出现溜车，只有通过点刹减少滑行，才能更好地把车停下来。
+创新团队前后花了两年时间，才算出这条最佳制动减速度曲线，既能避免过多使用轮轨之间的摩擦力，又确保制动距离满足要求，还能让制动系统的各关键部件均处在理想工况。
+此后，创新团队又用了3年多时间，经过多次迭代和大量试验，研制出一套高可靠性的制动控制系统，把这条纸面上的曲线变成紧急制动时充入制动缸压缩空气的控制压力。
+另一方面，从制动盘设计方面想办法。创新团队通过研发新的合金配方、优化热处理工艺等方式，不断提高制动盘的性能，使其能经受住短时间内升温700摄氏度的考验，能高效率吸收并消散制动时产生的能量。
+满打满算，整个CR450动车组制动系统的研发经历了6年。我们尝试了两条技术路径，共推出6个大版本迭代方案。其中，光制动盘就研发了3代，每一代都在1∶1试验台上完成了至少1000次疲劳试验，最终上车的产品完成了超2000次疲劳试验。关键的气动部件完成了百万次的疲劳试验，还开展了零下40摄氏度和零上70摄氏度的环境适应性试验。
+CR450动车组样车下线后，在国铁集团的组织下，我们的制动系统又在整车上完成了不同环境、不同工况、不同速度等级的试验。其中，我们完成了数十次时速400公里紧急制动试验，试验制动距离误差不超过2%，且制动过程平稳。
+经过整车的实际运行测试，我可以非常自豪地告诉大家，我们真正做到了让全球最快高铁列车跑得快、停得住。
+眼下，CR450动车组样车正在进行60万公里的运行考核。这相当于动车组的试用期，我们将利用这一年时间对制动系统的可靠性、稳定性、安全性、可维护性进行考察，确保动车组的安全性。
+非常期待CR450动车组与大家见面，希望新一代高速动车组列车能为大家带来更便捷、更安全、更舒适的体验。
+（作者为中国铁道科学研究院机车车辆研究所副研究员、制动开发部副主任，本报记者李心萍采访整理）
+延伸阅读
+CR450动车组有何特点
+CR450动车组试验速度时速450公里，运营速度时速400公里，未来投入商业运营后可进一步压缩时空距离，让旅客出行更加便捷高效。
+从主要指标看，CR450动车组处于国际领先地位。看安全性，动车组制动距离更短，运行稳定性更优；看能耗，动车组整车运行阻力降低22%，减重10%；看舒适性，车内噪声降低2分贝，客室服务空间增加4%，可为旅客提供多样化、便利化、个性化服务，乘坐体验更好。
+CR450动车组样车在北京发布后，完成不同速度级别、不同运用场景中的多项型式试验。今年上半年，动车组样车在渝厦高铁渝黔段完成运用考核，目前继续在雄商高铁完成剩余考核里程。完成60万公里运行考核后，CR450动车组才能正式投入商业运营。
+（本报记者李心萍整理）
+人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用
+Copyright © 1997-2026 by www.people.com.cn all rights reserved
+document.write("<div id=detail style=position:absolute;width:300px;></div>");
+// var swiperBox = document.getElementById('swiperBox').getElementsByTagName('div');
+
+			// if(swiperBox.length <= 4){
+			//     var mySwiper = new Swiper('.swiper-container', {
+			//     slidesPerView:swiperBox.length,
+			//     slidesPerColumnFill : 'row',
+			//     spaceBetween : 3,
+			//     navigation: {
+			//         nextEl: '.swiper-button-next',
+			//         prevEl: '.swiper-button-prev',
+			//     },
+
+			//   })
+			// }else{
+			//     var mySwiper = new Swiper('.swiper-container', {
+			//     slidesPerView:4,
+			//     slidesPerColumnFill : 'row',
+			//     spaceBetween : 3,
+			//     navigation: {
+			//         nextEl: '.swiper-button-next',
+			//         prevEl: '.swiper-button-prev',
+			//     },
+			//   })
+			// }
+
+
+			// ; (function () {
+			// 	var _global;
+			// 	let duration = 500;//时间参数
+			// 	var plugin = {
+			// 		tipNav: function (tipmain, tipsub) {
+			// 			tipmain.addEventListener('mouseover', function () {
+			// 				tipsub.style.display = 'block'
+			// 			}, false);
+			// 			tipmain.addEventListener('mouseout', function () {
+			// 				tipsub.style.display = 'none'
+			// 			}, false);
+			// 		},
+			// 		replayTop: function (tipmain) {
+			// 			tipmain.addEventListener('click', function () {
+			// 				let topSzie = document.documentElement.scrollTop;
+			// 				let s = topSzie / 600 * 25;  //路程/时间=s *25每隔25ms秒 动的路程
+			// 				let st = setInterval(function () {
+			// 					topSzie -= s;
+			// 					if (topSzie <= 0) {
+			// 						topSzie = 0; //当l<=0时，设置l=0
+			// 						clearInterval(st);
+			// 					}
+			// 					document.documentElement.scrollTop = topSzie;
+			// 				}, 25)
+			// 			}, false);
+
+			// 		}
+			// 	}
+			// 	//赋值全局
+			// 	_global = (function () { return this || (0, eval)('this'); }());
+			// 	!('plugin' in _global) && (_global.plugin = plugin);
+
+			// })(window)
+
+
+			// var ribaoButton = document.getElementById('ribao');
+			// var ribaoBox = document.getElementById('ribaobox');
+			// var zhoubaoButton = document.getElementById('zhoubao');
+			// var zhoubaoBox = document.getElementById('zhoubaobox');
+			// var zazhiButton = document.getElementById('zazhi');
+			// var zaizhiBox = document.getElementById('zazhibox');
+			// var goTop = document.getElementById('go-top');
+
+			// plugin.tipNav(ribaoButton, ribaoBox);
+			// plugin.tipNav(zhoubaoButton, zhoubaoBox);
+			// plugin.tipNav(zazhiButton, zaizhiBox);
+			// plugin.replayTop(goTop);
+updateMetaRmrb(location.href);
+			function updateMetaRmrb(webLastUrl) {
+				// console.log(webLastUrl)
+				var x = webLastUrl.indexOf('content_');
+				var y = webLastUrl.indexOf('.html');
+				
+				if (x >= 0) {
+					var publishdate = webLastUrl.substring(x-10, x);
+					publishdate = publishdate.substring(0, 4) + '-' + publishdate.substring(4, 6) + '-' + publishdate.substring(7, 9);
+					var contentid = 'rmrbdzb_' + webLastUrl.substring(x + 8, y);
+					showMetaRmrb(publishdate, contentid);
+				}
+			}
+			function showMetaRmrb(publishdate, contentid) {
+				var metas = document.getElementsByTagName('meta');
+				for (var i = 0; i < metas.length; i++) {
+					if ('contentid' == metas[i].name) {
+						metas[i].content = contentid;
+					} else if ('publishdate' == metas[i].name) {
+						metas[i].content = publishdate;
+					}
+				}
+			}
+
+
+			; (function () {
+				var _global;
+				let duration = 500;//时间参数
+				var plugin = {
+					tipNav: function (tipmain, tipsub) {
+						tipmain.addEventListener('mouseover', function () {
+							tipsub.style.display = 'block'
+						}, false);
+						tipmain.addEventListener('mouseout', function () {
+							tipsub.style.display = 'none'
+						}, false);
+					},
+					replayTop: function (tipmain) {
+						tipmain.addEventListener('click', function () {
+							let topSzie = document.documentElement.scrollTop;
+							let s = topSzie / 600 * 25;  //路程/时间=s *25每隔25ms秒 动的路程
+							let st = setInterval(function () {
+								topSzie -= s;
+								if (topSzie <= 0) {
+									topSzie = 0; //当l<=0时，设置l=0
+									clearInterval(st);
+								}
+								document.documentElement.scrollTop = topSzie;
+							}, 25)
+						}, false);
+
+					}
+				}
+				//赋值全局
+				_global = (function () { return this || (0, eval)('this'); }());
+				!('plugin' in _global) && (_global.plugin = plugin);
+
+			})(window)
+
+
+			var ribaoButton = document.getElementById('ribao');
+			var ribaoBox = document.getElementById('ribaobox');
+			var zhoubaoButton = document.getElementById('zhoubao');
+			var zhoubaoBox = document.getElementById('zhoubaobox');
+			var zazhiButton = document.getElementById('zazhi');
+			var zaizhiBox = document.getElementById('zazhibox');
+			var goTop = document.getElementById('go-top');
+
+			plugin.tipNav(ribaoButton, ribaoBox);
+			plugin.tipNav(zhoubaoButton, zhoubaoBox);
+			plugin.tipNav(zazhiButton, zaizhiBox);
+			plugin.replayTop(goTop);

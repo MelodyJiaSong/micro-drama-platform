@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "worker_id": "v2_fact_delta",
+  "reviewer": "Codex independent context /root/v2_fact_delta",
+  "stage": "research",
+  "role": "validator",
+  "status": "complete",
+  "scope": "VIS01-VIS03 scientific facts and data suitability only; not final dialogue or dynamic acceptance",
+  "reviewed_at_utc": "2026-12-06T16:04:20.958325+00:00",
+  "frozen": true,
+  "claims_snapshot": "claims_frozen.json",
+  "claims_snapshot_sha256": "ff6c897d076a599f2a0e61866cf4cb26e8798f78ed2ad3b7e44d072bac00fd3c",
+  "input_manifest": "manifest.json",
+  "input_manifest_sha256": "79d863e65ce51c074755865e481a087330867599e7aa5acaa0bc3834ccc97f29",
+  "report": "report.md",
+  "report_sha256": "b11fd9ffbf463e4435e9a352f57c134eb264e69b63de357fef066e067bb366f2",
+  "claims": [
+    {
+      "id": "VIS01",
+      "status": "supported",
+      "claim_object_sha256": "4d4bb1399a5afa339acbc05425877f66207aabb2dd1abf903d62a2654290b451",
+      "blockers": []
+    },
+    {
+      "id": "VIS02",
+      "status": "qualified",
+      "claim_object_sha256": "352223fa3b8c64be5ab5db2e39be275963dce98a53bf94677106af151d0e5e2d",
+      "blockers": [
+        "B1"
+      ],
+      "supported_core": "2016-04-24 Enigma Seamount about 3700m; Crossota genus; posture suggests possible ambush; not Challenger Deep bottom",
+      "unsupported_subclaim": "original clip did not record successful capture: only 1fps sampling and source prose reviewed",
+      "usable_wording": "In another survey at Enigma Seamount around 3700m, Crossota was recorded hovering with extended tentacles; that posture suggests possible ambush predation."
+    },
+    {
+      "id": "VIS03",
+      "status": "supported",
+      "claim_object_sha256": "393655fdac299cb3cd1b713f0307d12cae55fcd47ab80c34d9cc1c2a07672a98",
+      "blockers": [],
+      "limits": [
+        "source/grid and code verified; dynamic acceptance pending",
+        "1x source values; 3x derived static display verified",
+        "10581m grid minimum is not 10935m precise depth",
+        "not raw echoes or complete direct measurement coverage"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "claim": "VIS02",
+      "severity": "must_change_before_claim_pass",
+      "issue": "The universal negative assertion that the original clip recorded no successful capture exceeds the reviewed evidence.",
+      "resolution": "Delete the negative assertion and retain possible ambush wording, or record sufficiently complete continuous/every-frame visual review. Source prose silence is not proof of absence."
+    }
+  ],
+  "unreviewed": [
+    "final script wording and dialogue mapping",
+    "dynamic terrain/video and persistent visible labels",
+    "continuous Crossota footage and every-frame capture detection"
+  ],
+  "source_and_local_checks": "evidence/web_and_local_checks.json",
+  "paid_service_calls": 0,
+  "media_generation": false,
+  "delegation": false,
+  "repository_checks": {
+    "sync_agent_config": "pass",
+    "check_agent_skills": "8 pass",
+    "workflow_catalog": "11 groups / 260 sources pass",
+    "followup": "own subtask no pending; other sessions and parent284 warnings remain"
+  }
+}

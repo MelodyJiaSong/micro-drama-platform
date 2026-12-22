@@ -6,7 +6,7 @@ Loading contract, precedence, and update protocol are in `CONVENTIONS.md` (§ St
 
 ## Common principles
 
-*(intentionally empty in v1 — AI dramas no longer run through `agent_team`; their rules live in `.agents/skills/ai-videos-pipeline/`. Add here only when a rule genuinely spans task types; most rules start in a `<task_type>.md` and only graduate here once a sibling task type adopts the same constraint.)*
+*(intentionally empty in v1 — AI dramas use dedicated production tools; their rules live in `.agents/skills/ai-videos-pipeline/`. Add here only when a rule genuinely spans task types; most rules start in a `<task_type>.md` and only graduate here once a sibling task type adopts the same constraint.)*
 
 ## What does NOT belong here
 

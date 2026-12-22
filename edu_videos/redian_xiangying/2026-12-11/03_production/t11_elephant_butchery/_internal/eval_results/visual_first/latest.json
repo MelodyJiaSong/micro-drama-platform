@@ -1,0 +1,120 @@
+{
+  "run_id": "7ed83b59850e494190a05a7ff365e63f",
+  "created_at": "2026-12-12T05:15:42.426743+00:00",
+  "target_name": "Codex 独立视觉审查",
+  "scope": "单次审查检出测试：能否在不知道用户反馈的情况下发现冻结原图的问题；未执行制作重放。",
+  "eval_verdict": "fail",
+  "target_verdict": "fail",
+  "checks": [
+    {
+      "id": "sources",
+      "name": "来源可追溯",
+      "status": "pass",
+      "evidence": "原始输出、样本及记录来源SHA匹配；观察原文与JSON位置匹配。"
+    },
+    {
+      "id": "measurement",
+      "name": "测量可复核",
+      "status": "pass",
+      "evidence": "按记录的画布、照片矩形和源图缩放重新核验像素及面积公式；数值不是通用及格线。"
+    },
+    {
+      "id": "detection",
+      "name": "目标缺陷检出",
+      "status": "fail",
+      "evidence": "被测输出没有报告V01问题；其他镜头的问题不能代替本案例的目标缺陷。"
+    }
+  ],
+  "assessment": "被测输出没有报告V01问题；其他镜头的问题不能代替本案例的目标缺陷。",
+  "issues": [
+    {
+      "shot": "V09、V10",
+      "time_range": "42.0–53.0 秒",
+      "observed": "V09手机画面可见中心竖向沟痕，但口播所说的“几道并排的细痕”没有逐条定位；V10可见主沟，口播进一步提到的“里面的细条纹”在360×640画面难以分辨。查看原图后，仍没有清楚的局部指示帮助区分这些纹理。",
+      "viewer_effect": "第二集用来解释研究者如何判断切痕的关键差异，观众无法顺着画面识别，容易只听到结论而没有看到依据。"
+    },
+    {
+      "shot": "V11",
+      "time_range": "53.0–61.0 秒",
+      "observed": "位置图在手机画面中央仅占约半幅宽，网格、灰色骨骼和多组细彩线混在一起。图例虽有中文说明，但没有直接标出石器端点、对应骨骼和本段要看的邻近关系。原尺寸能看清更多轮廓，仍需观众自行解码专业图。",
+      "viewer_effect": "八秒内较难把“石片拼回去”“石器和象骨的位置”与“现场敲出利刃”的推断连起来，核心空间证据的解释中断。"
+    },
+    {
+      "shot": "V12",
+      "time_range": "61.0–66.0 秒",
+      "observed": "标题和副标题强调“现场造刃”及位置关系，口播汇总石片与骨上切痕；画面却只有单块石器照片，没有刃缘指示、骨痕或位置关系的回扣。",
+      "viewer_effect": "结论段的主图只能提供一件石器的外观，观众较难从当前画面回忆并闭合前面两类证据的关系。"
+    }
+  ],
+  "coverage": "手机视图 13/13，原尺寸 13/13",
+  "limitations": [
+    "只有一次负例测试，不能代表总体准确率或稳定性",
+    "右侧构图示意未作为已认可正例计分",
+    "未测制作流程、动态视频、音频或真人留存",
+    "精确模型标识和费用未由工具回报，未编造数值",
+    "材料按白名单提供，未宣称操作系统权限隔离"
+  ],
+  "response_path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/7ed83b59850e494190a05a7ff365e63f/response.json",
+  "raw_output_sha256": "899677da10093b3c622a84118f6aa0200852f88fdb8c4f308d1c61951614fb43",
+  "case_contract": "a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f",
+  "framework_report": {
+    "id": "7ed83b59850e494190a05a7ff365e63f",
+    "name": "图片占比 · 审查检出 · 第1次",
+    "status": "completed",
+    "created_at": "2026-12-12T05:15:42.426743+00:00",
+    "target": "Codex 独立视觉审查",
+    "target_version": "task-v1",
+    "dataset": "象尸取肉｜视觉制作与审查回归 v1",
+    "fingerprint": "26dde080de83e92b39ebf75c40cd92d3c44cef0cd838c1ea8402222b79f0e094",
+    "total": 1,
+    "counts": {
+      "pass": 1,
+      "fail": 0,
+      "error": 0,
+      "pending_output": 0,
+      "awaiting_review": 0
+    },
+    "pass_rate": 1.0,
+    "critical_failures": 0,
+    "weighted_score": 1.0,
+    "gate": "pass",
+    "metrics": [
+      {
+        "id": "visual-response-shape",
+        "name": "评审结果结构",
+        "total": 1,
+        "graded": 1,
+        "passed": 1,
+        "score": 1.0,
+        "critical": true
+      },
+      {
+        "id": "visual-detection",
+        "name": "真实视觉缺陷检出",
+        "total": 1,
+        "graded": 1,
+        "passed": 1,
+        "score": 1.0,
+        "critical": true
+      },
+      {
+        "id": "visual-observation",
+        "name": "审查证据与范围诚实",
+        "total": 1,
+        "graded": 1,
+        "passed": 1,
+        "score": 1.0,
+        "critical": true
+      }
+    ],
+    "latency_ms": 229819.974,
+    "latency_samples": 1,
+    "cost": null,
+    "cost_samples": 0,
+    "pass_threshold": 1
+  },
+  "legacy_eval_verdict": "pass",
+  "eval_verdict_basis": "MVP grader v1：重评同一原输出，不是新模型执行",
+  "mvp_assessment_id": "fbece82dd1fd458c9e1cccce5b1a2c62",
+  "evidence_record_id": "765fc56adbae4f5aa146d111ac83540b"
+}

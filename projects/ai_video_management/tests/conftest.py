@@ -29,4 +29,6 @@ def make_app(rr, bound, serve_static: bool = False):
     container.repo_root_path.override(rr.path)
     container.bound_origin.override(bound)
     container.wire(packages=["apps.api.routes"])
-    return create_app(container, serve_static=serve_static)
+    app = create_app(container, serve_static=serve_static)
+    app.state.container = container
+    return app

@@ -1,0 +1,107 @@
+{
+  "reviewer": "kimi-independent-visual-design",
+  "runtime": "kimi",
+  "independent": true,
+  "scope": "design_only",
+  "status": "failed",
+  "passed": false,
+  "blocker_count": 3,
+  "report": "visual.design.md",
+  "summary": "v7 在镜头路由、连续空间和实体操作上已明显脱离整屏 PPT，不是纯粹换名信息图；但 c06 的两灯数值含义与个位规则仍未闭合，c03 的开态导电通道形成与关态路径仍在相互冲突，因此当前设计不能让普通观众完整看懂关键机制。",
+  "inputs": {
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "814597c9d99ed1fcb94f6fb3d7ef6ddf0f1419589a1b1219e72c6866cdccac29",
+      "coverage": "c01-c08、37镜全读"
+    },
+    "beats": {
+      "requested_path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/beats_v7.md",
+      "requested_path_exists": false,
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "c819ac968284fbd3e85f97c3f96b8ebc3d6f16a4ec84ab7b728c1595b7ff50b5",
+      "coverage": "v7/follow-up220全部拍点与不做事项全读"
+    },
+    "style_references": [
+      {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/t11_opening_sample.mp4",
+        "sha256": "f63c976a171c722c56c89bb490b063a3b31d150b0884fa532523df83d619f471",
+        "duration_seconds": 42.0,
+        "coverage": "完整观看并按时间顺序核对12帧联系表"
+      },
+      {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/t11_mechanism_sample.mp4",
+        "sha256": "0d9a259aa2f1a1fa8febf222f2c984dba88171977364851adf61bb8eb4c6bc05",
+        "duration_seconds": 42.0,
+        "coverage": "完整观看并按时间顺序核对12帧联系表"
+      }
+    ]
+  },
+  "scores": {
+    "information": 2,
+    "appeal": 2,
+    "continuity": 2,
+    "effects_rhythm": 2,
+    "readability": 1
+  },
+  "score_reasons": {
+    "information": "信息链完整，但c06缺个位规则与两灯权重，c03关态模型冲突。",
+    "appeal": "真人、连续穿层、器件剖切和实体灯具有吸引力潜力；没有v7画面证明质感，多段数字光点仍有泛化风险。",
+    "continuity": "托盘、照片、晶体管和开关锚点明确；c03状态连续性与c06支路拓扑未闭合，实际跨镜连续性未验。",
+    "effects_rhythm": "特效多对应尺度、电子分布和路径；c06以灯况重演替代关键因果，c07有空间流程图风险，未见动画样片。",
+    "readability": "c03开关含义有核心歧义，c06两处只能背答案，普通观众不能独立走通1+1。"
+  },
+  "design_strengths": [
+    "37镜中35镜规划新Seedance，仅v7_34保留原生、v7_36本地连续回程合成，满足多Seedance与少PPT的方向。",
+    "v7_06-v7_09以同一托盘、封装剖层、互连与通孔连续进入器件，v7_10-v7_15反复使用同一晶体管模型。",
+    "v7_20-v7_23通过可操作开关、接线路径和输出灯解释接法改变规则，是实体动作承担解释，而非规则卡换皮。",
+    "同一暗照片在v7_18、v7_31-v7_33回扣，数字、G/S/D与算式限定为场景短标签或小叠加。"
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "shots": ["v7_25", "v7_26"],
+      "issue": "个位灯和进位灯只有名称，画面没有建立个位灯代表1、进位灯代表2以及结果由两灯权重相加；01+01=10和结果是二只能靠口播或记忆。",
+      "audience_stuck": "普通观众不知道进位为1、个位为0为什么合起来是二。",
+      "minimum_fix": "v7_25首次出现两灯时，以灯旁小标签明确个位=1、进位=2，并用一次结果=两灯代表的数相加；后续保持同一读法，v7_26在进位亮、个位灭时以小叠加显示2+0=2，再保留01+01=10。无需新增二进制课程或规则卡。"
+    },
+    {
+      "id": "B2",
+      "shots": ["v7_28", "v7_29"],
+      "issue": "个位灯的输入不同才亮只被描述为结果，另一种接法没有可见结构；组合段只重演灯况，未展示同一组输入怎样分进个位与进位支路，尤其未解释1+1时个位为何断、进位为何通。",
+      "audience_stuck": "观众能由串联理解进位，却只能把个位输出当作预设答案，没有完整看见输入—规则—输出。",
+      "minimum_fix": "把另一种接法实体化为两条候选路径，例如每个输入控制一对相反接点，一条要求甲1乙0，另一条要求甲0乙1，再并排接到个位灯。v7_29至少完整走一次1+1，显示两条个位路径均断、进位路径接通，其余状态快速对照；若保留完整一位二进制加法结论，重演纳入0+1。无需讲XOR名称或完整晶体管实现。"
+    },
+    {
+      "id": "B3",
+      "shots": ["v7_13", "v7_14"],
+      "issue": "开态说电子聚集形成容易通过的路径，关态又说路仍在，未区分硅材料与S/D仍在和连续导电电子通道退去；同机位对比可能只剩光点多少，且空间模型互相冲突。",
+      "audience_stuck": "如果完整通路一直在，普通观众无法说明开关究竟改变了什么。",
+      "minimum_fix": "沿用同一机位与同一器件：开态调压后电子在沟道聚集形成连续易通通道，S到D通过增多；关态聚集电子退去，硅和两端不动，但易通电子通道不再连续，仅少量漏电。保留关不是材料消失，可短标材料还在不等于导电通道还在；不得画成固体桥断掉、机械门关闭或电子穿过栅极绝缘层。"
+    }
+  ],
+  "c03_assessment": {
+    "status": "failed",
+    "reason": "机械接点对照、同一模型、先操作后命名和短静电类比方向正确，但v7_13-v7_14的导电通道模型冲突，见B3。"
+  },
+  "c06_assessment": {
+    "status": "failed",
+    "reason": "当前能展示0+0、1+0、1+1的灯况，进位规则可复用c05；但两灯权重与个位规则来源不可见，尚不能证明输出由规则算出，见B1-B2。"
+  },
+  "nonblocking_notes": [
+    "v7_03、v7_17、v7_32的光点和空间链路不得长成漂浮流程卡，每镜保留一个明确实物动作或状态变化。",
+    "c05串并实体模型应保留规则同构、不是完整晶体管电路的边界。",
+    "35镜新Seedance满足数量目标，不自动证明连续空间成立。"
+  ],
+  "actual_video_review": {
+    "status": "not_reviewed",
+    "v7_video_provided": false,
+    "reference_samples_are_not_v7_evidence": true,
+    "required_followup": [
+      "实际生成后静音连续观看c03与c06全场，并覆盖其余v7镜头与转场。",
+      "验证同物跨镜身份、相机方向、人物接触与遮挡、输入—光路—灯套准，无静图缩放或矩形inset冒充连续穿行。",
+      "让零背景观众不看beats复述开关改变什么、1+1时个位为何灭且进位为何亮、输出为何读作二。",
+      "验证小标签手机端可读性、特效不遮关键路径；配音、口型、音画同步、科学来源和最终编码另行审查。"
+    ]
+  },
+  "pass_conditions": "B1-B3全部落入修订后的plan/beats并重新设计审通过；生成后仍须另做实际视频审，本报告不构成实片放行。"
+}

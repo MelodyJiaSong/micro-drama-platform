@@ -1,0 +1,121 @@
+{
+  "worker_id": "agent-28",
+  "reviewer": "kimi-independent-visual-prompts",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision221_v7_1_l11_continuity_fix",
+  "scope": "prompt_design_only",
+  "verdict": "passed",
+  "status": "passed",
+  "passed": true,
+  "blockers": [],
+  "total_blockers": 0,
+  "supersedes": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision221/visual.final2.json",
+    "sha256": "d786535cb2f36fc3857e2c0eb5ba1918f347e9c102b14f8f3b1ffecc483c6a2d",
+    "previous_reviews_preserved": true
+  },
+  "summary": "l11已改为“这些线已经够乱了。我们就沿着这个晶体管接的线看，行吗？”，script.md与zh/v7_07.txt逐字一致；英文对应为“Can we follow the wires connected to this transistor?”。v7_07先从宏观阵列连续汇聚到单个器件，v7_08再让两人沿同一互连下行并连续穿行线路与通孔，新台词的“这个晶体管”有明确画面指代，视觉连续性成立。当前SHA已刷新，0 blocker，pass。",
+  "checks": {
+    "l11_prompt_exactly_matches_script": {
+      "result": "passed",
+      "evidence": "确定性字符串核对确认script.md的l11与v7_07提示词中凯的台词逐字一致，均为“这些线已经够乱了。我们就沿着这个晶体管接的线看，行吗？”；旧句“先挑一个晶体管，沿着它接的线看”已从两处移除。"
+    },
+    "l11_english_updated": {
+      "result": "passed",
+      "evidence": "script.en.md的l11为“These wires already look like a maze. Can we follow the wires connected to this transistor?”，与中文一样直接沿当前晶体管的接线继续观察，不再重复提出先挑一个。"
+    },
+    "l10_l11_dialogue_continuity": {
+      "result": "passed",
+      "evidence": "l10保留“我们就挑一个来看”，l11紧接“我们就沿着这个晶体管接的线看”，由选定器件自然推进到观察其互连，不重复请求挑选，也无旧回指。"
+    },
+    "v7_07_to_v7_08_visual_continuity": {
+      "result": "passed",
+      "evidence": "v7_07动作是林指出器件与金属互连、凯从海量阵列中挑一个，镜头从宏观阵列连续汇聚到单个器件；v7_08动作是两人沿同一互连下行，镜头沿线路与通孔连续穿行。因此l11的“这个晶体管”和“接的线”分别由单器件落点与下一镜同一互连接住。"
+    },
+    "two_line_entry_unchanged": {
+      "result": "passed",
+      "evidence": "plan、manifest及v7_01/v7_02/v7_06提示词SHA与上一轮相同；两句进入主芯片、随后无对白缩小落盘的开场链路未受本轮修改影响。"
+    },
+    "live_action_spatial_effects_not_ppt": {
+      "result": "passed",
+      "evidence": "v7_07仅l11措辞变化，仍采用连续实景空间汇聚；v7_07与相邻v7_08均明确禁止课件构图、PPT边框、UI卡片、全息文字及视频中生成科学标签。"
+    },
+    "character_voice_and_native_lip_sync": {
+      "result": "passed",
+      "evidence": "manifest与四个角色/声音参考资产SHA未变；v7_07仍引用林、凯各自turnaround.png和voice_zh.wav，并明确当前台词原生表演、不能套用旧口型、新镜头独立生成且不复用旧台词视频。"
+    },
+    "manifest_32_new_seedance_only": {
+      "result": "passed",
+      "evidence": "manifest SHA与上一轮相同；重新解析仍得到32个new_seedance镜头，l03–l09引用为空，v7_07仍绑定l10/l11。"
+    },
+    "unchanged_input_fingerprints": {
+      "result": "passed",
+      "evidence": "与visual.final2.json相比，本轮原绑定制作输入仅script.md、script.en.md和v7_07_prompt的SHA改变；series_readme、plan、manifest、v7_01/v7_02/v7_06提示词及四个参考资产SHA全部不变。v7_08作为本轮新增连续性核对输入单独绑定当前SHA。"
+    }
+  },
+  "inputs": {
+    "series_readme": {
+      "path": "edu_videos/tansuo/README.md",
+      "sha256": "eac1e8343f59f79c74a16cfc2d4dac7b95bcf03bb039897e347483145407e71c"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "fdbdbd1541f510870318ab4b8d0fbd67854a4498631ad4500c083f04384806f6"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "09961520add3f9f4c4a5242de2e286e043bbf63ec68bf5e02b9100cd7fd4cabf"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "8310c38fa1966bb56524b337cca74996528f49bb12145bc59af829d443d9df63"
+    },
+    "manifest": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/manifest.json",
+      "sha256": "a4bd179240a892b6f2743158da29cea4d082a94147597c096e9aa57c8142272b"
+    },
+    "v7_01_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_01.txt",
+      "sha256": "b19ab4ff8b45c2e68b5caf05bc8f2de8cc280d9a6ee643412c6f97008f4ada6b"
+    },
+    "v7_02_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_02.txt",
+      "sha256": "c60a78df80d2aff9f5187e70136e7602c602dc3a3ddb8a7a7d5a86886f7e7c05"
+    },
+    "v7_06_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_06.txt",
+      "sha256": "5d277e290cd16e28b5b0b1c361b2fd290264196ec1151b78d22c35fccf56f2f9"
+    },
+    "v7_07_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_07.txt",
+      "sha256": "196968f822e4e093e6fb6d3b2414bd937c2c6d0852bf47674525685ce78452cf"
+    },
+    "v7_08_prompt_continuity_reference": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_08.txt",
+      "sha256": "8632b45dd139be5f0ebdbd39c8141d73fa5870806059aab2756736f8839e9ad5"
+    }
+  },
+  "reference_assets": {
+    "lin_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/turnaround.png",
+      "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b"
+    },
+    "kai_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/turnaround.png",
+      "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1"
+    },
+    "lin_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav",
+      "sha256": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9"
+    },
+    "kai_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav",
+      "sha256": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313"
+    }
+  },
+  "actual_video_review": {
+    "status": "not_reviewed",
+    "note": "提示词审不等于实际视频审。本轮只确认l11新措辞、提示词同步及v7_07到v7_08的文本视觉连续性；没有观看或验收实际生成视频，人物一致性、单器件落点、同一互连接续、连续运镜、无PPT/生成文字及实际原生口型仍须在生成后逐镜和连续播放验收。"
+  }
+}

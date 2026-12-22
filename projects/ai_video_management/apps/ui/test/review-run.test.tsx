@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { expect, it, vi } from "vitest";
 import {
@@ -71,8 +71,8 @@ vi.mock("../src/api", () => withChecklist({
 }));
 
 it("finds the drama reviews folder from a drama or episode path (follow-up 035)", () => {
-  expect(listScope("ai_videos/demo")).toEqual({ reviews: "ai_videos/demo/reviews", episode: null });
-  expect(listScope("ai_videos/demo/episodes/ep01")).toEqual({ reviews: "ai_videos/demo/reviews", episode: "ep01" });
+  expect(listScope("ai_videos/demo")).toEqual({ reviews: "ai_videos/demo/_internal/reviews", episode: null });
+  expect(listScope("ai_videos/demo/episodes/ep01")).toEqual({ reviews: "ai_videos/demo/_internal/reviews", episode: "ep01" });
   expect(isRunDir(dir)).toBe(true);
   expect(isRunDir("ai_videos/demo")).toBe(false);
 });
@@ -140,6 +140,7 @@ it("lists review runs in the left nav as a category: drama → episode → round
   const { ReviewNav } = await import("../src/components/ReviewNav");
   render(<MemoryRouter initialEntries={[reviewRunHref(dir)]}><ReviewNav /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText("☑ 审查单")).toBeTruthy());
+  fireEvent.click(screen.getByText("☑ 审查单"));
   expect(screen.getByText("ep02")).toBeTruthy();
   expect(screen.getByText("11-08 09:00 · 第 2 轮")).toBeTruthy();     // 时间在前（标题末段，没有就取开单时间）
   expect(navLabel({ dir: "x", title: "ep01 · 场一 · 出片前（第 2 次） 第 1 轮 · 11-08 15:32", episode: "ep01", created_at: "2026-11-08T15:32:08", loop: 1 }))

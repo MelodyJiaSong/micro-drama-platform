@@ -1,6 +1,6 @@
 ---
 name: qc-reviewer
-description: Read-only visual QC reviewer for isolated Kimi Code processes
+description: Read-only visual QC reviewer for isolated review processes
 whenToUse: Independent shot review using only the supplied prompt and images
 tools:
   - Read

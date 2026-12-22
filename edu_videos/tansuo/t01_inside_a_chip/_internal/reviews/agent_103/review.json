@@ -1,0 +1,142 @@
+{
+  "followup": "edu_videos 103",
+  "scope": "当前双语v6源稿与衍生版本核对；独立Codex文字分镜审查；一次即梦storyboard_check辅助建议",
+  "runtime": "Codex",
+  "input_sha256": {
+    "script.md": "c42a75ee190cb4af757b232df4a0547ee680e60637d747738dbfcfdb0725aac6",
+    "script.en.md": "71b5b854938d8d987f7740d72d2930cf4f30285f78e72d438943baebfb4b9dcb",
+    "storyboard/plan_v6.json": "33cd09b6aa627b517ab938590fb6d925a954fb798f13406ca9639e487590d207",
+    "storyboard/science_overlays.json": "4684427b19c7c88dc043b3bb5e52f9af18b9626a0358d0cc48c0e9ff996f2833"
+  },
+  "summary": "叙事链具备完整结构，但当前源稿与预览、逐角色审查及清单不一致；不能继承旧通过。内容风险另列，未改源稿。",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "major",
+      "location": "script.md/script.en.md vs dialogue_review.json、claims.json、audio/preview_manifest*.json",
+      "evidence": {
+        "current_zh_l03": "可开关不就是开一下、关一下吗？手机怎么靠这个算东西？",
+        "preview_zh_l03": "可它们只会通和断。手机怎么靠它们算东西？",
+        "character_dialogue_check": "失败：讲稿指纹与审查输入不同；林、凯未绑定当前全部语言讲稿"
+      },
+      "impact": "当前讲稿不能用旧逐角色通过、旧音频试听或旧claims映射证明完成。",
+      "suggestion": "确定当前l03后同步台账与预览，相关角色及整段会话绑定当前指纹重审。"
+    },
+    {
+      "id": "R2",
+      "severity": "major",
+      "location": "storyboard/plan_v6.json vs storyboard/storyboard*.json、audio_preview*.json",
+      "evidence": {
+        "source_scenes": 7,
+        "source_shots": 29,
+        "derived_shots": 28,
+        "missing_shot": "v6_04b",
+        "new_shot_min_seconds": 8
+      },
+      "impact": "当前播放与冷看记录均不覆盖新加的运作镜头及其转场；旧时长247/274秒不代表当前源计划。",
+      "suggestion": "同步29镜故事板与双语预览轴，重新核对新镜及两侧转场；完整播放后再绑定当前观众证据。"
+    },
+    {
+      "id": "R3",
+      "severity": "major",
+      "location": "production_checklist.json",
+      "evidence": "story/audience/filming/assets等仍标complete且注明28镜；inputs中的双语稿、源分镜、科学约束等多项SHA已变",
+      "impact": "完成标志只对旧版本有效；production_hold仍active，未生成新视频。",
+      "suggestion": "版本统一后重新绑定清单与对应证据；不能只更新SHA继承通过。"
+    },
+    {
+      "id": "R4",
+      "severity": "minor",
+      "location": "英文l13 / v6_13",
+      "evidence": "The electrons are getting through! But nothing actually moved.",
+      "impact": "nothing将中文指开关固体不动扩大成一切未动，与电子通过字面冲突。",
+      "suggestion": "将主语限定为开关或固体结构，例如But the switch itself did not move.；正式改写须走口语复核。"
+    },
+    {
+      "id": "R5",
+      "severity": "minor",
+      "location": "v6_13→v6_15",
+      "evidence": "前镜完成关到开；后镜又描写聚集与变得容易通过，未写复位或重放。",
+      "impact": "动态制作时容易出现无解释的第二次开通。",
+      "suggestion": "明确回看上次变化，或先复位再演示；不要让观众误以为持续开态又发生一次开通。"
+    }
+  ],
+  "dynamic_risks": [
+    {
+      "shots": [
+        "v6_24",
+        "v6_25"
+      ],
+      "risk": "确认6nm尺标指向局部硅纳米片，观众不会误认为前段整颗die厚度；源科学约束已有解释，不视为缺注记。"
+    },
+    {
+      "shots": [
+        "v6_22"
+      ],
+      "risk": "颜色→数字→8位状态→规则的演示需按节奏逐步展开，不能仅以静态文本判定一遍可懂。"
+    }
+  ],
+  "api_trial": {
+    "request_id": "95060e11-3664-4d45-a16c-57f93c1a2a66",
+    "task": "storyboard_check",
+    "model": "jimeng_agent_text",
+    "provider_model_requested": "default_matrix",
+    "actual_underlying_model": "未核实",
+    "status": "unknown",
+    "billing": {
+      "status": "observed_no_deduction",
+      "observed_credit_delta": 0,
+      "before": {
+        "account": "jimeng",
+        "balances": {
+          "vip_credit": 51088,
+          "gift_credit": 0,
+          "purchase_credit": 899743
+        },
+        "total": 950831,
+        "queried_at": "2026-11-22T13:08:17.565004+00:00"
+      },
+      "after": {
+        "account": "jimeng",
+        "balances": {
+          "vip_credit": 51088,
+          "gift_credit": 0,
+          "purchase_credit": 899743
+        },
+        "total": 950831,
+        "queried_at": "2026-11-22T13:09:55.637712+00:00"
+      },
+      "note": "Account delta is observational and may include unrelated activity or delayed billing."
+    },
+    "authorization": "本轮用户要求选一个适合任务尝试",
+    "scope": "中文29镜，英文由独立Codex核对",
+    "local_gate_failure": "首次在HTTP之前误判为视频被production_hold拦截；添加精确纯文本型号分类，24项测试通过后使用相同ID提交。",
+    "structured": false,
+    "text_empty": true,
+    "result_usable": false,
+    "decision": "原ID查询后unknown，正文为空；保留原回执，不改ID重提；不作为有效审查意见。",
+    "conversation_id": "665de3f3-d38c-5128-b9ad-017769b38fd6"
+  },
+  "validation": {
+    "tool_tests": "24 passed",
+    "workflow_catalog": "11组242源，fix变更0处，check编号连续",
+    "global_workflow_tests": "项目.venv：13 passed, 1 skipped；系统Python缺fastapi，已切换正确环境",
+    "sync_agent_config": "一致",
+    "shared_skills": "9 checked",
+    "lint": "无可疑句",
+    "character_dialogue": "失败，见R1",
+    "edu_validate": "原始输出reviews/validate.md共110项；通用检查期望audio根目录与timeline.json，当前探索预览实际在audio/preview，不能解读为70条音频实体不存在；35项quote同时包含虚构对白，需按kind和真实事实证据分拣，不能解读为35条科学错误。",
+    "followup_check": "收尾运行，结果见follow-up103"
+  },
+  "limitations": [
+    "本轮没有播放、听审或审动态画面；独立文字审不能替代冷看、科学专家或逐角色口语全项复核。",
+    "未生成图片、视频、声音；未修改正式剧本、分镜、Prompt或清单完成状态。",
+    "API输出为辅助建议；须对照本地证据裁定。"
+  ],
+  "input_unchanged_at_conclusion": {
+    "script.md": true,
+    "script.en.md": true,
+    "storyboard/plan_v6.json": true,
+    "storyboard/science_overlays.json": true
+  }
+}

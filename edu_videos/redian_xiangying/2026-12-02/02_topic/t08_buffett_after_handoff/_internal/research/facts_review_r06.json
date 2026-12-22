@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "worker_id": "kimi-h01-fact-check-r06",
+  "stage": 2,
+  "role": "researcher",
+  "angle": "fact_check",
+  "status": "passed_with_warnings",
+  "reviewed_at": "2026-12-02T21:02:43+08:00",
+  "path_base": "edu_videos/redian_xiangying/2026-12-02/02_topic/t08_buffett_after_handoff",
+  "scope": "复核当前R2详细方案v3、R05-MF01修复及R05 warnings；重读handoff、处理记录、素材索引、台账、全量预览、事件合同与creative_plan，独立重算9件素材路径/字节/SHA并核对HTTP和浏览器预览。v3新增未知前置、收股方与执行人分区、减密、M01来源条和M09默认不上屏均纳入检查。不修改作者文件。",
+  "review_of": {
+    "path": "_internal/research/facts_review_r05.json",
+    "sha256": "6f9479fb34fa6b6a54be32b298d677735357295257b532df555675bd7f9c83c2",
+    "handoff_version": "v3",
+    "handoff_sha256": "c5e89a8a6f40588a27317f2a2ddd1f6923d15cc7f559bbfe53e1abc4886facde"
+  },
+  "inputs": [
+    {"path": "03_handoff.md", "sha256": "c5e89a8a6f40588a27317f2a2ddd1f6923d15cc7f559bbfe53e1abc4886facde"},
+    {"path": "_internal/research/facts_r05_adoption.md", "sha256": "9b83f7d6bf686473a21ccb4402b97265cd89dfc38a572180315f46e34a118a6d"},
+    {"path": "assets/index.md", "sha256": "2ccf75f72573c02377a8d1a7264f994a403214d1af4737e69dc145ee6812b5a5"},
+    {"path": "_internal/media_ledger.json", "sha256": "153b7bc6fd847f6532fd699d0bfaf71c93b16bf7d3b7b6b681a6350efff1df37"},
+    {"path": "_internal/research/preview_checks.json", "sha256": "3761dd9261a7fad23ce17eac3c4e4743d57812a0bc8ccc2abb821a0c20c22ed2"},
+    {"path": "_internal/event_contract.json", "sha256": "416d7e2c9fb6928d781d5e8d7b7c3e66c26e534b5d7fe2271cf249216fbf43f5"},
+    {"path": "_internal/creative_plan.json", "sha256": "9dfdbedcf7aa77a7234c499520f3a4d5cfbcacc7f1a09c8485f3e9de831e15ca"},
+    {"path": "_internal/research/selling_points_final.md", "sha256": "c09d64f895f423a6e6174737136dc772b2b43110561220faa3001c0ee0ff5ecc"},
+    {"path": "assets/source/01_share_conversion/sec_13da_20261117.pdf", "sha256": "11c33f3728417e56d14c6378734b49d54b0a9dbcf115d49c7c5c8f0a6b692558"},
+    {"path": "_internal/research/sources/sec_13da_20261117.txt", "sha256": "546b6d16bb2126f89437ca8e44a6573a826b5b5267476b8a74f8162bb4d89842"},
+    {"path": "_internal/research/facts_review_r05.json", "sha256": "6f9479fb34fa6b6a54be32b298d677735357295257b532df555675bd7f9c83c2"}
+  ],
+  "must_fix": [],
+  "warnings": [
+    {
+      "id": "R06-W01",
+      "review_of_warning": "R05-W02",
+      "locations": [
+        "03_handoff.md:34,43",
+        "_internal/media_ledger.json:14（M09）",
+        "_internal/research/facts_r05_adoption.md:8"
+      ],
+      "warning": "M09当前默认不上屏，仅作2023历史反方背景，已满足R05-W02。若以后改用，仍须同时显示2023日期与‘历史安排’，不能截取‘executors of my current will’冒充2026当前遗嘱或死亡后法律行使人。"
+    },
+    {
+      "id": "R06-W02",
+      "review_of_warning": "R05-W03",
+      "locations": [
+        "03_handoff.md:36",
+        "_internal/research/facts_r05_adoption.md:9"
+      ],
+      "warning": "SEC快照仍仅限2026-12-02 17:53 CST。未见死亡后新申报不证明以后不会申报，当前遗嘱、法律行使人、下一笔和基金会持售仍为未知；这是需要保留的追踪边界，不阻碍交用户确认。"
+    },
+    {
+      "id": "R06-W03",
+      "review_of_warning": "R05-W04",
+      "locations": [
+        "_internal/research/selling_points_final.md:1-3",
+        "_internal/creative_plan.json:11,14,17"
+      ],
+      "warning": "selling_points_final.md标题仍标‘R2详细方案v2’，而handoff/creative_plan已为v3。两个卖点的事实与边界未改变，不属事实必改；收尾宜同步版本号或注明‘卖点沿用v2、逐段画面见v3’，避免后续误读版本。"
+    }
+  ],
+  "confirmed_points": [
+    {
+      "id": "R06-C01",
+      "check": "R05-MF01修复",
+      "status": "confirmed_resolved",
+      "point": "M05正式文件现为assets/source/01_share_conversion/sec_13da_20261117.pdf，4页、30,372 bytes、SHA256=11c33f3728417e56d14c6378734b49d54b0a9dbcf115d49c7c5c8f0a6b692558。index、media_ledger和preview_checks均指向同一路径并明确其为SEC原始TXT的本地浏览器打印版，不称SEC官方PDF；原始TXT仍在内部研究区，8,103 bytes、SHA256=546b6d16bb2126f89437ca8e44a6573a826b5b5267476b8a74f8162bb4d89842。R05-MF01关闭。",
+      "source": "_internal/research/facts_r05_adoption.md:1-6 ; assets/index.md:3,11,27 ; _internal/media_ledger.json:10 ; _internal/research/preview_checks.json:70-81"
+    },
+    {
+      "id": "R06-C02",
+      "check": "全9件HTTP/字节SHA/浏览器预览",
+      "status": "confirmed",
+      "point": "独立脚本逐件核对M01—M09：当前local文件存在，实际SHA和bytes与media_ledger一致；preview_checks的local、SHA、bytes也与台账一致，9件均记录HTTP 200和passed=true。7份PDF均有browser_pdf_pixels，M01图片有实际尺寸与complete=true，M06 XML有browser_text；all_formal_assets_passed=true对应当前包。event_contract的9件预览状态与该结果一致。",
+      "source": "_internal/research/preview_checks.json:1-140 ; _internal/media_ledger.json:5-18 ; _internal/event_contract.json:42"
+    },
+    {
+      "id": "R06-C03",
+      "check": "R05-W01与M01新增表述",
+      "status": "confirmed_resolved_with_limit",
+      "point": "v3开场明确常驻来源条‘历史现场照片／NPR／Getty’，M01仍未误称去世当日照片。原始拍摄日期未知继续保留，后续剪辑不得去掉来源条后单凭讣告并置暗示拍摄日期。",
+      "source": "03_handoff.md:20,45 ; assets/index.md:18 ; _internal/research/facts_r05_adoption.md:7"
+    },
+    {
+      "id": "R06-C04",
+      "check": "v3提前揭示未知、收股方与执行人分区",
+      "status": "confirmed",
+      "point": "开场即写‘目前未披露’，第三张卡固定为‘死亡后剩余表决权执行：待披露’，与final fact refresh的未知一致。四个基金会仅标为‘11月已捐B股收股方’，箭头只从11月922.5万股B指向收股方，不从剩余持股或执行卡向基金会画箭头；没有把收股方等同于死亡后法律行使人。",
+      "source": "03_handoff.md:20-27"
+    },
+    {
+      "id": "R06-C05",
+      "check": "v3减密未改变事实口径",
+      "status": "confirmed",
+      "point": "6,150 A→9,225,000 B、1 A→1,500 B、1→0.15及85%仍仅限单股转换机制，不是总表决权或死亡当天降幅。29.6%仍标2026-11-16快照；182,140 A、1,162 B、12.9%退到来源小字而未改数值。2034仍是7月目标；四个收股方不再口播分配数字不影响原事实。Form 4仍只证明本次gift，基金会以后出售和回购影响作为反方保留。",
+      "source": "03_handoff.md:11-14,22-27,31-36"
+    },
+    {
+      "id": "R06-C06",
+      "check": "M09默认不上屏与作者判断边界",
+      "status": "confirmed",
+      "point": "逐段画面没有调用M09，符合默认不上屏；其仅保留为2023历史反方背景。‘公开计划没有指定同名表决权继承人’仍列在我们的判断，基金会可能出售、其他转换和回购改变控制权仍列最强反方，未把作者判断或历史安排写成官方当前结论。",
+      "source": "03_handoff.md:18-27,31-36,43 ; _internal/media_ledger.json:14"
+    },
+    {
+      "id": "R06-C07",
+      "check": "handoff绑定与批准状态",
+      "status": "confirmed",
+      "point": "当前03_handoff.md实际SHA256=c5e89a8a6f40588a27317f2a2ddd1f6923d15cc7f559bbfe53e1abc4886facde，与任务给定值和creative_plan.handoff.sha256一致。creative_plan为revision=3、status=ready_for_confirmation、user_confirmation=null、production_approved=false；独立放行仅指交用户确认。",
+      "source": "03_handoff.md:1-3,53 ; _internal/creative_plan.json:3-17"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "R06-U01",
+      "unknown": "当前遗嘱全文、死亡后剩余表决权法律行使人、下一笔执行与时间仍未知。"
+    },
+    {
+      "id": "R06-U02",
+      "unknown": "四个基金会后续持有、出售和慈善拨付安排，以及17:53之后的SEC、法院或基金会新披露仍未知。"
+    },
+    {
+      "id": "R06-U03",
+      "unknown": "M01原始拍摄日期未知，只能标历史现场照片。"
+    }
+  ],
+  "detailed_plan_ready_for_user_confirmation": true,
+  "production_approved": false,
+  "conclusion": "R05-MF01已修复并经独立重算验证：M05正式PDF与内部原始TXT身份清楚，当前9件素材的路径、字节、SHA、HTTP和浏览器预览记录全部一致。R05-W01/W02已落实，R05-W03的SEC时点边界保留，R05-W04仅余非阻断版本提示。v3提前未知、收股方与执行人分区及减密未改变死亡/交接日期、转换与85%、11月16日快照、2034目标、Form 4 gift或反方/作者判断口径；M01常驻历史来源条，M09默认不上屏。must_fix=[]，detailed_plan_ready_for_user_confirmation=true，明确放行‘交用户确认’。这不是用户已经确认，也不是批准模块3；production_approved=false。",
+  "verification": {
+    "handoff_sha256": "MATCH c5e89a8a6f40588a27317f2a2ddd1f6923d15cc7f559bbfe53e1abc4886facde",
+    "creative_plan_handoff_sha256": "MATCH",
+    "asset_cross_check": "M01—M09 each passed 8 checks: file exists, actual SHA=ledger, actual bytes=ledger, HTTP 200, preview passed, preview SHA=ledger, preview bytes=ledger, preview local=ledger local",
+    "all_formal_assets_passed": true,
+    "r05_mf01": "resolved",
+    "user_confirmation": null
+  },
+  "web_sources_checked": []
+}

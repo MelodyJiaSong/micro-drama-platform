@@ -1,0 +1,145 @@
+{
+  "worker_id": "/root/hotspot_event_fit_audit147",
+  "runtime": "Codex",
+  "stage": 2,
+  "role": "validator",
+  "level": "C1_fee_correction_implementation_only",
+  "work_unit_id": "proposal160-fee-final-check",
+  "status": "complete",
+  "blockers": [],
+  "confidence": "high",
+  "frozen": true,
+  "frozen_at": "2026-11-28T12:31:20.488959+00:00",
+  "verdict": "must_fix",
+  "fact_prose_and_P3_analogy": "passed_in_limited_scope",
+  "remaining_must_fix": 1,
+  "must_fix": [
+    {
+      "id": "C1-R01",
+      "severity": "must_fix",
+      "kind": "paired_fact_card_cross_reference",
+      "locations": [
+        "_internal/event_contract.json facts[id=F09].limits",
+        "_internal/claims.json claims[id=F09].limits"
+      ],
+      "observed": "同一专访还有后续订阅收费表述，须与F09并列",
+      "required": "改为与F07的免费OTA/免订阅费承诺并列，或等义明确指回F07；两处同时改，其余范围限定保留。",
+      "suggested_limit": "本条后续订阅收费表述须与F07的已售AI激光版免费OTA/免订阅费承诺并列；收费对象、起始时间及具体服务未完整说明，不能推成已获免费承诺的车辆以后必收费。",
+      "fact_prose_error": false,
+      "current_input_approved_without_fix": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1-common",
+      "verdict": "passed",
+      "location": "03_handoff.md:17—18,48,53,57,66",
+      "reason": "明确并列已售AI激光版免费OTA/免订阅和当前购买划算/后续收订阅费；未把后续收费抹成未知是否提过。"
+    },
+    {
+      "id": "C1-F07",
+      "verdict": "passed",
+      "location": "event_contract.F07与claims.F07",
+      "reason": "source=P20；2027计划/已售免费/免订阅忠实；limits保留截止未知、不扩大范围、与F09并列及收费对象/起始/服务未明，未推已获免费承诺车辆必收费。"
+    },
+    {
+      "id": "C1-F09-statement",
+      "verdict": "passed",
+      "location": "event_contract.F09.statement与claims.F09.claim",
+      "reason": "P20第二问答末句真实存在；时间/当前购买/后续订阅费没有新增收费细则。"
+    },
+    {
+      "id": "C1-F09-cross-reference",
+      "verdict": "must_fix",
+      "location": "event_contract.F09.limits与claims.F09.limits",
+      "reason": "两处写须与F09并列，形成自身指回，未正确指向免费承诺F07。需要两处改为须与F07并列，保留未知/禁止推同批已售车必收费。"
+    },
+    {
+      "id": "C1-P3-MS-example",
+      "verdict": "passed",
+      "location": "03_handoff.md:52,55,64",
+      "reason": "Office2024安全更新包含、新功能/下一主要版本不含，符合比较表；无新功能不等于无任何更新，也没有推出无限期维护。"
+    },
+    {
+      "id": "C1-P3-analogy-boundary",
+      "verdict": "passed",
+      "location": "03_handoff.md:53,55,57,66",
+      "reason": "对齐对象/内容/时间作为提问框架；明确不能用微软分类补汽车收费规则，不能判同车先免后收。"
+    },
+    {
+      "id": "C1-candidate-and-duration",
+      "verdict": "passed_in_declared_scope",
+      "location": "03_handoff.md:3,5,57,76,85—87",
+      "reason": "P3优先只是候选排序，未用户定案；5分钟及分段时长明确是估计，没有以方案全文或成片已验证口吻交付。"
+    },
+    {
+      "id": "C1-version",
+      "verdict": "passed_for_explicit_revision_field",
+      "location": "event_contract.revision",
+      "reason": "实际为JSON整数5；claims另有package_revision整数4，字段不同，本项只记录实际值，不擅自等同两个版本字段或改作者值。"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/03_handoff.md",
+      "sha256": "3c678651ef0910ff9768cfa74a672ae4e79c012f7ceaaf7bf138edf85ccb95d3",
+      "bytes": 11548,
+      "read_role": "full_current_reader_proposal_read; C1_common_base_and_P3_semantically_reviewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/event_contract.json",
+      "sha256": "44d6ef97d80c51bebc4bc0dcda8faf3c25a4a8eb5000d376e39277f21b06fdae",
+      "bytes": 6655,
+      "read_role": "JSON_full_parsed; revision/F07/F09_reviewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/claims.json",
+      "sha256": "f0528ae11ae4fbe0717bc83188627bd656a2374973cabbe2fe178ee09b5617ad",
+      "bytes": 4612,
+      "read_role": "JSON_full_parsed; F07/F09_reviewed"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/event_repair147/P20.html",
+      "sha256": "3be8c3f917930f8a487748b647dde179c553b309e965efbfbc68c7b776aaa537",
+      "bytes": 88496,
+      "read_role": "full_HTML_parsed; two_complete_relevant_QA_contexts_reread"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/proposal160/primary_web.txt",
+      "sha256": "16d810ecf6636a7e7cf141f71ad681a07c5d6ebedae8a86945e5223edea63221",
+      "bytes": 31160,
+      "read_role": "same_saved_source_bytes; relevant_Microsoft_FAQ_lines_reread"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/proposal160/detail_web.txt",
+      "sha256": "972f5e9ef15f57183f91a8d8ebc84ff2e318b0b621e35e9ad597e7f82220cec6",
+      "bytes": 35367,
+      "read_role": "same_saved_source_bytes; relevant_Microsoft_comparison_lines_reread"
+    }
+  ],
+  "observed_versions": {
+    "event_contract.revision": 5,
+    "event_contract.revision_type": "integer",
+    "claims.package_revision": 4,
+    "claims.package_revision_type": "integer",
+    "version_fields_not_assumed_identical": true
+  },
+  "boundaries": {
+    "only_C1_common_base_P3_and_F07_F09": true,
+    "full_package_approved": false,
+    "old_scripts_reapproved": false,
+    "user_proposal_approval": false,
+    "new_video_approved": false,
+    "fee_mapping_for_car_invented": false,
+    "other_review_scores_read": false,
+    "external_calls": 0,
+    "paid_calls": 0,
+    "author_or_old_reports_modified": false
+  },
+  "report": {
+    "path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/research/proposal160/fee_final_check.md",
+    "sha256": "7f685ef98443238a45d05601a7b5ad83df58eebb4ecc5c182e6bd623a3c4f7bf",
+    "bytes": 4296,
+    "read_role": "new_frozen_limited_implementation_check"
+  }
+}

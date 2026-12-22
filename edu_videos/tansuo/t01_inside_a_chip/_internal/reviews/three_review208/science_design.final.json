@@ -1,0 +1,71 @@
+{
+  "review_id": "three_review208/science_design.final",
+  "agent_id": "kimi",
+  "reviewer_id": "kimi",
+  "independent": true,
+  "status": "blocked",
+  "passed": false,
+  "blocker_count": 1,
+  "resolved_count": 3,
+  "hash_algorithm": "sha256",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/episode_vfx208.py",
+      "sha256": "c2211c90e54a57c445f2f8196fe0266c0f7fcc226d76af0f236f4ab3cc4e13ab"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "f0be42a1f50d8687aa8bb822d9b36515c4e1f7e0b9cb349a8b5690b35529f715"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "feba4590c25e05e717310ff01ab620d11d9c935a6196d572f99dccf111d93c68"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_fix_montage.jpg",
+      "sha256": "09dc97c82e27c4fadbc6b81375d79754ac71316395452f4bd450766a2006140f",
+      "inspection": "ReadMediaFile整图及v6_04b、v6_18局部放大"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "SD-01",
+      "title": "统一相机位移遗漏琥珀电子",
+      "locations": [
+        "storyboard/episode_vfx208.py:152-177",
+        "shot:v6_04b"
+      ],
+      "evidence": "线路在154-159行及蓝色信号在160-170行使用shifted路径；171-177行琥珀电子仍从原始PATHS取点，未加offset_x/offset_y。各层线路间相对坐标已固定，但电子基础路径与导线会随时间产生相对偏移，不是统一相机变换。",
+      "minimum_fix": "对琥珀电子基础坐标应用同一offset_x/offset_y，再叠加局部漂移；或统一所有世界对象的相机变换。用至少两个t验证电子基础路径与导线相对偏移恒定；全部世界对象零偏移也可。"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "SD-02",
+      "status": "closed",
+      "evidence": "episode_vfx208.py:207-214为v6_18加入t*6的S到D净运动；6个关态点较开态最多54个点且速度更低，符合少量慢速漏电。"
+    },
+    {
+      "id": "SD-03",
+      "status": "closed",
+      "evidence": "episode_vfx208.py:339-352取消时间层数计数；claims.json:37和science_overlays.json:29仅保留几十层数量级及AI固定层位置示意，不再声称当前AI图是精确[001]/44层模型；新样帧无数字层数计数。"
+    },
+    {
+      "id": "SD-04",
+      "status": "closed",
+      "evidence": "episode_vfx208.py:301色块为RGB(76,180,113)，G与180一致；10110100仍正确对应8位无符号180。"
+    }
+  ],
+  "scope_limitations": [
+    "仅复核4项修复及直接相关代码、限定和新montage，不重新展开整集科学审。",
+    "v6_24既有原生片明确不在本轮范围，未评价其画面、尺寸标注或空间指向。",
+    "动态判断来自代码；未播放完整视频或实际输出片段，未做逐帧渲染验证。",
+    "不替代概念、口语、视觉观众审或实际成片视觉审，不审音频、剪辑和表演。",
+    "SD-01修复并完成针对性动态复核前不得记为blockers清零或passed。"
+  ],
+  "production_sources_modified": false,
+  "outputs": [
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.final.md",
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.final.json"
+  ]
+}

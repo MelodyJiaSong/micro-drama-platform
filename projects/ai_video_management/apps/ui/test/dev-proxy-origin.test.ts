@@ -8,6 +8,7 @@
  * same-origin — the dev server was an open relay around the gate.
  */
 import { describe, expect, it, vi } from "vitest";
+import { EventEmitter } from "node:events";
 import type { ProxyOptions } from "vite";
 import { forwardedOrigin } from "../devProxyOrigin";
 import config from "../vite.config";
@@ -66,5 +67,20 @@ describe("vite.config.ts /api proxy hook", () => {
 
   it("adds no Origin when the request had none", () => {
     expect(forward(undefined)).not.toHaveBeenCalled();
+  });
+
+  it("closes an upstream SSE socket when its browser disconnects", () => {
+    const handlers: Record<string, (...args: unknown[]) => void> = {};
+    options.configure?.({ on: (name: string, fn: (...args: unknown[]) => void) => { handlers[name] = fn; } } as never, options);
+    const upstream = { destroy: vi.fn() };
+    const browser = new EventEmitter();
+    handlers.proxyRes(upstream, { url: "/api/events?client=test" }, browser);
+    browser.emit("close");
+    expect(upstream.destroy).toHaveBeenCalledOnce();
+    const ordinary = { destroy: vi.fn() };
+    const response = new EventEmitter();
+    handlers.proxyRes(ordinary, { url: "/api/tree" }, response);
+    response.emit("close");
+    expect(ordinary.destroy).not.toHaveBeenCalled();
   });
 });

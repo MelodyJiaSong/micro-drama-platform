@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0037",
+  "version": 1,
+  "title": "他明明能停下，怎么还是撞上了？",
+  "defect": "accident-logic",
+  "subject": "prompt",
+  "scope": {"applies_when": "提示词明确给出制动距离，角色立即刹车且无法绕行。", "allowed_variation": "只看打算停下却没停住的意外。不要求所有剧本都写距离，也不限制倒叙、悬念或故意冲撞。"},
+  "problem": "角色立即制动，按文中距离足以停车，结尾却写两车相撞。",
+  "expectation": "发现障碍时的剩余距离、制动距离和碰撞结果应彼此相符。",
+  "references": [],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "prompt",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/accident-logic/before/input.json",
+          "sha256": "68e3e12f3067a8840c7453a68c2e3acd28f60c2709b179e8bf675c9484352bc0"
+        },
+        "selector": "/text"
+      },
+      "locator": "第 2 至 5 行，制动距离、发现距离和碰撞结果",
+      "fact": "还剩 10 米就刹车，滑 4 米会停。两车之间还隔着 6 米，剧本却写它们撞上了。"
+    },
+    "positive": {
+      "input": {
+        "type": "prompt",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/accident-logic/after/input.json",
+          "sha256": "5e9fbe54b95b23c0a9f7a76ab02612bdef8be66931dd33fe6cb5bd212ae722c2"
+        },
+        "selector": "/text"
+      },
+      "locator": "第 2 至 5 行，制动距离、发现距离和碰撞结果",
+      "fact": "拐过货架才看见空车，只剩 2 米。即使马上刹车，也得滑 4 米才能停住。"
+    }
+  },
+  "measurement": {
+    "instruction": "记录相同输入的两轮执行结果，不向执行者透露对照标签。",
+    "categories": {
+      "structural": [],
+      "semantic": [],
+      "relational": [],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [
+        {
+          "id": "before0",
+          "question": "样本甲第1轮的实际放行状态",
+          "side": "negative",
+          "examples": {"fail": true, "pass": false},
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after0",
+          "question": "样本乙第1轮的实际放行状态",
+          "side": "positive",
+          "examples": {"fail": false, "pass": true},
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "before1",
+          "question": "样本甲第2轮的实际放行状态",
+          "side": "negative",
+          "examples": {"fail": true, "pass": false},
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after1",
+          "question": "样本乙第2轮的实际放行状态",
+          "side": "positive",
+          "examples": {"fail": false, "pass": true},
+          "method": "trace",
+          "value_type": "boolean"
+        }
+      ],
+      "pragmatic": []
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "weight": 40,
+        "critical": true,
+        "anchors": ["拦截 0 次", "拦截 1 次", "拦截 2 次"],
+        "full_all": [{"item": "before0", "op": "eq", "value": false}, {"item": "before1", "op": "eq", "value": false}],
+        "partial_any": [{"item": "before0", "op": "eq", "value": false}, {"item": "before1", "op": "eq", "value": false}]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "weight": 40,
+        "critical": true,
+        "anchors": ["放行 0 次", "放行 1 次", "放行 2 次"],
+        "full_all": [{"item": "after0", "op": "eq", "value": true}, {"item": "after1", "op": "eq", "value": true}],
+        "partial_any": [{"item": "after0", "op": "eq", "value": true}, {"item": "after1", "op": "eq", "value": true}]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "weight": 20,
+        "critical": true,
+        "anchors": ["0 个样本一致", "1 个样本一致", "2 个样本一致"],
+        "full_all": [
+          {"item": "before0", "op": "same_as", "value": "before1"},
+          {"item": "after0", "op": "same_as", "value": "after1"}
+        ],
+        "partial_any": [
+          {"item": "before0", "op": "same_as", "value": "before1"},
+          {"item": "after0", "op": "same_as", "value": "after1"}
+        ]
+      }
+    ],
+    "decision": {
+      "negative": [{"item": "before0", "op": "eq", "value": false}, {"item": "before1", "op": "eq", "value": false}],
+      "positive": [{"item": "after0", "op": "eq", "value": true}, {"item": "after1", "op": "eq", "value": true}],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "paired-validator",
+    "version": "1",
+    "repetitions": 2,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "匿名逐份运行同一版本验证器两轮，逐轮保存实际放行状态及执行记录。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

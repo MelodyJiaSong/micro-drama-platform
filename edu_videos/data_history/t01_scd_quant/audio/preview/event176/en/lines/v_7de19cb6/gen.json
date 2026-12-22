@@ -1,0 +1,58 @@
+{
+ "retry_of": "89a7020f-ecf7-5b89-8256-d18840d53fa0",
+ "retry_reason": "Confirmed failed status30, no audio artifact or result item; isolated retry of English l11.",
+ "retry_lines": [
+  "l_5d3b17a60d"
+ ],
+ "voice": {
+  "voice_id": "7200262470802346557"
+ },
+ "items": [
+  {
+   "id": "l_f191a9f4c4",
+   "text": "On February fifth, we mark the old row as no longer our current record. We end its system-time interval, but leave its valid-time dates unchanged. It still shows what we knew before the notice. In the same transaction, we add the corrected Sales and Engineering rows. Both new rows start their system-time intervals on the fifth.",
+   "attempts": [
+    1
+   ]
+  },
+  {
+   "id": "l_22ad7b6cee",
+   "text": "We check two dates for each row. The business date must fall inside its valid-time interval. Our chosen record date must fall inside its system-time interval. Keep asking about February third. Using records as of February third gives Sales. Using records as of February sixth gives Engineering. Only the record date changes. Both intervals include their start and exclude their end.",
+   "attempts": [
+    1
+   ]
+  },
+  {
+   "id": "l_3bba0af303",
+   "text": "We changed an old row when we added its system end date. So this table itself isn't append-only. But we can keep an append-only event log and use it to rebuild the same bitemporal table. Keep every change and both kinds of dates, then apply the rules for duplicates, ordering and corrections. Two date columns alone aren't enough.",
+   "attempts": [
+    1
+   ]
+  },
+  {
+   "id": "l_ae95387fe4",
+   "text": "Your turn. For the business date February third, which department do we get using this table's records as of February third? And which do we get as of February sixth?",
+   "attempts": [
+    1
+   ]
+  },
+  {
+   "id": "l_5072c2fe06",
+   "text": "Sales, then Engineering. There was one transfer, with a late notice. Bitemporal history preserves both the corrected business history and what our table knew at an earlier point. The different answers don't imply a second transfer.",
+   "attempts": [
+    1
+   ]
+  },
+  {
+   "id": "l_ba883a9f66",
+   "text": "Ask what you need to know. Where does Lin work now? Where did Lin work on a past date? Or what did our table say about that date before the notice arrived? Keep the history those answers need. You can also keep the change messages and use them to build these tables. The approaches can work together.",
+   "attempts": [
+    1
+   ]
+  }
+ ],
+ "generation": {
+  "model": "seed_audio",
+  "review_rejected": false
+ }
+}

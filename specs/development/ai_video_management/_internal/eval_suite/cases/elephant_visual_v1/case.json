@@ -1,0 +1,34 @@
+{
+  "case_id": "elephant_visual_v1",
+  "title": "象尸取肉｜视觉制作与审查回归 v1",
+  "problem": "图片占比太小、不够吸引人",
+  "source_preview": "http://127.0.0.1:5174/episode-preview?path=edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery&audio=1",
+  "scope": "检测和预防同类静态视觉问题，保持原预览不变；不是网站修复或全流程成片验收。",
+  "files": {
+    "manifest.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/manifest.json",
+    "oracle.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/oracle.json",
+    "dataset.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/dataset.json",
+    "graders.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/graders.json",
+    "runner_inputs/review.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/runner_inputs/review.json",
+    "runner_inputs/production.json": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/runner_inputs/production.json"
+  },
+  "status": "ready_for_regression_execution; positive_calibration_pending",
+  "controls": {
+    "production_frontend": "read_only",
+    "generation_submitted": false,
+    "targets_created": 0,
+    "runs_created": 0
+  },
+  "verification": "python specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/verify_case.py",
+  "protocol": [
+    "先校验manifest；输入缺失或hash不符记invalid，不能当模型质量失败。",
+    "分别登记待测审查流程和制作流程版本（模型、prompt、规则源码及runner快照），各建独立run；不要把两项揉成一个总分。",
+    "审查重放仅发送review输入白名单；制作重放仅发送production输入白名单；制作测试不透露已知问题。",
+    "每轮首个质量结果固定为trial结果；重复运行事前约定次数（建议至少3次观察波动，不作统计保证），不挑最好一次。",
+    "提交真实输出、证据路径及SHA、耗时和成本；评分者按冻结oracle判，尚未独立查看的项保持pending。",
+    "审查流程必须检出这份已知负例；制作流程的新产物按同一rubric审，不以长得像某个唯一金图为目标。",
+    "报告分别给漏检数/已执行审查数、通过的制作trial数/计划制作数、待审与故障数；未执行不填0%或100%。",
+    "这是公开回归题，修改规则后另找未参与调试的题目做泛化验证。"
+  ],
+  "contract_id": "a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f"
+}

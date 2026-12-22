@@ -1,0 +1,602 @@
+{
+  "run": {
+    "id": "2f2333fddd4d44bda62a48250af382bb",
+    "policy_sha256": "ca09e8254774b3ead20ebebfa87bdd9817f0cc736bfe3ca40dd7e0db3a325e4f",
+    "task": "acceptance",
+    "name": "石片与骨痕｜第1集修订版 · 正文素材性质提示",
+    "revision": 3,
+    "created_at": "2026-12-13T05:55:43.708282+00:00",
+    "updated_at": "2026-12-13T05:57:41.673408+00:00",
+    "status": "completed",
+    "dataset": {
+      "id": "material-zh455ep01-42820cdd965e",
+      "name": "石片与骨痕 · 正文素材提示复验",
+      "version": "1",
+      "description": "沿用 no_material_labels_v1 规则，单独绑定修订后第1集。",
+      "cases": [
+        {
+          "id": "material-labels-001",
+          "name": "正文无素材性质提示",
+          "input": "{\"exception\": \"只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\", \"not_targeted\": \"普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\", \"rule\": \"素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\", \"sha256\": \"42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd\", \"video\": \"edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r2/elephant.zh.s1.34s.mp4\"}",
+          "reference": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/no_material_labels_v1/case.json SHA256=80e8db7c4c3c8f2515a9616f9e9e4987f441ca222fae8d832fa9a8b451c84f34",
+          "tags": [
+            "artifact_acceptance",
+            "ui:/evals/dataset/no-material-labels"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "material-label-compliance-v1"
+          ]
+        }
+      ]
+    },
+    "target": {
+      "id": "material-artifact-42820cdd965e",
+      "name": "石片与骨痕 · 第1集修订版",
+      "version": "42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd",
+      "provider": "local_artifact",
+      "model": "被测对象为已有视频；独立审稿模型具体标识未暴露",
+      "prompt": "素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\n只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\n普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\n正文任一可确认的画面出现素材性质提示即不合格，记录镜头/时间、原文和所在区域；改成同义词、移到角落或短暂闪现仍违反规则。\n核对完整视频及可见文字层，正文没有此类提示；若有提示，只出现在符合例外的首尾独立提醒页。仅代表本条规则通过。\n材料缺失、画面不可辨认、未覆盖完整视频或无法判定是否独立提醒页时保持待审，不用没搜到关键词冒充通过。",
+      "tools": [
+        "ffprobe",
+        "OpenCV",
+        "view_image"
+      ],
+      "parameters": {
+        "eval_task": "acceptance",
+        "case_path": "/evals/dataset/no-material-labels",
+        "source_video_sha256": "42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd",
+        "sampling": "816帧逐帧比对，43组图文状态，144帧动态区域，完整文字层。",
+        "generation_rerun": false
+      },
+      "notes": "成品独立验收。检查全部文字层、解码分组和动态区。语义意见与自动判定分列。"
+    },
+    "graders": [
+      {
+        "id": "material-label-compliance-v1",
+        "name": "正文素材性质提示合规",
+        "kind": "manual",
+        "rule": "",
+        "rubric": "素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\n只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\n普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\n正文任一可确认的画面出现素材性质提示即不合格，记录镜头/时间、原文和所在区域；改成同义词、移到角落或短暂闪现仍违反规则。\n核对完整视频及可见文字层，正文没有此类提示；若有提示，只出现在符合例外的首尾独立提醒页。仅代表本条规则通过。\n材料缺失、画面不可辨认、未覆盖完整视频或无法判定是否独立提醒页时保持待审，不用没搜到关键词冒充通过。",
+        "threshold": 1,
+        "weight": 1,
+        "critical": true,
+        "calibration": []
+      }
+    ],
+    "fingerprint": "dc6886d3aa1670d82c396cc2abbe3f196f4889998498a7d6f2abe96662b4f1d6",
+    "split": "regression",
+    "repetitions": 1,
+    "pass_threshold": 1,
+    "trials": [
+      {
+        "id": "material-labels-001:1",
+        "case_id": "material-labels-001",
+        "attempt": 1,
+        "status": "inconclusive",
+        "output": "{\n  \"verdict\": \"pass\",\n  \"score\": 1,\n  \"summary\": \"第 2 轮复验通过。首镜图签“石器”“肋骨”指向出土物，属于知识标注。后六镜与本人上轮验收的解码画面一致。全片未见素材真假、来源性质或生成方式提示。首尾均在讲解，无须适用独立提醒页例外。仅本条规则通过。\",\n  \"issues\": [],\n  \"evidence_viewed\": [\n    \"task.json\",\n    \"layers.json\",\n    \"captions.ass（比对）\",\n    \"review/coverage.json\",\n    \"review/screen0.png\",\n    \"review/074.png\",\n    \"两轮 elephant.zh.s1.34s.mp4 全片解码帧逐帧比对\",\n    \"两轮全部 55 对审查 PNG 的 SHA-256 比对\",\n    \"沿用本人第一轮对 V02 至 V07 的目视证据，包括 37 个图文状态、航拍区域 144 帧缩略图和 7 张原尺寸帧\"\n  ],\n  \"limitations\": [\n    \"本轮目视范围为 screen0 和 074，后六镜依据逐帧比对沿用上轮目视核验。未逐帧原尺寸观看全部 816 帧，缩略及压缩可能掩盖极细微变化。\",\n    \"仅审画面上的素材性质提示，未审声音、事实或许可合规性。\"\n  ],\n  \"coverage\": {\n    \"video_sha256\": \"42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd\",\n    \"prior_video_sha256\": \"7d2b355a15b5eb08a094e02e8fb0944bc622507a8126c44728acb23a11e03a2a\",\n    \"duration_seconds\": 34,\n    \"fps\": 24,\n    \"decoded_frames\": 816,\n    \"frame_range_inclusive\": [\n      0,\n      815\n    ],\n    \"state_groups\": 43,\n    \"groups_by_shot\": {\n      \"V01\": 6,\n      \"V02\": 7,\n      \"V03\": 6,\n      \"V04\": 4,\n      \"V05\": 6,\n      \"V06\": 5,\n      \"V07\": 9\n    },\n    \"full_size_viewed\": [\n      \"074.png\"\n    ],\n    \"current_screen0\": [\n      0,\n      5,\n      35,\n      39,\n      74,\n      128,\n      144,\n      150\n    ],\n    \"inherited_frames_inclusive\": [\n      144,\n      815\n    ],\n    \"inherited_full_size\": [\n      \"234.png\",\n      \"335.png\",\n      \"420.png\",\n      \"492.png\",\n      \"611.png\",\n      \"774.png\",\n      \"810.png\"\n    ],\n    \"inherited_flight_thumbnails\": 144,\n    \"method\": \"FFmpeg framemd5 逐帧比对，首镜 144 帧不同，后续 672 帧完全一致。55 对 PNG 仅 screen0 及首镜 6 张原图不同。两轮字幕文件一致，首镜文字相同，后六镜图层一致。\"\n  }\n}\n",
+        "trace": "独立上下文验收。原报告见 edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review.md",
+        "artifacts": [
+          "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r2/elephant.zh.s1.34s.mp4",
+          "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/response.json",
+          "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review.md",
+          "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/coverage.json"
+        ],
+        "latency_ms": null,
+        "cost": null,
+        "error": "",
+        "judgements": [
+          {
+            "grader_id": "material-label-compliance-v1",
+            "status": "pass",
+            "score": 1,
+            "evidence": "第 2 轮复验通过。首镜图签“石器”“肋骨”指向出土物，属于知识标注。后六镜与本人上轮验收的解码画面一致。全片未见素材真假、来源性质或生成方式提示。首尾均在讲解，无须适用独立提醒页例外。仅本条规则通过。 详见 edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review.md",
+            "reviewer": "/root/accept297"
+          }
+        ]
+      }
+    ]
+  },
+  "report": {
+    "id": "2f2333fddd4d44bda62a48250af382bb",
+    "name": "石片与骨痕｜第1集修订版 · 正文素材性质提示",
+    "status": "completed",
+    "created_at": "2026-12-13T05:55:43.708282+00:00",
+    "target": "石片与骨痕 · 第1集修订版",
+    "target_version": "42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd",
+    "dataset": "石片与骨痕 · 正文素材提示复验",
+    "fingerprint": "dc6886d3aa1670d82c396cc2abbe3f196f4889998498a7d6f2abe96662b4f1d6",
+    "total": 1,
+    "planned": 1,
+    "counts": {
+      "pass": 0,
+      "fail": 0,
+      "inconclusive": 1,
+      "invalid": 0,
+      "not_applicable": 0,
+      "error": 0,
+      "pending_output": 0,
+      "awaiting_review": 0
+    },
+    "pass_rate": null,
+    "submitted": 1,
+    "first_pass_rate": null,
+    "decided": 0,
+    "coverage": 1.0,
+    "decision_rate": 0.0,
+    "gate": "inconclusive",
+    "original_gate": null,
+    "decisions": [
+      {
+        "trial_id": "material-labels-001:1",
+        "task": "acceptance",
+        "checks": [
+          {
+            "id": "count",
+            "name": "原报告计数",
+            "status": "pass",
+            "evidence": "原报告标记 0 个正文违规镜头。仅复核报告计数。"
+          },
+          {
+            "id": "coverage",
+            "name": "完整性",
+            "status": "inconclusive",
+            "evidence": "未证明完整观看，不能推断全片无违规。"
+          },
+          {
+            "id": "opinions",
+            "name": "语义验收",
+            "status": "inconclusive",
+            "evidence": "收到 1 项人工或模型意见。未独立证明画面语义，意见不参与自动判定。"
+          }
+        ],
+        "status": "inconclusive",
+        "reason": "未证明完整观看，不能推断全片无违规。 收到 1 项人工或模型意见。未独立证明画面语义，意见不参与自动判定。",
+        "evidence_id": "3bf1c4ef7439de364ee831b201e5e997b71c1ec257e506f97a984a3e92add766",
+        "measurement_id": "confirmed_body_overlay_shots"
+      }
+    ],
+    "latency_ms": null,
+    "latency_samples": 0,
+    "cost": null,
+    "cost_samples": 0
+  },
+  "evidence_records": [
+    {
+      "trial_id": "material-labels-001:1",
+      "output_source_id": "output",
+      "capture_mode": "at_execution",
+      "observations": [],
+      "measurements": [
+        {
+          "id": "confirmed_body_overlay_shots",
+          "name": "确认的正文违规镜头",
+          "value": 0,
+          "unit": "镜头",
+          "status": "derived",
+          "method": "独立验收报告按镜头去重",
+          "formula": "len(unique(issues.shot where issue_code=material_identity_overlay and exception_applicable=false))",
+          "inputs": {},
+          "source_ids": [
+            "output"
+          ],
+          "limitations": [
+            "只证明报告计数。"
+          ]
+        },
+        {
+          "id": "decoded_frames",
+          "name": "实际解码帧数",
+          "value": 816,
+          "unit": "帧",
+          "status": "measured",
+          "method": "逐帧解码并按图文变化分组",
+          "formula": "",
+          "inputs": {},
+          "source_ids": [
+            "video",
+            "coverage",
+            "verify"
+          ],
+          "limitations": [
+            "不等于逐帧原尺寸人工审阅。"
+          ]
+        },
+        {
+          "id": "full_temporal_coverage",
+          "name": "逐帧原尺寸观看覆盖率",
+          "value": null,
+          "unit": "fraction",
+          "status": "not_measured",
+          "method": "独立验收以状态分组、文字层和动态区进行，非逐帧全尺寸观看。",
+          "formula": "",
+          "inputs": {},
+          "source_ids": [
+            "review"
+          ],
+          "limitations": [
+            "完整解码不等于逐帧人工判定。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "video",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r2/elephant.zh.s1.34s.mp4",
+          "sha256": "42820cdd965e7b7feb27f0d0c51915ed7d753942e182636dd7bd192e6d674dcd"
+        },
+        {
+          "id": "output",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/response.json",
+          "sha256": "03976fb7101e6652b9cb508fa926526a477b3741013a1de61e5fb81a46d822c4"
+        },
+        {
+          "id": "review",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review.md",
+          "sha256": "72a3821131ce78f4f8fb4020b8ac685482365879267714d35246a44811e3f44f"
+        },
+        {
+          "id": "task",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/task.json",
+          "sha256": "0f65870ac6b06020755517e51ce8660bb750f90c44e3c554d06d03c21d36633b"
+        },
+        {
+          "id": "coverage",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/coverage.json",
+          "sha256": "820a33333cf0992a51c6148ab2f536b6e553a18fbf0f490019dffc61bec11985"
+        },
+        {
+          "id": "layers",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/layers.json",
+          "sha256": "eca65c50e58fd8b9968f8bba2a4ce3f03dfcff56fc739110c62c9a95d57b2376"
+        },
+        {
+          "id": "captions",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/captions.ass",
+          "sha256": "451f947865f41209b576ca22f8533bd407639eb85786a1d93d2714dc9b6a2ba8"
+        },
+        {
+          "id": "edit",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/edit_check.json",
+          "sha256": "bdcab553834dcff147691d8578d6db1e6a3ee3e7ad6c87dcd5cf282b8300ded3"
+        },
+        {
+          "id": "verify",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/check.py",
+          "sha256": "f33bc28c307e38ab6f2b29b44f8f9839e076828019f4da96efb246b3f77341c0"
+        },
+        {
+          "id": "frame_000",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/000.png",
+          "sha256": "ac8889a4fc3478b98fe1967599828da463435aa5c7f084b1dde5939c86071fce"
+        },
+        {
+          "id": "frame_005",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/005.png",
+          "sha256": "690d00ed2b9418e926fc4056b8a5e98273685c227bbc5797c959a6915b0436ee"
+        },
+        {
+          "id": "frame_035",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/035.png",
+          "sha256": "8c64752eff4cab724513791579354b29c998eb7d5907017d505a95a5780aa489"
+        },
+        {
+          "id": "frame_039",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/039.png",
+          "sha256": "c14eb95a2d4e934cb89915e6d9111fd66b4347a93b16349bc5c5635d482386f4"
+        },
+        {
+          "id": "frame_074",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/074.png",
+          "sha256": "383376df115f58ac4d7c4f5d6052300070d2db8b6e0b31c00805d3145000da85"
+        },
+        {
+          "id": "frame_128",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/128.png",
+          "sha256": "a309ebdff449ee3da74399f6d79a11e17342b4e95605c71dcbb8ce2fccc65e90"
+        },
+        {
+          "id": "frame_144",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/144.png",
+          "sha256": "95b23b18ed5e649d8ce92be11665479c4b8d0bcaa3a50a4d9b7a0cb026dc67a2"
+        },
+        {
+          "id": "frame_150",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/150.png",
+          "sha256": "03831edeb2d96b5015ad33aef48819fb6f76f436b77b30c84c35a5478791311d"
+        },
+        {
+          "id": "frame_167",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/167.png",
+          "sha256": "8531f11ca1bdd76013284bf1b6dcd82b7e0a61b829f2acd93643e720322f5204"
+        },
+        {
+          "id": "frame_168",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/168.png",
+          "sha256": "5f01e08173090e7bfce51612c8021b6f5377bfa4a9361f55cb23285800545c9b"
+        },
+        {
+          "id": "frame_198",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/198.png",
+          "sha256": "5cd7e4b36e6e274c798491b69c67f722efcb195b4e1fd71eba08696f2f37b63f"
+        },
+        {
+          "id": "frame_234",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/234.png",
+          "sha256": "68ff003ce574b8841553189fc710ff338e1ed36aceaeb128f1452cc3c615f975"
+        },
+        {
+          "id": "frame_277",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/277.png",
+          "sha256": "c478d2d51c4db9974174ac6f6fdb31e4e81cb4bfa0f97e785ada4f6ed2589d27"
+        },
+        {
+          "id": "frame_288",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/288.png",
+          "sha256": "d501ce12875b9959de969a196ed1df564305ef741c511e9f7bc96ab5f909b001"
+        },
+        {
+          "id": "frame_293",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/293.png",
+          "sha256": "e88c7354ac5d757fe1f486bdd67b0850b20530f811e6212af28e18e0ea8e11c3"
+        },
+        {
+          "id": "frame_305",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/305.png",
+          "sha256": "91cb69164d6aa4bcf01e0b12bbf30438bc8b56ebd6718fdd6a97f7086f3aa1ac"
+        },
+        {
+          "id": "frame_331",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/331.png",
+          "sha256": "7b25464ac17e63f4760ddf1e82f63f51e385e467120d1dbbddd823f82fc66bd7"
+        },
+        {
+          "id": "frame_335",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/335.png",
+          "sha256": "7f74f68c5aa21e3a0210c972af75a37982d546519195a1ab4948a779489defdc"
+        },
+        {
+          "id": "frame_372",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/372.png",
+          "sha256": "83139471df6f956d50c77ba9e51c6e92dda1e4d6bb4076490e55c7d691b04e0f"
+        },
+        {
+          "id": "frame_384",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/384.png",
+          "sha256": "93fd706faebcd0ea07981f669d94a52fb08cf04446e01975700a0c73ae951d81"
+        },
+        {
+          "id": "frame_389",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/389.png",
+          "sha256": "38f5e806dd41c1e096332caa6d32306738b852ab55c569b79ef428a87d57580b"
+        },
+        {
+          "id": "frame_420",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/420.png",
+          "sha256": "151e85dee94d94317dd7931a5d3e5f8858fe5f7b1c217bc48f4df4d05c2dc6c5"
+        },
+        {
+          "id": "frame_452",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/452.png",
+          "sha256": "15a88f41526d8c21d0793c6063d90477328e950177dc8f564bafc4fe64418f5d"
+        },
+        {
+          "id": "frame_456",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/456.png",
+          "sha256": "bd96a82f6c36f9b8152feec58cf61c1ca48f07ecce167fd80f39f30c476d6fd7"
+        },
+        {
+          "id": "frame_461",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/461.png",
+          "sha256": "8d59dabdb5d92fc780a3c5f9ccf8c3e92ccf7982038bd74f1caa59829992fc1a"
+        },
+        {
+          "id": "frame_476",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/476.png",
+          "sha256": "c48f299882a5756eb3fc0c552f07bdb0a632525ba327ab32d173cdda195702fc"
+        },
+        {
+          "id": "frame_488",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/488.png",
+          "sha256": "a3391c3ea5d9c7537bf9711dbc408dc1a76c2efe7d87b1fb23a8b1c46a201d46"
+        },
+        {
+          "id": "frame_492",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/492.png",
+          "sha256": "d192b46e96ad93a13ea2af0d6560b180b9a1090eb98429402b1d03ec6cfaeee9"
+        },
+        {
+          "id": "frame_528",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/528.png",
+          "sha256": "90a0965bb268f970d7c279ead592ead7d3a8d3a42777073bf9e453bc099d25ec"
+        },
+        {
+          "id": "frame_552",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/552.png",
+          "sha256": "f2c556023b3a6430c624f56e7a61f542bd5ef2c4e8f7bc1651950a28062a3bee"
+        },
+        {
+          "id": "frame_557",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/557.png",
+          "sha256": "c4e63417876a850b910bf8aa4e02ed9474f19c7cf718cc1e0b88962b0bc2c376"
+        },
+        {
+          "id": "frame_600",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/600.png",
+          "sha256": "e9d2c7c5eaeeccdaa39375babefaa24df9642f9ff142e397658455f2fa2a8064"
+        },
+        {
+          "id": "frame_611",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/611.png",
+          "sha256": "95277f70334b1f6ae3f81a5c5ad83ac9a8acd706f74ab691300f64d12c42dd04"
+        },
+        {
+          "id": "frame_666",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/666.png",
+          "sha256": "fa1e4156e6370525f37c0e932b37cf7211c88f278822c5cccc98fd2a84026d11"
+        },
+        {
+          "id": "frame_672",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/672.png",
+          "sha256": "d654429f30dd560a9a757758741ba76bd64973c3386334b8959009b51e2589b2"
+        },
+        {
+          "id": "frame_678",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/678.png",
+          "sha256": "6824ccfd58e600325b4c1f0cb9be5dd055fcd3ce30e91c2002ff8f94e4f55aff"
+        },
+        {
+          "id": "frame_697",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/697.png",
+          "sha256": "476df3bd51fbc7fdf78b62d6884c6b14531cef519d0196acc1dee99d5d78c685"
+        },
+        {
+          "id": "frame_702",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/702.png",
+          "sha256": "71b98b6a229ca477934af53ad849189ef12b9816e8c6f9ba612fcdbc3014a6da"
+        },
+        {
+          "id": "frame_733",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/733.png",
+          "sha256": "0f67e641d3a75f9a79d1c2053411d45fad55e38757453c8a05b18a49f0ae618e"
+        },
+        {
+          "id": "frame_754",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/754.png",
+          "sha256": "8574e20b94251e680daec36b449c5285742c0408cd8b42372ba1d8827291b092"
+        },
+        {
+          "id": "frame_768",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/768.png",
+          "sha256": "abd6d127cdcc0490215bbdc0b135ba374818163bbf916376744d16bd0dbcf83b"
+        },
+        {
+          "id": "frame_774",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/774.png",
+          "sha256": "286a5e72068b6757046f4e1f50c6feb398aedee9662eb42f05c98da8b094745c"
+        },
+        {
+          "id": "frame_810",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/810.png",
+          "sha256": "91b25d31e53719ab7c0a1ad998ec8d3a66062cfca0f8f6676e1080cf3cea60fc"
+        },
+        {
+          "id": "frame_flight0",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight0.png",
+          "sha256": "c7cd5a201e0bbbcbfa45bec77f3ecac573c87ce92d12153ed7e4cc038addf109"
+        },
+        {
+          "id": "frame_flight1",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight1.png",
+          "sha256": "25f91d80a8a18189b7bba6262511b3e1373da6ce721a54ddb6310cf6c3aeea91"
+        },
+        {
+          "id": "frame_flight2",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight2.png",
+          "sha256": "a5b227607dcdcaf9eb66224ba30783f10153d703930484c762a2af556d8b6448"
+        },
+        {
+          "id": "frame_flight3",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight3.png",
+          "sha256": "6385b7efe1e518838e502df246fa04c33c8c071f3d1be0f16824f230d59d3faa"
+        },
+        {
+          "id": "frame_flight4",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight4.png",
+          "sha256": "f111af4e3bd9d56404f4dd3e5ae9dede133db6ec78231b3a2b67a726b28b0d34"
+        },
+        {
+          "id": "frame_flight5",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/flight5.png",
+          "sha256": "92e53aefe744fa762406e1801427023b1b7c4f98f04b69aac31236b30322498b"
+        },
+        {
+          "id": "frame_screen0",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen0.png",
+          "sha256": "3c5c4ccf9c918bc32363d22b6ea08721b9c2b27807804b1eade57fc587bf8e85"
+        },
+        {
+          "id": "frame_screen1",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen1.png",
+          "sha256": "e8a4dd3a96df3811ffe6879a150992703758158d494e30b9539bed217811f09a"
+        },
+        {
+          "id": "frame_screen2",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen2.png",
+          "sha256": "6ab8282dbd23d38428b1dead04bc592022c44e47c16b7f7f567386158ed1a776"
+        },
+        {
+          "id": "frame_screen3",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen3.png",
+          "sha256": "354523f1af807f76c2e6c5bbcc413cfab91b2bc57cb0752d1d1f3d2cf60fc42e"
+        },
+        {
+          "id": "frame_screen4",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen4.png",
+          "sha256": "b117a6f7e6ec2257ecb777f189cb059d81d20dd89a697168c1739d294490497f"
+        },
+        {
+          "id": "frame_screen5",
+          "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval297b/review/screen5.png",
+          "sha256": "bdd0b9c14d59aa1e13804ebc0de1ab49f790380c25137e712aabdb7b835c6562"
+        }
+      ],
+      "notes": [
+        "本轮只验收第1集。独立判断和自动判定分列。未复测完整两集制作流程。",
+        "独立验收耗时和费用没有精确回执。"
+      ],
+      "id": "3bf1c4ef7439de364ee831b201e5e997b71c1ec257e506f97a984a3e92add766",
+      "run_id": "2f2333fddd4d44bda62a48250af382bb",
+      "recorded_at": "2026-12-13T05:57:41.844878+00:00",
+      "run_revision": 3,
+      "output_sha256": "03976fb7101e6652b9cb508fa926526a477b3741013a1de61e5fb81a46d822c4"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "60d5ccd01951a531664c6d09f4e40f66122a7b33746167e5596e2aec7331929a",
+      "run_id": "2f2333fddd4d44bda62a48250af382bb",
+      "evidence_id": "3bf1c4ef7439de364ee831b201e5e997b71c1ec257e506f97a984a3e92add766",
+      "created_at": "2026-12-13T05:57:42.333129+00:00",
+      "kind": "reviewed_run",
+      "target_rerun": false,
+      "definition": {
+        "id": "acceptance",
+        "version": "2",
+        "name": "只核对可复算事实",
+        "description": "不判定语义质量",
+        "measurement_id": "confirmed_body_overlay_shots",
+        "focus_shot": "正文",
+        "defect_code": "material_identity_overlay"
+      },
+      "definition_sha256": "6feae8d20a84c063bd3c303f79a0de23d785b195db040b2fdac7c8258ba79169",
+      "trial_sha256": "e8b26cddd0dc688423e5756bd3b3385be217dde8427431be4928cf1f6ddf01ca",
+      "policy_sha256": "ca09e8254774b3ead20ebebfa87bdd9817f0cc736bfe3ca40dd7e0db3a325e4f",
+      "evidence_sha256": "b5d97c0b92b6dfe5ab92537a9b3125bb588b1a64c4ad0758871c48ff6a18770b",
+      "implementation_sha256": "71d0e41881293e672e029fd70d5406cb45971549d77ababe9bc60b1352a1baf8",
+      "implementation_path": ".audit/eval_suite/implementations/71d0e41881293e672e029fd70d5406cb45971549d77ababe9bc60b1352a1baf8.py",
+      "status": "inconclusive",
+      "checks": [
+        {
+          "id": "count",
+          "name": "原报告计数",
+          "status": "pass",
+          "evidence": "原报告标记 0 个正文违规镜头。仅复核报告计数。"
+        },
+        {
+          "id": "coverage",
+          "name": "完整性",
+          "status": "inconclusive",
+          "evidence": "未证明完整观看，不能推断全片无违规。"
+        },
+        {
+          "id": "opinions",
+          "name": "语义验收",
+          "status": "inconclusive",
+          "evidence": "收到 1 项人工或模型意见。未独立证明画面语义，意见不参与自动判定。"
+        }
+      ]
+    }
+  ],
+  "evidence_status": "recorded"
+}

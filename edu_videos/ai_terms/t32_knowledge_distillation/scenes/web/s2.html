@@ -1,0 +1,31 @@
+<style>
+  .eb{position:absolute;left:var(--mx);top:var(--mt)} #art{position:absolute;left:60px;top:100px}
+  .head{position:absolute;left:850px;top:180px;width:850px}.head .h1{margin-bottom:12px}
+  .hard{position:absolute;left:950px;top:400px;width:650px;text-align:center}
+  .note{position:absolute;left:840px;top:800px;width:900px;text-align:center}
+  #similar{position:absolute;left:860px;top:800px;width:850px;text-align:center}
+  #warning{position:absolute;left:750px;top:730px;width:1050px;text-align:center}
+  .srcline{position:absolute;left:120px;top:770px}
+ html[lang=en] #similar,html[lang=en] #clue{font-size:54px;top:810px}
+</style>
+<div class="eb eyebrow" data-zh="02 · 答案之外的信息" data-en="02 · BEYOND THE ANSWER"></div>
+<svg id="art" width="1800" height="800"></svg>
+<div class="head" id="hardHead"><div class="eyebrow" data-zh="普通标签" data-en="HARD LABEL"></div><div class="h1" data-zh="只给唯一答案" data-en="Only the correct class"></div></div>
+<div class="hard" id="hard"><div class="h1" data-zh="答案：2" data-en="Answer: 2"></div><div class="h2 sub" data-zh="其他都不是" data-en="Everything else: no"></div></div>
+<div class="head" id="softHead"><div class="eyebrow" data-zh="老师的软答案" data-en="THE TEACHER'S SOFT ANSWER"></div><div class="h1" data-zh="一整排可能性" data-en="A distribution of possibilities"></div></div>
+<div class="note h1" id="similar" data-zh="这张图：2 和 1 难分" data-en="This image: 2 or 1?"></div>
+<div class="note h1" id="clue" data-zh="仅这张图：2 和 1 难分" data-en="This image only: 2 or 1?"></div>
+<div class="h2" id="warning" data-zh="老师判断不一定对" data-en="The teacher can be wrong"></div>
+<div class="srcline src" data-zh="真实测试图 · 标签 2" data-en="Real test image · label 2"></div>
+<script>
+const svg=d3.select("#art"), dg=digit(svg,"digit",D.example.image,160,130,58);
+const soft=probabilityBars(svg,"soft",850,340,650,85,[...D.example.classes,EDU.tr("其他","Other")],[...D.example.probabilities,D.example.other_probabilities["2"]]);
+const ring=svg.append("rect").attr("x",980).attr("y",330).attr("width",795).attr("height",205).attr("rx",28).attr("fill","none").attr("stroke",css("--accent")).attr("stroke-width",5).attr("display","none");
+gsap.set([soft.root.node(),"#softHead","#similar","#clue","#warning",ring.node()],{opacity:0});
+EDU.in(dg.node(),EDU.t("l12",.05),{y:0});EDU.in("#hardHead",EDU.t("l12",.2));EDU.in("#hard",EDU.t("l13",.1));
+EDU.out(["#hardHead","#hard"],EDU.t("l14"));EDU.in("#softHead",EDU.t("l14",.05));EDU.in(soft.root.node(),EDU.t("l14",.1),{y:0});
+soft.rows.forEach((r,i)=>{gsap.set(r.g.node(),{opacity:0});EDU.in(r.g.node(),EDU.t("l14",.08+i*.13),{y:0});});
+EDU.in("#similar",EDU.t("l16",.1));EDU.in(ring.node(),EDU.t("l16",.1),{y:0});
+EDU.out("#similar",EDU.t("l17"));EDU.in("#clue",EDU.t("l17",.1));EDU.out(ring.node(),EDU.t("l17"));
+EDU.out(["#clue",soft.root.node(),"#softHead"],EDU.t("l18",.05));EDU.in("#warning",EDU.t("l18",.12));
+</script>

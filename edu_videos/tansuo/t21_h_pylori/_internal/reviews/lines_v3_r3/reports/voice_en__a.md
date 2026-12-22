@@ -1,0 +1,70 @@
+## 评分表
+
+- V1 3 证据：I rechecked every current English line rather than inferring continuity from the Chinese-only edit summary. All 45 lines remain speakable and conversational; l30’s “They have different jobs” and l34’s “That’s resistance” explain medical ideas without lecture-like phrasing, and the line-by-line audit found no “a bit off” or “clearly off” wording.
+- V2 3 证据：The strict passages still work: l01 opens with a genuine patient puzzle, l04 and l22 turn naturally toward the next question, l27 moves from confirmation to treatment, and l45 closes on the patient’s next action. The silent chapter cards are direct questions, not a read-aloud contents list.
+- V3 3 证据：References remain clear on one hearing: l07’s layer is the mucus by the wall, l12’s “That” is the alkaline ammonia, and l23–l24 introduce the carbon marker before tracing it through carbon dioxide, blood, lungs, and breath. Urease is introduced as the agent that breaks down urea before its role in the test is explained.
+- V4 3 证据：No filler or empty truisms were found. Repeated wording serves a contrast or causal sequence: l18 distinguishes higher risk from likely outcomes, l23–l24 separate marker detection from its route into breath, and l33’s two short questions naturally set up the two-antibiotic answer.
+- V5 3 证据：The supplied timings are pre-dubbing estimates, not heard audio, so this judgment concerns textual rhythm and estimated allowances rather than a claim about a recording. Kai and Lin maintain one warm exchange; l38 now has an estimated 15.6 seconds with the symptom list separated from its interpretation, while l44 has 12.0 seconds with retest timing separated from medication instructions.
+- V6 3 证据：No current line is “a bit off” or “clearly off,” so no new drop-in rewrites are required. Relative-density ranking of the five most demanding lines is l38, l23, l18, l36, l44; all remain natural and followable as written.
+- R 3 证据：The round-2 summary contains no voice_en issue rows, no unresolved English must-fix items, and no author rejection to assess. I nevertheless rechecked all current English wording, including the previously revised l19, l26, l34, l36, and l38: the direct, natural phrasing remains intact, and no new problem has been introduced.
+
+## 问题表
+
+结论：无问题
+
+## 逐句复述
+
+| 句号 | 原句 | 跟朋友会怎么说 | 判 |
+|---|---|---|---|
+| l01 | My stomach doesn't hurt, and it's hardly bothered me, so how did I test positive? | My stomach feels fine and hardly ever bothers me, so why was my test positive? | natural |
+| l02 | You can have H. pylori without any symptoms, so how you feel isn't a reliable guide. This positive breath test suggests the infection is active. | You can have H. pylori and feel fine, so symptoms can't tell you much. This positive breath test suggests the infection is active. | natural |
+| l03 | Does this positive result mean I already have gastritis or an ulcer? | Does being positive mean I already have gastritis or an ulcer? | natural |
+| l04 | A positive result doesn't mean you already have gastritis or an ulcer. Let's take a look inside and see where the bacteria settle and what they do. | No, a positive result doesn't mean that yet. Let's look inside and see where the bacteria settle and what they do. | natural |
+| l05 | But with all that acid in the stomach, how can it survive? | But there's all that acid in there—how does it survive? | natural |
+| l06 | The stomach does contain acid and digestive enzymes, but it's less acidic right next to the cells lining the wall. | There is acid and there are digestive enzymes, but right by the wall's cells it's less acidic. | natural |
+| l07 | The mucus contains bicarbonate, which neutralizes some of the acid and keeps this layer next to the wall less acidic. | The mucus has bicarbonate, which neutralizes some acid, so the layer by the wall stays less acidic. | natural |
+| l08 | The stomach doesn't rely on mucus alone. The surface cells can repair themselves, and blood flow through the stomach lining helps too. | Mucus isn't the stomach's only defense. The surface cells can repair themselves, and blood flow helps too. | natural |
+| l09 | So if it gets into the mucus, does that protect it from the acid? | So once it's in the mucus, is it protected from the acid? | natural |
+| l10 | Yes. Its spiral body and long, thin flagella let it move through the mucus. Once it reaches the surface cells, it sticks to them, so it's harder to wash away. | Yes. Its spiral shape and long, thin flagella help it move through the mucus. When it gets to the surface cells, it attaches, so it doesn't wash away as easily. | natural |
+| l11 | But the acid's still there. Just hanging on wouldn't be enough to survive, would it? | But there's still acid. Just holding on couldn't keep it alive, could it? | natural |
+| l12 | It uses urease to break down urea and make ammonia, which is alkaline. That makes the small area around it less acidic, but it doesn't make the whole stomach alkaline. | It uses urease to turn urea into alkaline ammonia. That lowers the acidity right around it without making the whole stomach alkaline. | natural |
+| l13 | But if it stays here and keeps irritating the lining, could I really feel nothing at all? | But if it stays there irritating the lining, how could I feel completely fine? | natural |
+| l14 | Yes, you really can. Many people have no obvious symptoms, but the infection can still keep the stomach lining inflamed. | You really can. Lots of people have no obvious symptoms even though the infection keeps the lining inflamed. | natural |
+| l15 | Besides gastritis, can it cause anything else? | Apart from gastritis, what else can it cause? | natural |
+| l16 | Some people with the infection develop peptic ulcers, but it's not something everyone gets. | Some infected people get peptic ulcers, but not everyone does. | natural |
+| l17 | I've read online that it's linked to stomach cancer. Is that true? | I read online that it's linked to stomach cancer. Is that right? | natural |
+| l18 | There is a link, but testing positive doesn't mean you'll get stomach cancer. Long-term inflammation raises the risk, but most people with the infection never develop stomach cancer. | There is a link, but a positive test doesn't mean you'll get cancer. Long-term inflammation increases the risk, but most infected people never get stomach cancer. | natural |
+| l19 | Treating the infection lowers your risk of stomach cancer and peptic ulcers, but it won't protect you from every stomach problem. | Treatment lowers your risk of stomach cancer and peptic ulcers, but it can't prevent every stomach problem. | natural |
+| l20 | So if I ever get an ulcer, would H. pylori definitely be the cause? | So if I get an ulcer someday, does that automatically mean H. pylori caused it? | natural |
+| l21 | Not necessarily. H. pylori is a common cause, but so are anti-inflammatory painkillers like ibuprofen. There are other, less common causes too. | Not always. H. pylori often causes ulcers, but so do anti-inflammatory painkillers such as ibuprofen, and there are rarer causes too. | natural |
+| l22 | Wait, how could that breath test I did at the start tell whether the bacteria were still there? They're in my stomach. | Wait, how could that breath test at the start tell whether the bacteria were still there when they're down in my stomach? | natural |
+| l23 | The key is the urease I mentioned. The urea in this test carries a carbon marker. When the enzyme breaks it down, the carbon dioxide carries that same marker, and that's what the instrument detects. | It comes down to that urease. The test's urea has a carbon marker. When the enzyme breaks down the urea, the marker ends up in the carbon dioxide, which is what the instrument detects. | natural |
+| l24 | That labeled carbon dioxide enters your bloodstream, travels to your lungs, and comes out in your breath. When you blow into the bag, the instrument can detect it. | That marked carbon dioxide goes into your blood, then your lungs, and out in your breath. The instrument detects it when you blow into the bag. | natural |
+| l25 | What about the antibody blood test in a routine checkup? Is that the same thing? | How about the antibody blood test you get at a checkup? Does that do the same thing? | natural |
+| l26 | A blood test looks for antibodies instead. Those antibodies can stay in your blood after a past infection, so a positive result can't tell whether the bacteria are still there or whether treatment cleared them. | No, that looks for antibodies. They can remain after an old infection, so a positive test can't show whether the bacteria remain or treatment got rid of them. | natural |
+| l27 | Now that we know it's still there, the next step is treatment to clear it, right? | Now we know it's still there, I need treatment to clear it, right? | natural |
+| l28 | In China, doctors often use four medicines, including bismuth, for fourteen days. Other countries may use different combinations. | In China, doctors often prescribe four drugs, one of them bismuth, for two weeks. Other countries can use different combinations. | natural |
+| l29 | Four medicines? Are they all antibiotics? | Four? Are all of them antibiotics? | natural |
+| l30 | No. They have different jobs. The acid-suppressing drug lowers stomach acid, which helps clear the infection and gives ulcers a better chance to heal. | No, each has a different job. The acid suppressant reduces stomach acid, helping clear the infection and letting ulcers heal. | natural |
+| l31 | Bismuth can fight the bacteria directly, and it also helps protect the stomach lining. | Bismuth attacks the bacteria directly and helps protect the stomach lining. | natural |
+| l32 | The other two are antibiotics that kill H. pylori. | The other two are antibiotics, and they kill H. pylori. | natural |
+| l33 | Why not just take one antibiotic? Why do I need two? | Why take two antibiotics instead of just one? | natural |
+| l34 | Sometimes one of these antibiotics stops killing the bacteria. That's resistance. One antibiotic alone is more likely to fail, but using two gives you a better chance of clearing the infection. | Sometimes an antibiotic stops working against the bacteria—that's resistance. Using only one is more likely to fail; two improve the chance of clearing the infection. | natural |
+| l35 | I should tell the doctor about any antibiotics I've taken and any drug allergies, right? | I should tell my doctor about past antibiotics and any drug allergies, right? | natural |
+| l36 | Yes, tell them all of that. They'll also consider which antibiotics tend to work where you live. Your doctor will choose the drugs and doses that are right for you, so don't copy someone else's prescription. | Yes, tell them everything. They'll consider what works locally and choose the right drugs and doses for you, so don't use someone else's prescription. | natural |
+| l37 | With all these medicines, am I likely to feel awful? If I do, does that mean they're killing the bacteria? | Will all these medicines make me feel awful? And if they do, does that mean they're killing the bacteria? | natural |
+| l38 | It depends on the combination. You might have nausea, vomiting, diarrhea, an odd taste, headaches, or dizziness. Those side effects don't mean the drugs are killing the bacteria, and feeling worse doesn't mean the treatment is working better. | It depends on the drugs. You might get nauseated, vomit, have diarrhea, notice a strange taste, or get headaches or dizziness. Those effects don't mean the drugs are working, and feeling worse isn't a sign of better results. | natural |
+| l39 | The balance of bacteria in your gut can also change for a while, but that usually doesn't cause lasting problems. | Your gut bacteria can be thrown off for a while too, but that usually doesn't cause lasting trouble. | natural |
+| l40 | If you feel really unwell, contact your doctor. Don't adjust your medicines or doses, and don't stop treatment early on your own. | If you feel really bad, call your doctor. Don't change your medicines or doses or stop early by yourself. | natural |
+| l41 | Bismuth can turn your stool black, but so can bleeding. If you notice black stool, don't assume it's just a side effect. Have a doctor check it. | Bismuth can blacken your stool, but bleeding can too. If your stool turns black, don't just blame the medicine; get a doctor to check it. | natural |
+| l42 | So once I've finished the medicines and I feel fine, does that mean the infection is gone? | So if I finish the medicine and feel fine, is the infection gone? | natural |
+| l43 | Not quite. Feeling better doesn't mean the bacteria are gone. You need a follow-up test to make sure. | Not necessarily. Feeling better doesn't mean the bacteria are gone, so you need a follow-up test to check. | natural |
+| l44 | You'll usually need another breath test at least four weeks after finishing treatment. Your doctor will tell you which medicines to stop before the test, and for how long. | You'll usually have another breath test at least four weeks after treatment. Your doctor will tell you which medicines to stop beforehand and for how long. | natural |
+| l45 | Okay. I'll follow my doctor's schedule and come back for another breath test to make sure it's really gone. | Okay. I'll stick to my doctor's schedule and come back for another breath test to make sure it's gone. | natural |
+
+## 整体观察
+
+- Keep l01’s symptom-versus-test contradiction: it is an immediate, believable cold open rather than an agenda.
+- Keep the direct explanatory pivots at l22 and l27, and l45’s concrete follow-up commitment; together they make the chapter changes and outro sound like one continuing conversation.
+- Keep l34’s plain definition of resistance and l41’s concise black-stool warning; both are clear without becoming alarmist or overly technical.
+- The current English requires no must-fix or suggested changes. Timing observations are based only on the explicitly pre-dubbing estimates.

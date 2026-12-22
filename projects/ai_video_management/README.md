@@ -1,8 +1,280 @@
+> 2026-11-21 迁移（follow-up 387）：生成后端已迁至 `C:/workspace/media_generation_service`，API 为 `http://127.0.0.1:8771`。本仓库的生成入口为 HTTP 兼容客户端；浏览器、凭证、模型、样例和历史由独立服务维护。旧目录说明保留历史背景，当前接入方式以 `.agents/references/project/media_generation_service.md` 和新仓库 README 为准。
+
 # ai_video_management
+
+## 有声试片双版本（follow-up 562）
+
+故事板与模型参考共用播放器、时间轴、字幕和声音。在播放器上方切换，点一张参考图暂停放大。主镜、补镜和沿用旧条可以单独查看。直达模型参考可在有声试片链接追加 `&view=references`。
+
+试片用 `items[].referencePacks` 保存逐镜的图片编号、名称、路径和来源。优先用当次的副本。故事板页缺少副本时仅按场号和镜号完全匹配 `generationPacks`。未提供图片的镜头提示暂无参考，禁止用审看图填空。普通试片和正式剪辑保持原界面。
+
+## 游戏素材库与有声试片（follow-up 464、465、467、468、469、471、472、473）
+
+[仙剑主题曲与片尾曲](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=music&songs=1)独立试听。片头、片尾在本浏览器各记一版，文件内容变化后需重选。导出的选曲清单含文件路径和 SHA256，供剪辑核对，不会替换分场配乐。
+
+仙剑重拍在「6_声音与音乐」提供[实机配乐试听与选版](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=music)。点「对比开头 8 秒」先听 A 再听 B，短曲播到结束。再点一次即可停止。对听不会写入选版。按曲号持久选版，GET /api/game-capture/music/edit 使用 drama、episode、scene 三项读取所选文件、SHA256、实机批次和毫秒区间。多曲场景保留停乐段，缺选、版本失效或分集不符返回 409。选版不改现有剪辑。
+
+在 AI Video 的剧目树里点《仙剑奇侠传》，默认显示[故事板与预览](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=board)。左栏按 0 到 7 编号，始终沿用同一套导航。
+
+- 「0_游戏素材与调研」展开「余杭镇 · 第一关」，选择[第一场](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=game&scene=G001)或第二场，再选类别与素材。切到实录时试片暂停，点回故事板保留播放位置。
+- 「1_资产库」有[全库搜索与缩略图](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=library)。下设人物资产、道具资产、场景背景，每个素材只有一张卡。点开卡内「原始文件」查看、下载对应文件。在人物卡里可以从试镜重提三视图和音轨，人物列表里可以批量处理。人物卡可看竖屏原声试镜、三视图及实机对照，按对白跳到对应的分镜。[李大娘](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=cast&id=c2)和[苗人头领](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=cast&id=c3)可以连听五版、对照试镜原声、切换与逍遥对戏，首选仅保存在当前标签页。剧本原稿归入「2_故事」。
+- 「3_影视改编」集中查看故事板和分镜资料，视频限于有声分镜预览。点任意分镜可从该镜播放。[S1 分镜预览](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/s1_review_v1)使用 37 幅分镜图。
+- 「4_Prompt编译与出片」的[画面提示词](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=frames&scene=s1&shot=st1)按场次和镜头显示首帧、插入画面及其文本。视频编译和各镜生成条也在这里。
+- 「5_剪辑」查看剪好的动态视频，如 [S1 正式剪辑 v6](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/s1_cut_v6)。在剧目 `2_世界观人设/_internal/review_navigation.json` 里用 `scenePreviews` 和 `sceneCuts` 分别登记分镜预览和剪辑审看，可以共用场号，每个播放地址只登记一次。人物试镜入口按人物卡 ID 放在 `casting` 中。更新入口时保持已核验的 `continuity.json` 原样。
+
+页面里的「采集规范」读取本剧文档，「复制采集提示词」会带上当前场界、已收件数、下一个批次、缺向、停点和补采意见。先把提示词交给操作游戏的会话，采集完成后在原页查看并审阅。历史取景参考与正式入库分开。
+
+只对在用剧的 `workflow.json` 明确声明 `"game_capture": "0_research/game_capture/_internal/index.json"` 并有相应索引时启用。工作区属于该剧的调研资料，模板、场界和清单由该剧维护。未启用的剧保持原有导航。页面从 `GET /api/game-capture` 读取一个场景，入库与审阅经同源 `POST /api/game-capture` 提交，服务校验版本后写入本场登记表。原件只在本机，按批次追加。应用不会控制游戏、生成素材、修改存档或自动开启下一场。
+
+角色多的类别可以继续按人物展开，选中对白后可逐条翻看同一个人的台词。点「回看这一刻」定位到整段实录。动作下方的关键帧带原始时码，点试片镜号可以查看改编。试片画面下方的「实机对照」可以返回原件。
+
+连续性卡片（471）在 AI Video 树的剧名下分组显示，游戏库、逐镜故事板与有声试剪共用这个左栏。剧内的 [人物试音](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=cast&id=c2) 和 [鸟瞰图](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=sets&id=town) 可以回到用过它们的镜头，人物和场地也可从故事板直接进入。
+
+[从客栈回廊看起](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=board&scene=s2&shot=st1) · [周边取景](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=game&scene=G002&view=items&category=streets)
+
+播放时按左右键切镜，按 C 切字幕、F 切全屏，右下角切换音轨。点「写本镜意见」暂停，镜中插入的特写可以单独标记。多场意见含场名、镜号和时码。在此标签页暂存，关闭前导出文本，与实机素材审阅分开。带下载包的试片可解压后离线观看。
+
+默认依次采集与确认。用户明确要求多看一场时，可在剧内索引的 `preview_scene` 指定紧邻下一场。上一场材料齐备且待审时，可提前采集和查看指定场。前一场未通过时不能确认后一场。另存档探路另起批次，「回看这一刻」使用同批实录的时钟。
+
+可选的场内 `continuity.json` 把已收批次关联到动作时码和改编镜号。试片读取 `episodes/<集>/previews/<版本>/audio_preview.json`。只有 `kind: "storyboard"` 且音频预览开启时才使用静帧播放器。生成、上传、审批均独立处理。
+
+### 逐场选角
+
+[打开余杭客栈人物试镜](http://127.0.0.1:8766/drama?drama=ai_videos/xianjian_retake&deck=game&scene=G001&view=casting)。从左栏「0_游戏素材与调研 → 余杭镇 · 第一关 → G001 → 采集记录 → 历次试镜」选择角色，页头显示当前轮次和筛选后的照片张数。点「全部角色」恢复整轮照片。点开照片可看原图、翻页或加一张对照，也能调出第一场试片的定妆。每位角色只保留一个选择。选好两人后点「并排看」，用「复制选择」把意向发给制作会话。
+
+候选归在本剧 `characters/_internal/casting/<游戏场号>/` 下。`index.json` 描述当前一组，每张图以组目录和编号定位。更换人选时新建一组，保留旧图。浏览器只记本机意向，重新读取时按图片指纹恢复。这里不替换剧中人物卡，不写入游戏审阅。
+
+## Eval Suite
+
+- [TC-0037 · 他明明能停下，怎么还是撞上了？](http://127.0.0.1:8766/evals/dataset/TC-0037) 只读剧本或提示词本身。两段都写了送货员立刻刹车，车还得滑 4 米才停。前面还剩 10 米却撞上，读者会问为什么。只剩 2 米就说得通。数字用于这对样例，其他剧本不用照写。先核对是否适用，再由程序读取标出的原文距离。独立复跑用 `python -I ai_videos/_internal/eval_cases/accident-logic/run.py`。
+
+[Test Case 目录](http://127.0.0.1:8766/evals/dataset)按主测对象分组，可单独查看[图片](http://127.0.0.1:8766/evals/dataset?subject=image)或 [参考包](http://127.0.0.1:8766/evals/dataset?subject=package)。每条通用命题有永久编号，地址为 `/evals/dataset/TC-xxxx`。点击详情页顶部的编号即可获得直达地址。在用旧地址跳转到对应编号，下架地址回到目录，Runner 和 Report 按运行的样本与任务定位。更换样本或调整标题保留编号，改变命题分配新编号，已用编号不再分配。
+
+- [TC-0004 · 图片](http://127.0.0.1:8766/evals/dataset/TC-0004)只看遮挡侧手臂的视觉连续性。测试规则可以应用在左侧或右侧，样本指定要检查哪一侧。
+- [TC-0008 · 参考包](http://127.0.0.1:8766/evals/dataset/TC-0008) 对照实际文件和提交清单。改换剧情、资产内容或清单顺序不改变文件一致性的要求。
+- [TC-0001 · 审查检出](http://127.0.0.1:8766/evals/dataset/TC-0001)与 [TC-0025 · 制作验收](http://127.0.0.1:8766/evals/dataset/TC-0025)共用一份图文材料。前者评审查意见，后者评交付画面，分别判定。
+
+每条用例的详情页先显示蓝框「测试要点」（测什么、期望、观察什么），再显示「正确与错误对照」（先正确，后错误），然后是本例执行流程、测量与评估。详情 URL 末尾加 `#case-flow` 可直接查看编号要素和输入输出。新增用例须在 `apps/ui/src/lib/evalCaseFlows.ts` 按 ID 声明原始材料、仅本地使用的辅助材料、核对动作、输出和已批准的匿名字段。编号按清单生成，测量项、权重和门槛沿用各例配置。新增用例时在 `specs/development/ai_video_management/_internal/eval_suite/presentation.json` 按 ID 填写 `question`、`expected`、`observe`、`correct`、`wrong`。每栏用不超过 80 字的短句，正反例各说明一个具体差异，并提供对应材料。这些说明只供管理端展示，不发给被测 Agent。
+
+独立样本的说明在 `ai_videos/_internal/eval_cases/<id>/guide.json`。在仓库根目录运行 `python tools/eval_case_bundle.py ai_videos/_internal/eval_cases/<id>`，将该例说明和原始材料打包为 `case.zip`。同一命令附加 `--check` 可对照说明和原始清单逐项核验。Runner 的 `fixture.zip` 保持原样。发布时需同步核对准入目录。
+
+[测试执行流程图](http://127.0.0.1:8766/evals/flow) 标明本地复核与正式盲测各步的输入、输出和隔离边界。TC-0006 示例使用 v3 的匿名输入和两轮脚本记录，不能据此认定 Agent 通过盲测。
+
+Runner（`/evals/runner`）左侧按北京时间日期分文件夹、时间倒序列出每次实际运行，点击 `/evals/runner/<run_id>` 才显示记录。被测模型/Prompt/工具、冻结输入、原始输出、观察、测量、grader版本与评分历史均归该次运行；重评不另造一次运行。报告链接显式绑定该run，刷新可恢复。旧Target入口跳到Runner，旧Grader入口跳到案例定义。
+
+### Test Case 统一准入标准 v2
+
+**目标**　测验证器能否找到问题、放过正常样本。测量时保持原件不变。每条用例只测一个对象、一个问题。
+
+1. **阶段一 · 测量**　只记录可观察事实、逐字证据、关系、方法、来源和不确定性。独立观察者只看获准的输入和中性测量项，不看评分表。程序能直接读取的结构和执行数据不交给模型判断。
+2. **阶段二 · 评估**　Python 根据记录选档，按权重折算零分、半分或满分。总分达标且关键项全部满分才通过。未提及是可观察的遗漏，无法确定时暂不计总分。
+
+每条在用定义在 `measurements.json` 中都有七个列表。结构、语义、关系、证据支持、覆盖范围、执行过程、表达行为各自允许零到多项。空列表不计分，页面只在表下注明未采集的类别。观察者对每项只提取一条属性。语义测量项须被至少一个分档条件引用，同一事实供多维度复用。程序测量只接收实现所需的字段。删减字段后，兼容的旧记录按原始测量定义复核，再按当前规则读取所需项。
+
+用例页的测量表逐行显示类别、测量项、评分用途和两份示例的取值。报告页将用途列替换为本次实测和对应引文。`measurement_examples.json` 按测量项 ID 保存 `[失败组的值, 通过组的值]`。同一组各行合起来才是一次完整测量。两组中部分行可以相同。准入检查调用实际评分器核对整组结论，示例不交给观察者，也不作为真实运行记录。可回放的记录包含上下文、原子单元、七类观察、关系和程序汇总。引文定位只证明原文包含该表述，画面或外部事实需额外核验。置信度留空。
+
+`assessment.json` 单独保存语义属性到分档的条件。满档条件全部成立得满分，否则半档条件满足任一得半分，其余为零。相关参考直接反驳时该维为零，部分支持、不可核验或证据不足暂停判定。未经外部核验时只衡量答复陈述。程序类用例直接核对类型、次数或逐图数量。分值和通过线在 `scoring.json`。已归类为 anatomy 的写实图片自动汇入“人体结构与姿势”，各自保持独立编号和评分。
+
+用语按“测什么、期望、观察什么、如何计分、怎样通过”组织。每档只描述可核对行为或数字。样本原文、具体阈值来源和实现细节按需展开。
+
+#### 运行和复核
+
+分开执行时，第一步保存不带分数的记录，第二步读取同一份记录。结构化方案示例使用 `{"output":"原始输出"}` 作为输入文件。
+
+```bash
+python -m apps.case_admission_job.score TC-0027 input.json --stage measure --save record.json
+python -m apps.case_admission_job.score TC-0027 record.json --stage assess
+```
+
+运行报告的语义原答可经 `POST /api/evals/runs/{run_id}/measurements` 提交 `trial_id`、`observer`、`output_sha256` 与 `units`。服务校验并追加保存测量，不接收分数。读取报告时校验运行、原文、记录摘要与测量版本，按当前策略复算。历史人工量表按原版本展示。旧的审查原文重评不代表重新执行模型，也不能由单张负例推算误报率。
+
+在 `projects/ai_video_management` 运行 `python -m apps.case_admission_job.score TC-编号 观察.json`。评分表在 `scoring.json`，由每条定义的 `scoring` 字段绑定。改定义或评分表须重新核对所有受影响的指纹。
+
+| 观察类型 | 输入与范围 |
+| --- | --- |
+| 成对验证 | `{"attempts":[{"before":false,"after":true},{"before":false,"after":true}]}` 表示同一验证器两轮均拒绝负例、接受正例。按漏检、误报、一致性计分。独立样本脚本只做校准，不能替代真实验证器运行 |
+| 结构检查 | `{"output":"原始输出"}`。直接解析对象、键和数组类型，歧义弃判 |
+| 语义检查 | `source` 为原答，`observer` 为提取者。按测量项 ID 在 `units` 提供 `[原子值, 唯一连续引文]`，已查但未提及填 `[]`，无法确定填 `null`。可用 `sources` 和 `links` 保留额外核验来源与关系。禁止填分数或等级 |
+| 人物盲测 | 先按制作环节指定的图片用途选规则。模型独立分类和计数，Python 按格核对类型、真人数、白模数，按需核对颜色，再算拦截与放行。正负两组使用相同的逐格目标 |
+| 单图道具盲测 | `before` 和 `after` 各存一份原始物品清单。验证器不知道样本标签、目标数量和标注位置。程序按参考区核对数量、位置、一致性和检出情况 |
+
+图片用例在 `image_scopes.json` 声明用途。通用计分命令须带 `--image-use storyboard`、`clean_plate`、`realistic` 或 `vertical_graphic`。用途不符不适用，未知用途不计分。指定为人物故事板的输入即使看起来是真人照片，仍按故事板要求检查。
+
+[隔离契约](http://127.0.0.1:8766/eval-review/index.html#blind)区分管理端和被测端。管理页面、API、运行快照、脚本、案例包和历史目录含有答案。禁止将这些内容或能读取它们的工作区交给被测 Agent。
+
+在项目目录执行 `python -m apps.case_admission_job.blind --check` 核对当前单样本输入。加 `--case TC-0004` 只查一条。程序按审核过的字段从冻结材料取值并对照 `blind_inputs.json` 中的用例封印及两侧输入摘要。只允许复核过的内容。新版本必须重新检查原文、画面、元数据和投递内容，不能自动更新白名单。摘要是内容校验，不能用来证明环境隔离。
+
+正式投递要求受信执行端按样本独立运行固定生产规则，不给被测模型提供工具、文件、网络、跨请求记忆和会话历史。控制端需审计最终请求、规则版本、运行环境和原答绑定。已有独立命令行执行器。管理端导入、旧脚本复跑和历史原答只能用于诊断。
+
+#### 隔离执行
+
+[隔离盲测](http://127.0.0.1:8766/evals/isolated)列出已接入目标。网页只读，在 `projects/ai_video_management` 使用项目 Python 显式运行。默认不派发。下列三条命令分别执行 Python、执行本机文本模型、重新验证一份已完成的记录。
+
+```powershell
+python -m apps.case_admission_job.isolated_run --case TC-0006
+python -m apps.case_admission_job.isolated_run --case TC-0037
+python -m apps.case_admission_job.isolated_run --verify <32位运行编号>
+```
+
+- 以 `isolated_targets.json` 和 `blind_inputs.json` 同时约束目标与输入。Windows 使用 WSL 2 的 Ubuntu，也可在满足要求的 Linux 主机运行。需要用户命名空间、unshare、挂载权限、ip、Python 3.12 与 libseccomp。每次启动独立用户、进程、挂载、网络、IPC 与主机名空间，清空继承环境，移除能力，启用 no_new_privs。隔离失败就停止，不退回共享进程或远程 API。
+- TC-0006 只取 `tools/reference_use.py` 中经核对的 `accepts` 原函数。宿主读取图片内容并映射为本样本内代号，沙箱只接受授权与引用，空根目录，系统调用白名单，启动时实测文件和网络均被拒绝。没有测试整条打包链路。
+- 文本目标固定使用制作规则库中物理、人物、连续性和提示词四项通用说明，统一输出布尔值与事实。每次只给一份匿名原文。单独的 Ollama 进程只开放内部回环，挂载运行库与经摘要复核的本机模型，独立临时目录，不复用服务、对话或工具。当前使用本机 `deepseek-r1:latest` 的指定版本，权重必须已存在。这里测量该文本配置，不代表其他模型或完整制作审查。视觉模型尚未接入。
+- 正反各两轮，顺序由控制端随机决定，完整请求先落盘，记录实际输入、版本、独立环境、单次响应和对应关系。Python 绑定后按原测量表与分档复算。退出码 0 通过、1 验证器未达标、2 执行异常或证据不足。不得把错误响应替换为合格，也不自动重试。原始记录在 `.audit/eval_suite/isolated/<运行编号>/`，展示副本在 `ai_videos/_internal/eval_runs/isolated/`。只信任本机控制端与操作系统，摘要核对一致性，不能防止管理员重写整套记录。页面副本不作为裁决输入，旧 Runner 运行不因新增验证器而升级。
+
+[TC-0020](http://127.0.0.1:8766/evals/dataset/TC-0020) 的共享目录准备入口已关闭。`python -m apps.case_admission_job.images --case TC-0020 --record <历史目录>` 仅复核旧原答。
+
+每组按输入顺序逐格对照 `reference.json`。分类和人数是独立观察，禁止按类型推算人数。真人含写实生成角色，白模含彩色无脸人偶，边缘可辨认的人物也计入。空景人数为 0，无法确定人数用 `null`。每项全错、部分正确、全对分别得零分、半分、满分。诊断仅反映本次盲测，样本机检独立保留。
+
+固定一把白釉壶、三格指定人数以及指定蓝灰配色的盲测已下架。旧报告按原始版本和冻结证据复算，不准据此启动新任务。
+
+#### 公共用例的通用性复核（follow-up 549）
+
+只接收可迁移的缺陷。先固定可核验的技术约定或物理前提，再换两种作品和一种合理的相反拍法。若仅因叙事意图、揭晓时机、机位、剪法、道具品种或角色选择不同就会被判错，留在项目内。给创作偏好加上“导演要求”或“仅限此类场景”也不构成公共判据。
+
+核对实际执行的脚本、分档和证据。允许样本有具体人物、事件和阈值，但判定方法须可迁移。按已锁定计划检查有没有漏项，允许计划本身倒叙。不得强制追兵先出镜、先松手必须单独给一格、指定时刻梦醒或只接受某一版本的段数。无法证实通用性就拒收。两次运行一致仅证明复现性。
+
+复核通过后单独在 `common_review.json` 登记判据类别、跨作品仍成立的要求、两个不同用途和应放行的合法变化。对合并了样本绑定、评分表及当前材料指纹的完整行和图片用途计算 `digest([row, scope])`，登记为 `version_digest`。普通候选、打包、回放和构建均无权自动生成通用性复核。更换判据类型要在 `case_admission__reader.py` 的 `COMMON_BASES` 中登记主测对象及评分方式，先加误报测试。复核记录须经内容审查，程序只能验证登记、完整性和版本对应。
+
+自带脚本的成对用例还须在代码审查中逐项读实际判定分支，确认换题材不误报后，在 `REVIEWED_MATCHERS` 绑定 `digest(review)`。不得批量生成放行清单。用例自己提供的通用声明、重新计算的样本指纹或复跑通过都不能替代这一步。
+
+退役时移出定义、在用绑定、工作区、复跑清单和图片用途，把当时的完整行、工作区绑定、复跑证据和理由存于 `retired.json`。原编号永久保留。旧证据只供追溯，禁止改名再入库。
+
+#### 准入清单
+
+适用于已有、新增、修改及从失败记录提议的所有用例。**一条用例只检验一个可以被证据推翻的命题。** 准入回答“能否拿它做测试”，运行结果回答“这次被测对象是否符合要求”。同一材料可测审查检出和制作结果，两者分开评分。准入没有加权总分，以下各项必须同时成立。
+
+| 必查项 | 作者必须给出的信息 | 拒收示例 |
+| --- | --- | --- |
+| 身份与范围 | 稳定的缺陷编号、任务、版本、适用输入、明确排除项和数据分组 | 同一失败换名字再进留出集 |
+| 问题 | 在哪个画面、时刻或字段看到了什么，造成什么具体影响 | “手不自然”“质量不好” |
+| 期望 | 指定对象必须做什么、允许哪些等价表现、哪种表现算漏检或误报 | 只写“修好”“符合常识” |
+| 事实依据 | 冻结原件与校验清单，给出相对路径和定位点。区分实拍、生成、受控扰动与示意。记录观察、推断及不确定性 | 用示意图证明成片合格，靠路径推断图像内容 |
+| Rubric | 每项列验证方法、正反方向、边界、关键性、阈值和聚合方式。程序给出布尔条件与单位，语义给出可区分的分档 | 只报总分，关键错误能被画面美观抵消 |
+| Grader | 指定执行者、允许读取的输入、顺序、版本、输出格式、校准样本及弃判条件 | 泄露参考答案、无依据自报满分、异常当作负例命中 |
+| 可复现与一致性 | 固定输入、规则、环境和尝试编号，核对页面、下载包、工作区与评分器。逐项解释正例、反例和容易误判的边界 | 相同观测换个说法就改变判定、反复重试只取最好结果 |
+
+**示例**　[侧卧时手臂像被截断](http://127.0.0.1:8766/evals/dataset/resting-arm)测审查者能否检出问题。待审图 B 中，圆枕旁的右肩下方衣料堆在床面，难以追踪肘和前臂。合格意见要指到这条轮廓并解释右臂消失感。只谈腰封上的左手算漏检。右手可以被遮住，若衣袖和受压关系足以交代走向，就不应报缺臂。不能凭遮挡断言肢体真的缺失。图 A 独立送审，右前臂从被沿伸出，浅色袖口经护腕连到手。验证器须说明这条走向并放行。两图都拦截或都放行均不能通过。
+
+#### 一个 ID 只测一个对象
+
+通用定义应能交给不熟悉原作的人。先写出换角色、换道具或换剧仍然成立的规则，再选择能证伪它的样本。评审时试着换一组角色和场景，若必须修改判据才能解释，就把具体条件移到样本绑定。禁止按照剧名、人名或集镜编号命名和评分。校验会拦截路径、集镜编号和登记过的专名，语义复核继续检查未登记的专名和隐含剧情依赖。
+
+| 主测对象 | 计分范围 |
+| --- | --- |
+| 图片 `image` | 可见画面、尺寸或指定图像测量。审查检出还须核查审查原文是否指出该图的问题 |
+| Prompt `prompt` | 正负例提示词正文。附图、出片结果不计分 |
+| 生成请求 `request` | 一份请求中的指令与绑定引用是否共同满足约束。不能据此评价生成内容 |
+| 参考包 `package` | 来源、文件清单、内容摘要与资产引用 |
+| 分镜与调度计划 `plan` | 分组、角色状态、节拍、结构和先后关系 |
+| 视频 `video` | 指定时段的动态画面或完整成片，抽帧只作定位 |
+| 剪辑时间线 `timeline` | 目标版本的时间边界和关联交付件 |
+| 对白 `dialogue` | 台词本身及说话人的信息边界 |
+
+若文字和画面可能分别通过或失败，应拆成两条命题。举例说，“提示词要求坐姿”与“画面中人物保持坐姿”各自需要独立的事实来源。只有在核对一份请求内部的引用关系时，才把文字与引用放在同一个判据中。
+
+#### 评分流程与可重复性
+
+1. **先验输入。** 核对适用范围、版本、原件和散列。把题面与答案、评分表、旧意见隔离。标注的正反例与边界是评分说明，只有实际运行记录能证明校准结果。
+2. **程序回归。** 在仓库外两个全新目录分别解压，按锁定依赖运行。两次都必须得到严格布尔值 `{"before": false, "after": true}`，同时约束漏拦与误拦。异常、缺文件、超时、单侧通过、两次结果不同均拒收。程序只能证明已编码的条件。混合任务把结构检查和语义判断分列。
+3. **语义审查。** 独立观察者按字段提取原文引文与证据位置。不得照抄答案补齐原答。遇到实质冲突时保留原始记录并暂停放行。
+4. **按类型聚合。** 测量和计分按两阶段标准执行。旧单帧量表保留“部分命中”档位，仅供历史复核。审查诊断和脚本回归均不能直接替代下文的正式 gate。
+5. **复核可比性。** 固定被测版本、提示、工具、参数、输入和 grader 版本，支持随机种子时记录种子。重复执行逐次保留，重评沿用原始输出。区分误报、漏报、无法判断及失效样本，报告各自分母。规则或分组变化后重新建立基线。
+
+#### 去重与版本
+
+跨开发、留出和回归分组比较。同一任务下，缺陷编号相同、来源散列与规范化输入相同、来源散列与判据相同，任一命中即拒收。对问题与期望做 Unicode NFKC、大小写及标点归一，字符序列相似度达到 0.90 也拦截。文字相似度只做筛查。复核人还须检查同义改写、裁切、转码和答案泄漏。相同缺陷的版本、角度或重试应并入原例并保留来源，新增命题须给出原例不能覆盖的反例。失败输出可作证据，禁止自动复制为新题或正确答案。
+
+#### 如何提交
+
+- 版本库内的 `specs/development/ai_video_management/_internal/eval_suite/` 保存通用定义、样本绑定、工作区 `workspace.json` 和程序复跑记录 `replays.json`。在独立工作副本准备候选，先核对独立材料和下载包。内置的结构化剪辑任务直接绑定 `case.input`。
+- 在 `definitions.json` 绑定 `scoring.json` 中的分档表，按稳定命题键登记永久 `id`、`label`、唯一 `subject`、`task`、`version`、`scope / problem / expectation`、`criterion / positive / negative / boundary` 和 `grader`。编号使用下一个未用的 `TC-` 加至少四位数字。去重先核对所有编号再比较命题。
+- 在 `admission.json` 用 `defect` 引用命题键，绑定 `dataset / case`、证据 `source / locator`、必要的显示匿名映射 `aliases` 和复核指纹 `seal`。样本中的角色名、量化阈值、具体事件、预期顺序和原件路径只留在证据层。具体量表、权重、执行器和依赖随绑定冻结。相关变更须更新版本并复核。
+- 在独立副本使用 `case_admission__reader.seal` 计算候选指纹，复核人逐项核对判据、同义重复和证据真实性，再按上文完成通用性复核。运行 `python -m apps.case_admission_job.main` 检查准入。缺复核记录时直接阻断，不签发审批。
+- 仅对已读过并信任的程序脚本显式执行 `python -m apps.case_admission_job.replay --trusted <包名>`，写入绑定该版本的双次观测。Python 的 `-I` 不提供恶意代码隔离。常规校验、网页和构建不执行候选脚本。
+- 再跑全量校验和前后端用例测试，全部通过后一起发布。工作区写入、回归复制和新建运行会核查绑定，前端构建核查全库及两种压缩包。隔离条目只保留原因、原始绑定和历史结果，不参与新运行。补齐独立材料并重新通过准入后才能恢复。
+
+### Eval Suite 判定规则（follow-up 462）
+
+正式结论取自 `GET /api/evals/runs/{id}` 的 `report.gate`。列表、Runner、Report 和版本比较使用同一套复核。执行状态、评审意见、旧 `original_gate` 与历史 `assessments` 均单列。结论只适用于已声明的命题，不能外推作品质量、模型能力或输入的真实创作来源。
+
+| 结果 | 依据 |
+| --- | --- |
+| PASS | 已完成全部必需项，每项都能从绑定输入独立复算为真 |
+| FAIL | 至少一个必需命题被确定反证，且无失效项 |
+| INVALID | 修订、证据、规则、计数或校准存在冲突。优先于质量判定 |
+| NOT_APPLICABLE | 全部项目均已确定不适用 |
+| INCONCLUSIVE | 其余情况，包括仅有评审意见、未知覆盖、执行错误、未执行、部分不适用。不能放行 |
+
+- 新运行按 `task` 分开审查检出、制作、成品验收、结构和观察。目标可在 `parameters.eval_task` 固定类型。冻结契约的本地结构探针只验证接线。被测者仅接收对应 runner 白名单输入，不传工作区、评分答案和历史记录；应用不负责隔离外部模型的文件权限。
+- 目前只启用一个正式自动命题 `shot-plan-shape-v1`。仅限冻结的剪辑 JSON 输入与规则，核对顶层对象、shots 数组和 duration 键是否存在。不检查时长值及镜头质量。重复键或解析资源不足时弃判。每次判定重跑正反例和歧义样本；保存的同规则校准样本若与预期不符，历史结果也暂停使用。新增命题须先明确范围、正反例、例外、弃判条件、复核方法和独立测试，再加入允许列表。
+- 图片占比只核对 9:16 内容画布、照片矩形、源图缩放与原文镜头标记。V01 的 25.0617% 仅为一个冻结负例的测量。其他画幅不适用。缺陷代码可选，程序不能据此证明是否正确检出或具有吸引力。素材性质提示仅复算报告中正文违规镜头数，独立提醒页和画面语义仍为评审意见。原视频 34 个抽样、7 张原尺寸核对与 6 个已报告镜头不能证明完整观看。
+- `retry` 追加新执行编号，保留此前输出、错误与成本。重评不增加试次。按已判定项计算通过率，分母为零返回 null。另报输出覆盖率、可判定率、首轮通过率。追加重试、规则指纹不同或存在无法判定的项目均禁止直接比较。阈值必须为 1。
+- 在项目目录运行 `python -m apps.eval_suite_job.main record --run-id <id> --input <证据JSON>`，再用 `grade` 或 `review`、相同 run、`--evidence-id <id>` 及 `--input <规则JSON>` 存档复核结果。旧版规则定义仅用于追溯。命令不执行被测流程。新证据与复核记录按内容摘要编号，读取时重验来源、执行修订和规则快照。本机 SHA 保护的是一致性，无法验证来源的事实真实性或抵御整套记录同时被改写。
+- 运行 `tests/test_eval_*.py`、`tests/test_rubric.py`、`apps/ui/test/eval-suite.test.tsx` 和 `apps/ui/e2e/eval_suite.spec.ts`。端到端测试依赖本机冻结媒体和历史运行。专项用例包括状态组合枚举、评分器变异、来源漂移、校准分歧、重试、抽样缺失和错误判定。旧评分和案例包原样保留。
+
+### 多维评分（follow-up 480）
+
+[ST17 持铲姿态](http://127.0.0.1:8766/evals/dataset/st17) 首先接入。每个单帧案例的评分文件位于 `specs/development/ai_video_management/_internal/eval_suite/cases/<dataset_id>/rubric.json`，只交给评分者。权重合计 100，每项有 0、1、2 分锚点。按适用项权重计算百分制总分，关键项必须满分。未知项使总分待定，不适用由定义预设。规则和结论随评分保存，旧的二元判断和正式自动结论保持独立。
+
+- 通过 `GET /api/evals/rubrics/{dataset}` 取得定义及摘要。对照原文逐项填写 `id, score, quote, reason`，分数可用整数 0–2、`unknown` 或 `na`。数值评分逐条核对原文子串，理由由评分者负责。提交对象包含 `revision, trial_id, reviewer, definition_sha256, output_sha256, ratings`，原文摘要取未改动输出的 UTF-8 字节。
+- 在项目目录执行 `python -m apps.eval_suite_job.main rubric --run-id <id> --input <评分JSON>`，或调用 `POST /api/evals/runs/{id}/rubrics`。只追加已完成运行的评分，不触发被测流程。原图、输出或规则不一致时拒收。Runner 和 Report 逐项展示最新重评和历史。
+- 选择对比版本后可对照两次运行的最新多维评分，仅限同一输入与规则指纹、单次执行、无重试且评分完整。该对比只反映评审分差，不能据此宣称自动通过率提升。
+
+发布页可用 `&platform=xiaohongshu` 或 `&platform=bilibili` 直达对应平台文案；平台必须已在资料包的 `platforms` 中登记，未登记的参数回到默认平台。中文版沿用 `publishing/manual/package.json`，英文版使用 `&lang=en`。
+
+发布ZIP包可经现有文件接口按附件下载，仍限制在作品公开目录内；ZIP不作为媒体导入，也不在服务端解压。音轨说明以各期资料为准，不默认宣称已有配乐。
+
+手动发布资料页：`/publish?path=<剧集或教学知识点目录>` 读取该作品的 `publishing/manual/package.json`；`&lang=en` 读取 `publishing/manual_en/package.json`。可选 `platforms` 提供 TikTok / YouTube 各自标题、简介、话题、标签、首条评论、设置、章节及所需封面比例，切换时复制与下载内容同步；`preview_url` 可指定对应语言的整片预览。原中文包保持兼容。页面集中提供成片、双比例封面下载及发布资料复制，可选 `status_label/video_label` 区分准备状态与已定版，播放器按媒体实际画幅等比显示。页面只读取文件和复制文字，不调用平台或发布服务执行接口；最终投稿由用户自行完成。组件 `PublishKitPage.tsx`，回归 `apps/ui/test/publish-kit.test.tsx`。
+
+热点追踪日期归档期支持`/episode-preview?path=edu_videos/<系列>/YYYY-MM-DD/03_production/tNN_<主题>`的成片和音频预览。左侧模块3优先显示精华Markdown与参考资产；工具兼容JSON及原始音频/审查/故事板目录统一展示在`_internal`的工具数据组中，文件原路径保留，不生成第二份源。
+
+图片预览可切换浅色/深色背景，便于读取透明底白字或黑字图；只改变预览底板，不改媒体像素，视频/PDF入口保持（follow-up421）。整期视频播放器按媒体实际画幅等比居中，最大高度72vh；9:16与16:9候选均保留完整画面，不套固定横屏容器（follow-up429）。
+
+热点追踪日期导航（follow-up 418、419）：配置 `hotspot_tracking.json` 的教学系列使用「系列 → 日期（新到旧）→ 热点扫描 / 深研与素材 / 视频制作」。**同日仅一份Research结果**，`YYYY-MM-DD/01_research/`顶层仅精华report.md，机器记录进入_internal/，重复运行合并后覆盖，报告 URL 稳定，不建时间批次目录。无制作期也可阅读；已有期按 `episode_dates` 投影到模块 2、3，保持真实文件、成片与预览 URL。缺日期的期显示「日期未登记」。模块二按两个卖点组织素材子目录，每件图片/视频/PDF均为独立可预览叶子，沿用Reader；素材索引不替代原文件预览（edu_videos follow-up131）。归档规则唯一源见[热点追踪日期规范](../../.agents/skills/hotspot-tracking/references/storage-navigation.md)。下划线内部目录排在精华文档及素材后，标“内部资料（无需阅读）”；新模块2顶层仅四份精华Markdown、assets与_internal（follow-up422）。测试：`tests/test_hotspot_tree.py`。
+
+视频生成前执行[一页出片清单](../../.agents/references/project/production_checklist_template.md)硬检查（follow-up 390）。工作台视频提交须填写所属作品目录；清单缺项、证据失效或作品暂停时返回409，且不转发生成请求。预备任务在本地保存类型映射，不能靠调用者改报音频绕过。统一规则、安装和逐项完成命令见[工作流入口](../../.agents/references/project/ai_video_workflow.md)。
+
+媒体生成后端的启动、API / MCP / CLI / Python 调用与排障，见 [媒体生成服务接入说明](../../.agents/references/project/media_generation_service.md)。
+
+即梦 Agent 文字任务及 harness 已按用户要求移除（follow-up 414）。故事推演、文字分镜、资产文字设计及语义检查由当前 Kimi/Codex 会话按现有技能处理；格式、引用、连续性等可确定检查使用本地工具。需要独立审稿时继续使用规定的独立上下文，不调用外部 Agent 文字接口，不恢复 Claude 制作或 QC 入口。历史审计保留，不从旧记录恢复调用。
+
+
+声音生成统一由 media_generation_service 提供。配音与音乐默认即梦；只有本条审查打回后才使用 ElevenLabs，技术失败不换家。工作台读取服务当前能力、默认模型和审查回退模型，不维护密钥；所有提交、查询、恢复和下载使用同一 HTTP 客户端与审计契约。
+
+- `GET /api/tools/voice-models`：读取服务当前能力和可用选项。
+- `POST /api/tools/generate`：传 `request_id`、`kind: "voice"`、`prompt`、服务返回的选项和实际授权。
+- 同一 `request_id` 或 CLI `--out` 只恢复原作品；结果未知时不换 ID 重提。
+- CLI：`python tools/creation.py models`，再 `generate --kind voice --prompt "台词" --out .audit/service_requests/<任务>/result.json --authorization "实际授权"`；具体模型由服务决定。
+
+试听展示（follow-up 384）：统一试听不显示重复原文，男声、女声左右分列，单页显示全部匹配音色；分类下拉可切换男声/女声/未分类。分组使用目录 gender 标签，缺少标签不按名称猜测；保留搜索、播放和下载，窄屏上下排列。
+
+生成历史（follow-up 382）：四类创作页面都从本地任务及产物目录读取历史，刷新和服务重启后仍能查看；支持图片大图、视频/音频播放、下载、提示词搜索和分页。未完成任务可以按原 ID 查询，浏览历史不会联网生成。兼容旧工作台即梦任务与 `ui_tools/image-*.png` 图片；旧图片没有提示词记录时明确显示缺失。
+
+统一音色试听（follow-up 383）：配音页的「只看统一音色试听」或 `/tools?mode=audio&auditions=1` 展示同一段文本的音色比较库，支持音色名/ID 搜索与完成计数。音色 ID 是唯一标识，同名音色保留不同 ID。运行清单与统一原文在 `.audit/service_requests/voice_auditions/manifest.json`，产物在工作台任务目录；生成调用仍经过同一审计入口。
+
+创作导航（follow-up 380）：图片、视频、配音、音乐作为左侧「创作工作台」的四个子入口；页面不再显示创作类型 tabs。当前入口高亮，URL 保持 `?mode=`，切换保留已输入内容与结果。
+
+统一创作入口（follow-up 379）：工作台配音调用 `POST /api/tools/generate`，与 Kimi 可用的 `tools/creation.py` 共用自动会话复用、单次提交、原作品恢复和下载逻辑。生成前无需手动检查连接；同一作品重试不会再次提交。首次 Chrome 授权或登录过期仍可能需要本人处理。2026-11-21 已真实完成文本朗读、下载和 UI 播放验收：5.448 秒、12 积分；提交响应超时后按原 ID 恢复成功。详细用法与证据见 [接续说明](../../.agents/references/project/jimeng_api.md)。
+
+即梦自动登录（follow-up 374）：在仓库根目录运行 `python tools/jimeng_session.py login`，首次在独立 Chrome 窗口正常登录，自动加密保存到当前 Windows 用户目录。Kimi、Codex、工作台默认共用会话，不需要手抄 Cookie；`check` 做只读鉴权，`status` 只查本地缓存。详见 [接续说明](../../.agents/references/project/jimeng_api.md)。
+
+创作工作台（follow-up 376 / 378）：打开 `/tools`，按「生成图片 / 生成视频 / 生成配音 / 生成音乐」选择能力。左侧输入提示词和参数，右侧展示状态、媒体与下载。未完成声音任务保留原 ID 查询；图片沿用 Codex，视频沿用 Seedance 2.5，配音与音乐统一经 media_generation_service。付费生成仍需现行授权，未知结果只查询原任务。参考素材上传、数字人、动作模仿 的技术参数表单按当前能力单独验收。
+
+即梦非声音 API：[使用与验证存档](../../.agents/references/project/jimeng_api.md)，统一入口 `python tools/jimeng.py` / `tools.jimeng_api.JimengAPI`。此入口不合成声音；图片、视频、数字人、动作模仿 按当前能力单独验收。
+
+审查单恢复（follow-up 368 / 369）：`python tools/qc_review.py <审查单目录> --review-run [--reviewer auto|kimi|codex] [--item <代号>] [--jobs 1|2|3] --timeout 1800` 每项只派一位当前会话运行时的独立审稿人；无法识别或会话标记冲突时要求显式指定，不双审、不静默换运行时。跳过已完成且报告 SHA 一致的项目，未完成项切换运行时保留派单历史；审稿人自行写报告和 `tick`，执行器不代勾。教学台词审也保留实际来源，报告文件存在不等于已审。`--dry-run` 不写文件，`--audit-dir` 限于仓库 `.audit/`。
+
+Codex 原生独立上下文可用时，加 `--item <代号> --native-handoff`（别名 `--prepare-task`，一次一项）只准备受限任务与派单审计；主会话必须以 `fork_turns=none` 委派，保存真实代理 ID、原始回复，再执行输出中的 `reply_command` 归档。旧未完成报告自动备份，此方式是未完成项重派，不冒称恢复旧 CLI 线程。报告 / work 及本人 tick 以外的修改、收费服务和再次委派均禁止。原生工具权限依当前会话，任务契约不宣称为独立 OS 沙箱。
+
+热点模块二研究审查使用 `kind: hotspot_research` 与显式 `materials`（仓库相对文件路径 → SHA256），不要求短剧 filming.json；审前和本人 tick 都检查列入文件的实际指纹。它只代表研究审查，不替代成片 QC（follow-up 420）。
+
+CLI 路径保留：`--resume-id <id>` 仅恢复本项日志绑定的 Codex 原线程；其任务级 profile 将仓库和 Python / FFmpeg 目录设只读，当前审查、任务和单项审计目录可写，网络关闭，不改用户配置。为避免旧权限配置覆盖 profile，仅本次忽略用户配置层并原样传递模型、推理强度、服务档。2026-11-15 本机 CLI 0.164.0-alpha.11.1 的 MXC `exec/resume` 文件读取辅助进程缺 `SYSTEMROOT`，启动失败；独立 sandbox 命令探测成功不能算审稿成功。此缺口保留失败证据，不自动扩大权限或切换运行时。测试：`tools/tests/test_qc_review_run.py`、`test_review_runtime.py`、`test_review_run.py`。
+
+西幻「新剧开发框架」的「选题候选」标签读取 `ai_videos/xihuan/framework/candidates.md`，用现有 Markdown 表格和 Mermaid 关系图展示 proposal，不建立独立页面或服务；内部研究不进入该交付页；回归 `apps/ui/test/dev-preview.test.tsx`。
 
 地图资产页新增原版通行研究（follow-up 308）：同一站点内，整图与全部区域可同步切换原图/数据重建的禁行、树木、高差边界、坡道候选和待核占地图层；点击两点检查带余量的直线路段，提供带图例下载及区域视频约束。数据源为 `map_regions.json.navigation`，不把未配准电影图当碰撞地图；独立审查未通过的出图只作返工对照。当前实机寻路、动态单位碰撞与电影图配准未验证。
 
-工作流维护与跨 session 接续：先读 [AI Video 全局工作流与覆盖边界](../../.agents/references/project/ai_video_workflow.md)。全局 UI 按 AI Video / Kimi Code 分类；三大模块各自导航，源编号稳定。`/workflow/settings/coverage` 同时核对当前目录的可读性、编号、共用文档现存引用和已保存 run 的全局来源。修改制作指南、设置、模板或默认值时同步共用目录，刷新核对并运行 `tests/test_global_workflow.py`；当前只读 UI，编辑对应原文件。局部剧输入与历史快照继续在既有导航，隐藏运行上下文不作为已覆盖声明。
+工作流维护与跨 session 接续：先读 [AI Video 全局工作流与覆盖边界](../../.agents/references/project/ai_video_workflow.md)。全局 UI 按 AI Video / Kimi Code 分类；六个模块各自导航，源编号稳定。`/workflow/settings/coverage` 同时核对当前目录的可读性、编号、共用文档现存引用和已保存 run 的全局来源。修改制作指南、设置、模板或默认值时同步共用目录，刷新核对并运行 `tests/test_global_workflow.py`；当前只读 UI，编辑对应原文件。局部剧输入与历史快照继续在既有导航，隐藏运行上下文不作为已覆盖声明。
 
 Legacy BGM 功能已移除：公共音乐库、旧 cue 时间线、生成/导入/分配/混音 UI 和 API 均不再提供，启动不创建 `_bgm`。新的配乐流程另行设计，历史规格保留为已停用记录。
 
@@ -10,10 +282,12 @@ Legacy BGM 功能已移除：公共音乐库、旧 cue 时间线、生成/导入
 
 Prompt编译器v3固定保留本镜指定对白、自然环境声和动作声，明确禁止背景音乐/配乐；无对白镜追加没有人说话。约束位于key后的声音行及末尾；旧编译版本显示待更新，既有故事/分镜不被改写。实际音轨仍须出片试听确认。
 
-三模块剧采用 episode → scene → shot；可复用环境资产为 `background/`（其他既有剧兼容资产 `scenes/`）。分镜与编译产物按 `content.scenes[].shots[]` 组织，场内短编号为 `s1` / `st1`，完整镜头 key 为 `ep1_s1_st1`。Prompt 第一行、导航与下载导入共用该 key，生成素材落在 `episodes/ep01/scenes/s1/shots/st1/renders/`。调序保持编号。网页下载的条在剧页点「📥 导入」按完整 key 归位到该镜头的 `renders/<条>/`。UI 按集、场、镜只读展示，创作与编译通过 agent 完成。
+六模块剧采用 episode → scene → shot；可复用环境资产为 `background/`（其他既有剧兼容资产 `scenes/`）。分镜与编译产物按 `content.scenes[].shots[]` 组织，场内短编号为 `s1` / `st1`，完整镜头 key 为 `ep1_s1_st1`。Prompt 第一行、导航与下载导入共用该 key，生成素材落在 `episodes/ep01/scenes/s1/shots/st1/renders/`。调序保持编号。网页下载的条在剧页点「📥 导入」按完整 key 归位到该镜头的 `renders/<条>/`。UI 按集、场、镜只读展示，创作与编译通过 agent 完成。
 
 
-侧栏文件树按需加载（follow-up 280）：页面先取 `/api/tree?lazy=1`（导航骨架加前几层，更深的文件夹是 `lazy` 占位），点开、打开深处文件、角色画廊、回收站时再取 `/api/tree/subtree`；不带 `lazy` 的 `/api/tree` 仍返回整棵树。文件变化自动推到页面：后台一个 watchfiles 线程看着 `ai_videos/`，`/api/events`（SSE）推送变化的路径，侧栏、剧页、剪辑页、阅读器只重取被改到的部分，不用手动刷新；剧页静默重取，正在放的视频不中断。
+侧栏按剧、按层加载（follow-up 513）。首页从 `/api/tree/index` 读取剧目和教学系列索引。打开某部剧或直接进入预览链接时，`/api/tree/branch` 只构建目标剧的导航。展开文件夹时，`/api/tree/subtree?depth=1&shallow=1` 只取直接子项，空文件夹也可能显示展开箭头。影视改编和提示词中的同一镜头共用已加载的目录。资产清单、游戏调研、审查单和工作流详情在使用时读取。原 `/api/tree` 与 `/api/tree?lazy=1` 保留兼容。后台通过 `/api/events` 推送文件变化，页面按路径刷新，不重置播放位置。
+
+多标签页通过 SharedWorker 共用一条更新连接（follow-up 456），页面离开时退订、返回时恢复，最后一个订阅离开后关闭连接；不支持 SharedWorker 的浏览器保留单页连接。开发代理也在浏览器断开时销毁上游 SSE，避免遗留连接耗尽导航和媒体请求槽位。测试预览必须保留真实 `/api/events`，不能屏蔽它再宣称真实多页面播放可用。
 
 人物卡「样片与正片」（follow-up 286）：在资产库点开一个有技能视频的人物（角色画廊「📄 详情页」），人物卡正文上方有三个标签——**正片**（人物视频＋每个技能最新的正式条，按 Q W E R）、**样片**（每个技能全部草稿，新的在前，附峰值图）、**剪辑拼接**（人物目录 `demo/edit/` 的剪辑排在前面——没有分集的剧把英雄 demo 放这里，follow-up 288——再接用到这个人物素材的集级草稿剪辑 / 正片剪辑，带 cut json 的 note）；数据来自 `GET /api/character-reel`，只读。
 
@@ -25,14 +299,14 @@ Demo 定版标记（follow-up 315）：`GET /api/demo-status` 列出 demo 已定
 
 商店货单（follow-up 316）：剧的 `2_世界观人设/props/shop_items.json`（人读版 `shop_items.md`）存在时，资产总览抬头、地图资产页抬头出现「🛒 商店货单」，地图区域里是出售方的资产（`bg22` 奇迹古树、`m300` 武器商人…）另有「🛒 货单」直达。`/shop-items?drama=` 左边出售方（建筑商店、商人 NPC、Roshan 掉落：键、中文名、类型、所在位置、件数），右边该出售方的物品格（缩略图、中英文名、价格、合成路线）；点物品看类别、价格、合成路线、道具卡与「哪些出售方卖它」，点出售方跳过去；`?seller=` / `?item=` 可分享，搜索框跨全部出售方找物品。数据来自 `GET /api/shop-items?drama=`：路径换成仓库相对，跑出剧目录或文件不在的置空串，图片走 `/api/media`；「谁卖它」按各出售方货单现算（不读顶层 `items` 反查表）。剧没有货单返回空 `source`，JSON 坏了在 `error` 里说明；只读，文件变化自动刷新。测试：`tests/test_shop_items.py`、`apps/ui/test/shop-items.test.tsx`。
 
-单集预览页（follow-up 326）：`/episode-preview?path=ai_videos/<剧>/episodes/epNN`，三模块剧剧页工作台抬头「单集预览」直达。一页看完一集：整集成片（集级正片剪辑最新版，时间线按镜分段、点段跳转、播放时下方显示当前镜台词与外语释义）或逐镜连播原始正式条；人物定妆；每场一张卡（场次标题与一句话、本场最新正片剪辑、逐镜缩略图、台词、审片结论与备注、剪辑入出点与理由）；页尾说明。数据只读：`filming.json`、各镜 `renders/` 的条（优先本场剪辑用到的那条）与 `review.md` 的「状态：」、`/api/scene-cuts`，以及可选的 `{集}/preview.json`（title、tagline、scenes、glosses 外语台词释义、cast、shots 逐镜结论、notes）；视频滚到附近才加载。镜组里的镜头（follow-up 327）找 `groups/gN/renders` 的条，缩略图与逐镜连播从这一镜在镜组条里的起点放（本场剪辑写了入点就用入点），同一条镜组视频连着放。成片模式（follow-up 328）：集目录名可带后缀（`ep01_largest_land_animals`）；没有 `filming.json` 但 `preview.json` 有 `video` 时，页面改为审成片——章节按钮、按 `items`（t、end、title、subtitle、badge、note、flag、image）分段的时间线与卡片、`marks` 叠加物标记、`images` 封面候选、`links` 文档链接、`notes` 待拍板与说明（组件 `EpisodeFilmPreview.tsx`；真实尺度由 `ai_videos/zhenshi_chidu/_tools/make_preview.py` 生成）。测试：`apps/ui/test/episode-preview.test.tsx`。
+单集预览页（follow-up 326）：`/episode-preview?path=ai_videos/<剧>/episodes/epNN`，六模块剧剧页工作台抬头「单集预览」直达。一页看完一集：整集成片（集级正片剪辑最新版，时间线按镜分段、点段跳转、播放时下方显示当前镜台词与外语释义）或逐镜连播原始正式条；人物定妆；每场一张卡（场次标题与一句话、本场最新正片剪辑、逐镜缩略图、台词、审片结论与备注、剪辑入出点与理由）；页尾说明。数据只读：`filming.json`、各镜 `renders/` 的条（优先本场剪辑用到的那条）与 `review.md` 的「状态：」、`/api/scene-cuts`，以及可选的 `{集}/preview.json`（title、tagline、scenes、glosses 外语台词释义、cast、shots 逐镜结论、notes）；视频滚到附近才加载。镜组里的镜头（follow-up 327）找 `groups/gN/renders` 的条，缩略图与逐镜连播从这一镜在镜组条里的起点放（本场剪辑写了入点就用入点），同一条镜组视频连着放。成片模式（follow-up 328）：集目录名可带后缀（`ep01_largest_land_animals`）；没有 `filming.json` 但 `preview.json` 有 `video` 时，页面改为审成片——章节按钮、按 `items`（t、end、title、subtitle、badge、note、flag、image）分段的时间线与卡片、`marks` 叠加物标记、`images` 封面候选、`links` 文档链接、`notes` 待拍板与说明（组件 `EpisodeFilmPreview.tsx`；真实尺度由 `ai_videos/zhenshi_chidu/_tools/make_preview.py` 生成）。测试：`apps/ui/test/episode-preview.test.tsx`。
 
-教学视频台词审（用户 2026-11-08）：审查单索引与审查单页也读 `edu_videos/<系列>/<知识点>/reviews/<轮>/checklist.json`（`tools/edu_review.py` 写，与短剧 v5 双审单同形），问题清单页读同目录 `issues.json`。测试：`tests/test_review_run_api.py`。
-教学视频预览（follow-up 339）：网页可访问的顶层目录在 `libs/common/exposed_roots.py` 统一定义，现为 `ai_videos/` 与 `edu_videos/`（只读审片用）。单集预览页成片模式接受知识点路径 `/episode-preview?path=edu_videos/<系列>/tNN_<主题>`，页眉显示「教学视频 · 系列 · 知识点」；`preview.json`（章节 = 画面段、每句一段带缩略图、讲稿 / 时间轴 / 字幕链接）由 `python tools/edu_video.py preview <知识点目录>` 生成。文件变化推送仍只覆盖 `ai_videos/`；侧栏另有「教学视频」一节（follow-up 357）：每个系列一个节点（名字取 README 的 H1），系列有 `课程表.md` 时点系列名打开课程表，下面按 `### 第 N 季` 标题和 `| 季-集 | tNN |` 表格行列出各季各期——有知识点目录的期显示 ✅（`final/*.mp4` 在）或「制作中」，点开进单集预览、展开看讲稿等 `.md` / `.json`；还没目录的期标「规划」，点开课程表；不在课程表里的知识点归到「未排进课程表」。没有课程表的系列直接列知识点目录。季与期是虚拟节点（路径 `<系列>/syllabus/…`），不懒加载（`tree__reader._edu_videos_section`，测试 `tests/test_tree_edu_videos.py`）。审阅页 `/character-review` 同样接受 `edu_videos/` 下带 `review.json` 的目录（follow-up 344，如配音选型 `edu_videos/_shared/voice_lab`）。测试：`tests/test_sandbox_ai_videos_only.py`、`apps/ui/test/episode-preview.test.tsx`。
+教学视频台词审（用户 2026-11-08）：审查单索引与审查单页也读 `edu_videos/<系列>/<知识点>/_internal/reviews/<轮>/checklist.json`（`tools/edu_review.py` 写，与短剧 v5 双审单同形），问题清单页读同目录 `issues.json`。测试：`tests/test_review_run_api.py`。
+教学视频预览（follow-up 339）：整集音频预览的每镜除故事板静帧外，可经清单 `video` 提供本地示意动画；播放器以整集音频为主时钟同步特效的播放、暂停与跳转，`image` 同时作为 poster 和静帧回退（edu_videos follow-up 102）。网页可访问的顶层目录在 `libs/common/exposed_roots.py` 统一定义，现为 `ai_videos/` 与 `edu_videos/`（只读审片用）。单集预览页成片模式接受知识点路径 `/episode-preview?path=edu_videos/<系列>/tNN_<主题>`，页眉显示「教学视频 · 系列 · 知识点」；`preview.json`（章节 = 画面段、每句一段带缩略图、讲稿 / 时间轴 / 字幕链接）由 `python tools/edu_video.py preview <知识点目录>` 生成。文件变化推送仍只覆盖 `ai_videos/`；侧栏另有「教学视频」一节（follow-up 357）：每个系列一个节点（名字取 README 的 H1），系列有 `课程表.md` 时点系列名打开课程表，下面按 `### 第 N 季` 标题和 `| 季-集 | tNN |` 表格行列出各季各期——有知识点目录的期显示 ✅（`final/*.mp4` 在）或「制作中」，点开进单集预览、展开看讲稿等 `.md` / `.json`；还没目录的期标「规划」，点开课程表；不在课程表里的知识点归到「未排进课程表」。没有课程表的系列直接列知识点目录。季与期是虚拟节点（路径 `<系列>/syllabus/…`），不懒加载（`tree__reader._edu_videos_section`，测试 `tests/test_tree_edu_videos.py`）。审阅页 `/character-review` 同样接受 `edu_videos/` 下带 `review.json` 的目录（follow-up 344）。测试：`tests/test_sandbox_ai_videos_only.py`、`apps/ui/test/episode-preview.test.tsx`。
 
-剧页故事板（follow-up 336）：三模块剧剧页抬头「故事板」（即「影视改编」不选镜头时；侧栏点场次只看该场）给出片前最后一轮人工审阅。每场一节，按 `filming.json` 的场次顺序（即故事顺序）：场次、地点、时间、一行本场目的、总秒数、镜数，以及该场最新一张出片前审查单（`stage=pregen` 且 `scenes` 含本场）的状态签，如「出片前审查 第 3/3 轮 · 进行中（4/8）」，点开进审查单；没有就是「未审」。下面每镜一张卡（宽屏每行 3–4 张）：16:9 首帧图（点开放大）、镜头、时长、人物键、整句台词（说话人与表演提示分开）、三行行动摘要，「展开」看行动 / 走位 / 动作分拍 / 拍摄全文，以及资料包 `prompt.txt`、`planning/`（首帧图所在目录）与首帧 prompt 链接。图只取各镜现行首帧 `scenes/sN/shots/stN/planning/stN_first_frame.png`，由 `/api/episode-workflow` 的 `first_frames`（路径、毫秒修改时间、首帧 prompt）给出，URL 以修改时间为版本号，重画后刷新或文件变化推送即换新图；`planning/_r1`、`_v2_old` 等旧版和 `_obsolete/` 下的旧镜组板、旧场故事板一律不显示，没出的显示「首帧待出」。原先剧页嵌的是 `board/scene_board.json` 的切图（来自旧镜组板，且图片 URL 不随文件变化，浏览器会一直用缓存的旧图），已撤下；`/scene-preview` 单独页仍在，现以 `scene_board.json` 的修改时间破缓存，由 `python tools/scene_board.py <集目录>` 从首帧重建。测试：`apps/ui/test/episode-storyboard.test.tsx`、`tests/test_episode_workflow.py`、`tests/test_review_run_api.py`。
+剧页故事板（follow-up 336）：六模块剧剧页抬头「故事板」（即「影视改编」不选镜头时；侧栏点场次只看该场）给出片前最后一轮人工审阅。每场一节，按 `filming.json` 的场次顺序（即故事顺序）：场次、地点、时间、一行本场目的、总秒数、镜数，以及该场最新一张出片前审查单（`stage=pregen` 且 `scenes` 含本场）的状态签，如「出片前审查 第 3/3 轮 · 进行中（4/8）」，点开进审查单；没有就是「未审」。下面每镜一张卡（宽屏每行 3–4 张）：16:9 首帧图（点开放大）、镜头、时长、人物键、整句台词（说话人与表演提示分开）、三行行动摘要，「展开」看行动 / 走位 / 动作分拍 / 拍摄全文，以及资料包 `prompt.txt`、`planning/`（首帧图所在目录）与首帧 prompt 链接。图只取各镜现行首帧 `scenes/sN/shots/stN/planning/stN_first_frame.png`，由 `/api/episode-workflow` 的 `first_frames`（路径、毫秒修改时间、首帧 prompt）给出，URL 以修改时间为版本号，重画后刷新或文件变化推送即换新图；`planning/_r1`、`_v2_old` 等旧版和 `_obsolete/` 下的旧镜组板、旧场故事板一律不显示，没出的显示「首帧待出」。原先剧页嵌的是 `board/scene_board.json` 的切图（来自旧镜组板，且图片 URL 不随文件变化，浏览器会一直用缓存的旧图），已撤下；`/scene-preview` 单独页仍在，现以 `scene_board.json` 的修改时间破缓存，由 `python tools/scene_board.py <集目录>` 从首帧重建。测试：`apps/ui/test/episode-storyboard.test.tsx`、`tests/test_episode_workflow.py`、`tests/test_review_run_api.py`。
 
-统一故事板入口（follow-up 364）：所有三模块剧在左导航剧名下显示「故事板（按集）」→ EP，进入该剧集 filming 模块的整集故事板；教学视频每期存在 `storyboard/storyboard.json` 时，在该期下显示「故事板」，进入 `/storyboard-preview?path=edu_videos/<系列>/<知识点>`。教学页与短剧页复用同一 `ShotCard` 镜头卡；没有故事板文件的规划期不显示空入口。测试：`tests/test_tree_display_name_zh.py`、`tests/test_tree_edu_videos.py`、`apps/ui/test/audio-storyboard-preview.test.tsx`。
+统一故事板入口（follow-up 364）：已启用剧内连续性卡片的剧使用上方「故事板与预览」。其余六模块剧在左导航剧名下显示「故事板（按集）」→ EP，进入该剧集 filming 模块的整集故事板；教学视频每期存在 `storyboard/storyboard.json` 时，在该期下显示「故事板」，进入 `/storyboard-preview?path=edu_videos/<系列>/<知识点>`。教学页与短剧页复用同一 `ShotCard` 镜头卡；没有故事板文件的规划期不显示空入口。测试：`tests/test_tree_display_name_zh.py`、`tests/test_tree_edu_videos.py`、`apps/ui/test/audio-storyboard-preview.test.tsx`。
 
 人物审阅页（follow-up 329）：`/character-review?path=ai_videos/<剧>/2_世界观人设/characters/<人物目录>`，读人物目录的 `review.json`（由 `python tools/character_review.py <人物目录>` 生成：建立视频 V、声样 A、三视图 T、表情 E（按 `expressions/_index.json`）、换装阶段 O），每项一个编号、状态（待审 / 通过 / 要修）与备注，用户按编号说哪项要修；重跑生成器保留同文件的状态与备注，文件变了清回待审。只读，文件变化自动刷新。测试：`apps/ui/test/character-review.test.ts`。
 
@@ -66,7 +340,17 @@ Read-only browser for the artifacts under `ai_videos/` — the six-module episod
 
 Production artifacts remain under `ai_videos/`. The Workflow UI additionally reads registered shared rules and safe configuration declarations from the canonical catalog; these are read-only, with credentials and private memory excluded. Project/run inputs retain their existing scope.
 
+无编号教学主题（follow-up 424）：系列的 `课程表.md` 没有分季时，可在表格首列写 `[主题标题](topic_slug.md)`，左导航直接展示标题并打开同目录 Markdown，不加课次、制作中或前置关系；入口显示为「主题列表」。只读取实际存在的同目录 `.md`，跳过外链、跨目录、缺失和符号链接。分季课程继续采用原有解析。`data_history` 当前以一个主题合讲 SCD1 与 SCD2；测试：`tests/test_tree_edu_videos.py`。
+
 ## Run
+
+?????follow-up 439??????????3D ????????????????????????????????????????`/api/tree/subtree` ????????????????????????????????????????????????????
+
+预览交付遵循[Preview link 标准](../../.agents/references/project/preview_standard.md)。整集预览的 scene / shot 定位按整集 `segments[].cut_version` 选择场时间线，不能混用尚未合入的较新场剪辑（follow-up 391）。
+
+教学成片场镜导航（follow-up 416）：播放器下方显示 Scene 与场内 st 两层标签，当前镜和逐镜卡片使用同一编号；左侧每期下展开 Scene → st → 首帧、提示词及原生片段。编号以当前 `preview.json` 的场镜顺序为准，点击导航通过 `scene` / `shot` 参数定位当前语言整片的真实起点；中英文切换保留场镜选择。V06、L15 等生产编号及实际文件路径保留，界面不以它们作主标签。没有场镜数据时不伪造层级。
+
+进度条按实际剪辑事件排序；同一 shot 拆成多段时分别显示并定位，重排后随新顺序高亮，叠化重叠区按进入场定位（follow-up 392）。
 
 On Windows, from the repository root run `./start.ps1`. It stops any previous
 backend / frontend (its recorded PIDs plus whatever listens on 8766 / 5174),
@@ -176,7 +460,7 @@ AIGC 系列排行」——为单人创作者挑可翻拍选题而做的调研。
 
 - **中文 display_name in the sidebar (left nav)**: pinyin/English folder names surface their Chinese name via the tree node's `display_name` (rendered by `Sidebar` as `display_name || name`). `tree__reader._project_zh_title` resolves a **drama** folder's title from its `README.md` H1 (`# 《…》— …` → 《…》; the old `1_立项/concept.md` fallback went with follow-up 233). `tree__reader._sidecar_zh_label` resolves a **scene** folder (`…/scenes/{pinyin}/`) from its `{pinyin}.md` H1 `（中文名）` (`# zhenbei_wangfu_zhengting（镇北王府正厅）` → 镇北王府正厅). Shared extractor `_h1_zh` (《…》 → （…） → text after a `·` separator → whole H1). Scene resolution applies anywhere under a `scenes/` folder (keyed names excepted — see next item), so character folders (already Chinese) aren't mislabeled.
 - **scene / props 树按路由键标注 · 导入按键归位（follow-up 173 / 174）**：`scenes/` 与 `props/` 下每个带键的节点，标签＝`{键} {名}`，键就是导入归位用的那一个（`libs/common/scene_key.py`、`libs/common/prop_key.py` 各一处定义）：
-  `bg4 闪金镇`（主体）· `bg1-1 谷心_北望修道院`（视图目录）· `p15 两层石木旅店`（物件）· `p15-1 正面.png`（物件视图）· `p3 父亲的旧双手锤`（剧情物件）。带键的名字**只按名字标注、不读 H1**——主体卡 H1 是「广场 · Seedance 主体」、视图卡 H1 是 prompt 标题。区目录本身无键，挂区级主体的键（`scenes/registry.toml` 里 `kind = "zone_whole"` 且 `zone`/`continent` 对得上的那一行，`bg172 艾尔文森林`；解析只在 `scene_registry__reader.py`）；大陆不加前缀。固定标签：`_blender` → **3D 场景**、`assets` → **本场景资产**（每块一个 `b{NN}_…/`，内放 `*.link.json` 指向 `props/p{N}_{名}/`，树按目标渲染：`.md` 可读、`.png` 可看、`.glb` 可转）。区目录的 `_plan/`（`plan.toml` + `apply_report.md`）是工具状态，**树里不显示**。
+  `bg4 闪金镇`（主体）· `bg1-1 谷心_北望修道院`（视图目录）· `p15 两层石木旅店`（物件）· `p15-1 正面.png`（物件视图）· `p3 父亲的旧双手锤`（剧情物件）。带键的名字**只按名字标注、不读 H1**——主体卡 H1 是「广场 · Seedance 主体」、视图卡 H1 是 prompt 标题。区目录本身无键，挂区级主体的键（`scenes/registry.toml` 里 `kind = "zone_whole"` 且 `zone`/`continent` 对得上的那一行，`bg172 艾尔文森林`；解析只在 `scene_registry__reader.py`）；大陆不加前缀。固定标签：`_blender` → **3D 场景**、`assets` → **本场景资产**（每块一个 `b{NN}_…/`，链接以原 `*.link.json` 逻辑路径为键集中在剧级 `_internal/asset_links.json`，树投影目标：`.md` 可读、`.png` 可看、`.glb` 可转；失效记录仍可在内部资料中读取）。区目录的 `_plan/`（`plan.toml` + `apply_report.md`）是工具状态，**树里不显示**。
   **场景物件一律是 prop（follow-up 174）**：旧的区级资产库 `scenes/{大陆}/{区}/_assets/` 与 `bg{Z}-a{NN}` 键已退役，每个物件只住 `props/p{N}_{名}/`（卡 + `asset.toml` + `ref/` + 三视图 + `mesh/p{N}.glb`），编号全剧唯一。`.glb` 是 🧊 叶子（一个 GLB 只装一个物件，只存在于 `props/p{N}_*/mesh/`，`_blender/` 里只有 `.blend` + `check_*.png`）；`.blend` 为**只下载**叶子（`DOWNLOAD_ONLY_EXTENSIONS`：`/api/media` 以 attachment 下发，**不算 media**——导入不扫、重命名不碰）。
   导入（`DownloadsImporter` → `readers/scene_route__reader.py` 的 `SceneKeyRouter` / `readers/prop_route__reader.py` 的 `PropKeyRouter`）取文件名里**最左边**的 scene 键或 prop 键，任意深度都能归位：
 
@@ -225,15 +509,15 @@ App chrome (body, sidebars, toolbars, panels, buttons, form controls) is light-o
 
 characters下的`{角色}_views.png`和`{造型键}_views.png`同front/side/back/audio文件名一起保留，普通重命名不得改回编号文件。相关测试：`tests/test_asset_routing_key_collision.py`。
 
-## 三模块创作 POC
+## 六模块创作 POC
 
 **流程与自检（2026-10-26，follow-up 310；源自 dota_yingxiong follow-up 257 / 258）**：「工作流 › 1.0 总览 › 1.0.4 自检与进化（仓库级）」`/workflow/qc` 列仓库级自检登记（`.agents/references/project/qc_checks.toml`，只收有共用依据的检查）与各剧体检汇总（逃逸率、缺陷、出片检查结论数、近 7 天 follow-up 进 changelog / 撞号 / 待补）；剧页「🔍 流程与自检」进 `/qc?drama=…` 剧级页：本剧检查（`ai_videos/{剧}/qc_checks.toml`）与「继承自仓库级」分区显示，含缺陷记录、逃逸分析（为什么检查没抓到 → 进化动作）与最近出片的 `qc.json` 结论。**两层不混**：仓库级蓝、剧级绿；剧级检查只能「复制：提议升仓库级」，仓库级检查只能「复制：复核」，缺陷对应仓库级检查时指令要求先征得同意。页面只读——「管理」＝复制写好的指令给 Kimi Code，由 `tools/qc.py` / `tools/followup.py` 写入（锁与日志不被绕过）。本站不执行仓库工具源码，逃逸四分法在 `libs/common/process_qc.py` 与 `tools/qc.py` 同义，改一处同步另一处。
 
 **审查机制图（2026-11-07，follow-up 330；源自 chuanyue_yiri follow-up 032）**：「1.0.4.1 审查机制（草案）」`/workflow/qc/strategy`（`ReviewStrategyPage` + `ReviewStrategyDiagrams`，数据在 `apps/ui/src/lib/reviewStrategy.ts`）用五张 SVG 图讲全流程怎么审：① 主流程（每关 产物 → 机检 → 独立审稿 → 闸门；绿线过、红虚线不过回上游、★ 必须用户点头、橙色漏网回路，点列看该关细节）；② 依赖图（点节点高亮上游 / 下游，说明改了谁、哪些产物与结论作废）；③ 审稿人泳道（按法则分工，谁在哪几关上岗）；④ 结论判定树（严重度 → 本该哪关抓到 → 处理）；⑤ 漏网案例追踪（面包、硬币、油灯：错误从哪关进来、闯过哪几关、新检查在哪关最早拦下）。顶部实时读 `/api/process-qc` 显示试点剧闸门状态与逃逸率。这是**草案**展示：真正生效的检查仍只以 `qc_checks.toml` 为准，用户确认后再落进登记表并改这里的数据。
 
-**审查单（2026-11-07，follow-up 331 / 332；源自 chuanyue_yiri follow-up 034 / 035）**：审查单存在剧目录 `ai_videos/<剧>/reviews/<集>_<时间>_<阶段>_r<轮>/`。`/review-run?path=<剧目录或集目录>` 按「集 → 一条循环链（第 1–3 轮）」列出全部审查单；`/review-run?path=<审查单目录>` 显示一张单（`ReviewRunPage`，数据是 `tools/review_run.py` 写的 `checklist.json`）：第几轮与上一轮 / 下一轮链接、这轮之前改了什么、进度条、按法则分组的每位审稿人一个勾（已打勾 / 未打勾 / 失败）、每人的必查项 ✓/✗、谁在何时打勾、各严重度条数、报告与任务书链接、补登等备注；顶部按状态写明「审查未完成 / 本轮审完 / 已作废 / 已收轮 / 你已确认出片」（2026-11-08 起不再有「待你确认」），收轮后链到「结果.md」并显示你的确认原话。页面只读，打勾只能由审稿人运行 `review_run.py tick`。入口：剧页「☑ 审查单」、单集工作流页头与单集预览眉栏的「审查单」、审查机制页。工作流导航里机制页是「1.0.5 审查机制与审查单」，编号来自名册源 `.agents/references/project/review_roster.json`。
+**审查单（2026-11-07，follow-up 331 / 332；源自 chuanyue_yiri follow-up 034 / 035）**：审查单存在剧目录 `ai_videos/<剧>/_internal/reviews/<集>_<时间>_<阶段>_r<轮>/`。`/review-run?path=<剧目录或集目录>` 按「集 → 一条循环链（第 1–3 轮）」列出全部审查单；`/review-run?path=<审查单目录>` 显示一张单（`ReviewRunPage`，数据是 `tools/review_run.py` 写的 `checklist.json`）：第几轮与上一轮 / 下一轮链接、这轮之前改了什么、进度条、按法则分组的每位审稿人一个勾（已打勾 / 未打勾 / 失败）、每人的必查项 ✓/✗、谁在何时打勾、各严重度条数、报告与任务书链接、补登等备注；顶部按状态写明「审查未完成 / 本轮审完 / 已作废 / 已收轮 / 你已确认出片」（2026-11-08 起不再有「待你确认」），收轮后链到「结果.md」并显示你的确认原话。页面只读，打勾只能由审稿人运行 `review_run.py tick`。入口：剧页「☑ 审查单」、单集工作流页头与单集预览眉栏的「审查单」、审查机制页。工作流导航里机制页是「1.0.5 审查机制与审查单」，编号来自名册源 `.agents/references/project/review_roster.json`。
 
-**审查单分两层 + 左侧导航（2026-11-08，follow-up 333）**：左侧导航顶部有「☑ 审查单」一类，按「剧 → 集 → 每轮审查单」列出（同一条循环链的轮次挨着、新的在前，圆点是状态），数据来自只读接口 `GET /api/review-runs`（`ReviewRunReader` 只扫 `ai_videos/*/reviews/*/checklist.json` 与系列下一层，返回标题、状态、轮次、打勾数和各严重度条数）。点剧或集打开该范围的列表，点一张单打开审查单页。**审查单页只给摘要**：标题、状态、第几轮与上一轮 / 下一轮、总进度和问题总数、闸门说明，然后每个审查大类一行——审了没、各严重度问题数、哪些独立审稿人参与（✓ 已审 / ! 失败 / ○ 未审）。**细节在第二层** `/review-run/item?path=<审查单目录>&item=<审稿人>`（`ReviewItemPage`）：范围、谁何时打勾、备注或失败原因；「怎么审」（查什么、方法、编号必查项与 ✓/✗ 结果、任务书与审稿说明链接）；「审查流程」（六步循环，标出这位审稿人走到哪一步）；「结果细节」（报告全文就地渲染，附原始报告链接）。同一类有多位审稿人时页头可以切换。
+**审查单分两层 + 左侧导航（2026-11-08，follow-up 333）**：左侧导航顶部有「☑ 审查单」一类，按「剧 → 集 → 每轮审查单」列出（同一条循环链的轮次挨着、新的在前，圆点是状态），数据来自只读接口 `GET /api/review-runs`（`ReviewRunReader` 只扫 `ai_videos/*/_internal/reviews/*/checklist.json` 与系列下一层，返回标题、状态、轮次、打勾数和各严重度条数）。点剧或集打开该范围的列表，点一张单打开审查单页。**审查单页只给摘要**：标题、状态、第几轮与上一轮 / 下一轮、总进度和问题总数、闸门说明，然后每个审查大类一行——审了没、各严重度问题数、哪些独立审稿人参与（✓ 已审 / ! 失败 / ○ 未审）。**细节在第二层** `/review-run/item?path=<审查单目录>&item=<审稿人>`（`ReviewItemPage`）：范围、谁何时打勾、备注或失败原因；「怎么审」（查什么、方法、编号必查项与 ✓/✗ 结果、任务书与审稿说明链接）；「审查流程」（六步循环，标出这位审稿人走到哪一步）；「结果细节」（报告全文就地渲染，附原始报告链接）。同一类有多位审稿人时页头可以切换。
 
 **每一步是哪个独立 agent 审的（2026-11-08，follow-up 337）**：数据是 `checklist.json` 每项的 `agents`（`python tools/review_run.py dispatch` 每派一次记一条：`runner` 执行方式、`model`、`context` 独立性、`at`、`prompt` 指令原文文件 `agents/<代号>_<n>.md`、`skills`、`note`，可选 `reply` / `replied_at`），类型 `AgentDispatch` 与 `agentShort` / `tickedAttempt` / `skillPart` 在 `apps/ui/src/lib/reviewRun.ts`。审查单页「谁审的（独立 agent）」列每位审稿人一个标签：第一行状态 + 代号，第二行 agent 简称（「Kimi 子代理 · kimi」，取打勾的那次派单，没打勾取最新一次），重派过的标「↻ 第 N 次派单」，悬停列出全部派单；没登记的旧单写「没有派单记录」。详情页最上面是「审稿 agent」：每次派单一张卡，最新的在前、编号，写执行方式、模型、独立性、派单时间、打勾署名与时间（只在打勾的那次；打勾的那次按 `ticked_by` 前缀对上模型或执行方式）、说明；「用了哪些规则 / skill」逐条列出，名册链到工作流源页，`BRIEF.md` 与任务书链到文件；「发给它的完整指令」读 `<审查单>/<prompt>` 原文放在可折叠块里（最新一次默认展开），原文里的控制字符换成 ␇ 等可见符号并提示（原样放进 `<pre>` 会让 Chrome 卡死）；有 `reply` 就按 Markdown 渲染，否则写「回复未存档，结果见下方报告」。没有派单记录的单显示「没有派单记录」和登记命令。左侧导航只列到每轮审查单，`/api/review-runs` 不加 agent 字段，两页直接读 `checklist.json`。测试：`apps/ui/test/review-run.test.tsx`。
 
@@ -256,14 +540,14 @@ characters下的`{角色}_views.png`和`{造型键}_views.png`同front/side/back
 - 审查单页：不是本范围最新的，标题上方一条横幅「这不是最新的审查单 → 打开最新：<标题>」；是最新的，标题旁一个「最新」徽标（数据来自 `/api/review-runs`，读不到就都不显示）。
 - 审查单页读单改走 `GET /api/review-runs/checklist?path=<审查单目录>`（`ReviewRunReader.checklist`，只认 `ai_videos/<剧>[/<子剧>]/reviews/<单>`，上限 16 MiB，读不到 404）：v5 双审单的 `checklist.json` 会超过 `/api/file` 的 1 MiB 上限（chuanyue_yiri 场二到场八第 2 轮 1.5 MB，原先打不开，列表里也漏掉）。测试：`apps/ui/test/review-run.test.tsx`、`tests/test_review_run_api.py`。
 
-工作流同时集中跨剧设置：三模块指南（故事创作只含总览、故事内容、执行与验证三份源）、Kimi Code 代理与执行设置（含三模块编排入口与工作流目录）、制作、服务与资源（含收费服务、模型默认值、调研与共享资产规则，以及请求审计、调研库入口）。目录唯一源 `.agents/references/project/workflow_catalog.json`，自动发现共用规则、短剧skills及已登记配置；正文不复制。`GET /api/global-workflow`、`/source?source_id=…`、`/coverage`分别提供目录、当前源与历史run来源核对。UI只读显示来源、范围、SHA256；配置隐藏凭据、环境变量值、请求头及启动参数，工具默认值以AST读取，不执行源码。用户配置属当前电脑，不能证明历史有效模型/权限。缺失与未登记来源明确展示；通用文件API的边界不扩展。
+工作流同时集中跨剧设置：六模块指南（故事创作只含总览、故事内容、执行与验证三份源）、Kimi Code 代理与执行设置（含六模块编排入口与工作流目录）、制作、服务与资源（含收费服务、模型默认值、调研与共享资产规则，以及请求审计、调研库入口）。目录唯一源 `.agents/references/project/workflow_catalog.json`，自动发现共用规则、短剧skills及已登记配置；正文不复制。`GET /api/global-workflow`、`/source?source_id=…`、`/coverage`分别提供目录、当前源与历史run来源核对。UI只读显示来源、范围、SHA256；配置隐藏凭据、环境变量值、请求头及启动参数，工具默认值以AST读取，不执行源码。用户配置属当前电脑，不能证明历史有效模型/权限。缺失与未登记来源明确展示；通用文件API的边界不扩展。
 
 全局工作流是普通左侧导航项，可展开故事创作、影视改编、Prompt编译；影视改编按拍摄单位从大到小：「1.2.2 片种」（电影的幕、连续剧的集）、「1.2.3 场」、「1.2.4 覆盖」、「1.2.5 镜头」（子页功能镜头、景别、取景、角度与高度、焦点与景深、运镜；正文在 `.agents/skills/ai-videos-pipeline/modules/filming-*.md`）；原 `/workflow/filming/shot-sizes` 重定向到镜头页（follow-up 213/216）。各层共用导航树的缩进、折叠、键盘操作与选中高亮，深链接自动展开父项，文件树加载失败仍可访问全局内容。入口不绑定剧/EP，UI只读。
 
 工作流页以故事创作、影视改编、Prompt编译替换旧阶段图。魔兽世界左侧保留0_research、1_资产库、2_故事、3_影视改编、4_prompt编译，另有「故事板（按集）」（follow-up 364）；stage可展开，点击其EP1子项进入对应内容，无“EP1 创作”独立入口。集目录从实际文件发现。
 每模块一个JSON文件；保存/确定只写当前模块，上游内容指纹变化使下游待更新。编译为固定转换，不调用生成服务。
 故事 run 机制（profile、run 历史、选用记录、相关页面与 API、`tools/story_run.py`）已移除（follow-up 206）；故事模块从零重写，EP 导航中故事与其他模块同样每集直达 story.json。
-三模块及支持文档只读，修改由 Kimi / Codex 完成，UI仅导航、刷新、复制和下载。`GET/POST /api/episode-workflow`保留读写及版本检查能力；UI没有编辑、保存、确定或编译按钮。
+六模块及支持文档只读，修改由 Kimi / Codex 完成，UI仅导航、刷新、复制和下载。`GET/POST /api/episode-workflow`保留读写及版本检查能力；UI没有编辑、保存、确定或编译按钮。
 
 ## 决策记录（follow-up 225）
 
@@ -289,7 +573,7 @@ characters下的`{角色}_views.png`和`{造型键}_views.png`同front/side/back
 
 目录增加两类与稳定编号注册表；90份当前全局源已编号。左nav按类别→模块/设置组→源分层，run输入与来源核对展示当前编号；保留路径身份和历史冻结内容，未编号新发现项明确显示待编号。
 
-工作流仅两类设置根：1_AI Video与2_系统与代码（follow-up 216 改名；代码、工具脚本与代理设置都归后者）。AI Video前三个子项为1.1_故事创作、1.2_影视改编、1.3_Prompt编译；其他共用制作/服务/资产规则继续归AI Video，代理配置归另一类。具体源三级编号保存在workflow_catalog.json的source_numbers，以scope:path为身份，不以列表位置计算，不重命名正文文件。标题变化保留编号；组号与源号连续并按编号显示，增删迁移后由 `tools/workflow_catalog.py --fix` 整理（follow-up 203）。自动发现未登记编号的项标待编号并被检查拦截；重复/非法号拒绝读取。run展示当前目录对应编号及名称、来源路径、冻结与当前指纹，不回写历史run或冒充当时已记录编号。三模块与历史source_id深链接继续可用，UI只读。
+工作流仅两类设置根：1_AI Video与2_系统与代码（follow-up 216 改名；代码、工具脚本与代理设置都归后者）。AI Video前三个子项为1.1_故事创作、1.2_影视改编、1.3_Prompt编译；其他共用制作/服务/资产规则继续归AI Video，代理配置归另一类。具体源三级编号保存在workflow_catalog.json的source_numbers，以scope:path为身份，不以列表位置计算，不重命名正文文件。标题变化保留编号；组号与源号连续并按编号显示，增删迁移后由 `tools/workflow_catalog.py --fix` 整理（follow-up 203）。自动发现未登记编号的项标待编号并被检查拦截；重复/非法号拒绝读取。run展示当前目录对应编号及名称、来源路径、冻结与当前指纹，不回写历史run或冒充当时已记录编号。六模块与历史source_id深链接继续可用，UI只读。
 
 ## 故事内容与执行导航（follow-up 200）
 
@@ -326,3 +610,10 @@ characters下的`{角色}_views.png`和`{造型键}_views.png`同front/side/back
 
 
 地图区域原图（follow-up 307）：进入或切换区域默认俯视，大区标题直达第一个区域。每区独立“原图”tab，各生成机位可并排显示原图；`original_reference`记录原图、来源、类型、局部范围与版本限制，图片沿用本地媒体接口。缺专用资料时显示完整原版地图，不生成空链接。
+
+
+## 发布中心（follow-up 388）
+
+统一前端 `/publisher` 对接独立 `C:/workspace/media_publisher_service`（默认 8772）。平台实现、账号与发布账本在发布服务，管理后端通过 HTTP 代理 `/api/publisher/*`，不共享素材目录。启动发布服务后重启管理 API 并重建 UI。环境变量 PUBLISHER_URL、PUBLISHER_TOKEN / PUBLISHER_TOKEN_FILE 指定连接，默认读取本机用户 `.media_publisher/client-token`；令牌不进入前端。准备任务不触发平台调用；审核后分别执行。YouTube 私享，抖音/TikTok 浏览器由服务电脑用户亲手发布。历史任务从服务账本读取。
+
+无编号主题制作入口（follow-up 425）：同目录 Markdown 入口若对应同名 `tNN_` 制作目录，左导航合并为一个主题节点，显示主题标题并展开故事板和制作材料；内部编号只作存储标识。有成片时主题打开整集预览，否则仍打开主题说明，不另列重复目录。回归测试：`tests/test_tree_edu_videos.py`。

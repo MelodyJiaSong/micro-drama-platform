@@ -1,0 +1,140 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-native-pilot",
+  "role": "validator",
+  "level": "visible-native-performance",
+  "work_unit_id": "v7_01",
+  "status": "complete",
+  "decision": "fail_current_visible_candidate",
+  "blockers": [
+    "P01",
+    "P02"
+  ],
+  "confidence": "high",
+  "reviewed_at": "2026-12-06T09:30:45.032567+00:00",
+  "method": "实际view_image两页2fps全镜抽帧；另看三张单帧及当前同镜首图。读取现有远程ASR分析，未听音、未连续播放。",
+  "source_video_sha256": "cbe2da981550222a5aea0771b541a96edf86a1148f6b0d5c8f896c1a5d0fa0ac",
+  "coverage": {
+    "shot": "v7_01",
+    "video_duration_seconds": 7.071995,
+    "resolution": "1280x720 16:9（读取已有probe记录）",
+    "sample_times_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75,
+      4.25,
+      4.75,
+      5.25,
+      5.75,
+      6.25,
+      6.75
+    ],
+    "pages_actually_viewed": [
+      "sequence_01.jpg",
+      "sequence_02.jpg"
+    ],
+    "single_frames_actually_viewed": {
+      "0007.jpg": 3.25,
+      "0009.jpg": 4.25,
+      "0013.jpg": 6.25
+    },
+    "reference_actually_viewed": "storyboard/frames/v7_01_intro225.png",
+    "remote_asr_read": [
+      {
+        "id": "l01",
+        "speaker": "阿凯",
+        "text": "我玩游戏的时候，手机处理器都在干什么？",
+        "start": 0.62,
+        "end": 3.3,
+        "aligned_fraction": 1.0
+      },
+      {
+        "id": "l02",
+        "speaker": "林",
+        "text": "它在算人物怎么动，画面怎么变。",
+        "start": 4.0,
+        "end": 6.44,
+        "aligned_fraction": 1.0
+      }
+    ],
+    "remote_asr_result": "现有远程ASR文字与两句期望对白一致；本人只读取现成结果，未独立听辨。"
+  },
+  "findings": [
+    {
+      "id": "P01",
+      "severity": "major",
+      "time_range_seconds": [
+        2.75,
+        6.75
+      ],
+      "title": "实体手机被悬浮芯片图替换，原道具连续性中断",
+      "observed": "0.25–2.25秒是凯左手持横屏游戏手机；2.75秒手机中心出现蓝白光；3.25秒起手机边框和完整游戏屏幕不再可见，位置换成比手机更高的悬浮方形芯片图，放射状发光线路横跨两人身体并持续到6.75秒。",
+      "evidence": [
+        "sequence_01.jpg: 2.25 / 2.75 / 3.25 / 3.75秒",
+        "sequence_02.jpg: 4.75–6.75秒",
+        "frames/0007.jpg: 3.25秒（另行实际看过）"
+      ],
+      "why_viewer_notices": "开场正在展示手持游戏手机，随后同一位置直接变成空中发光芯片；没有按表或投影装置动作来交代这一变化。开场问答仍可理解，但道具转化明显，且不是当前参考构图中的实物。",
+      "prompt_conflict": "当前prompt要求参考构图/场景结构稳定，不随意设计结构，不凭空变形或生成假电路；没有要求手机化成悬浮图。",
+      "minimal_fix": "保留手机实体、握持关系及游戏屏幕；两人只作问答与自然手势。禁止手机变形、消失、投影、悬浮芯片和装饰性光路；计算示意若需要，留独立后期层。"
+    },
+    {
+      "id": "P02",
+      "severity": "major",
+      "time_range_seconds": [
+        4.25,
+        6.75
+      ],
+      "title": "生成视频内自带中文芯片文字及发光界面",
+      "observed": "4.25秒起悬浮芯片中心出现两行发光中文，4.75–6.75秒持续可见并从蓝色变橙色；其下行字形不够稳定自然。无需依赖精确辨字即可确认这是视频内AI生成文字和界面。",
+      "evidence": [
+        "sequence_01.jpg: 4.25秒",
+        "sequence_02.jpg: 4.75 / 5.25 / 5.75 / 6.25 / 6.75秒",
+        "frames/0009.jpg: 4.25秒；frames/0013.jpg: 6.25秒（另行实际看过）"
+      ],
+      "why_viewer_notices": "光字位于正中高亮芯片上，尺寸明显、持续数秒；会与后期代码标签叠加冲突。",
+      "prompt_conflict": "当前prompt明确所有文字/标签交后期，不生成字幕、符号、UI或文字。首图也没有这段界面。",
+      "minimal_fix": "生成端完全去除中心芯片图、发光文字和虚构UI，后期再以可控代码层加入必要短标注；不靠再次覆盖文字来掩盖变形手机。"
+    }
+  ],
+  "visible_checks": [
+    {
+      "item": "演员人数",
+      "result": "可见中后段保持两位主角；首段仅部分身体入画，未发现第三个真人演员。手机游戏角色为屏内游戏画面，不计真人演员。"
+    },
+    {
+      "item": "肢体",
+      "result": "实际抽帧未发现明确额外手臂、手或明显手指增生；被手机/悬浮图遮挡部分不能判完整。"
+    },
+    {
+      "item": "说话角色与粗略嘴部时段",
+      "result": "ASR记录l01凯0.62–3.30秒，l02林4.00–6.44秒。2.25/2.75/3.25秒凯嘴张开而林多数闭口；4.25/4.75/5.25/5.75秒林有明显发声口形，6.75秒两人闭口。未发现足以确定错人说话的明显时段矛盾。凯在林回答期间仍呈微张嘴/笑容，粗采样不能区分静态听者表情与发声，不因此判假口型；精确同步未审。"
+    },
+    {
+      "item": "原镜任务",
+      "result": "正常手机游戏与凯提问、林回答的动机和对象在抽帧及现有ASR中成立；但手机变悬浮芯片及生成文字破坏道具连续性和当前可控示意边界，本版不宜直接剪入。"
+    }
+  ],
+  "not_reviewed": [
+    "没有听音频，未判声音音色、声线身份、发音、韵律或听感。",
+    "没有连续实播；仅实际看0.25至6.75秒每0.5秒一帧，共14帧（两页），另放大看3.25/4.25/6.25秒单帧。未看0–0.25秒和6.75秒至7.072秒尾部的独立帧；其余帧间运动未审。",
+    "2fps不能排除瞬时肢体畸变，也不足逐音节判口型。ASR的speaker标签来自对齐记录，不是本人听辨出的声线身份。",
+    "未审其余25镜、最终剪辑、后期标注和最终成片。未调用收费服务或CUA。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/video.mp4": "cbe2da981550222a5aea0771b541a96edf86a1148f6b0d5c8f896c1a5d0fa0ac",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/analysis.json": "8da0a3bd1f4d90835374a3d8cfa67a1ba80598ece942f0e455804dd9ca6ac9a6",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/sequence_01.jpg": "e06c50575e1ab5caf53bd623cd2977df1ae0f94f680ed824f84c5f6930599390",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/sequence_02.jpg": "26a620df1df35e65f3592ba46c04d79297b642d8dcbfe2a783f5e2cb882f414e",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/frames/0007.jpg": "0d366e3c516e77f009cc1efad0e616419d81e7c541affe8735862c15d571da05",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/frames/0009.jpg": "9c8284bb48effc1304f5600eb3bd09b423934136e31f7832deb56f25447fdebe",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01/analysis/frames/0013.jpg": "9581b5716596296772cfce3bc51409d2851d2ade1c43f8ed89b9653752a1de84",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_01.txt": "0eb08c169f48e3e968e7a285d9065ec8e56f9629dc71234b65c4f3745ce8ad7a"
+  }
+}

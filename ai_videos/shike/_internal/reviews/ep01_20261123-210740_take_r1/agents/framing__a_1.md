@@ -1,0 +1,3 @@
+独立Codex实际视频画质/动作复审，仓库C:/workspace/micro-drama-platform。只负责审查单 ai_videos/shike/reviews/ep01_20261123-210740_take_r1 的framing项；用户认为一些镜头质量不行，允许时长超过30秒。先读AGENTS、CONVENTIONS及该单BRIEF/items/framing__a.md，实际查看全部七镜4fps及每镜2张以上720×1280原始帧。不要依赖上一轮报告或旧评分。
+请独立分诊食欲质感、焦点/取景、纹理伪影、食物柔软变形、动作完整与摆拍、视觉时间密度；比较真正肉纤维/石纹与画面叠加波纹，不猜后端原因。对每镜给保留/可剪救/需要重出（及理由）；别把无实际露脸的人体标定模板当质量证据。提出正常速度动作所需时长范围，不为凑30秒缩动作，也不随意拉长等待。说明分辨率更高是否真的能解决已观察缺陷，不因用户说质量不行就默认多花积分。
+本次没有可听语义能力，音频未审；不得用本地ASR/模型或外部服务，不改源/素材，不补生成。按任务schema报告reports/framing__a.md并本人review_run tick；其他七项未审，不宣称整轮通过。回执和逐镜分诊写.audit/adhoc_agents/2026-11-23/shike-hands-review/visual_reply.md。无需委派，PYTHONIOENCODING=utf-8。

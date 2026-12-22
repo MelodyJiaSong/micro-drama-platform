@@ -36,7 +36,7 @@ async function readText(path: string): Promise<string | null> {
 }
 
 interface DevDocs { pages: Partial<Record<DevPageId, string>>; check: CheckReport | null; feedback: string | null; review: string | null; lib: LibIndex }
-interface FrameworkDocs { readme: string | null; templates: Partial<Record<DevPageId, string>>; review: string | null; folders: { name: string; path: string; title: string }[] }
+interface FrameworkDocs { readme: string | null; candidates: string | null; templates: Partial<Record<DevPageId, string>>; review: string | null; folders: { name: string; path: string; title: string }[] }
 
 async function loadDev(dir: string): Promise<DevDocs> {
   const pages: Partial<Record<DevPageId, string>> = {};
@@ -54,8 +54,8 @@ async function loadFramework(dir: string): Promise<FrameworkDocs> {
     const theme = await readText(join(c.path, "01_主题.md"));
     return theme === null ? null : { name: c.name, path: c.path, title: pageTitle(theme, c.name) };
   }));
-  return { readme: await readText(join(dir, "README.md")), templates, review: await readText(join(dir, `examples/${REVIEW_FILE}`)),
-    folders: folders.filter((f): f is NonNullable<typeof f> => f !== null) };
+  return { readme: await readText(join(dir, "README.md")), candidates: await readText(join(dir, "candidates.md")), templates,
+    review: await readText(join(dir, `examples/${REVIEW_FILE}`)), folders: folders.filter((f): f is NonNullable<typeof f> => f !== null) };
 }
 
 function Md({ text, path }: { text: string; path: string }): JSX.Element {
@@ -126,7 +126,7 @@ function FrameworkView({ dir }: { dir: string }): JSX.Element {
   const load = useCallback(() => { void loadFramework(dir).then(setDocs); }, [dir]);
   useEffect(load, [load]);
   useFileChanges(dir, load, 800);
-  const tab = (["guide", "templates", "review"].includes(params.get("tab") ?? "") ? params.get("tab") : "guide") as "guide" | "templates" | "review";
+  const tab = (["guide", "candidates", "templates", "review"].includes(params.get("tab") ?? "") ? params.get("tab") : "guide") as "guide" | "candidates" | "templates" | "review";
   const page = (DEV_PAGES.find(p => p.id === params.get("page"))?.id ?? "01_主题") as DevPageId;
   const set = (key: string, value: string): void => { const next = new URLSearchParams(params); next.set(key, value); setParams(next, { replace: true }); };
   if (!docs) return <p role="status">正在读取开发框架…</p>;
@@ -134,8 +134,9 @@ function FrameworkView({ dir }: { dir: string }): JSX.Element {
     <header className="dev-heading"><div><p className="dev-eyebrow">西幻 · 系列级试点</p><h1>新剧开发框架</h1></div></header>
     {docs.folders.length ? <nav className="dev-folders" aria-label="开发稿">{docs.folders.map(f =>
       <Link key={f.path} to={devPreviewHref(f.path)}>试套 · {f.title}</Link>)}</nav> : null}
-    <Tabs label="框架内容" value={tab} onChange={v => set("tab", v)} options={[{ id: "guide", label: "框架说明" }, { id: "templates", label: "模板" }, { id: "review", label: "试套评估" }]} />
+    <Tabs label="框架内容" value={tab} onChange={v => set("tab", v)} options={[{ id: "guide", label: "框架说明" }, { id: "candidates", label: "选题候选" }, { id: "templates", label: "模板" }, { id: "review", label: "试套评估" }]} />
     {tab === "guide" ? <article className="dev-doc">{docs.readme ? <Md text={docs.readme} path={join(dir, "README.md")} /> : null}</article> : null}
+    {tab === "candidates" ? <article className="dev-doc">{docs.candidates ? <Md text={docs.candidates} path={join(dir, "candidates.md")} /> : <p className="dev-muted">还没有选题候选。</p>}</article> : null}
     {tab === "templates" ? <>
       <Tabs label="模板页" value={page} onChange={v => set("page", v)} options={DEV_PAGES.map(p => ({ id: p.id, label: p.label, missing: !docs.templates[p.id] }))} />
       <article className="dev-doc">{docs.templates[page] ? <Md text={docs.templates[page]!} path={join(dir, `templates/${page}.md`)} /> : null}</article>

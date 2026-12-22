@@ -1,5 +1,8 @@
 # 真实尺度（zhenshi_chidu）· True Scale · 3D 真实尺度对比系列
 
+[出片检查清单](production_checklist.md)
+
+
 ## Vision（观众体验）
 
 > **让你站在它们脚下：把世界上最大的东西按真实比例放进同一个画面，一眼看出谁比谁大多少，看到最后才见到冠军。**

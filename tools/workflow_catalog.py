@@ -62,8 +62,13 @@ def plan(data: dict, repo: Path = REPO, home: Path = Path.home()) -> Plan:
         for index, group in enumerate([group for group in members if not group.get("overview")], 1):
             group["number"] = f"{category['number']}.{index}"
     owners: dict[str, str] = _discovered(data, repo, home)
+    source_keys = [_key(source.get("scope", "repo"), source["path"]) for source in data["sources"]]
     owners.update({_key(source.get("scope", "repo"), source["path"]): source["group"] for source in data["sources"]})
     problems: list[str] = []
+    problems.extend(f"重复源 {key}" for key in sorted({key for key in source_keys if source_keys.count(key) > 1}))
+    for source in data["sources"]:
+        if source.get("scope", "repo") == "repo" and not (repo / source["path"]).is_file():
+            problems.append(f"源文件不存在 repo:{source['path']}")
     for key, number in old_numbers.items():
         if key in owners:
             continue

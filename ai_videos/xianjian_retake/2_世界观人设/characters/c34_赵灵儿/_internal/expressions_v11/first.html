@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赵灵儿 · 鼻形与唇形</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#202f34;font:15px/1.55 'Microsoft YaHei',sans-serif}main{max-width:1690px;margin:auto;padding:0 3% 34px}
+h1,h2,b{font-family:'STSong','SimSun',serif}h1{letter-spacing:.06em;margin:4px 0;font-size:clamp(28px,3.2vw,43px);font-weight:600}header,nav,aside,figcaption,.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.toolbar,figcaption,dialog nav{justify-content:space-between}
+header{padding:26px 0 18px;border-bottom:1px solid #ded7c9}small{color:#94623c;letter-spacing:.21em}p{margin:0;color:#63716a}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button,header a,aside a{border:1px solid #c9c7bb;border-radius:7px;background:transparent;padding:6px 11px;font-size:14px}button:hover,header a:hover,aside a:hover{background:#f3e9d7}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button.strong{background:#22594f;color:white;border-color:#22594f}
+.toolbar{padding:14px 0;position:sticky;top:0;background:#faf7f0f7;z-index:2}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 15px}
+figure{margin:0}figure[hidden]{display:none}img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 37%}
+.cover{border-radius:6px;display:block;aspect-ratio:1/1;overflow:hidden;background:#f2ebdf;cursor:zoom-in}
+.cover:hover img{opacity:.94}figcaption{margin-top:9px;gap:3px}figcaption strong{font:16px Georgia,serif;color:#975635;margin-right:7px}b{font-size:18px;letter-spacing:.05em}.note{font-size:13px;color:#606f65;padding-top:3px}figure button{font-size:13px;padding:4px 8px}figure aside{gap:4px}footer{font-size:13px;color:#676356;border-top:1px solid #ded7c9;margin-top:22px;padding-top:14px}
+dialog{color:#223b39;border:0;border-radius:12px;background:#faf7f0;max-width:96vw;max-height:96dvh;padding:15px}dialog::backdrop{background:#0d191cdd}dialog nav{margin-bottom:12px}#viewer{display:flex;gap:12px;align-items:center;justify-content:center}#viewer section{text-align:center;line-height:2}#viewer img{object-fit:contain;width:auto;max-width:89vw;max-height:78dvh;height:auto;border-radius:5px}#viewer.pair img{max-width:43vw;max-height:73dvh}#viewer .base img{aspect-ratio:1/1;object-fit:cover;width:min(43vw,58.4dvh);height:auto;object-position:center 45%}#viewer a{color:#24564a}#picked{font-size:13px}
+@media(max-width:1180px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}body{font-size:13px}header{padding-top:17px}header a,button{font-size:12px;padding:5px 7px}nav,aside{gap:5px}figure button{font-size:12px;padding:3px 6px}figure aside{width:100%;padding-top:2px}b{font-size:16px}figcaption strong{font-size:14px}.note{font-size:12px}.toolbar{padding:10px 0}dialog{padding:10px}dialog nav{gap:5px}#viewer.pair{flex-direction:column;gap:4px}#viewer.pair img{max-height:32dvh;max-width:86vw}#viewer .base img{width:min(86vw,25.6dvh)}#viewer section{line-height:1.6}#title{font-size:14px}}
+
+.cover,.tile{position:relative;overflow:hidden;display:block}
+#viewer .tile{width:min(82vw,72dvh);aspect-ratio:1}
+#viewer.pair .tile{width:min(43vw,70dvh)}
+#viewer .tile img,#viewer .base .tile img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+body.zoomed .cover,body.zoomed .tile{aspect-ratio:1.26}
+body.zoomed .cover img,body.zoomed #viewer .tile img,body.zoomed #viewer .base .tile img{position:absolute;width:380%!important;height:auto!important;max-width:none;max-height:none;top:50%;left:50%;transform:translate(calc(-1 * var(--cx, 54.7%)),calc(-1 * var(--cy, 46.5%)))}
+figure aside button{font-size:12px;padding:3px 6px}
+#grid figure{display:flex;flex-direction:column}#grid figure[hidden]{display:none}
+figcaption{align-items:flex-start}#viewer section{min-width:0}#viewer .tile{margin:auto}
+@media(max-width:760px){#viewer.pair .tile{width:min(79vw,30dvh)}dialog nav button{padding:3px 6px}#viewer.pair{align-items:center}figure aside button{font-size:11px;padding:3px 5px}#grid figure{order:var(--order)}.toolbar{position:static}}
+/* centers */
+</style>
+<main><header><div><small>仙剑奇侠传　 /　 赵灵儿试妆　 07</small><h1>赵灵儿 · 鼻形与唇形</h1><p>ZL60 正面试妆 · 首批八张试妆。</p></div>
+<aside><a href="ZL60.png" target="_blank">定版原图 ↗</a><a href="lineup.jpg" target="_blank">全脸总览 ↗</a><a href="details.jpg" target="_blank">鼻唇特写 ↗</a><a href="linger.zip" download>下载原图 ↓</a></aside></header>
+<div class="toolbar"><nav id="filter"></nav><nav><button id="full">全脸</button><button id="zoom">放大鼻唇</button></nav><aside><span id="picked"></span><button class="strong" id="compare" disabled>并排放大</button><button id="clear" hidden>清空</button></aside></div>
+<div id="grid"></div>
+<footer>点「同组」并排看同一鼻形的两款设计，点「原版」对照 ZL60。名称代表设计方向，成图以照片为准。也可勾选任意两张并排查看。左右方向键可以切换。原定妆与故事板保持不变。</footer></main>
+<dialog id="modal"><nav><b id="title"></b><aside><button id="toggle">放大鼻唇</button><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭 ×</button></aside></nav><div id="viewer"></div></dialog>
+<script>
+const data=[["樱桃唇", "小巧翘鼻"], ["菱形唇", "秀直窄鼻"], ["月牙唇", "柔圆水滴鼻"], ["花瓣唇", "立体高鼻"], ["小弓唇", "秀短花瓣鼻"], ["舒展笑唇", "小巧翘鼻"], ["蜜桃唇", "秀直窄鼻"], ["微翘猫唇", "柔圆水滴鼻"], ["长弧唇", "立体高鼻"], ["饱满心形唇", "秀短花瓣鼻"]], $=s=>document.querySelector(s), modal=$('#modal'),viewer=$('#viewer'), nums=data.map((v,i)=>i+71), picked=new Set();
+const label=i=>'ZL'+i+'　'+(i===60?'原定妆':data[i-71][0]);
+let visible=nums,current=[];
+function refresh(){
+ document.querySelectorAll('button.pick').forEach((b,i)=>{let yes=picked.has(i+71);b.setAttribute('aria-pressed',yes);b.textContent=yes?'已选':'选中';b.disabled=!yes&&picked.size===2});
+ $('#compare').disabled=picked.size!==2;$('#clear').hidden=!picked.size;$('#picked').textContent=[...picked].map(i=>'ZL'+i).join(' / ');
+}
+function show(ii){
+ current=ii;viewer.classList.toggle('pair',ii.length===2);viewer.replaceChildren();
+ $('#prev').hidden=$('#next').hidden=ii.length===2&&ii[0]!==60;$('#title').textContent=ii.map(label).join('　·　');
+ ii.forEach(i=>{let sec=document.createElement('section');sec.dataset.num=i;sec.className=i===60?'base':'';let path=i===60?'base.png':'ZL'+i+'.png';sec.innerHTML='<a href="'+path+'" target="_blank"><span class="tile"><img alt="'+label(i)+'" src="'+path+'"></span>'+label(i)+' ↗</a>';viewer.append(sec)});
+ if(!modal.open)modal.showModal()
+}
+function move(s){let i=current.at(-1);show([...current.slice(0,-1),visible[(visible.indexOf(i)+s+visible.length)%visible.length]])}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#close').onclick=()=>modal.close();modal.onkeydown=e=>{if(!$('#prev').hidden){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}};
+$('#clear').onclick=()=>{picked.clear();refresh()};$('#compare').onclick=()=>show([...picked]);
+nums.forEach((i,j)=>{if(i===75||i===80)return;
+ const el=document.createElement('figure');el.dataset.num=i;el.style.setProperty('--order',j%5*2+Math.floor(j/5));const im='ZL'+i+'.png';
+ el.innerHTML='<a class="cover" href="'+im+'"><img src="'+im+'" alt="'+label(i)+'"></a><figcaption><div><strong>ZL'+i+'</strong><b>'+data[j][0]+'</b><div class="note">'+data[j][1]+'</div></div><aside><button class="twins">同组</button><button class="vs">原版</button><button class="pick">选中</button></aside></figcaption>';
+ el.querySelector('.cover').onclick=e=>{e.preventDefault();show([i])};el.querySelector('.twins').onclick=()=>show([71+j%5,76+j%5]);el.querySelector('.vs').onclick=()=>show([60,i]);el.querySelector('.pick').onclick=()=>{if(picked.has(i))picked.delete(i);else picked.add(i);refresh()};$('#grid').append(el)
+});
+function filter(i){
+ visible=i===1?nums.slice(0,5):i===2?nums.slice(5):nums;
+ document.querySelectorAll('#grid figure').forEach((v,j)=>v.hidden=!visible.includes(71+j));
+ document.querySelectorAll('#filter button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+['全部十张','第一排','第二排'].forEach((v,i)=>{let el=document.createElement('button');el.textContent=v;el.onclick=()=>filter(i);$('#filter').append(el)});
+function zoom(on){
+ document.body.classList.toggle('zoomed',on);
+ $('#full').setAttribute('aria-pressed',!on);$('#zoom').setAttribute('aria-pressed',on);$('#toggle').textContent=on?'看全脸':'放大鼻唇';
+}
+$('#full').onclick=()=>zoom(false);$('#zoom').onclick=()=>zoom(true);$('#toggle').onclick=()=>zoom(!document.body.classList.contains('zoomed'));
+refresh();zoom(new URLSearchParams(location.search).get('view')==='detail');
+let pair=(new URLSearchParams(location.search).get('pair')||'').split(',').map(Number).filter(i=>[60,...nums].includes(i));
+if(pair.length===2&&pair[0]!==pair[1]&&pair[1]!==60)show(pair);
+</script></html>

@@ -1,0 +1,1 @@
+你是独立事实核查员。只读 `reviews/final_spot/input_sha256.json`、当前双语讲稿、`claims.json`、`research.md`、`scenes/data.json`、`reviews/script_r2/reports/factcheck.md`。核对哈希与旧必改，重点检查验证集不是顺序前360张、温度2与4概率不混、样本级判断、温度方向、DistilBERT数字、量化和常见稀疏MoE。写 `reviews/final_spot/reports/factcheck.md`，首行 `结论：PASS` 或 `结论：FAIL`，逐项证据；不改源文件。

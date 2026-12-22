@@ -1,0 +1,802 @@
+{
+ "run": "field_r2",
+ "round": 2,
+ "generated_at": "2026-12-13T19:17:07",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 3,
+    "V2": 3,
+    "V3": 3,
+    "V4": 2,
+    "V5": 3,
+    "V6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 3,
+     "V2": 3,
+     "V3": 3,
+     "V4": 2,
+     "V5": 3,
+     "V6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 3,
+    "V2": 3,
+    "V3": 3,
+    "V4": 2,
+    "V5": 3,
+    "V6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 3,
+     "V2": 3,
+     "V3": 3,
+     "V4": 2,
+     "V5": 3,
+     "V6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 3,
+    "P4": 1,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 3,
+     "P4": 1,
+     "P5": 3,
+     "P6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 3,
+    "P4": 2,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 3,
+     "P4": 2,
+     "P5": 3,
+     "P6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "300cef6ffb18",
+   "item": "screen_en",
+   "where": "l02",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "Who picks the patch? / Pick one / Pass every time"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Which assistant? / A with reliable selection · B for consistency",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Who picks the patch? / Pick one / Pass every time",
+   "problem": "The cold open compares two ways to choose an assistant. The heading asks a different question and the figure omits the A/B mapping. Save the question about the picker for l24.",
+   "suggest": "Which assistant? / A with reliable selection · B for consistency",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "357b555d55c7",
+   "item": "screen_en",
+   "where": "l10",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "import get_annotation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Function name · get_annotation",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "import get_annotation",
+   "problem": "This Python statement imports a module. The narrator describes a function. A short caption avoids implying that this is the original code.",
+   "suggest": "Function name · get_annotation",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "00b7239dc179",
+   "item": "screen_en",
+   "where": "l11",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "Preserves order / Unwanted sort"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Preserves order / Sorts tags",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Preserves order / Unwanted sort",
+   "problem": "Use matching verbs to make the difference visible.",
+   "suggest": "Preserves order / Sorts tags",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "cb5c071ad534",
+   "item": "screen_en",
+   "where": "l18",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "Read / Diff / Test result"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Read files / Edit code / Run tests",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Read / Diff / Test result",
+   "problem": "The events are easier to follow as parallel actions.",
+   "suggest": "Read files / Edit code / Run tests",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "79cddff72a7c",
+   "item": "screen_en",
+   "where": "l19",
+   "dim": "P1, P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1, P2",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "Agent test / Held-out test"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Agent · ABA → AB / Ours · BAB → AB",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Agent test / Held-out test",
+   "problem": "The two rows form one 14-word graphic. The second test is ours, but the speaker never says it was formally held out. Group each sequence into one code token.",
+   "suggest": "Agent · ABA → AB / Ours · BAB → AB",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "e21aac77a4ee",
+   "item": "screen_en",
+   "where": "l22",
+   "dim": "P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "Group failures, add a counterexample"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Reverse the request",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Group failures, add a counterexample",
+   "problem": "The first phrase repeats the heading. A changed request is distinct from the counterexample used to challenge a patch on l20.",
+   "suggest": "Reverse the request",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "f3f2e68d2cdc",
+   "item": "screen_en",
+   "where": "l23",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "Sort requested / Keep order"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Sort tags / Preserve order",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Sort requested / Keep order",
+   "problem": "The two cases should read as matching user instructions.",
+   "suggest": "Sort tags / Preserve order",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "bbcad203d651",
+   "item": "screen_zh",
+   "where": "l02",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l02"
+   ],
+   "evidence": [
+    "谁来挑补丁？／挑一份、每次都过"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "怎么选助手？／能挑出好补丁选甲 · 三次全过选乙",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "谁来挑补丁？／挑一份、每次都过",
+   "problem": "开场讲两种选择标准，图上没有标哪种情形选谁。谁负责挑选是片尾要追问的问题。",
+   "suggest": "怎么选助手？／能挑出好补丁选甲 · 三次全过选乙",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "3e200aa69a5d",
+   "item": "screen_zh",
+   "where": "l07",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l07"
+   ],
+   "evidence": [
+    "应得"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "预期",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "应得",
+   "problem": "工程师更熟悉「预期」这个测试标签。",
+   "suggest": "预期",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "key": "fe12bbdb1f91",
+   "item": "screen_zh",
+   "where": "l10",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "import get_annotation"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "按名导入 get_annotation",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "import get_annotation",
+   "problem": "这条 Python 语句导入模块，口播说测试导入内部函数。",
+   "suggest": "按名导入 get_annotation",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "key": "66619066f213",
+   "item": "screen_zh",
+   "where": "l12",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "实跑测试，模拟补丁"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "模拟补丁，真跑测试",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "实跑测试，模拟补丁",
+   "problem": "串场「实跑」拗口，两段还容易被读成先后动作。",
+   "suggest": "模拟补丁，真跑测试",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "key": "0c0e93c476fa",
+   "item": "screen_zh",
+   "where": "l13",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "横看一行是一题"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "每行一道题",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "横看一行是一题",
+   "problem": "「横看一行」赘余，刚转进读表时不易断句。",
+   "suggest": "每行一道题",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "key": "fc0a2960c876",
+   "item": "screen_zh",
+   "where": "l18",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "读文件／改动／测试结果"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "读文件／改代码／跑测试",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "读文件／改动／测试结果",
+   "problem": "动作和结果混排，改成三个动作更容易沿箭头读。",
+   "suggest": "读文件／改代码／跑测试",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "key": "25e13e1e4abd",
+   "item": "screen_zh",
+   "where": "l19",
+   "dim": "P1",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "助手自测／独立验收"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "自测／验收",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "助手自测／独立验收",
+   "problem": "两行各 9 字，合为一图 18 字，超过 16 字。",
+   "suggest": "自测／验收",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "key": "8f7c3f62e611",
+   "item": "screen_zh",
+   "where": "l22",
+   "dim": "P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "同类归组，再加反例"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "再把要求反过来",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "同类归组，再加反例",
+   "problem": "复述标题，又易与 l20 推翻补丁的反例混淆。",
+   "suggest": "再把要求反过来",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "明确选择条件、改函数名示意、精简图注和串场、压缩两组标签为连续串。",
+   "reason": "",
+   "files": [
+    "scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "key": "6465908b5139",
+   "item": "voice_en",
+   "where": "l20",
+   "dim": "V4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V4",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "Run both versions several times. Until we test it, we don’t know if it helps."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "We could ask the agent to find a counterexample to its own fix before submitting it. Change just that instruction. Run both versions several times to see if it helps.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Run both versions several times. Until we test it, we don’t know if it helps.",
+   "problem": "The last sentence repeats the idea of testing. It could be folded into the instruction about running both versions.",
+   "suggest": "We could ask the agent to find a counterexample to its own fix before submitting it. Change just that instruction. Run both versions several times to see if it helps.",
+   "judge_note": "",
+   "status": "wontfix",
+   "solution": "保留两处口播。",
+   "reason": "英文保留干预未经验证的提醒。中文明确模拟对象是补丁，重复一次强化实测与模拟的边界。",
+   "files": [],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I17",
+   "key": "123241d0c83b",
+   "item": "voice_zh",
+   "where": "l12",
+   "dim": "V4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V4",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "我们给它们各准备了十二份模拟补丁。补丁是模拟的"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "现在给两个助手打分。我们给它们各准备了十二份补丁。补丁是模拟的，测试我们真用 Python 跑了一遍。开头那两张成绩单，就是这么来的。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "我们给它们各准备了十二份模拟补丁。补丁是模拟的",
+   "problem": "「模拟」连续出现，可省去第一处。现有说法用于强调也成立。",
+   "suggest": "现在给两个助手打分。我们给它们各准备了十二份补丁。补丁是模拟的，测试我们真用 Python 跑了一遍。开头那两张成绩单，就是这么来的。",
+   "judge_note": "",
+   "status": "wontfix",
+   "solution": "保留两处口播。",
+   "reason": "英文保留干预未经验证的提醒。中文明确模拟对象是补丁，重复一次强化实测与模拟的边界。",
+   "files": [],
+   "history": [
+    {
+     "at": "2026-12-13T19:17:29",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

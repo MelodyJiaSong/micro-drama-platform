@@ -113,3 +113,37 @@ it("shows the framework root with its flow diagram and links to every worked exa
   fireEvent.click(screen.getByRole("tab", { name: "试套评估" }));
   expect(screen.getByText(/试套评估还没写/)).toBeTruthy();
 });
+
+it("shows five concise story candidates and the unrestricted race palette inside the existing framework page", async () => {
+  files["ai_videos/xihuan/framework/candidates.md"] = `# 五个新候选
+## 本剧可用种族
+只登记素材，不设固定派系、立场或愿景。
+| 类别 | 种族 | English |
+|---|---|---|
+| 死后存在 | 不死亡灵 | The Undead |
+## A · 龙巢新娘
+| 层次 | 一句话 |
+|---|---|
+| 高认知 | 自由不能靠服从换来。 |
+| 白话 | 少女被送去给龙当新娘。 |
+### 关系图
+\`\`\`mermaid
+flowchart LR
+  A["少女"] --> B["龙"]
+\`\`\`
+## B · 先王地宫
+## C · 送元素回家
+## D · 巨人背上的王国
+## E · 恶魔的最后七天
+`;
+  await mount(devPreviewHref("ai_videos/xihuan/framework", { tab: "candidates" }));
+  expect(screen.getByRole("tab", { name: "选题候选" }).getAttribute("aria-selected")).toBe("true");
+  for (const title of ["A · 龙巢新娘", "B · 先王地宫", "C · 送元素回家", "D · 巨人背上的王国", "E · 恶魔的最后七天"]) {
+    expect(screen.getByRole("heading", { name: title })).toBeTruthy();
+  }
+  expect(screen.getByText("不死亡灵")).toBeTruthy();
+  expect(screen.getByText("只登记素材，不设固定派系、立场或愿景。")).toBeTruthy();
+  expect(screen.getByText("少女被送去给龙当新娘。")).toBeTruthy();
+  expect(await screen.findByRole("img", { name: "流程图" })).toBeTruthy();
+});
+

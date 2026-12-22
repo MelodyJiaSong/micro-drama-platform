@@ -16,24 +16,28 @@ const STATE_DOT: Record<string, string> = {
 };
 // 导航宽度有限：常态（已完成 / 已收轮）只用绿点表示、状态字放悬停提示，把位置留给开单时间；进行中、作废、已确认出片照样写出来。
 const QUIET_STATES = new Set(["已完成", "已收轮"]);
+const rootKey = "review-nav";
 const indent = (depth: number): { paddingLeft: string } => ({ paddingLeft: `${8 + depth * 14}px` });
 
 export function ReviewNav(): JSX.Element | null {
   const navigate = useNavigate();
   const location = useLocation();
   const [runs, setRuns] = useState<ReviewRunSummary[] | null>(null);
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [closed, setClosed] = useState<Record<string, boolean>>({ [rootKey]: true });
   const onReviewPage = location.pathname.startsWith(REVIEW_RUN_ROUTE);
 
+  const requested = onReviewPage || !closed[rootKey];
   useEffect(() => {
+    if (!requested) return;
     let live = true;
     fetchReviewRuns().then(r => { if (live) setRuns(Array.isArray(r?.runs) ? r.runs : []); }).catch(() => { if (live) setRuns([]); });
     return () => { live = false; };
     // 打开审查页时重读一次：新出的审查单、新打的勾马上出现在导航里。
-  }, [onReviewPage]);
+  }, [onReviewPage, requested]);
 
   const groups = useMemo(() => navGroups(runs ?? []), [runs]);
-  if (!runs || runs.length === 0) return null;
+  if (onReviewPage && !runs) return null;
+
 
   const active = new URLSearchParams(location.search).get("path") ?? "";
   const isOpen = (key: string): boolean => closed[key] !== true;
@@ -60,7 +64,6 @@ export function ReviewNav(): JSX.Element | null {
     );
   };
 
-  const rootKey = "review-nav";
   const all = groups.flatMap(g => g.episodes.flatMap(e => e.runs)).length;
   return (
     <div role="tree" aria-label="审查单" className="tree review-nav">
@@ -68,8 +71,9 @@ export function ReviewNav(): JSX.Element | null {
         style={indent(0)} onClick={() => toggle(rootKey)}>
         <button type="button" className="tree-disclosure" aria-label={isOpen(rootKey) ? "Collapse" : "Expand"}
           onClick={e => { e.stopPropagation(); toggle(rootKey); }}>{isOpen(rootKey) ? "▾" : "▸"}</button>
-        <span className="tree-label">☑ 审查单</span><small className="rn-count">{all}</small>
+        <span className="tree-label">☑ 审查单</span>{runs && <small className="rn-count">{all}</small>}
       </div>
+      {isOpen(rootKey) && !all && <div role="status">{runs ? "暂无审查单" : "正在读取审查单…"}</div>}
       {isOpen(rootKey) ? groups.map(g => {
         const dk = `rn:${g.drama}`;
         return <div key={dk} role="group">

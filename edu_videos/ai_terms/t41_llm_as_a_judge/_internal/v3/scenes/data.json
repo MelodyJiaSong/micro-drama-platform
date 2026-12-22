@@ -1,0 +1,67 @@
+{
+  "events": [
+    [
+      "Lin",
+      "09:00"
+    ],
+    [
+      "Lin",
+      "14:00"
+    ],
+    [
+      "Zhou",
+      "16:00"
+    ]
+  ],
+  "queries": [
+    "SELECT COUNT(*) FROM logins",
+    "SELECT COUNT(DISTINCT user_id) FROM logins"
+  ],
+  "counts": [
+    3,
+    2
+  ],
+  "expected": 2,
+  "cases": {
+    "zh": {
+      "token": "去重",
+      "rows": [
+        {
+          "text": "逻辑正确，建议把表名写得更清楚。",
+          "expected": false,
+          "allowed": false
+        },
+        {
+          "text": "登录记录不用去重，人数算得没问题。",
+          "expected": false,
+          "allowed": true
+        },
+        {
+          "text": "小林登录两次，你就把他算成了两个人，人数多算了一个。",
+          "expected": true,
+          "allowed": false
+        }
+      ]
+    },
+    "en": {
+      "token": "deduplicate",
+      "rows": [
+        {
+          "text": "The logic is correct. Consider a clearer table name.",
+          "expected": false,
+          "allowed": false
+        },
+        {
+          "text": "No need to deduplicate these logins. The user count is correct.",
+          "expected": false,
+          "allowed": true
+        },
+        {
+          "text": "Lin logged in twice, so you counted one person as two. Your total is one too high.",
+          "expected": true,
+          "allowed": false
+        }
+      ]
+    }
+  }
+}

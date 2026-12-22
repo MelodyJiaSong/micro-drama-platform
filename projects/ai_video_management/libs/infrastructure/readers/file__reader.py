@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from libs.common import asset_link
 from libs.common.exposed_tree import ALLOWED_EXTENSIONS, MAX_FILE_BYTES, ExposedTree
 from libs.common.safe_resolve import SafeResolver
 from libs.domain.errors.file__error import (
@@ -14,6 +15,7 @@ from libs.domain.errors.file__error import (
     FileTooLargeError,
     UnsupportedFileExtensionError,
 )
+from tools.internal_archive import InternalArchive
 
 _IMAGE_EXTENSIONS: frozenset[str] = frozenset({".png", ".jpg"})
 
@@ -50,15 +52,23 @@ class FileReader:
         ext = Path(rel).suffix.lower() if isinstance(rel, str) else ""
         if ext not in ALLOWED_EXTENSIONS:
             raise UnsupportedFileExtensionError(ext)
-        if not resolved.is_file():
-            raise FileNotInSandboxError()
         try:
-            stat = resolved.stat()
+            if resolved.is_file():
+                stat = resolved.stat()
+                if stat.st_size > MAX_FILE_BYTES:
+                    raise FileTooLargeError(stat.st_size)
+                raw = resolved.read_bytes()
+            else:
+                linked = asset_link.read_source(self._exposed.root, resolved) if asset_link.is_link_file(resolved) else None
+                location = InternalArchive.location(resolved) if linked is None else None
+                if linked is None and location is None:
+                    raise FileNotInSandboxError()
+                raw = linked[0] if linked is not None else InternalArchive.read_bytes(resolved)
+                if len(raw) > MAX_FILE_BYTES:
+                    raise FileTooLargeError(len(raw))
+                stat = (linked[1] if linked is not None else location[0]).stat()
         except OSError as e:
             raise FileNotInSandboxError() from e
-        if stat.st_size > MAX_FILE_BYTES:
-            raise FileTooLargeError(stat.st_size)
-        raw = resolved.read_bytes()
         if ext in _IMAGE_EXTENSIONS:
             content = base64.b64encode(raw).decode("ascii")
             encoding = "base64"
@@ -70,7 +80,7 @@ class FileReader:
             rel_path=Path(rel).as_posix(),
             content=content,
             encoding=encoding,
-            size_bytes=stat.st_size,
+            size_bytes=len(raw),
             mtime_unix=stat.st_mtime,
             mtime_http=format_datetime(mtime_dt, usegmt=True),
         )

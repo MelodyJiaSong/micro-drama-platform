@@ -1,0 +1,68 @@
+{
+  "review_id": "three_review208/science_design.pass",
+  "agent_id": "kimi",
+  "reviewer_id": "kimi",
+  "independent": true,
+  "status": "passed",
+  "passed": true,
+  "blockers": [],
+  "blocker_count": 0,
+  "new_blockers": [],
+  "hash_algorithm": "sha256",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/episode_vfx208.py",
+      "sha256": "7e6c0e8aa8566c7840448d864063ba24681e781d4e210580adeec1ee6e98a306"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/v6_04b_science_final.png",
+      "sha256": "91d28c9d330647747a64d6d948531a613ec4a9faa3f56d65522f9c982ff66684",
+      "inspection": "ReadMediaFile实际查看最终PNG"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "SD-01",
+      "status": "closed",
+      "locations": [
+        "storyboard/episode_vfx208.py:154-180",
+        "v6_04b_science_final.png"
+      ],
+      "evidence": "各层线路、冷白蓝信号和琥珀电子基础路径均使用相同offset_x/offset_y；琥珀电子由path_point(shifted,q)取点后才叠加局部漂移，不再遗漏相机位移。最终PNG未见新的对象、方向或因果错误。",
+      "verification": "只读AST/源码断言通过：两处统一偏移及琥珀电子shifted路径均存在。"
+    },
+    {
+      "id": "SD-02",
+      "status": "closed_inherited",
+      "evidence": "沿用已接受修复；当前episode_vfx208.py:210-218仍为v6_18提供少量慢速S到D净漏电。"
+    },
+    {
+      "id": "SD-03",
+      "status": "closed_inherited",
+      "evidence": "沿用已接受修复；当前episode_vfx208.py:342-355无精确时间层数计数，只保留几十层数量级和位置示意。"
+    },
+    {
+      "id": "SD-04",
+      "status": "closed_inherited",
+      "evidence": "沿用已接受修复；当前episode_vfx208.py:301-308色块G=180，位串10110100正确。"
+    }
+  ],
+  "inherited_acceptance": {
+    "review": "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.final.json",
+    "accepted_ids": ["SD-02", "SD-03", "SD-04"],
+    "claims_json_sha256": "f0be42a1f50d8687aa8bb822d9b36515c4e1f7e0b9cb349a8b5690b35529f715",
+    "science_overlays_json_sha256": "feba4590c25e05e717310ff01ab620d11d9c935a6196d572f99dccf111d93c68"
+  },
+  "scope_limitations": [
+    "本轮新复核仅针对SD-01当前代码和最终PNG，另外三项沿用science_design.final已接受结论，不重新展开整集科学审。",
+    "v6_24既有原生片不在范围内，未评价其画面、尺寸标注或空间指向。",
+    "最终输入为静帧PNG；动态正确性由代码坐标关系确认，未播放完整视频或实际输出片段，未做逐帧渲染验证。",
+    "passed仅表示本轮科学设计blockers清零，不替代概念、口语、视觉观众审、实际成片视觉审或其他交付闸门；不审音频、剪辑和表演。",
+    "绑定SHA的制作源或此前接受的claims/overlay限定再次变化时，需针对变化重新复核。"
+  ],
+  "production_sources_modified": false,
+  "outputs": [
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.pass.md",
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.pass.json"
+  ]
+}

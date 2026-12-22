@@ -1,0 +1,53 @@
+# 口播文本盲审材料
+
+尚未配音，不提供估算秒数冒充实测。说话人标签不念。
+
+- l01: [凯] Dad's fifty-two and he's just had a stent put in. Now my own blood test has an arrow by the 'bad cholesterol' number.
+- l02: [凯] I'm only twenty-eight, and I'm thin. How worried should I be about that arrow?
+- l03: [林] Let's take a closer look before we jump to conclusions. What does that arrow actually mean?
+- l04: [凯] Those are red blood cells, right? Where's the LDL?
+- l05: [林] There go the red blood cells. We've slowed things down so we can follow what's happening.
+- l06: [林] We need to go smaller. A red blood cell is hundreds of times wider than an LDL particle. The colors and shapes here are simplified illustrations.
+- l07: [凯] Are all these little particles carrying something?
+- l08: [林] Yes. Lipids like cholesterol and triglycerides don't travel easily through water. Lipoproteins carry them around, like tiny cargo boats.
+- l09: [林] There are several kinds, including chylomicrons, VLDL, and HDL. Today we'll follow LDL, short for low-density lipoprotein.
+- l10: [林] LDL is the particle. cholesterol is part of its cargo. The boat and what it carries aren't the same thing.
+- l11: [林] That protein on the outside is called ApoB. Each LDL particle has one.
+- l12: [林] LDL-C tells you how much cholesterol LDL carries in a given volume of blood. It's the cargo concentration, not a count of the boats.
+- l13: [凯] If we need cholesterol, why do we try to lower it?
+- l14: [林] We do need cholesterol to build cell membranes. But too much LDL over too much time raises the risk of plaque building up in artery walls.
+- l15: [凯] I can't see a hole in that lining. How does it get through?
+- l16: [林] Look at the lining on the inside of the artery. It's called the endothelium, and LDL can cross it even when there isn't a tear.
+- l17: [林] Watch it enter a lining cell and come out on the other side. That's one way LDL can cross the lining.
+- l18: [林] Getting into the artery wall doesn't mean it's stuck there. A particle may leave, or it may be retained.
+- l19: [凯] Why's that one stuck? What's holding it there?
+- l20: [林] See what's holding this one? These are proteoglycans. they can trap LDL in the wall.
+- l21: [林] That's a macrophage, a type of immune cell. It takes up lipids, which can build up inside it.
+- l22: [林] A cell like this is called a foam cell. Those aren't bubbles. the fat droplets inside give it that appearance.
+- l23: [林] Over time, buildup and inflammation can help form a plaque with a fibrous cap. We're compressing time here. this doesn't happen in seconds.
+- l24: [凯] What happens if that cap breaks?
+- l25: [林] A clot can form and block blood flow. That's one way it can happen, but it doesn't tell us exactly what happened to your dad.
+- l26: [林] But we can act before it gets to that point. Reducing prolonged exposure to high LDL can reduce this part of the risk.
+- l27: [凯] But I'm only twenty-eight. Isn't it a bit early to worry?
+- l28: [林] Right: both the level and the time matter. But you can't just multiply them to predict who will get sick.
+- l29: [林] A fifteen-year study found lower coronary heart disease risk in people with certain gene variants and lifelong lower LDL. That doesn't tell us an individual's benefit from medication.
+- l30: [凯] Dad's taking a statin. How does it bring LDL down?
+- l31: [林] Statins inhibit an enzyme involved in making cholesterol, so liver cells make less. Less production, not a complete shutdown.
+- l32: [林] The liver cell responds by adding LDL receptors to its surface. Think of them as receiving points: more receptors help it take more LDL out of the blood.
+- l33: [林] This particle binds to a receptor, and the cell brings it inside. That's uptake: LDL has been removed from the blood.
+- l34: [凯] But if it's genetic, that part hasn't gone away, has it?
+- l35: [林] Right, the genetic cause hasn't disappeared. But fewer LDL particles circulating means fewer available to enter artery walls.
+- l36: [凯] We still need some of this stuff, though. We're not trying to empty the bloodstream, right?
+- l37: [林] Right. Blood lipids include cholesterol and triglycerides. Statins mainly lower LDL cholesterol. they don't clear out all blood lipids.
+- l38: [凯] Does a lower number actually mean fewer people get sick?
+- l39: [林] Randomized statin trials have found fewer cardiovascular events, including heart attacks. Trials of some other LDL-lowering treatments have also shown benefits.
+- l40: [林] Let's use made-up numbers: a hundred people in each group, counting the same kind of cardiovascular event over five years. These aren't trial results or a prediction about you.
+- l41: [林] Ten people in the control group have an event. Suppose an intervention cuts relative risk by twenty percent. That's eight in the intervention group: two fewer.
+- l42: [林] Now take a higher-risk group: twenty events in the control group. The same twenty-percent relative reduction gives sixteen in the intervention group: four fewer.
+- l43: [林] The actual benefit also depends on how much LDL falls and for how long. Risk doesn't disappear. blood pressure, smoking, and diabetes still matter.
+- l44: [凯] So Dad and I can't just aim for the same printed range?
+- l45: [林] Exactly. The report's reference range isn't necessarily someone's treatment target.
+- l46: [林] Age, family history, and existing cardiovascular disease all matter, along with the possible benefits and risks. You and your dad each need your own assessment.
+- l47: [凯] LDL is the boat, cholesterol's the cargo, and both the level and the time matter. I'll take both reports to my doctor and ask what they mean for me.
+- l48: [凯] There's still something I don't get: why is mine high when I'm so thin?
+- l49: [林] That takes us to how the body regulates it. We'll explore that next time.

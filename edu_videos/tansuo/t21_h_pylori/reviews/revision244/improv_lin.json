@@ -1,0 +1,313 @@
+{
+  "worker_id": "t21-lin-improv-v3",
+  "character": "林",
+  "status": "complete",
+  "runtime": "kimi",
+  "independent": true,
+  "rewrite_first": true,
+  "input_sha256": {
+    "README.md": "a8525fcc7f76ff8f325e91af56a7baf633e787efcfb682716e2b63b42e9ee886",
+    "beats.md": "7d80c9ee62cca7148dea0814b6e9a515b97f2493b3cfb0973c58ad698bc78e70",
+    "script.md": "1a15fdee649b19050326d6d051929b50bc69427af7c3d98054e72d8caf2f2058",
+    "script.en.md": "c86bdd4c74294b7bc9fea6d0fdf0db219d21cfc963f8a533a75e7bfc816c17b1"
+  },
+  "rows": [
+    {
+      "id": "l02",
+      "heard_or_seen": "凯拿着呼气试验报告，说自己胃没疼、也没什么不舒服，不明白为什么是阳性。",
+      "intent": "先接住他的疑惑：症状不能判断感染，这次结果提示的是现症感染。",
+      "natural_zh": "没症状也可能感染幽门螺杆菌，光凭感觉判断不了。这次呼气试验阳性，提示你现在就有感染。",
+      "natural_en": "You can have H. pylori without any symptoms, so how you feel isn't a reliable guide. This positive breath test points to an active infection.",
+      "original_zh": "没什么不舒服，也可能有幽门螺杆菌感染，单凭感觉判断不了。这次呼气试验阳性，提示你现在有感染。",
+      "original_en": "You can have an H. pylori infection without feeling anything wrong. Symptoms alone can't tell you. This positive breath test points to an active infection.",
+      "change": "revise",
+      "reason": "原句先复述凯的“没什么不舒服”，英文又连用两个抽象判断句。候选直接从“没症状也可能感染”接话，把结果与感觉分开，现症感染边界不变。"
+    },
+    {
+      "id": "l04",
+      "heard_or_seen": "凯继续看着报告，担心阳性是不是已经代表胃炎或者溃疡。",
+      "intent": "明确阳性不等于已有这些疾病，再带他进入胃内看细菌的位置和作用。",
+      "natural_zh": "阳性不等于已经有胃炎或溃疡。我们进去看看，它平时待在哪儿、会做些什么。",
+      "natural_en": "A positive result doesn't mean you already have gastritis or an ulcer. Let's take a look inside and see where the bacteria settle and what they do.",
+      "original_zh": "不能划等号。我们先看看这种细菌在胃里待在哪里、会做什么。",
+      "original_en": "No. Let's look at where the bacteria settle in the stomach and what they do.",
+      "change": "revise",
+      "reason": "“不能划等号”没有直接说出哪两件事不能等同，英文的单独“No”也太硬。候选先完整回答他的担心，再自然转入探索。"
+    },
+    {
+      "id": "l06",
+      "heard_or_seen": "我们已经缩小到胃腔和胃壁剖面前，凯问贴着胃壁的位置是不是也到处一样酸。",
+      "intent": "利用眼前的空间差异说明胃腔有酸和消化酶，但胃壁细胞附近酸性较弱。",
+      "natural_zh": "胃腔里确实有胃酸和帮助消化的酶，不过紧贴胃壁的那层细胞附近，酸性会弱一些。",
+      "natural_en": "The stomach does contain acid and digestive enzymes, but it's less acidic right next to the cells lining the wall.",
+      "original_zh": "不是。胃里面有胃酸和帮助消化的酶，但贴着胃壁的那层细胞附近，没有那么酸。",
+      "original_en": "No. Your stomach uses acid and digestive enzymes, but right next to the cells lining the wall, it isn't as acidic.",
+      "change": "revise",
+      "reason": "原句以整齐否定开头，随后才补事实，像标准问答。候选先承认凯理解中正确的部分，再指出胃壁附近的差别。"
+    },
+    {
+      "id": "l07",
+      "heard_or_seen": "剖面里能看到黏液覆盖胃壁，酸性从胃腔到表面细胞逐渐变化。",
+      "intent": "只解释这一条因果：黏液中的碳酸氢盐中和部分胃酸，因此细胞附近比胃腔酸性弱。",
+      "natural_zh": "黏液里的碳酸氢盐会中和一部分胃酸，所以胃壁细胞附近这一层，酸性比胃腔里弱。",
+      "natural_en": "Bicarbonate in the mucus neutralizes some of the acid, so it's less acidic right next to those cells than it is out in the stomach cavity.",
+      "original_zh": "黏液里有碳酸氢盐，它能中和一部分胃酸。所以越靠近胃壁表面的细胞，就越不酸。",
+      "original_en": "Mucus contains bicarbonate, which neutralizes some of the acid. So the closer you get to the surface cells, the less acidic it becomes.",
+      "change": "revise",
+      "reason": "“越靠近……就越不酸”是用户点名的规整教材腔，也把空间梯度说成了绕口比较。候选用眼前两个位置直接对照，保留“一部分胃酸”的限定。"
+    },
+    {
+      "id": "l08",
+      "heard_or_seen": "画面继续显示表面细胞修复和胃黏膜血流，凯还在看黏液层。",
+      "intent": "补全胃的保护机制，避免让凯以为只有黏液在保护胃。",
+      "natural_zh": "黏液只是其中一道保护。表面细胞能修复自己，胃黏膜的血流也在帮忙。",
+      "natural_en": "Mucus is only one part of the protection. The surface cells can repair themselves, and blood flow through the stomach lining helps as well.",
+      "original_zh": "保护胃的也不只有黏液。这些表面细胞还能自己修复，流向胃黏膜的血液也在帮忙。",
+      "original_en": "And mucus isn't the stomach's only defense. The surface cells can repair themselves, and blood flow in the stomach lining helps too.",
+      "change": "revise",
+      "reason": "原句“保护胃的也不只有……还能……也在”连续堆连接词。候选先一句限定黏液的作用，再平实补出另外两项。"
+    },
+    {
+      "id": "l10",
+      "heard_or_seen": "凯看见细菌进入黏液层，问它是不是也能借这里躲开胃酸；眼前能看到螺旋菌体和鞭毛。",
+      "intent": "肯定他的推测，并顺着画面解释穿过黏液、黏附和不容易被冲走。",
+      "natural_zh": "可以。你看，它螺旋形的身体配上细长的鞭毛，能穿过黏液；贴近胃壁细胞后再粘住，就没那么容易被冲走。",
+      "natural_en": "It can. Its spiral shape and long, thin flagella help it move through the mucus. Once it gets close to the surface cells, it attaches to them, which makes it harder to wash away.",
+      "original_zh": "对。它的身体是螺旋形的，细长的鞭毛能推着它穿过黏液。等贴近胃壁细胞，再牢牢粘住，就不容易被冲走了。",
+      "original_en": "Their bodies are spiral, and their long, thin flagella help them swim through the mucus. Then they attach near the surface cells, so they're harder to wash away.",
+      "change": "revise",
+      "reason": "原句从菌体结构开始逐项播报，和上一问稍有脱节。候选先答“可以”，再用“你看”把解释拴在两人共同看到的动作上，英文也明确粘附对象是表面细胞。"
+    },
+    {
+      "id": "l12",
+      "heard_or_seen": "凯贴近观察单个细菌，发现它周围这一小片没那么酸，问为什么会这样。",
+      "intent": "解释尿素酶的局部作用，同时明确它不会让整个胃变碱。",
+      "natural_zh": "它会用尿素酶分解尿素，产生氨这类碱性物质，把周围这一小片的酸性降下来；整个胃并不会因此变碱。",
+      "natural_en": "It uses an enzyme called urease to break down urea, producing alkaline substances such as ammonia. That lowers the acidity just around the bacterium; it doesn't turn the whole stomach alkaline.",
+      "original_zh": "它靠尿素酶分解尿素，产生氨这类碱性物质，让身边这一小片地方没那么酸，但不会让整个胃变碱。",
+      "original_en": "The bacteria make an enzyme called urease. It breaks down urea into alkaline substances such as ammonia. That makes the area right around each bacterium less acidic. It doesn't make the whole stomach alkaline.",
+      "change": "revise",
+      "reason": "英文原句把一个机制拆成四个主谓完整的短句，像逐条朗读定义。候选合并因果，中文保留局部与整个胃的边界，不把作用扩大。"
+    },
+    {
+      "id": "l14",
+      "heard_or_seen": "凯想到细菌可能长期留在这里刺激胃壁，难以相信自己会一直没有感觉。",
+      "intent": "确认无症状确实可能，同时说明长期感染仍可能造成持续胃炎。",
+      "natural_zh": "真的可能。很多人一直没有明显感觉，可细菌长期留在胃里，胃炎也可能一直持续。",
+      "natural_en": "It really can. Many people never notice obvious symptoms, but if the bacteria stay, they can still cause ongoing gastritis.",
+      "original_zh": "有可能。很多人感染后一直没有明显感觉，但细菌长期留在胃里，还是可能让胃炎持续下去。",
+      "original_en": "Yes. Many people never notice obvious symptoms, but if the bacteria stay in the stomach for a long time, they can still cause ongoing gastritis.",
+      "change": "revise",
+      "reason": "原句事实正确，但“还是可能让……持续下去”偏书面。候选用“真的可能”回应他的难以置信，后半句保持无症状与持续炎症可以并存。"
+    },
+    {
+      "id": "l16",
+      "heard_or_seen": "听到持续胃炎后，凯问除了胃炎还可能出现什么问题。",
+      "intent": "说明部分感染者会发生消化性溃疡，不暗示人人都会。",
+      "natural_zh": "有些感染者会得消化性溃疡，但不是人人都会。",
+      "natural_en": "Some people with the infection develop peptic ulcers, but it's not something everyone gets.",
+      "original_zh": "有些感染者还会得消化性溃疡，但不是每个人都会这样。",
+      "original_en": "Yes. Some people also develop peptic ulcers, but not everyone with the infection does.",
+      "change": "revise",
+      "reason": "中文“不是每个人都会这样”指代稍空，英文“not everyone ... does”也有明显的书面省略感。候选直接落在溃疡上，保留人群限定。"
+    },
+    {
+      "id": "l18",
+      "heard_or_seen": "凯提到网上说幽门螺杆菌和胃癌有关，想确认真假，也担心自己的阳性结果。",
+      "intent": "承认真关联，同时把增加风险与必然患癌分清。",
+      "natural_zh": "这个关联是真的，但别把它理解成“阳性就会得癌”。长期炎症会增加风险，大多数感染者却不会发展成胃癌。",
+      "natural_en": "The link is real, but a positive result doesn't mean you're going to get cancer. Long-term inflammation raises the risk, and most people with the infection still never develop it.",
+      "original_zh": "长期炎症确实会增加胃癌风险，但大多数感染者不会发展成胃癌，所以阳性不等于以后一定会得癌。",
+      "original_en": "Long-term inflammation does raise the risk of stomach cancer. But most people with the infection never develop it, so a positive result doesn't mean cancer is inevitable.",
+      "change": "revise",
+      "reason": "原句一次塞进机制、多数人和阳性结论三层，像风险宣教。候选先回答“网上说的是真的吗”，再解释风险，既缓解恐慌也不削弱关联。"
+    },
+    {
+      "id": "l19",
+      "heard_or_seen": "凯刚听清感染与胃癌、溃疡的风险关系，画面出现清除细菌后的风险变化。",
+      "intent": "说明根除的收益，同时保留不能保证以后不再患胃病的边界。",
+      "natural_zh": "把细菌清除掉，可以降低得胃癌、消化性溃疡这些病的风险，但不能保证以后不再得别的胃病。",
+      "natural_en": "Clearing the bacteria lowers the risk of problems such as stomach cancer and peptic ulcers, but it can't guarantee you'll never have another stomach problem.",
+      "original_zh": "把细菌清除掉，可以降低得胃癌、消化性溃疡这些病的风险，但不能保证以后不再得别的胃病。",
+      "original_en": "Clearing the bacteria lowers the risk of problems such as stomach cancer and peptic ulcers, but it can't guarantee you'll never have another stomach problem.",
+      "change": "keep",
+      "reason": "原句顺着风险话题给出根除收益，紧接着限定不是保证，语气已经直接，疗效边界也准确，没有必要为改而改。"
+    },
+    {
+      "id": "l21",
+      "heard_or_seen": "凯反过来确认，胃不舒服是不是也不能全算在幽门螺杆菌头上。",
+      "intent": "肯定不能单归因，并举出同样常见的 NSAIDs 及其他少见溃疡原因。",
+      "natural_zh": "它确实常引起溃疡，但布洛芬这类止痛药也是常见原因，另外还有一些少见原因。",
+      "natural_en": "Other things can cause stomach problems too. H. pylori and anti-inflammatory painkillers like ibuprofen are both common causes of ulcers, and there are other, less common causes as well.",
+      "original_zh": "不能。引起溃疡的不只有幽门螺杆菌，布洛芬这类止痛药也很常见，另外还有一些少见原因。",
+      "original_en": "No. H. pylori is a common cause of ulcers, but so are anti-inflammatory painkillers like ibuprofen. And there are other, less common causes too.",
+      "change": "revise",
+      "reason": "原句再用单字否定开头，中文“不只有……也很常见”还把原因和频率挤在一起。候选直接说明其他原因，保留布洛芬类药物和少见原因两层。"
+    },
+    {
+      "id": "l23",
+      "heard_or_seen": "凯回到最初的报告，问吹气怎么能确定细菌现在还在；画面出现带标记的尿素。",
+      "intent": "回收前面尿素酶机制，说明标记从尿素进入二氧化碳，仪器认的是标记。",
+      "natural_zh": "还记得它分解尿素的尿素酶吗？这次试验用的尿素带着碳标记。尿素被分解后，产生的二氧化碳也带着这个标记，仪器认的就是它。",
+      "natural_en": "Remember the urease that breaks down urea? The urea in this test carries a carbon marker. When the enzyme breaks it down, the carbon dioxide carries that same marker, and that's what the instrument picks up.",
+      "original_zh": "还记得刚才说的尿素酶吗？试验用的尿素带着仪器能认出的碳标记。尿素碰到尿素酶后，会产生带同样标记的二氧化碳。",
+      "original_en": "Remember the enzyme urease? The test uses urea carrying a carbon marker that the instrument can detect. When urease breaks down the urea, it releases carbon dioxide carrying the same marker.",
+      "change": "revise",
+      "reason": "原句“带着仪器能认出的碳标记”修饰链很长，且“碳标记／同样标记”重复得机械。候选把尿素酶与凯刚见过的分解动作连起来，再落到仪器识别什么。"
+    },
+    {
+      "id": "l24",
+      "heard_or_seen": "带标记的二氧化碳在画面里离开胃部，经血液到肺，凯面前的呼气袋等待收集气体。",
+      "intent": "讲完从胃到呼气袋的路径，让凯理解仪器为什么在呼气里测得到。",
+      "natural_zh": "带标记的二氧化碳会进入血液，再到肺里，最后随呼气出来。你往袋里吹一口气，仪器就能测到。",
+      "natural_en": "That labeled carbon dioxide enters your bloodstream, travels to your lungs, and comes out in your breath. When you blow into the bag, the instrument can detect it.",
+      "original_zh": "这些二氧化碳进入血液，再到肺里随呼气出来，仪器测到的就是这种带标记的二氧化碳。",
+      "original_en": "That carbon dioxide enters the bloodstream, travels to the lungs, and comes out in your breath. The instrument detects that labeled carbon dioxide.",
+      "change": "revise",
+      "reason": "原句末尾再次完整重复“带标记的二氧化碳”，像定义收尾。候选把结尾落到凯正在做的吹气动作，路径和检测对象仍清楚。"
+    },
+    {
+      "id": "l26",
+      "heard_or_seen": "凯已经明白呼气里的是化学线索，接着问抽血查抗体是不是也能回答同样的问题。",
+      "intent": "区分抗体与呼气试验，明确抗体不能判断现症感染或确认根除。",
+      "natural_zh": "抽血查的是抗体，和呼气试验不是一回事。抗体阳性可能是以前感染留下的，不能说明细菌现在还在，也不能用来确认治疗后有没有清干净。",
+      "natural_en": "A blood test looks for antibodies, which is different. A positive antibody result may be left over from a past infection. It can't tell whether the bacteria are still there, or whether treatment cleared them.",
+      "original_zh": "抽血查的是抗体，不一样。阳性可能只说明以前感染过，看不出细菌现在还在不在，也不能确认细菌有没有被清除干净。",
+      "original_en": "A blood test checks for antibodies instead. A positive result can reflect a past infection, so it can't tell whether the bacteria are still there or confirm that treatment cleared them.",
+      "change": "revise",
+      "reason": "原句“阳性可能只说明以前感染过”略像结论条目，英文把两个用途压进一个长句。候选用“以前感染留下的”说人话，并分别保留现症与根除两个边界。"
+    },
+    {
+      "id": "l28",
+      "heard_or_seen": "凯问确定现症感染后是否要清除细菌，话题进入治疗，画面出现四轨用药方案。",
+      "intent": "介绍国内常用十四天铋剂四联、地区方案可能不同，并强调四联有分工而非任意组合。",
+      "natural_zh": "在国内，医生常用十四天的铋剂四联方案，也就是四种药一起用。其他地区的方案可能不同，而且这四种药各有分工，不是随便凑的。",
+      "natural_en": "In China, doctors often use a fourteen-day regimen of four medicines, including bismuth. Regimens vary elsewhere, and each medicine has a particular role—this isn't just any four drugs put together.",
+      "original_zh": "对。在国内，医生常让病人连续十四天用四种药，其中包括铋剂。其他地区的方案可能不同。这可不是随便拿四种药凑在一起。",
+      "original_en": "Right. In China, doctors often prescribe four medicines for fourteen days, including bismuth. The exact combination varies from place to place. This isn't just any four medicines thrown together.",
+      "change": "revise",
+      "reason": "原句“对／这可不是／随便拿”像纠正误区，英文三句也在反复界定方案。候选直接给常用方案和地域限定，再用“各有分工”引出后面的解释。"
+    },
+    {
+      "id": "l30",
+      "heard_or_seen": "凯看着四类药，说自己原以为四种都是直接杀菌的。",
+      "intent": "纠正四类药职责相同的理解，先讲抑酸药对清除感染和溃疡愈合的作用。",
+      "natural_zh": "其实它们分工不一样。抑酸药负责把胃酸降下来，方便清除细菌，也有利于溃疡愈合。",
+      "natural_en": "They have different jobs. The acid-suppressing drug lowers stomach acid, which helps clear the infection and gives ulcers a better chance to heal.",
+      "original_zh": "不是。抑酸药先把胃酸降下来，这样更方便清除细菌，也有利于溃疡愈合。",
+      "original_en": "They don't. The acid-suppressing drug lowers stomach acid, which makes it easier to clear the infection and helps ulcers heal.",
+      "change": "revise",
+      "reason": "原句继续以“不是”开头，像逐题批改；英文“They don't”也需要凯自己补出指代。候选用“分工不一样”直接纠正核心误解，两项作用不变。"
+    },
+    {
+      "id": "l31",
+      "heard_or_seen": "抑酸药一轨已经讲完，凯的视线移到铋剂对应的图形和动作。",
+      "intent": "只交代铋剂的两项职责：直接抗菌和保护胃黏膜。",
+      "natural_zh": "铋剂既能直接抗菌，也能保护胃黏膜。",
+      "natural_en": "Bismuth can fight the bacteria directly, and it also helps protect the stomach lining.",
+      "original_zh": "铋剂既能直接抗菌，也能保护胃黏膜。",
+      "original_en": "Bismuth can fight the bacteria directly, and it also helps protect the stomach lining.",
+      "change": "keep",
+      "reason": "这是承接四轨画面的单句说明，两项职责清楚且没有多余接话或重复，保留原句最自然。"
+    },
+    {
+      "id": "l32",
+      "heard_or_seen": "铋剂之后，画面还剩两种抗菌药的轨道，凯等着听它们的作用。",
+      "intent": "简洁交代另外两种药是杀灭细菌的抗菌药，不提前展开耐药。",
+      "natural_zh": "另外两种是抗菌药，专门杀灭幽门螺杆菌。",
+      "natural_en": "The other two are antibiotics that kill H. pylori.",
+      "original_zh": "另外两种抗菌药负责杀灭细菌。",
+      "original_en": "The other two medicines are antibiotics that kill the bacteria.",
+      "change": "revise",
+      "reason": "“负责杀灭细菌”偏功能表措辞。候选用更直接的“专门杀灭”，英文也删去重复的分类铺垫，语义不变。"
+    },
+    {
+      "id": "l34",
+      "heard_or_seen": "凯听出两种抗菌药都能杀菌，追问既然如此为什么不能只用一种。",
+      "intent": "用耐药解释单药更易失败，再说明联合用药是为了提高根除成功率。",
+      "natural_zh": "有些细菌已经不能被某种抗菌药有效杀死，这就是耐药，所以单用一种更容易失败。两种一起用，是为了提高成功率。",
+      "natural_en": "Some bacteria are no longer killed effectively by a particular antibiotic—that's resistance—so one drug alone is more likely to fail. Using two improves the chance of clearing the infection.",
+      "original_zh": "只用一种更容易失败。有些细菌已经不容易被某种抗菌药杀死了，这就叫耐药，治疗效果也会变差。两种药一起用，是为了提高清除细菌的成功率。",
+      "original_en": "If we use just one antibiotic, some bacteria may survive because they're resistant to it. Adding a second antibiotic gives us a better chance of clearing the infection.",
+      "change": "revise",
+      "reason": "原句先说失败，讲完耐药又说“治疗效果也会变差”，同一意思重复。候选把耐药解释直接接到单药失败上，再给出联合用药目的，中文定义也补回英文原句省略的信息。"
+    },
+    {
+      "id": "l36",
+      "heard_or_seen": "凯主动说要把自己以前用过的抗生素和药物过敏告诉医生。",
+      "intent": "确认这些信息都要提供，再补充当地耐药和个体化选药、剂量，阻止照抄处方。",
+      "natural_zh": "对，这些都要说。医生还会看当地耐药情况，具体选哪几种、剂量多少，得按你的情况定，别照抄别人的处方。",
+      "natural_en": "Yes, tell them all of that. They'll also consider local antibiotic resistance. The exact drugs and doses need to be chosen for you, so don't copy someone else's prescription.",
+      "original_zh": "都要。医生还会看当地耐药情况。具体选哪几种、剂量多少，得按你的情况定，不能照抄别人的处方。",
+      "original_en": "Yes. They'll also consider which antibiotics tend to work where you live. The exact drugs and doses have to be chosen for you, so you can't simply copy someone else's prescription.",
+      "change": "revise",
+      "reason": "原句“都要”接话可用，但后面连续“还会／具体／得／不能”像医嘱条款。候选先明确回应凯说对了两类信息，再把个体化选择与不要照抄合成自然的一句。"
+    },
+    {
+      "id": "l38",
+      "heard_or_seen": "看到四种药一起使用，凯说自己担心副作用。",
+      "intent": "如实列出常见且因方案而异的反应，并否定“排菌”这一误解。",
+      "natural_zh": "不同方案的反应不太一样，常见的有恶心、呕吐、拉肚子、嘴里味道不对，也可能头痛或头晕。这些是药物反应，不是身体在“排菌”。",
+      "natural_en": "The side effects vary with the regimen. You might feel sick, vomit, have diarrhea, notice an odd taste, or get headaches or dizziness. Those are medication effects, not your body “flushing out” the bacteria.",
+      "original_zh": "用药后可能会恶心、呕吐、拉肚子，也可能觉得嘴里味道不对，或者头痛、头晕，不同方案会有差别。这些反应可不是身体在“排菌”。",
+      "original_en": "Depending on the exact medicines, you might have nausea, vomiting, diarrhea, changes in taste, headaches, or dizziness. Those effects don't mean your body is “flushing out” the bacteria.",
+      "change": "revise",
+      "reason": "原句把“不同方案会有差别”放在长清单末尾，听感像注意事项播报。候选先给差异限定，再用日常说法列症状，最后清楚否定“排菌”，不淡化任何反应。"
+    },
+    {
+      "id": "l39",
+      "heard_or_seen": "凯听完常见药物反应，仍看着联合用药画面，需要了解肠道菌群会不会受影响。",
+      "intent": "补充肠道菌群可能短期改变，同时保留一般不会造成长期问题的限定。",
+      "natural_zh": "肠道菌群也可能暂时受点影响，不过一般不会留下什么长期问题。",
+      "natural_en": "The balance of bacteria in your gut can also change for a while, but that usually doesn't cause lasting problems.",
+      "original_zh": "肠道菌群也可能暂时受点影响，不过一般不会留下什么长期问题。",
+      "original_en": "The balance of bacteria in your gut can also change for a while, but that usually doesn't cause lasting problems.",
+      "change": "keep",
+      "reason": "原句只有一层补充和一个必要限定，中文“暂时受点影响”已经像当面解释，没有夸大或保证长期绝无影响。"
+    },
+    {
+      "id": "l40",
+      "heard_or_seen": "凯担心副作用，需要知道出现明显不适时下一步该怎么做。",
+      "intent": "给出明确行动：联系医生，不自行调整用药或提前停药。",
+      "natural_zh": "要是明显不适，就联系医生，别自己加减药或提前停药。",
+      "natural_en": "If you feel really unwell, contact your doctor. Don't adjust your medicines or doses, and don't stop treatment early on your own.",
+      "original_zh": "要是明显不适，就联系医生，别自己加减药或提前停药。",
+      "original_en": "If you feel really unwell, contact your doctor. Don't adjust your medicines or doses, and don't stop treatment early on your own.",
+      "change": "keep",
+      "reason": "原句已经先给行动再给边界，简短直接，没有宣教式铺垫；中英文都完整保留不自行改药、停药的要求。"
+    },
+    {
+      "id": "l41",
+      "heard_or_seen": "关于副作用的谈话还要覆盖黑便，凯可能把铋剂导致的颜色变化和出血混为一谈。",
+      "intent": "说明两种可能，要求出现黑便时让医生判断，不自行归为普通副作用。",
+      "natural_zh": "铋剂可能让大便变黑，但出血也会这样。所以出现黑便，别自己认定只是副作用，要让医生判断。",
+      "natural_en": "Bismuth can turn your stool black, but so can bleeding. If you notice black stool, don't assume it's just a side effect; have a doctor check it.",
+      "original_zh": "还有，铋剂可能让大便变黑，但黑便也可能是在提示出血。别直接把它当普通副作用，得让医生判断。",
+      "original_en": "Also, bismuth can turn your stool black, but black stool can also be a sign of bleeding. Don't assume it's just a routine side effect—let a doctor assess it.",
+      "change": "revise",
+      "reason": "原句“黑便也可能是在提示出血”偏书面，“普通副作用”还可能让人误以为另一种黑便无需处理。候选用“出血也会这样”直说两种可能，再明确出现黑便要让医生判断。"
+    },
+    {
+      "id": "l43",
+      "heard_or_seen": "凯问药吃完、自己也没有不舒服，是不是就算结束了。",
+      "intent": "区分症状消失与根除，明确还需要复查确认细菌真的没有了。",
+      "natural_zh": "还不能算结束。感觉好了，不代表细菌已经清干净，得复查确认它真的没了。",
+      "natural_en": "Not quite. Feeling better doesn't mean the bacteria are gone; you need a follow-up test to make sure.",
+      "original_zh": "还不算。人舒服了，不代表细菌已经清干净，得确认它真的没有了。",
+      "original_en": "Not quite. Feeling better and successfully clearing the infection are two different things. We need to confirm that the bacteria are really gone.",
+      "change": "revise",
+      "reason": "英文原句把“感觉好”和“成功清除”并列成抽象概念对照，是明显的解释腔。候选直接回答凯“还不能算结束”，并补上他下一步需要的复查。"
+    },
+    {
+      "id": "l44",
+      "heard_or_seen": "凯已经知道症状消失不算结束，接下来需要明确复查时间和复查前的用药安排。",
+      "intent": "给出通常治疗结束至少四周后复查呼气试验，并把停药项目与时长交给医生安排。",
+      "natural_zh": "通常治疗结束至少四周后，要再查一次呼气试验。复查前需要停哪些药、停多久，医生会提前告诉你。",
+      "natural_en": "Your doctor will usually have you do another breath test at least four weeks after treatment. They'll also tell you which medicines to pause before the test, and for how long.",
+      "original_zh": "通常治疗结束至少四周后，要再查一次呼气试验。复查前需要停哪些药、停多久，医生会提前告诉你。",
+      "original_en": "Your doctor will usually have you do another breath test at least four weeks after treatment. They'll also tell you which medicines to pause before the test, and for how long.",
+      "change": "keep",
+      "reason": "原句按凯的行动顺序先答时间、再答复查前安排，口语已经顺，至少四周和停药由医生告知两个边界都完整。"
+    }
+  ]
+}

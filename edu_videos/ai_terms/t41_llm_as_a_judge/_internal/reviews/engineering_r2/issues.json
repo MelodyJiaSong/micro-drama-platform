@@ -1,0 +1,478 @@
+{
+ "run": "engineering_r2",
+ "round": 2,
+ "generated_at": "2026-12-18T19:08:30",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 3,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 2,
+     "V2": 3,
+     "V3": 3,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 2,
+    "V2": 2,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3,
+    "R": 1
+   },
+   "scores": {
+    "a": {
+     "V1": 2,
+     "V2": 2,
+     "V3": 1,
+     "V4": 2,
+     "V5": 2,
+     "V6": 3,
+     "R": 1
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 2,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 3,
+     "P2": 3,
+     "P3": 3,
+     "P4": 2,
+     "P5": 3,
+     "P6": 3,
+     "R": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 2,
+    "P5": 2,
+    "P6": 3,
+    "R": 2
+   },
+   "scores": {
+    "a": {
+     "P1": 3,
+     "P2": 3,
+     "P3": 3,
+     "P4": 2,
+     "P5": 2,
+     "P6": 3,
+     "R": 2
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "a1d101a101eb",
+   "item": "screen_en",
+   "where": "l13",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "Count each user ID once."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Count each user ID once",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Count each user ID once.",
+   "problem": "Only this English rendering adds a period. The translation notice explains why the displayed English is illustrative. Matching the other three excerpts would make the exact-quote check at l14 easier to follow.",
+   "suggest": "Count each user ID once",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l02、09、13、21 都显示带句号的原文和相同英文译文，保留 l13 的真实连续引文。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:55",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "9a34358ea2bf",
+   "item": "screen_zh",
+   "where": "l12",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "待评评论"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "评论",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "待评评论",
+   "problem": "上轮建议的这四个字排成大字后，两个“评”紧挨着容易让人回看。标题已经问“裁判收到什么”。",
+   "suggest": "评论",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "把待评评论简化为评论，判定标题去掉 JSON，避免误读为格式校验失败。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:56",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "fa7849ce10f9",
+   "item": "screen_zh",
+   "where": "l13",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "JSON 判定 · FAIL"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "判定 · FAIL",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "JSON 判定 · FAIL",
+   "problem": "工程师扫到标题时，可能先想到 JSON 格式校验失败。口播已交代返回格式，图中还有 quote 和 reason 两个字段。",
+   "suggest": "判定 · FAIL",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "把待评评论简化为评论，判定标题去掉 JSON，避免误读为格式校验失败。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:56",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "4249ce28cc07",
+   "item": "voice_en",
+   "where": "l04",
+   "dim": "V1, V2, V4, V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V4, V5",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "A teammate can check the ticket or ask you. Reading hundreds of comments takes time. A judge can grade in batches, but ours has no tools."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "A teammate can check the ticket or ask you. Our judge has no tools, so we have to give it the ticket. Grading hundreds of comments in batches saves time. But one vague rule can make the judge repeat the same mistake across the whole batch.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "A teammate can check the ticket or ask you. Reading hundreds of comments takes time. A judge can grade in batches, but ours has no tools.",
+   "problem": "The missing ticket now makes sense. The sequence still jumps from access to speed, back to access, then back to scale. The sentence about reading hundreds of comments can go if the time saving is folded into the batch example.",
+   "suggest": "A teammate can check the ticket or ask you. Our judge has no tools, so we have to give it the ticket. Grading hundreds of comments in batches saves time. But one vague rule can make the judge repeat the same mistake across the whole batch.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l04 按上下文与批量评的顺序讲。l09 明问两次，分别回答。l10 明说是原查询把同一人登录两次算两次。l17 从工程师的两组判定引出各自分母。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:57",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "f7ff79f9b1be",
+   "item": "voice_en",
+   "where": "l09",
+   "dim": "V1, V2, V3, R",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V3, R",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "For step two, what counts as a pass? … The judge passed it for suggesting a good fix, but failed it for leaving out the explanation."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "In step two, we decide what counts as a pass. We tried two questions on that same comment in the original Chinese. Does it suggest a fix that works? The judge said yes. Does it explain the bug? The judge said no.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "For step two, what counts as a pass? … The judge passed it for suggesting a good fix, but failed it for leaving out the explanation.",
+   "problem": "The first question hangs awkwardly on “For step two.” I then heard one comment getting a pass and a fail from one judge. A developer needs to hear that the grading question changed, especially before l14 restricts each reply to a single verdict.",
+   "suggest": "In step two, we decide what counts as a pass. We tried two questions on that same comment in the original Chinese. Does it suggest a fix that works? The judge said yes. Does it explain the bug? The judge said no.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l04 按上下文与批量评的顺序讲。l09 明问两次，分别回答。l10 明说是原查询把同一人登录两次算两次。l17 从工程师的两组判定引出各自分母。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:57",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "11d2838812bb",
+   "item": "voice_en",
+   "where": "l10",
+   "dim": "V1, V3, R",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3, R",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "Each login counts the same person again."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Ask “Was it helpful?” and a fix alone might pass. Our grading rule asks for two things. When someone logs in twice, the query counts them twice. That makes the user count too high.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Each login counts the same person again.",
+   "problem": "I heard this as a claim about every login. Lin’s first login counts Lin once, and Zhou’s login counts a different person. The old query causes the error when a person logs in again. This is the very explanation the software is supposed to recognize.",
+   "suggest": "Ask “Was it helpful?” and a fix alone might pass. Our grading rule asks for two things. When someone logs in twice, the query counts them twice. That makes the user count too high.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l04 按上下文与批量评的顺序讲。l09 明问两次，分别回答。l10 明说是原查询把同一人登录两次算两次。l17 从工程师的两组判定引出各自分母。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:57",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "76716d4d4b32",
+   "item": "voice_en",
+   "where": "l17",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "What fraction of rejected comments did the judge let through? What fraction of approved ones did it block?"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "What fraction of the comments the engineers rejected did the judge let through? And what fraction of the ones they approved did it block? Say the engineers passed ninety and failed ten. Approve everything and you agree ninety percent of the time, even though you miss all ten failures.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "What fraction of rejected comments did the judge let through? What fraction of approved ones did it block?",
+   "problem": "The listener learns who approved the ninety in the next sentence. Naming the engineers slightly earlier would also identify the two groups used for the rates before listeners start doing the math.",
+   "suggest": "What fraction of the comments the engineers rejected did the judge let through? And what fraction of the ones they approved did it block? Say the engineers passed ninety and failed ten. Approve everything and you agree ninety percent of the time, even though you miss all ten failures.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l04 按上下文与批量评的顺序讲。l09 明问两次，分别回答。l10 明说是原查询把同一人登录两次算两次。l17 从工程师的两组判定引出各自分母。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:57",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "d544aa7b63b7",
+   "item": "voice_zh",
+   "where": "l13",
+   "dim": "V1、V4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V4",
+   "shots": [
+    "l13"
+   ],
+   "evidence": [
+    "开头那条评论，模型判的是不通过。引文是“按用户编号去重就行”。理由是只给了改法，没解释为什么多算。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "让模型用 JSON 返回判定、引文和理由。这条，模型判了不通过。它引的是「按用户编号去重就行」，说这句话只给了改法，没解释为什么多算。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "开头那条评论，模型判的是不通过。引文是“按用户编号去重就行”。理由是只给了改法，没解释为什么多算。",
+   "problem": "l12 刚点过开头那条评论。这里依次读三个「是」，容易拖成同一种句尾。字段本身对工程师有用，保留一次即可。",
+   "suggest": "让模型用 JSON 返回判定、引文和理由。这条，模型判了不通过。它引的是「按用户编号去重就行」，说这句话只给了改法，没解释为什么多算。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l13 删掉重复的“是”，保留模型判定、原话、理由。l16 先断句，再用顿号拆开验收的两点。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:58",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "757ca26e5d92",
+   "item": "voice_zh",
+   "where": "l16",
+   "dim": "V5",
+   "level_zh": "记录",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V5",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "请工程师各自看留好的评论，讲清了重复计数和人数偏高吗？"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "请工程师各自看留好的评论。重复计数、人数偏高，这两点都讲清楚了吗？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "请工程师各自看留好的评论，讲清了重复计数和人数偏高吗？",
+   "problem": "两个词都是工程师熟悉的说法。录音时在两点之间留个小停顿，听感会更接近 l10 的两句话。原句意思已清楚。",
+   "suggest": "请工程师各自看留好的评论。重复计数、人数偏高，这两点都讲清楚了吗？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "l13 删掉重复的“是”，保留模型判定、原话、理由。l16 先断句，再用顿号拆开验收的两点。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-18T19:08:58",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

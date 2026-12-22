@@ -1,0 +1,68 @@
+{
+  "worker_id": "agent-26",
+  "reviewer": "kimi",
+  "runtime": "kimi",
+  "independent": true,
+  "perspective": "独立零背景普通观众，非作者；英文l18最终措辞概念复核",
+  "scope": "v8_0_english_l18_control_final_recheck",
+  "input_sha256": "b36146bf02362e54e295fca3d0bf397011a35e638229319835547c125432c8ce",
+  "inputs": {
+    "script_zh": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "b36146bf02362e54e295fca3d0bf397011a35e638229319835547c125432c8ce"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "d7626e6149714ca11137bbc9aa9547c354547006889923f4cee104b73c3dc2ff"
+    },
+    "beats": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "cc7bd6efa2bbadf00b0c1deb01db3cd022f38c752ad91255c2aaabe9e326cd61"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "e4b62caae823b60c81067d82e5d97acc7d65606dbe58e40c7b4a0afcac6cd655"
+    }
+  },
+  "previous_report": "concept.final4.json",
+  "checks": {
+    "chinese_script_unchanged": true,
+    "beats_and_plan_unchanged": true,
+    "english_l18_control_consistent_with_l19_l20": true
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "range": "英文l14-l20，重点l18",
+      "status": "pass",
+      "evidence": "l14明确使用放大模型；l18现为“There's also a control up here.”，随后以“I'll adjust it”操作；l19使用“adjust the control”，l20使用“set the control to ‘on’”，三句指代一致。",
+      "reason": "control准确对应模型中的可调控制对象，比knob少一层机械旋钮暗示；操作、观察和电好走的因果没有改变。"
+    },
+    {
+      "id": "R2",
+      "range": "中英l18-l29及科学含义",
+      "status": "pass",
+      "evidence": "中文保持“能调的部件”，英文改为control；两版都保留模型语境、内部没有会动接点，以及l29前面电变化自动带动后续开关。",
+      "reason": "英文修改没有声称真实芯片需要人操作，也没有改变开关的功能解释或双语概念分工。"
+    },
+    {
+      "id": "R3",
+      "range": "l30-l62后续概念链",
+      "status": "pass",
+      "evidence": "beats与plan指纹未变；一排灯表示颜色、让灯按要求亮灭、接法不同结果不同、两灯规则、更多接法组合及l62照片闭环均保持原样。",
+      "reason": "本轮仅改英文l18，上一轮已通过的概念链和删后衔接继续成立，无新增断点。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "passed",
+  "summary": "英文l18最终使用“There's also a control up here.”后，与l19-l20的adjust/set the control完全衔接，模型语境和自动控制含义保持准确。其余双稿、beats与plan未变，概念链继续成立。当前范围0 blocker，通过。",
+  "nonblocking_notes": [
+    "实际画面仍应明确控制部件和灯属于放大演示模型及状态可视化，不把它们表现成真实芯片内的机械控件或真实灯泡。"
+  ],
+  "limits": [
+    "本报告只复核当前双稿及未变的beats/plan概念设计。",
+    "文字审不等于成片审、配音听审、口型审或动态画面验收。"
+  ]
+}

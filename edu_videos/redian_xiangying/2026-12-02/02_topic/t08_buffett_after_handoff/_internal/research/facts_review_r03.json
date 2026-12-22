@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "worker_id": "kimi-h01-fact-check-r03",
+  "stage": 2,
+  "role": "researcher",
+  "angle": "fact_check",
+  "status": "passed_with_warnings",
+  "reviewed_at": "2026-12-02T10:30:55+08:00",
+  "path_base": "edu_videos/redian_xiangying/2026-12-02/02_topic/t08_buffett_after_handoff",
+  "scope": "r02后续定点复核：只检查dossier.md末尾R1/R2/R3当前总结、assets/index.md的R3补充证据清单及必要批准状态；不重跑全套研究，不修改作者文件，不覆盖r01/r02。",
+  "review_of": {
+    "path": "_internal/research/facts_review_r02.json",
+    "sha256": "11b5667298969e96b0881d0245e3c614ec18d1e0829415d8f2cb92437381df67",
+    "review_type": "targeted_follow_up",
+    "original_preserved": true
+  },
+  "inputs": [
+    {"path": "_internal/research/dossier.md", "sha256": "239fab34a7b26cfe58e2b55adee0112accfb486afbf1408133134284768fea42"},
+    {"path": "assets/index.md", "sha256": "e03f265c9907a772ff1f5d3c139726966c36cf676d21a0ce7abccb0fafc1347c"},
+    {"path": "_internal/creative_plan.json", "sha256": "9c1982a1e2787a933d2fb2f826710a7ad872d89eb69713332c8f89f7c7cfab3f"},
+    {"path": "_internal/research/facts_review_r02.json", "sha256": "11b5667298969e96b0881d0245e3c614ec18d1e0829415d8f2cb92437381df67"}
+  ],
+  "must_fix": [],
+  "warnings": [
+    {
+      "id": "R03-W01",
+      "locations": [
+        "_internal/research/dossier.md:90-92"
+      ],
+      "warning": "dossier末尾仍保留‘待独立上下文核查后填写’的占位语，而r01、r02及本轮r03均已存在。作者收尾更新审查索引时应指向实际审查文件与当前结论；这不影响本次两处定点修订的事实结论。"
+    },
+    {
+      "id": "R03-W02",
+      "locations": [
+        "assets/index.md:18-24",
+        "_internal/research/dossier.md:35-43,88"
+      ],
+      "warning": "R3的‘当前遗嘱检索结果及尚未取得状态证据’位于‘选线后补充’清单，是待补任务而非已经取得的证据。当前遗嘱、旧条款是否保留或失效仍未知；R3继续有条件保留，不能用通用理财图或推测替代法律文件核验。"
+    }
+  ],
+  "confirmed_points": [
+    {
+      "id": "R03-C01",
+      "status": "confirmed",
+      "point": "dossier.md第87行已将R3旧判断改为‘2013年的安排如今是否仍在当前遗嘱中，须核验法律文件；未知不暗示保留或失效’，与Proposal R3及r02要求一致。R1同步为‘两个职位已交接，剩下的是所有权与慈善执行’，R2同步为‘公开计划没有指定一个同名表决权继承人，个人高表决权持股将逐步分散’，均与当前Proposal表述一致。r02唯一必改R02-MF01已清零。",
+      "source": "_internal/research/dossier.md:15-43,83-88"
+    },
+    {
+      "id": "R03-C02",
+      "status": "confirmed",
+      "point": "assets/index.md第22行的R3清单已改为2013原信、2023公开遗嘱承诺、当前遗嘱检索结果及‘尚未取得’状态证据，并明确不以通用理财图代替法律文件核验。该清单位于‘选线后补充’，与当前只有研究PDF、尚未形成正式制作素材包的状态一致。",
+      "source": "assets/index.md:1-24"
+    },
+    {
+      "id": "R03-C03",
+      "status": "confirmed",
+      "point": "creative_plan.json仍为discussion，selected_route=null、selected_visuals=[]、user_confirmation=null，未选择详细方案，不进入模块3。r01和r02原件均保留，本轮仅新增r03。",
+      "source": "_internal/creative_plan.json:3-14"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "R03-U01",
+      "unknown": "当前遗嘱全文、2013年90/10条款是否保留或失效，以及后续检索结果和未取得状态证据仍待选线后核验；本轮不补造答案。"
+    },
+    {
+      "id": "R03-U02",
+      "unknown": "最终内容路线、拍法和最终两个卖点仍未选定，正式制作素材、逐项预览和详细定案均未完成。"
+    }
+  ],
+  "candidate_discussion_ready": true,
+  "production_approved": false,
+  "conclusion": "r02唯一必改已落实，dossier末尾R1/R2/R3总结与当前路线一致，assets的R3清单也正确区分已有历史文件、选线后待补的当前遗嘱检索证据及未取得状态。本轮must_fix清零，candidate_discussion_ready=true，可恢复候选讨论。保留两项警告：dossier审查占位语待收尾更新，当前遗嘱及R3法律文件证据仍待补。creative_plan仍为discussion且用户未确认详细方案，因此production_approved=false；本结论不构成模块3制作批准。",
+  "verification": {
+    "review_scope": "dossier and assets targeted follow-up only",
+    "r01_original_preserved": true,
+    "r02_original_preserved": true,
+    "creative_plan_status": "discussion",
+    "user_confirmation": null
+  },
+  "web_sources_checked": []
+}

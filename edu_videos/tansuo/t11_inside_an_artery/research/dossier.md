@@ -1,5 +1,7 @@
 # 研究档案：探索第二季「血脂」（季级，放在试点期 t11 下）
 
+> 2026-11-15 follow-up065：肝脏组装、分类、选择性回收、HDL与他汀反馈新增详细研究见 [liver_deep_dossier.md](liver_deep_dossier.md)。本版分镜采用新增待审口径，旧核查不自动覆盖新增内容。
+
 > 2026-11-15 当前t11口径修订（follow-up 055）：以 `../claims.json` 和 `../storyboard/shot_plan.json` 为准。F12仅支持特定PCSK9变异人群15年随访，不支持“一辈子风险减半”；F02仅为研究亚群结构；删“大多数会出来”、确定性患病和按固定年龄长斑块。下面季级资料不是当前t11逐句台账。
 
 - 检索日期：2026-11-14（片中说法以此为「截至」日期）
@@ -36,7 +38,7 @@
 | F12 | 天生的实验 | Cohen 2006在两个不同PCSK9变异人群观察15年：各组分别报告效应，不合并区间、不写终生风险减半；t11只用定性表述 | Cohen 2006 NEJM；当前C07 | 支持限定表述 |
 | F13 | 量 × 时间 | 危害取决于 LDL 水平与持续年数；FH 从出生累积 | EAS 2017；Domanski 2020（摘要） | 中高 |
 | F14 | 越低越好的安全性 | FOURIER 极低 LDL 未见安全信号，但中位随访仅 2.2 年 | FOURIER 预设分析 | 高（时长有限） |
-| F15 | HDL 是标记不是靶点 | 升 HDL 药（CETP 抑制剂、烟酸）未减事件；Voight 2012 基因升 HDL 不降心梗；极高 HDL 全因死亡升高（男 2.5–2.99 mmol/L HR 1.36，Madsen 2017） | 2022 综述；Voight 2012；Madsen 2017 | 高（否定性） |
+| F15 | HDL 是标记不是靶点 | 部分升HDL-C试验未减事件，不能概括全部CETP抑制剂；REVEAL中anacetrapib减少主要冠脉事件，同时降低non-HDL-C，不能归因为升HDL-C本身；Voight 2012 基因升 HDL 不降心梗；极高 HDL 全因死亡升高（男 2.5–2.99 mmol/L HR 1.36，Madsen 2017） | 2022 综述；Voight 2012；Madsen 2017；[REVEAL原始RCT摘要](https://pubmed.ncbi.nlm.nih.gov/28847206/)（079补核） | 支持限定表述 |
 | F16 | ApoB vs LDL-C | 多数人一致；高 TG、糖尿病、代谢综合征时可能不一致，此时 ApoB 更反映风险 | Sniderman 2019、Borén 2020 | 中高 |
 | F17 | Lp(a) | 主要由基因决定；**Lp(a)HORIZON（pelacarsen）2026-11 公布：Lp(a) 降 78%，事件 HR 1.02，未获益**；受试者均已患病、LDL 基线约 65 mg/dL；失败的是这一种药，不说明 Lp(a) 无害 | causality §4.3；核查 r1 已核 | 高 |
 | F18 | KETO-CTA（LMHR 纵向论文）撤稿 | 2025 发表，2026 由作者与编辑一同撤回（错误过大） | 两个角度独立发现；核查 r1 已核 | 高 |

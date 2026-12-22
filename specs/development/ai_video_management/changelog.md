@@ -7375,3 +7375,2950 @@ Auto-updated:
 
 No conflicts found in: 现有本地媒体副本、远程已发布历史及其他源文件。
 
+
+## Follow-up 368 — 2026-11-15 19:47:06
+Source: user_input/follow_ups/202611.md - section 368
+Summary: 修复独立审稿入口不支持审查单报告与本人打勾的接续缺口
+
+Auto-updated:
+- tools/qc_review.py、tools/qc_review_run.py — 新增审查单执行入口；逐项独立Kimi，跳过已审、保留指纹，调用失败停止后续排队项，不代tick
+- .agents/agents/review-run-reviewer.md — 限定四类工具与本人材料/报告/work/tick权限契约，明确非OS沙箱
+- tools/tests/test_qc_review_run.py — 7项执行边界测试，覆盖指纹、旧双审拒绝、路径越界、无自勾失败、dry-run、CLI参数兼容与批次停止
+- .agents/references/project/workflow_catalog.json — 登记执行适配、专用agent与回归测试，11组285源编号连续
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 入口、接续及权限边界说明
+
+验证: qc_review及新入口25测试通过；原review_run34测试通过；工作流覆盖13通过1跳过；sync_agent_config、check_agent_skills、workflow_catalog检查通过。荒野r2首项实际Kimi调用被5小时额度用尽拒绝，保留1/10完成、dialogue失败、8项待审；未获得成功审稿或tick，不冒充媒体审过。
+费用: 无收费媒体服务调用；Kimi普通文字审稿实际启动后provider.api_error额度耗尽
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 369 — 2026-11-15 19:59:33
+Source: user_input/follow_ups/202611.md - section 369
+Summary: 统一共用审稿规则与入口，随主会话选择一个审稿运行时
+
+Auto-updated:
+- AGENTS.md、CONVENTIONS.md、审稿名册与skills统一随当前会话单审：Kimi用独立Kimi、Codex用独立Codex，不双审、不自动失败回退；历史完成来源与SHA保留。
+- review_runtime、qc_review、review_run、edu_review接入auto与显式runner，未完成迁移留历史；native-handoff支持原生fresh-context交接、审稿人本人tick及真实回复归档。README与spec记录CLI的Windows MXC启动缺口仍未修复。
+
+验证: QC/runtime/review_run完整回归74 passed；新增线程归属测试随12项定向套件通过（合计覆盖75项）；六工具py_compile通过；管理工作流13 passed/1 skipped；MCP一致、8skills、工作流288源编号连续。实际独立Codex physics_A本人tick done，报告SHA一致、stale=[]；审计huangye-codex-030/native。
+
+No conflicts found in: 保留其他会话教学视频及软件改动；未重审已完成Kimi项；无收费媒体生成、未改变质检评分或作者代勾。
+
+
+## Follow-up 370 — 2026-11-15 21:17:57
+Source: user_input/follow_ups/202611.md - section 370
+Summary: 归档 SeedAudio HTTP 实测与模式参数证据，登记可复用入口。
+
+Auto-updated:
+- .agents/references/project/seedaudio.md；paid_services.md 与 workflow_catalog.json；tools/seedaudio.py、seedaudio_request.py、seedaudio_http.py；模型/208 条音色快照；tools/tests/test_seedaudio.py；项目 README。
+
+验证: 7 项离线测试通过；纯文本全能配音与同名不同 ID 的朗读请求离线构造通过；模型配置/音色目录只读查询成功并先记审计；工作流测试 13 passed、1 skipped；296 源编号连续，SeedAudio 覆盖 issues/references 均为空。未新增付费生成；全能配音仍未实测。
+费用: 本次仅只读查询与源码/配置归档，无新增生成；费用接口未返回，本次费用未知。此前纯 Python 实测 12 积分已单独记录。
+
+No conflicts found in: 保留其他会话改动；新工具不依赖实验脚本；默认引擎与后续生成授权规则未改变。
+
+
+## Follow-up 371 — 2026-11-15 21:38:30
+Source: user_input/follow_ups/202611.md - section 371
+Summary: 扩展即梦网页模式 API：盘点、请求构造、真实测试、查询下载和可复用文档。
+
+Auto-updated:
+- 已完成七种主创作入口的真实测试与统一 Python/CLI：参数模板、审计、防重、媒体查询下载、Agent SSE；存档与工作流目录已登记。纯 Python 图片+配音→数字人串联成功；附加动作素材串联任务仍生成中，已交有限时本地查询脚本并在能力清单明确标为未完成。通用上传和高级子功能边界已写明。
+- 统一 Jimeng Python/CLI、七模式请求构造器、音频全能模式修正、参数与实测证据存档；动作补测已取得 status=50，后台查询完成退出。
+
+验证: 七种主菜单均经 Python 实测完成；图片与全能配音直接串联数字人、生成图片直接串联动作模仿均完成，产物下载并通过 FFmpeg 解码；19 项接口回归通过，工作流页面 13 passed/1 skipped；配置同步、技能、目录覆盖检查通过。通用本地媒体上传、全部模型与参数组合、Seedance 多模态高层参数及 Agent 客户端工具续接尚未实现。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 372 — 2026-11-15 22:56:13
+Source: user_input/follow_ups/202611.md - section 372
+Summary: 补充即梦 API 跨会话入口、发现来源和证据索引、支持边界与可复制的离线构造及运行步骤。
+
+Auto-updated:
+- 共用即梦存档补充 HAR/网页/配置/实际 Python 请求的来源链和证据索引、三种支持等级、登录与断点接续、八个 API mode 的离线示例及 Agent 独立流用法；AGENTS 和全局工作流接续段新增查找入口，未复制私有 memory 或凭据。
+
+验证: 文档八模式示例均离线构造并通过现有请求校验；本次新增 Markdown 链接和列出的实测证据存在；工作流页面测试 13 passed/1 skipped，目录 11 组/311 源连续；未联网、未提交收费任务。
+费用: 本次仅本地文档整理和验证，无外部服务费用。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 373 — 2026-11-15 23:04:40
+Source: user_input/follow_ups/202611.md - section 373
+Summary: 新增统一工具目录与安全试跑工作台，接入即梦和 SeedAudio 能力说明及测试入口
+
+Auto-updated:
+- projects/ai_video_management/libs/{common,domain,application,infrastructure} — 新增自动工具目录、白名单进程执行、JimengAPI 适配、离线任务持久化与授权/登录/防重提规则
+- projects/ai_video_management/apps/api — 注册工具目录、运行、即梦 prepare/submit/query API 与依赖注入和错误映射
+- projects/ai_video_management/apps/ui — 新增工具台导航、99 工具文档与搜索分类、帮助/音色测试、八模式参数表单、确认提交及原任务查询；e2e 使用显式配置
+- projects/ai_video_management/tests — 覆盖目录、真实快照、CLI、离线构造、授权登录、图片禁用、Origin 与异常边界
+- projects/ai_video_management/README.md — 记录工具台入口、接口、审计和测试方式
+- specs/development/ai_video_management/final_specs/spec.md — 写入 follow-up 373 工具台契约
+
+验证: sync_agent_config --check、check_agent_skills、workflow_catalog --check 均通过；未调用外部生成、未查询真实付费任务、0 积分
+费用: 无外部服务调用；0 积分
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 374 — 2026-11-16 22:59:52
+Source: user_input/follow_ups/202611.md - section 374
+Summary: 增加共用登录与会话检查入口，使用独立浏览器配置正常登录并自动保存、复用会话；接入 Jimeng/SeedAudio 默认鉴权和跨会话文档。
+
+Auto-updated:
+- 新增 jimeng_session 登录/检查/状态与当前用户 DPAPI 会话存储；JimengAPI、SeedAudio、工具台自动复用缓存，提交前鉴权不占用任务 ID；芯片恢复脚本改共用登录、不等示例文件，兼容 UTF-8；更新共用文档与工具目录。
+
+验证: 27 项接口/会话测试通过，工作台/工作流 18 passed 1 skipped；真实无效会话查询 ret=1015 正确拒绝；DPAPI 加密读写与跨调用加载已离线验证。首次专用 Chrome 正常登录和正向缓存鉴权仍待用户完成，已打开登录窗口，未冒称登录成功；验证记录 .audit/service_requests/jimeng_session/verification.json。
+费用: 仅浏览器登录页面和只读鉴权；未提交生成，未新增生成积分支出。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 375 — 2026-11-16 23:19:07
+Source: user_input/follow_ups/202611.md - section 375
+Summary: 修正工具台为通用工具模块，增加左侧全量工具树和通用生成入口。
+
+Auto-updated:
+- 通用工具左侧全量树、配音/音乐/图片 UI、共享会话验证、任务媒体预览、测试与规格/README
+
+验证: 后端 526 passed/1 skipped；前端 43 文件 236 passed（minWorkers=1/maxWorkers=2；默认并行下既有 map-regions 超时，单独 17 项通过）；工具台 Playwright 生产/开发 2 passed；真实 Chrome 验证 91 个通用工具、离线构造、登录禁用与无 pageerror；即梦/SeedAudio/session 27 项通过。未真实生成，0 积分；共享会话仍需首次人工登录。
+费用: 0 积分；仅本地构造与测试
+
+No conflicts found in: 保留其他会话改动；未修改无关地图问题
+
+
+## Follow-up 376 — 2026-11-21 09:30:26
+Source: user_input/follow_ups/202611.md - section 376
+Summary: 将脚本工具目录改为按创作能力组织的工作台，输入参数与结果分栏
+
+Auto-updated:
+- apps/ui/src/components/ToolsPage.tsx、ToolsNav.tsx、ToolsPage.css、Sidebar.tsx、JimengStudio.tsx、CodexImageStudio.tsx 与 lib/toolWorkbench.ts — 四类创作工作台、输入结果分栏、音色名称选择、切换保留本页状态、参数变化清除待提交预览
+- apps/ui/test/tools-page.test.tsx、tools-nav.test.tsx、codex-image-tool.test.tsx 与 e2e/tools.spec.ts — 创作工作台交互回归
+- projects/ai_video_management/README.md 与 specs/development/ai_video_management/final_specs/spec.md — 替代脚本目录 UI 契约并记录支持边界
+
+验证: 前端6项通过；Chrome Playwright生产和开发2项通过；构建通过（已有大包提示）；桌面和移动截图检查；配置同步、8项skill元数据和314源目录检查通过。生成均模拟，未真实出图出片。
+费用: 0；无外部生成调用
+
+No conflicts found in: 保留工作区其他会话改动；底层接口和审计沿用
+
+
+## Follow-up 377 — 2026-11-21 09:37:10
+Source: user_input/follow_ups/202611.md - section 377
+Summary: 核验现有浏览器会话与服务真实鉴权，修复工作台可用性问题
+
+Auto-updated:
+- tools/jimeng_session.py — 增加 login --browser-port，只连接用户授权本机浏览器，仅读即梦会话，鉴权通过后加密保存，不关闭浏览器
+- tools/tests/test_jimeng_session.py — 复用顺序、失败不保存、限定域和不关闭浏览器回归
+- .agents/references/project/jimeng_api.md — 接续命令与真实连接障碍
+
+验证: 9项会话测试通过；工作台HTTP200、真实后端prepare返回sent=false；Codex login status为ChatGPT登录；Chrome进程带9222但端口未监听，真实CDP连接ECONNREFUSED并已审计；CUA native pipe不可用。尚未取得即梦会话，真实鉴权和生成验收未完成，等待用户确认已有会话位置。配置同步、skills、目录检查通过。
+费用: 0；未提交生成
+
+No conflicts found in: 未启动Claude运行时，未读Chrome凭据数据库，未关闭既有浏览器
+
+
+## Follow-up 378 — 2026-11-21 09:44:43
+Source: user_input/follow_ups/202611.md - section 378
+Summary: 以输入文本到可播放配音的真实完整流程为验收目标，接通已有Chrome会话
+
+Auto-updated:
+- apps/ui/src/components/JimengStudio.tsx 与 test/tools-page.test.tsx — 配音单按钮提交、原任务自动查询下载、播放器、结果未知防重复提交及恢复状态
+- tools/jimeng_session.py 与 tools/tests/test_jimeng_session.py — 已授权日常Chrome连接文件发现及WebSocket连接，限本机目标
+- 项目README、final_specs/spec.md、jimeng_api.md — 配音交互与Chrome连接说明
+
+验证: 7项前端测试、10项会话测试通过；生产构建通过后再次打包最新恢复提示。用户回复已开启远程调试，但此机Chrome仍无监听端口或DevToolsActivePort；computer-use native pipe同样不可用。已请求页面状态，真实会话导入/配音生成/播放验收未完成，不宣称真实可用。配置、skills、目录检查通过。
+费用: 0；未提交任何真实生成
+
+No conflicts found in: 用户当前Chrome保持打开，未读取凭据数据库，未触发其他制作任务
+
+
+## Follow-up 379 — 2026-11-21 09:51:09
+Source: user_input/follow_ups/202611.md - section 379
+Summary: 统一创作接口自动确保会话、幂等生成和结果恢复，复用当前Chrome登录
+
+Auto-updated:
+- 统一 Creation CLI/Python/API 封装会话复用、幂等提交与超时原ID查询；配音工作台自动轮询、刷新恢复及友好错误；复用当前 Chrome 登录，授权重启后恢复标签；同步使用说明和工作流目录
+
+验证: 真实UI仅提交一次，ad5319b4-c649-4b6c-b46c-7b4374046e41完成，5.448秒MP3下载及浏览器播放成功；13工具测试、7前端测试、22后端与目录测试通过，1跳过；UI构建及配置/skills/目录检查通过；其他类型未新增真实生成验收
+费用: 配音回执12积分；无重复生成
+
+No conflicts found in: 保留其他会话改动，不恢复Claude执行器，不修改默认引擎
+
+
+## Follow-up 380 — 2026-11-21 10:08:37
+Source: user_input/follow_ups/202611.md - section 380
+Summary: 将四种创作入口移至左侧工作台子导航，保留URL及表单状态
+
+Auto-updated:
+- 四种创作类型移到左侧工作台子导航，移除顶部tabs；按mode高亮，保留表单挂载及输入；同步README与规格
+
+验证: 6项前端回归、生产构建通过；真实浏览器验证4个左侧入口、URL切换及唯一高亮，截图.audit/creation-left-nav.png；配置、skills、工作流目录检查通过
+
+No conflicts found in: 保留现有功能及其他会话改动，无收费生成
+
+
+## Follow-up 381 — 2026-11-21 10:10:45
+Source: user_input/follow_ups/202611.md - section 381
+Summary: 左侧审查单默认折叠，保留手动展开
+
+Auto-updated:
+- ReviewNav审查单根节点初始化为折叠，仍可点击展开和收起
+
+验证: 生产构建通过；构建完成后真实浏览器验证默认折叠及手动展开/收起通过；配置、skills、工作流目录检查通过
+
+No conflicts found in: 仅调整默认展开状态，保留其他会话改动
+
+
+## Follow-up 382 — 2026-11-21 10:12:30
+Source: user_input/follow_ups/202611.md - section 382
+Summary: 按创作类型持久展示历史任务及媒体预览下载，兼容已有产物
+
+Auto-updated:
+- 四类创作页持久历史、媒体预览下载、搜索分页与原任务查询；兼容旧即梦任务和旧图片；新图片保存提示词及状态；新增历史API并保持读取本地
+
+验证: 10项后端测试通过含四类历史与服务重建恢复；8项前端相关测试通过，最终变更子集6项复测通过；生产构建通过；真实UI刷新后历史存在、搜索及播放通过，证据voice_auditions/ui-verification.json
+
+No conflicts found in: 保留其他会话改动，历史读取不收费不重生成；批量音色试听归follow-up383
+
+
+## Follow-up 383 — 2026-11-21 10:15:10
+Source: user_input/follow_ups/202611.md - section 383
+Summary: 统一试音文本、全部音色试听库、持久化音色标识及试听预览
+
+Auto-updated:
+- 统一试音文本为当前143个SeedAudio可选音色各提交一次；音色试听库按名称/ID搜索、显示同名ID尾号、完成计数、失败原因和预览下载；同一时刻仅播放一份试听；清单及音频永久保留于工作台历史
+
+验证: 最终134完成、8服务端失败、1原任务结果未知；134文件FFmpeg解码全通过，14.352至40.632秒；143次审计生成请求且0重复，原文及音色ID全部匹配；真实UI刷新、音色搜索及播放通过，无页面JS错误；生产构建、相关10后端/8前端及配置/skills/目录检查通过；失败与未知未重提，未做人耳逐句验收
+费用: 成功回执1608积分；失败及未知任务最终扣费/退款未核对
+
+No conflicts found in: 仅用户明确授权的143个可选音色，同名不同ID保留；沿用即梦与共用审计入口，不修改默认引擎；未知任务硬朗大爷45045dde-0229-5e7b-a2f1-3dd3a6fc56cc只查原ID
+
+
+## Follow-up 384 — 2026-11-21 10:34:44
+Source: user_input/follow_ups/202611.md - section 384
+Summary: 试听库去除重复文字，按音色性别分组并紧凑显示
+
+Auto-updated:
+- 统一试听去除原文、日期和重复说明；男声女声左右分列，单页加载全部143个音色；分类dropdown与原有搜索保留；按目录gender标签分组，未分类单独展示
+
+验证: 10后端测试、2相关前端测试及生产构建通过；真实浏览器验证143行无重复原文、67男声/61女声/15未分类、女声筛选及实际播放通过；截图compact-library.png；配置/skills/工作流目录检查通过
+
+No conflicts found in: 复用已有音频，无新生成或积分消耗；没有性别标签的音色不猜测
+
+
+## Follow-up 385 — 2026-11-21 11:01:15
+Source: user_input/follow_ups/202611.md - section 385
+Summary: 失败试听补生成与模型优先配音接口，接入即梦ElevenLabs v4参数
+
+Auto-updated:
+- tools/creation.py
+- tools/creation_eleven.py
+- tools/seedaudio_request.py
+- projects/ai_video_management/apps/ui/src/components/JimengStudio.tsx
+- projects/ai_video_management/libs/infrastructure/readers/tool_artifact__reader.py
+- projects/ai_video_management/README.md
+
+验证: 24 root tests; 10 API tests; 7 UI tests; production build; live ElevenLabs v4 HTTP200, MP3 decode and Chrome playback 9.04s, zero page errors; model switching returns143 SeedAudio voices; retries 7/8 success, audition total141/143; config/skills/catalog checks pass
+费用: SeedAudio重试7份成功，回执合计84积分；另1份失败；ElevenLabs v4一次合成，账单金额未返回；验收复用同一作品无重复提交
+
+No conflicts found in: 保留其他会话改动；官方API复用仓库现有付费账户；未知任务不重提
+
+
+## Follow-up 386 — 2026-11-21 11:17:26
+Source: user_input/follow_ups/202611.md - section 386
+Summary: 模型联动样例试听与ElevenLabs参数对比样音
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/ToolsPage.tsx
+- projects/ai_video_management/apps/ui/src/components/CreationHistory.tsx
+- projects/ai_video_management/apps/ui/src/components/VoiceAuditions.tsx
+- projects/ai_video_management/libs/infrastructure/readers/tool_artifact__reader.py
+- tools/creation_eleven.py
+- tools/image_fetch.py
+- projects/ai_video_management/README.md
+
+验证: 25 root tests; 11 API tests; 8 UI tests; production build; Chrome model filter143/22 rows, parameter audio switch and playback, zero page errors; ElevenLabs108/110 audio decode passed,2 transport-unknown; SeedAudio retry still policy rejected; original unknown not resubmitted
+费用: ElevenLabs110次单次提交，108份音频可用，2份结果未知，未返回账单金额；SeedAudio1次失败重试，费用未知；历史查询和补下载已审计，无重复生成
+
+No conflicts found in: 保留其他会话改动；每次请求先审计；结果未知不重提；全部作品仍可切换查看
+
+
+## Follow-up 387 — 2026-11-21 11:49:26
+Source: user_input/follow_ups/202611.md - section 387
+Summary: 媒体生成后端独立仓库迁移，统一Web API MCP CLI及前端远程访问
+
+Auto-updated:
+- 生成后端、供应商适配器、Suno、本地模型环境与权重迁至C:/workspace/media_generation_service；独立Web API 8771、MCP、CLI、标准库HTTP SDK；旧管理API仅代理HTTP，旧制作入口为兼容客户端；音色历史和登录迁移、gitignore及文档/MCP配置同步，保留历史审计
+
+验证: 服务68项、Suno178项（1项跳过）、网关与来源校验50项、制作审计21项、UI10项通过；前端构建通过；MCP 6工具可列出并调用；浏览器141音频元素加载无页面错误；两模型历史141/143与108/110及HTTP206；VoxCPM通过新API实际生成6.7秒并下载，重启后状态保留；旧GPU环境已移除；MCP/skills/catalog检查通过
+费用: 未新增收费生成；仅本地VoxCPM验收，首次编码错误修复后成功
+
+No conflicts found in: 保留其他会话的剧集、教学视频与规范修改；仅迁移生成服务相关范围，旧请求日志原样保留
+
+
+## Follow-up 389 — 2026-11-21 13:19:48
+Source: user_input/follow_ups/202611.md - section 389
+Summary: 补齐独立媒体服务的启动、接口调用、代理接续和排障说明，增加README入口
+
+Auto-updated:
+- 扩充media_generation_service.md：启动停止、端口、认证、MCP步骤、Python与CLI示例、输入上传、幂等查询下载、排障与模型维护；根README和管理应用README增加链接；工作流目录登记HTTP客户端
+
+验证: CLI generate --help参数已核对；全局工作流测试13通过1跳过；MCP同步、8个skills、工作流287源检查通过；文档无密钥值或收费调用
+费用: 无外部收费请求
+
+No conflicts found in: 保留现有迁移文档和其他会话改动，仅补充服务接入说明及入口
+
+
+## Follow-up 388 — 2026-11-21 13:17:49
+Source: user_input/follow_ups/202611.md - section 388
+Summary: 发布后端独立仓库迁移与统一前端接入
+
+Auto-updated:
+- C:/workspace/media_publisher_service — 独立 repo 的平台适配、SQLite 发布账本、内容寻址文件上传、Web API/MCP/CLI/SDK、平台流程、gitignore、迁移清单及17项自动测试；导入8条历史记录，保留原来源SHA
+- tools/{youtube_upload,douyin_upload,tiktok_upload,youtube_analytics,yt_research,yt_revenue_model,yt_series_build}.py — 平台实现迁出，旧入口仅提示新服务；tools/publisher_client.py 提供流式HTTP交付
+- ai_videos/paihangbang/_tools/{upload,yt_replace}.py — 保留制作QC与交付适配，发布及删除改为服务任务，不写旧uploads.json
+- .agents/skills/youtube-channel/SKILL.md — 变为独立服务流程定位入口；.agents/mcp.json 与生成的两端配置接入media-publisher；workflow_catalog.json登记HTTP客户端
+- projects/ai_video_management/apps/api/routes/publisher__route.py、libs/application/commands/publisher__command.py、libs/infrastructure/clients/publisher__client.py — HTTP代理，不导入服务包或共享媒体路径
+- projects/ai_video_management/apps/ui/src/components/PublisherPage.tsx、PublisherPage.css、Sidebar.tsx、App.tsx — 统一前端发布中心、准备与执行分离、历史记录及频道报告；routes/__init__.py挂载代理
+- projects/ai_video_management/tests/test_publisher_gateway.py、test_api_write_origin_guard.py、apps/ui/test/publisher-page.test.tsx — 网关、跨站防护与前端测试
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 分布式发布边界与连接配置；.audit/publisher-migration-388 — 原源备份及页面冒烟截图
+
+验证: 服务17项、管理相关65项通过/1项Windows环境跳过、UI3项通过；构建通过（既有大chunk提示）；MCP8工具真实握手及tasks只读调用通过；浏览器真实UI显示8条历史、无页面错误；排行榜ep21制作QC dry-run通过；gitignore敏感运行文件检查通过；未真实上传、评论、删除或调用分析平台。发布服务8772，新增管理实例8767，未停止原8766实例。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 390 — 2026-11-21 14:50:05
+Source: user_input/follow_ups/202611.md - section 390
+Summary: 统一一页模板、逐剧安装、基于证据和版本的完成状态，并接入仓库视频提交入口硬拦截。
+
+Auto-updated:
+- 建立九项一页高层模板，统一JSON源与Markdown视图；安装12部剧、5教学系列、14期共31份清单，全部未代勾。新增bind/complete/gate/coverage，完成绑定负责人、时间、证据SHA及材料快照。接入RequestLog、媒体客户端及原始provider请求、shot_take、教学render、工作台代理；已重启管理服务加载拦截。模板与工具加入工作流目录，README提供清单入口。
+
+验证: 33个工具/审计测试通过；67个管理网关/工作流/写入来源测试通过、1跳过；前端构建通过（既有大包提示）。31份覆盖缺失0。实际8766及5174缺归属视频请求返回409 production_checklist_required，无供应商生成。配置同步、技能8项、工作流291源检查通过。外部独立服务直连及任意FFmpeg不受本仓库代码控制，已写禁止绕过规则。
+费用: 未生成媒体，无积分消耗。
+
+No conflicts found in: 保留所有会话原有改动；归档剧仅添加未完成清单，不恢复旧流程。
+
+
+## Follow-up 391 — 2026-11-21 15:05:25
+Source: user_input/follow_ups/202611.md - section 391
+Summary: 建立共用预览交付标准，修正整集时间轴所用场剪辑版本
+
+Auto-updated:
+- .agents/references/project/preview_standard.md、AGENTS.md、workflow_catalog.json — 新增唯一共用标准与入口登记
+- projects/ai_video_management/apps/ui/src/lib/episodePreview.ts、components/EpisodePreviewPage.tsx — 整集定位读取实际使用的场剪辑版本
+- projects/ai_video_management/apps/ui/test/episode-preview.test.tsx、projects/ai_video_management/README.md — 回归覆盖与说明
+- .agents/references/project/preview_standard.md、AGENTS.md、workflow_catalog.json — 新增唯一共用标准与入口登记
+- projects/ai_video_management/apps/ui/src/lib/episodePreview.ts、components/EpisodePreviewPage.tsx — 整集定位读取实际使用的场剪辑版本
+- projects/ai_video_management/apps/ui/test/episode-preview.test.tsx、projects/ai_video_management/README.md — 回归覆盖与说明
+
+验证: 预览8项测试通过，tsc通过；全局Python缺fastapi，改用项目.venv后global_workflow 13通过1跳过；配置、skills、目录检查通过；API的8场版本已核对；浏览器host不可用，实际页面播放与点击未验证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 392 — 2026-11-21 15:53:12
+Source: user_input/follow_ups/202611.md - section 392
+Summary: 整集预览按剪辑事件排序与定位，重复shot独立跳转
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/lib/episodePreview.ts — 按整集事件生成带入出时间的进度条，保留重排和重复shot
+- projects/ai_video_management/apps/ui/src/components/EpisodePreviewPage.tsx — 点击事件的实际时间跳转，按区间高亮
+- projects/ai_video_management/apps/ui/test/episode-preview.test.tsx、projects/ai_video_management/README.md — 新增重排/重复/叠化用例与说明
+
+验证: 9项预览测试通过，tsc通过；浏览器工具无法识别URL而拦截电脑操作，页面实测未完成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 393 — 2026-11-22 13:46:28
+Source: user_input/follow_ups/202611.md - section 393
+Summary: 除Seedance视频外制作生成默认授权，并允许核实无产物后换新ID恢复
+
+Auto-updated:
+- AGENTS.md — 仅Seedance视频保留人点，其他制作生成默认授权
+- CONVENTIONS.md — 新增长期制作授权、核实无产物后的新ID重试与audio_preview重试字段保留规则
+- .agents/references/project/media_generation_service.md — 同步unknown恢复、默认授权和新ID重试边界
+
+验证: workflow_catalog 292源编号连续；sync_agent_config与check_agent_skills通过；tools/tests/test_audio_preview.py 3项通过；t01中文l27新请求266691ff实际生成成功
+
+No conflicts found in: 保留外部服务审计、商业条款、质量验收、发布规则及其他会话改动
+
+
+## Follow-up 394 — 2026-11-22 16:24:33
+Source: user_input/follow_ups/202611.md - section 394
+Summary: 所有声音生成统一走media_generation_service
+
+Auto-updated:
+- AGENTS.md 与 CONVENTIONS.md — 所有配音、声样、克隆、环境音、音效、配乐、歌曲和音频预览统一经media_generation_service，禁止直连本地模型或供应商
+- .agents/references/project/media_generation_service.md 与 ai_video_workflow.md — 统一服务入口及后端分工
+- .agents/skills/ai-videos-pipeline/modules/sound.md 与 suno-music/SKILL.md — Suno调整为服务内音乐后端，不再作为独立默认入口
+- edu_videos/README.md 与 .agents/references/project/paid_services.md — VoxCPM2明确为服务管理的可选后端，制作仓库仅保留HTTP客户端
+- .agents\references\project\workflow_catalog.json 与 C;C:\Program Files\Git\workspace\media_generation_service\README.md — 工作流标题及服务说明同步
+
+验证: check_agent_skills通过（9个skills）；sync_agent_config、workflow_catalog检查通过；test_global_workflow 13 passed、1 skipped。规则明确Suno负责音乐、VoxCPM2可预览、Seedance负责视频原声，并非所有音频固定同一模型
+费用: 仅文档与检查 · 0积分
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 396 — 2026-11-22 16:46:01
+Source: user_input/follow_ups/202611.md - section 396
+Summary: 禁止本地GPU和本地模型生成任何声音；当前活动GPU声音任务为0，共用规则与服务表已同步
+
+Auto-updated:
+- AGENTS.md — 所有声音包括预览仅经媒体服务非本地后端，禁止本地GPU/模型
+- CONVENTIONS.md — 音频预览与全量声音规则去除本地VoxCPM2许可
+- .agents/references/project/media_generation_service.md — 服务后端选择增加非本地硬约束
+- .agents/references/project/paid_services.md — 本地TTS、音效与音乐模型统一标为不用
+- .agents/skills/ai-videos-pipeline/modules/sound.md — 禁止本地生成工具与本地替代引擎
+- .agents/skills/suno-music/SKILL.md — 同步任何声音不得用本地GPU/模型
+
+验证: 项目venv运行test_global_workflow.py：13 passed、1 skipped；sync_agent_config/check_agent_skills/workflow_catalog通过；系统Python缺fastapi的首次收集失败已用正确venv复验
+
+No conflicts found in: 只修改共用规则与商业服务表，未改其他会话产物，未生成声音或视频
+
+
+## Follow-up 395 — 2026-11-22 16:39:14
+Source: user_input/follow_ups/202611.md - section 395
+Summary: 声音生成禁止本地GPU和本地模型
+
+Auto-updated:
+- AGENTS.md、CONVENTIONS.md、.agents/skills/ai-videos-pipeline/modules/sound.md、.agents/skills/suno-music/SKILL.md — 所有声音及预览统一服务且禁止本地GPU/模型
+- .agents/references/project/media_generation_service.md、ai_video_workflow.md、paid_services.md、edu_videos/README.md — 本地语音模型不再用于新任务，历史音频可复用
+- C:/workspace/media_generation_service/libs/common/settings.py、libs/application/queries/model__query.py、libs/infrastructure/writers/provider__writer.py、generation__writer.py — 本地语音模型下架并拦截
+- C:/workspace/media_generation_service/tests/test_service.py 与 README.md — 禁用规则测试和说明
+- .agents/references/project/workflow_catalog.json — 按工具要求整理目录编号
+
+验证: GPU声音进程已停止，未发现遗留音频生成进程。媒体服务完整测试91项通过；API重启后目录无VoxCPM2/MOSS语音模型，实际provider请求返回禁用。check_agent_skills、sync_agent_config、workflow_catalog通过；test_global_workflow 13 passed、1 skipped
+费用: 本地检查 · 0积分、未生成新音频
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 397 — 2026-11-22 16:50:13
+Source: user_input/follow_ups/202611.md - section 397
+Summary: 清理剩余本地声音与替代后端旧路线
+
+Auto-updated:
+- tools/media_audio.py — 强制远程 voice_id，音色进入请求指纹并传入统一任务
+- tools/audio_preview.py — 预览改用远程音色，删除本地声样转写/克隆编排
+- tools/edu_video.py — 教学配音改用 voice_id 与统一客户端
+- tools/jimeng_request.py — 即梦兼容层删除音乐、朗读和全能配音模式
+- tools/media_client.py — 删除 voice_design 输出兼容映射
+- tools/production_checklist.py — 删除本地声音型号分类残留
+- tools/tests/test_audio_preview.py — 覆盖远程音色与旧清单拒绝
+- tools/tests/test_media_audio.py — 覆盖音色指纹及模拟远程任务全链路
+- tools/tests/test_agent_compat.py — MCP 只要求 media-generation，拒绝旧 Suno MCP
+- edu_videos/_shared/voice.json — 频道音色迁移为远程 voice_id
+- edu_videos/tansuo/_shared/cast/lin/voice.json — 林的中英文远程音色
+- edu_videos/tansuo/_shared/cast/kai/voice.json — 凯的中英文远程音色
+- edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py — 预览清单生成远程音色
+- edu_videos/tansuo/t11_inside_an_artery/storyboard/build_preview.py — 双语预览生成远程音色
+- edu_videos/redian_xiangying/t03_apec_trilateral/scenes/audio_manifest.py — 旁白预览使用 voice_id
+- edu_videos/tansuo/t01_inside_a_chip/audio/preview_manifest.json — 当前中文清单迁移
+- edu_videos/tansuo/t01_inside_a_chip/audio/preview_manifest.en.json — 当前英文清单迁移
+- edu_videos/tansuo/t11_inside_an_artery/audio/preview_manifest.json — 当前中文清单迁移
+- edu_videos/tansuo/t11_inside_an_artery/audio/preview_manifest.en.json — 当前英文清单迁移
+- edu_videos/redian_xiangying/t03_apec_trilateral/scenes/audio_preview.zh.json — 当前中文清单迁移
+- edu_videos/redian_xiangying/t03_apec_trilateral/scenes/audio_preview.en.json — 当前英文清单迁移
+- .agents/skills/ai-videos-pipeline/modules/prompts-generate.md — 出片前预览改远程声音
+- .agents/skills/ai-videos-pipeline/SKILL.md — 新音频统一 media-audio
+- .agents/skills/ai-videos-char-assets/SKILL.md — 人物声样统一服务且禁用本地模型
+- .agents/skills/ai-videos-pipeline/resources/assets.md — 独立声音资产统一服务
+- .agents/references/project/ai_video_workflow_map.json — 工作流全景移除 Suno 专用路线
+- .agents/references/project/workflow_catalog.json — 清除失效源并登记 media-audio 与统一客户端
+- .agents/references/project/seedaudio.md — 删除供应商专用旧知识入口
+- edu_videos/README.md — 教学配音和远程音色约定同步
+- edu_videos/tansuo/README.md — 探索系列移除本地克隆安排
+- edu_videos/ai_terms/t04_gradient_descent/README.md — 既有配音标为历史复用
+- ai_videos/paihangbang/README.md — 新配乐使用统一服务当前非本地能力
+- ai_videos/paihangbang/episodes/ep05_deadliest_viruses/_build/music_watch.py — 删除独立 Suno 守候脚本
+
+验证: 63 项工具 Python 测试通过；工作流 13 passed/1 skipped；UI 7 项通过；前端 npm run build 通过；配置、技能、252 源目录与 git diff --check 通过；未触发收费生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 399 — 2026-11-22 18:15:17
+Source: user_input/follow_ups/202611.md - section 399
+Summary: 正片声音参考只用主角自己视频声轨
+
+Auto-updated:
+- .agents/skills/ai-videos-pipeline/modules/prompts-rules.md 与 CONVENTIONS.md — 正片声样只取主角自己建立视频或提取声轨，preview音色不得作为reference
+- edu_videos/tansuo/t11_inside_an_artery/storyboard/build_preview.py、native_audio_manifest.json 与 production_status.json — 绑定林、凯turntable视频来源及preview隔离
+
+验证: 故事板与27镜双语Prompt重建、源映射检查通过；check_agent_skills、sync_agent_config、workflow_catalog通过；test_global_workflow 13 passed、1 skipped。出片清单仍有7项未完成，未提交正片
+费用: 仅配置与检查 · 0积分
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 398 — 2026-11-22 18:01:39
+Source: user_input/follow_ups/202611.md - section 398
+Summary: 系统修复流程legacy、音频复用与检查边界
+
+Auto-updated:
+- tools/workflow_catalog.py；tools/tests/test_workflow_catalog.py — 缺失/重复源检查与测试
+- .agents/references/project/workflow_catalog.json — 删除 12 个失效源并整理为 240 源
+- tools/media_audio.py；tools/audio_preview.py — 生成身份含模型/音色、请求记录、本地 ASR 选条与 force-qa 语义
+- tools/tests/test_media_audio.py；tools/tests/test_audio_preview.py — 换模型、换音色、强制回听、最优候选和模型时长测试
+- tools/image_engine.py；tools/gen_char_images.py；tools/gen_outfit_views.py；tools/gen_bg_images.py；tools/gen_bg_assets.py — 图片不换引擎及旧回退代码清理
+- tools/tests/test_scene_image_policy.py — 删除旧 ElevenLabs 回退测试
+- .agents/skills/ai-videos-pipeline/resources/assets.md；.agents/skills/codex-imagegen/SKILL.md；.agents/references/project/paid_services.md — 当前图片规则唯一化
+- CONVENTIONS.md；.agents/skills/ai-videos-char-assets/SKILL.md；.agents/skills/ai-videos-pipeline/modules/prompts-generate.md — 声样按说话者上传、模型时长与出片规则同步
+- AGENTS.md；.agents/references/project/media_generation_service.md；.agents/skills/media-audio/SKILL.md；.agents/skills/ai-videos-pipeline/modules/sound.md — 生成必经服务，检查可用任意 GPU/CPU/本地模型
+- .agents/skills/ai-videos-pipeline/SKILL.md — 审查循环拆分、模块状态与历史标识说明
+- .agents/references/project/ai_video_workflow.md — 当前源整理及人工关卡矩阵
+- .agents/references/project/ai_video_workflow_map.json — 剪辑/声音状态更新为基础版
+- README.md；projects/ai_video_management/README.md — 重复命令、失效链接和旧模块称呼清理
+- projects/ai_video_management/apps/ui/src/components/ToolsPage.tsx；components/CreationStudio.tsx — 服务默认模型/音色与通用组件
+- projects/ai_video_management/apps/ui/src/components/JimengStudio.tsx — 原供应商命名组件已迁移
+- projects/ai_video_management/apps/ui/src/lib/toolWorkbench.ts；lib/workflowData.ts；src/api.ts — 通用类型、默认字段与模块状态
+- projects/ai_video_management/apps/ui/test/tools-page.test.tsx；test/workflow-map.test.tsx — 服务目录 mock 与状态测试
+- media_generation_service/README.md — 服务端当前边界与历史音频说明
+- media_generation_service/libs/application/queries/model__query.py；tools/seedaudio_request.py — 删除本地声音模型目录
+- media_generation_service/libs/infrastructure/writers/generation__writer.py；provider__writer.py；clients/jimeng_tool__client.py — 删除本地声音生成与 provider 路由，保留历史读取和 TripoSR
+- media_generation_service/libs/common/settings.py；libs/infrastructure/readers/tool_catalog__reader.py — 删除本地声音注册和展示
+- media_generation_service/tests/test_service.py；tests/test_workbench.py — 删除旧本地生成测试
+- media_generation_service/tools/local_voice.py、local_voice_clone.py、local_sfx.py、local_music.py、edu_voxcpm.py；tools/tests/test_local_music.py — 删除 legacy 执行器与测试
+
+验证: 74 项工具 Python 测试通过；工作流 13 passed/1 skipped；媒体服务 90 passed；前端 245/246 通过，唯一失败为未触碰的 ReviewNav ep02 展开用例；npm run build、配置/技能/240 源目录和 git diff --check 通过；未触发真实生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 400 — 2026-11-22 18:49:41
+Source: user_input/follow_ups/202611.md - section 400
+Summary: 即梦默认与ElevenLabs审查后回退
+
+Auto-updated:
+- AGENTS.md；CONVENTIONS.md；.agents/references/project/media_generation_service.md；.agents/skills/media-audio/SKILL.md；.agents/skills/ai-videos-pipeline/modules/sound.md；.agents/references/project/ai_video_workflow.md — 即梦默认与仅审查打回后 ElevenLabs 回退
+- projects/ai_video_management/README.md；.agents/references/project/paid_services.md — 工作台与音乐商用边界
+- tools/media_audio.py；tools/audio_preview.py — 审查回退模型、独立 review_voice_id、请求与复用身份
+- tools/tests/test_media_audio.py — 即梦默认及 ElevenLabs 审查回退模拟全链路
+- edu_videos/_shared/voice.json；edu_videos/tansuo/_shared/cast/lin/voice.json；edu_videos/tansuo/_shared/cast/kai/voice.json — 配置 ElevenLabs 回退音色
+- edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py；edu_videos/tansuo/t11_inside_an_artery/storyboard/build_preview.py；edu_videos/redian_xiangying/t03_apec_trilateral/scenes/audio_manifest.py — 清单生成携带回退音色
+- edu_videos/tansuo/t01_inside_a_chip/audio/preview_manifest.json；preview_manifest.en.json；edu_videos/tansuo/t11_inside_an_artery/audio/preview_manifest.json；preview_manifest.en.json；edu_videos/redian_xiangying/t03_apec_trilateral/scenes/audio_preview.zh.json；audio_preview.en.json — 当前清单回退音色
+- projects/ai_video_management/apps/ui/src/components/CreationStudio.tsx — 仅审查打回后允许 ElevenLabs
+- projects/ai_video_management/apps/ui/test/tools-page.test.tsx — 默认即梦、回退开关及音色请求测试
+- media_generation_service/libs/application/queries/model__query.py — seed_audio/jimeng_music 默认与 ElevenLabs 回退目录
+- media_generation_service/libs/infrastructure/writers/generation__writer.py — Eleven Music 任务执行路由
+- media_generation_service/tools/eleven_music.py — 音乐适配器、参数校验、审计及 film/TV 授权闸门
+- media_generation_service/tools/tests/test_eleven_music.py；tests/test_service.py — 授权与默认/回退目录测试
+- media_generation_service/README.md；.env.example — 回退规则与 ELEVEN_MUSIC_FILM_TV_AUTHORIZED 配置
+
+验证: 15 项音频测试、93 项媒体服务测试、6 项工作台测试、工作流 13 passed/1 skipped 通过；前端构建及配置/技能/240 源/diff 检查通过；全部外部生成使用 mock，未触发收费调用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 401 — 2026-11-22 19:16:56
+Source: user_input/follow_ups/202611.md - section 401
+Summary: 审查循环默认max_loops=2，保留问题处理与收轮要求
+
+Auto-updated:
+- .agents/references/project/review_roster.json — 默认max_loops由3改为2并记录v8
+- .agents/skills/ai-videos-pipeline/SKILL.md — 审查轮次默认最多2轮
+- .agents/skills/ai-videos-pipeline/modules/prompts-generate.md — 最后一轮accept-fixes说明同步
+- tools/review_run.py — fallback与说明默认最多2轮
+- tools/tests/test_review_run.py — 第2轮阻断与accept-fixes测试同步
+
+验证: test_loop与accept_fixes定向2项通过；完整审查测试其余55项此前通过，项目global_workflow 13 passed/1 skipped；check_agent_skills与workflow_catalog通过
+
+No conflicts found in: 只改审查轮次和测试，不改既有历史审查单；本集r2按新规则收轮
+
+
+## Follow-up 402 — 2026-11-22 20:13:07
+Source: user_input/follow_ups/202611.md - section 402
+Summary: 完整验证默认一次，后续由用户选择局部或完整验证
+
+Auto-updated:
+- .agents/references/project/ai_video_workflow.md — 新增同一制作轮次完整验证默认一次、后续由用户选择局部ready或完整重跑；CONVENTIONS.md — 加入口与唯一正文链接。局部只重验影响和依赖项，保留版本机检及既有授权。
+
+验证: workflow_catalog 240源编号连续；sync_agent_config与9个skills检查通过；项目根.venv运行test_global_workflow.py为13 passed、1 skipped（Windows symlink）。
+费用: 无外部生成或费用。
+
+No conflicts found in: 未改动进行中的剧集条目或其他会话文件。
+
+
+## Follow-up 403 — 2026-11-22 20:46:17
+Source: user_input/follow_ups/202611.md - section 403
+Summary: 接入 Agent 文字创作与检查工具、共享文档和工作流目录
+
+Auto-updated:
+- tools/media_agent.py — 新增带归属审计的Agent文本HTTP工具类与CLI
+- tools/tests/test_media_agent.py — 五类任务契约、先审计、失败不重提测试
+- AGENTS.md及媒体服务/即梦/收费服务说明 — 注册可发现入口和参数授权边界
+- .agents/references/project/workflow_catalog.json及项目README — 登记制作工具与接入说明
+
+验证: 工具相关测试16通过；全局工作流测试13通过1跳过；配置/skills/目录检查通过；只读HTTP目录实查通过并有本地审计；无生成提交
+费用: 未提交真实文本或媒体生成；仅查询本机模型与技能目录
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 404 — 2026-11-22 21:44:59
+Source: user_input/follow_ups/202611.md - section 404
+Summary: 中文Agent辅助工具纳入创作与validation共用流程
+
+Auto-updated:
+- .agents/references/project/media_generation_service.md — 中文Agent创作与validation辅助唯一规则：任务路由、zh-CN、逐项核证与选用、审查及调用边界
+- .agents/references/project/ai_video_workflow.md、.agents/skills/ai-videos-pipeline/SKILL.md、edu_videos/README.md — 共用工作流、短剧与教学入口引用同一规则；未扩展至软件验证流程
+
+验证: 三处文件引用与标题存在；workflow_catalog --fix变更0且--check为11组242源编号连续；sync配置一致；9 shared skills通过；项目venv test_global_workflow 13 passed/1 skipped；无API提交、无媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 405 — 2026-11-22 21:52:52
+Source: user_input/follow_ups/202611.md - section 405
+Summary: 同步Agent模型选择与质量优先默认值
+
+Auto-updated:
+- AGENTS.md及媒体服务说明、项目README — 默认Qwen3.8Max，parameters.language_model支持服务目录六模型
+
+验证: 服务全量128测试通过；工作台11测试通过；同步配置/skills/目录检查通过；在线目录确认新默认已生效；未做新模型真实生成或收费验收
+费用: 只读配置查询，无新文本或媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 406 — 2026-11-22 22:00:51
+Source: user_input/follow_ups/202611.md - section 406
+Summary: 开放双语Agent辅助并复测更新后的默认模型
+
+Auto-updated:
+- .agents/references/project/media_generation_service.md、ai_video_workflow.md、.agents/skills/ai-videos-pipeline/SKILL.md、edu_videos/README.md — 中英文均可用于生成准备和validation辅助；language按输出选择、模型读当前服务目录，保留独立审查与核证边界
+- edu_videos/tansuo/t01_inside_a_chip/reviews/agent_model_retest/ — 当前模型目录、与前轮完全相同的7镜双语输入、事先封存对照及原任务回执/assessment.json；request_log.md记录提交与查询
+
+验证: 目录当前默认qwen_3_8_max，实际请求回执一致，resolved_model仍未核实；300秒wait_deadline截断部分正文，unknown/structured=false，不能比较质量，未重提。三处引用有效；catalog fix0/check11组242源；sync一致、9skills；global_workflow13passed/1skipped
+费用: f9ed7ffb-a9ac-4855-a49c-54eb3727141c · unknown，部分正文/300秒截止；账户观测delta0，不保证免费
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 407 — 2026-11-22 22:02:15
+Source: user_input/follow_ups/202611.md - section 407
+Summary: 新增Agent文字测试工作台与带归属审计的代理接口
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/AgentTextStudio.tsx及CSS — 五任务模型参数表单、授权提交、稳定ID恢复与结果展示
+- projects/ai_video_management/apps/api/routes/agent_text__route.py及应用命令 — 带归属校验和先审计的HTTP代理
+- ToolsPage/toolWorkbench、共用说明与workflow_catalog — UI入口和新源码登记
+- 组件、代理、Origin与浏览器测试 — mock提交和真实只读目录验收
+
+验证: 相关UI组件11通过；后端/Origin/目录78通过1跳过；浏览器2通过；生产构建通过；在线页实查6模型与Qwen默认；全量前端249通过1失败，失败在未修改的review-run导航测试，单独复现；截图见.audit/ui/agent-text-live-ui.png
+费用: 未提交真实生成；浏览器提交均mock，仅实际读取本机模型目录
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 408 — 2026-11-22 22:22:52
+Source: user_input/follow_ups/202611.md - section 408
+Summary: Agent文本辅助效率小样与使用策略
+
+Auto-updated:
+- edu_videos/tansuo/t01_inside_a_chip/reviews/agent_efficiency_408/、request_log.md — 3次新提交的封存测试、请求/回执/局部核证和summary.json；2处植入矛盾+正确对照、两镜候选，未导入正式分镜
+- C:/workspace/media_generation_service/tools/jimeng_http.py、tests/test_agent_stream.py、README.md — 保留15秒连接建立限制，SSE读超时改用剩余监听预算；本地真实HTTP延迟流回归；空闲核实后定向重启8771
+- .agents/references/project/media_generation_service.md — 效率建议：先本地机检、小范围单目标、单候选/少量有证据问题、复用当前结果、保留默认模型与独立审查；附实测范围与限制
+
+验证: 服务端129passed；Qwen prompt_check两处矛盾2/2且正确对照0误报，结构化完成约38.96秒；Pro两镜候选结构化完成约33.75秒，ID/4+6秒/无对白等机检符合，场景额外描述与输出偏长须收敛；首个Pro检查read_timeout未知不重提。sync一致、9skills、catalog11组251源且fix0、global_workflow13passed/1skipped
+费用: 13203f98-c5c0-4e78-9846-7bf10929e16b unknown；b8ce35b0-be31-4aa9-91f1-3a5ac1cfe636和62424b1f-1a6b-49be-9dba-bbc4b51a4a02 completed；三次账户观测delta0，非永久免费保证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 409 — 2026-11-22 22:34:56
+Source: user_input/follow_ups/202611.md - section 409
+Summary: 外部文本辅助工具通用使用原则入流程
+
+Auto-updated:
+- CONVENTIONS.md — 外部文本工具使用原则唯一正文：按总工作收益决定调用，确定性/语义分工、明确目标、最小完整单元、输出约束、问题与修法分别核证、版本复用、同条件评估、失败分层与并行隔离
+- .agents/references/project/media_generation_service.md — 移除固定镜数/条数与模型耗时的经验性正文，改引共用原则；具体实测保留历史记录链接
+- .agents/references/project/ai_video_workflow.md、.agents/skills/ai-videos-pipeline/SKILL.md、edu_videos/README.md — 工作流、短剧与教学入口统一引用CONVENTIONS正文，保留媒体服务任务映射与既有审查
+
+验证: 四处相对链接与标题均核对有效；workflow_catalog --fix变更0且--check为11组251源编号连续；sync配置一致；9shared skills通过；项目venv test_global_workflow 13passed/1skipped；本轮无API调用或媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 411 — 2026-11-22 23:07:14
+Source: user_input/follow_ups/202611.md - section 411
+Summary: 即梦原生Agent适配Claude Code及工具闭环验证
+
+Auto-updated:
+- C:/workspace/media_generation_service/apps/harness/main.py、libs/domain/entities/harness_message__entity.py、libs/application/commands/harness__command.py、libs/application/mappers/harness*、libs/infrastructure/writers/harness__writer.py — 独立本机Messages JSON动作桥接，文本/Read/Edit往返、schema与tool_choice校验、缓冲SSE、估算用量、结果复用及unknown冻结；不经五类业务任务
+- C:/workspace/media_generation_service/tools/harness_smoke.py、tests/test_harness_bridge.py、tests/test_agent_stream.py、tools/jimeng_http.py、pyproject.toml — 隔离Claude Code smoke、已关闭socket缓冲读取修复、有界只读补收及回归；显式jsonschema依赖
+- C:/workspace/media_generation_service/README.md、.agents/references/project/media_generation_service.md — 使用命令、独立8772入口、实际验收与限制；Claude仅本次用户明确指定harness，不恢复制作/QC配置
+- C:/workspace/media_generation_service/.audit/service_requests/harness_bridge/acceptance.json及smoke/ — 原生client_function探针未成功、早期格式差异与socket失败保留；原会话只读补回；最终live Read/Edit/final字节及nonce验收通过
+
+验证: Claude Code2.1.325真实mock闭环通过；最终即梦请求Doubao Pro三轮Read→Edit→最终回答全部通过，精确字节/回传ID/随机值匹配；服务138passed，制作workflow13passed/1skipped；sync一致、9skills、catalog11组251源且fix0。原生任意function调用仍未验证；角色为提示模拟、SSE缓冲、token估算、10000UTF16，未验收完整长程Claude Code替代
+费用: 最终验收4441f3bb-39b3-5aea-8e83-a1051dd2ac84、7e84f536-8f8d-5635-a04d-6339beeec353、8e8cc46a-ea20-5148-b68b-e13551a0e5b0观测delta均0，约8–10秒/轮；非精确token账单或永久免费保证；早期完整/失败/只读补收另留原始回执
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 412 — 2026-11-22 23:36:36
+Source: user_input/follow_ups/202611.md - section 412
+Summary: review_run支持同镜多片段审查材料
+
+Auto-updated:
+- tools/review_run.py — 同镜多片段分别生成审查规格；接口帧精确寻址并在末帧后空输出时向前重试
+- tools/tests/test_review_run.py — 覆盖同镜多片段、精确寻址与末帧重试
+
+验证: python -m pytest tools/tests/test_review_run.py -q：37 passed；v2场剪辑与整集复核单均成功绑定实际精剪
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 413 — 2026-11-23 21:17:06
+Source: user_input/follow_ups/202611.md - section 413
+Summary: 补齐独立 Claude Code 即梦启动器并验证本地网关；不改变普通 Claude 登录。
+
+Auto-updated:
+- 媒体服务新增 tools/harness_cli.py、claude-jimeng.cmd、tests/test_harness_cli.py 并更新 README。独立网关、临时认证、当前默认 Qwen3.8Max、预算10次、保留工具权限与机器管理策略；不改变普通Claude订阅配置。
+
+验证: 完整测试139 passed；交互参数修复后启动器测试1 passed。新启动器真实调用退出0，返回JIMENG_HARNESS_OK；请求16ed56b0-420c-5285-969c-561074255646，CLI审计64e1ff0d-1bec-4317-9626-f0e0d343050e。交互启动已到工作区信任确认，保留给用户选择，不代替用户信任。配置/skills/catalog检查通过。
+费用: 真实即梦文字调用1次；CLI token和美元为估算，不代表账单。
+
+No conflicts found in: 保留其他会话改动；未恢复制作/QC的Claude入口。
+
+
+## Follow-up 414 — 2026-11-23 21:36:31
+Source: user_input/follow_ups/202611.md - section 414
+Summary: 删除五类即梦Agent文字任务、原生Agent及harness入口，移除管理UI与流程引用，保留历史审计和媒体生成。
+
+Auto-updated:
+- 移除五类即梦Agent文字API/模型/目录与账户辅助接口、CLI/MCP/SDK、原生Agent提交/SSE、Claude Code harness及启动器；删除管理后台Agent文字路由和工作台页，重建前端。更新AGENTS/CONVENTIONS、制作skill、教学入口、媒体服务说明、ai_video_management README及工作流目录（242源）。当前Kimi/Codex处理文字创作与检查，现有独立审查不变。历史任务与审计保留；被移除文件已归档至两仓库.audit/retired_agent_414。
+
+验证: 媒体服务91 passed；管理后台工作流及写来源保护63 passed、1 skipped；前端相关8 passed、build成功。四项共用检查执行。无活动生成任务后仅重启两实例；实测旧Agent辅助路由与管理代理路由404、文字模型缺席，其余12媒体模型可用状态与变更前完全一致。未提交任何外部生成请求。
+费用: 本次只做本地修改、测试与本机HTTP查询，无即梦生成调用。
+
+No conflicts found in: 保留其他会话工作区改动、历史审计及图片/视频/声音功能；未改全局Claude配置。
+
+
+## Follow-up 410 — 2026-11-22 22:47:41
+Source: user_input/follow_ups/202611.md - section 410
+Summary: 修复 t03 参考视频缺失与画面清晰度
+
+Auto-updated:
+- edu_videos/redian_xiangying/t03_apec_trilateral/scenes/media.py — 真实视频改1080p、逐句节选、完整画面与俄欧信息卡
+- edu_videos/redian_xiangying/t03_apec_trilateral/media_ledger.json — 更新1080p源、哈希和使用区间
+- edu_videos/redian_xiangying/t03_apec_trilateral/scenes/visual_plan.json — 每版35单元、14个真实视频单元
+- edu_videos/redian_xiangying/t03_apec_trilateral/final — 双语最终候选成片
+- edu_videos/redian_xiangying/t03_apec_trilateral/reviews/cut_r5 — 独立审查、定点复核与最终交付复核
+- edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_media_qa.json — 当前成片哈希、完整解码与动态验收
+- edu_videos/redian_xiangying/t03_apec_trilateral/reviews/preview_browser_qa.json — 当前preview播放与跳转验收
+- edu_videos/redian_xiangying/t03_apec_trilateral/production_status.json — 当前v3状态
+- edu_videos/redian_xiangying/README.md — t03当前版本记录
+
+验证: 中文295.533秒、英文304.933秒，SHA分别bcb0fbd9ba5e495ad81536cfe8818b3b0440288bd77b4f510d268d13f4dc2041、0a322540bffebdadf355a1998e7bb384af6fc4e7e098755016e8f72441d36c8b；双语完整解码，14个真实视频单元动态通过；程序必改0，独立交付复核必改0，preview实际播放/拖动/分段/卡片跳转通过；英文无远程ASR。相关测试66 passed。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 415 — 2026-11-25 08:01:02
+Source: user_input/follow_ups/202611.md - section 415
+Summary: 交付 t32 整集 Web 预览并实测媒体与时间轴。
+
+Auto-updated:
+- edu_videos/ai_terms/t32_knowledge_distillation/preview.json — 接入精剪 v1 状态、48 段审查结论与审查边界
+- edu_videos/ai_terms/t32_knowledge_distillation/preview.en.json — 同步英文预览版本与审查信息
+- .audit/adhoc_agents/2026-11-25/t32_web_preview.cjs — 真实 Chrome 整集预览与跳转验收脚本
+- .audit/adhoc_agents/2026-11-25/t32_web_preview.json — 双语媒体、首中段、转场和结尾实测结果
+
+验证: 本机 Chrome 实测 http://127.0.0.1:5174/episode-preview?path=edu_videos%2Fai_terms%2Ft32_knowledge_distillation ：默认加载中文整集 287.7 秒、1920×1080；48 段 timeline 点击 l01/l28/l32/l48 时间和高亮一致；章节转场与英文 284.933333 秒整集均正常；无意外 HTTP 错误；页面截图已看图。远程 ASR 与真人理解测验仍未做，正片未重新渲染。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 416 — 2026-11-28 10:05:33
+Source: user_input/follow_ups/202611.md - section 416
+Summary: 教学整集预览与左侧导航统一场镜层级标签
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/{components/EpisodeFilmPreview.tsx,components/EpisodePreviewPage.css,lib/episodePreview.ts,lib/globalWorkflow.ts} — 播放器下Scene与st双层标签、当前镜和卡片逻辑标签；scene/shot参数定位与语言切换保留选择；左侧仅选中对应镜头
+- projects/ai_video_management/libs/infrastructure/readers/{edu_film_tree__reader.py,tree__reader.py} — 根据当前preview生成Scene和场内st目录，关联实际首帧、提示词与双语原生片段；素材链接遵守公开目录与扩展名限制
+- projects/ai_video_management/tests/test_tree_edu_videos.py；projects/ai_video_management/apps/ui/test/film-scene-shot-navigation.test.tsx — 验证非连续素材号映射、场内编号、深链接跳转、语言选择、导航高亮与素材边界
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 记录场镜导航契约，保留生产文件路径与编号
+- .audit/adhoc_agents/2026-11-28/edu-scene-shot-navigation416/live_api.json — 重启服务后8场27镜实际API和V06对应Scene2 st2链接证据
+
+验证: 后端教学树及基础导航24通过，工作流13通过1因Windows符号链接创建不可用跳过；前端场镜导航/音频故事板/预览17通过，导航匹配6通过，共60通过1跳过；TypeScript与Vite构建通过（既有大包提示）；真实API返回8场27镜和镜头素材，目标页200、Vite当前源码可访问；浏览器宿主不可用，原生Chrome实测输入被当前用户活动阻拦，未完成浏览器点击验收；已重启本机5174/8766服务
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 417 — 2026-11-28 10:24:54
+Source: user_input/follow_ups/202611.md - section 417
+Summary: 移除制作仓库media-audio技能，统一调度独立媒体服务
+
+Auto-updated:
+- .agents/skills/media-audio/SKILL.md：删除；人物资产、pipeline及教学入口改为直接调度media_generation_service；服务边界说明与workflow_catalog同步
+
+验证: 8个共用技能通过；MCP配置一致；工作流目录241源编号连续；活跃规则无media-audio引用
+
+No conflicts found in: 保留其他会话已有改动；未更改声音生成后端或血脂媒体
+
+
+## Follow-up 418 — 2026-11-28 11:33:37
+Source: user_input/follow_ups/202611.md - section 418
+Summary: 新增热点追踪日期与三模块文件树，沿用现有侧栏与文件/预览路由。
+
+Auto-updated:
+- projects/ai_video_management/libs/common/hotspot_tracking.py；libs/infrastructure/readers/hotspot_tree__reader.py；libs/infrastructure/readers/tree__reader.py — 配置启用的教学系列按日期/模块投影；真实research独立批次可读；旧期按映射归组且原URL保持
+- projects/ai_video_management/tests/test_hotspot_tree.py；apps/ui/test/hotspot-navigation.test.tsx — 覆盖research-only、同日多批、日期排序、模块隔离、原始文件/预览路由、缺日期、安全边界和侧栏深链接展开/折叠
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 追加日期模块导航合同；.agents/references/project/workflow_catalog.json登记新源
+- projects/ai_video_management/logs/start.pids — 核实原后端34596后仅重启该进程树，frontend不动；新launcher3416，server27768，运行日志backend.hotspot.*.log
+
+验证: 后端test_hotspot_tree+test_tree_edu_videos：9 passed；test_global_workflow：13 passed/1环境skip；UI热点导航及场镜导航：4 passed；3份Python语法编译通过；live /api/tree?lazy=1核实两日期及3模块、APEC期归位，原dossier/preview文件接口200；diff检查通过。浏览器host unavailable，未做目视验收，用实时接口和组件交互测试核对；未搬迁媒体或执行研究。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 419 — 2026-11-28 12:51:13
+Source: user_input/follow_ups/202611.md - section 419
+Summary: 热点扫描导航与测试改为每日唯一报告直接位于模块1下。
+
+Auto-updated:
+- Daily report fixture/spec and navigation checks use stable direct module1 report path; second same-date write overwrites one visible result.
+- Daily Research fixture/spec uses stable direct module1 report; repeated same-date writes expose one result; module2 physical topic folder has independent file paths.
+
+验证: Current global-workflow+hotspot-tree19passed1skip; UI hotspot+scene/shot4passed; live dated tree has module1one result,module2t04folder,module3empty.
+费用: No paid calls
+
+No conflicts found in: Legacy episode paths and previews retained
+
+## Follow-up 420 — 2026-11-28 13:05:16
+Source: user_input/follow_ups/202611.md - section 420
+Summary: Research review uses explicit file SHA bindings without a drama layout.
+
+Auto-updated:
+- Added explicit file SHA validation for hotspot_research review manifests, avoiding drama filming.json assumptions; added changed/deleted source regression check. Uses existing single independent reviewer and native qc_review handoff.
+
+验证: tools/tests/test_qc_review_run.py:13passed; native research task prepared with59actualfileSHA; no author tick.
+费用: No paid calls
+
+No conflicts found in: Scoped branch in stale_files; existing edu_lines/drama review behavior retained
+
+
+## Follow-up 421 — 2026-11-28 13:49:48
+Source: user_input/follow_ups/202611.md - section 421
+Summary: 图片预览增加背景切换，透明白字图可读。
+
+Auto-updated:
+- Reader.tsx及styles.css增加图片预览浅色/深色背景切换、aria-pressed状态；透明图本身背景设为透明，保留原媒体URL/像素。README和final_specs/spec.md记录行为。
+
+验证: 新增image-preview-background.test.tsx及热点导航2项通过；npm run build成功；隔离Chrome实际M08深浅切换与像素SHA不变，白字可辨，补验截图由同一独立审稿人核对。
+费用: 无收费调用
+
+No conflicts found in: 保留其他会话改动；视频和PDF分支未改。
+
+
+## Follow-up 422 — 2026-11-28 14:37:32
+Source: user_input/follow_ups/202611.md - section 422
+Summary: 热点导航内部资料目录置后并明确标记
+
+Auto-updated:
+- 热点导航将下划线内部目录排到读者页及素材之后，并统一显示内部资料无需阅读；新增次日结构在完整及lazy模式的回归，独立媒体navigation_href保持。README同步读者优先规则。
+
+验证: test_hotspot_tree与test_global_workflow合计21通过1跳过；实际系列读取器输出模块1 report+_internal、模块2四精华+assets+_internal。真实系列树隔离浏览器6页和11媒体逐项点击加载通过，文件/媒体API实时；全库树加载性能未复验。
+费用: 无付费调用。
+
+No conflicts found in: 仅改热点读取器展示顺序/标签、专项测试与README；其他系列、旧期媒体URL不变。
+
+
+## Follow-up 423 — 2026-11-28 16:00:58
+Source: user_input/follow_ups/202611.md - section 423
+Summary: 支持日期模块3音频/成片预览；兼容工具数据在内部导航分组，保留真实源路径
+
+Auto-updated:
+- 补齐日期模块3预览路径解析和有效日期校验；模块3机器资料归入内部导航，保留真实路径；本机8767实例使用当前构建提供试听交付。
+
+验证: 预览/场镜界面13项、目录9项测试通过；前端构建通过；8767真实页面和中英媒体可播放，20项浏览器检查通过。全库导航加载性能未专门验证。
+费用: 本修复无生成请求；构建有既有大bundle提示。
+
+No conflicts found in: 仅局部路径解析、热点目录呈现及对应测试；保留其余会话工作。
+
+
+## Follow-up 424 — 2026-11-28 17:12:31
+Source: user_input/follow_ups/202611.md - section 424
+Summary: 教学导航支持课程表中的无编号主题链接
+
+Auto-updated:
+- projects/ai_video_management/libs/infrastructure/readers/tree__reader.py — 无分季课程表支持首列同目录Markdown主题链接，直接以标题展示，不加课次或制作状态
+- projects/ai_video_management/tests/test_tree_edu_videos.py — 增加独立主题标题、文件路径及越界、外链、缺失目标过滤测试；保留其他会话场镜测试
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 登记主题链接格式与保留分季行为
+- projects/ai_video_management/logs/start.pids、logs/backend.scd-topics424.stdout.log、logs/backend.scd-topics424.stderr.log — 确认原后端为no-reload，仅更新后端进程27768，新启动器41028；保留前端28324与原启动参数
+
+验证: 项目虚拟环境运行test_tree_edu_videos.py及test_sandbox_ai_videos_only.py共9 passed；系统Python缺FastAPI的收集错误已通过使用项目环境解决。实时GET /api/tree?lazy=1确认两个主题及无季、无集数标签（21.6秒），两篇/api/file均200；git diff --check通过；sync_agent_config、check_agent_skills、workflow_catalog检查通过，未覆盖已有工作区改动。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 425 — 2026-11-28 18:18:04
+Source: user_input/follow_ups/202611.md - section 425
+Summary: 无编号教学主题接入实际制作目录、故事板与预览
+
+Auto-updated:
+- projects/ai_video_management/libs/infrastructure/readers/tree__reader.py
+- projects/ai_video_management/tests/test_tree_edu_videos.py
+- projects/ai_video_management/README.md
+- specs/development/ai_video_management/final_specs/spec.md
+
+验证: 7 scoped tree tests passed. Scoped API restart retained frontend PID 28324. Live /api/tree confirms one quant-topic node, exact title, one storyboard entry and document fallback URL.
+
+No conflicts found in: Preserved existing workspace edits and other series navigation. No media-generation or publisher service changes.
+
+
+## Follow-up 426 — 2026-11-28 19:57:40
+Source: user_input/follow_ups/202611.md - section 426
+Summary: 修复血脂中文v4预览在用户页面报双文件缺失的问题，定位真实加载失败并验证当前整集入口，不修改媒体。
+
+Auto-updated:
+- 定位前端代理日志EADDRINUSE/ETIMEDOUT，确认preview.json及v4成片存在；经427重启管理前后端后恢复，未修改应用源码。
+
+验证: 重启后5174目录API与preview文件API返回200有效JSON，整集媒体已有206请求；浏览器自动化未做，连接问题按运行证据记录。
+费用: 0
+
+No conflicts found in: 仅重启用户授权的管理前后端并记录运行证据，保留工作区所有其他改动。
+
+
+## Follow-up 427 — 2026-11-28 20:05:19
+Source: user_input/follow_ups/202611.md - section 427
+Summary: 检查并重启管理前后端，恢复目录API和血脂中文v4预览读取；保留工作区改动，不重生成媒体。
+
+Auto-updated:
+- 使用start.ps1 -NoReload重启backend与frontend，后台隐藏启动；保存前端错误日志与重启后verification.json。用户授权结束openweb.exe PID43044时它已退出，未声称成功杀进程。
+
+验证: 后端8766与前端5174目录API均200，分别约7秒；preview API 200且含v4 video。连接总数由15534降至327的现场观察。未改媒体、源码或其他服务。
+费用: 0
+
+No conflicts found in: 仅重启用户授权的管理前后端并记录运行证据，保留工作区所有其他改动。
+
+
+## Follow-up 428 — 2026-11-28 22:16:01
+Source: user_input/follow_ups/202611.md - section 428
+Summary: 修复单集预览对本期previews子目录试听/试片入口的路径校验，保留原集归属和成片场镜进度条，验证音乐候选及原确认版路径。
+
+Auto-updated:
+- 支持合法集/教学期下单层previews版本子目录，修复音乐试听链接被路径校验拒绝；保留根目录、日期教学期与非法路径约束，补回归测试和预览标准。
+
+验证: 14项前端测试通过；tsc/Vite构建通过；实际Chrome AX显示音乐试听页标题、7章31段及场镜控件；媒体206和video/mp4核对。浏览器输入因geometry/windowactivation不可用，实际播放和点击未验，AX媒体错误状态如实记录在.audit/adhoc_agents/2026-11-28/preview428/verification.json。
+费用: 无收费调用、无媒体重出。
+
+No conflicts found in: 只追加试听路径支持，保留其他会话已有日期路径等改动；原确认版与媒体内容未改。
+
+
+## Follow-up 429 — 2026-11-29 10:20:45
+Source: user_input/follow_ups/202611.md - section 429
+Summary: 配合热点三审190修复整期预览播放器的横竖画幅适配。
+
+Auto-updated:
+- 整期预览主播放器改按实际横竖比例等比居中，max-height72vh；更新README并重建UI。
+
+验证: episode-preview11项测试与UI build通过；真实中文1080x1920播放器405x720、英文1920x1080播放器1116x627.75；场镜跳转/高亮、播放推进和430宽移动端无溢出通过。全局工作流测试12通过1跳过1失败，失败为当前其他data_history系列README未登记引用，未改其他系列正文。
+
+No conflicts found in: 只局部修改播放器CSS规则及相关说明，保留该CSS已有他会话改动。
+
+
+## Follow-up 430 — 2026-11-29 12:08:15
+Source: user_input/follow_ups/202611.md - section 430
+Summary: 新增只读/publish?path=作品目录，读取作品手动发布资料包，展示视频与双封面下载、可复制标题/简介/话题/声明/来源和发布设置；不调用平台发布。
+
+Auto-updated:
+- apps/ui/src/components/PublishKitPage.tsx、PublishKitPage.css；apps/ui/src/App.tsx；apps/ui/test/publish-kit.test.tsx；README.md。
+
+验证: 新增/publish只读作品资料页，按path读取publishing/manual/package.json，显示定版视频、4:3/3:4封面预览下载，复制标题/完整简介/话题/章节，UTF8TXT下载、声明与手动步骤、参考来源。缺少任一封面比例明确报错，页面不依赖发布服务连接，不调用平台或执行POST。2个新组件测试及3个旧publisher回归通过，tsc与vite生产构建通过；静态资源与本地服务实际可访问，未操作用户电脑进行页面交互验收。保留全部其他会话改动。
+费用: 无平台写入或新增服务费用。
+
+No conflicts found in: 保留其他会话及用户改动；原最终视频、英文和平台任务不改；未点击发布。
+
+
+## Follow-up 431 — 2026-11-29 12:27:11
+Source: user_input/follow_ups/202611.md - section 431
+Summary: 为当前热点抖音发布资料页增加可选状态/视频标签并修复竖屏预览。
+
+Auto-updated:
+- 手动发布资料页增加可选状态/视频标签，避免资料草稿被硬编码称为已定版；播放器按实际画幅等比居中，默认兼容旧资料包；更新README。
+
+验证: publish-kit3测试与UI build通过；真实页面2封面/视频下载和SHA、复制、9:16比例及手机无溢出通过，无平台写请求；全局工作流测试12通过1跳过1失败，失败仍为其他data_history系列README未登记引用。
+
+No conflicts found in: 只改现有发布组件相关字段/CSS和测试，保留原手动发布功能及其他会话新增内容。
+
+
+## Follow-up 432 — 2026-11-29 12:33:31
+Source: user_input/follow_ups/202611.md - section 432
+Summary: 补齐Codex图像HTTP兼容CLI的制作侧前置审计，测试不实际调用生成。
+
+Auto-updated:
+- codex_image兼容CLI按out归属先写制作侧RequestLog，完整prompt/参考/argv落盘后才联系HTTP媒体服务；更新唯一付费服务说明。现有两张封面保留真实回执与日志缺口，不补造历史。
+
+验证: 新前置审计2项测试及RequestLog回归合计23通过，全为模拟网络无新增生成。验证日志先于网络、审计不可写则不触网。目录fix0变更；全局工作流测试已有其他data_history引用缺口未改。
+
+No conflicts found in: 保留HTTP边界，不导入服务端实现；仅补齐CLI外层日志，不重提已完成图像任务。
+
+
+## Follow-up 433 — 2026-11-29 18:30:42
+Source: user_input/follow_ups/202611.md - section 433
+Summary: 全仓读者优先目录与 Git 文件数量整理
+
+Auto-updated:
+- AGENTS.md / CONVENTIONS.md / README.md — 新增读者优先、_internal、归档与 Git 卫生规则
+- .gitignore — 请求审计、_build、缓存、几何/媒体二进制、PID 与临时文件不再跟踪；本机原件保留
+- ai_videos/**/_internal / edu_videos/**/_internal — 307 轮审稿迁移，136 个旧轮次合并 6708 文件；51 份请求日志迁移并保留本机
+- tools/internal_archive.py — 路径+SHA JSONL 归档、校验与恢复
+- tools/media_audio.py / tools/edu_review.py — 2492 份逐句记录合成 25 份 records.json，续跑和质检读新入口
+- tools/review_run.py / tools/edu_native_review.py / tools/edu_native_assemble.py / tools/edu_audio_repair.py — 新审查路径、旧路径解析与真实续跑兼容
+- projects/ai_video_management — 普通树、热点和教学导航统一内部资料分组；审查与请求日志读取新路径
+
+验证: 136 个归档共 6708 文件 SHA 全过；真实仓库索引 42 份当前审查单和 32 份短剧请求日志；普通导航外层机器文件为 0；tracked ignored 为 0；workflow/config/skills 检查通过
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 434 — 2026-11-29 23:40:27
+Source: user_input/follow_ups/202611.md - section 434
+Summary: 第二轮内部文件整理与读取兼容
+
+Auto-updated:
+- 34 轮关闭审稿各合并为 archive.jsonl（保留 checklist/roster），7495 个文件可经 QC/UI 读取或原位更新；5202 条资产链接合并为每剧 asset_links.json，有效目标预览与失效记录读取兼容；4 个 OBSOLETE 旧剧共 523 个跟踪文件退出 Git并完整保留在 archive/obsolete_ai_videos；AGENTS/CONVENTIONS 已写后续规则。
+
+验证: 审稿/归档 42 项通过；管理端树、文件、审查与导入相关 89 项通过；真实 API 验证 34 轮归档、报告字节数、热点深层目录、有效媒体与失效链接；全树 5198 条可见链接及 4 条隐藏旧链接完整。工具其余测试 376 项通过，8 项失败为缺少 soundfile 或既有 production_checklist 临时目录问题；Ruff 未安装。配置、skills、workflow catalog 与本次 diff check 通过。
+
+No conflicts found in: 未改活跃 workflow/story/prompts/blocks；未覆盖其他会话修改；迁移审计在 .audit/repo_layout/。
+
+
+## Follow-up 435 — 2026-12-01 12:21:55
+Source: user_input/follow_ups/202612.md - section 435
+Summary: EpisodeFilmPreview.seek以条目起点查当前段；章起点早于首item约0.35秒时写入上一章scene/shot并触发二次回跳。需保持时间、URL和高亮一致，补回归测试并实测中英预览。
+
+Auto-updated:
+- 修复EpisodeFilmPreview章节按钮在章起点与首item存在间隙时误跳上一章：章节直接定位本章首个实际片段，URL、时间和高亮一致；新增间隙回归测试。交付神舟二十三号中英Preview URL，并同步本期预览验证记录。
+
+验证: 修复前回归失败、修复后film-scene-shot-navigation 4/4通过；UI build通过；全量Vitest 262/263通过，唯一失败为既有review-run测试找不到ep02，与本次组件无关且未改。本机Chrome实测5174中文84秒、英文89秒、1080x1920正确加载，Scene 1/4/7跳转高亮及ended通过，无媒体HTTP错误；出片清单、delivery闸门和程序必改0复验通过。
+费用: 无新增媒体生成费用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 436 — 2026-12-03 20:28:21
+Source: user_input/follow_ups/202612.md - section 436
+Summary: t21重出Scene3 Shot1（V06），以林的三视图及已通过人物镜恢复同一颈后低发髻，仅局部更新静帧音画预览
+
+Auto-updated:
+- edu_videos/tansuo/t21_h_pylori/storyboard/keyframes/V06_v2_1672.png — Scene3 st1重出并规范化为1672×941，恢复林的颈后低发髻
+- edu_videos/tansuo/t21_h_pylori/reviews/revision436 — 当前图独立审查及仅V06变更范围证据
+- edu_videos/tansuo/t21_h_pylori/previews/storyboard-av-v5 — 双语音画预览、浏览器截图与验证汇总
+- edu_videos/tansuo/t21_h_pylori/storyboard/build_av_preview.py — v5合成与关键帧尺寸一致性预检
+- edu_videos/tansuo/t21_h_pylori/production_status.json；edu_videos/tansuo/README.md — 当前版本与预览指针
+
+验证: 独立审稿人对原图和规范化当前图均pass；双语edu_web check通过；中文352秒8448帧、英文385秒9240帧，最大帧间隔均0.041667秒；完整解码、HTTP 200/206、Chrome播放和Scene3 st1点击跳转通过；片尾各8秒max_volume=-91dB；其余27镜及全部音频源不变；远程ASR未做，真人听审仍待用户
+费用: Codex图片1次，request_log 6fbece3bf3f749358615ec235ed39467，费用未知；配音/音乐/Seedance新增0次
+
+No conflicts found in: 只更新t21 V06及v5预览；v3/v4保留，未处理其他会话改动
+
+
+## Follow-up 438 — 2026-12-03 21:42:36
+Source: user_input/follow_ups/202612.md - section 438
+Summary: 删除 agent-team 及活跃入口，记录目标与证据驱动的方法选择原则
+
+Auto-updated:
+- 删除 agent-team 四份技能源，保留已校验本机退役备份
+- 按目标与证据选择方法的原则写入共用约定；清理入口、重建提示、工作流登记与相关测试
+
+验证: 受影响测试纳入 159 passed / 2 skipped；sync_agent_config --check、8 项技能检查、工作流 11 组 256 源编号覆盖检查通过
+
+No conflicts found in: 保留 AGENTS、CONVENTIONS、workflow_catalog 的既有其他会话改动；未删除其他技能或历史审计
+
+
+## Follow-up 439 — 2026-12-03 22:37:27
+Source: user_input/follow_ups/202612.md - section 439
+Summary: 定位并优化管理 UI 首屏和视频预览加载耗时
+
+Auto-updated:
+- 前端路由分包与模型查看器按需加载；教学成片清单直读、共享镜组和审片请求合并；热点与镜头目录懒加载、导航树并发请求合并、树 JSON 直接响应、资产路径计算优化；保留内部资料投影；启动脚本补齐共享工具包搜索路径。README 与 spec 同步。
+- 路由分包及模型查看器按需加载；教学成片直读清单；共享镜组/审片请求合并；热点与镜头目录按需展开；导航树并发请求合并、直接 JSON 响应；资产路径计算优化；保留内部投影；启动脚本补齐工具包搜索路径；README/spec 同步。
+
+验证: 前端全量 50 文件 265 项通过，最终构建通过；相关树与资产链接回归55项通过，新增镜头懒加载后该文件7项通过，另有媒体/沙箱等36项通过。导航独立HTTP原10.806秒/8076847字节，当前3.901及3.917秒/1923174字节；浏览器播放器656ms、视频元数据674ms，播放跳转通过、无页面运行错误、每页仅一次树请求，无scene-cuts及model-viewer请求。带媒体的浏览器侧栏等待有波动（复测约5.5秒，另一次26.9秒），不宣称所有冷启动稳定达标。Range206正常。审计 .audit/ui_performance_439；配置、skills、目录检查通过，其他会话历史待补保留。
+
+No conflicts found in: 保留原有工作区改动，不调用生成服务，不修改媒体与创作内容。
+
+
+## Follow-up 437 — 2026-12-03 21:26:38
+Source: user_input/follow_ups/202612.md - section 437
+Summary: t21按v5制作28镜双语720p原生动态正片，完成出片清单、代表镜头、全镜生成、剪辑审查和预览URL
+
+Auto-updated:
+- edu_videos/tansuo/t21_h_pylori/production_run.json — 28镜56段全部完成，单进程断点续跑与上传失败恢复
+- edu_videos/tansuo/t21_h_pylori/renders/exports/native720p — 双语best-effort动态草稿、字幕、纲要、配乐与片尾静音
+- edu_videos/tansuo/t21_h_pylori/previews/native_zh；previews/native_en — 整期预览、preview.en.json入口及验证
+- edu_videos/tansuo/t21_h_pylori/_internal/reviews — 双语ASR、独立视觉复核及版本证据
+
+验证: 56/56段完成；中文353.733秒、英文386.784秒，均1280×720；双语完整解码、HTTP 200/206、Chrome播放、Scene3 st1与Scene7跳转通过；片尾约-90.3dB静音；最终ASR完成，独立抽帧视觉pass并继承静音版SHA；21项工具测试通过。幽门螺杆菌发音及V02电子纹理待修，音频听感未标为通过，未锁片
+费用: Seedance全部56段及恢复合计14740积分；无新增音乐生成
+
+No conflicts found in: 仅t21本期与共用原生工具；未处理其他会话改动
+
+
+## Follow-up 440 — 2026-12-03 22:39:18
+Source: user_input/follow_ups/202612.md - section 440
+Summary: 用户要求跳过试片听感放行，保留幽门螺杆菌发音问题，生成全部56段并做best-effort剪辑，之后按用户清单统一修
+
+Auto-updated:
+- edu_videos/tansuo/t21_h_pylori/native_generation_override.json — 用户授权的仅生成best-effort草稿放行，保留发音问题，不冒充QC通过
+- tools/edu_native_review.py；tools/tests — 绑定用户原话和试片指纹的放行及21项测试
+- edu_videos/tansuo/t21_h_pylori/renders/exports/native720p — 完成用户要求的best-effort双语剪辑
+- edu_videos/tansuo/t21_h_pylori/production_status.json；previews — 当前交付状态、URL与验证汇总
+
+验证: 用户指定的先全生成后剪辑已交付；最终双语HTTP/浏览器/跳转/解码通过，片尾显式静音约-90.3dB；独立视觉通过；发音问题保留待用户统一修，未锁片
+费用: 与437同一批任务合计14740积分，不重复计费
+
+No conflicts found in: 仅t21及必要的原生审查工具，旧检查与失败回执保留
+
+
+## Follow-up 441 — 2026-12-04 12:21:48
+Source: user_input/follow_ups/202612.md - section 441
+Summary: 修正t21预览错误时长与旧文件指针，修复已知发音和画面问题，完成最终剪辑、审查和正式URL交付
+
+Auto-updated:
+- edu_videos/tansuo/t21_h_pylori/renders/exports/final720p/t21_h_pylori.final720p.mp4 — 中文最终剪辑353.78秒，SHA256 65a31ad828a074ec944d2059e628d2c3a9bbc7194a9337e756fed8f132767752
+- edu_videos/tansuo/t21_h_pylori/renders/exports/final720p/t21_h_pylori.en.final720p.mp4 — 英文最终剪辑386.784秒，SHA256 ac00356fcd268afeff1275c380d923b295da58b3f6527682a04358bef292cc79
+- edu_videos/tansuo/t21_h_pylori/previews/native_zh与native_en — 修正699.392秒错误元数据及旧文件指针，最终页显示5:54/6:27、28段通过、最终剪辑版
+- edu_videos/tansuo/t21_h_pylori/production_run.json及production_run.backups — V02局部重出与V02/V05/V24本地视觉修复全记录
+- edu_videos/tansuo/t21_h_pylori/production_timeline.json与production_timeline.en.json — 固定角色配音实际时间、最终文件指纹、片源审查包及片尾静音证据
+- edu_videos/tansuo/t21_h_pylori/_internal/reviews/final441 — V02/V05/V24修复决策、真实片源台账、独立fail→pass审查和最终验收
+- edu_videos/tansuo/t21_h_pylori/_internal/reviews/native_media/final441-zh与final441v4-en — 最终编码远程ASR均term_flags=0、dialogue_flags=0
+- edu_videos/tansuo/t21_h_pylori/previews/native_zh与native_en/verification — 双语完整解码、HTTP 200/206、Chrome播放与跳转、片尾PCM全零验证
+- edu_videos/tansuo/t21_h_pylori/production_status.json与production_checklist.json — 最终剪辑待用户确认状态，未锁片、未发布，vision重新complete并gate通过
+- edu_videos/tansuo/README.md — t21状态更新为最终剪辑版及验收边界
+- tools/edu_audio_repair.py与tools/edu_native_assemble.py — 复用版本化固定角色音轨，版本化输出避免Windows占用，按真实媒体时长合成
+- tools/edu_native_review.py与tools/tests/test_edu_native_review.py — 限定局部重出授权，排除镜头中未实际出现术语的误报，保持ASR不等于听审
+- tools/tests/test_edu_audio_repair.py — 覆盖版本化角色配音复用
+- edu_videos/tansuo/t21_h_pylori/storyboard/build_native_finish.py — 从固定配音母版单次叠加纲要/配乐，显式生成8秒静音并强制PCM验收
+- edu_videos/tansuo/t21_h_pylori/storyboard/video_prompts/zh/V02.txt与en/V02.txt — 有机胃壁环境、禁止电子界面
+- edu_videos/tansuo/t21_h_pylori/native_revision_authorization.json — follow-up441仅V02双语局部重出授权，不据此放行最终QC
+
+验证: 27项相关pytest及Ruff/py_compile通过；双语完整解码、HTTP 200/206、Chrome实际播放和V02/Scene3/Scene7跳转通过；最终远程ASR零术语/对白疑点；独立审稿人静态视觉pass零blocker；片尾774144字节PCM全零；production_checklist gate、MCP/skills/workflow检查通过。真人连续听感未冒充通过，未锁片、未发布
+费用: V02/zh 2fd456d0-65ff-4880-b4c1-3c59c8c643b4 · 280积分；V02/en 511a1d4b-47cd-4976-bdc3-bf429142f700 · 320积分；本轮新增600，累计15340积分；V05/V24及配音复用无新增生成费用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 442 — 2026-12-04 19:31:57
+Source: user_input/follow_ups/202612.md - section 442
+Summary: t21中英最终剪辑改用各段Seedance视频自带原音，固定角色配音仅保留preview，不再覆盖正片原生口型音轨
+
+Auto-updated:
+- edu_videos/tansuo/t21_h_pylori/renders/exports/final720p/双语最终MP4；production_timeline*.json；previews/native_*；production_status.json；storyboard/build_native_finish.py；_internal/reviews/final442/
+
+验证: t21双语最终版改用各段视频自带原音，preview配音不进正片；中文V02恢复中文原生表演及原音并去除结尾HUD，V10字幕防叠压；双语完整解码、远程ASR、独立静态视觉、HTTP及Chrome预览验证完成。真人听感与口型待用户确认。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 443 — 2026-12-06 23:07:41
+Source: user_input/follow_ups/202612.md - section 443
+Summary: ZIP作为download-only文件，不参与媒体导入；沿用路径安全校验与attachment，增加回归并重启已识别开发API。发布页音轨提示改为以本期资料为准。
+
+Auto-updated:
+- projects/ai_video_management/libs/common/exposed_tree.py
+- projects/ai_video_management/libs/application/queries/media__query.py
+- projects/ai_video_management/tests/test_publish_bundle_download.py
+- projects/ai_video_management/apps/ui/src/components/PublishKitPage.tsx
+- projects/ai_video_management/README.md
+
+验证: 8项相关后端测试、6项发布页前端测试通过。ZIP保持download-only、attachment及原路径限制，非ZIP扩展名和越界路径仍拒绝；实际Chrome两语16下载均通过，包括ZIP内CRC和视频封面SHA。开发API恢复原模块路径后已启动，文件与媒体接口200。
+
+No conflicts found in: 保留当前工作区用户和其他会话改动；仅修复本次发布文件下载与音轨说明。
+
+
+## Follow-up 444 — 2026-12-11 20:49:08
+Source: user_input/follow_ups/202612.md - section 444
+Summary: 新增 Eval Suite 五模块与左侧条目导航，实施持久化评测工作台并验证
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/、src/lib/evalSuite.ts、App.tsx 与 Sidebar.tsx — 新增 Eval Suite 总览、五子模块及全部左侧功能与实体条目，含案例、版本、执行、评审、校准、报告与回归闭环
+- projects/ai_video_management/apps/api/routes/eval_suite__route.py 与 libs/ 下 Eval Suite 对应层 — 实现配置、冻结快照、程序评分、真实输出导入、人工与模型评审登记、原子写入、修订保护及历史导出
+- projects/ai_video_management/tests/test_eval_suite.py、test_api_write_origin_guard.py、apps/ui/test/eval-suite.test.tsx 与 e2e/eval_suite.spec.ts — 覆盖生命周期、同源保护、双模式真实浏览器和全部子页导航
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md 与 .gitignore — 登记功能、真实结果导入边界及隔离测试方式；忽略并取消跟踪运行时 test-results/.last-run.json，本机保留
+
+验证: MCP同步、8个共用技能及工作流编号检查通过；全局工作流引用闭包测试有3处已有未登记引用：data_history、word_origins、t31_challenger_deep的README，证据保留于.audit/adhoc_agents/2026-12-11/eval-suite/existing-workflow-issues.json；既有review-reel临时测试线程出现1项warning，未改无关内容
+
+No conflicts found in: 保留开工前用户和其他会话的大量改动；不恢复旧流程或外部Agent文字接口；正式工作区与E2E数据隔离，关闭测试服务并保留8766正式服务
+
+
+## Follow-up 445 — 2026-12-12 12:18:13
+Source: user_input/follow_ups/202612.md - section 445
+Summary: 建立象尸取肉视觉主导性评测案例及回归证据包，保持原预览与前端只读
+
+Auto-updated:
+- specs/development/ai_video_management/_internal/eval_suite/ — 登记两项静态视觉流程回归案例，分离被测输入与评分oracle并绑定合同SHA；不创建目标或真实运行
+- edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/ — 冻结13镜及制作素材、历史检查，共30文件；原预览与原图保持不变
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 记录使用步骤、只读前端边界、负例范围及待校准事项
+- specs/development/ai_video_management/defects.jsonl — 经qc.py记录用户发现的visual_dominance漏检，不增加全仓规则或改历史审稿
+
+验证: 30份冻结文件及合同SHA校验通过，13镜时间轴完整，V01照片矩形25.0617%且与原素材缩放像素一致，所有原输入SHA未变；临时目录契约重放通过且结构成功仍待人工质量评审；篡改SHA、缺素材、改合同三种反向探针均拒绝；真实workspace通过API schema，2条case、0目标、0真实run；MCP同步/8技能/工作流目录检查通过。未执行真实独立视觉评分、正例校准、动态及观众留存评测；前端未进行写操作。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 446 — 2026-12-12 12:34:25
+Source: user_input/follow_ups/202612.md - section 446
+Summary: 收敛为单个Test Case导航和错误/正确并排对比，移除五模块前端
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/ — 收敛为单一Test Case左导航与错误/正确双列图片；正确方向为同素材CSS构图示意，待用户确认；移除九个复杂组件
+- projects/ai_video_management/apps/ui/src/App.tsx、src/lib/evalSuite.ts — 移除全局EvalSuiteProvider与旧五模块依赖；旧路由回到简单对比页
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx、e2e/eval_suite.spec.ts — 改为单入口、双图并排和只读请求回归
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 当前规格替换为最简单错误/正确对比；原预览未改
+
+验证: Vitest 1项通过；tsc及Vite生产构建通过；使用系统Chrome的5174真实浏览器测试通过，双图加载、并排、无写请求，已亲看截图。8766连接拒绝，生产端E2E未验证；默认Playwright浏览器缺失，改用现有Chrome。MCP同步、8技能、工作流目录检查通过。删除前旧前端副本保留.audit/adhoc_agents/2026-12-12/simple-test-case/previous_frontend。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 447 — 2026-12-12 12:40:24
+Source: user_input/follow_ups/202612.md - section 447
+Summary: 纠正简化范围：保留五模块骨架，首个案例展示错误/正确对比
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/、src/lib/evalSuite.ts、src/App.tsx — 恢复五大模块导航和模块路由，Dataset下增加首个Test Case；具体案例仍只做错误/正确对比，其余模块先保留空骨架
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx、e2e/eval_suite.spec.ts — 核对五模块均可导航、首案例入口与对比展示，页面无写请求
+- projects/ai_video_management/README.md、specs/development/ai_video_management/final_specs/spec.md — 纠正446的误解，明确简化只针对第一个case，不删除五模块结构
+
+验证: Vitest通过；系统Chrome的5174浏览器测试通过，五模块及首case双图可见，无写请求，已亲看截图；tsc通过，Vite生产构建执行结果见本会话。MCP同步、8技能、工作流目录检查通过；未改原生产预览。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 448 — 2026-12-12 13:13:54
+Source: user_input/follow_ups/202612.md - section 448
+Summary: 执行一次独立上下文的视觉审查eval，并展示实际结果
+
+Auto-updated:
+- .audit/eval_suite/runs/7ed83b59850e494190a05a7ff365e63f/ — 建立并完成1个审查检出trial，真实输出导入、程序格式检查及独立Codex评分；保留每次修订，无质量重试
+- .audit/adhoc_agents/2026-12-12/visual-eval-072fab02/ — 隔离材料包、两个fresh-context实际派单prompt与原始回执、冻结目标response/coverage及独立grader结果SHA；未提供作者反馈给被测上下文
+- edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/ — 公开只读结果快照与原始审查输出，latest指向真实run；原生产预览未改
+- projects/ai_video_management/apps/ui/src/components/evals/EvalResultPanel.tsx、EvalSuitePage.tsx、EvalSuite.css、src/lib/evalSuite.ts — Report读取实际结果，案例链接到报告，区分原图不合格和评测通过，并保留未命中V01的明确说明
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx、e2e/eval_suite.spec.ts、README.md与final_specs/spec.md — 覆盖只读结果读取、双结论区分及范围说明
+
+验证: 真实run完成且按冻结规则pass，三项检查均pass；命中V11主体偏小与可读性，未明确指出V01开场照片小/留白多，独立评分原文明确记录判据较宽而未事后改分。被测与评分者各查看13phone+13native（评分者能核对覆盖内容，未凭自报认证工具历史）。原始输出SHA899677da…；评分SHAb02da04d…；30冻结文件/合同SHA未变。Vitest、tsc/Vite生产构建、5174 Chrome只读浏览器报告闭环通过并已看截图；MCP同步/8技能/工作流目录检查通过。只做1次负例审查检出，未跑制作、正例校准、动态、音频、留存；模型精确ID与费用未暴露，未编造。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 449 — 2026-12-12 13:25:26
+Source: user_input/follow_ups/202612.md - section 449
+Summary: 补齐显式观察与测量账本，实施首个可执行MVP grader和五模块实际数据展示
+
+Auto-updated:
+- projects/ai_video_management/libs/common/eval_evidence.py、domain/value_objects/eval_evidence__valueobject.py、eval_visual_grader__valueobject.py — 显式观察/测量/来源契约与可执行MVP grader；目标V01、类型不明待审、无目标观察未通过、记录矛盾失效，不用关键词或通用面积阈值
+- projects/ai_video_management/libs/infrastructure/readers/eval_suite__reader.py、writers/eval_suite__writer.py、application/commands/eval_suite__command.py、queries/eval_suite__query.py — 不可覆盖证据/重评记录；原输出绑定、原文/JSON位置/逐项覆盖核验、SHA与像素公式复核；保存评分聚合实现源码快照；旧run缺证据明确not_recorded
+- projects/ai_video_management/apps/eval_suite_job/ — record与grade CLI，先记录证据后评分，不调用模型；拒绝未支持的grader字段，防止静默失效
+- specs/development/ai_video_management/_internal/eval_suite/graders/image-proportion-mvp-v1.json、.audit/eval_suite/runs/7ed83b59850e494190a05a7ff365e63f/ — 3条原文观察、10项测量，显式事后补录，2条MVP重评及各实现SHA快照；旧规则pass与原模型输出保持不变，新MVP fail
+- projects/ai_video_management/apps/ui/src/components/evals/、src/lib/evalSuite.ts — 五模块读取真实run数据；Dataset输入与错对、Target真实配置、Runner观察测量及来源、Grader规则及结果、Report原结论与重评历史；只读无写表单
+- projects/ai_video_management/tests/test_eval_evidence.py、apps/ui/test/eval-suite.test.tsx、e2e/eval_suite.spec.ts、README.md、final_specs/spec.md — 覆盖范围误放、语义未知、伪造/漏录/换输出、来源漂移、错误测量、未知配置、历史保留及五模块只读展示
+
+验证: 50项后端测试、1项前端测试、1项系统Chrome开发模式浏览器闭环通过；tsc/Vite生产构建通过（既有大chunk提示）。亲看Runner测量、Grader和Report截图；实际API返回recorded/1条证据/2次重评。V01面积0.2506172839506173像素复核通过，费用/实际播放器占比/留存为null未测；自报覆盖与墙钟时长方法限制明确。原run与既有公开冻结run逐字段完全一致；没有重跑被测模型、没有改原预览或覆盖历史。后端原no-reload，核验PID后仅重启8767项目后台；前端未重启。MCP同步、8技能及工作流目录检查通过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 450 — 2026-12-12 13:59:45
+Source: user_input/follow_ups/202612.md - section 450
+Summary: Dataset与运行记录解耦，仅维护案例内容和质量标准
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/EvalCasePanel.tsx — 案例定义独立维护输入、Expectation与评分标准
+- projects/ai_video_management/apps/ui/src/components/evals/EvalSuitePage.tsx — Dataset及案例子页不读run、不展示结果链接
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx；projects/ai_video_management/apps/ui/e2e/eval_suite.spec.ts — 验证带run参数仍无运行读取及执行记录
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 明确案例与运行边界
+
+验证: 前端4项测试、真实Chrome dev-mode E2E、TypeScript/Vite构建通过；截图确认Test Case无运行记录。未改生产预览或冻结样本。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 451 — 2026-12-12 14:01:27
+Source: user_input/follow_ups/202612.md - section 451
+Summary: Runner按日期浏览每次运行，运行详情绑定具体记录
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/EvalRunNav.tsx；EvalSuiteNav.tsx；EvalSuite.css — Runner日期文件夹与逐次运行子项，复用只读列表接口
+- projects/ai_video_management/apps/ui/src/lib/evalSuite.ts；src/components/evals/useEvalDetails.ts；EvalDetailsPanel.tsx；EvalSuitePage.tsx — 北京时间分组、具体run详情、失效不回退其他记录
+- projects/ai_video_management/apps/ui/src/components/evals/EvalResultPanel.tsx — 报告链接绑定所选run
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx；e2e/eval_suite.spec.ts；projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 测试与契约
+
+验证: 4项前端测试覆盖日期跨天/倒序/同名、选择前无详情、切换run、404不回退及报告绑定；真实Chrome E2E通过折叠展开、真实记录加载和刷新，全程无写请求。仅一次真实模型运行，重评不造新run。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 452 — 2026-12-12 14:03:46
+Source: user_input/follow_ups/202612.md - section 452
+Summary: 三入口组织案例、运行与报告，明确案例标准与运行证据的边界
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/lib/evalSuite.ts；src/components/evals/EvalSuitePage.tsx；EvalSuiteNav.tsx — 导航简化Test Case/Runner/Report及旧入口跳转
+- projects/ai_video_management/apps/ui/src/components/evals/EvalCasePanel.tsx；EvalDetailsPanel.tsx；EvalResultPanel.tsx — 案例标准归案例，被测配置及评分历史归运行
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 解释suite作用及当前只验证视觉审查、正例校准未做的限制
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx；e2e/eval_suite.spec.ts — 三入口和实际只读流程验证
+
+验证: 前端4测试、Chrome dev-mode E2E、tsc/Vite构建通过；配置同步、8项技能与260源目录检查通过。构建有既存大chunk提示；未运行生产模式E2E，无本次模型或生成服务调用。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 453 — 2026-12-12 14:18:01
+Source: user_input/follow_ups/202612.md - section 453
+Summary: 运行详情以判定和摘要开场，证据细节分层呈现
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/EvalRunVerdict.tsx；EvalDetailsPanel.tsx；EvalResultPanel.tsx；EvalSuite.css — 显眼最新判定与Summary，关键测量和评分依据优先，观察/测量分层，配置/来源/历史折叠
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx；e2e/eval_suite.spec.ts — 状态区分、无评分不沿用历史通过、证据绑定、首屏判定及折叠详情回归
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 报告阅读顺序与精确测量原值保留契约
+
+验证: 8项前端测试、真实Chrome dev-mode E2E、tsc/Vite构建通过；检查首屏与测量截图，FAIL及Summary在首屏；配置/技能/工作流检查通过。构建有既存大chunk提示，生产模式E2E未跑；无重跑eval、无改评分或历史数据。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 454 — 2026-12-12 14:34:42
+Source: user_input/follow_ups/202612.md - section 454
+Summary: 明确图片占比案例的9:16适用范围
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/evals/EvalCasePanel.tsx — 案例目录及子页明确9:16适用范围与评分前提，区别内容画布/播放器/照片比例
+- projects/ai_video_management/apps/ui/test/eval-suite.test.tsx — 适用范围说明的目录及子页回归断言
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 记录案例适用范围，历史冻结版本保持原样
+
+验证: 8项前端测试通过；配置同步、技能与工作流目录检查通过。仅案例说明和验收标准变更，未改后端grader或重跑eval；未重复构建及浏览器E2E。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 455 — 2026-12-12 15:04:07
+Source: user_input/follow_ups/202612.md - section 455
+Summary: 修正视觉制作与审查流程并记录真实制作回归
+
+Auto-updated:
+- 修正热点制作手机整图先审、证据定位和负例/新制作回归分离；新增实际手机图SHA/尺寸/语言逐镜覆盖闸门；提交视频时重新核查当前审查，防撤回后沿用九项旧勾选。冻结负例与标准不改。
+
+验证: 74项相关测试通过；production_checklist CLI门通过；原负例30文件完整，活动storyboard漂移是本次有意修订；新回归5d9a8359a8c849b485c41dd841c3f606三项独立本人评分pass；仅已公开题回归，不宣称泛化或真人效果。
+费用: 本轮新增媒体生成任务0；本地渲染。独立会话和视频理解工具未返回费用，不估算。
+
+No conflicts found in: 保留工作区其他会话改动；只修改本任务共用源与本期产物，未重置、未提交Git、未覆盖冻结负例或旧评分。
+
+
+## Follow-up 456 — 2026-12-12 16:11:58
+Source: user_input/follow_ups/202612.md - section 456
+Summary: 诊断并修复本机预览页面连接失败
+
+Auto-updated:
+- fileEvents.ts/worker.ts跨标签共享SSE并处理离开/恢复/HMR和迟到错误；vite.config.ts在下游断开时释放上游SSE；补生命周期及代理回归，更新README与FR-108。仅按已核验PID重启本项目Vite，视频不变。
+
+验证: 20项单测通过，tsc/Vite构建通过；真实SSE开启时原第3页停顿，新8页全部可播放；两集在5174与8767各自实际播放/跳中间和片尾通过，媒体SHA未变。旧代理55遗留连接已通过重启释放，测试结束观察为2。用户浏览器访问host不可用，未冒称直接核验其嵌入页；精确ERR文本未复现，保留范围限制和测试证据于.audit/adhoc_agents/2026-12-12/preview-456。
+费用: 本轮未调用媒体生成或收费模型接口；本地开发与浏览器测试。
+
+No conflicts found in: 保留其他会话工作区改动及全部已审媒体，不重置、不提交Git、不终止其他进程。
+
+
+## Follow-up 457 — 2026-12-12 16:35:59
+Source: user_input/follow_ups/202612.md - section 457
+Summary: 新增视频内容不含素材性质提示的案例
+
+Auto-updated:
+- edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/no_material_labels_v1/ — 唯一case.json定义、原视频/preview快照、1/7/17秒原帧和SHA清单；source.mp4 SHA bf7cab09739555574973e9411bc24e2c4399a5b493cb45d83f366936c62a5732
+- projects/ai_video_management/apps/ui/src/components/evals/EvalMaterialLabelsCase.tsx；EvalCaseCatalog.tsx；EvalSuiteNav.tsx；EvalSuitePage.tsx；EvalCasePanel.tsx；EvalSuite.css；src/lib/evalSuite.ts — 第二案例导航、错误/正确方向示意、原片与来源、规则边界；案例库仍无运行记录
+- specs/development/ai_video_management/_internal/eval_suite/cases/no_material_labels_v1/verify_case.py；projects/ai_video_management/apps/ui/test/eval-suite.test.tsx；e2e/eval_suite.spec.ts；projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 可复核冻结材料、测试与契约
+
+验证: Video Understanding核对1/7/17秒视频内文字；6文件SHA/尺寸/34秒时长检查、9项前端测试、真实Chrome dev-mode E2E、tsc/Vite构建通过，截图看过。原片SHA保持不变；未运行eval或修改grader，无本次评分结果。音频未审，未做全片逐帧通过审查；构建既存大chunk提示。请求先记入作品request_log。
+费用: Video Understanding 1次metadata、3次frame窗口；工具未回报费用，记未知
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 458 — 2026-12-12 16:37:53
+Source: user_input/follow_ups/202612.md - section 458
+Summary: 限定素材性质提示的首尾独立提醒页例外
+
+Auto-updated:
+- edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/no_material_labels_v1/case.json — 用户确认唯一例外为片头/片尾独立提醒页；6个边界示例防止将首尾正文镜头错误豁免
+- projects/ai_video_management/apps/ui/src/components/evals/EvalMaterialLabelsCase.tsx；EvalCaseCatalog.tsx；test/eval-suite.test.tsx；e2e/eval_suite.spec.ts；projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 页面展示和回归断言同步例外范围
+
+验证: 新案例目录/子页只读，不读取run；9项前端测试与Chrome E2E验证边界说明、两列原图加载、附加负例帧及34秒视频元数据。配置/8技能/260源目录检查通过。右侧遮罩仅示意，不作为正例验收。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 459 — 2026-12-12 17:06:16
+Source: user_input/follow_ups/202612.md - section 459
+Summary: 执行素材性质提示案例的一轮真实eval
+
+Auto-updated:
+- specs/development/ai_video_management/_internal/eval_suite/workspace.json；graders/material-label-acceptance-v1.json — 注册素材提示当前视频验收案例、版本化规则与目标，保留既有配置
+- .audit/eval_suite/runs/50403589363948af89422893036abb18/ — 新一轮run及修订、evidence f6902b281b384c2892a04559553052a4、assessment 98a6812e85df47b8a6d0ad8f43df3198；FAIL/评分0；6条观察和11项测量
+- .audit/adhoc_agents/2026-12-12/material-label-eval-54380e0b/；edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/material_labels/50403589363948af89422893036abb18/ — 本轮34帧抽样、独立上下文实际prompt/原文报告/冻结回执与公开只读副本；原输出SHA b1b6f339478f8939073b8d832a7ea195a5f04f822da8aeecb3e55f24fa03a6d4
+- projects/ai_video_management/libs/domain/value_objects/eval_reviewed_grader__valueobject.py；libs/application/commands/eval_suite__command.py；libs/infrastructure/readers/eval_suite__reader.py；libs/common/eval_evidence.py；apps/eval_suite_job/main.py；tests/test_eval_reviewed_grader.py — 聚合真实独立评分，来源/当前输出/正文违规计数核验，CLI review入口
+- projects/ai_video_management/apps/ui/src/lib/evalSuite.ts；src/components/evals/EvalDetailsPanel.tsx；EvalRunVerdict.tsx；EvalResultPanel.tsx；useEvalDetails.ts；test/eval-suite.test.tsx；e2e/eval_suite.spec.ts — 新run正确案例绑定和验收语义、可见文字与时间、Report默认最新run
+- projects/ai_video_management/README.md；specs/development/ai_video_management/final_specs/spec.md — 本轮范围和独立验收/抽样限制契约
+
+验证: 一位fresh-context Codex独立验收人实际浏览34个缩略样本并核对7张原尺寸帧，V01–V06正文违规，均不符合独立提醒页例外；未接收已知负例位置或旧结论。没有重跑制作，没有全片逐帧通过声明；费用与完整观看覆盖率为null。56项后端、10项前端、2项Chrome dev-mode E2E及tsc/Vite构建通过；来源/输出/计数复核通过，截图已看。配置/技能/工作流检查通过；构建有既存大chunk提示，生产模式E2E未跑。
+费用: 独立验收代理1次，无外部生成服务调用；工具未回报计费，费用未知
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 460 — 2026-12-13 11:56:56
+Source: user_input/follow_ups/202612.md - section 460
+Summary: 审查 Eval Suite 流程正确性，核实逻辑缺陷并提出改进建议
+
+Auto-updated:
+- user_input/follow_ups、user_input/revised_prompt.md、changelog.md — 只记录本次检查。未修改 Eval Suite 业务代码、案例、历史运行或评分。
+
+验证: 只读核对3条真实运行和两套冻结材料，图片占比原始 storyboard.json 已偏离冻结版，冻结件与契约回放通过。后端56、前端10、Chrome开发模式端到端2项通过。隔离复现重试后旧证据仍通过、多trial被末条评分代表、违规与覆盖不足仍可通过、非9:16和缺少独立判断仍可通过、审查重建混入制作、制作报告误称重评与文本输出白屏。建议先绑定执行批次和评分版本、按任务聚合，再校验覆盖与适用条件。未新跑模型或制作任务。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 461 — 2026-12-13 12:14:37
+Source: user_input/follow_ups/202612.md - section 461
+Summary: Eval Suite 以避免双向误判为首要原则，提出判定边界与测试改进建议，本轮仅讨论方案
+
+Auto-updated:
+- user_input/follow_ups、user_input/revised_prompt.md、changelog.md — 记录用户对双向误判零容忍的目标。本轮仅提出方案，不改实现或历史评分。
+
+验证: 依据460的实际复现区分可证明断言、不可判定及证据失效。未实施或重跑评测，不承诺开放语义任务零误差。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 462 — 2026-12-13 12:51:49
+Source: user_input/follow_ups/202612.md - section 462
+Summary: 落实461，限制自动判定范围，分离证据和历史评分，核对执行与规则绑定，修订前后端并回归验证
+
+Auto-updated:
+- projects/ai_video_management/libs/common/eval_*、domain/entities/eval_*、domain/value_objects/eval_*、application/{commands,queries}/eval_suite*、infrastructure/{readers,writers}/eval_suite*、apps/api/routes/eval_suite* — 五态整轮判定、单命题准入及校准、执行修订和来源复核、意见隔离、追加重试、任务分流和严格比较。
+- specs/development/ai_video_management/_internal/eval_suite/workspace.json 版本6、projects/ai_video_management/README.md、apps/ui/src/lib/evalSuite.ts 与 components/evals/ — 限定 JSON 断言，区分历史意见、可复算事实与当前结论。三次旧运行、历史评分、冻结材料不改。
+- projects/ai_video_management/tests/test_eval_*.py、apps/ui/test/eval-suite.test.tsx、apps/ui/e2e/eval_suite.spec.ts — 增加双向误判、状态组合、变异、篡改及三条真实记录回归。
+
+验证: 后端86项、前端12项、Chrome prod-mode 3项通过，TypeScript、Vite 构建、冻结材料及契约回放通过；构建有大包提示，冻结前的 storyboard.json 已漂移。同步、skills及目录检查通过。仅启动8766供本机复核，5174连接其他会话旧后端未重启。无模型调用或正式评测新增。自动结论仅限已登记的结构命题，语义无法保证零误差，三条历史记录当前均无法判定。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 463 — 2026-12-13 17:01:22
+Source: user_input/follow_ups/202612.md - section 463
+Summary: 针对读预览时网络中断误报为文件不存在，区分异常并提供重试
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/EpisodePreviewPage.tsx — 分辨音频清单 404、连接故障、服务异常和内容错误；短暂故障仅重读清单两次，提供手动重试
+- projects/ai_video_management/apps/ui/test/audio-storyboard-preview.test.tsx — 添加故障恢复、上限、手动重试和格式错误回归
+
+验证: 单集与音频预览两组 21 项测试通过，tsc --noEmit 通过。5174/8766 中英文文件接口显式绑定本地源端口后均返回 200 且与磁盘一致。本机出现 ERR_NO_BUFFER_SPACE 和 WinError 10055，普通在线浏览器复测超时，未宣称恢复。未停止其他应用或调整系统端口。
+费用: 无新增外部服务请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 464 — 2026-12-18 21:59:42
+Source: user_input/follow_ups/202612.md - section 464
+Summary: 仙剑重拍的游戏原作资料逐场采集、预览和人工复核
+
+Auto-updated:
+- projects/ai_video_management 的应用、领域和读写层与 /api/game-capture — 在用剧显式启用，按批入库，核验媒体、人物实得朝向、历史版本和审阅决定，处理补采与前场未确认的写入阻断。
+- projects/ai_video_management/apps/ui 和 specs/development/ai_video_management — 增加剧入口、逐件预览、对白检索、整场审阅与动态交接单。
+
+验证: 素材库与导航、入口保护和启动相关后端 143 项通过。隔离测试覆盖替换、复审、过期写入、损坏和越界，实机库保持待审。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 465 — 2026-12-18 22:34:47
+Source: user_input/follow_ups/202612.md - section 465
+Summary: 游戏取材用左侧层级导航，按大关卡、场景、类别查看并审阅
+
+Auto-updated:
+- apps/ui/src/components/gameCapture 与 lib/gameCapture.ts — 左栏依关卡、地点、场景、类别和人物展开，加入手机目录、单件定位、定位原片时码和按场审阅入口。
+- libs/common/game_capture.py、采集读取器及应用说明 — 文件实际尺寸、起止时间与回看基准分开，原始画面只读。
+
+验证: Chrome 实测桌面和 360 像素起的窄屏，剧首页往返、重载选中、动作和录音可播放。G001 锅铲落点从采集 60.922 秒定位到记录内 60.252 秒，扣除了实录的 0.670 秒起点。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 466 — 2026-12-18 23:01:03
+Source: user_input/follow_ups/202612.md - section 466
+Summary: 第一场试片的 Codex 人物图下载因中文文件名失败。处理 HTTP 返回产物 URL 非 ASCII 字符，复用原请求 ID 补收并加回归验证。
+
+Auto-updated:
+- tools/media_client.py、tools/tests/test_media_client_paths.py — HTTP 传输侧只编码文件 URL 的路径，保留已转义段与查询。已完成的角色定妆图沿原请求取回。
+
+验证: 中文、中文空格和既有转义的三种下载地址通过。媒体客户端与声音、对白预览相关测试合计 21 项通过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 467 — 2026-12-18 23:35:26
+Source: user_input/follow_ups/202612.md - section 467
+Summary: 让有声故事板按实际剪辑时码显示动作补帧、字幕和可切换的配乐，把试片与实机证据互链，给采集员留下动作前中后的核对依据。
+
+Auto-updated:
+- apps/ui/src/components、lib/episodePreview.ts、lib/episodeStoryboard.ts — 静帧有声试片、双混音、字幕、全屏、画面时码意见和 ZIP 下载。实际播放中延迟资源换版，避免后台变动打断或片尾闪回。
+- 游戏素材库读取与预览 — 验证可选的动作关键帧和镜号对照。游戏原片、试片、故事板、造型和复盘互相可达。工作流目录登记共用代码，项目说明、功能规范与验收同步。
+
+验证: 前端 53 组 297 项通过并构建成功。Chrome 完整播放时触发两次文件更新，31 次画面、36 条字幕均按时出现且无中断。断网及网页均验证写意见、切镜和导出。工作流覆盖页 269/269 已编号，原有 13 条教学资料未登记引用与改前一致，全局工作流测试 1 项失败、1 项因平台跳过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 468 — 2026-12-19 08:45:51
+Source: user_input/follow_ups/202612.md - section 468
+Summary: 复查首场实玩与关卡场景左栏，将试镜候选和同场实际对照放入导航。
+
+Auto-updated:
+- projects/ai_video_management/apps/ui/src/components/gameCapture、lib/gameCapture.ts 与游戏库读取层 — 关卡至当前场左栏新增人物试镜与角色筛选。单人互斥选择、本机恢复、双图对照、试片原造型、实机人物回看和原图下载。
+- 项目 README、终版规范、验收标准与工作流目录同步，新增前后端隔离测试。
+
+验证: 游戏库后端 24 项、前端 53 组 298 项通过，生产构建成功。Chrome 实测 360 到 1440 宽的成对比较、选择、刷新、复制和跳转。原 74 件游戏资料、审核记录与试片保持有效。工作流覆盖页 270/270 已编号，原教学资料 13 条未登记引用与上次相同。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 469 — 2026-12-19 09:26:02
+Source: user_input/follow_ups/202612.md - section 469
+Summary: 随第二轮试镜交付，纠正按角色筛选后仍显示总张数的问题，标出轮次，统一用试镜照计数。
+
+Auto-updated:
+- CastingGallery.tsx、game-capture.test.tsx、项目 README 和终版规范 — 标出轮次与筛选范围内试镜照张数，原试片定妆不计入候选。
+
+验证: 前端 53 组 298 项全过，生产构建通过。独立 Chrome 校验第 2 轮全图 20 张，左右角色 10 张各自显示，360 至 1440 宽的并排、点击、原片、刷新和复制均正常，实机版本号未改。
+
+No conflicts found in: 仅改前端显示与验证，没有重置原审阅状态。
+
+
+## Follow-up 470 — 2026-12-19 10:47:25
+Source: user_input/follow_ups/202612.md - section 470
+Summary: 允许在剧方点名的相邻一场提前入库与预览，保留逐场人工通过和不同勘景批次的独立时码
+
+Auto-updated:
+- libs/common/game_capture.py、libs/infrastructure/daos/game_capture__dao.py、libs/application/mappers/game_capture__mapper.py 及 commands/game_capture__command.py — 按剧的 preview_scene 允许紧邻场的预采，前场未确认时禁止后一场整场通过。
+- apps/ui 的 gameCapture、StoryboardPreviewPage、EpisodeFilmPreview、StoryboardFeedback — 取同批录像时码，交叉定位场或镜，给多场意见附上场名。更新管理项目 README 与 final_specs/spec.md。
+- tests/test_game_capture.py 和 apps/ui/test — 覆盖相邻场、跨批回看、试剪与对白排练定位、相同镜号反馈。
+
+验证: pytest 游戏取材和写入来源 91 项，前端 4 文件 45 项均通过。tsc 与 Vite 构建成功，现有大分块警告未消。浏览器核对 G002 原件定位、手机页、85.05 秒试剪与 126.05 秒对白入口、44 个镜头链接和断网导出反馈。
+费用: 无新增收费调用。
+
+No conflicts found in: 未开启预览场的剧保持逐场顺序，单场反馈标签不变，界面与后端均保留用户整场通过权。
+
+
+## Follow-up 471 — 2026-12-19 12:10:32
+Source: user_input/follow_ups/202612.md - section 471
+Summary: 统一项目内素材、资产、游戏、听审、试片与故事板导航，逐镜回看参考卡
+
+Auto-updated:
+- apps/ui/src — 游戏素材和旧 screen 深链回到 AI Video 应用导航。通过剧级卡片清单提供人物、试音、对戏、鸟瞰热点、楼层和道具入口。剧首页与故事板、试剪支持反查和定位。
+- apps/ui/test/continuity.test.tsx、管理项目 README 与 final_specs/spec.md — 补充隔离、链接定位、切换对戏与移动版规则。
+
+验证: 8 文件 60 项前端测试和 42 项 Python 回归通过。tsc、Vite build、变更区 diff --check 通过，构建保留已有大分块警告。Chrome 1440 与 390 像素视口检查导航、试音、地图、游戏库、故事板、试剪和关联跳转，49 卡遍历无 HTTP 或页面异常。
+费用: 无独立收费请求。
+
+No conflicts found in: 未增加站外页面。没有清单的剧保留原导航。不重写原审批、游戏批次或用户反馈。
+
+
+## Follow-up 472 — 2026-12-19 13:00:03
+Source: user_input/follow_ups/202612.md - section 472
+Summary: 仙剑重拍使用单一左栏，故事板内联有声预览，按关卡与场景查看实机素材，兼容旧链接。
+
+Auto-updated:
+- apps/ui/src 下的剧页与左栏统一连续性卡片剧的审阅入口。故事板内联有声预览，场景和镜号联合定位，制作模块与源文件默认折叠。
+- 游戏素材按场景、类别、人物和单件在同一左栏展开。右侧预览保留原实录时码与审阅，旧链接定向到剧内。
+- 补充 apps/ui/test/continuity.test.tsx、README.md 及 final_specs/spec.md。
+
+验证: 前端 11 个测试文件 78 项通过，生产构建及 git diff --check 通过。Chrome 实测两场 44 镜、G002 人物对白与原片、暂停与返回、人物卡反查、旧链接和 390/1190/1440 宽度。记录在 .audit/adhoc_agents/2026-12-19/ai_video_management-20261219-125948/verify.log。
+费用: 仅本地前端开发和验证，无外部生成。
+
+No conflicts found in: 保留未启用剧的导航及旧链接，未改采集登记、游戏存档、故事板原件或审批。
+
+
+## Follow-up 473 — 2026-12-19 13:54:52
+Source: user_input/follow_ups/202612.md - section 473
+Summary: 剧目恢复编号模块，资产库按人物、道具、背景集中展开，并查补出声人物竖屏试镜。
+
+Auto-updated:
+- 恢复剧名下 0–7 模块。1_资产库分人物、道具、场景背景，支持检索和卡内视频。3_影视改编整合试剪与故事板，4_Prompt编译与出片分画面提示词和视频编译。
+- 《仙剑》两场 53 卡，复用李逍遥、李大娘并补齐苗人头领 6 秒竖屏试镜。新增四张拾取物道具图与实机对照，人物卡关联全部 32 句对白。同步两处 README 以及项目规格与测试。
+
+验证: 前端测试 11 文件 80 项与生产构建通过。Chrome 逐卡播放、切换音轨、查三类资产与场镜、检查旧模块与 4 下画面提示词。校验 258 张图、3 段完整视频、新增人物远程转写、44 首帧及 16 插入提示。shot_pack sync/check 因 ep01 缺正式 prompts.json 未能执行，整集仍待审。审计 .audit/adhoc_agents/2026-12-19/ai_video_management-20261219-135550。
+费用: Seedance 2.5 新增 1 条 6 秒，提交回执 credit_count 120。Codex 内置出图 4 张，媒体服务远程转写 1 次，其余费用未给出。
+
+No conflicts found in: 保留旧角色试镜、定妆三视图、试剪原有音轨、原始游戏素材与其他剧工作流。未提交正片或批准整集。
+
+
+## Follow-up 474 — 2026-12-19 14:17:55
+Source: user_input/follow_ups/202612.md - section 474
+Summary: 李大娘、苗人头领各加 5 个可对比的新声版，原始试镜留作对照，不覆盖当前试剪。
+
+Auto-updated:
+- 两张人物卡各五版即梦同词试音，保留试镜原声和早期声样。支持盲听、与同一个逍遥片段对戏、连播和标签页内首选。未替换试剪。
+
+验证: 远程转写筛出一条漏字，换声后十条逐字核对通过。26 个 MP3 全量解码和 HTTP 文件哈希核对通过。Chrome 测试 D1–5、H1–5、原声、对戏、换源暂停与窄屏。前端 85 测试通过，构建通过。正式 prompts.json 缺失，shot_pack sync 和 check 未完成。证据 .audit/adhoc_agents/2026-12-19/ai_video_management-20261219-141721。
+费用: 媒体服务即梦 11 条含一条淘汰，远程 ASR 4 批。费用未知，未提交视频。
+
+No conflicts found in: 保持现有 Seedance 试镜及其声音、整集听审状态和试剪原样。
+
+
+## Follow-up 475 — 2026-12-19 14:19:43
+Source: user_input/follow_ups/202612.md - section 475
+Summary: 合并连续性卡片和原始资产树，原文件与管理操作跟随人物、道具和背景，不再设置平行目录。
+
+Auto-updated:
+- 去除平行的资产管理与原件及重复画廊操作。63 个目录并入 53 张卡，卡内预览原件，保留提取功能。旧链接按人物或原目录定位。同步前端用例、README 与规格。
+
+验证: 12 个前端测试文件 85 项通过，生产构建及 diff 检查通过。Chrome 验证三大类数量、人物和道具原件、客栈五个角度、旧角色页和旧资产深链。未执行会改写原件的重提操作。
+费用: 本地前端开发，无新增生成任务。
+
+No conflicts found in: 复用原文件和资产接口，未移动或删除文件。共享库和未启用的剧保留原入口。
+
+
+## Follow-up 478 — 2026-12-19 14:52:13
+Source: user_input/follow_ups/202612.md - section 478
+Summary: ST17 视觉审查回归与盲测
+
+Auto-updated:
+- 新增 ST17 首帧物理盲审案例、原图与局部对照、独立评分条件和冻结校验。登记用户缺陷。沿用 visual-detection，按案例区分评分依据，保留旧题和历史运行。未修改生产图与审查规则。
+
+验证: 独立 Codex 按现行 physics v8 重放。P5 阻断肩臂异常，未解释握向冲突，严格 0/1，正式判定 INCONCLUSIVE。运行 5f69334ccf794d7f944355a300181499。冻结校验、后端 86 项、前端 13 项、构建及 Chrome 案例和报告核对通过。
+费用: 未生成媒体。独立盲审一次，费用未知。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 476 — 2026-12-19 14:46:40
+Source: user_input/follow_ups/202612.md - section 476
+Summary: 按用户反馈重试两条李大娘真人试镜原声，突出中年客栈掌柜的职业口吻，人物卡内同句比较。
+
+Auto-updated:
+- 《仙剑》李大娘补拍 L1、L2 两条 7 秒 Seedance 2.5 竖屏原声试镜，各用当前正面定妆图，不上传参考声音。人物卡并排播放和单听，折叠保留旧版。
+
+验证: 两条均为 720×1280 有声，逐秒抽帧、远程转写、浏览器切换与移动宽度测试完成。首字及人名有识别差异，待用户听选。AI Video 相关 87 项测试及构建通过。
+费用: 经媒体服务提交 2 条 7 秒独立视频及试镜转写，费用以服务记录为准。
+
+No conflicts found in: 保留 S33 原试剪与初选资料，用户未放行整集。
+
+
+## Follow-up 477 — 2026-12-19 14:48:25
+Source: user_input/follow_ups/202612.md - section 477
+Summary: 按用户选择锁定黑衣首领 H5 试剪对白，逐一核对所有有对白人物已有 Seedance 竖屏试镜。
+
+Auto-updated:
+- 黑衣首领选定 H5，第二场三句更新到三种剪辑混音和排练版，字幕按新停顿调整。实机补采说话者醉道士单独拍 7 秒 9:16，接入已有角色卡，增加剧内说话者与试镜核对脚本。
+
+验证: 四位有对白者 6 条有声试镜。前两场 44 镜 32 句不变。H5 三句原声与成混片段做远程转写，成混第二句多识别一字，直接复用 H5 声样。实测人物卡、H5 逐句定位与四条音轨播放。醉道士转写服务返回未知，未通过听审。未编译 prompts.json，shot_pack sync/check 均未成功。
+费用: H5 复用已选样音一条，补配两句。醉道士 1 条 7 秒 Seedance 及相关远程转写，记录归人物目录，未重发视频。
+
+No conflicts found in: 保留原视频和旧混音，未把补采加入主线。两场之外无剧情推进。
+
+
+## Follow-up 479 — 2026-12-19 15:15:53
+Source: user_input/follow_ups/202612.md - section 479
+Summary: 以 ST17 讨论分维度评分及关键项判定
+
+Auto-updated:
+- 讨论 ST17 审查检出的维度、证据和关键项汇总方案，仅记录讨论，不修改评分或运行。
+
+验证: 对照冻结案例、既有审稿和项目五态判定规则。未进行新盲测。
+费用: 无生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 481 — 2026-12-19 15:43:17
+Source: user_input/follow_ups/202612.md - section 481
+Summary: 李大娘试镜改用亮脆、清透、能镇住大堂的中年老板娘标准普通话，移除地域口音和粗哑导向，留存已拍历史。
+
+Auto-updated:
+- 李大娘改为清亮、干脆、干净有底气的标准普通话。把掌柜气势写进迎客、点人、派活三个动作。人物卡标注 L1、L2 旧版，另存 L3、L4 试镜稿。
+
+验证: 两份试镜稿由生成入口本地解析通过，均为同一正面定妆图、零音频参考、7 秒 9:16。两句台词一致，核对无地域及粗哑引导。未生成音视频。人物卡及关联材料校验通过。
+费用: 本地修订，无新增外部媒体请求。
+
+No conflicts found in: 保留 L1、L2 原提示词、回执与试镜，未改变两场混音或放行状态。
+
+
+## Follow-up 480 — 2026-12-19 15:42:38
+Source: user_input/follow_ups/202612.md - section 480
+Summary: Eval Suite 多维 rubric 与关键项闸门
+
+Auto-updated:
+- Eval Suite 单帧多维评分定义、追加式重评 API 和命令、引用与原图复核、关键项闸门和可比版本对照。ST17 首个七维案例接入 Test Case、Runner、Report，保留正式自动判定和历史二元意见。同步 README 与规格。
+
+验证: ST17 既有运行 5f69334ccf794d7f944355a300181499 原文重评 60/100，部分命中，握向与因果推理不达标。七条引文一致。97 后端、15 前端、构建和 4 个生产模式端到端测试通过（旧素材懒加载超时后单独复跑通过）。版本对比用隔离测试数据验证，真实 ST17 仅一轮。未重跑独立审查。
+费用: 无媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 482 — 2026-12-19 15:46:31
+Source: user_input/follow_ups/202612.md - section 482
+Summary: 按用户确认提交两条李大娘 L3、L4 亮脆掌柜普通话 9:16 Seedance 试镜，回收检查并挂到 AI Video 人物卡。
+
+Auto-updated:
+- 用户确认后按 L3、L4 原稿各提交一次 Seedance 2.5，收回两条 7 秒 9:16 同期声试镜。AI Video 李大娘人物卡默认展示两条新片及音频，L1、L2 折叠保留，试剪音轨未改。
+
+验证: 请求与已确认稿哈希一致，各只用一张定妆照。两条 720×1280 有声，抽帧核对。远程转写起声分别为嗨、嘿，其余台词齐全，声音待用户听选。浏览器验证新旧片、音频、互斥播放及手机宽度，UI 88 项通过、构建通过。正片缺少 prompts.json，shot_pack sync 和 check 未完成。
+费用: 两条 7 秒 720p Seedance 及两次远程转写，费用以媒体服务记录为准。
+
+No conflicts found in: 原声试镜不影响整集听审与放行，保留既有候选和声线决定。
+
+
+## Follow-up 483 — 2026-12-19 16:21:12
+Source: user_input/follow_ups/202612.md - section 483
+Summary: 李大娘正式选 L4，应用到人物卡及余杭两场对白和在用试剪，保留 H5、旧版与原始试镜。
+
+Auto-updated:
+- 《仙剑》李大娘选用 L4，角色卡、试镜声轨、对白排练与两场配乐预览已同步。保留此前声样与回执。
+
+验证: 核对李大娘9镜正式参考与L4原声指纹。整集试听241.1秒，用户确认已听。排练用12句L4，第17镜远程任务状态未知，已注明旧声实为节奏占位，正式拍摄参考只用L4。
+费用: 经服务补齐对白与转写，费用按实际请求日志，未知任务未重提。
+
+No conflicts found in: 仅修改本剧素材与试听，未动其他剧或确认第二场拍摄。
+
+
+## Follow-up 484 — 2026-12-19 16:21:45
+Source: user_input/follow_ups/202612.md - section 484
+Summary: 第一场木头剑正式镜头制作准备与交付，含实机背景音乐和媒体服务原创配乐，L4 更新后整集听审与第一场放行。
+
+Auto-updated:
+- 按用户整集听审回复仅拍摄《木头剑》第一场。李大娘 9 处声音参考全为 L4。22 条 Seedance 同期表演剪成 100 秒，混合游戏原曲和媒体服务新配乐《床脚那片木楔》，交付 ep01/previews/s1_cut_v3，附剪辑表、声音分轨和 22 镜跳转入口。
+
+验证: 22 个原条回执独立，拍摄包 check 22 份通过。整场混音远程转写与独立回听后剪除重复问句，修正字幕和横闩，v3 独立复查可供用户审看。1280×720 全解码 2400 帧，音频 100 秒、-18.6 LUFS、真峰值 -1.1 dB。Chrome 实播及 22 处跳转高亮复测通过。部分原条远程转写未知，未视作通过，整场混音转写完整。
+费用: 仅第一场正式视频 131 秒，22 份回执合计 2620 积分。剪辑修订未重拍。
+
+No conflicts found in: 保留历史试剪与其他会话改动，第二场未拍，未对外发布、未代用户锁片。
+
+
+## Follow-up 485 — 2026-12-19 18:55:55
+Source: user_input/follow_ups/202612.md - section 485
+Summary: 三例手部回归与图片自审
+
+Auto-updated:
+- s1_cut_v3 ST2、ST5、ST13 三例图片检出，逐项证据与对照图、测试和回放。仙剑剧级图片自审按肩臂连续、掌指朝向与接触、关节受力检查，审查单逐图评分并绑定首帧及插图指纹。未改成片或生成参考。
+
+验证: 三例冻结证据对照原视频与出片记录通过。独立图审 ST2 20 到 95（转为待复核），ST5 100（交握落点条件性阻断），ST13 100（拍前图和成片帧阻断）。97 后端、18 前端、40 审查工具测试、构建、浏览器案例及报告核对通过。三例为已知负例，不推断泛化或整片通过。
+费用: 4 次 Codex 独立图审，未调用生成服务，费用未回报。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 486 — 2026-12-19 18:56:07
+Source: user_input/follow_ups/202612.md - section 486
+Summary: 对比正式剪辑与原分镜，修正四镜手部动作及衔接，交回第一场审看。
+
+Auto-updated:
+- 第一场剪辑 v5。第 2 镜取枕边脸部，第 5 镜递手、扶床分切，第 7 镜笑骂接木剑，第 13 镜改为抬眼和问话。同步分镜、拍摄提示、机位、实拍帧、排练页面和相邻第 6 镜起手说明。保留历史原条。未重拍。
+
+验证: 镜头资料包 22 份；四镜 485 帧与选段逐帧比对，其余 1915 帧与 v3 比对。独立观众复核 8 张目标图、8 张邻图和动态，按反馈将第 5 镜切点提前 9 帧至第 506 帧，再次独立复查通过。验证成片 100 秒，AAC 和 38 条字幕与 v3 哈希一致，Chrome 实播与 22 个时间轴按钮正常。
+费用: 原有 Seedance 正式条本地重剪，未发新生成请求，额外积分为零。
+
+No conflicts found in: 只修第一场。局部取景放大且第 5 镜扶床段轻微放慢，已保留上版，未对外发布，未代用户批准锁片。
+
+
+## Follow-up 491 — 2026-12-19 19:20:11
+Source: user_input/follow_ups/202612.md - section 491
+Summary: 纠正 ST2 目标及重测图片自审
+
+Auto-updated:
+- ST2 更正到圆枕旁贴床侧右臂，放大、判题、评分及历史提示同步更正。仙剑增加 H4 双侧遮挡审查。原始 20 和 95 分评错对象，不纳入更正题。
+
+验证: 新盲审 af9fe234d8d74ceea9998c81620e1f90 独立定位 A/B 右肩袖截断观感，两图待复核，检出 100。18 项前端、生产构建、冻结校验及浏览器通过。
+费用: 一次独立图片审查，未生成媒体
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 492 — 2026-12-19 19:20:48
+Source: user_input/follow_ups/202612.md - section 492
+Summary: 移除 ST5 案例和可运行配置，保留历史与制作原件
+
+Auto-updated:
+- 移除 ST5 案例、可运行配置与导航。保留原片和历史评分依赖的两张证据图。
+
+验证: 旧链接回到目录，评分定义返回 404，历史报告仍可复核。18 项前端测试通过。
+费用: 无生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 487 — 2026-12-19 19:15:00
+Source: user_input/follow_ups/202612.md - section 487
+Summary: 删除第一场第 5 镜开头伸向鞋边的整段画面，直接接扶床，同步分镜、字幕、声音和时间轴。
+
+Auto-updated:
+- 第一场 v6 删除第五镜开头 18 帧。重接扶床到床脚，更新音乐、字幕、缩略图和分镜。
+
+验证: 对照 v5 与原始帧，487→488 直接进入独自扶床，19–34 秒独立观众核验通过。全片 2382 帧、22 个跳转实测。
+费用: 本地剪辑，无额外视频生成。
+
+No conflicts found in: 保留 v5 和旧原片，未改变台词。
+
+
+## Follow-up 488 — 2026-12-19 19:15:33
+Source: user_input/follow_ups/202612.md - section 488
+Summary: 用户授权第7镜单独重拍，改为较宽的中景，接第6镜视线再切木剑，合入删除鞋边镜头后的版本。
+
+Auto-updated:
+- 第一场第七镜重拍宽中景，接木剑，使用 L4 参考和新同期声，归入 99.25 秒 v6。
+
+验证: 原条及全片远程转写，独立观众复核第 640–742 帧中景与 743–779 帧木剑，实测播放器。
+费用: 按授权只重拍一条 7 秒，服务回执 140 积分。
+
+No conflicts found in: 不改变其他正式条或向后续场次扩展拍摄权限。
+
+
+## Follow-up 489 — 2026-12-19 19:17:33
+Source: user_input/follow_ups/202612.md - section 489
+Summary: 第二场有声可审预览，逐画面检查新评测及技能，核对声音、跳转、交付链接。
+
+Auto-updated:
+- 第二场五百文 22 镜 24 幅有声预览，更新接袋、白巾、门环和门边坐姿等六处画面。
+
+验证: 以最新 H1 到 H4 独立逐图复核，24 张指纹与导出图一致。复核 ST2、13、17 冻结案例，40 项审查工具回归通过。没有重跑历史盲测。
+费用: Codex 分镜与本地审看视频，未提交第二场正式镜头。
+
+No conflicts found in: 保留前版听审音轨，H5 与 L4 不变。
+
+
+## Follow-up 490 — 2026-12-19 19:18:26
+Source: user_input/follow_ups/202612.md - section 490
+Summary: 第一场成片与第二场试听画面独立接入现有 AI Video 左栏，核验评测入口及直达链接。
+
+Auto-updated:
+- 在影视改编左栏加入每场审看和第二至四场连看，保留统一故事板。游戏按剧内显式指定批次可提前查看，仍按序人工批准。
+
+验证: 15 个前端用例、构建、75 项 API 与评测测试通过。Chrome 实测五入口选中、120 次镜头跳转与播放，另查实机逐页及人物试镜。
+费用: 本地代码和浏览器验证。
+
+No conflicts found in: 项目未配置时不改变左栏与既有相邻预览规则。未自动批准游戏场景。
+
+
+## Follow-up 493 — 2026-12-19 19:23:39
+Source: user_input/follow_ups/202612.md - section 493
+Summary: 余杭第二到第四场实机采集与逐场有声故事板、验证和左栏入口
+
+Auto-updated:
+- 续 G002 存档副本主动查看道士二次对白和两位随从支线，登记 G003 与 G004，补两个竖幅试镜、四场总板、三场单看与连看。
+
+验证: 实机入库 9 加 22 件。三场 51 张图全部独立复核，逐镜首中末帧和 3465 帧拼接核对。远程转写及六位说话人、四场分镜同步检查。
+费用: 两位新人物独立试镜 5 秒与 6 秒，回执 100 及 120 积分。另有已审计图片及临时对白，未提交第 2 到 4 场正式条。
+
+No conflicts found in: 保留用户存档与旧版本，停止于收起桂花酒。送餐后同署名随从的分词为改编推定，保留原字与画面。
+
+
+## Follow-up 494 — 2026-12-19 20:13:25
+Source: user_input/follow_ups/202612.md - section 494
+Summary: 按本剧实机门槛头像补十张酒剑仙真人选角照，入原人物卡，保留现有正片人物
+
+Auto-updated:
+- 酒剑仙 J1–J10 十张独立试镜照放入 G003 试镜图库，附对照图及原图包。醉道士人物卡直达试镜，单人可直接并排看，实机人物可跳转本场头像对白。
+
+验证: 目检十张 1122×1402 单人照，原图散列互异，下载与 ZIP 逐项核对通过。相关前端 29 项测试、构建、Chrome 人物卡进入图库、并排、刷新选择及实机对白通过。原卡仅增试镜入口，原场次台账版本不变。
+费用: Codex 内置出图经统一脚本成功十次，费用未知，无视频及声音生成。
+
+No conflicts found in: 未替换现有定妆、声音、三视图、故事板或预览。
+
+
+## Follow-up 495 — 2026-12-19 20:39:14
+Source: user_input/follow_ups/202612.md - section 495
+Summary: 以酒剑仙 J1、J5、J10 为共同参考生成 J11–J20，保留首轮候选并在同一图库对比，不替换定妆。
+
+Auto-updated:
+- 以 J1、J5、J10 三张原图共同参考生成酒剑仙 J11–J20。G003 第二轮试镜图库前十张展示新照，接着可对照旧照。新增第二轮对照图和原图包，醉道士人物卡更新入口文字。
+
+验证: 逐张检查 10 张 1122×1402 试镜照，三参考图与每次回执散列匹配。20 张均不重复，两个压缩包逐图校验，网络下载一致。浏览器初次验证的字符串脚本被 CSP 阻止，改用标准元素断言后，人物卡入口、二十张顺序、并排 J14 与 J10、刷新保留选择及实机对白均通过。
+费用: Codex 图片经统一入口生成 10 张，费用未知，无视频和声音调用。
+
+No conflicts found in: 保留首轮十张原图、旧试镜包、原定妆、三视图和影视改编内容，游戏素材版本不变。
+
+
+## Follow-up 496 — 2026-12-19 20:50:36
+Source: user_input/follow_ups/202612.md - section 496
+Summary: 酒剑仙 J1 与 J17 共同参考，生成十张平视正脸候选 J21–J30，在同一图库保留旧图供对照。
+
+Auto-updated:
+- 酒剑仙以 J1、J17 为双参考，生成 J21–J30 平视正脸照，合入 G003 第三轮试镜。新增本轮十图对照和原图包，前两轮保留。另定位第一场剪辑 v6 并核实原导航、说明模块分工。
+
+验证: 十张逐图目检正脸与目光，三十张文件散列互异。正式 request_log 的十次请求与结果、两参考和提示词均核对，图库三十张、J21 和 J17 并排、刷新保留选择、实机对白及两个压缩包通过。S1 实测从 3_影视改编点入，媒体哈希和长度 99.25 秒一致，22 镜及 1、7、12、22 跳转正常。
+费用: Codex 图片生成 10 次，费用未知，未出视频及声音。
+
+No conflicts found in: 仅新增正脸候选、更新选角入口，未替换定妆、分镜或剪辑，未调整 S1 导航。
+
+
+## Follow-up 497 — 2026-12-19 20:59:04
+Source: user_input/follow_ups/202612.md - section 497
+Summary: 仅参考初选 J1 原图生成同一演员的一张正脸，供对照，不更换已有定妆。
+
+Auto-updated:
+- 仅使用 J1 原图生成独立正脸 JF1，在 G003 第四轮图库与原图放在一起，保留旧图与定妆。
+
+验证: 目检平视正脸，核对首轮 J1 唯一参考与成果的请求日志、文件哈希及媒体读取。人物卡可打开并与新图比较。
+费用: Codex 出图一次，费用未知。
+
+No conflicts found in: 未换演员或替换定妆。
+
+
+## Follow-up 499 — 2026-12-19 21:03:27
+Source: user_input/follow_ups/202612.md - section 499
+Summary: 以 J1 单独作参考再生成十张不同的正脸试镜图 J31–J40，另保留 J1 原图与单独正脸照用于比照。
+
+Auto-updated:
+- 以 J1 为唯一参考完成 J31–J40 十张正脸神态照。试镜图库容量扩大至 64，保留前 30 张及 JF1，新增试镜对照表与本轮下载。
+
+验证: 十张逐图核对，每张 1122×1402，官方审计十次均使用 J1，下载包逐图散列一致。26 项后端和 57 项前端测试通过，构建成功，浏览器核验 41 张排序、并排看及试选保持。
+费用: Codex 图片生成十次，费用未知，无视频或声音服务生成。
+
+No conflicts found in: 旧定妆与试镜源文件保持不变。
+
+
+## Follow-up 498 — 2026-12-19 21:00:00
+Source: user_input/follow_ups/202612.md - section 498
+Summary: 将 S1 正式剪辑独立归入 5_剪辑，3_影视改编的视频只展示分镜预览，保留原直达链接，核验左栏与实际播放器。
+
+Auto-updated:
+- 3_影视改编的视频只展示有声分镜。按当前 37 幅分镜和已有声音制作 S1 分镜预览，S1 正式剪辑 v6 独立归入 5_剪辑，原路径保留。分离审看导航与拍摄绑定文件，切换阶段即重置旧媒体，播放器区分分镜预览与剪辑审看。
+
+验证: 57 项前端、26 项后端及生产构建通过。浏览器实测 5 个分镜预览、1 个剪辑入口和 22 镜跳转，来回切换 S1 视频源、标签和刷新定位正确。374 项原制作输入逐项核对，production_checklist gate 通过，未更改审核和授权。
+费用: 本机将 37 幅已有分镜图和四场故事板的第一场现有音轨封装为预览，未提交新 Seedance 或音频服务任务。
+
+No conflicts found in: 原标题归档保持，动态 v6 指纹及 URL 不变，保留原剪辑模块内容和既有试镜。
+
+
+## Follow-up 500 — 2026-12-19 21:22:01
+Source: user_input/follow_ups/202612.md - section 500
+Summary: 采用酒剑仙 J39 制作一条 9:16 独立有声人物转身试镜及正侧背三视图，保留旧版、既有分镜和剪辑。
+
+Auto-updated:
+- J39 七秒 9:16 有声定妆试镜、正侧背视图及人物卡已保存，保留上一版。
+
+验证: 核验视频流、关键帧、原声、转写与三视图，人物卡可播放。
+费用: 提交一条人物试镜，实际点数以服务记录为准。
+
+No conflicts found in: 只更新本剧酒剑仙人物卡和试镜，没有提交正片。
+
+
+## Follow-up 501 — 2026-12-19 21:31:51
+Source: user_input/follow_ups/202612.md - section 501
+Summary: 替换出镜分镜和酒剑仙人物资产，重剪分镜预览，继续实机探访并制作 S5–S9 故事板与有声预览。
+
+Auto-updated:
+- S2、S3、S5、S6 中涉及酒剑仙的 17 镜按 J39 重做。实玩余杭补录 G005–G009，新增五场故事板和配音预览。
+
+验证: 检查 17 镜的定妆引用及成片抽帧、49 镜连看和单场跳转，补了童谣和井台配音。
+费用: 图片、临时语音和转写见本剧审计，无新正片。
+
+No conflicts found in: 沿用已有场号及剪辑版本，不替换 S1 正式剪辑。
+
+
+## Follow-up 502 — 2026-12-19 22:02:39
+Source: user_input/follow_ups/202612.md - section 502
+Summary: 逐镜核对 J39 人物和所有用图；通过媒体服务新增三个同句对比声样供选择，不替用户定声。
+
+Auto-updated:
+- 酒剑仙卡增加 A、B、C 同词试音和连听。
+
+验证: 核验三份声样及转写、播放、J39 引用，前端 32 项测试通过。
+费用: 三版即梦试音和转写按服务审计。
+
+No conflicts found in: 用户可以随时切换试听，保留定妆原声。
+
+
+## Follow-up 505 — 2026-12-19 22:14:33
+Source: user_input/follow_ups/202612.md - section 505
+Summary: J39-A 设为首选并替进分镜试听，保留其余备选。
+
+Auto-updated:
+- A 版作为当前审看偏好，酒剑仙十句预览对白重配并重混。
+
+验证: 远程转写，核实十句来源、音轨、场次和第 1 集预览。
+费用: 临时配音及转写按项目审计。
+
+No conflicts found in: 保留 B、C 与定妆原声，没有代用户锁声。
+
+
+## Follow-up 503 — 2026-12-19 22:09:58
+Source: user_input/follow_ups/202612.md - section 503
+Summary: 补齐有台词人物卡与9:16试镜，接第9场实机探索，制作第10至19场有声分镜。
+
+Auto-updated:
+- 完成 S10–19 的 87 镜故事板与连看，补齐适配角色卡、三视图和试镜，酒剑仙沿用 J39 暂用 A。
+
+验证: 已对照原图和当前首帧逐镜审看。浏览器检查单场与跨场播放。铁臂神鹰三句仍只有字幕和配乐，S16–17 按回听校时。
+费用: 出图与声音经已审计服务，未知请求只查询原任务。
+
+No conflicts found in: 不更改第一场正式剪辑，未代替用户确认试镜或许可拍摄。
+
+
+## Follow-up 504 — 2026-12-19 22:12:58
+Source: user_input/follow_ups/202612.md - section 504
+Summary: 按剧情落点分集，约五分钟，左栏分集审看。
+
+Auto-updated:
+- 影视改编保留同一总故事板，按剧情停顿分集，左栏单集与场次一起展开。
+
+验证: 六组声画预览按分场切分，第一集 5 分 08 秒，其余均少于 5 分钟，第六集先看开头。
+费用: 复用单场素材重编，未追加正式镜头。
+
+No conflicts found in: 不重编号已有场次和正式镜头，保留原有跨场审看入口。
+
+
+## Follow-up 506 — 2026-12-19 23:10:56
+Source: user_input/follow_ups/202612.md - section 506
+Summary: 接续河口存档，按剧情分集进行游戏取材与有声预览，优先处理新角色、空间和战斗细节。
+
+Auto-updated:
+- G020–119 一百场实机入库，20 组原声实录与三格取材板、三次复战、六组半速拆招、苏州原页。真人造型有声分镜推进到 S40，本批 S20–40 完成 21 场 135 镜。G041–119 仍为实机取材，需继续定妆和改编。
+
+验证: 校验 103 条实录、37 条竖幅试镜和 77 个预览文件。浏览器核对 300 张取材定位与 531 张拆招定位，另存敌方 201 次动作。S20 一句声音状态未知，保留字幕音乐。
+费用: 按已给授权进行人物短试镜、图片和临时音频制作。游戏原声与本剧配乐用于审看，没有追加正式视频拍摄。
+
+No conflicts found in: 实机原片放在调研，资产卡按原分类，影视改编只放静帧预演，保留人工选择与正式剪辑。
+
+
+## Follow-up 507 — 2026-12-20 05:43:24
+Source: user_input/follow_ups/202612.md - section 507
+Summary: 核对进度并续采苏州林家堡后主线，按剧情切分可审片段，推进真人分镜
+
+Auto-updated:
+- 接续 G120–G219 一百场。20 章 48分59秒剧情剪辑与分章三格板、完整实录、8 组拆招和同档复战对照入左栏分组。21 幅跨章影视构图剪成《一百文》，补充场景、人物原页、技能与道具资产。正式剧版静帧预演新增 S41–47 共54镜，分集到第七集。G048 后未逐场完成真人改编。
+
+验证: 核验2338份新取材文件、83处战乐、双方988次动作原帧、37条试镜和136组预览。100场原片和剪辑共600个三格定位，507个拆招点，20分章、七个新场和两集预览浏览器试播。独立首帧审查、22个既有拍摄包与场板核对。前端相关23测通过，构建成功。
+费用: 图片和对白调用已审计的项目服务，未追加正式Seedance拍摄，不估算实际扣费。S45及S47字幕按回听定位，S46第七镜以实景空镜回忆处理。
+
+No conflicts found in: 保留原始存档、首次失败复战证据、定妆选择、审阅状态和原有导航路径。取材视频与真人分镜、正式剪辑分开。
+
+
+## Follow-up 508 — 2026-12-20 08:47:53
+Source: user_input/follow_ups/202612.md - section 508
+Summary: 以游戏原画为准，为赵灵儿、林月如各生成十张同条件正脸候选照，在 AI Video 中供比较，保留现选角。
+
+Auto-updated:
+- 赵灵儿 Z1–Z10、林月如 Y1–Y10 各十张正脸试妆，挂人物卡与 G189 双人比较及整包下载。
+
+验证: 核对原游戏头像和二十个独立图像指纹，浏览器逐张放大、跨角色并排、选择和压缩包校验通过。
+费用: 经媒体服务审计生成二十张 Codex 图片，未提交新视频或配音。
+
+No conflicts found in: 保留两人原定妆卡与声音，未代选。
+
+
+## Follow-up 509 — 2026-12-20 08:50:23
+Source: user_input/follow_ups/202612.md - section 509
+Summary: 按游戏路线重采仙灵岛、水月宫，重做空间背景并核对人物卡与故事板引用，在资产库按地点和角度分层。
+
+Auto-updated:
+- 实玩重走莲池、宫外及殿内，按地名重分十四组，水月宫十七机位、莲池迷宫六机位，附三张路线图、原声录像和卡内定位回看，旧链接跟随新分类。
+
+验证: 实机去重一百二十七帧，二十三张取景图全部放大核对，回看六张卡二十八个定位。前端四组四十九项与生产构建通过，首场二十二份镜头资料同步一致，场故事板检查通过。
+费用: 二十三张经项目审计的 Codex 出图，三段本机实玩录屏合并，未生成正式镜头。
+
+No conflicts found in: 保留原图和先前分镜、视频，更新场景卡主图，原始存档和录音留在本机。
+
+
+## Follow-up 510 — 2026-12-20 09:20:29
+Source: user_input/follow_ups/202612.md - section 510
+Summary: 对照实机漂叶移动及原作场景，重制仙灵岛和水月宫气氛图，分清普通莲叶、行走叶与载人的渡水厚叶。
+
+Auto-updated:
+- 按实机滑行段落重做仙灵岛、水月宫取景，区分普通睡莲、绿色步道叶和赭金厚渡叶，新增踏上、滑行、转向三张李逍遥动作参考与逐点原声回看。
+
+验证: 三组主图 5+9+17 张逐图看过，浏览器验证图片全部加载并定位至实机 39.6 秒。保留旧版关联分镜，22 份资料包同步与场故事板检查通过。
+费用: 31 张 Codex 静帧均有请求与成功回执，实机回看使用现有原声，没有新增音视频生成。
+
+No conflicts found in: 保留布景旧版、已选演员、原声与过去镜头，叶片厚度及水迹为本剧电影设计。
+
+
+## Follow-up 512 — 2026-12-20 09:25:58
+Source: user_input/follow_ups/202612.md - section 512
+Summary: 按影视改编分集规划展示画面提示词与视频编译，保持实际制作路径及状态，保留旧导航。
+
+Auto-updated:
+- 4_Prompt 按模块 3 的七集组织首帧、插图和现有视频编译节点。逐集按场展示提示词和待编译状态，缩略图复用绑定同一首帧的预览。
+
+验证: 浏览器逐集导航 90、77、49、40、63、43、34 镜。抽查第一、五、七集原图与首帧提示词、第 1 场编译入口。核对全部 396 张缩略图与首帧一致。6 组 63 项测试及生产构建通过。
+费用: 前端读取现有制作记录，没有提交正式视频。
+
+No conflicts found in: 未改制作目录和镜头编号，保留无分集剧的原入口、旧审稿与未分组资料。
+
+
+## Follow-up 511 — 2026-12-20 09:22:35
+Source: user_input/follow_ups/202612.md - section 511
+Summary: 分别生成两组各二十张古装正面候选，按眼型脸型和气质筛选，保留首轮和角色卡。
+
+Auto-updated:
+- 人物第二轮正脸试妆各二十张，赵灵儿 Z11 至 Z30、林月如 Y11 至 Y30。姿态和眼神要求正直清澈，复筛后换入四张新候选。保留首轮和原定妆，提供编号总览和下载。嵌入式选角使用单独的校验接口。
+
+验证: 网页实测逐张放大四十张、跨角色并排比较和下载。独立接口核对照片指纹，读取约 0.7 秒。26 项游戏素材后端测试、64 项前端测试和构建通过。
+费用: 媒体服务留有四十四次 Codex 图片成功回执，角色各二十张进入第二轮。未提交视频或声音。
+
+No conflicts found in: 沿用原游戏素材和人物卡，未替用户决定角色。选角只读路径不返回采集审阅记录，不改变原素材审核条件。
+
+
+## Follow-up 513 — 2026-12-20 09:33:30
+Source: user_input/follow_ups/202612.md - section 513
+Summary: 仙剑页面性能诊断与优化
+
+Auto-updated:
+- 首页只取剧目和教学系列索引，按剧加载导航，文件夹逐层展开，镜头共用物理目录缓存，深链接自动定位。资产清单、游戏素材、审查单、工作流与人物定版状态按需读取，保留旧接口并补充回归测试。
+
+验证: 后端目录相关 60 项、前端 10 文件 96 项和生产模式 Playwright 1 项通过，npm build 通过。本机 8766 Chrome 新上下文各测三次，故事板首图 1.86 秒、st2 首图 1.34 秒、S1 v3/v6 首帧 1.55/1.31 秒（中位数），两版均可跳转播放。修复前三个原测页面 18 秒仍在等待。配置、技能、工作流目录检查通过。
+费用: 本地改动与测试，无收费服务调用
+
+No conflicts found in: 沿用既有树和子目录协议，保留六模块、系列成员、过时标识和旧预览入口。
+
+
+## Follow-up 514 — 2026-12-20 10:11:56
+Source: user_input/follow_ups/202612.md - section 514
+Summary: Z31到50、Y31到50按入围脸小幅变化，姥姥单独二十位强势候选。
+
+Auto-updated:
+- 赵灵儿 Z31–Z50、林月如 Y31–Y50、姥姥 L1–L20 共 60 张正脸试镜已生成并逐图查看，保留旧轮次、原图包和编号。
+
+验证: 本机试镜 API 与浏览器实测 40 和 20 张原图，逐一打开大图，核对选人和并排比较。用户反馈面孔过近，后续按 §516 重选。
+费用: 经制作服务审计调用 Codex 出图，未提交新视频或声音，实际费用以服务记录为准。
+
+No conflicts found in: 保持原定妆和原作截图不变，版本分目录保留。
+
+
+## Follow-up 515 — 2026-12-20 10:11:56
+Source: user_input/follow_ups/202612.md - section 515
+Summary: 按现行仙灵岛与水月宫主图逐镜换图，联动故事板、资产卡、提示词和旧版剪辑预览。
+
+Auto-updated:
+- S31 登岛至 S47 晨门的 123 幅故事板已同步 14 处背景。19 幅沿用新版取景，104 幅另绘，修正镜头参考、走位、资产卡、画面提示和 20 个视频预览。
+
+验证: 47 场 396 镜主预览与分集素材联查，17 场故事板重建。逐镜抽查转码图与配音哈希，3 集及 17 个单场时长、字幕、AAC 音轨保持。浏览器核查 EP05–07、总故事板、导航。现有 22 份出片包同步通过。
+费用: Codex 静帧经制作服务，复用原混音，本地重剪，未生成新声音或正式视频。
+
+No conflicts found in: 保留 S31 出海及此前剧情、原演员和所有审批状态，旧版原图与视频均有快照。
+
+
+## Follow-up 516 — 2026-12-20 11:00:16
+Source: user_input/follow_ups/202612.md - section 516
+Summary: 解除同一面孔锁定，保留服化和游戏神韵，对照脸型并更新试镜入口。
+
+Auto-updated:
+- 移除上轮正脸参考锁，按额宽、面长、眉弓与颧颌比例重新选角。赵灵儿 Z51–70、林月如 Y51–70、姥姥 L21–40 每位 20 张，新建三张选脸总览和两份按角色归类的原图包，人物卡直达。
+
+验证: 逐张查看 60 张新图，浏览器按角色直达各 20 张，逐一打开 60 张大图并核对相应的原件、选中和双图对照，三个总览哈希核对，旧轮保留。
+费用: 60 张均走 Codex 静帧服务并审计。无 Seedance、配音或音乐生成。
+
+No conflicts found in: 姥姥的半妖感采用不同强度的蛇瞳和局部鳞纹。未锁定候选人，正片与故事板保留试片演员。
+
+
+## Follow-up 522 — 2026-12-20 13:39:32
+Source: user_input/follow_ups/202612.md - section 522
+Summary: 媒体模型与调用能力核对升级
+
+Auto-updated:
+- 核对 Dreamina Windows CLI 1.4.22 已与官方包一致。独立媒体服务更新 Seedance 2.6/Flash 文生视频、Seed Audio 1.5、Seedream 5.5、CLI 5.0Pro、ElevenLabs、Suno 与 Rodin 新任务默认版本和校验。制作端同步图片、配音回执与历史展示，保留旧任务和 CLI 多参考 2.5。
+
+验证: 媒体服务含 Suno 分批回归 302 通过，Windows 符号链接权限导致 1 跳过。制作端 14 通过，前端构建通过。隔离 API 已核对新目录，自动审批拦截了空闲重启，当前 8771 仍返回旧目录。未进行真实付费验收。
+费用: 仅目录查询与离线测试，没有提交付费生成。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 517 — 2026-12-20 13:04:10
+Source: user_input/follow_ups/202612.md - section 517
+Summary: 保留脸型差别，提升两位女主的古典美，降低姥姥妖化，更新人物试镜和web总览。
+
+Auto-updated:
+- 人物选角归档 Z71–90、Y71–90、L41–60，保留原始编号和试妆来源。
+
+验证: 三组各二十张，网页总览及各组选图可访问。
+费用: 出图见归属请求记录，无正式视频。
+
+No conflicts found in: 旧候选留档，后续定角进入主卡。
+
+
+## Follow-up 518 — 2026-12-20 13:11:02
+Source: user_input/follow_ups/202612.md - section 518
+Summary: 按叙事节拍重排反应、动作与台词画面，做可回看对照的多机位样片。
+
+Auto-updated:
+- 七集预演加入反打、动作细节、近景和表情切换，保留镜头级时间线。
+
+验证: 47 场 396 镜，分集 441 个剪辑段，分集时点连续，逐镜插图及提示词存在。
+费用: 沿用实机与现有对白，视频本地剪辑。
+
+No conflicts found in: 拍摄版与预演分开，未锁片。
+
+
+## Follow-up 519 — 2026-12-20 13:17:58
+Source: user_input/follow_ups/202612.md - section 519
+Summary: 复核实机节奏，原创梦境与传剑特效段落，结合已有素材试剪并从剧内预览。
+
+Auto-updated:
+- 梦中失剑与十里坡授剑采用可编辑白模，增加单独动作预览入口。
+
+验证: 浏览器播放 6.5 秒及 35.75 秒白模，逐帧相机信息与画面帧数一致。
+费用: 本地 Blender，未提交正式镜头。
+
+No conflicts found in: 依后续指示旧特效试剪退出当前入口。
+
+
+## Follow-up 520 — 2026-12-20 13:22:25
+Source: user_input/follow_ups/202612.md - section 520
+Summary: 核对游戏多角度还原服装，以定角照出角色资产和竖屏试镜，林月如新一轮单独上架。
+
+Auto-updated:
+- Z75 与 L57 发布人物卡、三视图和竖屏静帧试装。灵儿蓝衣过腰，姥姥收淡妖化。
+
+验证: 两条试装均为 1080×1920、7.5 秒，检查画面与声音轨。
+费用: 图像见审计，试装沿用原声。
+
+No conflicts found in: 原造型留档，人物试装未制作动态表演。
+
+
+## Follow-up 521 — 2026-12-20 13:25:00
+Source: user_input/follow_ups/202612.md - section 521
+Summary: 按实机事件重排战斗的起因、用物和回收，连到山神庙传剑。
+
+Auto-updated:
+- 林中两战串起忘魂花、红果、调息、断藤，荷叶线路加入承重和六击断锤。
+
+验证: 第五集与两条独立动作参考浏览器播放、跳转，核对战斗剪辑与参考。
+费用: 本地剪辑，延用旧声轨。
+
+No conflicts found in: 十里坡单独预演，未提前并入仙灵岛。
+
+
+## Follow-up 523 — 2026-12-20 13:40:09
+Source: user_input/follow_ups/202612.md - section 523
+Summary: 换二十副新面孔，以明艳清正、舒眉含笑和自信仪态取代严厉感。
+
+Auto-updated:
+- 林月如明艳英气方向重新选角，YR1–YR20 写入 G189 选角。
+
+验证: 20 个候选留档，选中的 YR17 与原图指纹一致。
+费用: 出图按人物资产归属记录。
+
+No conflicts found in: 使用最新选定编号。
+
+
+## Follow-up 524 — 2026-12-20 13:43:13
+Source: user_input/follow_ups/202612.md - section 524
+Summary: 分离旧特效试剪与正式出片输入，重新排开场、制作白模和机位参考，保留待审状态。
+
+Auto-updated:
+- 开场 6.50 秒梦境硬切卧房，河埠和鱼摊移至 S14。四份 Blender 工程与动作参考归包。
+
+验证: 白模 4084 帧，四条网页回放与左栏入口正常，压缩包完整性通过。
+费用: 本地渲染，未交 Seedance。
+
+No conflicts found in: S1 正式剪辑保留旧版，白模供制作参考。
+
+
+## Follow-up 525 — 2026-12-20 13:46:30
+Source: user_input/follow_ups/202612.md - section 525
+Summary: 核对上岛武器及阶段，统一长剑轮廓，同步动作分镜、预览和提示词的引用。
+
+Auto-updated:
+- 道具单品与装备顺序入库，重绘五张长身佩刀分镜，更新提示词和镜头参考。
+
+验证: 核验 849 条参考摘要，S1 资料包 22 个一致，47 场组板最新。捕兽夹、梅花镖仅实机来源，佩刀沿用购买特写。
+费用: 35 张新物件或效果图及五张分镜见请求日志。
+
+No conflicts found in: 未覆盖历史实机来源和旧审计。
+
+
+## Follow-up 526 — 2026-12-20 13:51:53
+Source: user_input/follow_ups/202612.md - section 526
+Summary: 以最新确认的 YR17 重建正侧背及人物卡，准备竖屏造型预览。
+
+Auto-updated:
+- 采用用户更正的 YR17，制作人物卡、正侧背、含笑近景和 8 秒试装剪辑及下载包。
+
+验证: 核对选角摘要、交领、白披肩、高马尾、服饰三面。浏览器播放 1080×1920，8 秒 192 帧，原声轨与压缩包可读。
+费用: 静帧剪辑沿用旧试镜声音，未生成动态表演。
+
+No conflicts found in: 保留旧卡和旧试镜记录，不采用 YT17。
+
+
+## Follow-up 527 — 2026-12-20 14:13:24
+Source: user_input/follow_ups/202612.md - section 527
+Summary: 核对 G001 实机时轴，替换开场与镜头参考，重做 YR17 习武造型。
+
+Auto-updated:
+- 核对 Pal98 3.AVI 原片，梦境改为 17 幅图与 4 段提示词，按 517 帧的时点衔接李大娘。第一场与首集、整集听审、人物卡和物件卡同步更新。
+
+验证: 梦境 34.466667 秒。首集 335.6 秒。网页实播与抽帧核对。47 场 399 镜，861 条参考文件摘要一致，S1 全部 25 包核对通过。
+费用: 图像见作品归属日志。未提交 Seedance，人物试装沿用旧原声，静帧剪辑供审看。
+
+No conflicts found in: 原镜号 st2–22 保持，st23–25 紧接 st1。旧片保留。
+
+
+## Follow-up 528 — 2026-12-20 14:14:29
+Source: user_input/follow_ups/202612.md - section 528
+Summary: 暂停授剑白模，撤出活跃预览和参考，保留源工程。
+
+Auto-updated:
+- 暂停御剑术白模，撤下预览、导航与制作引用，保留原始 Blender 工程。其余两段岛上动作另行归包。
+
+验证: 实测左侧跨场连看无御剑术白模。现行脚本与预览索引未检出旧动作视频链接。
+费用: 无新增生成。
+
+No conflicts found in: 待用户指导，不续作授剑白模。
+
+
+## Follow-up 529 — 2026-12-20 14:24:37
+Source: user_input/follow_ups/202612.md - section 529
+Summary: 收集走动、战斗和走位的多角度实机图，核对裤子与靴色后返修 YR17。
+
+Auto-updated:
+- 重读实机原始帧，核对林月如白裤与紫色短靴，更新 YR17 肩袖、开衩衣摆、腰带、三视图、剧照、试装与人物卡实机对照。
+
+验证: 12 场取样 120 帧，含一对静止相同帧。精选 12 张原图与 3 组放大图。网页核对正面形象、实机栏与 1080×1920 试装的可播放性。
+费用: 新定妆图及原图参考见资产请求日志，原声沿用旧试镜。
+
+No conflicts found in: 旧衣装保留在历史目录，现行人物卡只用白裤紫靴。
+
+
+## Follow-up 530 — 2026-12-20 14:34:58
+Source: user_input/follow_ups/202612.md - section 530
+Summary: 保留 YR17、白裤和紫色短靴，改为不透光白色窄长袖完整覆盖肩臂到腕，更新全套造型预览。
+
+Auto-updated:
+- YR17 改为肩头至手腕全覆盖的白色长袖。更新正侧背、近景、演武场、主卡和静帧试装。
+
+验证: 检查五个视角的肩袖接缝、袖口与护腕。浏览器实播 1080×1920、8 秒。
+费用: 图片请求记录于角色资产。保留旧声轨，未提交新视频生成。
+
+No conflicts found in: 仅修改剧版定妆，原游戏对照原样保留。
+
+
+## Follow-up 531 — 2026-12-20 14:35:59
+Source: user_input/follow_ups/202612.md - section 531
+Summary: 结合女性游泳运动员的例子，按肩背稍壮处理，长袖保持遮肩至腕，武器不变。
+
+Auto-updated:
+- 根据女子游泳运动员的参照将剑理解为肩，稍微加宽肩背，加强上臂线条。选角、武器、长袖白裤紫靴继续沿用。
+
+验证: 核对正侧背、表情与演武场图，三视图来源一致。25 个已编译资料包正常，47 场组板当前无月如出场。
+费用: 新图与中间图请求已核验，完整包和预览链接可访问。
+
+No conflicts found in: 保留原造型与实机资料。没有更改武器形制。
+
+
+## Follow-up 532 — 2026-12-20 14:51:01
+Source: user_input/follow_ups/202612.md - section 532
+Summary: 核对六场可制作范围与闸门，整合实拍、分镜和双来源配乐，生成可审看的剪辑。
+
+Auto-updated:
+- 《仙剑奇侠传》EP01 六场 720p 混剪审看 v1 已挂到 5_剪辑。开场梦境直切第一场 v6 卧房既有动态段，第二至六场使用新版有声分镜，合入游戏音乐及三首即梦器乐。补录 H5 与 J39-A 共三句。
+
+验证: 检查 109 段抽帧，校验 7 段输入及整集文件指纹。全片解码通过，声画同为 335.367 秒，-19.0 LUFS，真峰 -1.7。浏览器从左栏打开，13 次跳转、五处跨场与片尾播放通过。独立上下文启动达到日志上限，未独审、未作全片远程转写、未锁片。
+费用: 媒体服务生成即梦音乐 2 条和 SeedAudio 对白 3 条，均有审计。用户已授权整集 720p，未新增 Seedance 任务，待用户提供角色原始参考及新版出片前检查。
+
+No conflicts found in: 仅新增本集候选、音频与剪辑导航。保持模块 3 的有声故事板、原有剪辑和原片不变，未代签出片检查。
+
+
+## Follow-up 533 — 2026-12-20 15:48:44
+Source: user_input/follow_ups/202612.md - section 533
+Summary: 复核 EP01 原始参考、授权、整集当前审查与实际可提交范围；处理可独立完成的出片检查。
+
+Auto-updated:
+- 核实工作区已有游戏来源、93 个首帧和用户 720p 指令，补齐 EP01 第 2 至 6 场 68 份本地资料包，使用 L4、H5、J39-A。修正首场四镜制作时长字段，保持剪辑时长。绑定本版 1536 个输入，按本集 72 镜待拍、21 镜已有动态剪辑记录。
+
+验证: 同步、复查均 ok 93，浏览器从 4 进入 S2 st8 完整资料包，核对 95 条来源及 G001–G006 实机。出片检查已完成五项，仍缺冷眼观众、素材使用确认、当前听审与最终放行。
+费用: 视频任务 0，未扣视频积分。独立上下文无法启动，仓库同运行时独立审读超时未审，保留实际尝试记录。
+
+No conflicts found in: 没有改动或重出第一场已有条。九项清单未放行，用户的制作指令原文已记录，没有代签听审、独立审稿或锁片。
+
+
+## Follow-up 534 — 2026-12-20 16:04:07
+Source: user_input/follow_ups/202612.md - section 534
+Summary: 记录 EP01 审听及用户所供 Pal98 原始素材的使用确认，恢复同版本独立审查，按已确认的 720p 范围推进正式出片与剪辑。
+
+Auto-updated:
+- EP01 完成独立图文审看和 720p 出片。Seedance 2.5 新拍 72 镜，保留已返修卧房 21 镜，按 6 场 109 个画面段剪成《三更之约》审看版。5_剪辑已链接 ep01_seedance_720_v1，保留原审听版。
+
+验证: 核实 72 个不同受理号、原片、资料包及音轨。成片 1280×720 共 10061 帧，113 条字幕，游戏原声、三段即梦配乐、SeedAudio 补录与同期动作音。浏览器实测 21 个切点、全部 5 处换场、片尾和左栏入口，未检出异常黑屏、冻结或长静音。动态版待用户审看，未做整集远程转写、独立锁片审或发布。
+费用: 视频回执 7340 积分。另有四次声样上传被误判零秒，均按原号查实上传失败且无计费回执后重传，未重复提交已受理镜头。
+
+No conflicts found in: 两份导航数据仅调整剪辑首项，保留原出片清单快照及全部原始收据，其余 1534 个已绑定输入和审查证据核对未变。授权仅适用本次 EP01，未重拍原卧房。
+
+
+## Follow-up 535 — 2026-12-20 18:52:24
+Source: user_input/follow_ups/202612.md - section 535
+Summary: EP01 确定性回归与整集分镜复审
+
+Auto-updated:
+- 重做首集有声故事板及主表演和补拍资料。Test Case 全部独立左栏入口，24 套材料，19 条独立程序回归，旧审查保持原始口径。修改分镜原编号跳转及音频版导航。
+
+验证: Chrome 逐条核对 24 入口和对照图，19 包各在仓库外运行两次；85 项前端测试、类型与构建通过。118 包同步核验，生产检查 19 条，无异常；93 镜播放器抽测 21 次定位，未提交真人重拍。
+费用: 本地制作，无收费生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 536 — 2026-12-20 19:29:45
+Source: user_input/follow_ups/202612.md - section 536
+Summary: 逐例解释定位、期望、判定条件和评分边界
+
+Auto-updated:
+- 为每个独立案例增加输入、缺陷说明、期望、逐项判据及判定边界。程序检查并列展示两侧证据，人工评审列明权重和各分值要求。独立包内附同版说明。
+
+验证: 24 个包逐文件核对，19 条脚本在仓库外各运行两次，均拒绝负例并接受正例。5 条人工类只核对定义、标尺和证据，不登记人工通过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 537 — 2026-12-20 19:32:48
+Source: user_input/follow_ups/202612.md - section 537
+Summary: 用例按问题命名和解释，去除对原剧镜号的依赖
+
+Auto-updated:
+- 左栏及正文移除剧名、集号与镜号，原三条按镜号命名的链接改为按问题命名，旧地址跳转保留。
+
+验证: 浏览器逐条进入 24 条左栏用例，核对页面仅加载自己的材料，并验证三个旧链接均可跳转。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 539 — 2026-12-20 19:44:00
+Source: user_input/follow_ups/202612.md - section 539
+Summary: 用通用制作任务、输入与规则解释每条案例，拍摄样本仅作证据，修正白瓷壶错配的画面描述
+
+Auto-updated:
+- 为 24 条独立用例提供可脱离原作阅读的制作任务、已知输入与角色关系。道具参考图改用上传包实际图片，指明托盘、菜和灶台的干扰，修正原先人物与表情误述。非视觉检查把场面示意与证据分开。
+
+验证: TypeScript 与 Vite 构建通过，相关六组前端测试 81 项和准入测试 17 项通过。浏览器复核全部 24 个页面与白瓷壶图片，验证下载包内容和本地一致。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 538 — 2026-12-20 19:34:18
+Source: user_input/follow_ups/202612.md - section 538
+Summary: 制定并执行 Eval Suite 统一用例准入与存量审计
+
+Auto-updated:
+- 在项目 README 和 spec 制定统一准入标准。保存、复制回归、创建运行和前端构建均校验。27 条任务通过，3 条旧绑定隔离，增加复跑记录与审核工具。
+
+验证: 24 个独立下载包核对通过，19 项成对脚本各独立复跑两次。128 项后端、47 项前端和 10 项双模式端到端测试通过。未把语义量表当成自动验收。
+费用: 本机复跑，无外部调用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 540 — 2026-12-20 19:51:31
+Source: user_input/follow_ups/202612.md - section 540
+Summary: 通用测试定义与原始样本绑定分离，目录和准入按通用命题进行
+
+Auto-updated:
+- 将 27 条通用定义与样本绑定和具体量化判据分离，校验专名、镜号与路径，样本背景默认折叠。
+
+验证: 全量准入、定义污染反例、网页与下载材料检查通过。
+费用: 本机验证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 541 — 2026-12-20 19:53:37
+Source: user_input/follow_ups/202612.md - section 541
+Summary: 每个通用用例有稳定编号及直达链接，保留历史深链和相同样本下的不同任务
+
+Auto-updated:
+- TC-0001 至 TC-0027 对应独立永久地址，兼容历史链接。共用材料的检出与制作任务独立定位。
+
+验证: 开发和生产模式验证旧地址重定向、刷新、独立任务及报告回链。ID 格式和唯一性测试通过。
+费用: 本机验证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 542 — 2026-12-20 19:54:16
+Source: user_input/follow_ups/202612.md - section 542
+Summary: 每条任务单一主测对象，按输入类型导航并收起非评分证据
+
+Auto-updated:
+- 按单一主测对象分八类，新增可分享的筛选地址。Prompt 主显正负例原文，图片主显画面，生成请求单列。
+
+验证: 主测类型校验、分类筛选与零读取测试、Prompt 与图片证据聚焦端到端测试通过。前端构建成功。
+费用: 本机验证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 543 — 2026-12-20 20:09:28
+Source: user_input/follow_ups/202612.md - section 543
+Summary: TC-0019 盲计数、独立数值判定与可复算的多维评分
+
+Auto-updated:
+- TC-0019 单一白釉壶配对盲审。复用 pregen 世界物理 P2、P3 单帧道具检查并按事实、位置、一致性和检出四维评分。色块脚本单独校验样本，原图保留。
+
+验证: 实际盲审原答计数 2 和 1。Python 复算 100/100，验证器专项通过，通用 gate 仍为 inconclusive。运行 0e0565a8bf7f4295a69d95f1685a5348。未做完整成片质检。
+费用: 独立 Codex 观察及本地复算，无媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 544 — 2026-12-20 20:15:06
+Source: user_input/follow_ups/202612.md - section 544
+Summary: 统一观察、分档、确定性裁决和前端准入，覆盖全量并区分样本与流程判定
+
+Auto-updated:
+- 标准 v2 和 27 条用例绑定 10 套评分表，分离观察记录、分档计分和纯 Python 决策。缺证不判，准入校验维度、权重、等级、关键项和实现匹配。新建通用观察复算入口。
+
+验证: 24 包全检，19 对脚本双次复跑，27 条准入，隔离 3 条历史绑定。153 项后端测试，48 项前端测试和 12 项双模式端到端测试通过。仅 TC-0019 新做出片前观察回放。
+费用: 本机检查
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 545 — 2026-12-20 20:16:24
+Source: user_input/follow_ups/202612.md - section 545
+Summary: 统一短句和固定信息层级，分开样本要求与验证器表现
+
+Auto-updated:
+- 前端常显简明标准。统一测什么、期望、观察什么、如何计分和怎样通过。分档直接列出条件和分数。样本背景与细则按需展开。
+
+验证: 前端构建、用例页、运行报告与生产和开发两种浏览器入口通过，已核对 TC-0019 页面截图。
+费用: 本机验证
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 546 — 2026-12-20 20:39:12
+Source: user_input/follow_ups/202612.md - section 546
+Summary: 为图片用例增加适用范围和独立视觉观察，按画格检查两类人数并由 Python 复算
+
+Auto-updated:
+- 10 条图片用例声明用途。TC-0020、TC-0021、TC-0022 先盲判类型，再独立逐格数真人和白模，Python 核对标注、分档和裁决。页面分开呈现参考标注与实测，保留样本机检。
+
+验证: 10 张图两轮独立观察，三组人物盲测均 100 分。漏数仍拦对仅得 85 分，未知人数不计分。24 包、27 条准入通过，隔离 3 条历史绑定。174 项后端、48 项前端、14 项双模式浏览器测试和构建通过。验证范围限这些样本。
+费用: 独立观察与本机复算，无媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 547 — 2026-12-20 20:56:43
+Source: user_input/follow_ups/202612.md - section 547
+Summary: EP01 用真实反例核验检测，迭代有声预览与故事板，区分审看图与生成参考
+
+Auto-updated:
+- EP01 S1–S6 以 183 张调度图重排 93 镜，更新 25 段主表演与补拍资料包，产出 05:35 带声字幕预览。故事板区分仅供审看和按真实清单编号的主表演及补拍参考，整集与各场入口回到影视改编左栏。
+
+验证: 19 组独立反正例双跑、19 条生产规则、118 个资料包、6 组补充反例、549 个视频采样、两版各 93 镜跳转与 612 份参考图片核验通过。前端类型、构建和 87 项测试通过。其余 5 个用例仅核对定义。独立审看任务因日志容量上限未启动，未进行实拍及锁片。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 548 — 2026-12-20 23:13:04
+Source: user_input/follow_ups/202612.md - section 548
+Summary: 增加以连续提示词或图片为判据的确定性回归例。
+
+Auto-updated:
+- 在 ai_videos/_internal/eval_cases/ 新增 TC-0028 至 TC-0035 八个独立材料包，更新 specs/development/ai_video_management/_internal/eval_suite/ 的 definitions、image_scopes、admission、workspace、replays。分四段原始 Prompt 或四张连续调度图检验逃避动机、对手入画、撞停脱离、换物和物件归位。逐例给出正反材料、判据、适用边界与独立脚本。未改正片。
+
+验证: 八包校验通过，隔离复跑两轮均拒绝负例、接受正例。40 项附加输入检查符合预期。35 条准入通过，另有 3 个历史绑定隔离。Eval 后端 163、前端 56 项通过，生产构建通过。Chrome 实测 8766 左栏逐条打开 8 页，校对样本、Rubric 及下载包摘要。规则限定中文句式或固定色标机位，未验证任意写实画面。
+费用: 本地验证，无收费生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 549 — 2026-12-21 08:37:43
+Source: user_input/follow_ups/202612.md - section 549
+Summary: 复核公共用例并在准入和展示链路执行通用性检查
+
+Auto-updated:
+- 复核原 35 条公共用例，保留 13 条。移除 22 条剧情、导演偏好、指定物件或剪辑版本特例，在 retired.json 保留原始证据绑定与理由。common_review.json 对照两个用途、合法变化和精确版本。后端、发布及前端接入准入检查，脚本复核单独固定，旧报告只能追溯。同步项目 README、规格、前后端及浏览器测试。
+
+验证: 后端 197 项、前端 36 项、生产模式端到端 7 项通过，前端构建成功。11 个独立包完整，6 组成对脚本各两次隔离复跑一致。Chrome 验证 13 个公开页和 22 个下架地址，工作区不含下架绑定，历史 TC-0019 与 TC-0021 评分可复算。跨剧语义仍由审查人核对。无正片改动。
+费用: 本地校验，无收费请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 550 — 2026-12-21 13:07:08
+Source: user_input/follow_ups/202612.md - section 550
+Summary: 将人体结构与姿势用例分组，逐条明确期望和评分依据
+
+Auto-updated:
+- 图片下按已有 anatomy 判据归入人体结构与姿势，TC-0003 至 TC-0005 明确画面期望、应检出的问题、可接受的变化与各档依据。保留冻结输入与历史评分，拦截或补证列为关键项。
+
+验证: 独立通用性复核并修订，原图、手部样本校验和 32 份独立下载包复核通过。现有 13 条公共用例通过准入。
+费用: 本机核对与独立复核，无媒体生成
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 551 — 2026-12-21 13:15:34
+Source: user_input/follow_ups/202612.md - section 551
+Summary: 评测引入独立测量记录与 Python 计分，人体结构三例接入
+
+Auto-updated:
+- 13 条在用用例统一两阶段界面。七类测量各允许零至多项。独立原文提取保留证据位置、关系、来源、核验状态和不确定性。Python 按独立策略复算，Runner 与报告同时展示。新增记录与版本校验。
+
+验证: 211 项后端、50 项前端、18 项生产版与开发版端到端测试以及前端构建通过。两步 CLI 复算通过。TC-0003、0004、0005 原始审查答复按新策略复算分别为 70、100、100，未重跑图像验证流程。未对提取者进行大样本校准。
+费用: 独立原文提取与本地 Python 复算，无收费服务请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 552 — 2026-12-21 13:41:51
+Source: user_input/follow_ups/202612.md - section 552
+Summary: 逐项展示测量表与正反例，校验测量范围
+
+Auto-updated:
+- 13 条在用用例以单表展示类别、测量项、评分用途和整组 FAIL 与 PASS 示例。未使用的类别只在表下列出。人体姿势三例从 31 项缩到 25 项，空景盲测不再采集白模颜色。补充无用字段与示例判定校验，复用历史记录。
+
+验证: 215 项后端、50 项前端、18 项两种模式浏览器测试及构建通过。32 包与手部样本复核通过。三条原答复算结果不变。已核对 TC-0004 表格截图。示例为预设对照，未执行新图像盲审。
+费用: 本机验证，无收费服务请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 554 — 2026-12-21 14:02:12
+Source: user_input/follow_ups/202612.md - section 554
+Summary: 为侧卧右臂用例添加独立正例，替换并排的局部放大对照
+
+Auto-updated:
+- TC-0004 v5 用另一版侧卧原帧作 A 正例，保留 B 缺陷帧。首屏并列两张原图，送审白名单、下载包、测量和关键项同步。区分旧版单图和新版双图报告，防重复图、误拦、漏检。
+
+验证: 逐帧核对两份原视频及 8766 返回的图片；独立双图盲审与独立原文提取后 Python 复算 100/100，运行 9ca519054bd94143b971d3eb15eeca54。旧通用判定仍为无法判定。准入 13 条，后端 222、前端 50、双环境 E2E 20 通过，构建及配置、技能、工作流检查通过。
+费用: 复用已有视频帧，未请求媒体生成。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 553 — 2026-12-21 13:50:08
+Source: user_input/follow_ups/202612.md - section 553
+Summary: 区分审片图、空间调度图和身份道具参照，验证实际入包文件与用途。
+
+Auto-updated:
+- 将真人故事板与生成用图分开标识，按原始图、方向、用途、镜头、上传文件逐项检查。修订 TC-0006 和 TC-0007 的独立正反例、评分标准和重复回放，修复分镜引用与排序。
+
+验证: 两个冻结包校验通过，重复回放判定一致。公共用例准入检查通过 13 条，资料包相关测试 12 项通过，管理端后端 204 项通过。EP01 已编译的 118 个资料包同步及校验通过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 556 — 2026-12-21 14:33:02
+Source: user_input/follow_ups/202612.md - section 556
+Summary: 在原人物卡中增设完整试装卡、三视图与多组表情横向对比，独立标注仅供选角审看。
+
+Auto-updated:
+- 在人物卡内支持试装方案并排预览、按角度和表情切换以及原图放大。李逍遥 X48 和赵灵儿 ZL10 各三版完整视图，审看用图单独保存。ZL10 A 原版试镜、三视图及对应声样已归档。
+
+验证: 前端 90 项测试通过，生产构建通过。实际浏览器逐项检查两张人物卡的 18 组、55 张图片、放大、视频播放、390 像素宽度排版与两个原图包。图片哈希与 EP01 已获准入包的图片均无交集。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 555 — 2026-12-21 14:15:36
+Source: user_input/follow_ups/202612.md - section 555
+Summary: 仙剑配乐对照与选用
+
+Auto-updated:
+- projects/ai_video_management 的 README.md、apps/api/container.py 与 routes/game_capture__route.py、libs 中 game_music 的实体、读取、写入、命令、查询、apps/ui/src/components/{GameMusic.tsx,GameMusic.css,DramaPage.tsx}、lib/continuity.ts 与 tests/{test_game_music.py,test_api_write_origin_guard.py} — 原声和两版采样对比，按曲持久选择，按集场导出可核对的剪辑清单。
+
+验证: 构建成功，UI 回归 40 项通过。实测桌面、窄屏、三版切换、分集过滤和全量解码。模拟三种选择各 47 场并验证错集拒绝。API 联合测试 83 通过，12 个既有 evals 相关失败涉及 starter 资料准入和 measurements、rubrics 测试覆盖，音乐选版及来源保护通过。未写入用户偏好。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 558 — 2026-12-21 15:59:18
+Source: user_input/follow_ups/202612.md - section 558
+Summary: 在实机音乐页提供同一开头先 A 后 B 快速对听，保持选版和剪辑独立。
+
+Auto-updated:
+- 在曲库新增同起点 A B 快速对听，可中断，切曲停止，不改选版。
+
+验证: 前端构建完成，相关 40 测试通过，Chrome 实测 031 先 A 后 B 均从零播至约 8 秒、停止及换曲，桌面移动布局和 114 份浏览器音频解码通过。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 557 — 2026-12-21 15:55:20
+Source: user_input/follow_ups/202612.md - section 557
+Summary: 补拍提示词省去已指定的关键应对动作，保留起因和后果却使意外失去来由。加入可独立复跑、允许合法省略的提示词用例。
+
+Auto-updated:
+- 新增 TC-0036 提示词关键反应缺失，独立对照包、可迁移性复核、分档测量与复跑记录接入左栏。文字样本的配图改用对应说明。判定仅用于已明确锁定表演句的任务。
+
+验证: 独立包校验及双次隔离复跑、全量准入14例、220项后端与52项前端用例通过。构建成功，浏览器核对详情12项文字和两张示意图。另将相同检查用于主稿与补拍稿，原稿放行、删句拦截、备注不算动作、错序未通过。
+
+No conflicts found in: 未启用退役剧情用例。未规定必须出现的反应时不适用。
+
+
+## Follow-up 560 — 2026-12-21 16:24:48
+Source: user_input/follow_ups/202612.md - section 560
+Summary: 核对上架样本和页面，提交可验证的正反例契约及迁移清单
+
+Auto-updated:
+- 提交 test_case.schema.json 评审稿、图片与提示词样例、schema-review.md。按用户先 review 要求，暂不发布新门禁或更改在架数据。版本 24 有 6 条缺合格对照，8 条有成对材料。
+
+验证: 核对 14 个页面和现有输入，TC-0004 实际载入两张原图。JSON Schema 2020-12 自检、两个样例的正反测量复算、30 个反向测试通过（24 个结构、6 个跨字段）。现行准入、技能、配置与工作流检查通过。
+费用: 仅本地验证，未调用付费生成。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 559 — 2026-12-21 16:18:23
+Source: user_input/follow_ups/202612.md - section 559
+Summary: 将 TC-0036 的期望、问题和判分说明改成送货员刹车的直白对照。保留判据与样本。
+
+Auto-updated:
+- TC-0036 的逐字保留测试退出公共列表，历史快照保留。新增 TC-0037，用同样马上刹车、停车需要 4 米的两段独立原稿，对比剩余 10 米和 2 米的撞车结果。只用原文标出的事实，示意图不计分。第一场有声故事板更新开场配乐、鬼婆与 st16 两个表演角度，保留旧剪辑。
+
+验证: 两轮重放一致，14 条通过准入，独立包校验通过。232 项 Python 测试、52 项前端测试通过，已构建并核对网页。118 份资料包一致，第一场 33 份引用隔离通过，单场、整集、全剧三个入口抽查及左侧导航实点通过。
+
+No conflicts found in: 场景审看图不进生成资料包。测试只适用于明确停车条件，不要求剧本写数字，没有重新生成正式视频。
+
+
+## Follow-up 561 — 2026-12-21 16:47:00
+Source: user_input/follow_ups/202612.md - section 561
+Summary: 核对验证器输入、隔离要求、执行门禁和泄题回归测试
+
+Auto-updated:
+- 增加只供控制端使用的测评定义和独立单样本 Agent 输入契约。白名单按版本和实际投递内容核验，去除路径、标签和图片元数据。停用共享盲审目录派发，无受信执行器时拒绝正式投递，旧报告只显示未验证诊断或程序校准。评审链接可在构建后保留。
+
+验证: 版本 24 的 14 条用例中 7 条通过匿名输入预检，6 条缺独立对照，TC-0023 正例等同基准，暂不派发。仅验证预检、拒绝派发与诊断隔离标识，未运行真实隔离模型。后端 261、前端 52、双环境 E2E 22 通过，两个端口的 4 份 JSON 与源文件一致。配置、技能、工作流和现行准入通过。
+费用: 仅本地检查，无外部模型请求。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 562 — 2026-12-21 17:23:52
+Source: user_input/follow_ups/202612.md - section 562
+Summary: 有声分镜共用时间轴，故事板和模型参考可随时切换，识别复用素材的实际来源。
+
+Auto-updated:
+- 有声故事板在同一播放器切换故事板和模型参考。按主镜、补镜、沿用旧条分开，支持单图暂停放大、切镜和直达链接。第一场附两版离线 MP4。
+
+验证: 4 组 58 项前端测试、生产构建通过。浏览器验证第一场 25 镜共 315 次图片展示、播放中切换、跳镜、左栏与下载。离线两份各 3290 帧，音轨哈希一致。
+费用: 双版功能仅用已有素材。第一场本轮八条补拍回执合计 1880 积分。
+
+No conflicts found in: 静帧和参考分开，未绑定参考的普通播放器沿用原界面。
+
+
+## Follow-up 563 — 2026-12-21 18:15:09
+Source: user_input/follow_ups/202612.md - section 563
+Summary: 在故事板与参考预览中加入同页开场动作白模连播及分段审看
+
+Auto-updated:
+- 有声故事板可在同页切换动作白模，支持连播、分条、独立动作进度、逐帧查看、造型与实机图和原工程下载。切回保留故事板原进度。EP01 开场白模列在本集左栏。
+
+验证: 四个前端测试文件 59 项通过，生产构建通过。Chrome 实测左栏、预览页、故事板内嵌、分条、逐帧定位、音轨互斥、下载和窄屏。两条无声白模与连播版解码 827 帧一致。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 564 — 2026-12-21 18:47:33
+Source: user_input/follow_ups/202612.md - section 564
+Summary: 动作预演页区分已确认和待审，已确认仅指动作版本，不代表成片锁定。
+
+Auto-updated:
+- 预演播放器与独立白模页读取动作版本的确认状态。第一场可对照获准白模和补拍无声参考，成片单列在 5_剪辑。
+
+验证: 前端 4 组 59 项测试和构建通过。浏览器核对三处预览的白模切换、逐帧、模型参考及手机宽度，下载返回 206。左栏进入第一场新版成片，46 个定位点可跳转，117 个镜头资料包同步与复查一致。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 565 — 2026-12-21 20:57:20
+Source: user_input/follow_ups/202612.md - section 565
+Summary: 按既有 schema 增加指示方向、道具外观和连续状态的六条独立 Prompt 与图片回归，核验准入、复跑、下载和左栏。
+
+Auto-updated:
+- 新增 TC-0038 至 TC-0043，提示词与图像各三例。每例独立冻结双侧材料、定位依据和边界说明，左栏可达，必要时并排呈现基准与待测帧，文本仅识别约定句式。补充准入指纹、误报防护、前端导航和成对图测试。
+
+验证: 六例通过 schema 和独立打包校验，受信脚本各复跑两次，负例拦截、正例放行。准入共20例。六例盲审输入预检通过，未执行模型盲审。test_eval*.py 267通过，前端 eval 64通过，build 成功。Chrome 实测六条深链和压缩包。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 566 — 2026-12-21 21:56:12
+Source: user_input/follow_ups/202612.md - section 566
+Summary: 按原文明确约定的视线对象和转头时序做独立用例，回归后检查第二场
+
+Auto-updated:
+- 左栏新增三份独立用例 TC-0044 至 TC-0046，分别覆盖指定的转身与开口顺序、明确同轴侧面衔接、同句切镜的注视对象。标清不适用情况，标注与图片摘要绑定，未覆盖的语句和角度交人工。已用实际的两条出片提示词和反向改写验证。
+
+验证: 23 条准入，新增三例各两次独立解包复跑，一致拦错放对。276 项后端、70 项前端测试通过，构建和三个深链的选中项、对照图与 ZIP 下载通过。盲评仅检查输入。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 567 — 2026-12-22 09:36:47
+Source: user_input/follow_ups/202612.md - section 567
+Summary: 修正同一制作目录下审看候选的集号和导航。
+
+Auto-updated:
+- apps/ui/src/lib/episodePreview.ts 与 components/EpisodePreviewPage.tsx、EpisodeFilmPreview.tsx 支持候选剪辑 part 集号与站内导航，保留原路径及已登记集号优先级。test/audio-storyboard-preview.test.tsx 增加共用目录跳转测试。
+
+验证: 56 项前端测试通过。构建成功，保留大包提示。8766 实测十集页眉、前后集链接与播放跳转，记录见仙剑重拍 ep01/_internal/arc10/checked.json。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 568 — 2026-12-22 09:54:27
+Source: user_input/follow_ups/202612.md - section 568
+Summary: 实机取材审看页沿用现有站内预览导航。
+
+Auto-updated:
+- apps/ui/src/components/EpisodeFilmPreview.tsx 将原有站内导航白名单用于实机剧情页面；apps/ui/test/audio-storyboard-preview.test.tsx 同时验证共享目录与已登记实机剪辑。
+
+验证: 57 项前端测试、构建和 8766 浏览器 EP01–10 跨集跳转通过，构建保留大包提示。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 569 — 2026-12-22 10:51:32
+Source: user_input/follow_ups/202612.md - section 569
+Summary: 统一用例详情结构和文案，验证现存全量和新增准入。
+
+Auto-updated:
+- 23 条用例详情统一先显示蓝框测试要点，再显示绿红两栏的正确与错误对照，窄屏依次排列。按 ID 校验五项简短文案，缺项、重复、占位、超长均拒绝。补充仅供管理页对照的原帧，保留原始评测输入和评分规则。
+
+验证: 浏览器逐页检查 8766 上 23 个页面及 50 张图片。后端 292 项、前端 93 项通过，构建成功。端到端 22 项通过，另 2 项精确匹配标题后分别在开发、生产模式重跑通过。配置、技能、工作流检查通过。
+费用: 仅本机开发与测试，无付费请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 571 — 2026-12-22 11:08:06
+Source: user_input/follow_ups/202612.md - section 571
+Summary: 按实际引用顺序默认展示两张图，逐张标明允许用途与两组实际用途。
+
+Auto-updated:
+- TC-0006 正反两栏默认展示各自上传包的图一定妆照和图二站位图。每张可点开，逐项标出允许与实际用途，突出图二的区别。未改变测试输入或评分。
+
+验证: 核对两包清单和原图，原用例脚本 after=true、before=false。前端 93 项通过，构建成功，8766 实测两栏原图可解码，宽屏及手机两种布局在生产和开发模式回归通过。配置、技能与工作流目录检查通过。
+费用: 本机检查，无付费请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 572 — 2026-12-22 11:19:58
+Source: user_input/follow_ups/202612.md - section 572
+Summary: 在正反例对照中直接展示原始提示词全文，覆盖相同入口并验证默认可见性。
+
+Auto-updated:
+- 正反例共用原始提示词全文展示，去掉折叠和高度限制，保留原始换行，补全默认可见回归断言。
+
+验证: 构建通过，前端 93 项、开发及生产模式端到端 2 项通过。8766 遍历 23 页，两种屏宽下 9 条用例的 18 段原始提示词均完整可见。配置、技能和工作流目录检查通过。
+费用: 本地验证，无付费调用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 570 — 2026-12-22 10:59:48
+Source: user_input/follow_ups/202612.md - section 570
+Summary: 在实机配乐旁独立提供片头片尾试听、歌词和本机选曲，避免与场景配乐混用。
+
+Auto-updated:
+- 实机配乐页新增独立主题曲与片尾曲审听入口。支持按游戏音符同步提示新词、切换原曲和乐团参考、试听人声和独立器乐，浏览器分别选片头片尾，导出带 SHA256 的清单。更新项目说明。
+
+验证: npm run build 通过，主题选版、实机和连续性 41 项前端测试通过。Chrome 实播第一轮 8 个文件、087 实录改编两版及 8 个配乐参考，确认选曲刷新保留及切歌互斥。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 573 — 2026-12-22 11:49:05
+Source: user_input/follow_ups/202612.md - section 573
+Summary: 核对测试执行路径与隔离门禁，提供可直接访问的流程图，区分现有路径与正式盲测。
+
+Auto-updated:
+- 增加 /evals/flow 测试执行流程图，导航、详情、Runner 可直达。八个节点列出输入、输出、环境及隔离。分开本地脚本诊断、正式盲测和派发阻断，附 TC-0006 单样本匿名输入、两轮记录与复算示例。
+
+验证: 本地 preflight 核对 23 条，16 就绪、7 阻断。TC-0006 用冻结脚本记录分步测量与复算，4 项共 100 分，仅诊断。构建与 94 项前端测试通过，流程图开发及生产模式两项端到端通过，8766 实看页面，配置、技能和目录检查通过。
+费用: 仅本机检查，未派发模型任务
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 574 — 2026-12-22 12:17:51
+Source: user_input/follow_ups/202612.md - section 574
+Summary: 为所有在架用例列出编号要素、每步收发及环境隔离，并校验以后新增用例的流程数据。
+
+Auto-updated:
+- 23 条用例各自展示编号清单和输入输出流程图，#case-flow 直达。点选编号联动步骤，区分本地输入、匿名预检与评分依据。新增用例须按 ID 绑定材料，类型和回归测试检查完整性。Runner 标题与链接并排。
+
+验证: 前端 96 项、构建通过。端到端 24 项通过，修复 Runner 结论位置后另外两项双环境重跑通过。8766 逐页核对 23 例桌面和窄屏，15 条两轮记录按现有 Python 规则各复算 4 项并通过，仅诊断。配置、技能、工作流检查通过。
+费用: 本机检查，无付费请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 575 — 2026-12-22 13:36:13
+Source: user_input/follow_ups/202612.md - section 575
+Summary: 按 Git 跟踪范围整理审查内部归档并验证提交文件数收益
+
+Auto-updated:
+- tools/internal_archive.py — 支持提交/本地双归档查找及 list/read UTF-8 CLI
+- tools/tests/test_internal_archive.py — 覆盖双归档逻辑路径与 CLI
+- ai_videos/**/_internal/reviews/ 与 edu_videos/**/_internal/reviews/ — 48 个提交归档收进 3480 个 Git 跟踪文本，48 个未收轮目录恢复，清单/roster 留在归档外
+- .gitignore — 忽略 archive.local.jsonl
+- CONVENTIONS.md — 提交归档只收 Git 跟踪文本，本地内容隔离
+
+验证: 57 个审查/归档测试与 7 个管理 UI 测试通过；全部归档 SHA 校验通过；真实 list/read CLI 通过；48 个提交归档 44.1 MiB，scoped 净减少 3432 个待提交文件；117 个本地归档确认忽略
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 576 — 2026-12-22 13:42:40
+Source: user_input/follow_ups/202612.md - section 576
+Summary: 以生产规则验证隔离运行，接入审计与确定性评分，禁止泄漏答案。
+
+Auto-updated:
+- 新增受信控制端、Linux / WSL2 单样本沙箱和只读隔离结果页。TC-0006 按摘要锁定生产 accepts 函数，6 条已审提示词可使用同一制作规则摘要与本机 DeepSeek R1。请求、回执、环境、证据和评分分开归档，隔离不满足就阻断。视觉模型未接入，旧结果不升级。
+
+验证: 真实隔离运行及复算：TC-0006 两轮各放行正确、拦截错误，100 分。TC-0037 两轮全部放行，漏检两次，60 分失败。8766 核对两页四份回执与分项。后端 300、前端 97、端到端 26 项通过，构建及配置、技能、工作流检查通过。其余 5 个提示词仅测试输入适配，未做模型实跑。
+费用: 使用本机 WSL2 和已安装的 CPU 文本模型，无外部付费调用
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 577 — 2026-12-22 14:14:04
+Source: user_input/follow_ups/202612.md - section 577
+Summary: 查明历史样本数与当前对照的来源，修正详情页、流程图与评估边界。
+
+Auto-updated:
+- TC-0001 用例图一正例仅供对照，图二反例对应审查原文。移除历史整包静帧数和额外现场原照的错误引用。只读对照图不进入执行输入，历史包和评分规则未改。
+
+验证: 确认旧包 review/frames 含 V01 至 V12 及 V14。开发与 8766 页面均只加载 layout.png、V01.png 两张图，流程首步 2 到 3。97 项前端测试与构建通过，配置、技能和工作流目录检查通过。
+费用: 本地检查，无付费请求
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 578 — 2026-12-22 14:22:57
+Source: user_input/follow_ups/202612.md - section 578
+Summary: 逐例审计在架用例的材料、展示、执行数据、评分与历史边界，修正可复现的问题并补齐防回退测试。
+
+Auto-updated:
+- 核对 23 条公开用例的展示与材料。修正说明提示引文、两侧文件数和原件检查范围，补出偏色基准图与不同视频的独立取帧链接，区分参考图、评分输入和历史资料，同步 JSON 测量示例，新增按真实输入复核的回归测试。
+
+验证: Python 308 项、前端 98 项通过，生产构建准入 23 条。16 个本地脚本分别在两个临时目录复跑，全部拒绝反例、接受正例。核对视频帧像素与时间，视觉盲测未执行。
+费用: 仅本机检查，未提交生成请求。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 579 — 2026-12-22 14:37:35
+Source: user_input/follow_ups/202612.md - section 579
+Summary: 每个用例按要素编号双向导航，自动展开对应证据并定位，保留原有流程高亮。
+
+Auto-updated:
+- 按同一份流程数据生成要素编号、章节锚点与返回链接。定位原图、对应证据、评分表与步骤输出时展开折叠并移动焦点，保留数字高亮。
+
+验证: 构建与 98 个前端测试通过。8766 服务在 1380 和 390 像素宽度下逐页检验 23 个用例、54 个示例区图片元素、278 个要素目标与返回链接，图 A、B 两个视频地址均可读取。
+费用: 本机验证，未调用付费服务。
+
+No conflicts found in: （未单独核查）
+

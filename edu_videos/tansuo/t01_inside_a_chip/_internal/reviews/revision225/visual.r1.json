@@ -1,0 +1,191 @@
+{
+  "worker_id": "agent-38",
+  "reviewer": "kimi-independent-visual-images",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision225_v8_1_phone_intro_visual_r1",
+  "scope": "当前27镜plan/script；实际读取并放大审查v7_01_intro225与v7_02_intro225；其余25镜按revision224已通过记录沿用并复核当前画面/台词对应",
+  "verdict": "failed",
+  "status": "blocked",
+  "passed": false,
+  "total_blockers": 2,
+  "blockers": [
+    {
+      "id": "B1",
+      "shot": "v7_02",
+      "severity": "blocker",
+      "title": "桌面封装/晶圆、手机屏幕剖层与巨大内部空间同时抢为主体，入芯对象和尺度关系不清",
+      "evidence": "实际图片中，凯手持的手机屏幕显示一个带封装盖、键合线和底部球状阵列的芯片剖层；手机下方桌面又独立摆放另一枚带透明座的封装芯片，左下还有独立晶圆；右侧则展开人物可进入的巨大多层内部空间。四者并列，观众无法仅凭画面确定正在进入手机里的哪一颗芯片，也无法判断桌面封装和晶圆是实物、剖切模型还是内部空间的入口。这削弱了plan要求的‘从同一手机屏幕连续匹配推进到主芯片空间’，容易读成桌上模型旁展开全息展示，而不是同一物体的连续尺度转换。",
+      "paths": [
+        "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225.png",
+        "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json#/scenes/0/shots/1"
+      ],
+      "required_resolution": "重做v7_02构图，建立唯一明确的进入对象和连续空间路径。移除或明显弱化与入口无关的桌面独立封装/晶圆，避免手机剖层、桌面实物和巨大内部三个尺度同时并列；让同一手机屏幕中的同一硅片自然延展为人物即将进入的内部空间，而不是像打开全息展示或魔法门。"
+    },
+    {
+      "id": "B2",
+      "shot": "v7_02",
+      "severity": "blocker",
+      "title": "‘硅片上装满小开关’不够直观，巨大城市式多层结构抢占解释",
+      "evidence": "l04只说‘就是硅片上装满小开关’，但画面最醒目的右侧是人物尺度的巨大铜柱、厚金属板和多层平台，呈城市/工厂式建筑感；中间彩虹纹晶圆与左下晶圆主要呈现方格纹理，手机屏幕和桌面封装则突出封装盖、键合线、引脚与球状阵列。没有一处清楚建立‘这片硅基底上密布许多微小开关’的直接视觉对应，也与本图prompt的‘不要城市式芯片’相悖。",
+      "paths": [
+        "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225.png",
+        "edu_videos/tansuo/t01_inside_a_chip/script.md#/l04",
+        "edu_videos/tansuo/t01_inside_a_chip/storyboard/image_prompts/v7/v7_02_intro225.txt"
+      ],
+      "required_resolution": "在入芯首帧中让同一硅基底及其密集微小器件成为清楚的视觉主体，以可辨的细密器件阵列表达‘装满小开关’；减少巨大铜柱、厚平台和城市式结构的支配地位。封装/互连层次可在后续镜头展开，不要在一句入门定义时同时争夺注意力。"
+    }
+  ],
+  "inputs": {
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "f3d319591ce16dc643a3cc3e66fd63831f86e23adc6f93ee6a9629326769f24a"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "549beed2d87ee0349811398b8c50361fae9f57d6e21f520e6b8ceae5581393b8"
+    },
+    "v7_01_image": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png",
+      "sha256": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+      "dimensions": "1672x941",
+      "actually_read": true
+    },
+    "v7_02_image": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225.png",
+      "sha256": "acbbeb0889e8f79b436eb8d9dd79427d6fde5a33abdb2f7edf91bf80ff84e0df",
+      "dimensions": "1672x941",
+      "actually_read": true
+    },
+    "v7_01_image_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/image_prompts/v7/v7_01_intro225.txt",
+      "sha256": "d49d72d8516b3cf0efdfbad502ffd0467b94adcd3b2519fc580c7c9689be0f49"
+    },
+    "v7_02_image_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/image_prompts/v7/v7_02_intro225.txt",
+      "sha256": "8bba07156fc98986b2574890a5589ce308f48b4da869eb6c1ea67d0c5f1f5e29"
+    },
+    "revision224_visual_baseline": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision224/visual.final7.json",
+      "sha256": "236d8c0dfde7c758d7958a58d56ad95a8739bfc3ce1af5f1c47eb34d71d532a9"
+    },
+    "revision224_timeline_comparison": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/production_timeline.review224.json",
+      "sha256": "8276d11f7576017dd243fc5e8fa5b38e46171267038bd5a4f9e85a568bf60578"
+    },
+    "identity_references": [
+      {
+        "path": "edu_videos/tansuo/_shared/cast/lin/portrait.png",
+        "sha256": "e3266746bf94757c7feb9f415d6bfa51885bea28023f1b04fec817e6c03a4e09"
+      },
+      {
+        "path": "edu_videos/tansuo/_shared/cast/kai/portrait.png",
+        "sha256": "2195abaae7bd124536709d9b0f56adf135c64c182ea0cd8ba56dfa05f133aece"
+      }
+    ]
+  },
+  "image_review_method": "两张新图均先实际打开全图，再按原图坐标读取手部、手机、探索表、桌面封装/晶圆和内部空间的原生分辨率局部；同时对照林、凯正式portrait。未只凭prompt或文件名判断。",
+  "new_shot_evidence": {
+    "v7_01": {
+      "result": "passed",
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "identity": "通过。凯的深棕卷发、年轻中欧混血脸、深蓝连帽衫与正式参考一致；林的华人女性脸、低发髻、灰外套、琥珀色袖口条和左腕圆表一致。两人与v7_02也为同一连续形象。",
+      "hands_and_limbs": "通过。原生分辨率局部检查凯托手机的手、另一只手和林指向手机的手，未见明确多指、缺指、融合、额外手臂或第三人；被手机遮挡的手指不作过度推断。",
+      "phone_screen_and_app_question": "通过静帧审。屏幕是清晰的无品牌彩色第三人称游戏画面，直接服务‘手机为什么什么App都能跑’的日常问题，不再误讲夜景摄影。plan与video prompt安排游戏/视频/地图切换；单张静帧只能证明游戏这一类App，不能证明实际切换已发生，留待动态验收，不作为本静帧轮 blocker。",
+      "continuity_and_not_ppt": "本镜为暖光书桌双人自然交流，不是整屏PPT、流程卡或悬浮课件。入芯连续性不适用于此镜。",
+      "text_and_brand": "未见可读字幕、字母、数字、App标志、品牌、水印或悬浮UI；游戏画面内也没有可读文字。",
+      "silicon_and_switches": "本镜尚未解释硅片和小开关，不适用；无夜景照片误导。",
+      "script_plan_match": "plan的l01/l02、action、camera与script逐字对应，图片支撑凯提问、林看手机准备回答。"
+    },
+    "v7_02": {
+      "result": "failed",
+      "lines": [
+        "l03",
+        "l04"
+      ],
+      "identity": "通过。两人脸型、发型、服装与v7_01及正式参考一致；林低发髻、灰外套、琥珀袖口条和左腕圆表可辨，凯仍为深蓝连帽衫。",
+      "hands_and_limbs": "通过。原生分辨率局部检查凯握手机的手与林伸出的手，未见明确额外肢体或手指结构错误；探索表为圆形同心刻度，无数字。",
+      "phone_screen_and_app_question": "手机已转为芯片剖层，符合从v7_01 App问题转入芯片追问的方向；但剖层中突出的底部球状阵列和桌面另一枚封装使‘手机主芯片—桌面模型—内部空间’的关系不清，详见B1。",
+      "continuity_and_not_ppt": "画面本身不是整屏PPT，plan/video prompt也明确要求连续匹配推进；但当前静帧的多个并列实物/空间更像桌边展开全息展示，唯一入口与连续尺度转换不成立，详见B1。实际运镜是否连续仍须Seedance动态验收。",
+      "text_and_brand": "未见可读字幕、文字、字母、数字、品牌、标志、水印或悬浮UI；探索表没有数字。",
+      "silicon_and_switches": "不通过。彩虹晶圆方格、封装剖层和巨大多层铜/金属平台没有直观合成‘硅片上装满小开关’的一句话解释；右侧城市式巨大结构尤其抢戏，详见B2。",
+      "script_plan_match": "plan的l03/l04与script逐字对应，动作意图是从手机连续入芯；当前图片未能清楚实现该意图，因此不是台词改动问题，而是画面构图必改。"
+    }
+  },
+  "remaining_25_reuse": {
+    "result": "passed",
+    "shot_ids": [
+      "v7_06",
+      "v7_07",
+      "v7_09",
+      "v7_10",
+      "v7_10b",
+      "v7_11",
+      "v7_14",
+      "v7_15",
+      "v7_16",
+      "v7_17",
+      "v7_18",
+      "v7_19",
+      "v7_20",
+      "v7_21",
+      "v7_22",
+      "v7_23",
+      "v7_24",
+      "v7_25",
+      "v7_26",
+      "v7_27",
+      "v7_30",
+      "v7_31",
+      "v7_32",
+      "v7_35",
+      "v7_36"
+    ],
+    "scope_note": "本轮没有重新逐张打开这25张图片；其原图视觉质量沿用revision224 visual.final7的passed记录。本轮重新读取当前plan/script并核对25镜图片路径、讲句ID、action/camera与当前台词，另用revision224时间线做确定性比较。",
+    "inventory_and_assignment": "当前共27镜、51个唯一讲句ID，plan.line_count=51；27张计划图片全部存在。25镜的image路径和讲句ID与revision224时间线完全一致，plan与script逐镜讲句分配零错误。revision224记录的v7_10b/v7_18/v7_24/v7_25/v7_26/v7_27六张关键图SHA本轮全部保持一致。",
+    "remaining_25_path_file_bundle_sha256": "3e36c335c6bc3b64be237df880f22abd27c81dad7727c19ac3fcc09f3b722c74",
+    "wording_changes_detected_and_rechecked": [
+      {
+        "shot": "v7_07",
+        "line": "l10",
+        "revision224": "这里面有很多小开关，金属线把它们连起来。我们先看一个。",
+        "current": "这些小开关靠金属线连着。我们先看一个。",
+        "result": "passed",
+        "evidence": "只是压缩措辞，当前plan仍写硅片器件、金属互连及从海量阵列挑一个观察，原图/台词匹配不变。"
+      },
+      {
+        "shot": "v7_19",
+        "line": "l37",
+        "revision224": "这个做法从哪里来？",
+        "current": "那该怎么定呢？",
+        "result": "passed",
+        "evidence": "仍是承接l36‘定好做法’的追问，plan仍由数字光点汇入两个简单开关装置，无新增视觉指代。"
+      },
+      {
+        "shot": "v7_23",
+        "line": "l44",
+        "revision224": "你按开关，灯就按接法亮或不亮。照片计算也一样：手机照定好的步骤，把收到的光变成我们想看清楚的画面。",
+        "current": "你按开关，接法就决定灯亮不亮。处理照片也一样：手机按照定好的步骤，把收到的光变成我们想看清楚的画面。",
+        "result": "passed",
+        "evidence": "输入动作、接法规则、输出灯及照片处理的语义不变，当前plan的连续信号画面仍支撑。"
+      },
+      {
+        "shot": "v7_27",
+        "line": "l52",
+        "revision224": "对。那代表1的灯呢？它要在两个选择不一样时才亮。",
+        "current": "对。代表1的那盏，要在两边选得不一样时才亮。",
+        "result": "passed",
+        "evidence": "由设问改为直接说明，‘代表1的灯’及‘两个选择不一样才亮’的指代与逻辑未变，仍匹配原两灯画面。"
+      }
+    ],
+    "conclusion": "虽然检测到上述4处措辞更新，但未发现其余25镜的图片路径、讲句归属或画面/台词语义匹配被破坏；没有从这部分新增blocker。"
+  },
+  "actual_dynamic_video_review": {
+    "status": "not_reviewed",
+    "note": "本轮是实际静帧图片审，不等于Seedance动态或口型验收，也未观看新生成视频。v7_01的游戏/视频/地图切换、真实手指操作和双人原生口型，v7_02从同一手机屏幕连续入芯的运镜、尺度衔接、人物稳定、动作中手部、临时文字/品牌及最终无PPT感，都必须在新视频生成后逐镜并连续播放验收。静帧通过项不能预先替代这些动态结论。"
+  },
+  "summary": "v7_01_intro225静帧通过：人物身份和手部正常，游戏屏幕服务App问题，无可读文字/品牌。其余25镜沿用revision224静帧通过范围，当前plan/script复核未见新的图文错配。v7_02_intro225有2个必改：桌面封装/晶圆、手机剖层与巨大内部并列造成入芯逻辑混乱；硅片与小开关表达不直观且城市式内部结构抢戏。故本轮failed/blocked，不pass。"
+}

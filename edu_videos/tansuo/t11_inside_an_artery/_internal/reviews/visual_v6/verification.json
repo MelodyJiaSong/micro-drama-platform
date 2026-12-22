@@ -1,0 +1,38 @@
+{
+  "followup": 67,
+  "build": {
+    "command": "PYTHONIOENCODING=utf-8 python storyboard/build_preview.py && python storyboard/build_review.py",
+    "result": "通过：12场51镜，估算887秒；43条Codex/Seedance路线，8条网页路线；review.json已从现行分镜派生。",
+    "initial_console_issue": "首次运行在最终中文print处遇Windows cp1252 UnicodeEncodeError；以UTF-8运行同一构建后通过，没有跳过检查。"
+  },
+  "data_assertions": {
+    "result": "通过",
+    "shots": 51,
+    "codex_seedance": 43,
+    "web": 8,
+    "current_candidates": 4,
+    "pending_keyframes": 39,
+    "all_codex_shots_have_keyframe_and_video_prompts": true,
+    "old_blender_videos_removed_from_active_previewVideo": true,
+    "current_images": {
+      "V23": "storyboard/keyframes/V23_v1.png",
+      "L01": "storyboard/keyframes/L01_v1.png",
+      "L08": "storyboard/keyframes/L08_v2.png",
+      "L16": "storyboard/keyframes/L16_v3.png"
+    }
+  },
+  "browser": {
+    "engine": "Playwright channel=chrome（本机Chrome）",
+    "url": "http://127.0.0.1:5174/storyboard-preview?path=edu_videos/tansuo/t11_inside_an_artery",
+    "result": "通过：v6版本与说明加载；V23、L01、L08、L16四张卡均实际加载/keyframes/新图且naturalWidth>0；V23出图prompt链接可读Codex首帧prompt、Seedance动态prompt和收费视频未提交状态。",
+    "screenshots": [
+      ".audit/t11_visual_v6/page_top.png",
+      ".audit/t11_visual_v6/V23_card.png",
+      ".audit/t11_visual_v6/L01_card.png",
+      ".audit/t11_visual_v6/L08_card.png",
+      ".audit/t11_visual_v6/L16_card.png"
+    ],
+    "environment_issue": "Playwright自带Chromium未安装；改用本机Chrome完成同一端到端检查。"
+  },
+  "not_verified": "未做独立科学、医学或观众审查；未生成其余39张首帧；未提交或验收Seedance视频；未生成配音。"
+}

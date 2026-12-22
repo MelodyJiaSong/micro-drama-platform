@@ -1,0 +1,39 @@
+{
+  "worker_id": "audio_capability",
+  "stage": "capability_probe",
+  "role": "validator",
+  "status": "deferred_tool_unavailable",
+  "review_status": "not_auditorily_reviewed",
+  "confidence": "high",
+  "date": "2026-12-06",
+  "scope": "仅验证当前独立上下文能否接收并听辨 v7_01_retry1 原生音轨；不对整集签审。",
+  "source": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/video.mp4",
+    "sha256": "b1d24d6e111980ea27361c8f49d06ffadcfc76bee68f727343ac21ea555a044f"
+  },
+  "probe": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/analysis/audio_probe.wav",
+    "sha256": "61274ff7c9ed64fcb20766c73e536720dde3f5aa0d0c2c016fe7162b50a22c28",
+    "codec": "pcm_s16le",
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "duration_seconds": 7.072,
+    "size_bytes": 226428
+  },
+  "steps": [
+    "检查工作区状态并阅读 CONVENTIONS.md 必要章节；未修改既有用户文件。",
+    "仅定位指定 video.mp4；未读取台词、脚本、字幕或 ASR。",
+    "ffmpeg -hide_banner -loglevel error -n -i <source> -vn -ac 1 -ar 16000 -c:a pcm_s16le <probe>，仅做格式转换。",
+    "ffprobe 确认探测 WAV 格式、时长和大小，并计算源视频及 WAV 的 SHA256。",
+    "exec_command 在编排内部返回 WAV Base64，functions.exec 直接传给 audio({type:'audio',data:encoded,mimeType:'audio/wav'})，未用 text/notify 打印 Base64。",
+    "运行时返回：audio content omitted because you do not support audio input。随后停止探测。"
+  ],
+  "runtime_output": "audio content omitted because you do not support audio input",
+  "model_received_audio": false,
+  "heard_lines": null,
+  "voice_or_turn_assessment": null,
+  "noise_music_truncation_assessment": null,
+  "blockers": ["当前模型输入通道不支持工具返回的音频内容，无法开展直接听审。"],
+  "prohibited_alternatives_used": false,
+  "notes": "未使用 CUA、外部收费服务、本地模型、本地 GPU、ASR、波形或文本来替代听审。该结果仅证明本次运行时探测未提供音频输入，不推论所有会话或产品的音频能力。"
+}

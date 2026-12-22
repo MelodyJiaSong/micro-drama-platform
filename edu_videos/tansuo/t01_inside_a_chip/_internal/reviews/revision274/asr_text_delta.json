@@ -1,0 +1,32 @@
+{
+  "worker_id": "/root/chip274_kai_fresh",
+  "runtime": "codex",
+  "character": "凯",
+  "stage": "asr_text_delta_only",
+  "status": "complete",
+  "scope": "仅判断l41、l52远程ASR文字差异；未重审25句，未听审，不修改冻结角色报告、讲稿或音频。",
+  "source_audio_sha256": "d3ec5791ed92ea231fea544b799d298d51a917e940bc72d71f496646fbb107bf",
+  "script_sha256": "eea6b234d209fd7e86ebd9ad84a78dc344be02d464868980b3efc14cd3daa4a6",
+  "transcript_sha256": "fe4267458e1521e848ab5c07e2eaeb08e302259ba6735ebcdbda2d987baec641",
+  "evidence": ["asr_difference_context.json", "audio_verification.json"],
+  "limitations": "ASR文字不等于实际发音或听感，不能由识别结果确定是否真的漏读儿化、读成啦或保留疑问语气；真实听感仍待用户确认。",
+  "rows": [
+    {
+      "id": "l41",
+      "expected": "哪儿能走",
+      "asr": "哪能走",
+      "judgment": "在‘游戏里哪能走、人物怎么走，这些规则是谁定的’完整上下文中，仍可理解为问可移动范围的规则来源，没有实质稿外内容；单独‘哪能走’也可能被理解为反问，须真实听感确认儿化与语气，不能仅凭ASR断定原意已变。",
+      "material_extra_content": false,
+      "verdict": "minor_text_delta_pending_real_listening"
+    },
+    {
+      "id": "l52",
+      "expected": "不一样了？",
+      "asr": "不一样啦？",
+      "judgment": "文字层面仅句末语气词变化，换成拍照会有不同计算的求证意思仍成立，没有实质稿外内容；是否仍为自然求证而非过度肯定，待真实听感确认。",
+      "material_extra_content": false,
+      "verdict": "minor_text_delta_pending_real_listening"
+    }
+  ],
+  "conclusion": "两处均可保留为待真实听感确认的小差异，本结论不构成实际发音、音质或音频通过。"
+}

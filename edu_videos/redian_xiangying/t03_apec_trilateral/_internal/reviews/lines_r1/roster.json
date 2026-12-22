@@ -1,0 +1,156 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-11-21T11:36:21",
+ "state": "进行中",
+ "models": {
+  "a": "kimi"
+ },
+ "author": "kimi",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 38,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "failed",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {},
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T11:37:06",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• 我会先读取指定审查任务书，并严格按其中的材料范围、评分规则与交付路径执行。\n\n• 任务书已确认：本次仅盲审中文口播材料，不读取画面、讲稿、其他语言版本或他人报告。我将逐句复述并按 V1–V6 独立评分。\n\n• 盲听复述已完成。主要问题集中在公文式名词堆叠、重复的判断句式，以及片尾不够口语化；我会把每句对照、逐项改写和最别扭五句写入本人报告。\n\n• 报告已写入。首次 tick 因 Bash 未保留 Windows 路径中的反斜杠而未执行到脚本；我将按任务书给出的引号形式重跑本人 tick，并以实际回执为准。\n\n• 最低分：V1–V5 均 1 分；V6 为 3 分。最严重三条：l47 片尾指代不清且生硬；l20 法律概念堆叠、一遍难懂；l19 公文术语密集、不像口播。\n\n  报告：`C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\t03_apec_trilateral\\reviews\\lines_r1\\reports\\voice_zh__a.md`\n\n  tick 实际结果：**被拒绝，提示“审查材料已经变化”**，故未完成打勾。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\lines_r1\\\\voice_zh_20261121-113706-113748\", \"resume_id\": \"\", \"error\": \"kimi 未完成本人 tick；不由协调者补勾\"}",
+       "replied_at": "2026-11-21T11:42:52"
+      }
+     ],
+     "note": "kimi 未完成本人 tick；不由协调者补勾",
+     "failed_at": "2026-11-21T11:42:52"
+    }
+   }
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 38,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "pending",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {}
+    }
+   }
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "pending",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {}
+    }
+   }
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "pending",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {}
+    }
+   }
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/lines_r1/materials/screen_en.md": "b0b5214c91f7b40fae051445ff921b2ffbb2ca41f3052b898811de8b23db303e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/lines_r1/materials/screen_zh.md": "0059cb32ff18baef90eedb177bd5c064e23a5b4253cfa9fd3564de60ab86fbd4",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/lines_r1/materials/voice_en.md": "19e1c665c652ffbfe8af06a61b2f608cd47e1e3b0fb72c51a79718df77ea49c2",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/lines_r1/materials/voice_zh.md": "f09b753c294add916160e4db3aa0eaf987b7288df7d066695bad7c7dc476c65b",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "9dee4e93cac237cb49fa406b2d14d53c31767d70879697f36dca7bc65d56ec2d",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "0ff7d6e1493b0df6e49cff799752da6af731726c70b92f2b75c9044e5005448f",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ },
+ "log": [
+  {
+   "at": "2026-11-21T11:37:06",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T11:42:52",
+   "item": "voice_zh",
+   "event": "fail",
+   "note": "kimi 未完成本人 tick；不由协调者补勾",
+   "slot": "a"
+  }
+ ]
+}

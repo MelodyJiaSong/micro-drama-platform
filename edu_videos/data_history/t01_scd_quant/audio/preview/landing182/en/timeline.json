@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "lang": "en",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.en.json",
+ "total": 363.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "Append-only event table",
+   "start": 0.0,
+   "duration": 14,
+   "speech_need": 13.73,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "An append-only event table adds each arriving change as a new record and leaves earlier events untouched.",
+     "start": 0.35,
+     "end": 7.1,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "We first keep what the source sends us, then build tables that make different questions easier to answer.",
+     "start": 7.32,
+     "end": 13.23,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "Business data before and after",
+   "start": 14.0,
+   "duration": 15,
+   "speech_need": 14.68,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "The January first snapshot shows Lin, employee E001, working in Sales in Beijing with an Active status.",
+     "start": 0.35,
+     "end": 7.34,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "A patch arriving February fifth changes the department to Engineering and the city to Shanghai, explicitly effective February first.",
+     "start": 7.56,
+     "end": 14.18,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "Partial update: values and dates",
+   "start": 29.0,
+   "duration": 15,
+   "speech_need": 14.07,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Here, leaving out a field keeps its old value, while an explicit NULL needs a separate rule saying what it means.",
+     "start": 0.35,
+     "end": 6.86,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Beside the change, we store its ID, its operation, when it takes effect, and when this table records it.",
+     "start": 7.08,
+     "end": 13.57,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "Different sources, different information",
+   "start": 44.0,
+   "duration": 15,
+   "speech_need": 14.12,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Our source sends only the fields that changed, so this message is a partial update rather than a whole employee row.",
+     "start": 0.35,
+     "end": 6.78,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Change data capture can supply before-and-after rows and source ordering, but a database commit time is not automatically business-effective time.",
+     "start": 7.0,
+     "end": 13.62,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "Why retain the events?",
+   "start": 59.0,
+   "duration": 15,
+   "speech_need": 14.42,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "A periodic snapshot shows data when we take it, but without an effective date it cannot pinpoint when the transfer happened.",
+     "start": 0.35,
+     "end": 6.76,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Keeping every captured change supports audits, replay, and rebuilding query tables, within the limits of what the source actually supplied.",
+     "start": 6.98,
+     "end": 13.92,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "The cost of querying events",
+   "start": 74.0,
+   "duration": 15,
+   "speech_need": 14.21,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Keeping every event takes space, replaying a long history takes work, and repeated or out-of-order messages need clear handling rules.",
+     "start": 0.35,
+     "end": 7.2,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Instead of replaying every event for each question, we can prepare tables with the answers we use most.",
+     "start": 7.42,
+     "end": 13.71,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD1: the complete current row",
+   "start": 89.0,
+   "duration": 14,
+   "speech_need": 13.44,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD means Slowly Changing Dimension, and type one replaces old descriptive values so each employee has one current row.",
+     "start": 0.35,
+     "end": 7.32,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "If event e2 arrives again, we recognize the duplicate and apply that business change only once.",
+     "start": 7.54,
+     "end": 12.94,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "Apply a repeated message once",
+   "start": 103.0,
+   "duration": 12,
+   "speech_need": 11.95,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With one row per employee, SCD1 makes current lookups and directory updates straightforward.",
+     "start": 0.35,
+     "end": 5.03,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "We reconstruct the full row by keeping the snapshot's name and status while replacing its department and city.",
+     "start": 5.25,
+     "end": 11.45,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "Simple current reads, no old values",
+   "start": 115.0,
+   "duration": 14,
+   "speech_need": 13.93,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Matching an older work record to this current employee row would label that work with today's department and city.",
+     "start": 0.35,
+     "end": 6.65,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Retained events can rebuild history, but an isolated SCD1 row cannot recover the old values it discarded.",
+     "start": 6.87,
+     "end": 13.43,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "SCD2: complete business versions",
+   "start": 129.0,
+   "duration": 15,
+   "speech_need": 14.02,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD2, each version keeps a complete employee row, sharing the employee ID but using its own version ID.",
+     "start": 0.35,
+     "end": 7.14,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "In one transaction, we end Sales in Beijing on February first and start Engineering in Shanghai that same day.",
+     "start": 7.36,
+     "end": 13.52,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "Choose the effective version",
+   "start": 144.0,
+   "duration": 17,
+   "speech_need": 16.08,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Intervals include their start but exclude their end, so January twentieth selects Sales and February third selects Engineering.",
+     "start": 0.35,
+     "end": 7.28,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "The eight-hour record for February third arrived that day and stayed unchanged, and our corrected history puts it in Engineering in Shanghai.",
+     "start": 7.5,
+     "end": 15.58,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "Attribute hours by work date",
+   "start": 161.0,
+   "duration": 16,
+   "speech_need": 15.1,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "That lets us assign hours to the employee's department and city on the work date, rather than automatically using today's values.",
+     "start": 0.35,
+     "end": 7.72,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "We pay for additional rows and interval joins, and late changes require carefully repairing the affected effective intervals.",
+     "start": 7.94,
+     "end": 14.6,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st1",
+   "src": "s5_st1",
+   "title": "Effective history misses earlier knowledge",
+   "start": 177.0,
+   "duration": 16,
+   "speech_need": 15.21,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Our corrected SCD2 history shows when the transfer took effect, but what did this table say before the notice arrived?",
+     "start": 0.35,
+     "end": 7.4,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "The February third report assigned those hours to Sales in Beijing, while a February sixth rerun assigns Engineering in Shanghai.",
+     "start": 7.62,
+     "end": 14.71,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st2",
+   "src": "s5_st2",
+   "title": "Bitemporal: two kinds of time",
+   "start": 193.0,
+   "duration": 16,
+   "speech_need": 15.4,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Valid time asks when the business state applied, while system time asks when this table recorded that version of the facts.",
+     "start": 0.35,
+     "end": 7.4,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Each time axis needs its own interval, so a single start and end date do not make a table bitemporal.",
+     "start": 7.62,
+     "end": 14.9,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st3",
+   "src": "s5_st3",
+   "title": "Keep the full earlier record",
+   "start": 209.0,
+   "duration": 15,
+   "speech_need": 14.82,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "We keep the old full row and its business dates with no end date, while recording when our table used it.",
+     "start": 0.35,
+     "end": 6.18,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "On February fifth, one transaction adds a system end date to the earlier row and inserts two rows for the corrected business history.",
+     "start": 6.4,
+     "end": 14.32,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st1",
+   "src": "s6_st1",
+   "title": "Constrain both intervals",
+   "start": 224.0,
+   "duration": 14,
+   "speech_need": 13.71,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "For February third as both the business date and system date, the matching row gives Sales in Beijing.",
+     "start": 0.35,
+     "end": 6.43,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Keep that business date and move the system date to February sixth, and the match becomes Engineering in Shanghai.",
+     "start": 6.65,
+     "end": 13.21,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st2",
+   "src": "s6_st2",
+   "title": "Same business date, different system dates",
+   "start": 238.0,
+   "duration": 14,
+   "speech_need": 13.22,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "The eight-hour fact stays unchanged, while the two answers reproduce the different information available here at each reporting date.",
+     "start": 0.35,
+     "end": 6.95,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "That flexibility costs more records, two interval sets, and queries that must specify both dates clearly.",
+     "start": 7.17,
+     "end": 12.72,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st3",
+   "src": "s6_st3",
+   "title": "Reproducible, with added complexity",
+   "start": 252.0,
+   "duration": 16,
+   "speech_need": 15.54,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "The events can rebuild this view if they keep effective and recorded times, plus clear rules for applying the changes again.",
+     "start": 0.35,
+     "end": 7.22,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "This state table updates a system end date, while the underlying append-only event table still leaves earlier events untouched.",
+     "start": 7.44,
+     "end": 15.04,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st1",
+   "src": "s7_st1",
+   "title": "Full rows and partial updates",
+   "start": 268.0,
+   "duration": 17,
+   "speech_need": 16.08,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "In our example, February first comes directly from the patch's effective-date field, rather than being inferred from its arrival.",
+     "start": 0.35,
+     "end": 7.78,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "If we receive a full updated row, we can use its values, but a partial update keeps old values for omitted fields.",
+     "start": 8.0,
+     "end": 15.58,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st2",
+   "src": "s7_st2",
+   "title": "A date snapshots cannot determine",
+   "start": 285.0,
+   "duration": 16,
+   "speech_need": 15.59,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Snapshots without business-effective dates preserve what we observed, but cannot tell us exactly when changes happened between observations.",
+     "start": 0.35,
+     "end": 8.02,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "No storage model can recreate source information that was never captured, including changes that happened and reversed between snapshots.",
+     "start": 8.23,
+     "end": 15.09,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st3",
+   "src": "s7_st3",
+   "title": "Choose views for consumer needs",
+   "start": 301.0,
+   "duration": 15,
+   "speech_need": 14.73,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "A directory reads the latest department and city from SCD1, without replaying raw events for each lookup.",
+     "start": 0.35,
+     "end": 6.79,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "To analyse hours by work date, we use SCD2 to find the department and city that applied on that day.",
+     "start": 7.01,
+     "end": 14.23,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st1",
+   "src": "s8_st1",
+   "title": "Reproduce the recorded attribution",
+   "start": 316.0,
+   "duration": 16,
+   "speech_need": 15.24,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "To reproduce the February third report, a bitemporal query also fixes the system cutoff at February third.",
+     "start": 0.35,
+     "end": 7.13,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "These are separate read views built from the same retained events, rather than successive upgrades of an SCD1 row.",
+     "start": 7.35,
+     "end": 14.74,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st2",
+   "src": "s8_st2",
+   "title": "Missing effective date: can we infer?",
+   "start": 332.0,
+   "duration": 16,
+   "speech_need": 15.3,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With only a February fifth snapshot and no effective date, can we conclude that the transfer happened on February first?",
+     "start": 0.35,
+     "end": 6.44,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "No, because the source never supplied that date, and neither append-only storage nor bitemporal history can invent it.",
+     "start": 8.66,
+     "end": 14.8,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st3",
+   "src": "s8_st3",
+   "title": "Retain changes, shape useful views",
+   "start": 348.0,
+   "duration": 15,
+   "speech_need": 14.56,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Ask whether you need today's values, a past day's values, or the table's earlier records, then check whether the source contains enough information.",
+     "start": 0.35,
+     "end": 8.19,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "We keep the changes we receive, then use them to build tables that answer the questions people need to ask.",
+     "start": 8.41,
+     "end": 14.06,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

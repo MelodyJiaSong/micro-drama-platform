@@ -23,7 +23,7 @@ This run is **AUTONOMOUS**. The following imperative is in force for the duratio
 _READ_ZERO_CONTRACT: str = """\
 A regeneration deletes prior outputs first and rewrites from scratch — the regenerated stage's prior outputs MUST be treated as deleted before the new generation runs. Surgical preservation of prior text is **forbidden** during regen — it makes the output a function of (input ∧ all previous runs) and defeats the workflow.
 
-Read `AGENTS.md` and the tool mapping in `CONVENTIONS.md` before execution. This six-stage read-zero contract applies to development tasks only. AI-video requests use the six-module `ai-videos-pipeline` skill (revise one module at a time, hand off once upstream is settled), never delete media (`renders/`, reference assets and their sources) as regen output, and do not execute the software deletion table.
+Read `AGENTS.md` and the tool mapping in `CONVENTIONS.md` before execution. This legacy contract applies only to explicitly selected development regeneration, never to ordinary development. AI-video requests use the six-module `ai-videos-pipeline` skill (revise one module at a time, hand off once upstream is settled), never delete media (`renders/`, reference assets and their sources) as regen output, and do not execute the software deletion table.
 
 The regenerated stage reads ONLY:
 1. The current stage's *input* artifacts (canonical outputs of prior stages).
@@ -36,10 +36,10 @@ Per-stage delete-then-regenerate contract:
 | Stage | Delete first | Preserve | Inputs |
 |---|---|---|---|
 | 1 — Intake | (none — `revised_prompt.md` rewritten in place from raw + follow-ups) | n/a | `user_input/raw_prompt.md`, `user_input/follow_ups/*.md` |
-| 2 — Interview | `interview/qa.md` | `interview/promoted.md` | `user_input/revised_prompt.md`, `interview/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/interview.md}`, `.agents/references/{interview,project}/*.md` |
-| 3 — Research | `findings/*` except `promoted.md` | `findings/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/research.md}`, `.agents/references/{research,project}/*.md` |
+| 2 — Interview | `interview/qa.md` | `interview/promoted.md` | `user_input/revised_prompt.md`, `interview/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{interview,project}/*.md` |
+| 3 — Research | `findings/*` except `promoted.md` | `findings/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{research,project}/*.md` |
 | 4 — Spec | `final_specs/spec.md` | `final_specs/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/dossier.md` (+ angles if useful), `final_specs/promoted.md` |
-| 5 — Validation | every file under `validation/` except `promoted.md` | `validation/promoted.md` | `final_specs/spec.md`, `validation/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/validation.md}`, `.agents/references/{validation,project}/*.md` |
+| 5 — Validation | every file under `validation/` except `promoted.md` | `validation/promoted.md` | `final_specs/spec.md`, `validation/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{validation,project}/*.md` |
 | 6 — Execution | the explicitly selected development outputs under `projects/{name}/` (respect user edits) | (no v1 promoted.md in stage 6) | `final_specs/spec.md`, every file under `validation/`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/project/*.md` |
 
 Operational notes:

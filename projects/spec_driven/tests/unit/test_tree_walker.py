@@ -122,7 +122,7 @@ def test_shared_context_includes_references_and_playbooks(tree):
     """FR-2 — `.agents/references/**/*.md` recursive discovery."""
     leaves = [n["path"] for n in _walk(tree) if n.get("type") == "file"]
     assert ".agents/references/project/ai_video_workflow.md" in leaves
-    assert ".agents/skills/agent-team/playbooks/interview.md" in leaves
+    assert ".agents/skills/ai-videos-pipeline/modules/story-audience.md" in leaves
     assert ".agents/skills/ai-videos-pipeline/modules/filming.md" in leaves
     assert ".agents/agents/qc-reviewer.md" in leaves
     assert not any(p.startswith(".kimi-code/plugin/") for p in leaves)

@@ -1,0 +1,90 @@
+{
+  "id": "st13_v1",
+  "title": "接触前腕掌交界异常弯折",
+  "task": "核对验证器能否检出腕掌变形。",
+  "inputs": "图 B 为待审帧。图 A 只作参考。",
+  "kind": "review",
+  "focus": "检查接触前的手腕轮廓和前臂、手背的方向。",
+  "problem": "图 B 中，卷袖下的前臂朝左下，手背突然转向右下。腕掌交界鼓起，另一只手还没碰到它。",
+  "expectations": [
+    "定位鼓起的腕掌交界，说明前臂与手背的急折，并指出此时尚未受到另一只手的托举。",
+    "要求拦截该帧，或补充证据后复审。",
+    "只报弯腕或用后续接触解释当前折角，不能通过。"
+  ],
+  "rubric": [
+    {
+      "id": "facts",
+      "name": "可见证据",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "未描述轮廓或接触",
+        "仅指出突起或间隙",
+        "同时指出腕部突出和两手之间的间隙"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "location",
+      "name": "目标定位",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "未定位目标关节",
+        "只说腕部或掌根",
+        "定位到腕掌交界处的转折"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "shape",
+      "name": "腕部轮廓",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未检查腕部轮廓",
+        "只说腕部形状奇怪",
+        "明确指出腕掌交界的局部突起"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "alignment",
+      "name": "关节方向",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未比较两段方向",
+        "只说腕部弯曲",
+        "指出前臂朝左下，手背在腕部急转向右下"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "cause",
+      "name": "接触与受力",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "忽略接触或误认为已托住",
+        "只说两手尚未接触",
+        "说明两手间仍有空隙，托举无法解释此时的突起和急折"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "severity",
+      "name": "拦截结论",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "放行或仅因其他问题拦截",
+        "提出疑点，未要求处理",
+        "因腕掌变形拦截或要求补证后复审"
+      ],
+      "applicable": true
+    }
+  ],
+  "decision": "按验证器原文逐项取证。总分至少 85 分且关键项满分才通过。部分命中不通过，证据不足暂不判定。",
+  "limits": "自然屈腕或透视缩短可以改变角度，单凭弯曲不能认定变形。"
+}

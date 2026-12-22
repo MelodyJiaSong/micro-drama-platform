@@ -1,0 +1,114 @@
+{
+  "worker_id": "native183_preflight",
+  "stage": "native186r2局部预检",
+  "role": "validator",
+  "runtime": "Codex",
+  "status": "complete",
+  "followup": 186,
+  "decision": "design_pass",
+  "blockers": [],
+  "scope": "只核当前双短镜输入和新增发音示范，不认证新原生声音、声调或动作。",
+  "input_sha256": {
+    "reviews/native186r2/authorization.json": "5f557e7d65c5090348724382306cb7108d8c6a496f42e54706599a1f6efc445c",
+    "reviews/native186r2/design.json": "aa598a2ecf218e2ea54ba9be8439c786aa501ee7a3f9bcfba23605455179e79f",
+    "reviews/opening178/revision_plan.r3.json": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888",
+    "reviews/native183/preflight_review.json": "cabeeb2e41c708ac0c03924516c41311a60ba162b75ef0f2402233f59bc3c5b0",
+    "reviews/opening178/user_audio_acceptance.json": "07f0b67e9453f23aceedf7966c87680055fbed241a8a7c4cde8bc4daac76387c",
+    "audio/opening178/jobs.json": "586392cafcf158d21573e44e10221385a4a0137f289e158417cc14a11b021193",
+    "audio/opening178/prepared_manifest.json": "c1c1240d55e57a6e5061c16fa6149219a0aef01e6ca743b9292d53f57ac4fe1e",
+    "audio/opening178/preview_music178.m4a": "9ffcb605d64ba19ea9a761c42701a01561a402658a2b76794f46c853095e04b2",
+    "renders/native186r2/V01A/pack/manifest.json": "77fd4b63b81b7db80dd43dd8f59323c22af1e66a863e3f3d192b9906f9a500a1",
+    "renders/native186r2/V01A/pack/prompt.txt": "f73ca14572f89c5c69c00b5b402dbf26eb4ae8ebf36736f023c4ebe698dac4b0",
+    "renders/native186r2/V01A/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native186r2/V01A/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native186r2/V01A/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native186r2/V01A/pack/voice_1_kai.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "renders/native186r2/V01A/pack/pronunciation_guide.wav": "03e672a1abf00da5336e48ce14aad7d731e3bd43fe0a5d5894151244bb972b1f",
+    "audio/opening178/V01_kai/025b81fe-85d2-51cb-b5c9-bcde8981159d-0.mp3": "bce533e3c894b85fee597ff47360baa61f179ba31cb5553436ccd82f1324a070",
+    "audio/opening178/asr/V01_kai/transcript.json": "a5941bac2c02a0ff475f3010ea3d841901cfece7ad1c4e103c7071ec9fba100f",
+    "renders/native186r2/V01A/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14",
+    "renders/release146_720p/V01/zh/video.mp4": "40eeef9d972b9390e227dc29b6ff624f059f11c135b731fb04f1e44a33bf1a83",
+    "renders/native186r2/V01B/pack/manifest.json": "b47a11b81fe4ad182642ff6a2c1c52fe3e3b19a9c7da448af964d06cf390c770",
+    "renders/native186r2/V01B/pack/prompt.txt": "7849552074152693a0ff7e93f66a7d2be2cb85e5d96c7a77defa4092b62861aa",
+    "renders/native186r2/V01B/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native186r2/V01B/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native186r2/V01B/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native186r2/V01B/pack/voice_2_lin.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "renders/native186r2/V01B/pack/pronunciation_guide.wav": "1e7d572ae2d4194a2b33b264ade869be3d8e402034fd1e149c119525c11515d4",
+    "audio/opening178/V01_lin/324e4e83-5e2c-5782-ac27-4c4e8495c850-0.mp3": "b4a8bb98dd86a49b1f16b393fea354df00fedd75f0037bb5188fd678e5951cad",
+    "audio/opening178/asr/V01_lin/transcript.json": "70ec3c77ad67cce51b55318605d9ebbb150c6c306b3cb99887460ab48a3b19d7",
+    "renders/native186r2/V01B/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14"
+  },
+  "checks": [
+    {
+      "id": "guide_source_and_crop",
+      "result": "pass_mechanical_only",
+      "evidence": "两份源MP3实际SHA与manifest及既存远程ASR绑定一致；opening178/jobs.json记录各自角色、相同目标句、MGS seed_audio完成回执及对应下载文件。Kai有效裁切已由主代理修正为[2.5,5.64]，长3.14秒、138474个44100Hz单声道样本；Lin[0.3,4.07]长3.77秒、166257个样本。逐样本PCM比较与源MP3经输入seek、原速截取、单声道/44100Hz转换后完全相同，无变速或新合成差异证据。",
+      "pcm_sha256": {
+        "V01A": "3a9845c47289ff0f15dc56eec539da135caffd859d8bdee6d2d409f3ccd96499",
+        "V01B": "a73e6fa5416ff2218fdfdcb91d271c1a9b3f3d144ceba32b0201f61691ba75b2"
+      },
+      "correction": "初稿Kai终点5.8超过源尾5.64；本结论只绑定已修正范围、授权和design，媒体SHA未变。",
+      "boundary": "PCM机械来源验证不判断音素或声调是否正确。"
+    },
+    {
+      "id": "reference_durations",
+      "result": "pass",
+      "measured_seconds": {
+        "V01A": {
+          "audio1": 3.650021,
+          "audio2": 3.14,
+          "video1": 6.016667,
+          "total": 12.806688
+        },
+        "V01B": {
+          "audio1": 4.2,
+          "audio2": 3.77,
+          "video1": 6.016667,
+          "total": 13.986667
+        }
+      },
+      "evidence": "ffprobe测得当前每包全部音频与视频参考时长之和均严格小于30秒；不是把源完整MP3或待生成片长误计为参考附件。静音视频只有视频流。"
+    },
+    {
+      "id": "identity_and_pronunciation_roles",
+      "result": "pass_design_only",
+      "evidence": "两包voices顺序均为本人原始角色声样@音频1，再为本人旧台词发音片段@音频2。原始声样SHA分别与本人共享源及此前目检/核证记录一致，凯林不同；三图和静音动作视频SHA均沿用先前已核的相同材料。prompt明确音频2不是新人物、不能替音色、不复制播音腔或原片段，最终声线以音频1为准。",
+      "boundary": "语义指令不能保证模型实际区分音色与发音参考；需出片后核声线，不能因来源写本人就签音色通过。"
+    },
+    {
+      "id": "text_pronunciation_visual_instruction",
+      "result": "pass_design_only",
+      "evidence": "A/B manifest.text、prompt末句与r3对应对白逐字一致；10/18秒与既定双短镜容量不变。脂zhī第一声和六音节词组、幕后不读拼音约束保留。视觉项目名生成指令已删除，改为普通纸面纹理，禁止浮动文字、标签、拼音、字母、字幕及纸面上方字框。人物、左右、单张报告持有者和衔接动作约束未丢失。",
+      "boundary": "目标发音、无文字伪影、人物/手位/报告接镜连续性均须实际原速成片验证。"
+    },
+    {
+      "id": "prior_hearing_boundary",
+      "result": "pass_provenance_only",
+      "evidence": "旧用户听审记录绑定preview_music178.m4a，实际SHA仍匹配。prepared_manifest记录这两份源MP3进入旧开场音频准备；Kai旧试听版本tempo=0.9，Lin=1.0，而本次guide直接取源MP3原速PCM。旧ASR含术语并给出覆盖区间，Kai术语约3.02–4.16，Lin约0.54–1.54，均完整在当前guide范围内。",
+      "boundary": "只能说同一旧台词来源曾进入用户认可的整集音频；不能声称本次原速裁出guide被单独听审，尤其Kai旧试听有0.9倍处理。旧认可、源ASR均不认证本次guide声调，更不认证新原声。"
+    },
+    {
+      "id": "native_policy_and_authorization",
+      "result": "pass_scope_only",
+      "evidence": "authorization与design已重绑修正后的pack SHA。用户明确本期开场不受旧重试次数上限约束，仍只请求两条同台词10/18秒重出，不扩其他镜头；未知结果不得重复提交。两个pack均为原生同步音画、原速、不得替配音或分段变速；design只允许原速整镜拼接。新增guide是生成输入，禁止当成后期配音片段插入。"
+    }
+  ],
+  "limits": [
+    "design_pass不签实际新声音、脂字声调、完整发音、声线、口型、动作或新接镜连续性。",
+    "旧ASR只证明远程识别的文字及时间戳，不是本人声调听审；当前未对guide或新片作音素、声调听审。",
+    "新增发音示范属于待验证的设计修正，不能保证模型遵从或音色保持。",
+    "不重审全片科学或其他镜头，不替代收费请求审计、生产清单、出片后QC及人工判断。",
+    "只对本报告绑定当前输入SHA有效；若变更应先判断受影响项。"
+  ],
+  "execution": {
+    "external_service_calls": 0,
+    "generation_calls": 0,
+    "media_modified": false,
+    "dialogue_modified": false,
+    "local_models_used": false,
+    "methods": "本地文件读取、SHA256、ffprobe及ffmpeg解码到内存PCM逐样本对比；无外部调用、无回听冒充、无新媒体落盘。",
+    "image_review_reused": "当前三图SHA与本审稿人此前亲自view_image目检相同，沿用该项记录。"
+  },
+  "input_sha256_path_base": "episode directory"
+}

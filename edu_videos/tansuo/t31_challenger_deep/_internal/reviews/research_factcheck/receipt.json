@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "worker_id": "trench_factcheck",
+  "stage": "research",
+  "role": "validator",
+  "level": "science",
+  "work_unit_id": "t31_challenger_deep_research",
+  "runtime": "codex",
+  "model_id": null,
+  "independent": true,
+  "author_context_seen": false,
+  "status": "complete",
+  "confidence": "high",
+  "scope": {
+    "episode": "edu_videos/tansuo/t31_challenger_deep",
+    "claims": [
+      "G01-G14",
+      "BIO01-BIO13"
+    ],
+    "beats": [
+      "S1-S6"
+    ],
+    "excluded": [
+      "dialogue",
+      "other episodes",
+      "old reviews",
+      "media generation",
+      "asset/frame/final-film QC"
+    ],
+    "allowed_local_inputs": [
+      "AGENTS.md",
+      "CONVENTIONS.md",
+      "edu_videos/tansuo/t31_challenger_deep/beats.md",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/geophysics.md",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/geophysics.claims.json",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/biology.md",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/biology.claims.json",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/geophysics/source_registry.json",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/geophysics/lu2021_buoyancy_research.pdf",
+      "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/biology/evidence.json"
+    ]
+  },
+  "input_sha256": {
+    "AGENTS.md": "774a682d6ec7fd0a8b6f05b5c3b2e8c51b741fd518516ee66754a78719e8f246",
+    "CONVENTIONS.md": "fdd62e6cc0b1bebce9786a7c0837a00f824b44b458e9fcd602fb2e97f052e896",
+    "edu_videos/tansuo/t31_challenger_deep/beats.md": "d31de932e2e5af7f2eb0af23d11aab13a48792500c5c1fee537d2f430660c52f",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/geophysics.md": "1fdda7d899e3e26f06791b9a4849985451062489bbb8ea8ae66a662ebe8e9043",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/geophysics.claims.json": "be95d171df3b7d63b8d561f7351d7a47a3b0bc19498e5e0052101e7644774754",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/biology.md": "b28a7884a4223dc1067bb99e5107f433b74655b0cc886927de7d3a1588b0b2e8",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/angles/biology.claims.json": "2e05adb66b1beb4b06c11cf26cd5b24f49a10fbdf22525939b9fa7f57df4f39d",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/geophysics/source_registry.json": "5ba66f6898e2f8df68aa6f5b74f996aaf253d0619d7e2494ab62c741692d4a01",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/geophysics/lu2021_buoyancy_research.pdf": "490f4a78f39c8b6bd122b1af3700f80cb807c4027ec0eafe49a854367b688bf5",
+    "edu_videos/tansuo/t31_challenger_deep/_internal/research/sources/biology/evidence.json": "c9dcd470a754ae6eaf4bd4b08309a2f2cc15363809a301f8254ec5f4bde980f1"
+  },
+  "verdict": "pass_with_minor_qualifications",
+  "research_released": true,
+  "blockers": [],
+  "severity_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "claim_counts": {
+    "supported": 24,
+    "needs_qualification": 3,
+    "unsupported": 0
+  },
+  "claims": [
+    {
+      "id": "G01",
+      "claim": "挑战者深渊在西太平洋马里亚纳海沟，深约10.9公里，是已知海洋最深区域。",
+      "verdict": "supported",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "severity": "none",
+      "finding": "[S01](https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/)、[S02](https://repository.library.noaa.gov/view/noaa/33477)支持地点及约10.9km。题目11000取整可用，抵达不伪造11000.00；不称最新唯一精确值。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G02",
+      "claim": "2021年原研究给出的最大观测海底深度为平均海面下10935±6m（95%置信区间），换算涉及海水性质、气压、重力和水位等修正；不同研究有不同结果。",
+      "verdict": "supported",
+      "sources": [
+        "S02",
+        "S12"
+      ],
+      "severity": "none",
+      "finding": "S02作者摘要直接给10935±6m、95%CI及修正项。S12用于历史差异与定位/测量局限；不把摘要读取写成全文逐页审查。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G03",
+      "claim": "海沟是海床大尺度凹地，远大于潜航器照明范围；下潜路线是否贴坡取决于水平位置，直线下潜不能每一层自动遇到沟壁。",
+      "verdict": "supported",
+      "sources": [
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "severity": "none",
+      "finding": "[S11](https://www.ccom.unh.edu/research/research-areas/law-sea/mariana-trench-west-mariana-ridge-pacific-ocean)、[S12](https://www.pmel.noaa.gov/pubs/PDF/dzia4367/dzia4367.pdf)支持公里级地貌，[S06](https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/)灯光仅局部。开放水柱和不必遇沟壁是几何制作推论，不是某条虚构航线实测；不得反说全海床绝无陡坡。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G04",
+      "claim": "测深可重建海床地貌；公开海沟三维图常有3x、5x乃至10x纵向夸大，必须区分真实尺度与示意。",
+      "verdict": "supported",
+      "sources": [
+        "S11"
+      ],
+      "severity": "none",
+      "finding": "S11逐图明确3x/5x/10x纵向夸大；示意标水平/垂直尺度合理。不能把全景地图改造成艇灯照亮的等比例实景。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G05",
+      "claim": "常用海洋光区划分为0–200m阳光区、200–1000m微光区、1000m以下无太阳光区；实际可见光过渡随海况变化。",
+      "verdict": "supported",
+      "sources": [
+        "S03",
+        "S13"
+      ],
+      "severity": "none",
+      "finding": "[S03](https://oceanservice.noaa.gov/facts/light_travel.html)正文、[S13](https://www.noaa.gov/jetstream/ocean/layers-of-ocean)光区段一致。200/1000m是概略分区；下潜逐渐变暗，千米以下不以阳光布光。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G06",
+      "claim": "水压大体每下潜约10m增加1个大气压；万米深处可概括千倍以上、约1100个大气压。",
+      "verdict": "supported",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "severity": "none",
+      "finding": "[S04](https://oceanservice.noaa.gov/facts/pressure.html)和[S05](https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/)支持每约10m增1atm与最深处约1100atm。只显示约数，区分压力和重力。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G07",
+      "claim": "静水压力从四面八方作用，底部物体所受压力并非只有顶部水柱向下压。",
+      "verdict": "supported",
+      "sources": [
+        "S05"
+      ],
+      "severity": "none",
+      "finding": "S05正文明确水从各方向施压。均匀箭头是局部静水压力示意；不要用单一向下重物代替全部水压。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G08",
+      "claim": "泡沫杯中的气体被压缩可使杯子显著缩小，WHOI有真实深海压力示教例子；这种画面不代表水、生物组织与岩石同样压成薄片。",
+      "verdict": "supported",
+      "sources": [
+        "S05"
+      ],
+      "severity": "none",
+      "finding": "S05有真实缩小泡沫杯示教；气泡受压是基础物理解释，不能推广到等量压扁组织/岩石。当前beats改为独立虚拟实验，避免向海洋丢垃圾，成立。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G09",
+      "claim": "p≈rho*g*h只是选用常密度、常重力时的教学近似；海水在全海深压力下密度变化，精确深度/压力需海水性质与重力修正。",
+      "verdict": "supported",
+      "sources": [
+        "S02",
+        "S09"
+      ],
+      "severity": "none",
+      "finding": "S02修正方法摘要、S09海水密度/浮力计算支持常密度公式仅教学近似。若显示ρgh须称表压近似，绝对压另加表面气压。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G10",
+      "claim": "载人深潜器的耐压舱能把舱内保持在近海面气压，而外壳承受内外压差；Alvin的球舱是这一原理的实例，但Alvin额定深度为6500m。",
+      "verdict": "supported",
+      "sources": [
+        "S07",
+        "S08"
+      ],
+      "severity": "none",
+      "finding": "[S07](https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/faqs/)现行6500m，历史[S08](https://www.whoi.edu/oceanus/feature/building-the-next-generation-alvin-submersible/)明确舱内海面气压原理；不能拿历史文章的4500m当当前值，也不能让Alvin到本片万米底部。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G11",
+      "claim": "真实全海深DEEPSEA CHALLENGER采用金属载人球舱、特殊浮力材料和小视窗；它是单人艇。其灯光说明只承诺清水中局部可见距离。",
+      "verdict": "supported",
+      "sources": [
+        "S06"
+      ],
+      "severity": "none",
+      "finding": "S06金属球舱、浮力材料、小视窗、单人规格与清水灯光局部距离有正文。双人艇必须维持虚构科普设计；来源不证明其工程认证。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G12",
+      "claim": "海斗号在挑战者深渊实测CTD剖面显示上层迅速降温、深层变化很小，5000m以下原位温度可缓慢上升；图6万米附近约2–3℃。本片可概括“几摄氏度”。",
+      "verdict": "supported",
+      "sources": [
+        "S09"
+      ],
+      "severity": "none",
+      "finding": "亲读S09 PDF第5–6页并看第6页图6，支持几摄氏度、深层原位温度缓升。画面只用“几摄氏度/约2℃”；不把低分辨率曲线读取伪装为高精度现场值。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G13",
+      "claim": "海沟形成于俯冲边界，太平洋海洋板块弯曲并进入另一板块下方，使海床形成深凹地；马里亚纳微板块/菲律宾海板块命名依尺度而异。",
+      "verdict": "supported",
+      "sources": [
+        "S10",
+        "S11"
+      ],
+      "severity": "none",
+      "finding": "[S10](https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/)一般俯冲机制、S11太平洋板块向菲律宾一侧俯冲支持；本期用“上覆板块/马里亚纳一侧”即可，不必增加尺度不同的板块命名。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "G14",
+      "claim": "潜航器可通过抛弃压载降低质量，获得正浮力上浮；推进器负责辅助运动/定位。具体实艇系统不同。",
+      "verdict": "supported",
+      "sources": [
+        "S07",
+        "S09"
+      ],
+      "severity": "none",
+      "finding": "S07抛钢压载与推进器原理，S09海试配平支持。当前虚拟解除压载演示成立；不放出舱内空气解释上浮，不暗示任何艇关机必浮。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO01",
+      "claim": "约200–1000米为微光带；约1000米以下不再有太阳光照明，边界为概略分区。",
+      "verdict": "supported",
+      "sources": [
+        "B-S01"
+      ],
+      "severity": "none",
+      "finding": "S03/B-S01概略光区支持。没有太阳光不等于没有生物发光；艇灯仍可照明。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO02",
+      "claim": "中层存在灯笼鱼、水母等生物发光动物；发光服务于觅食、交流或防御等功能。",
+      "verdict": "supported",
+      "sources": [
+        "B-S02"
+      ],
+      "severity": "none",
+      "finding": "[B-S02](https://www.whoi.edu/news-insights/content/fish-with-flashlights/)中层发光动物和觅食/防御/交流支持全球生态重建；不能当本潜点调查名录或必遇保证。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO03",
+      "claim": "灯笼鱼腹侧及侧面的发光器可以形成离散光点，部分功能与反照明伪装有关。",
+      "verdict": "supported",
+      "sources": [
+        "B-S03"
+      ],
+      "severity": "none",
+      "finding": "[B-S03](https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/)腹侧、侧面发光器与反照明支持。约10cm只是创作个体尺寸，科级自然外形、离散光点可用，不指定未经核实的当地种。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO04",
+      "claim": "海雪是由上层沉降的有机物及部分无机颗粒构成，可为深海生物提供食物；并非全部到达海床。",
+      "verdict": "supported",
+      "sources": [
+        "B-S04"
+      ],
+      "severity": "none",
+      "finding": "[B-S04](https://oceanservice.noaa.gov/facts/marinesnow.html)组成、被摄食/分解及食物作用直接支持。非发光絮状物合理；不是冰雪，也不是每片直达海底。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO05",
+      "claim": "Pseudoliparis swirei原始种描述基于马里亚纳海沟37个个体，采样深度6898–7966米。",
+      "verdict": "supported",
+      "sources": [
+        "B-S05"
+      ],
+      "severity": "none",
+      "finding": "[B-S05](https://www.mapress.com/zt/article/view/zootaxa.4358.1.7)作者摘要明确37标本、6898–7966m；约7500m生态重建在范围内。未把摘要当完整种级造型终审。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO06",
+      "claim": "JAMSTEC与NHK于2017年在马里亚纳海沟8178米拍到狮子鱼类，镜头来自置底诱饵着陆器。",
+      "verdict": "supported",
+      "sources": [
+        "B-S06"
+      ],
+      "severity": "none",
+      "finding": "[B-S06/V01](https://www.jamstec.go.jp/e/about/press_release/20170824/)亲读HTML及PDF第1页：8178m、诱饵着陆器、等待与形态判断保留。约7500m另外站位重建可用；不写成当前窗外目击或正式种鉴定。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO07",
+      "claim": "NOAA列出的最深已确认鱼类影像深度为8336米，约8400米以下无鱼的判断带有可能性。",
+      "verdict": "supported",
+      "sources": [
+        "B-S07"
+      ],
+      "severity": "none",
+      "finding": "[B-S07](https://oceanexplorer.noaa.gov/ocean-fact/what-is-the-deepest-living-fish/)8336m和约8400m可能性直接支持；补读[V02](https://research-repository.uwa.edu.au/en/publications/new-maximum-depth-record-for-bony-fish-teleostei-scorpaeniformes-/)、[V03](https://www.uwa.edu.au/news/Article/2023/April/Scientists-break-new-record-after-finding-worlds-deepest-fish)确认伊豆—小笠原，区别马里亚纳与捕获记录。当前beats不用该数口播也成立。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO08",
+      "claim": "约8200–8400米鱼类生理限制与TMAO及渗透调节有关的解释属于研究假说，不是硬性数学定律。",
+      "verdict": "supported",
+      "sources": [
+        "B-S08"
+      ],
+      "severity": "none",
+      "finding": "[B-S08](https://www.pnas.org/doi/10.1073/pnas.1322003111)Significance、Abstract、Discussion明确7000m克马德克样本、TMAO/渗透外推及可证伪性；不能解释成软体耐压或统一生物硬边界。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO09",
+      "claim": "挑战者深渊10897米曾采获Hirondellea gigas；该研究捕获个体体长2–5厘米。",
+      "verdict": "needs_qualification",
+      "sources": [
+        "B-S10"
+      ],
+      "severity": "minor",
+      "finding": "数值与采样supported；回收照不能证明原位浅色透明体色，采用上文限定。小型侧扁端足类、先实际尺度后放大可用；原位体色留资产核图。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO10",
+      "claim": "H. gigas消化酶实验支持它具有利用沉降植物多糖的能力，但不能断言它只吃木头。",
+      "verdict": "supported",
+      "sources": [
+        "B-S10"
+      ],
+      "severity": "none",
+      "finding": "[B-S10](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0042727)植物多糖消化酶实验支持利用能力；不证明每个个体只吃木头。正片用“小型食腐动物/有机碎屑食源”即可。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO11",
+      "claim": "JAMSTEC研究从挑战者深渊表层沉积物分离出大量有孔虫，样本中软壁简单形态占高比例。",
+      "verdict": "supported",
+      "sources": [
+        "B-S11"
+      ],
+      "severity": "none",
+      "finding": "[B-S11](https://www.jamstec.go.jp/j/about/press_release/archive/2005/20050202.pdf)亲读PDF第1–2页，支持表层样本大量软壁有孔虫和单细胞真核分类。只能明确微观示意；不作细菌或裸眼小虫。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO12",
+      "claim": "2024原始研究在挑战者深渊10816米沉积柱中发现微生物群落与酶活性变化，支持深渊沉积物存在活跃微生物过程。",
+      "verdict": "needs_qualification",
+      "sources": [
+        "B-S09"
+      ],
+      "severity": "minor",
+      "finding": "样点10816m、群落及酶活差异supported；“活跃过程”不能升格为原位实时酶活，采用上文限定。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    },
+    {
+      "id": "BIO13",
+      "claim": "挑战者深渊沉积物的有机碳供应也受坡面输运、地形汇聚和间歇沉积影响。",
+      "verdict": "needs_qualification",
+      "sources": [
+        "B-S09"
+      ],
+      "severity": "minor",
+      "finding": "同位素与沉积结构支持坡面/汇聚解释；机制和因果强度保留研究推断语气，采用上文限定。",
+      "read_scope": "report.md: 本审稿人实际读取的一手来源"
+    }
+  ],
+  "minor_qualifications": [
+    {
+      "id": "M01",
+      "claim": "BIO09",
+      "required_qualification": "数值与采样已支持；回收照不证明原位体色。厘米级侧扁分节、有触角多附肢；原位体色待核，口播不说透明，不复制诱饵聚集密度。"
+    },
+    {
+      "id": "M02",
+      "claim": "BIO12",
+      "required_qualification": "室温潜在酶活实验，不是原位实时酶活；说沉积物里存在微小生命和有机物分解潜力。"
+    },
+    {
+      "id": "M03",
+      "claim": "BIO13",
+      "required_qualification": "坡面输送/地形汇聚是证据支持的解释，标机制示意，不伪造正在发生的滑坡，不称唯一食源。"
+    }
+  ],
+  "source_reads": [
+    {
+      "id": "S01",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+      "read_scope": "NOAA深度正文，网页行59–69；深度与测量结果差异。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S02",
+      "url": "https://repository.library.noaa.gov/view/noaa/33477",
+      "read_scope": "NOAA作者摘要/Description，行46–48、69–72；2021论文精确数字与修正项。未逐页读论文PDF。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S03",
+      "url": "https://oceanservice.noaa.gov/facts/light_travel.html",
+      "read_scope": "NOAA全文及信息图转录，行0–19；概略光区，不是当地光强实测。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S04",
+      "url": "https://oceanservice.noaa.gov/facts/pressure.html",
+      "read_scope": "NOAA压力正文，行11–12；不采用鲸类段的记录或泛化。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S05",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/",
+      "read_scope": "WHOI正文与杯子图注，行43–65；压力方向、缩杯和深沟约1100倍；气体压缩解释标为基础物理推论。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S06",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/",
+      "read_scope": "WHOI车辆结构、灯光、球舱、视窗与Specifications，行518–544；不采用“唯一可达”等旧时态概括。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S07",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/faqs/",
+      "read_scope": "WHOI What is Alvin/How does it work/specifications，行518–539；只采相关工程事实。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S08",
+      "url": "https://www.whoi.edu/oceanus/feature/building-the-next-generation-alvin-submersible/",
+      "read_scope": "WHOI 2008历史文章行29–50，尤其球舱海面气压段；当前能力用S07。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S09",
+      "url": "https://robot.sia.cn/cn/article/pdf/preview/10.13973/j.cnki.robot.200037.pdf",
+      "read_scope": "本地原始PDF第4–6页（印刷77–79），体积/补偿油、配平海试与图5–8；亲眼看第6页图6。没有把全文逐公式验证写成已做。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/",
+      "read_scope": "WHOI行43–49的一般俯冲；排除10911m及旧探访人数。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.ccom.unh.edu/research/research-areas/law-sea/mariana-trench-west-mariana-ridge-pacific-ocean",
+      "read_scope": "CCOM图文说明，行68–70、124–168；3/5/10倍纵向夸大、南部地形与俯冲。历史10994m不作本片精确值。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.pmel.noaa.gov/pubs/PDF/dzia4367/dzia4367.pdf",
+      "read_scope": "NOAA/PMEL原始PDF第1–3页，地形、定位及历史测深局限。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.noaa.gov/jetstream/ocean/layers-of-ocean",
+      "read_scope": "NOAA JetStream行90–95光区/温跃层；排除该页8372m旧鱼记录和海沟“日本海岸”宽泛表述。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S01",
+      "url": "https://oceanservice.noaa.gov/facts/light_travel.html",
+      "read_scope": "NOAA全文及信息图转录，行0–19；概略光区，不是当地光强实测。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S02",
+      "url": "https://www.whoi.edu/news-insights/content/fish-with-flashlights/",
+      "read_scope": "WHOI全文知识段行18–38；全球中层生态与发光功能。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S03",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/",
+      "read_scope": "WHOI About Lanternfishes行43–46；发光器位置/伪装，不采用生物量估计。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S04",
+      "url": "https://oceanservice.noaa.gov/facts/marinesnow.html",
+      "read_scope": "NOAA全部正文行0–7；海雪组成和食物作用。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S05",
+      "url": "https://www.mapress.com/zt/article/view/zootaxa.4358.1.7",
+      "read_scope": "Zootaxa出版页作者摘要行52–54；未取得完整种描述正文，本轮不认证细节造型。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S06",
+      "url": "https://www.jamstec.go.jp/e/about/press_release/archive/2017/20170824.pdf",
+      "read_scope": "JAMSTEC PDF第1页，HTML行33–43复核；页面与PDF一致。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S07",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/what-is-the-deepest-living-fish/",
+      "read_scope": "NOAA鱼类记录正文行57–61；其示例视频是阿拉斯加1365m，不可作纪录影像。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S08",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.1322003111",
+      "read_scope": "PNAS Significance/Abstract、Results相关外推、Discussion及Alternative Hypotheses，行138–208。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S09",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902237/",
+      "read_scope": "PMC原研究Abstract、Sampling、酶活Methods/Results、Discussion，行221–225、252–257、268–273、294–305、338–376。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S10",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0042727",
+      "read_scope": "PLOS Abstract、Results首段/图1图注、酶实验论证、采样Methods；亲眼看图1A（缩放仅为阅读）。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "B-S11",
+      "url": "https://www.jamstec.go.jp/j/about/press_release/archive/2005/20050202.pdf",
+      "read_scope": "urllib内存读取JAMSTEC原PDF第1–2页；概要、背景、成果和有孔虫定义。不采用旧11034m世界纪录与进化等级叙事。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "V01",
+      "url": "https://www.jamstec.go.jp/e/about/press_release/20170824/",
+      "read_scope": "JAMSTEC PDF第1页，HTML行33–43复核；页面与PDF一致。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "V02",
+      "url": "https://research-repository.uwa.edu.au/en/publications/new-maximum-depth-record-for-bony-fish-teleostei-scorpaeniformes-/",
+      "read_scope": "UWA论文库作者摘要行23–26，DOI 10.1016/j.dsr.2023.104132；8336m的地点、影像与捕获区别。只读摘要。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    },
+    {
+      "id": "V03",
+      "url": "https://www.uwa.edu.au/news/Article/2023/April/Scientists-break-new-record-after-finding-worlds-deepest-fish",
+      "read_scope": "UWA参与研究机构发布正文行132–148；2022调查、伊豆—小笠原地点与2023报道。",
+      "read_by": "trench_factcheck",
+      "runtime": "codex"
+    }
+  ],
+  "web_artifact_sha256": {
+    "https://www.jamstec.go.jp/e/about/press_release/archive/2017/20170824.pdf": "f984bbb40434af1ebe63bf712ddd9d29723e20c71d1d9a646bdb8fe44310b4e5",
+    "https://www.jamstec.go.jp/j/about/press_release/archive/2005/20050202.pdf": "e0605282ed423022b958fbee6c9c5116ca715e711b5e17e70630964901fa48c6"
+  },
+  "source_limitations": [
+    "S02/B-S05/V02仅读作者摘要，未冒充全文",
+    "S09注册表PNG引用缺失，直接渲染现有PDF第6页核图",
+    "S09图7压力单位/刻度疑点，不用于成片；温度文字误指图7，实际核对图6",
+    "B-S10 Results/Methods月日和时长不一致，采用2009年及一致的深度/尺寸",
+    "B-S10图1A为诱饵回收照，不提供原位体色确认",
+    "2026测深线索未采用；未核制作素材商用授权"
+  ],
+  "paid_service_calls": [],
+  "generation_calls": [],
+  "delegation_calls": [],
+  "repository_checks": "受限事实核查未执行全局检查，交由主代理收尾；未宣称未审范围通过",
+  "report_sha256": "9c2a2a51f9712051130e85f216dadfb8134db1c04a48aafd2b8d4a7d7a55447f",
+  "reviewer_confirmation": {
+    "confirmed_by": "trench_factcheck",
+    "runtime": "codex",
+    "independent": true,
+    "frozen": true,
+    "frozen_at": "2026-12-06T13:35:30.026434+00:00",
+    "statement": "本人核查27条claim与S1-S6拍法，critical/major为零，三条minor限定研究放行；未审对白、资产或成片不在此许可内"
+  }
+}

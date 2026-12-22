@@ -1,0 +1,86 @@
+{
+  "worker_id": "/root/chip262_visual_scope",
+  "runtime": "codex",
+  "stage": "revision262_static_image_scope",
+  "role": "validator",
+  "status": "complete",
+  "confidence": "high",
+  "independent_context": true,
+  "inspection_method": "全部七张现有原图均经 tools.view_image 实际逐图查看；只依据当前分镜、讲稿与科学画面约束，不进行外部研究。",
+  "scope": "单颗芯片版受影响七镜的静态视觉适配复核；不代表动态连贯、声音、口型或整片验收。未生成图片，未修改正式源。",
+  "source_fingerprints": [
+    {"path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json", "sha256": "2e89f52e11306733d2e59229da05d9e2b5b0901056e63319bd17b8f96380687b"},
+    {"path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json", "sha256": "e2843093793ac4cfb871369ff7d29477416f1144dec16caf1d849698c0b12787"},
+    {"path": "edu_videos/tansuo/t01_inside_a_chip/script.md", "sha256": "07677e26e5c2008439853c48003b94b5db9428ea4e3e15e5028564736f22b9e6"}
+  ],
+  "blockers": ["v7_19", "v7_24", "v7_26", "v7_27", "v7_32"],
+  "reuse_pass": ["v7_01", "v7_02"],
+  "items": [
+    {
+      "shot_id": "v7_01",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png",
+      "sha256": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+      "observations": ["两人在室内看手机，屏幕展示无可见品牌的游戏场景。", "未展示主板、独立芯片、感光采集或长期存储。"],
+      "verdict": "reuse_pass",
+      "reason": "适配凯问手机芯片如何处理不同任务、林回答内部电路分工的短开场；台词变更不构成静帧重出理由。",
+      "minimum_image_change": "无需修改；新动态按当前两句台词制作。"
+    },
+    {
+      "shot_id": "v7_02",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225_v2.png",
+      "sha256": "2e22b5970ce535e863e8ef5cdee13b21b6aa4ee1a4ab97cb6826a17b0f4d9c53",
+      "observations": ["同两人伏身看一块由手机前景连续延展的密集微结构平面，林向其中一处指认。", "平面上的重复小单元与连线是芯片内部的放大示意；未出现可明确识别的片外内存、相机、其他大芯片或存储相册。"],
+      "verdict": "reuse_pass",
+      "reason": "可继续作为从手机进入硅片小开关空间的过渡静帧；重复微结构并不自动等于多颗独立芯片。",
+      "minimum_image_change": "无需为单颗芯片范围重出。进入动作的连续性须在新动态中检查，静帧不能证明连续推进已完成。"
+    },
+    {
+      "shot_id": "v7_19",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_19_map254_v2.png",
+      "sha256": "8ed8f2cfde6b18ae96eb92f3b19583edfbb5b4c07fd3f37efe91dba48a8a2b18",
+      "observations": ["中央是分区芯片状结构，但整体明确位于手机机身/主板内部。", "周围有多块带引脚的独立封装、板级元件，右上为双相机镜头，前景有大块电池状手机部件。", "发光连线从中央结构通往外围独立硬件。"],
+      "verdict": "needs_replacement",
+      "reason": "直接建立手机部件布局与多芯片协作，与当前要求始终留在同一芯片地图相冲突。",
+      "minimum_image_change": "保留人物、中央分区纹理及大致区域位置；去除手机机壳、相机、电池和所有周边独立封装，改为只占画面的同一颗芯片内部地图。"
+    },
+    {
+      "shot_id": "v7_24",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_24_cache254.png",
+      "sha256": "7ab151a61b21a75b2959d1cba2fd54f56b95fe2608d0c72e8c3c311b47fc2f1e",
+      "observations": ["中央及下方有同一边框内的分区和临时数据状发光单元。", "右上有脱离主体边框、单独落台的矩形模块，经弯曲光路与主体连接。", "没有可见长期相册；真实阻断来自明显片外模块。"],
+      "verdict": "needs_replacement",
+      "reason": "近处临时记忆已经可以在主体内部表达，外围独立模块却把数据路径扩展到片外。",
+      "minimum_image_change": "定向移除右上独立模块及其出框连线，保留主体内部临时数据单元，改为内部到邻近计算区的短路径；无需重做人物或其余内部区域。"
+    },
+    {
+      "shot_id": "v7_26",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_26_photo254.png",
+      "sha256": "82cdd9c377650e6c265bd5f2d31aee04abfc071958c6f9a81883ce4b8d43b167",
+      "observations": ["左上有大型镜头和独立感光面，人物举手机，成束光线打入镜头/感光结构。", "右上为独立显示器状照片输出，右下另有脱离主体的矩形模块，均用出框光路连接。", "主体内部地图仍可保留，但采集与外设已经占据主要叙述。"],
+      "verdict": "needs_replacement",
+      "reason": "当前动作从图像数据已经进入芯片后开始；原图明确展开光学采集与片外模块协作。",
+      "minimum_image_change": "移除左上镜头、感光面及入射光束，移除右下独立模块及其片外光路；将右上独立显示器改为芯片内部的局部结果开窗。只留内部图像处理区与附近临时记忆的路径。"
+    },
+    {
+      "shot_id": "v7_27",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_27_game254_v2.png",
+      "sha256": "5eb2423286c6009dec950f89008981262b01304ef6c7e9ff182b0350243eba71",
+      "observations": ["主体地图内部已有游戏画面局部开窗、计算阵列发光与临时数据状单元。", "下方前景有一块主体边框外的独立封装模块，通过四条明显光路接入主体。", "上方和右侧亦可见向主体外延伸的管线。"],
+      "verdict": "needs_replacement",
+      "reason": "游戏内部协作构图大部可用，但前景独立模块强烈暗示片外内存参与，超出当前单颗芯片范围。",
+      "minimum_image_change": "删除前景独立模块及相关出框光路，其他出框线不引向片外硬件；保留中央游戏开窗与主体内的计算、图形和临时记忆区域，三者只在主体内部连接。"
+    },
+    {
+      "shot_id": "v7_32",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_32_recap254.png",
+      "sha256": "045a1f329f02c375a4a7f345bf811ca9d57890b3e7ee3b621bf09106285bf695",
+      "observations": ["中央为多层展开结构，顶部重复前述功能地图。", "右侧四块独立板/模块通过发光通道连接；其中有明显独立封装和电容等板级元件。", "中央最低层也呈现多块带引脚封装与板级元件，而非统一硅片底部器件层。"],
+      "verdict": "needs_replacement",
+      "reason": "右侧外设延续多芯片系统回顾；最低层的封装级元件还会把芯片内部器件误读成装配主板，妨碍接入逐层制造。",
+      "minimum_image_change": "去除右侧四块独立模块及全部片外连线；中央最低层改为同一硅片上的微器件阵列，上方只保留绝缘中互连及连接柱，顶部保留平面分区示意。保留人物、整体分层视角与主要构图。"
+    }
+  ],
+  "minimum_action_summary": "两张原图可直接复用；五张须提供经定向编辑或重出的替换图。需要的是消除现有画面的真实片外叙述，不要求七张全部从零生成。",
+  "non_image_note": "science_overlays.json 的 v7_01 仍写‘四句短开场’，当前 script/plan 只有两句；此处属于源文字待对齐，不是 v7_01 静帧阻断。",
+  "not_reviewed": ["七镜以外的图片", "动态视频与镜头连续性", "音频及口型", "最终整片"]
+}

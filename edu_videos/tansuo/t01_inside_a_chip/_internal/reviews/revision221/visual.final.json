@@ -1,0 +1,108 @@
+{
+  "worker_id": "agent-28",
+  "reviewer": "kimi-independent-visual-prompts",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision221_v7_1_short_intro",
+  "scope": "prompt_design_only",
+  "verdict": "passed",
+  "status": "passed",
+  "passed": true,
+  "blockers": [],
+  "total_blockers": 0,
+  "summary": "v7.1开场以l01夜景提问、l02直接回答并连续进入主芯片，v7_06无对白缩小落盘，符合两句进入芯片。四镜均以电影写实连续实景和空间变化推进，明确禁止PPT、课件构图及生成文字；l01/l02与当前讲稿逐字一致。角色、声音参考及新原生音画约束正确。manifest仅含32个唯一new_seedance镜头，不含v7_03–v7_05、v7_34、v7_36，也无l03–l09引用。",
+  "checks": {
+    "two_line_entry": {
+      "result": "passed",
+      "evidence": "v7_01仅l01，凯由夜景变亮追问光怎样变成照片；v7_02仅l02，林回答后后半句即从手机屏幕连续推进主芯片；v7_06承接缩小落盘且无对白。没有额外导航或铺垫镜头。"
+    },
+    "v7_02_stays_on_topic": {
+      "result": "passed",
+      "evidence": "plan与prompt均明确不停下来展开导航、多芯片分工或抽象定义，并把手机描述限定为不是只有一颗芯片。"
+    },
+    "l01_l02_match_script": {
+      "result": "passed",
+      "evidence": "v7_01凯与v7_02林的prompt台词分别与script.md的l01/l02逐字一致，说话人也一致。"
+    },
+    "live_action_spatial_effects_not_ppt": {
+      "result": "passed",
+      "evidence": "v7_01使用实景屏幕光变化，v7_02使用手机屏幕到主芯片的连续空间推进，v7_06使用同一托盘与封装剖层的连续缩小穿行，v7_07从宏观阵列连续汇聚到单器件；四镜均明确不要课件构图、PPT边框、UI卡片或全息文字。"
+    },
+    "character_and_voice_references": {
+      "result": "passed",
+      "evidence": "全部32镜均引用林与凯各自turnaround.png；v7_01仅凯的voice_zh.wav，v7_02仅林的voice_zh.wav，v7_06无对白且声音参考为空，v7_07同时引用两人各自voice_zh.wav。四个参考文件均存在。"
+    },
+    "no_old_lip_sync_reuse_in_prompt_design": {
+      "result": "passed",
+      "evidence": "v7_01、v7_02、v7_06、v7_07均要求当前中文内容由对应角色原生表演，明确不能套用旧口型、新镜头独立生成且不复用旧台词视频；manifest四镜均native_lip_sync_required=true。"
+    },
+    "no_generated_text_in_prompt_design": {
+      "result": "passed",
+      "evidence": "四镜均明确不要字幕、文字、字母、数字、标志、水印，G/S/D、01、算式、来源与科学标签全部留到后期，不在视频中生成。"
+    },
+    "manifest_32_new_seedance_only": {
+      "result": "passed",
+      "evidence": "确定性解析得到shot_count=32、all_new_seedance=true、unique_shots=true；首四项为v7_01/l01、v7_02/l02、v7_06/无台词、v7_07/l10-l11。v7_03–v7_05及保留路线v7_34/v7_36均不在manifest，l03–l09引用为空。所有镜头尚未提交，等待整集音频试听。"
+    }
+  },
+  "inputs": {
+    "series_readme": {
+      "path": "edu_videos/tansuo/README.md",
+      "sha256": "eac1e8343f59f79c74a16cfc2d4dac7b95bcf03bb039897e347483145407e71c"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "39ef68a80711d68dfe3988b0de05718a395cb302b5aaeb14208b189b9d501ed9"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "8310c38fa1966bb56524b337cca74996528f49bb12145bc59af829d443d9df63"
+    },
+    "manifest": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/manifest.json",
+      "sha256": "a4bd179240a892b6f2743158da29cea4d082a94147597c096e9aa57c8142272b"
+    },
+    "v7_01_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_01.txt",
+      "sha256": "b19ab4ff8b45c2e68b5caf05bc8f2de8cc280d9a6ee643412c6f97008f4ada6b"
+    },
+    "v7_02_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_02.txt",
+      "sha256": "c60a78df80d2aff9f5187e70136e7602c602dc3a3ddb8a7a7d5a86886f7e7c05"
+    },
+    "v7_06_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_06.txt",
+      "sha256": "5d277e290cd16e28b5b0b1c361b2fd290264196ec1151b78d22c35fccf56f2f9"
+    },
+    "v7_07_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_07.txt",
+      "sha256": "6821c59e71c1609ee465f7d67d3b8b59188806f8e0e5e349874d1c02c4829d48"
+    },
+    "format_reference_only": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision220/visual.final2.json",
+      "sha256": "e7d08bf25116f9846b2c6438a82821c2bab5bed37dbce6a2af652526d860323b"
+    }
+  },
+  "reference_assets": {
+    "lin_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/turnaround.png",
+      "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b"
+    },
+    "kai_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/turnaround.png",
+      "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1"
+    },
+    "lin_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav",
+      "sha256": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9"
+    },
+    "kai_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav",
+      "sha256": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313"
+    }
+  },
+  "actual_video_review": {
+    "status": "not_reviewed",
+    "note": "提示词审不等于实际视频审。本结论只确认当前文本设计与引用；没有观看或验收实际生成视频，人物一致性、连续运镜、实景质感、空间特效、无PPT/生成文字及实际原生口型仍须在生成后逐镜和连续播放验收。"
+  }
+}

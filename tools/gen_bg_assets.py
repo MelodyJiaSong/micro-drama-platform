@@ -19,7 +19,7 @@
     python tools/gen_bg_assets.py plan   <目录…>        # 每面的送审稿字数、参考图、负面词末行，不花钱
     python tools/gen_bg_assets.py refs   <目录…>        # 抓真实照片
     python tools/gen_bg_assets.py images <目录…> [--engine auto|codex|elevenlabs]
-    python tools/gen_bg_assets.py mesh   <目录…> [--tier Sketch|Regular]
+    python tools/gen_bg_assets.py mesh   <目录…> [--tier Gen-2.5-Medium|Sketch|Regular]
     python tools/gen_bg_assets.py all    <目录…>
     python tools/gen_bg_assets.py all    <目录…> --shard 0/4   # 四个进程各跑一份（即梦按 prompt 找回任务，并发安全）
 每一步只补缺的产物（已存在即跳过，`--force` 覆盖），可中断可续跑。
@@ -302,7 +302,7 @@ def _dm_submit(prompt: str, refs: list[Path], ratio: str = "1:1", wait_s: int = 
     cmd = [str(dm.DREAMINA)] + (["image2image", "--images", ",".join(str(r) for r in refs)] if refs else ["text2image"])
     # 只提交、不让 CLI 自己轮询：它轮询时网络超时就整条报错、不吐 submit_id（实测 2026-09-25，三个任务其实都已成功扣费），
     # 下面的 query_result 循环对单次超时是容忍的
-    cmd += [f"--prompt={prompt}", f"--ratio={ratio}", "--resolution_type=2k", "--model_version=5.0", "--poll=0"]
+    cmd += [f"--prompt={prompt}", f"--ratio={ratio}", "--resolution_type=2k", "--model_version=5.0Pro", "--poll=0"]
     res = dm.RequestLog(target).cli(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
     payload = dm._payload(res.stdout)
     if payload and payload.get("gen_status") == "success" and dm._url_of(payload):
@@ -416,13 +416,11 @@ def do_images(a: Asset, engine: str, force: bool) -> None:
             prompt, refs = request(a, i, eng)
             try:
                 ok = _dreamina_retrying(a, i, prompt, refs) if eng == ie.DREAMINA else                     (_codex if eng == ie.CODEX else _elevenlabs)(a, i, prompt, refs)
-            except Exception as e:     # noqa: BLE001 —— 明确失败才换下一家
+            except Exception as e:     # noqa: BLE001 —— 不换引擎
                 if isinstance(e, DownloadLost):
-                    raise              # 已出图扣费，只重下不重提、也不换家花钱
+                    raise              # 已出图扣费，只重下不重提
                 errs.append(f"{eng}：{str(e)[:160]}")
                 print(f"  ! {a.key}-{VIEWS[i]} {errs[-1]}")
-                if not ie.fallback_ok(eng, e):
-                    break
             if ok:
                 break
         if not ok:
@@ -471,7 +469,7 @@ def main() -> int:
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--engine", default=ie.AUTO, choices=ie.CHOICES,
                     help="auto ＝ 只用 Codex（follow-up 341；ElevenLabs 须用户允许；图片不用即梦）；显式指定 ＝ 只用那一家")
-    ap.add_argument("--tier", default="Sketch", choices=("Sketch", "Regular"))
+    ap.add_argument("--tier", default="Gen-2.5-Medium", choices=("Gen-2.5-Medium", "Sketch", "Regular"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--shard", default="0/1", help="k/n：只做第 k 份（共 n 份），多进程并发时各拿不相交的一份")
     args = ap.parse_args()

@@ -1,0 +1,103 @@
+{
+  "review_id": "three_review208/science_design",
+  "reviewer_id": "kimi",
+  "reviewer": "kimi",
+  "independent": true,
+  "independence": "独立科学设计审稿，未参与本修订稿制作源编写；不是概念、口语或视觉观众审，不替代实际成片视觉审",
+  "status": "blocked",
+  "passed": false,
+  "blocker_count": 4,
+  "hash_algorithm": "sha256",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "0c7589c42c159165f15160b8649a1c6320de5226d00cea6c529df81cbc9e52d2"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "8359c5b43739f9f98a9b558caba6d50300e1908f6a72304e5feae23982e35c8b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "94ddec0b6b3d6ebb101099a9f308a205ae502b7ad5d103d03516f1b3ff6ed9e9"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/episode_vfx208.py",
+      "sha256": "4e7a03674af4547b3f782d4db0949e8c47f8920cde796c5096465c8898ea0dae"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/design_montage.jpg",
+      "sha256": "ba976b55afd3833b2ad15d9b20065ca705868b527aec3ccfda68f0ec882b1692",
+      "inspection": "ReadMediaFile整图及v6_04b、v6_12、v6_20、v6_22、v6_25局部放大"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "SD-01",
+      "title": "固体线路随时间漂移，与固体不动矛盾",
+      "locations": [
+        "storyboard/episode_vfx208.py:154-159",
+        "storyboard/science_overlays.json:15",
+        "design_montage.jpg:v6_04b"
+      ],
+      "evidence": "offset_x和offset_y随t变化且各层不同，draw.line使用shifted绘制线路本体，造成不同层固体线路相对位移；画面文字却称固体线路不动。",
+      "minimum_fix": "线路本体始终使用原始PATHS，删除本体时间偏移；只允许信号、电子和高亮运动，并用不同t的几何一致性检查复核。"
+    },
+    {
+      "id": "SD-02",
+      "title": "关态没有少量漏电的净输运",
+      "locations": [
+        "storyboard/episode_vfx208.py:207-215",
+        "storyboard/science_overlays.json:21-22",
+        "shot:v6_18"
+      ],
+      "evidence": "on==0时6个琥珀点仅按sin左右往复，没有S到D净事件；静止或往复载流子不等于VDS>0下的漏电流。",
+      "minimum_fix": "关态加入远少于开态、更低事件率且非定量的S到D净通过事件；不得以静止点数量代替漏电流。"
+    },
+    {
+      "id": "SD-03",
+      "title": "AI原子图上的时间计数构成伪精确测量，未实现[001]投影模型",
+      "locations": [
+        "storyboard/episode_vfx208.py:339-352",
+        "storyboard/science_overlays.json:29",
+        "design_montage.jpg:v6_25"
+      ],
+      "evidence": "代码读取AI关键帧后按round(progress*44)计数，没有晶体坐标、晶向、层间距或层识别；样帧显示扫描层21/约44层。44*a/4约5.97nm的数量级虽正确，但当前计数不是由该模型生成。",
+      "minimum_fix": "移除AI图上的逐层计数；用确定性的金刚石硅[001]投影位置和a/4层间距绘制约44层，扫描索引对应实际层并标注非样品测量。若不做确定模型，则删除扫描层数和测量式扫光，只作无计数定性示意。"
+    },
+    {
+      "id": "SD-04",
+      "title": "绿色分量180的色块实际为G=201",
+      "locations": [
+        "storyboard/episode_vfx208.py:299-305",
+        "design_montage.jpg:v6_22"
+      ],
+      "evidence": "同一示例标题称绿色分量180，色块却为RGB(76,201,113)。",
+      "minimum_fix": "将色块改为RGB(76,180,113)；或明确其为与数值无关的通用图标，直接改G=180为最小修法。"
+    }
+  ],
+  "verified": [
+    "l24串联AND与并联OR的拓扑和代码布尔关系正确，但仅属规则示意，不是完整供电回路或CMOS实现。",
+    "l26的8位无符号绿色分量180等于二进制10110100；开/关可表示1/0，不推出一个晶体管固定存一位或一个开关直接驱动像素。",
+    "l27两个布尔输入经AND得到提亮输出是已明确限定的简化示例，不冒称完整夜景或计算摄影流程。",
+    "gaa()开态电子横坐标递增，符合VDS>0时S到D净运动；上下栅场箭头指向沟道，方向合理；GAA固体结构坐标固定。",
+    "冷白蓝控制电场/信号与琥珀电子的颜色分工明确，片尾声明颜色不代表材料真实发光。",
+    "l30和overlay把6nm限定为当前模型硅片厚度，不是工艺节点、栅长或全部晶体管尺寸。",
+    "硅a约0.5431nm时，[001]的a/4投影层间距约0.1358nm，44层约5.97nm；数量级成立，但当前画面实现被SD-03阻断。"
+  ],
+  "non_blocking_recommendations": [
+    "GAA画面可补增强型N沟道GAA纵剖面示意及VDS>0，减少双栅几何和电子方向依据的歧义。"
+  ],
+  "scope_limitations": [
+    "仅审查五个列出输入及其当前哈希，不继承历史审查结论。",
+    "动态判断来自代码与montage静帧，未播放完整视频或逐帧验证实际渲染，未审音频、剪辑或最终视觉质量。",
+    "v6_24属于LIVE且montage无该镜样帧，6nm实际视频标注与空间指向未核实。",
+    "v6_18关态样帧未单独提供，SD-02基于当前代码确定行为，修复后仍需实际动态输出复核。",
+    "未对实体样品或AI图进行物理测量，未把AI纹理当作晶体结构证据。"
+  ],
+  "production_sources_modified": false,
+  "outputs": [
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.md",
+    "edu_videos/tansuo/t01_inside_a_chip/reviews/three_review208/science_design.json"
+  ]
+}

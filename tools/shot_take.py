@@ -268,7 +268,7 @@ def make_take(ep_dir: Path, key: str, sid: str, video: Path, credits: int | None
               "stage": meta.get("stage", "draft"), "duration_s": duration, "ratio": settings.get("ratio", "16:9"),
               "resolution": meta.get("resolution") or stage_resolution(settings, meta.get("stage", "draft")), "credits": credits,
               "downloaded_at": datetime.now().isoformat(timespec="seconds"), "video": dst.name,
-              "request_log": (ep_dir / "request_log.md").relative_to(REPO).as_posix(),
+              "request_log": (ep_dir / "_internal" / "request_log.md").relative_to(REPO).as_posix(),
               "prompt_sha256": manifest.get("prompt_sha256"),
               "refs": [{k: r.get(k) for k in ("tag", "key", "kind", "role", "src", "sha256")} for r in manifest.get("refs", [])]}
     if meta.get("from_take"):
@@ -334,6 +334,8 @@ def pending_file(ep_dir: Path, key: str, sid: str, stage: str | None = None) -> 
 def submit(ep_dir: Path, key: str, stage: str = "draft", from_take: str | None = None, no_draft: str | None = None
            ) -> tuple[str, int | None, tuple[str, dict], dict] | None:
     """提交一镜：返回 (submit_id, 积分, 提交时的 (prompt, manifest), meta)；上传阶段失败重试；其他失败返回 None。"""
+    from tools.production_checklist import ProductionChecklist
+    ProductionChecklist().gate(ep_dir)
     shot, sd = shot_info(ep_dir, key)
     pack = sd / shot_pack.PACK
     if shot_pack.state(pack, shot) != "ok" or (pack / shot_pack.INVALID).is_file():

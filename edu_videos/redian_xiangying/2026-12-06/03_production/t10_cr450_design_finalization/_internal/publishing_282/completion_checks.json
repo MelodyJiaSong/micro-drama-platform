@@ -1,0 +1,104 @@
+[
+  {
+    "command": [
+      "python",
+      "tools/sync_agent_config.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "stdout": "Kimi / Codex MCP 配置一致\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/check_agent_skills.py"
+    ],
+    "returncode": 0,
+    "stdout": "8 shared Kimi / Codex skills checked\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/workflow_catalog.py",
+      "--fix"
+    ],
+    "returncode": 0,
+    "stdout": "已整理：11 组 / 260 源；变更 0 处\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/workflow_catalog.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "stdout": "工作流目录：11 组 / 260 源，编号连续\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/followup.py",
+      "done",
+      "ai_video_management",
+      "443",
+      "--updated",
+      "projects/ai_video_management/libs/common/exposed_tree.py",
+      "--updated",
+      "projects/ai_video_management/libs/application/queries/media__query.py",
+      "--updated",
+      "projects/ai_video_management/tests/test_publish_bundle_download.py",
+      "--updated",
+      "projects/ai_video_management/apps/ui/src/components/PublishKitPage.tsx",
+      "--updated",
+      "projects/ai_video_management/README.md",
+      "--verified",
+      "8项相关后端测试、6项发布页前端测试通过。ZIP保持download-only、attachment及原路径限制，非ZIP扩展名和越界路径仍拒绝；实际Chrome两语16下载均通过，包括ZIP内CRC和视频封面SHA。开发API恢复原模块路径后已启动，文件与媒体接口200。",
+      "--no-conflict",
+      "保留当前工作区用户和其他会话改动；仅修复本次发布文件下载与音轨说明。"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "FOLLOWUP ai_video_management 443 已收尾\n"
+  },
+  {
+    "command": [
+      "python",
+      "tools/followup.py",
+      "done",
+      "edu_videos",
+      "282",
+      "--updated",
+      "edu_videos\\redian_xiangying\\2026-12-06\\03_production\\t10_cr450_design_finalization\\publishing",
+      "--updated",
+      "edu_videos\\redian_xiangying\\2026-12-06\\03_production\\t10_cr450_design_finalization\\README.md",
+      "--updated",
+      "edu_videos\\redian_xiangying\\2026-12-06\\03_production\\t10_cr450_design_finalization\\production\\handoff.md",
+      "--updated",
+      "edu_videos\\redian_xiangying\\2026-12-06\\03_production\\t10_cr450_design_finalization\\production\\state.json",
+      "--verified",
+      "中英文发布包完成，视频SHA与subtitle280一致，4比例封面已看图；4平台完整文案复制、两语实际播放及16个下载/ZIP内校验通过。manual_only=true、published=false，无平台上传或发布服务任务，保留完整动态审查未完成状态。",
+      "--cost",
+      "本轮0收费请求/生成；复用已有媒体，原生SVG封面排版、打包和本机验证。",
+      "--no-conflict",
+      "保留旧成片及所有先前审查；当前字幕字号位置不变；共用ZIP下载修复另记ai_video_management443。"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "FOLLOWUP edu_videos 282 已收尾\n"
+  },
+  {
+    "command": [
+      "python",
+      "tools/followup.py",
+      "check",
+      "--all"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "· [caomei_dangao] 未收尾：Follow-up 001 还有「待补」（会话 trend-fi，已 205.6 小时）\n· [chuanyue_yiri] 未收尾：Follow-up 073 还有「待补」（会话 未知，已 516.3 小时）\n· [dota_yingxiong] 未收尾：Follow-up 316 还有「待补」（已 843.0 小时，汇聚前的旧条目，归属不明，只提示）\n· [dota_yingxiong] 未收尾：Follow-up 286 还有「待补」（会话 03f1c086，已 965.1 小时）\n· [paihangbang] 未收尾：Follow-up 065 还有「待补」（会话 12a1d931，已 709.9 小时）\n· [ai_video_management] 未收尾：Follow-up 316 还有「待补」（会话 3009a92d，已 842.7 小时）\n· [edu_videos] 未收尾：Follow-up 220 还有「待补」（会话 session_，已 173.7 小时）\n· [edu_videos] 未收尾：Follow-up 252 还有「待补」（会话 session_，已 96.2 小时）\n· [edu_videos] 未收尾：Follow-up 281 还有「待补」（会话 01a24b7b，已 1.8 小时）\nfollow-up 日志检查通过：本会话没有要收尾的（34 个项目，2026-10-26 起；· 为其他会话或旧条目，只提示）\n"
+  }
+]

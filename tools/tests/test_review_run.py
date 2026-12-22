@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from tools import review_run as rr
+from tools.internal_archive import InternalArchive
 
 
 REAL_ROSTER = rr.ROSTER
@@ -17,8 +18,13 @@ REAL_ROSTER = rr.ROSTER
 def dual_roster(request, tmp_path_factory, monkeypatch):
     """双审机制（对比、裁决、Codex 代登记）仍保留在工具里：这些用例用一份「每类 Kimi＋Codex 两位」的名册副本跑。
     正式名册 2026-11-14 起改为 Kimi 单审（follow-up 065），单审用例标 @pytest.mark.single_review 用真名册。"""
+    monkeypatch.delenv("CODEX_THREAD_ID", raising=False)
+    monkeypatch.delenv("CODEX_SESSION_ID", raising=False)
+    monkeypatch.setenv("KIMI_CODE_SESSION_ID", "historical-review-tests")
     if request.node.get_closest_marker("single_review"):
         return
+    import review_runtime
+    monkeypatch.setattr(review_runtime, "single_roster", lambda roster, runner: roster)
     r = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     for law in r["laws"].values():
         law["reviewers"] = [{"slot": "a", "runner": "kimi", "model": "kimi"}, {"slot": "b", "runner": "codex", "model": "gpt-6.1-sol"}]
@@ -41,7 +47,7 @@ def make_episode(tmp: Path) -> Path:
 
 
 def runs(ep: Path) -> list[Path]:
-    return sorted(p.parent for p in (ep.parent.parent / "reviews").glob("*/checklist.json"))
+    return sorted(p.parent for p in (ep.parent.parent / "_internal" / "reviews").glob("*/checklist.json"))
 
 
 def load(run: Path) -> dict:
@@ -118,7 +124,7 @@ def test_new_saves_under_the_drama_with_must_checks(tmp_path):
     ep = make_episode(tmp_path)
     assert rr.main(["new", str(ep), "--stage", "filming", "--known", "旧发色"]) == 0
     run, = runs(ep)
-    assert run.parent == tmp_path / "demo" / "reviews" and run.name.startswith("ep01_") and run.name.endswith("_filming_r1")
+    assert run.parent == tmp_path / "demo" / "_internal" / "reviews" and run.name.startswith("ep01_") and run.name.endswith("_filming_r1")
     data = load(run)
     ids = [x["id"] for x in data["items"]]
     assert ids == ["physics_A", "physics_B", "physics_C", "character_A", "character_B", "continuity", "era", "prompt_text", "role_c1"]   # 角色立场：每个出场人物一位（follow-up 063）
@@ -128,6 +134,17 @@ def test_new_saves_under_the_drama_with_must_checks(tmp_path):
     assert "**P1**" in task and "tick" in task
     assert (run / "materials/shots/s1_st1/spec.md").is_file()
     assert data["version"] == 5 and data["adjudicator"]["model"] == "kimi"
+
+
+def test_drama_list_and_legacy_review_path_use_internal(tmp_path, capsys):
+    ep = make_episode(tmp_path)
+    assert rr.main(["new", str(ep), "--stage", "filming", "--no-materials"]) == 0
+    run, = runs(ep)
+    capsys.readouterr()
+    assert rr.main(["list", str(ep.parent.parent)]) == 0
+    assert run.name in capsys.readouterr().out
+    legacy = ep.parent.parent / "reviews" / run.name
+    assert rr.resolve(str(legacy)) == run
 
 
 def test_new_v5_gives_each_item_a_kimi_and_a_codex_slot_with_their_own_task_file(tmp_path):
@@ -148,7 +165,8 @@ def test_new_v5_gives_each_item_a_kimi_and_a_codex_slot_with_their_own_task_file
     assert "--slot b" in tb and '--by "gpt-6.1-sol/physics_A__b"' in tb and rr.PY_FALLBACK in tb
     assert "REPORT WRITTEN:" in tb and "不要运行 tick" in tb
     brief = (run / "BRIEF.md").read_text(encoding="utf-8")
-    assert "## 评分表" in brief and "Kimi 单审" in brief and "--attest-log" not in brief   # 总说明只讲单审（follow-up 362）；旧双审单的 Codex 任务书仍带代登记说明
+    assert "## 评分表" in brief and "Kimi 或 Codex 二选一" in brief and "--attest-log" not in brief   # 新总说明中性；历史双审任务书仍兼容
+    assert "- 分歧：" not in brief and "- 抽查：" not in brief
 
 
 def test_tick_requires_reviewer_table_and_every_must(tmp_path):
@@ -194,7 +212,7 @@ def test_gate_needs_every_box_and_failed_blocks(tmp_path):
     assert rr.main(["gate", str(run)]) == 0
 
 
-def test_loop_needs_changes_rechecks_previous_and_stops_at_three(tmp_path):
+def test_loop_needs_changes_rechecks_previous_and_stops_at_two(tmp_path):
     ep = make_episode(tmp_path); rr.main(["new", str(ep), "--stage", "pregen"]); r1, = runs(ep)
     with pytest.raises(SystemExit, match="还没审完"):
         rr.main(["new", str(ep), "--after", str(r1), "--changes", "x"])
@@ -212,10 +230,8 @@ def test_loop_needs_changes_rechecks_previous_and_stops_at_three(tmp_path):
         tick5(r2, tmp_path, era, "a", report5(era, clean=True))           # 第 2 轮缺 R 一行
     tick_all(r2, tmp_path, clean=True)
     assert item_of(r2, "era")["must_result"]["R"] == "✓"
-    rr.main(["new", str(ep), "--after", str(r2), "--changes", "又改了"]); r3 = runs(ep)[-1]
-    tick_all(r3, tmp_path, clean=True)
-    with pytest.raises(SystemExit, match="3 轮"):
-        rr.main(["new", str(ep), "--after", str(r3), "--changes", "再改"])
+    with pytest.raises(SystemExit, match="2 轮"):
+        rr.main(["new", str(ep), "--after", str(r2), "--changes", "再改"])
 
 
 def test_conclude_confirm_and_submit_gate(tmp_path):
@@ -766,6 +782,24 @@ def test_conclude_closes_without_waiting_for_user_and_records_verdict(tmp_path):
     assert load(r2)["verdict"]["result"] == "不可出片" and load(r2)["verdict"]["text"].startswith("暂不建议")
 
 
+def test_closed_run_archive_still_supports_gate_and_confirm(tmp_path):
+    ep = make_episode(tmp_path)
+    rr.main(["new", str(ep), "--stage", "pregen", "--scenes", "s1"]); run, = runs(ep)
+    tick_all(run, tmp_path, clean=True)
+    rr.main(["conclude", str(run)])
+    files = [p for p in run.rglob("*") if p.is_file() and p.name not in {"checklist.json", "archive.jsonl"}]
+    InternalArchive.pack(run, run / "archive.jsonl", files=files)
+    for path in files:
+        path.unlink()
+
+    assert rr.main(["gate", str(run)]) == 0
+    assert "结论：可出片" in rr.read_text(run / "结果.md")
+    assert not (run / "issues.json").exists()
+    rr.main(["confirm", str(run), "--quote", "出吧"])
+    assert rr.can_submit(ep, ["ep1_s1_st1"])[0]
+    assert InternalArchive.check(run / "archive.jsonl") == len(files)
+
+
 def test_migrate_old_waiting_state(tmp_path, capsys):
     ep = make_episode(tmp_path)
     rr.main(["new", str(ep), "--stage", "pregen", "--scenes", "s1"]); run, = runs(ep)
@@ -821,6 +855,8 @@ def test_single_kimi_review_finishes_without_reconcile_or_judge(tmp_path):
 
 @pytest.mark.single_review
 def test_drop_slot_turns_a_running_dual_review_into_single(tmp_path, monkeypatch):
+    import review_runtime
+    monkeypatch.setattr(review_runtime, "single_roster", lambda roster, runner: roster)
     r = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     for law in r["laws"].values():
         law["reviewers"] = [{"slot": "a", "runner": "kimi", "model": "kimi"}, {"slot": "b", "runner": "codex", "model": "gpt-6.1-sol"}]
@@ -850,40 +886,124 @@ def test_final_round_concludes_on_fixed_materials_with_accept_fixes(tmp_path):
     rr.main(["issues", str(r1)])
     for i in json.loads((r1 / "issues.json").read_text(encoding="utf-8"))["issues"]:
         rr.main(["fix", str(r1), i["id"], "--solution", "改好了", "--status", "implemented"])
-    rr.main(["new", str(ep), "--after", str(r1), "--changes", "x"]); r2 = runs(ep)[-1]; tick_all(r2, tmp_path, clean=True)
-    rr.main(["new", str(ep), "--after", str(r2), "--changes", "y"]); r3 = runs(ep)[-1]; tick_all(r3, tmp_path)
+    rr.main(["new", str(ep), "--after", str(r1), "--changes", "x"]); r2 = runs(ep)[-1]; tick_all(r2, tmp_path)
     (ep.parent.parent / "bible.md").write_text("# bible v3", encoding="utf-8")
     with pytest.raises(SystemExit, match="收轮"):
-        rr.main(["conclude", str(r3)])                                    # 不加开关：材料变了照旧拦
+        rr.main(["conclude", str(r2)])                                    # 不加开关：材料变了照旧拦
     with pytest.raises(SystemExit, match="没登记"):
-        rr.main(["conclude", str(r3), "--accept-fixes"])
-    for i in json.loads((r3 / "issues.json").read_text(encoding="utf-8"))["issues"]:
+        rr.main(["conclude", str(r2), "--accept-fixes"])
+    for i in json.loads((r2 / "issues.json").read_text(encoding="utf-8"))["issues"]:
         if i["level"] in ("critical", "major"):
-            rr.main(["fix", str(r3), i["id"], "--solution", "改好了", "--status", "implemented"])
-    assert rr.main(["conclude", str(r3), "--accept-fixes"]) == 0
-    d = load(r3)
+            rr.main(["fix", str(r2), i["id"], "--solution", "改好了", "--status", "implemented"])
+    assert rr.main(["conclude", str(r2), "--accept-fixes"]) == 0
+    d = load(r2)
     assert d["state"] == "已收轮" and d["accepted_fixes"]["changed"] and d["reviewed_materials"] != d["materials"]
-    assert "未经独立复审" in (r3 / "结果.md").read_text(encoding="utf-8")
+    assert "未经独立复审" in (r2 / "结果.md").read_text(encoding="utf-8")
     first = d["reviewed_materials"]
     (ep.parent.parent / "bible.md").write_text("# bible v3b", encoding="utf-8")       # 收轮后、确认前又补一处修复
-    assert rr.main(["conclude", str(r3), "--accept-fixes"]) == 0
-    d = load(r3)
+    assert rr.main(["conclude", str(r2), "--accept-fixes"]) == 0
+    d = load(r2)
     assert d["state"] == "已收轮" and d["reviewed_materials"] == first and rr.stale_files(d) == []
-    assert rr.main(["confirm", str(r3), "--quote", "出"]) == 0
+    assert rr.main(["confirm", str(r2), "--quote", "出"]) == 0
     (ep.parent.parent / "bible.md").write_text("# bible v3c", encoding="utf-8")
     with pytest.raises(SystemExit, match="确认"):
-        rr.main(["conclude", str(r3), "--accept-fixes"])
+        rr.main(["conclude", str(r2), "--accept-fixes"])
     (ep.parent.parent / "bible.md").write_text("# bible v4", encoding="utf-8")
     assert not rr.can_submit(ep, ["ep1_s1_st1"])[0]
 
 
-def test_real_roster_is_kimi_single_review_everywhere():
-    """全部审查 Kimi 单审（用户 2026-11-14，chuanyue_yiri follow-up 065、ai_video_management follow-up 362）：
-    真实名册每类只排一位审稿人，必须是 Kimi，不许出现 Codex；裁决人（只给旧双审单用）也是 Kimi。"""
+def test_real_roster_is_session_selected_single_review_everywhere():
+    """新名册只声明单a，实际运行时由当前会话或显式参数决定。"""
     import json
     roster = json.loads((Path(__file__).resolve().parents[2] / ".agents/references/project/review_roster.json").read_text(encoding="utf-8"))
     for key, law in roster["laws"].items():
         revs = law.get("reviewers") or []
         assert len(revs) == 1, f"{key} 排了 {len(revs)} 位审稿人"
-        assert revs[0]["runner"] == "kimi" and "codex" not in json.dumps(revs).lower(), key
-    assert roster["adjudicator"]["runner"] == "kimi"
+        assert revs[0]["runner"] == "auto" and revs[0]["model"] == "auto", key
+    assert roster["adjudicator"]["runner"] in {"auto", "kimi", "codex"}  # 历史裁决来源声明，不用于新单
+
+
+def test_prepare_media_keeps_repeated_shot_segments_separate(tmp_path, monkeypatch):
+    ep = tmp_path / "ep01"
+    take = ep / "scenes/s1/shots/st2/renders/take1"
+    take.mkdir(parents=True)
+    (take / "take.mp4").write_bytes(b"video")
+    edit = ep / "scenes/s1/edit/final"
+    edit.mkdir(parents=True)
+    events = [
+        {"shot": "st2", "take": "take1", "in": 0, "out": 2, "reason": "第一段"},
+        {"shot": "st2", "take": "take1", "in": 4, "out": 6, "reason": "第二段"},
+    ]
+    (edit / "cut_v2.json").write_text(json.dumps({"events": events}), encoding="utf-8")
+    scene = {"location": "站", "time": "晨", "purpose": "登车", "groups": [],
+             "shots": [{"id": "st2", "duration": 8, "cast": [], "action": "登车"}]}
+
+    def fake_sheet(video, a, b, fps, out, w=320, cols=6):
+        out.write_text("sheet", encoding="utf-8")
+
+    def fake_frame(video, t, out, w=480):
+        out.write_text("frame", encoding="utf-8")
+
+    def fake_ff(args):
+        Path(args[-1]).write_text("bounds", encoding="utf-8")
+
+    monkeypatch.setattr(rr, "sheet", fake_sheet)
+    monkeypatch.setattr(rr, "frame", fake_frame)
+    monkeypatch.setattr(rr, "ff", fake_ff)
+    index = rr.prepare_media(ep, {"cuts": {"s1": 2}, "scenes": {"s1": scene}}, ["s1"], tmp_path / "materials")
+
+    first = tmp_path / "materials/shots/s1_st2__part1/spec.md"
+    second = tmp_path / "materials/shots/s1_st2__part2/spec.md"
+    assert "第一段" in first.read_text(encoding="utf-8")
+    assert "第二段" in second.read_text(encoding="utf-8")
+    assert any("s1_st2__part1" in line for line in index)
+    assert any("s1_st2__part2" in line for line in index)
+
+
+def test_frame_uses_accurate_seek(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_ff(args):
+        calls.append(args)
+        Path(args[-1]).write_bytes(b"frame")
+
+    monkeypatch.setattr(rr, "ff", fake_ff)
+    rr.frame(Path("video.mp4"), 11.007, tmp_path / "frame.png")
+    assert calls[0][:5] == ["-i", "video.mp4", "-ss", "11.007", "-frames:v"]
+
+
+def test_frame_retries_before_last_frame(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_ff(args):
+        calls.append(args)
+        if len(calls) == 2:
+            Path(args[-1]).write_bytes(b"frame")
+
+    monkeypatch.setattr(rr, "ff", fake_ff)
+    rr.frame(Path("video.mp4"), 11.007, tmp_path / "frame.png")
+    assert calls[1][3] == "10.907"
+
+
+def test_local_review_covers_first_frame_and_insert(tmp_path):
+    ep = make_episode(tmp_path)
+    plan = ep / "scenes/s1/shots/st1/planning"
+    (plan / "inserts").mkdir(parents=True)
+    (plan / "st1_first_frame.png").write_bytes(b"first")
+    insert = plan / "inserts/contact.png"
+    insert.write_bytes(b"contact")
+    path = rr.image_review_file(ep)
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"method": "检查每张原图", "rubric": [
+        {"id": "H1", "name": "连续", "question": "肩肘腕连续吗"}]}), encoding="utf8")
+    assert rr.main(["new", str(ep), "--stage", "pregen", "--scenes", "s1"]) == 0
+    run, = runs(ep)
+    item = item_of(run, "physics")
+    assert [d["id"] for d in item["rubric"][-3:]] == ["H1", "IMG1", "IMG2"]
+    assert "contact.png" in (run / item["slots"]["a"]["prompt"]).read_text(encoding="utf8")
+    assert not rr.stale_files(load(run))
+    insert.write_bytes(b"changed")
+    assert rr.rel(insert) in rr.stale_files(load(run))
+    item_text = report5(item, clean=True)
+    with pytest.raises(SystemExit, match="IMG1"):
+        tick5(run, tmp_path, item, "a", item_text.replace("IMG1 3 证据：", "IMG1 3 证据：待复核，"))

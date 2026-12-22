@@ -1,0 +1,101 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-native-take",
+  "role": "validator",
+  "level": "visible-transition-and-performance",
+  "work_unit_id": "v7_06",
+  "status": "complete",
+  "decision": "usable_with_conservative_trim_not_full_tail",
+  "blockers": [],
+  "confidence": "medium",
+  "reviewed_at": "2026-12-06T13:27:36.017640+00:00",
+  "source_video_sha256": "4c404ff5bb309dc16d7bb8adc6c81ec64456421270961b119d7cc2cec548a67d",
+  "coverage": {
+    "duration_seconds": 4.063991,
+    "sample_times_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75
+    ],
+    "page_actually_viewed": "sequence_01.jpg",
+    "additional_frames_actually_viewed": [
+      {
+        "time_seconds": 0,
+        "path": ".audit\\adhoc_agents\\2026-12-06\\chip278\\spawns\\film_preflight\\v7_06_first.png",
+        "resolution": "1280x720"
+      },
+      {
+        "time_seconds": 1.75,
+        "path": "analysis/frames/0004.jpg",
+        "resolution": "640x360"
+      },
+      {
+        "time_seconds": 2.25,
+        "path": "analysis/frames/0005.jpg",
+        "resolution": "640x360"
+      }
+    ],
+    "remote_asr_actual_text": "",
+    "auditory_review": false,
+    "continuous_playback": false
+  },
+  "findings": [
+    {
+      "id": "T06-01",
+      "severity": "major_if_full_tail_used",
+      "time_range_seconds": [
+        2.25,
+        3.75
+      ],
+      "title": "后半人物透明叠影，未形成清楚落点",
+      "evidence": [
+        "sequence_01.jpg: 2.25/2.75/3.25/3.75秒",
+        "frames/0005.jpg: 2.25秒另实际放大看过"
+      ],
+      "remedy": "无对白，可保留清楚前段，先采用0.000–1.750秒作为候选裁切，不使用后半透明叠影；不用因此直接收费重出。"
+    }
+  ],
+  "observations": [
+    {
+      "item": "人物和物件",
+      "result": "0秒另抽原分辨率首帧及0.25–1.75秒采样清楚显示两位人物。林前、凯后，低身探索，林把支地手抬起后向前指，另一手撑地；凯跟随。未见明确多肢体、第三人或道具凭空替换。主结构与近景物件位置保持可追踪。"
+    },
+    {
+      "item": "后半实际变化",
+      "result": "2.25秒采样开始可见人物及衣服透明度下降、背景线条透过身体；2.75–3.75秒透明叠影加重，3.25/3.75秒前景电路层叠到人物身上。画面像同一空间多层影像溶解，没有给出一个人物重新清晰落地的新目的地。人物尺寸相对主结构也没有清楚可读的连续缩小。"
+    },
+    {
+      "item": "能否作为进入转场",
+      "result": "单凭本镜不能确认后半已完成清楚的进入/缩小转场。把后半直接接普通实景人物镜头，会有两人突然变透明又复原的可见连续性风险。可把清楚前段当“已进入微观环境后的观察落点”使用；是否与前后镜共同讲清跨尺度，属于整段剪辑的另一次审看。不能用Prompt写着缩小来证明实际已经做到。"
+    }
+  ],
+  "edit_recommendation": {
+    "action": "trim",
+    "source_in_seconds": 0,
+    "source_out_seconds": 1.75,
+    "candidate_duration_seconds": 1.75,
+    "purpose": "用作微观环境中两人落地探索/指向下一镜对象的短插镜，不宣称本镜完成可见缩小。",
+    "information_loss": "无对白，无台词信息损失；保留两位人物、探索动作与手指引导；舍弃的是含糊透明叠影。",
+    "paid_regeneration_recommended": false,
+    "required_followup": "在实际剪辑中与前后镜一起复核，确认跨尺度理解、位置和动作接续。"
+  },
+  "not_reviewed": [
+    "未听音；已有远程ASR为空只证明远程未检出可转写对白，不代表本人确认绝对静音、无杂音或听感通过。",
+    "实际view_image一页8帧，标记0.25–3.75秒、0.5秒间隔；另看原视频0秒首帧1280x720、现成1.75/2.25秒单帧640x360。非连续实播，帧间瞬时问题未审。",
+    "2.25秒是抽帧中首先明确看到透明度改变的采样，不是逐帧确定的特效起点；建议裁至1.75秒是保守候选边界，剪辑后仍须看与前后镜实际接续。",
+    "未审芯片科学结构、前后整段尺度理解、其余镜头或最终成片；未调用CUA或任何收费服务。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_06/video.mp4": "4c404ff5bb309dc16d7bb8adc6c81ec64456421270961b119d7cc2cec548a67d",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_06/analysis/analysis.json": "b0efd2ece88f395f2ede453cd5fd908a44bafb0396952b097a382e3f790bd3db",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_06/analysis/sequence_01.jpg": "c72f8b8b46980d05f91cfd0cc93f95b07610a0c9982c6b6a5aadf552db5f96ed",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_06/analysis/frames/0004.jpg": "a79454d0ddcff52cdee04d984963b7b509768d21b883db71cb7fa7c13a47d504",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_06/analysis/frames/0005.jpg": "10362fe7352ba1ba793b948a8ac4bc367de361024713e55d0a954215e417bde3",
+    ".audit/adhoc_agents/2026-12-06/chip278/spawns/film_preflight/v7_06_first.png": "6baaaf17df8331154293ea431f04e9bdaec7ad542472082f8b507917f29834e7"
+  }
+}

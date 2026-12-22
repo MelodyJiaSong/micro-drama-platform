@@ -1,0 +1,51 @@
+.case-flow { margin: 20px 0 32px; padding: 18px; border: 1px solid #afc4e8; border-radius: 14px; scroll-margin-top: 18px; color: #243957; background: white; }
+.cf-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.case-flow .cf-heading h2 { margin: 0; font-size: 17px; }
+.cf-heading a { font-size: 13px; color: #2151ac; }
+.cf-hint { font-size: 13px; margin: 6px 0 12px; color: #536682; }
+.cf-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.case-flow h3 { font-size: 15px; margin: 0 0 8px; }
+.cf-layout ol { list-style: none; margin: 0; padding: 0; }
+.case-flow button { display: inline-grid; place-items: center; width: 27px; height: 27px; padding: 0; font: 600 13px/1 system-ui; background: #e4edff; color: #244fa1; border: 1px solid transparent; border-radius: 7px; cursor: pointer; }
+.case-flow button:hover { border-color: #3f6cc6; }
+.cf-items { border: 1px solid #dae4f3; border-radius: 10px; }
+.case-flow .cf-items li { display: grid; align-items: start; grid-template-columns: auto minmax(0,1fr); gap: 8px; padding: 9px; margin: 0; }
+.cf-items li + li { border-top: 1px solid #e6ecf7; }
+.cf-items li > a { display: grid; gap: 8px; grid-template-columns: 6.1em minmax(0,1fr); color: inherit; text-decoration: none; padding-top: 3px; }
+.cf-items li > a b { color: #2453a9; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cf-items li:has(a:hover) { background: #f3f7ff; }
+.cf-items li, .cf-back, #case-assessment { scroll-margin-top: 84px; }
+.cf-output { margin-top: 8px; border-top: 1px solid #cedbf1; padding-top: 5px; }
+.cf-output > div { margin-top: 4px; }
+.cf-scale-title { margin: 12px 0 6px; }
+.test-case-page a.cf-back { display: inline-flex; margin: 3px 5px; padding: 2px 7px; vertical-align: middle; border: 1px solid #c6d7f4; background: #f1f6ff; color: #244fa1; font: 500 12px/1.5 system-ui; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.test-case-page a.cf-back:hover { border-color: #3970c1; }
+.test-case-page .cf-back:is(:focus, :target), .cf-items li:is(:focus, :target) { outline: 2px solid #356ad7; outline-offset: 2px; background: #e5f0ff; }
+.test-case-page [aria-label="隔离执行结果"] :is(th,td):nth-child(-n+3) { white-space: nowrap; }
+.case-flow .cf-steps li, .cf-blocked { position: relative; background: #f7faff; padding: 10px 14px; margin: 0; border: 1px solid #ccdcf7; border-radius: 10px; }
+.cf-steps h4 { display: inline; font-size: 14px; margin-right: 8px; }
+.cf-steps small { font-size: 12px; color: #4d6482; }
+.case-flow .cf-steps li + li { margin-top: 23px; }
+.cf-steps li + li::before { position: absolute; top: -25px; left: 49%; content: "↓"; font: 18px/24px system-ui; color: #5478be; }
+.cf-io, .cf-io > div { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.cf-io { gap: 8px; margin: 7px 0; }
+.cf-io b { font-weight: 500; margin-right: 2px; }
+.cf-io > span { color: #557ab0; font-size: 18px; }
+.cf-io div:last-child button { background: #d7f5eb; color: #116448; }
+.cf-note { color: #52627b; font-size: 12px; }
+.case-flow .cf-steps + h3 { margin-top: 18px; }
+.case-flow .cf-preview li, .cf-blocked { background: #fffaed; border: 1px dashed #dcad5b; }
+.cf-selection:not(:empty) { position: sticky; top: 0; z-index: 1; background: #233f77; color: white; padding: 8px 12px; border-radius: 6px; margin-bottom: 8px; }
+.case-flow li.is-related { background: #eaf1ff; box-shadow: inset 3px 0 #356ad7; }
+.case-flow .cf-layout button[aria-pressed=true] { background: #2453b6; color: white; }
+.case-flow { container-type: inline-size; }
+@container (max-width: 765px) { .cf-layout { grid-template-columns: minmax(0,1fr); } }
+@container (max-width: 415px) {
+  .case-flow .cf-items li { grid-template-columns: auto 1fr; gap: 2px 8px; }
+  .cf-items li > a { grid-template-columns: 1fr; gap: 3px; }
+  .case-flow .cf-steps li { padding: 10px; }
+}
+.case-opening a.cf-back { align-self: flex-start; justify-self: start; width: fit-content; flex: none; margin: 0 5px 0 0; }
+.case-opening .case-usage a.cf-back { margin: 0; }
+.cf-brief-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: #405879; }
+.case-opening .case-examples > h2 { flex-wrap: wrap; }

@@ -1,0 +1,940 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "lines_r3",
+ "chain": "t04_car_ai_boundaries/lines",
+ "loop": 3,
+ "max_loops": 3,
+ "parent": "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r2",
+ "title": "t04_car_ai_boundaries · 台词审（口播＋屏幕文字）第 3 轮",
+ "target": "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries",
+ "episode": "t04_car_ai_boundaries",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-11-28T15:29:29",
+ "author": "codex",
+ "known": "",
+ "changes": "# 台词审汇总：lines_r2\n\n处理状态：待处理 0 · 已改 16 · 不改 0 · 驳回 0（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）\n\n## 各项结论（最终分：双审时裁决过的维度用裁决分，其余取两人较低分；单审即 a 位评分）\n\n| 项 | 最终分 | 未处理的必改 | 结论 |\n|---|---|---|---|\n| voice_zh | V1=1 V2=1 V3=2 V4=3 V5=2 V6=3 R=1 | 0 | 不通过 |\n| voice_en | V1=1 V2=1 V3=1 V4=1 V5=2 V6=3 R=1 | 0 | 不通过 |\n| screen_zh | P1=1 P2=1 P3=3 P4=3 P5=1 P6=3 R=1 | 0 | 不通过 |\n| screen_en | P1=3 P2=1 P3=2 P4=1 P5=2 P6=3 R=1 | 0 | 不通过 |\n\n## 问题（来源 a；旧双审时 b、judge = 裁决补充）\n\n| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 裁决人意见 | 处理 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| I1 | screen_en | l23 / l24 | P2 / P4 / R | 必改 | a | Slow down · Send help · Lock out | “Send help” normally means dispatching assistance or rescuers. The narration tests whether the car sends a request/message; it does not claim that help is dispatched. This distinction is the sequence's central lesson. “Lock out” also leaves its target unstated, so the compact list loses precision. The former PDF-density issue is fixed, but its replacement introduces this new wording issue. | Slow down · Send a message · Block reactivation |  | 已改：l23: What does a test check? / IIHS · 2024 historical protocol / Slow down · Send a message · Block reactivation；l24: Three separate checks / IIHS · 2024 historical protocol / Slow down · Send a message · Block reactivation；原页正文整体模糊为来源背景，撤去旧问与UNKNOWN，三项检查突出；可打开原PDF。 |\n| I2 | screen_en | l23 / l24 | P3 | 建议 | a | Large blurred PDF beside the short criteria list | No text is readable, so the old word-count breach is resolved. The full white page remains much brighter and larger than the meaningful list and looks like a document viewers ought to read. This is a hierarchy refinement, not a renewed prose-count failure. | Keep “Three separate checks” and the corrected criteria list; shrink the blurred source page to a small document thumbnail beside the existing source line. |  | 已改：l23: What does a test check? / IIHS · 2024 historical protocol / Slow down · Send a message · Block reactivation；l24: Three separate checks / IIHS · 2024 historical protocol / Slow down · Send a message · Block reactivation；原页正文整体模糊为来源背景，撤去旧问与UNKNOWN，三项检查突出；可打开原PDF。 |\n| I3 | screen_en | l25 | P2 / P4 | 必改 | a | Projection is not communication | A projected SOS can communicate visually to nearby people. The narration makes the narrower point that seeing it does not prove information was sent to a service provider or emergency agency. The headline changes that qualified evidence claim into a categorical statement. | SOS ≠ confirmed notification |  | 已改：l25: SOS ≠ confirmed notification / AI illustration · motion pending |\n| I4 | screen_en | l27 | P2 / P4 | 建议 | a | Returns after a power cycle | The narrator says the assistance “can return”. The indicative “Returns” can suggest automatic restoration. A neutral topic label preserves the condition without implying that it automatically activates again. | Reactivation after power-cycling |  | 已改：l27: Switch off, then on / AI illustration · motion pending |\n| I5 | screen_zh | l01、l02、l18、l19、l20、l21、l28、l37、l38、l40 | P1、P5、R | 必改 | a | 原片两行条件说明，如“外观、内饰、色彩和功能界面等，可能与最终量产车型存在差异”及“部分功能场景需要通过OTA升级获得”等 | 这些是功能与配置条件正文，非署名或出处，单块明显超过16字，同屏超过36字。材料将其概述为25字source_notice，所列合计仍达40—44字；实际两行原文更长。缩成约8px并未解决硬上限和可读性。 | 主画面保留对应短标题和“厂商模拟·非实测”标记，功能要点只留“靠边停车／SOS投影”；原片及完整声明保留在可打开的来源材料。若必须播放未经改动的原片，需另设计其呈现并解决当前教学屏的超限，不能靠缩小字豁免，也不要删除原始声明冒充原片。 |  | 已改：l01: 厂商模拟 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 广告创意 / SOS；l02: 看到SOS之后 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 外观、内饰、色彩和功能界面等 / SOS；l18: 人没反应，车怎么办 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 可能与最终量产车型存在差异；l19: 整句删除，空转内容未另加回；l20: 通知发了吗 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 部分特性需选配或后续升级支持 / SOS；l21: 通知：尚未确认 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 请以实际销售车型为准 / SOS；l28: 播放时长≠反应时间 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 部分功能场景需要通过OTA升级获得 / SOS；l37: 再看这段模拟 / 厂商模拟 · 非实测 · 来源：华为 / 原片声明 / 具体以实际产品交付及官方通知为准；l38: 通知和时长，仍未知 / 厂商模拟 · 非实测 · 来源：华为 / SOS；l40: 证据到哪，判断到哪 / 厂商模拟 · 非实测 · 来源：华为 / SOS；代表帧改用原片10秒外景，避开无关仪表文字；原厂商限制声明在来源片段之间分段逐字重排，完整原片仍可打开。 |\n| I6 | screen_zh | l2",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 3,
+       "evidence": "l11“能不能松开方向盘，跟人还要不要盯着路，是两回事”是完整口头判断，不再先报小标题；l27“得把车的电源关了再打开”是普通动作描述，原技术用语已去掉。l31“这话也没错”“不能就说人家造假”保持当面交流的口吻。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l04用“车在动的时候，人还得做什么”提出主问题，l13“那是不是所有系统都要人一直盯着”自然引到三级；l18先把人没反应和日常盯路分开，再由l20回到地上SOS，删去原l19后衔接仍完整。l40“先留个问号”直接收束，不是目录或写作目的说明。"
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l23明确是一份“二〇二四年公布的汽车测试规则”，不需要先认字母机构名；l24提出“锁住”，l26随即解释这趟行程不能再开，l27解释关电再开才恢复；l38明确“从人没反应到车停下”这一计时过程，原含糊指代已清除。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l25现在只负责解释求救通知发给谁，未再重复“投影证明不了已发送”；原空转l22和解释性重复l19均不在当前稿。l37—l38重复开场动作并对照尚未知的信息，承担回看检验作用，不能当作无用重复删除。"
+      },
+      "V5": {
+       "score": 3,
+       "evidence": "l13“那是不是……也不是”是短问答，接l15的具体分工；l20短问之后，l21说明为什么暂时不能判断，长短交替可正常断气。l27不再突然出现“上电”，l31与l40的口吻也一致。此分判断文字朗读节奏，不宣称实际录音已验收。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "27句全部完成朋友式复述及对照，本轮没有“有点怪/很怪”句需要强制改写，故不制造替换任务。下文另列五个优先复查位置及其自然的具体理由；例如l15的两种动作关系、l38的两项未知均重新检查。"
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I14对应l11直接说“两回事”，原串场小标题感已消失；I15对应l23省去首次无介绍的字母机构名；I16对应l27直说关电源再打开并点明恢复辅助驾驶。三项逐条判已解决，没有“不采纳”，没有改出新的中文听感问题。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-11-28T15:31:04",
+     "report_sha": "c06046024d225f134fcdd2e95c6b82ebaef7e7771076c5262f6db949ecd68bd4",
+     "rows": 0
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 3,
+     "a_ev": "l11“能不能松开方向盘，跟人还要不要盯着路，是两回事”是完整口头判断，不再先报小标题；l27“得把车的电源关了再打开”是普通动作描述，原技术用语已去掉。l31“这话也没错”“不能就说人家造假”保持当面交流的口吻。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l04用“车在动的时候，人还得做什么”提出主问题，l13“那是不是所有系统都要人一直盯着”自然引到三级；l18先把人没反应和日常盯路分开，再由l20回到地上SOS，删去原l19后衔接仍完整。l40“先留个问号”直接收束，不是目录或写作目的说明。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 3,
+     "a_ev": "l23明确是一份“二〇二四年公布的汽车测试规则”，不需要先认字母机构名；l24提出“锁住”，l26随即解释这趟行程不能再开，l27解释关电再开才恢复；l38明确“从人没反应到车停下”这一计时过程，原含糊指代已清除。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 3,
+     "a_ev": "l25现在只负责解释求救通知发给谁，未再重复“投影证明不了已发送”；原空转l22和解释性重复l19均不在当前稿。l37—l38重复开场动作并对照尚未知的信息，承担回看检验作用，不能当作无用重复删除。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 3,
+     "a_ev": "l13“那是不是……也不是”是短问答，接l15的具体分工；l20短问之后，l21说明为什么暂时不能判断，长短交替可正常断气。l27不再突然出现“上电”，l31与l40的口吻也一致。此分判断文字朗读节奏，不宣称实际录音已验收。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "27句全部完成朋友式复述及对照，本轮没有“有点怪/很怪”句需要强制改写，故不制造替换任务。下文另列五个优先复查位置及其自然的具体理由；例如l15的两种动作关系、l38的两项未知均重新检查。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "I14对应l11直接说“两回事”，原串场小标题感已消失；I15对应l23省去首次无介绍的字母机构名；I16对应l27直说关电源再打开并点明恢复辅助驾驶。三项逐条判已解决，没有“不采纳”，没有改出新的中文听感问题。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 3,
+    "V2": 3,
+    "V3": 3,
+    "V4": 3,
+    "V5": 3,
+    "V6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "codex/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l01 “Here's a simulation from the carmaker,” l15 “Level 3 works differently” and l24's concrete action verbs sound like connected speech. l27 “The rules allow it to be used again” is a small formal blemish, but is still sayable; no line requires a wording fix to be understood or sound plausible."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l04 explicitly connects the demo to the driver's role; l13 asks whether every system is alike before l15 contrasts Level 3; l18 returns to the opening; l20 returns to SOS; l23 introduces the test through a direct question. l37–l40 recap the events and questions in conversational sentences. No strict opening, transition or ending defect remains."
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l24 now says “stops the driver from switching the assistance back on,” l26 gives the until/then sequence, and l27 says “switched off and back on.” The unexplained IIHS and power-cycled wording are gone. These references and terms are clear from the text on one imagined hearing; actual audio intelligibility has not been tested."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "Removing l19 eliminates the duplicated l18 inference, and l25 no longer repeats l21's SOS conclusion. l27 now has one no-results disclaimer. A small trim remains possible at l13: “It depends on the type of system” adds little before l15 names the different level. The final repeated SOS question functions as recall rather than empty filler."
+      },
+      "V5": {
+       "score": 3,
+       "evidence": "l02 and l09 are short questions; l11 gives a familiar hands/eyes comparison; l21 and l26 have explicit sentence breaks for breathing; l37–l40 alternate concrete events, questions and an instruction. The text sustains a clear, unpretentious narrator. This score concerns written speakability only, not actual delivery or verified duration."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "All 27 lines were retold and compared; none is marked a bit off or clearly off. Two optional drop-in edits are supplied below. The five relatively least smooth lines are ranked with reasons; they are not invented mandatory fixes, and no rewrite is constrained to the old duration."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "All six supplied prior issues I8–I13 are independently rechecked below. l19 is absent; l23 removes the acronym; l24 removes the awkward lockout wording; l25 removes the repeated sentence; l26 uses direct subjects; l27 replaces power-cycled and merges the disclaimer. No previous defect remains and no implemented fix introduced a new blocker. No author rejection rationale was supplied."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-11-28T15:31:23",
+     "report_sha": "74e0823fb99a9327f503787c4b3c2aa9a9ce72ad03d3e03eb3c6861573f322da",
+     "rows": 2
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "l01 “Here's a simulation from the carmaker,” l15 “Level 3 works differently” and l24's concrete action verbs sound like connected speech. l27 “The rules allow it to be used again” is a small formal blemish, but is still sayable; no line requires a wording fix to be understood or sound plausible.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "l04 explicitly connects the demo to the driver's role; l13 asks whether every system is alike before l15 contrasts Level 3; l18 returns to the opening; l20 returns to SOS; l23 introduces the test through a direct question. l37–l40 recap the events and questions in conversational sentences. No strict opening, transition or ending defect remains.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 3,
+     "a_ev": "l24 now says “stops the driver from switching the assistance back on,” l26 gives the until/then sequence, and l27 says “switched off and back on.” The unexplained IIHS and power-cycled wording are gone. These references and terms are clear from the text on one imagined hearing; actual audio intelligibility has not been tested.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "Removing l19 eliminates the duplicated l18 inference, and l25 no longer repeats l21's SOS conclusion. l27 now has one no-results disclaimer. A small trim remains possible at l13: “It depends on the type of system” adds little before l15 names the different level. The final repeated SOS question functions as recall rather than empty filler.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 3,
+     "a_ev": "l02 and l09 are short questions; l11 gives a familiar hands/eyes comparison; l21 and l26 have explicit sentence breaks for breathing; l37–l40 alternate concrete events, questions and an instruction. The text sustains a clear, unpretentious narrator. This score concerns written speakability only, not actual delivery or verified duration.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "All 27 lines were retold and compared; none is marked a bit off or clearly off. Two optional drop-in edits are supplied below. The five relatively least smooth lines are ranked with reasons; they are not invented mandatory fixes, and no rewrite is constrained to the old duration.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "All six supplied prior issues I8–I13 are independently rechecked below. l19 is absent; l23 removes the acronym; l24 removes the awkward lockout wording; l25 removes the repeated sentence; l26 uses direct subjects; l27 replaces power-cycled and merges the disclaimer. No previous defect remains and no implemented fix introduced a new blocker. No author rejection rationale was supplied.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 3,
+    "V4": 2,
+    "V5": 3,
+    "V6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 2,
+   "ticked_by_list": [
+    "codex/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "l02“外观、内饰、色彩和功能界面等／可能与最终量产车型存在差异”是同一句连续正文，12＋13＝25字单块；换行不能把同一段声明变成两个独立要点。该屏总数31字未超36，问题仅是单块超16。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l20“通知发了吗”对应口播确认有没有发送；l21“通知：尚未确认”没有把地面SOS当成已发送证据。l23、l24三项短语由l24至l27口播解释。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l23、l24的“三项”正文57px大于顶部40px标题，出处在底部；l07“L2：人仍监控”与l15“L3：按请求接手”体例一致，标题、正文、来源可辨。"
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "l04“人还要做什么”、l13“每种系统都一样吗”及l40“证据到哪，判断到哪”读起来顺；27屏标题未见句末句号、生造章名或文字出框。"
+      },
+      "P5": {
+       "score": 2,
+       "evidence": "l02全屏31字，按6字/秒约需5.17秒，估计停留6.1秒，兼顾SOS画面与未来字幕的余量较小；l18为32字/8.3秒，其余屏大多为5—10字。此处只判断静帧与估计秒数，不宣称实际播放已验。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "针对l02单块25字，给出可直接使用的12字声明摘要“外观等或与量产车型有差异”，同时明确摘要标识和原文保留要求，避免把改写冒充原片逐字声明。"
+      },
+      "R": {
+       "score": 1,
+       "evidence": "I5部分解决：l02总量降到31字且正文29px可辨，但同一句25字声明仍超单块16字；I6的l20预设发送问题已解决；I7的l23、l24“锁止”已换为“限制再次开启”，未改出同类歧义。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-11-28T15:32:47",
+     "report_sha": "97c592b836fef04fc7c0465a0356894cda7621d1bc8b28ec4408856654e51f97",
+     "rows": 1
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 1,
+     "a_ev": "l02“外观、内饰、色彩和功能界面等／可能与最终量产车型存在差异”是同一句连续正文，12＋13＝25字单块；换行不能把同一段声明变成两个独立要点。该屏总数31字未超36，问题仅是单块超16。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 3,
+     "a_ev": "l20“通知发了吗”对应口播确认有没有发送；l21“通知：尚未确认”没有把地面SOS当成已发送证据。l23、l24三项短语由l24至l27口播解释。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "l23、l24的“三项”正文57px大于顶部40px标题，出处在底部；l07“L2：人仍监控”与l15“L3：按请求接手”体例一致，标题、正文、来源可辨。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 3,
+     "a_ev": "l04“人还要做什么”、l13“每种系统都一样吗”及l40“证据到哪，判断到哪”读起来顺；27屏标题未见句末句号、生造章名或文字出框。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 2,
+     "a_ev": "l02全屏31字，按6字/秒约需5.17秒，估计停留6.1秒，兼顾SOS画面与未来字幕的余量较小；l18为32字/8.3秒，其余屏大多为5—10字。此处只判断静帧与估计秒数，不宣称实际播放已验。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "针对l02单块25字，给出可直接使用的12字声明摘要“外观等或与量产车型有差异”，同时明确摘要标识和原文保留要求，避免把改写冒充原片逐字声明。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 1,
+     "a_ev": "I5部分解决：l02总量降到31字且正文29px可辨，但同一句25字声明仍超单块16字；I6的l20预设发送问题已解决；I7的l23、l24“锁止”已换为“限制再次开启”，未改出同类歧义。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 2,
+    "P6": 3,
+    "R": 1
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 1,
+   "ticked_by_list": [
+    "codex/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "l02's source-notice body is one 11-word grammatical statement: “Exterior, interior, colors and interface / May differ from final production vehicles”. It exceeds the 9-word block cap despite the line break. Other inspected titles remain at most six words; l23/l24's list has seven words across three short items."
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l23/l24 now say “Send a message” and “Block reactivation”, matching the narrated checks. l25 “SOS ≠ confirmed notification” preserves the evidence distinction instead of denying visual communication. SOURCE NOTICE labels clearly identify the source qualifications."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l23/l24's PDF is now a small blurred thumbnail with zero readable document words, while the short criteria list is prominent. l09 “Steering · driver supervision” and l17 “Conditions · driver duties” maintain clear structural labels."
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "l23/l24 now use parallel verb phrases; l20 “Was anyone contacted?” and l40 “Let the evidence decide” are natural. The small remaining style blemish is l02's capitalized “May” in the middle of a continuous statement; the single rewrite below resolves it with the length defect."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l02 has 14 non-source-label words including SOS for an estimated 6.2 seconds; l18 has 18 for 10.4 seconds; l23 has 12 for 6.5 seconds. l31/l33/l34 now have narration and estimates: five/four/four main words for 9.6/5.8/6.9 seconds. No supplied screen exceeds approximately three main words per second."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "The l02 replacement below is nine words and retains exterior, interior, colors, interface and the final-production qualification. No unresolved earlier wording issue is left without a replacement."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "Previous I1 l23/l24 is resolved by “Send a message · Block reactivation”; I2 is resolved by the small blurred thumbnail; I3 l25 is resolved by “SOS ≠ confirmed notification”; I4 l27 is resolved by “Switch off, then on” with narration explicitly limiting it to test requirements and allowing reuse, not automatic activation. The new l02 issue is separate from these fixes."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-11-28T15:33:49",
+     "report_sha": "a257d7be90b352dca3208db4ffd5afb8629f11605e7125897c2dc9d7c0a011ca",
+     "rows": 1
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 1,
+     "a_ev": "l02's source-notice body is one 11-word grammatical statement: “Exterior, interior, colors and interface / May differ from final production vehicles”. It exceeds the 9-word block cap despite the line break. Other inspected titles remain at most six words; l23/l24's list has seven words across three short items.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 3,
+     "a_ev": "l23/l24 now say “Send a message” and “Block reactivation”, matching the narrated checks. l25 “SOS ≠ confirmed notification” preserves the evidence distinction instead of denying visual communication. SOURCE NOTICE labels clearly identify the source qualifications.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "l23/l24's PDF is now a small blurred thumbnail with zero readable document words, while the short criteria list is prominent. l09 “Steering · driver supervision” and l17 “Conditions · driver duties” maintain clear structural labels.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 2,
+     "a_ev": "l23/l24 now use parallel verb phrases; l20 “Was anyone contacted?” and l40 “Let the evidence decide” are natural. The small remaining style blemish is l02's capitalized “May” in the middle of a continuous statement; the single rewrite below resolves it with the length defect.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 3,
+     "a_ev": "l02 has 14 non-source-label words including SOS for an estimated 6.2 seconds; l18 has 18 for 10.4 seconds; l23 has 12 for 6.5 seconds. l31/l33/l34 now have narration and estimates: five/four/four main words for 9.6/5.8/6.9 seconds. No supplied screen exceeds approximately three main words per second.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "The l02 replacement below is nine words and retains exterior, interior, colors, interface and the final-production qualification. No unresolved earlier wording issue is left without a replacement.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "Previous I1 l23/l24 is resolved by “Send a message · Block reactivation”; I2 is resolved by the small blurred thumbnail; I3 l25 is resolved by “SOS ≠ confirmed notification”; I4 l27 is resolved by “Switch off, then on” with narration explicitly limiting it to test requirements and allowing reuse, not automatic activation. The new l02 issue is separate from these fixes.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 3,
+    "P4": 2,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 1,
+   "ticked_by_list": [
+    "codex/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-11-28T15:39:32",
+ "result": "结果.md",
+ "verdict": {
+  "result": "不通过",
+  "text": "不通过：2 项未过；已到轮数上限，余下问题已按问题清单修改，由程序检验复核成片"
+ },
+ "log": [
+  {
+   "at": "2026-11-28T15:31:04",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-11-28T15:31:23",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-11-28T15:32:47",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-11-28T15:33:49",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen_en.md": "a93d665afca2e918714fbd40ef3b1114bbd7251b4c87332646e37843dba1d2be",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen_zh.md": "4d6f227d097c71dd849bfe851c68c5fa8102b0f096d82a19796e71cdf11a0551",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/voice_en.md": "2e7d91b4f762b58b0defd341a0f208c09a8d4c9dc063453a77e7bae99dc66b86",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/voice_zh.md": "1ac5b4bbcdb626a34f5b831c798b48d585c18a15846e56b55d374979682a4efa",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l01.png": "2c06dd6cdc01d6183a75f8f42c8ccab69eeab0c8cf69e94339b3b340e2d48484",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l02.png": "1cb1d97599d5dce9129db0d7e321d9368dff65d583d58f20f0b76bc9af923236",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l04.png": "ebfd71ce471c773bc8dac2b83a99cd18acbc589c7b13e3048acf143888cb4018",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l06.png": "e0fa298e6be4ba4875cf234d4e32833044df16c8db306a9b2d95662f2b24fb62",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l07.png": "faac559d54606196d5b05105b11c65a218e8db6496d636156c35a6393c0270aa",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l09.png": "b0eea1a797d52f8efab310448416227adc03ffd76ece0766942415eb0317cfc0",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l11.png": "7ef008d41dfa804b9d44b30673bb4c512d8685a8093f02f1da7d3dc329a3cc21",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l12.png": "850cbcdfb57ee012d686e2a54273eb0263665625506cc1095c3b808404295017",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l13.png": "86c7987bfcba730f3a0b7de518b13bc432786e8f94bb923bdb07800d8550029f",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l15.png": "1323a6a48c5a1b2ce4209a6654a1d042bab0a2a72eb0a4b9f32a10eae905d40f",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l17.png": "5b6bad1706fda12b22765e816d0c153989d6bb0eff02f4b53fdf6b672a58091d",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l18.png": "c59d729dff7d214eba8f950dadf12337c7e82ccba836568c43837c23b55bc7a9",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l20.png": "303951a9a7eb619a2f082c836d6c8fbc8a0cc8c1bd53d0f60cbe2f3797e8c04b",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l21.png": "7fe3d69a10f380d4b9d78af4ff90a6fec019763da3bfed6ad0c37abb0f9c4daf",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l23.png": "ede584f46991480ac1212fb442720039f743a52c9856b44124be7613099a9d3b",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l24.png": "a503cbc338b22c428610b246e9984434125a3a79ac256855c1913be12cdc02ea",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l25.png": "4764e5343c8c6cd9041579b21edfe27b23c4287cc93a6500dabd749b6b2bae68",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l26.png": "4a8fcd4e7674513f94052675fc8df875dece26419dc00251d8cd82fc7336cbd4",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l27.png": "817d92684a7888ea77afff8dbb0915b66825ef6716c74925db7957046a5835ad",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l28.png": "bfe2d0727301274a9beb61490e28a7650175910ff63132c0e95f23201406e76d",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l31.png": "e29ca8d53eeaeef90e045711804a4390d6940147af4ea433d7ad08a913a75170",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l33.png": "4cb1693dca1ad539bd61f131639dcd2303f88d89ed02707f6d15dd98d813212c",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l34.png": "f3281044b54f2012ab50f0d1ec9ce9fa942f56a2cd0a0d4cba6210a922fe437a",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l37.png": "377f118e7864ed7563f9ae0668235741135e41f6dc4ded139bd359df1477492e",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l38.png": "8001f5c202f9c48d411f71a2ac68202504d6805dd51934d535c850e2e3385191",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l39.png": "21fd69b98d7b731aadf2a15b6ab2068259cd7a690ea62136ca85f0cd2b13b9e5",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/en/l40.png": "61a8274afa74ca85ddd093bb0fa1a89960a6d2a2e1007e799e1187f1d759ed22",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l01.png": "066e369737b3454b7819a6a3b03ec92feba3285b510853a614ef3218b71fbead",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l02.png": "53bab3eca212843051c53f0dc8a3ada16a69247275cb83a8652a59e43bbbca21",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l04.png": "7bd76ed0a80c9cdf75998f9323307a02b950a080d2bec803c447dbafb90d30f9",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l06.png": "b0d7be7eddaed2fd2c234beaa4fc3a4b3526cfea2c42f09e7408f587b4e2f332",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l07.png": "908d8ace6d6f718301f5b9fa957267e8a6cfe10e188e5de41bbf29ee8096e13b",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l09.png": "d21913436e9cd70f95e9162457c21ff13b28979586778a84ad7c625d355f3310",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l11.png": "700c96e83073f3ac3cbbadae3947d73e1691b1072b3e2620b974f42c8b26625e",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l12.png": "5b71e8de3577c642dc139eb26fa7c2cfedc41e91bcc1f07c6d19aaf51195aaa0",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l13.png": "5991cf17188ecdc6706d59e2562624356c4ff49cc047c1067ac18f8f75ab31d5",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l15.png": "7b9f5482a8df7fb4ef705a0fb40a0d91b3ee589281aba5660ed87bbabea2a93f",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l17.png": "a0529f8c32844fe6383fc72dc082c876b356b680fcb7929ff1f2ee3c97713018",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l18.png": "2c830c5e66898fabcc38686d9fd454487506a6b31de0cc6fc907c966097adedc",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l20.png": "868059287e0e2affac363fee2666dfffac52d548a7c870cf9935cc7ec97eb8f8",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l21.png": "075fe1f6ef7ccc08f707eee4a3840503b3bdc1c9159eceb416c7fa3806e57a14",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l23.png": "f112f8a681fd4edbad9d93b6a518d349984dad6f763b6e47f0d131072134384e",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l24.png": "6d0ccf273de9fe1f69ddaab7fbe68692da96611d8732d456bf664586ff538c41",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l25.png": "a6b3959272e7144ff6de8843d5677903ffa0a4b1dad01c25f8016f352765344a",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l26.png": "a6d7780ba7fef841d0d8f71669d49e69b3cb1d354bb40f1ff0bbce082ea153cd",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l27.png": "0908cc4f2881825062833972899b8771f50ab07c40492dd0b399ba306a0656b0",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l28.png": "b84810e2b13df2f0a45382b3f556f265bf4c05d7d14c1ad8bd33ea32d82d8483",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l31.png": "641bed89196e2dd60b52ee19728f43ee09ac244e64fa171c4a4fee5c49b5be3a",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l33.png": "97cf53a1bc62bc82b02c53cc67b30b4b94cacd30418ebf3dd47e684dc922441b",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l34.png": "0a56edf956dec20f79bd2e57eb47e5099f09b49135d41bdcafcb2e1f79ab888c",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l37.png": "cff08aba3ac5cd91308aaee9da33d2774f1deed1d84bf4305e066863aa219330",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l38.png": "d6ffe8ec6e2f7bbeb5b26bdb74c77e17727e399539005382ebde3e06a9425684",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l39.png": "6f8fce6e10af2b67fb81c326cce9a167594963555c3ee123b867be89b7220e01",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/reviews/lines_r3/materials/screen/zh/l40.png": "67101cf7eca74b3c4646b957ddac8dba883081c4d1d9bb47d228d093643cf557",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/script.en.md": "4a5d645e878f1b44bab8112e1a7ffd690e5cdbeba2ee54630ea6f5d46541b366",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/script.md": "809fd5169ebb9c04e3a00db2cc4109ce2b6a83434a73c6fcbd1352f84afbf677",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/script_claims.json": "3951a6a50bc9aa5bfd3e75fcf1f85b38936d0ef26999413a10d20ae7e5226c94",
+  "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries/learning.json": "920857f48400f10489df03a28ae17f4c723df23ec8d6a3f959a4af44f0bfac5b"
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "worker_id": "native183_preflight",
+  "stage": "native186局部出片前检查",
+  "role": "validator",
+  "runtime": "Codex",
+  "status": "complete",
+  "followup": 186,
+  "shot": "V01 / S1st1，拆为V01A与V01B",
+  "decision": "design_pass",
+  "blockers": [],
+  "scope": "只审两个单说话者短镜设计及当前用户授权，不认证尚未生成的声音、读音或动作。",
+  "input_sha256": {
+    "reviews/native186/design.json": "78e362172efb0caa48361268102bdc1e3a6a0c2fc7d45fed6417d32ef65b665b",
+    "reviews/native186/authorization.json": "38c80da23595ce53f0c21d1bffbcb8d63535b7f72cb1b0a5edc12f80c3945d41",
+    "renders/native186/V01A/pack/manifest.json": "ea2fc9e92930f7c1b95d2d76f33ba76530d920324b4122da37ac934e2c91ecaa",
+    "renders/native186/V01A/pack/prompt.txt": "ddac7d4e5d106ed7a5e4889ec2e380639beb837c0aa52fa739d2217b7d7cd6b0",
+    "renders/native186/V01B/pack/manifest.json": "f297bc14b713d2623f798550a7175d4581c0adc951578445aa0c0c087d147956",
+    "renders/native186/V01B/pack/prompt.txt": "5d30eb83765288a2d2dbab9a9b371db1c406240ba79013b54d39c80b92d9095c",
+    "pronunciation.json": "6f15816fc4fab629f8b12f31262d60508c27175293909005f6fe0f58aec0f9ce",
+    "reviews/opening178/revision_plan.r3.json": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888",
+    "reviews/native183/preflight_review.json": "cabeeb2e41c708ac0c03924516c41311a60ba162b75ef0f2402233f59bc3c5b0",
+    "renders/native186/V01A/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native186/V01A/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native186/V01A/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native186/V01A/pack/voice_1_kai.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "renders/native186/V01A/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14",
+    "renders/native186/V01B/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native186/V01B/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native186/V01B/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native186/V01B/pack/voice_2_lin.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "renders/native186/V01B/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14"
+  },
+  "supporting_source_sha256": {
+    "edu_videos/tansuo/_shared/cast/lin/turnaround.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "edu_videos/tansuo/_shared/cast/kai/turnaround.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9"
+  },
+  "checks": [
+    {
+      "id": "current_hashes_and_mapping",
+      "result": "pass",
+      "evidence": "两包的三图及静音动作参考均与此前亲自看图、技术核证的native183同SHA。A只有凯原始声样，B只有林原始声样，各自匹配共享源文件；两声样SHA不同。两包分别只有一个声音附件，所以A与B的@音频1都指向各自唯一声样。B的文件名voice_2_lin.wav不表示本包的附件序号2，提交仍须按manifest唯一声音附件发送。"
+    },
+    {
+      "id": "dialogue_and_pronunciation",
+      "result": "pass_design_only",
+      "evidence": "两包manifest.text、prompt末句及r3对应对白三方逐字一致。两提示均明确完整术语dī mì dù zhī dàn bái、脂zhī一声、与知同音及自然轻停顿；拼音和说明只用于幕后，不进入口播或画面，不增删目标台词。pronunciation.json的两个试片key与manifest.pilot_key相符。",
+      "boundary": "只核已定zhī一声指令及文字一致性，本轮未重做词典网页事实核查，也未对任何新音轨作听审。"
+    },
+    {
+      "id": "duration_feasibility",
+      "result": "pass_design_only",
+      "evidence": "A为23个汉字/10秒；B为43个汉字加LDL三个字母读音/18秒。按总时长平均约2.3及2.6个主要发音单位每秒，容纳自然吐字、术语轻停顿及短反应有可行余量；不要求为填满时长拖长读音。拆镜方案总名义时长28秒，与本次授权的10+18秒相符，不套用上一版24秒。",
+      "boundary": "这是容量估计，不是实际说话时长或节奏验收。"
+    },
+    {
+      "id": "continuity",
+      "result": "pass_design_only",
+      "evidence": "同一三图、演员服装、凯左林右医院中景、同一报告项目保持一致。A凯持单张报告、问完看林；B明确刚听完问题、报告始终由凯持有，林只短指同一行再收手看凯。听者不得接话。静音视频只提供动作与质感，不复制旧对白或旧节奏。",
+      "boundary": "两个独立生成短镜未绑定精确末帧/首帧；手位、视线、报告角度、光线、人脸和接镜跳变仍有实际连续性风险，必须出片后看原速接镜，不能把同图输入签成动态连续。"
+    },
+    {
+      "id": "authorization_and_native_policy",
+      "result": "pass_scope_only",
+      "evidence": "当前明确用户指令覆盖本期S1st1的旧重试次数上限，authorization只请求V01A与V01B，不扩至其他镜头；两包SHA同时与authorization和design绑定一致。未知结果不得换ID重提。两包均要求同次原生音画、原始声样、1倍速度、不得替配音及分段变速，prompt也禁慢动作、定格、回环和用变速赶时长。",
+      "boundary": "先前r2停止上限已被本次用户明确授权在本期范围覆盖；这不等于放弃QC、允许未知结果重复计费或允许全片自动批量。"
+    }
+  ],
+  "limits": [
+    "本结论仅design_pass，不认证未生成的脂字声调、其他发音、声线身份、口型、动作自然度或连续性。",
+    "已存在的对白试听认可不继承为这两条新原生声音验收；ASR文字正确不能替代声调听审。",
+    "一人一声样及拆镜降低控制复杂度只是待验证假设，不保证音色或读音一定改善。",
+    "本轮不重新审全片角色、科学或其他镜头；不替代生产清单、付费请求审计、后续质量闸门或人工剪辑决定。",
+    "任何绑定输入改变须先核受影响项；不得沿用本报告给新输入或新成片盖通过章。"
+  ],
+  "execution": {
+    "external_service_calls": 0,
+    "generation_calls": 0,
+    "media_modified": false,
+    "dialogue_modified": false,
+    "current_images_reopened": false,
+    "visual_review_reused": "已核当前图片SHA，与本审稿人native183逐图目检相同，按本次明确指令沿用。",
+    "hash_path_base": "input_sha256相对本期目录；supporting_source_sha256相对仓库根目录。"
+  }
+}

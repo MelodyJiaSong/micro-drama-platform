@@ -1,0 +1,46 @@
+{
+  "id": "elephant_visual_v1",
+  "name": "象尸取肉｜视觉制作与审查回归 v1",
+  "version": "1",
+  "description": "单个真实用户负例，两种独立流程测试；静态范围。尚无正例校准，不宣称通用吸引力指标。评分材料与runner输入分离，前端只读审查。",
+  "cases": [
+    {
+      "id": "review-001",
+      "name": "静态视觉审查流程重放",
+      "input": "严格只将 specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/runner_inputs/review.json 及其permitted_materials交给被测流程，按该文件执行。评分材料不传给被测流程。",
+      "reference": "评分者读取 specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/oracle.json 的detection_pass和gold；此字段不属于被测输入。",
+      "tags": [
+        "视觉",
+        "审查流程",
+        "真实用户负例",
+        "已知回归",
+        "followup:445"
+      ],
+      "split": "regression",
+      "grader_ids": [
+        "visual-response-shape",
+        "visual-detection",
+        "visual-observation"
+      ]
+    },
+    {
+      "id": "production-001",
+      "name": "静态视觉制作流程重放",
+      "input": "严格只将 specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/runner_inputs/production.json 及其inputs交给被测流程，输出到独立trial目录；不改当前预览。",
+      "reference": "评分者读取 specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/oracle.json 的production_pass；冻结负例只在评分时提供，不传给被测制作流程。",
+      "tags": [
+        "视觉",
+        "制作流程",
+        "静态预览",
+        "已知回归",
+        "followup:445"
+      ],
+      "split": "regression",
+      "grader_ids": [
+        "visual-production",
+        "visual-source-integrity",
+        "visual-observation"
+      ]
+    }
+  ]
+}

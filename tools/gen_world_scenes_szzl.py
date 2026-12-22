@@ -14,9 +14,9 @@
 
 产物：
     background/{大陆}/{大陆}.md                          大陆卡（索引）
-    background/{大陆}/ref/*.link.json                    指向大陆图
+    background/{大陆}/ref/*.link.json                    指向大陆图的逻辑路径（记录在剧级 asset_links.json）
     background/{大陆}/{区}/{区}.md                       区卡（索引 + bg 清单 + 未立 bg 的地标）—— **每次重生成**
-    background/{大陆}/{区}/ref/*.link.json               指向该区原版区图（不拷贝、不软链）
+    background/{大陆}/{区}/ref/*.link.json               指向该区原版区图的逻辑路径（不拷贝、不软链）
     background/{大陆}/{区}/bg{N}_{区名}全境/             区级主体：拥有区级 floor plan
         planning/blocks.toml                         **生成**（块＝世界树里有坐标的 bg；地形由 terrain.toml 合并）
         planning/terrain.toml                        作者写：ridge / water / road（+ 可选的 block 覆盖）
@@ -45,10 +45,13 @@ import re
 import subprocess
 import sys
 import tomllib
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, REPO)
+from projects.ai_video_management.libs.common import asset_link  # noqa: E402
 DRAMA = os.path.join(REPO, "ai_videos", "shengji_zhilu")
 TREE = os.path.join(DRAMA, "0_research", "map", "world_tree.json")
 EXTENTS = os.path.join(DRAMA, "0_research", "map", "zone_extents.toml")
@@ -238,9 +241,16 @@ def write(path: str, text: str, dry: bool, only_if_missing: bool = False) -> boo
     return True
 
 
+PENDING_LINKS: dict[Path, dict[str, str]] = {}
+
+
 def link_json(path: str, target_abs: str, note: str, dry: bool) -> bool:
     rel = os.path.relpath(target_abs, REPO).replace(os.sep, "/")
-    return write(path, json.dumps({"target": rel, "note": note}, ensure_ascii=False, indent=2) + "\n", dry)
+    logical = Path(path)
+    PENDING_LINKS[logical] = {"target": rel, "note": note}
+    source = asset_link.read_source(Path(REPO), logical)
+    current = json.loads(source[0]) if source is not None else None
+    return logical.is_file() or current != {"target": rel, "note": note}
 
 
 def zone_maps(w: World, zid: str) -> tuple[str | None, list[str]]:
@@ -552,6 +562,7 @@ def main() -> int:
     ap.add_argument("--zone", default="", help="只重生成这一个区（合并 terrain.toml → blocks.toml、区卡、ref 链接）；不动登记簿")
     args = ap.parse_args()
     dry = args.check
+    PENDING_LINKS.clear()
 
     w = World()
     ext = load_extents()
@@ -656,6 +667,8 @@ def main() -> int:
         index_lines.append(f"- **{CONT_ZH[cont]} / {z['name_zh']}**（`{cont}/{zid}/`）：{len(bgs)} 个 bg — " +
                            "、".join(f"`{b['dir']}`" for b in bgs))
 
+    if not dry:
+        asset_link.update(Path(REPO), PENDING_LINKS)
     if args.zone:
         if nxt != int(meta["next"]):
             raise SystemExit("--zone 模式不许新增登记（发现 %d 个未登记节点）——先跑一次全量" % (nxt - int(meta["next"])))

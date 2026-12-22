@@ -1,0 +1,1193 @@
+{
+  "worker_id": "take_middle",
+  "stage": "cut_visual_sampling",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "scope": [
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V23",
+    "L16",
+    "L25",
+    "L15",
+    "L26",
+    "L17"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "method": "独立科学及导演视觉单审；实际view_image全部2fps全段拼图。不是完整实时动态播放，没有听音频，没有ASR。",
+  "input_policy": "只读当前shot_plan、native_audio_manifest、对应pack/prompt与当前视频采样；不读先前视觉通过结论。",
+  "reviews": [
+    {
+      "key": "L16/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        12.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            6.5
+          ],
+          "observation": "血侧在膜上方（红细胞及膜受体可定位），被跟随的发光多球囊样对象却从膜下方的胞内囊泡区域向人物前方移出；没有清楚看见由肝细胞跨膜向血侧释放。"
+        },
+        {
+          "range": [
+            7,
+            12.5
+          ],
+          "observation": "镜头将该颗粒置于红细胞背景，内部多球内容渐退并成为红橙球。能看见重塑趋势，但未见产物被组织利用；没有明确分支，单颗示例本身不能证明全部VLDL必然变LDL，也不能单凭它判定错误。"
+        },
+        {
+          "range": [
+            0,
+            12.5
+          ],
+          "observation": "两位写实主角有眼神、指认和摄影机推进，空间膜和颗粒有深度，非PPT；无药物入画。"
+        }
+      ],
+      "blockers": [
+        "本镜首要科学动作“正常肝细胞先向血中分泌VLDL”在当前采样画面中不成立为清晰可辨过程；跨镜从胞内到红细胞背景不能替代分泌。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          0,
+          6.5
+        ],
+        "required": "保留膜血侧/胞内方向，明确胞内分泌囊泡融合膜、VLDL释放到血侧。仅删镜不能恢复来源机制；后半可准确标注“部分VLDL进一步变化为LDL”。不把未展开产物供组织利用独立列为问题。"
+      },
+      "uncertainties": [
+        "2fps采样不能排除帧间极短的跨膜动作；这不等于已经验收。"
+      ],
+      "video_sha256": "f8f2c5f8a5af6f7430475b3fed37ccaf99264949b659ea8f3dee3ade4630f45b",
+      "video": "renders/release146_720p/L16/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/en/inspection/sheet_03.jpg"
+      ],
+      "frames": 26,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "fe78d957741850d2bbe81ba8fdab39cba5ef660115917920c8c8ae1a218701b7",
+      "reviewed_at": "2026-11-28T16:16:53"
+    },
+    {
+      "key": "L16/zh",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        16.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            5.5
+          ],
+          "observation": "同一膜上方为红细胞血侧，下方为胞内视窗。发光小颗粒从膜下大囊泡附近冒出并增为数颗，仍在膜下侧；没有可辨的跨膜向血侧分泌。"
+        },
+        {
+          "range": [
+            6,
+            16.5
+          ],
+          "observation": "转为红细胞背景，选中一颗后内部小球渐少，外壳随后缩小；可见颗粒重塑，未看见组织摄取分解产物。只跟随一颗而非所有颗粒，因此不把“未有分支”独立认定为全数转LDL的错误。"
+        },
+        {
+          "range": [
+            0,
+            16.5
+          ],
+          "observation": "两位人物写实并随颗粒指认，摄影机由膜推进到颗粒；无整页课件，无药物直接抓LDL。"
+        }
+      ],
+      "blockers": [
+        "血中VLDL的肝细胞来源缺少清楚的向血侧跨膜释放动作，当前开头可被误读为胞内小囊泡分裂。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          0,
+          6.5
+        ],
+        "required": "用同轴膜切面补清胞内分泌囊泡融合膜并释放VLDL至红细胞所在血侧，衔接6.5秒后的颗粒跟随。10.5–16.5秒的重塑段可供英文局部修复候选，保留英文完整原声；未发现可借用的明确分泌片段。"
+      },
+      "uncertainties": [
+        "未听对白，不能凭提示词判断实际科学说明已讲全。"
+      ],
+      "video_sha256": "c68da9915d109f4ac9c1c1e7e93b5087ef9b45844a4891dc33c1c4915ac47811",
+      "video": "renders/release146_720p/L16/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L16/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 34,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "3c57c2c5e762a19a675eacc17fb84e4650cf4b0e8650ca896834e9c036e913be",
+      "reviewed_at": "2026-11-28T16:16:53"
+    },
+    {
+      "key": "V18/zh",
+      "conclusion": "pass_with_post_label",
+      "sampling_range_seconds": [
+        0,
+        7.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            5.5
+          ],
+          "observation": "开头已是成熟斑块：血中红细胞位于最上方，连续白色纤维帽/覆盖层在上，金色脂质与多细胞/纤维网位于血管壁内。没有单细胞变整块、瞬间喷涌、先挖空洞再灌球或红细胞进入壁内。"
+        },
+        {
+          "range": [
+            5.5,
+            7.5
+          ],
+          "observation": "镜头靠近斑块，写实Lin抬手指认覆盖层附近；壁内核心与帽的空间关系持续明确。没有裂口，为后续V19提供完整前状态。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "准确标注“多年累积后（结构示意）”及脂质核心/纤维帽。"
+      ],
+      "limitations": [
+        "本镜展示多年累积后的成熟结果，没有实际演出多年的逐步形成；不将摄影机推进记为形成动态通过。若成片要让观众亲眼看见累积过程，该段仍缺对应动作。"
+      ],
+      "minimum_edit": null,
+      "video_sha256": "a446cd6fb0679721f1112dce395e4c654281f0d572f2658100ca715387c10e02",
+      "video": "renders/release146_720p/V18/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/zh/inspection/sheet_02.jpg"
+      ],
+      "frames": 16,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "534dab4a6ef6cb5822f5db6a7a04886846c855a5fce045568c8df028ed79579e",
+      "reviewed_at": "2026-11-28T16:31:00"
+    },
+    {
+      "key": "V18/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        8.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            3
+          ],
+          "observation": "壁内是显著空腔，Lin手指发光照向空腔；纤维帽上方血侧保持红细胞背景。"
+        },
+        {
+          "range": [
+            3.5,
+            6
+          ],
+          "observation": "金色脂质样物从空腔底部快速长出并填满，画面构成先空洞后灌料的形成过程，且与人物指尖光束相连。"
+        },
+        {
+          "range": [
+            6.5,
+            8.5
+          ],
+          "observation": "成熟结果恢复为壁内脂质/细胞/纤维组织与连续上方覆盖层，空间层次可用；没有壁内红细胞。"
+        }
+      ],
+      "blockers": [
+        "形成过程被演成先有大空洞，再由发光手势驱动金色物填满；不是长期壁内积累。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          0,
+          6.5
+        ],
+        "required": "保留完整英文原声，用V18/zh成熟斑块结果段替换开头，再接英文6.5秒后；准确后期标注多年累积后，避免声称该片段演出了累积动态。"
+      },
+      "uncertainties": [],
+      "video_sha256": "89f60ef8ff8d5c05efbf7d94f7a02ebe3aad20b4f06f38107ccc725652691aa0",
+      "video": "renders/release146_720p/V18/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V18/en/inspection/sheet_02.jpg"
+      ],
+      "frames": 18,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "44222b2bfefda170958d5feeb551887c4529f9b922b48c92a73860c7f94b26d2",
+      "reviewed_at": "2026-11-28T16:32:32"
+    },
+    {
+      "key": "V19/zh",
+      "conclusion": "pass_visual_sampling",
+      "sampling_range_seconds": [
+        0,
+        9.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            3.5
+          ],
+          "observation": "上方红细胞定位血侧，白色厚纤维帽由完整变成局部裂隙，下面持续是黄色脂核；不是普通内皮打洞。"
+        },
+        {
+          "range": [
+            4,
+            6.5
+          ],
+          "observation": "裂口暴露黄色核心，紫色星形血小板在裂口腔侧附着，少量红球只局限裂口附近。"
+        },
+        {
+          "range": [
+            7,
+            9.5
+          ],
+          "observation": "纤维网在裂口上方血侧形成并捕获红细胞，镜头拉远仍保持帽/壁内核心关系。没有把游离红细胞画到完整壁内深处。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "后期准确标纤维帽、血小板/纤维蛋白、血腔侧血栓及一种机制；不对应父亲具体病因。"
+      ],
+      "limitations": [
+        "没有展示完全闭塞；对白为可能挡住血流，不因此要求本镜必须完全阻断。微距段允许人物画外。"
+      ],
+      "video_sha256": "86792e0779779a5afca3e042aaa1e7cd19235cf8428284d875896d57619eb0f9",
+      "video": "renders/release146_720p/V19/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/zh/inspection/sheet_02.jpg"
+      ],
+      "frames": 20,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "64c14fbcc2b59ef862543ed0c2e5f6d516cab695384b27790f85c1ad4ad69365",
+      "reviewed_at": "2026-11-28T16:35:08"
+    },
+    {
+      "key": "V19/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        10.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            2.5
+          ],
+          "observation": "正确保持血侧红细胞、帽及黄色壁内脂核，局部帽裂开。"
+        },
+        {
+          "range": [
+            3,
+            7.5
+          ],
+          "observation": "一串红色圆球从裂口沿直线持续深入黄色壁内脂核，越过裂口近端向脂核底部延伸。"
+        },
+        {
+          "range": [
+            8,
+            10.5
+          ],
+          "observation": "红球链贯穿大部分脂核厚度并在脂核最底部聚成团；上方血侧也有紫色血小板/纤维网，但画面额外建立了壁内下行链与深处聚团。"
+        }
+      ],
+      "blockers": [
+        "将核心教学动作引向壁内红球下行/深部聚团，混淆纤维帽破裂后在血腔侧形成血栓的空间关系。红球无标签，不能凭提示词解释成合法的抽象标记后放过。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          3,
+          11
+        ],
+        "required": "保留英文完整原声，改用中文V19的帽裂→血侧血小板/纤维网段覆盖，必要时复用中文整镜动作；不要保留深入壁内的红球链。"
+      },
+      "uncertainties": [
+        "红色圆球具体身份未标明；不宣称它们已被证实为红细胞，但其壁内通道/聚团表意仍是本镜科学误导。"
+      ],
+      "video_sha256": "c349acec23f4fd9199538bb43c884d7f84667673fb7e97081b28889cc44622d2",
+      "video": "renders/release146_720p/V19/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V19/en/inspection/sheet_02.jpg"
+      ],
+      "frames": 22,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "df37e6f6fb1a088570f3127431bc60ac9acc3290ca67d16c59198968ced48398",
+      "reviewed_at": "2026-11-28T16:35:08"
+    },
+    {
+      "key": "V20/zh",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        16.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            8.5
+          ],
+          "observation": "两位写实人物在血管腔中对话，眼睛正常；蓝色发光球从前景流过，背景壁面保留金色颗粒及右后方既有病变。"
+        },
+        {
+          "range": [
+            9,
+            16.5
+          ],
+          "observation": "Lin向左指认，远处蓝色球数量/位置变化，但没有显示颗粒由血腔进入壁内并停留，没有同尺度同观察时长的较多/较少进入滞留对照。既有金色壁面物没有被冲洗消失。"
+        }
+      ],
+      "blockers": [],
+      "minimum_edit": null,
+      "uncertainties": [
+        "蓝色发光球没有身份标签，若是LDL则与本系列暖琥珀编码冲突；未把未标身份直接认定为HDL。"
+      ],
+      "postproduction_required": [
+        "准确标“减少以后的积累”“既有斑块不会被冲洗”；只作为血中颗粒负担说明，不标为同观察窗的进入/滞留定量对照。"
+      ],
+      "video_sha256": "9d376fb5c700d7ed6694ae8083c58d09f15ed0c0303bc3d42d0227148a3076a3",
+      "video": "renders/release146_720p/V20/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 34,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "b1223b2e87dd6101d82835ca1b68d84466f69bf99d5779e2fa046e005c5f3dcb",
+      "reviewed_at": "2026-11-28T16:37:16",
+      "previous_scope_blockers": [
+        "关键因果演示缺失：画面只有血中颗粒流动，不能实际看见降低血中LDL后更少颗粒进入和留在壁内；对白与指认不构成该动作已发生。"
+      ],
+      "director_action_gaps": [
+        "关键因果演示缺失：画面只有血中颗粒流动，不能实际看见降低血中LDL后更少颗粒进入和留在壁内；对白与指认不构成该动作已发生。"
+      ],
+      "scope_reassessment": "协调者明确实际交付范围为自然讲解的说明性画面，不要求每句口播同镜定量实验。独立重判：现有画面没有反向机制、错误空间或直接误导；保留全部原观察，不声称未演出的比较动作已发生。"
+    },
+    {
+      "key": "V21/zh",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        13.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            3
+          ],
+          "observation": "两位写实人物在血管内，Kai伸手调出少量蓝色空间线，无大屏PPT或个人发病概率。"
+        },
+        {
+          "range": [
+            3.5,
+            7.5
+          ],
+          "observation": "转为真人近景，Lin指认面前两条横向光轨；蓝色轨道仍基本相同。"
+        },
+        {
+          "range": [
+            8,
+            10
+          ],
+          "observation": "两条金色颗粒带共同从短变长，密度/长度没有清楚不同条件；无法辨出浓度差及单独拉长的持续时间。"
+        },
+        {
+          "range": [
+            10.5,
+            13.5
+          ],
+          "observation": "两条颗粒带保持在人物面前，两人转头接话。摄影与空间特效成立，但量和时间的比较没有实际可辨。"
+        }
+      ],
+      "blockers": [],
+      "minimum_edit": null,
+      "uncertainties": [],
+      "limitations": [
+        "未听语音；不评价口播自然度。"
+      ],
+      "video_sha256": "a02316b2d2b4afb96b663e2bb2dc1a51665e381abdac64774990de4a8245353c",
+      "video": "renders/release146_720p/V21/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 28,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "0cccf738383a286a88f21f69144878826694cf2f4d7b89800fd2acf34c6c74eb",
+      "reviewed_at": "2026-11-28T16:37:16",
+      "previous_scope_blockers": [
+        "核心“有多高、高多久”的视觉对照不足：两条近似光轨共同延长，不能以提示词代替可辨的浓度差及持续时间差。"
+      ],
+      "director_action_gaps": [
+        "核心“有多高、高多久”的视觉对照不足：两条近似光轨共同延长，不能以提示词代替可辨的浓度差及持续时间差。"
+      ],
+      "scope_reassessment": "协调者明确实际交付范围为自然讲解的说明性画面，不要求每句口播同镜定量实验。独立重判：现有画面没有反向机制、错误空间或直接误导；保留全部原观察，不声称未演出的比较动作已发生。",
+      "postproduction_required": [
+        "准确标“LDL水平”“持续时间”“还需多因素评估”；两光轨只是考虑维度，不标为两类患者、量×时间实验或个人风险对照。"
+      ]
+    },
+    {
+      "key": "V20/en",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        15.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "observation": "人物面对中空血管示意，管腔内三颗发光球减少为两颗；没有壁内剖面或进入/停留动作。"
+        },
+        {
+          "range": [
+            8.5,
+            13
+          ],
+          "observation": "Lin指向一颗，管腔整体变亮；颗粒仍在腔内，没有进入壁内。"
+        },
+        {
+          "range": [
+            13.5,
+            15.5
+          ],
+          "observation": "叠化回两位真人血管环境，已有病变仍存在；没有冲洗既有斑块，但也没有建立所需因果对照。"
+        }
+      ],
+      "blockers": [],
+      "minimum_edit": null,
+      "uncertainties": [],
+      "limitations": [
+        "没有可借用的英文壁内进入/滞留动态。"
+      ],
+      "video_sha256": "c00bc9c8c4312b8424f8468cbdbb566ae99bd755dd7facdcbd8d43ffe8a0f83e",
+      "video": "renders/release146_720p/V20/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V20/en/inspection/sheet_03.jpg"
+      ],
+      "frames": 32,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "f156eba8180af81f253a01398962bac783fa72418332bd90c0a3414aa823e2c9",
+      "reviewed_at": "2026-11-28T16:37:16",
+      "previous_scope_blockers": [
+        "同尺度同观察时间下的血中颗粒负担→壁内进入/滞留差异没有实际发生，三变二的腔内数量变化不足以完成本镜解释。"
+      ],
+      "director_action_gaps": [
+        "同尺度同观察时间下的血中颗粒负担→壁内进入/滞留差异没有实际发生，三变二的腔内数量变化不足以完成本镜解释。"
+      ],
+      "scope_reassessment": "协调者明确实际交付范围为自然讲解的说明性画面，不要求每句口播同镜定量实验。独立重判：现有画面没有反向机制、错误空间或直接误导；保留全部原观察，不声称未演出的比较动作已发生。",
+      "postproduction_required": [
+        "准确标“减少以后的积累”“既有斑块不会被冲洗”；只作为血中颗粒负担说明，不标为同观察窗的进入/滞留定量对照。"
+      ]
+    },
+    {
+      "key": "V23/zh",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        10.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            4.5
+          ],
+          "observation": "写实材质的完整肝脏在空间中缓慢推进，周边环形光迹仅作定位特效；没有药物、他汀或器官尺度LDL。"
+        },
+        {
+          "range": [
+            5,
+            10.5
+          ],
+          "observation": "镜头由肝表面过渡为红细胞血管微观空间并推近组织，属于尺度/位置过渡；无药物后变化，也没有分泌/回收的错误方向动作。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "准确标“正常肝脏”“进入微观示意”；末段靠近组织不能标成血管被组织堵塞或已演出LDL交换。"
+      ],
+      "director_action_gaps": [
+        "未显示身体内解剖位置或清楚的血液双向联系；实际承担的是器官→微观过渡。"
+      ],
+      "limitations": [
+        "无人物为本镜允许的对象特写/画外对白范围；未听音频。"
+      ],
+      "video_sha256": "83805aa355529e8bb8f7d7f4b3d50d5b50f138a6f6d1531a97cba431c512c534",
+      "video": "renders/release146_720p/V23/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/zh/inspection/sheet_02.jpg"
+      ],
+      "frames": 22,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "8165f767610f4ad916df1740fe3b3b1185822c8186e7abd272b4905bbeabf421",
+      "reviewed_at": "2026-11-28T16:37:42"
+    },
+    {
+      "key": "V23/en",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        11.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            4
+          ],
+          "observation": "完整写实材质肝脏与周边环形光迹，红色分支管道逐渐显出，器官尺度没有放大LDL。"
+        },
+        {
+          "range": [
+            4.5,
+            11.5
+          ],
+          "observation": "肝脏及其血管联系缓慢靠近，红色管道内有亮点运动；无药物/他汀、无用药后变化。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "准确标正常肝脏与血液联系示意，不把长出的示意血管当作真实血管新生。"
+      ],
+      "director_action_gaps": [
+        "没有进入肝细胞微观，身体内位置也未建立；不宣称已演出分泌与回收。"
+      ],
+      "limitations": [
+        "本镜只作正常肝脏定位过渡；无药物介入。"
+      ],
+      "video_sha256": "c8481d3aaafef63eef449695ae4d5b558b8f549f5bd9583a9f6c55aa14117ebc",
+      "video": "renders/release146_720p/V23/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V23/en/inspection/sheet_02.jpg"
+      ],
+      "frames": 24,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "79e9c22476855e86caac2c325433444459ee4b6e51354479da5f186528fa9cee",
+      "reviewed_at": "2026-11-28T16:37:42"
+    },
+    {
+      "key": "V21/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        16.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            5.5
+          ],
+          "observation": "两位写实人物在血管内行走，身后巨大金色白带剖切脂蛋白与红细胞处于同一血腔，直径约为红细胞数倍且近管腔宽。"
+        },
+        {
+          "range": [
+            6,
+            10.5
+          ],
+          "observation": "Lin看表并展开一条蓝色空间光迹，光迹逐渐加长；没有患者风险数字或PPT。"
+        },
+        {
+          "range": [
+            11,
+            16.5
+          ],
+          "observation": "单条蓝色光迹保持，人物持续接话；背景巨大剖切脂蛋白仍在。"
+        }
+      ],
+      "blockers": [
+        "style参考中的巨大剖切脂蛋白被复制为同一血腔中的对象，缺少独立放大边界/非同比例说明，容易误导LDL相对红细胞及管腔的尺度。此问题不同于未演出定量对照。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          0,
+          17
+        ],
+        "required": "优先借中文V21写实人物+概念光轨画面保留完整英文原声；或后期建立明确独立放大视窗及非同比例标记，使巨大颗粒不再被解读为同尺度血腔实体，修后再核。"
+      },
+      "director_action_gaps": [
+        "只有单条时间光迹，未演出浓度差；按说明性画面交付范围可准确标持续时间/LDL水平及多因素评估，不把此差距独立列blocker。"
+      ],
+      "uncertainties": [
+        "放大示意可允许非真实尺度；当前画面没有清楚隔离放大层与血腔层，后期可修，非必需整镜重生成。"
+      ],
+      "video_sha256": "79b204dc9277d6639357703f2b298998073b1700f235acbb433e9f724f2d7060",
+      "video": "renders/release146_720p/V21/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/V21/en/inspection/sheet_03.jpg"
+      ],
+      "frames": 34,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "a4ce4e15267b8df6b6857ba42b377ad661a1d347d9cd866990544c55c19b078e",
+      "reviewed_at": "2026-11-28T16:39:31"
+    },
+    {
+      "key": "L15/zh",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        13.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            6.5
+          ],
+          "observation": "写实双人问答，血侧质膜、红细胞、金色脂蛋白及紫色Y形受体都清楚可见；膜下为胞内空间。"
+        },
+        {
+          "range": [
+            7,
+            9.5
+          ],
+          "observation": "Lin转向血侧Y形膜受体，蓝色小球逐渐聚到受体外侧；抑制过程没有进入胞内视窗。"
+        },
+        {
+          "range": [
+            10,
+            13.5
+          ],
+          "observation": "蓝球聚集包围Y形受体并使其整体发蓝光，仍固定于血侧质膜，金色链还接在其外侧。没有可辨的胞内HMGCR合成节点。"
+        }
+      ],
+      "blockers": [
+        "把他汀抑制靶点演成血侧质膜上的Y形LDLR样受体；药物抑制应落在胞内胆固醇合成HMGCR节点，不能堵LDLR。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          7,
+          14
+        ],
+        "required": "保留完整原声，换成胞内胆固醇合成节点受抑制且产出减少的局部动态。不能仅把血侧Y受体重标为HMGCR；等英文核有无可借正确片段。"
+      },
+      "uncertainties": [],
+      "limitations": [
+        "未听对白，结论依据实际对象/膜血侧空间与抑制可见动作。"
+      ],
+      "video_sha256": "d4ccc001c9ed634f7002a2a52a59f55bf9e13ddc493083bfc5fea51d9bac4fcb",
+      "video": "renders/release146_720p/L15/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 28,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "e6a89cca3c536ff912c5adef9b10efe9038ce1cd67f9910faa5030016ef55b0e",
+      "reviewed_at": "2026-11-28T16:39:56"
+    },
+    {
+      "key": "L25/zh",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        17.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            7.5
+          ],
+          "observation": "巨大金色白带LDL挂在血侧Y受体上；另一个小金球在受体旁向下移动，巨大配体始终不随受体内吞。开头膜下视窗前还有游离红细胞，胞内/血侧不完全分清。"
+        },
+        {
+          "range": [
+            8,
+            11
+          ],
+          "observation": "小金球直接滑到仍完整的膜双层下侧，随后透明囊泡凭空套上去，没有膜内陷、颈部封闭或囊泡从膜分离。1280原尺寸9秒帧已复核。"
+        },
+        {
+          "range": [
+            12,
+            17.5
+          ],
+          "observation": "Lin面前出现生成式蓝色UI及中文标签，形成来源示意；画内文字不全可靠，不是准确后期排字。"
+        }
+      ],
+      "blockers": [
+        "受体结合的LDL没有内吞，旁边另一颗粒直接跨完整膜再长出囊泡，错误替代LDLR介导的闭合囊泡内吞。",
+        "膜下出现游离红细胞，与胞内视窗定位冲突。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          5,
+          11.5
+        ],
+        "required": "用正确血侧LDL与LDLR结合→膜内陷→闭合囊泡离膜进入胞内的动态替换；前段膜下红细胞需遮/换，末段生成UI需清除并准确重排。保留完整原声。"
+      },
+      "uncertainties": [],
+      "extra_frames_viewed": [
+        ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_middle/l25_frames/zh_9.png"
+      ],
+      "video_sha256": "7a0a1aa878e55d8876315d9b1edd08508df98f251ed39ceba7f69994c8604821",
+      "video": "renders/release146_720p/L25/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 36,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "ceb512b309c57fc0f34db7d059a7e50d2bc915e6956573038a4240597248867a",
+      "reviewed_at": "2026-11-28T16:40:57"
+    },
+    {
+      "key": "L25/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        17.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            3.5
+          ],
+          "observation": "Kai写实近景提问。"
+        },
+        {
+          "range": [
+            4,
+            7
+          ],
+          "observation": "巨大白带LDL挂在血侧Y受体上静止，另一小金球从旁靠近。"
+        },
+        {
+          "range": [
+            7.5,
+            11.5
+          ],
+          "observation": "小球直接从膜上方滑至完整膜下方并长出透明泡，膜双层始终未形成内陷口/封口；巨大受体结合配体仍挂上方。1280的8/10秒帧核实。"
+        },
+        {
+          "range": [
+            12,
+            17.5
+          ],
+          "observation": "泡内内容在胞内变散并释放金色小球，镜头拉回双人空间；该胞内结果可作为剪修候选，但不能弥补跨膜动作错误。"
+        }
+      ],
+      "blockers": [
+        "LDLR结合配体停在血侧，而另一小球直接跨完整膜；内吞膜拓扑错误。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          4.4,
+          11.5
+        ],
+        "required": "共享正确LDLR结合/膜内陷/封口内吞局部patch，英文原声完整保留，衔接12秒后的胞内处理候选。"
+      },
+      "uncertainties": [],
+      "extra_frames_viewed": [
+        ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_middle/l25_frames/en_8.png",
+        ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/take_middle/l25_frames/en_10.png"
+      ],
+      "video_sha256": "e6262898d5c3569e6173c804911e6ae27c383196026f6849fd4106f5ab334c93",
+      "video": "renders/release146_720p/L25/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L25/en/inspection/sheet_03.jpg"
+      ],
+      "frames": 36,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "1983f6e7fc13f784e8f1348a2d760c6a54c9a32c5cee54eb06d9675832e7846c",
+      "reviewed_at": "2026-11-28T16:40:57"
+    },
+    {
+      "key": "L26/zh",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        9.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            1.5
+          ],
+          "observation": "写实双人观察血侧质膜，紫色Y受体位于膜表面，金色颗粒在血侧。"
+        },
+        {
+          "range": [
+            2,
+            6
+          ],
+          "observation": "更多紫色Y结构在同一质膜表面逐渐竖起/增加；没有受体长在胞内酶团，亦没有药丸出现。"
+        },
+        {
+          "range": [
+            6.5,
+            9.5
+          ],
+          "observation": "两颗金色粒子靠近并进入局部膜凹陷，结合/摄取趋势可辨；末尾仍是开放凹陷，没有完整封口与脱离。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "准确标时间推移、表面LDLR增加、回收加强；不标为一颗胆固醇即时触发一个受体。"
+      ],
+      "director_action_gaps": [
+        "没有演出受体胞内运输全程，也未演出内吞封口完成；不将这两项记为已验收动作。"
+      ],
+      "limitations": [
+        "在说明性画面范围通过表面受体增加；不替代L25正确闭合内吞的独立审查。"
+      ],
+      "video_sha256": "397e73f76af3ef11a5b167074b4bc93f5b49a9c749e0c3cfd0bff5213ea2a619",
+      "video": "renders/release146_720p/L26/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/zh/inspection/sheet_02.jpg"
+      ],
+      "frames": 20,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "fd537269ac841a97f26b293258763ab0efb13776ec768abb1b774c3ff2715868",
+      "reviewed_at": "2026-11-28T16:41:28"
+    },
+    {
+      "key": "L26/en",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        9.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            4.5
+          ],
+          "observation": "紫色结构从血侧质膜局部逐渐显出并变为多只Y形表面受体，人物指认并观察；受体没有长在胞内酶团上。"
+        },
+        {
+          "range": [
+            5,
+            7
+          ],
+          "observation": "镜头换为膜表面近景，金色颗粒在红细胞所在血侧向多只受体靠近。"
+        },
+        {
+          "range": [
+            7.5,
+            9.5
+          ],
+          "observation": "金色颗粒与Y形受体结合后，受体所在膜位置出现内陷，粒子下降进入凹陷；没有药丸直接吸走LDL。末尾未完成可辨的封口/离膜。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "标时间推移、表面LDLR增加、结合/回收加强；不将紫色球转Y形写成真实蛋白折叠细节。"
+      ],
+      "director_action_gaps": [
+        "未展示胞内受体运输全程；末尾仅内陷起始，闭合内吞未验收。"
+      ],
+      "limitations": [
+        "7.5–9.5秒可借作受体结合/内陷开始候选，不能独自替换L25的完整闭合内吞机制。"
+      ],
+      "video_sha256": "be76bd39301722ca06d0d5ff552b47716102ea22dd6ad21fb979d4e3613728f3",
+      "video": "renders/release146_720p/L26/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L26/en/inspection/sheet_02.jpg"
+      ],
+      "frames": 20,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "64bed4cec5ae88588aff0ac6e0f65c1be9c5c772a1fc0107e4a6183261ff3521",
+      "reviewed_at": "2026-11-28T16:42:58"
+    },
+    {
+      "key": "L15/en",
+      "conclusion": "pass_illustrative_scope_with_post_labels",
+      "sampling_range_seconds": [
+        0,
+        15.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            4.5
+          ],
+          "observation": "写实双人问答，背景有膜切面与红细胞，未出现药丸直接回收LDL。"
+        },
+        {
+          "range": [
+            5,
+            9.5
+          ],
+          "observation": "切开局部视窗内的金色分支合成网络可见，蓝光在网络一端附近作用。不是血侧Y形受体被蓝球包围。"
+        },
+        {
+          "range": [
+            10,
+            15.5
+          ],
+          "observation": "蓝光落在金色合成网络的一个节点；12秒后网络变暗，结构仍保留，表达合成下降。没有堵LDLR或把全细胞/全部脂质清零。"
+        }
+      ],
+      "blockers": [],
+      "postproduction_required": [
+        "明确将切面标为胞内胆固醇合成视窗，将受抑制节点准确标HMG-CoA还原酶；不把金色分支图形冒充真实酶结构。"
+      ],
+      "director_action_gaps": [
+        "酶节点采用抽象网络而非分子构象，缺少明确内质网定位，但实际抑制未落在血侧Y受体。"
+      ],
+      "limitations": [
+        "按功能说明画面范围通过；不同于中文靶点错。可用新胞内patch统一视觉，但本条不以此作为硬性要求。"
+      ],
+      "video_sha256": "5d79f85a32615925f5632aa3bc559551996e8d79c04908f56df96ad85577b147",
+      "video": "renders/release146_720p/L15/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L15/en/inspection/sheet_03.jpg"
+      ],
+      "frames": 32,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "ac308a9144312b12dcc82f192b97e44dedb62d51efbc5b6368fafd5d0d9656e9",
+      "reviewed_at": "2026-11-28T16:45:15"
+    },
+    {
+      "key": "L17/zh",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        15.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            7
+          ],
+          "observation": "两位写实人物看向既有膜/分泌位点，未见产生或分泌的具体减少比例。"
+        },
+        {
+          "range": [
+            7.5,
+            9
+          ],
+          "observation": "巨大金色白带脂蛋白表面出芽一个红色核心、透明外泡的小球；该小球脱离巨大粒子。"
+        },
+        {
+          "range": [
+            9.5,
+            12.5
+          ],
+          "observation": "红球移到另一Y受体旁，受体上原有巨大金色配体不动。"
+        },
+        {
+          "range": [
+            13,
+            15.5
+          ],
+          "observation": "红球外泡变形并直接向完整膜下方降入，没有膜内陷/封口；挂在受体上的金色粒子始终留在血侧。"
+        }
+      ],
+      "blockers": [
+        "画出脂蛋白出芽红色球的错误对象变化，再以该红球直接跨完整膜替代LDLR回收；与本镜VLDL产生/分泌可能减少、主要机制是回收的说明不符。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          7.5,
+          16
+        ],
+        "required": "保留中文完整原声，换成正确受体结合/内吞回收画面；可用L26/en的结合起始及新L25封口patch候选，删净红球从脂蛋白出芽与直接透膜动作。"
+      },
+      "uncertainties": [
+        "红色球无标签，不把其身份断言为药物；无论标作什么，其从脂蛋白出芽及直接跨膜路径均不适合本镜机制。"
+      ],
+      "video_sha256": "85f77b9fecee5e58830ca9a5a3f3f47dabc47f893cc0967ac9f0ebce5e920029",
+      "video": "renders/release146_720p/L17/zh/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/zh/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/zh/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/zh/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/zh/inspection/sheet_03.jpg"
+      ],
+      "frames": 32,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "c506c28260c4158566739189012db42411359b0bb140c688f543e04caca4ebc8",
+      "reviewed_at": "2026-11-28T16:45:47"
+    },
+    {
+      "key": "L17/en",
+      "conclusion": "blocker",
+      "sampling_range_seconds": [
+        0,
+        19.5
+      ],
+      "evidence": [
+        {
+          "range": [
+            0,
+            9.5
+          ],
+          "observation": "两位写实人物在既有肝细胞/血侧空间问答，金色小颗粒在分泌位点附近移动；没有中文的红球从巨大粒子出芽。"
+        },
+        {
+          "range": [
+            10,
+            14.5
+          ],
+          "observation": "摄影机/人物指认转向近处Y形膜受体，金色小颗粒靠近。"
+        },
+        {
+          "range": [
+            15,
+            17.5
+          ],
+          "observation": "金色颗粒与血侧Y受体接触后，受体发紫光，颗粒在膜外直接消失；膜和受体没有发生可辨内陷。"
+        },
+        {
+          "range": [
+            18,
+            19.5
+          ],
+          "observation": "受体仍在原位完整，金色颗粒消失，没有胞内闭合囊泡结果。"
+        }
+      ],
+      "blockers": [
+        "把LDLR回收演成颗粒在膜外发光消失，未进入细胞，属于错误机制动作；不是单纯没有展开定量对照。"
+      ],
+      "minimum_edit": {
+        "replace_seconds": [
+          15,
+          20
+        ],
+        "required": "保留英文完整原声，换正确LDLR结合→膜内陷→封口囊泡进入胞内的尾段；与中文可共享新L25补镜。"
+      },
+      "uncertainties": [],
+      "video_sha256": "191e04b530c7f822758a6045983cf716d3a701742b7f4681d0a077c03f6caee8",
+      "video": "renders/release146_720p/L17/en/video.mp4",
+      "manifest": "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/en/inspection/manifest.json",
+      "sheets_viewed": [
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/en/inspection/sheet_01.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/en/inspection/sheet_02.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/en/inspection/sheet_03.jpg",
+        "edu_videos/tansuo/t11_inside_an_artery/renders/release146_720p/L17/en/inspection/sheet_04.jpg"
+      ],
+      "frames": 40,
+      "sample_rate_fps": 2,
+      "audio_listening": "not_done",
+      "asr": "not_done",
+      "full_motion_playback": "not_done",
+      "prompt_sha256": "0fc4a6e08484f5b489491c3b783b37a3870f653ecddc545ac898c07dfde6b4b8",
+      "reviewed_at": "2026-11-28T16:46:40"
+    }
+  ],
+  "unreviewed": [],
+  "updated_at": "2026-11-28T16:46:40",
+  "summary": {
+    "reviewed": 20,
+    "unreviewed": 0,
+    "blockers": 10
+  }
+}

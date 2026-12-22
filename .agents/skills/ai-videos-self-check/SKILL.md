@@ -1,6 +1,6 @@
 ---
 name: ai-videos-self-check
-description: 技能出片前后的自检与自我进化：出片前先过闸门（规格、参考、体型、每个角色的立场与视线），出片后机检＋多视角 Kimi 独立审稿（每个角色各一个审稿人、导演、观众、原版还原）再过闸门；用户抓到问题记缺陷、放行记误报。仓库级与剧级分开。
+description: 技能出片前后的自检与自我进化：出片前先过闸门，出片后机检与多视角独立单审；Kimi 会话用 Kimi，Codex 会话用 Codex。每个角色、导演、观众、原版还原各自审查；用户抓到问题记缺陷、放行记误报。仓库级与剧级分开。
 ---
 
 > Kimi / Codex 共用执行正文。执行前按根目录 `AGENTS.md` 路由，工具、提问、委派、参数与收尾遵 `CONVENTIONS.md` § Tool scoping and team coordination 与「用户报问题」节的「仓库级与剧级」「自检与自我进化」。路径相对仓库根。
@@ -14,7 +14,7 @@ description: 技能出片前后的自检与自我进化：出片前先过闸门�
 | 能力 | 做法 |
 |---|---|
 | 机检 | 跑 `tools/motion_check.py` 等工具，结论用 `qc.py record --by machine` 记 |
-| 独立审稿 | `python tools/qc_review.py <出片目录>`：另起 `kimi -p` 进程，在临时空目录用只读 QC agent，只看拼图与规格；失败记「未审」，不用作者自判 |
+| 独立审稿 | `python tools/qc_review.py <出片目录>`：随当前主会话另起独立 Kimi 或 Codex，每项只用一位、不双审，只看本视角允许的拼图与规格；失败记「未审」，不用作者自判、不自动换家 |
 | 日志 | 只用 `tools/followup.py new / done`：各会话先记在自己的 `_inbox` 条目，`merge` 周期性汇聚；`skill_pack.py submit` 提交前只查**本会话**的条目 |
 | 收尾 | 安装仓库 Kimi 插件后由 Stop hook 拦截；每回合仍显式运行 `python tools/followup.py check --all` |
 
@@ -40,7 +40,7 @@ description: 技能出片前后的自检与自我进化：出片前先过闸门�
 ## 片子落地后（`skill_pack.py poll` 会打印这几条）
 
 1. **机检**：`python tools/motion_check.py <片> --action <起势结束>-<收势开始> --sheet <出片目录>/sheet_4fps.jpg`，看拼图判定，`python tools/qc.py record <出片目录> --check video.slowmo=pass|fail --by machine --evidence "…"`；规格要求一镜到底时同记 `video.onetake_cuts`。
-2. **多视角独立审稿**：`python tools/qc_review.py <出片目录> [--when 一镜到底]`——每个角色各一个审稿人看拼图判立场与眼神，导演判时间轴 / 人数 / 体型 / 起势收势，观众**不看规格**只看画面说出发生了什么，原版还原对照峰值图与原版截帧；视角轮流分给两个模型并行，任一视角不过即不过，结论自动写进 `qc.json`。
+2. **多视角独立审稿**：`python tools/qc_review.py <出片目录> [--when 一镜到底]`——每个角色各一个审稿人看拼图判立场与眼神，导演判时间轴 / 人数 / 体型 / 起势收势，观众**不看规格**只看画面说出发生了什么，原版还原对照峰值图与原版截帧；各视角用全新独立上下文，每项只用与主会话相同的运行时（Kimi 或 Codex），不轮流双审，任一视角不过即不过，结论自动写进 `qc.json`。
 3. **闸门**：`python tools/qc.py gate <出片目录> [--when 一镜到底]`。不过就改 prompt 重出，**每镜最多重出两次**（用户 2026-11-09），第二次重出仍不过就停，带审稿证据找用户（见出片「重试与搁置」）。
 4. 理由照写进 `review.md`（给人看）；`qc.json` 给闸门与统计读。
 

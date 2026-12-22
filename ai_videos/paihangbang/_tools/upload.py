@@ -1,18 +1,7 @@
-"""排行榜各期上传：YouTube 自动传成私享，抖音、TikTok 自动填表；公开与「发布」都由用户亲手点（follow-up 053 / 066）。
-
-    python ai_videos/paihangbang/_tools/upload.py status                 # 各期上传状态
-    python ai_videos/paihangbang/_tools/upload.py youtube ep12 [--dry-run] [--publish-at 2026-11-08T12:00:00Z]
-    python ai_videos/paihangbang/_tools/upload.py comments ep12          # 在 Studio 公开后：发 Comment 1，其余回复在它下面
-    python ai_videos/paihangbang/_tools/upload.py douyin ep12 [--cover 2] [--dry-run]
-    python ai_videos/paihangbang/_tools/upload.py tiktok ep12 [--dry-run] [--no-cover] [--rehearse]   # 英文版
-    python ai_videos/paihangbang/_tools/upload.py tiktok-all [--rehearse]   # 所有已收录、未发布的期逐期填，每期等你点 Post
-
-- 文件取 `release/<期>/`（先跑 release.py 收录），文案取各期 `publish.md`（英文）/ `publish.zh.md` 的「抖音 / 快手」节。
-- 合成内容声明按 publish.md 清单里「Altered or synthetic content … 选 Yes/No」，抖音 AI 声明按 publish.zh.md「AI 生成内容标识」。
-- 记录写 `episodes/<期>/uploads.json`（片子 sha256、video id、评论 id）。上传中途断掉的期标为「结果未知」，
-  不自动重传：先去 YouTube Studio 看有没有这条私享视频，确认没有再加 --retry-unknown。
-- TikTok 说明：publish.md 有「## TikTok」节就照用其代码块（末行 #话题 拆成话题）；没有就由 Description 首行 + 固定引导语 + 话题自动拼。
-- 首次使用：`python tools/youtube_upload.py auth`、`python tools/douyin_upload.py login`、`python tools/tiktok_upload.py login`。
+"""排行榜制作侧交付适配：成片、文案与 QC → 独立发布服务。
+python ai_videos/paihangbang/_tools/upload.py youtube ep12 --dry-run
+python ai_videos/paihangbang/_tools/upload.py youtube ep12
+默认只准备任务；加 --execute 执行已准备的私享上传/浏览器填表。
 """
 from __future__ import annotations
 
@@ -29,12 +18,10 @@ SERIES = Path(__file__).resolve().parents[1]
 REPO = SERIES.parents[1]
 EPS = SERIES / "episodes"
 RELEASE = SERIES / "release"
-RECORD = "uploads.json"
+RECORD = "uploads.json"  # 历史只读；新发布状态只在独立服务
 sys.path.insert(0, str(REPO))
 
-from tools.douyin_upload import DouyinJob  # noqa: E402
-from tools.tiktok_upload import TikTokJob  # noqa: E402
-from tools.youtube_upload import VideoJob  # noqa: E402
+from tools.publisher_client import PublisherClient
 
 CODE_BLOCK = re.compile(r"```[a-z]*\n(.*?)\n```", re.S)
 SYNTHETIC = re.compile(r"(?:选|勾选)\s*\**\s*(Yes|No)\b")
@@ -118,24 +105,23 @@ def synthetic_flag(md: str) -> bool:
     return answers == {"Yes"}
 
 
-def youtube_job(ep: Path, publish_at: str | None) -> VideoJob:
+def youtube_job(ep: Path, publish_at: str | None) -> dict:
     md = (ep / "publish.md").read_text(encoding="utf-8")
     secs = sections(md)
     numbered = {int(m.group(1)): v for k, v in secs.items() if (m := re.match(r"Comment (\d+)", k))}
     comments = [code_blocks(numbered[n])[0] for n in sorted(numbered)]
-    return VideoJob(
+    return dict(
         video=RELEASE / ep.name / f"{ep.name}_en.mp4",
         title=first_line(section(secs, "Title")),
         description=code_blocks(section(secs, "Description"))[0],
         tags=tags(section(secs, "Tags", optional=True)),
         synthetic=check_declaration(ep, synthetic_flag(md), "publish.md"),
         thumbnail=RELEASE / ep.name / "thumbnail_en.png",
-        publish_at=publish_at,
         comments=comments,
     )
 
 
-def douyin_job(ep: Path, cover: int) -> DouyinJob:
+def douyin_job(ep: Path, cover: int) -> dict:
     md = (ep / "publish.zh.md").read_text(encoding="utf-8")
     secs = sections(md)
     blocks = code_blocks(section(secs, "抖音"))
@@ -149,7 +135,7 @@ def douyin_job(ep: Path, cover: int) -> DouyinJob:
     if len(ai_lines) != 1 or not re.search(r"本片(含|无)", ai_lines[0]):
         raise SystemExit("publish.zh.md 的「AI 生成内容标识」一行缺失或写法不明")
     covers = RELEASE / ep.name / "covers_zh"
-    return DouyinJob(
+    return dict(
         video=RELEASE / ep.name / f"{ep.name}_zh.mp4",
         title=blocks[0].strip(),
         description="\n".join(lines).rstrip(),
@@ -172,7 +158,7 @@ def split_hashtags(text: str) -> tuple[str, list[str]]:
     return "\n".join(lines).rstrip(), tagz
 
 
-def tiktok_job(ep: Path, cover: bool) -> TikTokJob:
+def tiktok_job(ep: Path, cover: bool) -> dict:
     md = (ep / "publish.md").read_text(encoding="utf-8")
     secs = sections(md)
     own = section(secs, "TikTok", optional=True)
@@ -195,7 +181,7 @@ def tiktok_job(ep: Path, cover: bool) -> TikTokJob:
         hashtags = list(dict.fromkeys([t for t in topic if t][:TIKTOK_TOPIC_TAGS]
                                       + (["ranking"] if ranked else []) + TIKTOK_TAGS))
     thumb = RELEASE / ep.name / "thumbnail_en.png"
-    return TikTokJob(
+    return dict(
         video=RELEASE / ep.name / f"{ep.name}_en.mp4",
         caption=caption,
         hashtags=hashtags,
@@ -225,221 +211,53 @@ def tiktok_cover(ep: Path, thumb: Path) -> Path:
     return out
 
 
-def load(ep: Path) -> dict[str, Any]:
-    p = ep / RECORD
-    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
 
-
-def save(ep: Path, rec: dict[str, Any]) -> None:
-    (ep / RECORD).write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def show(job: VideoJob | DouyinJob | TikTokJob) -> None:
-    for k, v in vars(job).items():
-        if k == "comments":
-            v = [f"Comment {i}：{len(c)} 字符" for i, c in enumerate(v, 1)]
-        print(f"[{k}]\n{v}\n")
-
-
-def cmd_youtube(ep: Path, dry: bool, publish_at: str | None, retry_unknown: bool) -> None:
-    import tools.youtube_upload as yu
-    job = youtube_job(ep, publish_at)
-    problems = job.problems() + image_gate(ep)
-    if dry or problems:
-        show(job)
-        if problems:
-            raise SystemExit("不能上传：\n" + "\n".join(problems))
-        print("dry-run：校验通过，未上传")
-        return
-    rec = load(ep)
-    yt = rec.get("youtube", {})
-    if yt.get("state") == "uploaded":
-        raise SystemExit(f"已上传过：{yt['url']}；要换片请先在 Studio 删掉旧的，再删 {ep / RECORD} 里的 youtube 记录")
-    if yt.get("state") == "uploading" and not retry_unknown:
-        raise SystemExit(f"上次上传 {yt['started']} 中断，结果未知。先到 YouTube Studio 查有没有这条私享视频；"
-                         "确认没有再加 --retry-unknown")
-    digest = sha256(job.video)
-    rec["youtube"] = {"state": "uploading", "started": now(), "video": job.video.name, "sha256": digest,
-                      "title": job.title, "synthetic": job.synthetic, "publish_at": publish_at}
-    save(ep, rec)
-    print(f"上传 {job.video.name}（私享）…")
-    vid = yu.upload(job)
-    rec["youtube"].update(state="uploaded", video_id=vid, url=f"https://youtu.be/{vid}", uploaded=now(),
-                          studio=f"https://studio.youtube.com/video/{vid}/edit", comments=[])
-    save(ep, rec)
-    print(f"已上传：{rec['youtube']['url']}")
-    if job.thumbnail:
-        try:
-            yu.set_thumbnail(vid, job.thumbnail)
-            rec["youtube"]["thumbnail"] = job.thumbnail.name
-        except yu.HttpError as e:
-            rec["youtube"]["thumbnail"] = f"失败：{e.reason}"
-            print(f"  封面没传上（{e.reason}；频道未验证手机号时 YouTube 不许自定义封面），请在 Studio 手动传 {job.thumbnail}")
-        save(ep, rec)
-    print(f"下一步：在 Studio 检查后亲手公开 {rec['youtube']['studio']}；公开后运行 comments {ep.name.split('_')[0]}")
-
-
-def cmd_comments(ep: Path) -> None:
-    import tools.youtube_upload as yu
-    rec = load(ep)
-    yt = rec.get("youtube", {})
-    if yt.get("state") != "uploaded":
-        raise SystemExit("这一期还没上传到 YouTube")
-    state = yu.privacy(yt["video_id"])
-    if state not in ("public", "unlisted"):
-        raise SystemExit(f"视频现在是 {state}，先在 Studio 公开再发评论")
-    job = youtube_job(ep, None)
-    done: list[str] = yt.setdefault("comments", [])
-
-    def posted(_: str) -> None:
-        save(ep, rec)
-
-    yu.post_comments(yt["video_id"], job.comments, done, posted)
-    print(f"评论已发齐。请在 Studio 把 Comment 1 置顶：{yt['url']}")
-
-
-def cmd_douyin(ep: Path, dry: bool, cover: int, again: bool) -> None:
-    job = douyin_job(ep, cover)
-    problems = job.problems() + image_gate(ep)
-    if dry or problems:
-        show(job)
-        if problems:
-            raise SystemExit("不能填表：\n" + "\n".join(problems))
-        print("dry-run：校验通过，未打开浏览器")
-        return
-    rec = load(ep)
-    if rec.get("douyin", {}).get("state") == "published" and not again:
-        raise SystemExit("抖音已发布过这一期；确要再发加 --again")
-    print(f"作品描述（自动填写失败时手动粘贴）：\n{job.description}\n{' '.join('#' + t for t in job.topics)}\n")
-    from tools.douyin_upload import fill
-    rec["douyin"] = {"state": "filling", "started": now(), "video": job.video.name, "sha256": sha256(job.video),
-                     "title": job.title, "cover": cover, "ai_generated": job.ai_generated}
-    save(ep, rec)
-    published = fill(job)
-    rec["douyin"].update(state="published" if published else "filled", ended=now())
-    save(ep, rec)
-    print("已记为已发布" if published else "未检测到发布（若你其实发了，到作品管理页确认后可手动改 uploads.json）")
-
-
-TIKTOK_DONE = ("published",)   # 已发布的默认不再重复填
-
-
-def cmd_tiktok(ep: Path, dry: bool, cover: bool, again: bool, rehearse: bool = False) -> str:
-    """rehearse=True：演练，填完核对后关窗、不发布，只用来验证工具；记录写进 tiktok_rehearsals，不动 tiktok 状态。"""
-    job = tiktok_job(ep, cover)
-    problems = job.problems() + image_gate(ep)
-    if dry or problems:
-        show(job)
-        if problems:
-            raise SystemExit("不能填表：\n" + "\n".join(problems))
-        print("dry-run：校验通过，未打开浏览器")
-        return "dry-run"
-    rec = load(ep)
-    old = rec.get("tiktok", {})
-    if old.get("state") in TIKTOK_DONE and not again:
-        stale = "（但片子已变，旧的要先在 TikTok Studio 删掉）" if old.get("sha256") != sha256(job.video) else ""
-        raise SystemExit(f"TikTok 这一期已是「{old['state']}」{stale}；确要再填加 --again")
-    print(f"说明（自动填写失败时手动粘贴）：\n{job.caption}\n{' '.join('#' + t for t in job.hashtags)}\n")
-    from tools.tiktok_upload import fill
-    if rehearse:
-        state = fill(job, mode="rehearse")
-        rec = load(ep)
-        rec.setdefault("tiktok_rehearsals", []).append({"at": now(), "video": job.video.name, "sha256": sha256(job.video),
-                                                        "result": state})
-        save(ep, rec)
-        return state
-    if old:
-        rec.setdefault("tiktok_history", []).append(old)
-    rec["tiktok"] = {"state": "filling", "started": now(), "video": job.video.name, "sha256": sha256(job.video),
-                     "caption": job.caption, "hashtags": job.hashtags, "ai_generated": job.ai_generated,
-                     "cover": job.cover.name if job.cover else None}
-    save(ep, rec)
-    state = fill(job)
-    rec["tiktok"].update(state=state, ended=now())
-    save(ep, rec)
-    print({"published": "已记为已发布",
-           }.get(state, "未检测到发布（若你其实发了，到 TikTok Studio 作品页确认后可手动改 uploads.json）"))
-    return state
-
-
-def cmd_tiktok_all(rehearse: bool, cover: bool) -> None:
-    """把 release/ 里有英文成片、还没发布的期逐期填一遍（每期等你点 Post 或关窗再到下一期）；一期失败不影响下一期。"""
-    eps = [d for d in sorted(EPS.iterdir()) if (RELEASE / d.name / f"{d.name}_en.mp4").is_file()]
-    results: dict[str, str] = {}
-    for ep in eps:
-        print(f"\n===== {ep.name}")
-        try:
-            results[ep.name] = cmd_tiktok(ep, False, cover, False, rehearse)
-        except SystemExit as e:
-            results[ep.name] = f"跳过：{e}"
-            print(results[ep.name])
-        except Exception as e:  # noqa: BLE001  一期出错不拖累后面的期
-            results[ep.name] = f"出错：{type(e).__name__}: {str(e).splitlines()[0][:160]}"
-            print(results[ep.name])
-    print("\n===== 汇总")
-    for k, v in results.items():
-        print(f"{k:40} {v}")
-
-
-def cmd_status() -> None:
-    for ep in sorted(d for d in EPS.iterdir() if d.is_dir()):
-        if not (ep / "publish.md").is_file():
-            continue
-        rec = load(ep)
-        yt, dy, tt = rec.get("youtube", {}), rec.get("douyin", {}), rec.get("tiktok", {})
-        cur = RELEASE / ep.name / f"{ep.name}_en.mp4"
-        stale = " ⚠片子已变" if yt.get("sha256") and cur.is_file() and sha256(cur) != yt["sha256"] else ""
-        yts = f"{yt.get('state', '—')} {yt.get('url', '')}{stale}".strip()
-        print(f"{ep.name:40} YouTube: {yts:45} 抖音: {dy.get('state', '—'):10} TikTok: {tt.get('state', '—')}")
-
+def prepare(ep: Path, platform: str, dry: bool, cover: int, no_cover: bool, rehearse: bool, execute: bool) -> dict:
+    problems = image_gate(ep)
+    if problems:
+        raise SystemExit("不能交付：" + "；".join(problems))
+    job = youtube_job(ep, None) if platform == 'youtube' else (douyin_job(ep, cover) if platform == 'douyin' else tiktok_job(ep, not no_cover))
+    roles = ('video', 'thumbnail', 'cover', 'cover_vertical', 'cover_horizontal')
+    paths = {k: v for k, v in job.items() if k in roles and v is not None}
+    for path in paths.values():
+        if not path.is_file():
+            raise SystemExit(f'交付文件不存在：{path}')
+    metadata = {k: v for k, v in job.items() if k not in roles}
+    if 'ai_generated' in metadata:
+        metadata['synthetic'] = metadata.pop('ai_generated')
+    if dry:
+        print(json.dumps({'platform': platform, 'assets': {k: str(v) for k,v in paths.items()}, 'metadata': metadata}, ensure_ascii=False, indent=2))
+        return {}
+    client = PublisherClient()
+    assets = {k: client.asset(v) for k,v in paths.items()}
+    manifest = {'schema_version': 1, 'source_id': 'paihangbang/' + ep.name, 'platform': platform,
+        'assets': {k: v['asset_id'] for k,v in assets.items()}, 'metadata': metadata,
+        'quality': {'approved': True, 'evidence': '排行榜 tile_gate 当前通过；AI 声明与成片选用资产核对通过',
+                    'video_sha256': assets['video']['sha256']}, 'mode': 'rehearse' if rehearse else 'wait'}
+    task = client.request('POST', 'releases', manifest)
+    if execute:
+        task = client.request('POST', 'tasks/' + task['id'] + '/execute')
+    print(json.dumps(task, ensure_ascii=False, indent=2))
+    return task
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("status")
-    y = sub.add_parser("youtube")
-    y.add_argument("ep")
-    y.add_argument("--dry-run", action="store_true")
-    y.add_argument("--publish-at", help="RFC 3339 UTC，如 2026-11-08T12:00:00Z；到点自动公开")
-    y.add_argument("--retry-unknown", action="store_true")
-    c = sub.add_parser("comments")
-    c.add_argument("ep")
-    d = sub.add_parser("douyin")
-    d.add_argument("ep")
-    d.add_argument("--dry-run", action="store_true")
-    d.add_argument("--cover", type=int, choices=(1, 2, 3), default=1, help="封面款式：1 冠军大图 2 柱状对比 3 悬念大字")
-    d.add_argument("--again", action="store_true")
-    t = sub.add_parser("tiktok")
-    t.add_argument("ep")
-    t.add_argument("--dry-run", action="store_true")
-    t.add_argument("--no-cover", action="store_true", help="不传自定义封面（用 TikTok 默认帧）")
-    t.add_argument("--again", action="store_true")
-    t.add_argument("--rehearse", action="store_true", help="演练：填完核对后关窗，不发布")
-    ta = sub.add_parser("tiktok-all", help="release/ 里所有未发布的英文成片逐期填，每期等你点 Post")
-    ta.add_argument("--no-cover", action="store_true")
-    ta.add_argument("--rehearse", action="store_true", help="演练：每期填完核对后关窗，不发布")
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('platform', choices=['youtube', 'douyin', 'tiktok', 'status'])
+    ap.add_argument('ep', nargs='?')
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--execute', action='store_true')
+    ap.add_argument('--cover', type=int, choices=[1,2,3], default=1)
+    ap.add_argument('--no-cover', action='store_true')
+    ap.add_argument('--rehearse', action='store_true')
     a = ap.parse_args()
-    if a.cmd == "status":
-        cmd_status()
-    elif a.cmd == "youtube":
-        cmd_youtube(episode(a.ep), a.dry_run, a.publish_at, a.retry_unknown)
-    elif a.cmd == "comments":
-        cmd_comments(episode(a.ep))
-    elif a.cmd == "tiktok":
-        cmd_tiktok(episode(a.ep), a.dry_run, not a.no_cover, a.again, a.rehearse)
-    elif a.cmd == "tiktok-all":
-        cmd_tiktok_all(a.rehearse, not a.no_cover)
+    if a.platform == 'status':
+        print(json.dumps(PublisherClient().request('GET', 'tasks'), ensure_ascii=False, indent=2))
+    elif not a.ep:
+        ap.error('需要期名')
     else:
-        cmd_douyin(episode(a.ep), a.dry_run, a.cover, a.again)
+        prepare(episode(a.ep), a.platform, a.dry_run, a.cover, a.no_cover, a.rehearse, a.execute)
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

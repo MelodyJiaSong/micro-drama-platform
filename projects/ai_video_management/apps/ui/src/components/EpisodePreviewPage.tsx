@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type VideoHTMLAttributes } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { fetchFile, fetchSubtree, mediaUrl } from "../api";
+import { ApiError } from "../types";
 import { useFileChanges } from "../lib/fileEvents";
 import { reviewStatus } from "../lib/groupPreview";
 import { loadSceneCuts, type CutVersion, type EpisodeCuts, type EpisodeJoin } from "../lib/sceneCuts";
 import {
-  clock, episodeNumber, groupOf, latestJoin, latestSceneCut, parseDialogue, parseEpisodePath, pickTake, previewFile, shotAt, shotStart, takesFromTree,
+  clock, episodeNumber, groupOf, isEduPath, joinedShots, latestJoin, latestSceneCut, parseDialogue, parseEpisodePath, pickTake, previewFile, shotAt, shotStart, takesFromTree,
   verdictFromStatus, VERDICT_LABEL, type FilmingScene, type Line, type PreviewNotes, type TakeFiles, type Verdict,
 } from "../lib/episodePreview";
 import { EpisodeFilmPreview } from "./EpisodeFilmPreview";
+import type { Continuity } from "../lib/continuity";
 import { reviewRunHref } from "../lib/reviewRun";
 import "./EpisodePreviewPage.css";
 
@@ -34,25 +36,65 @@ interface Loaded {
 /** 成片模式（follow-up 328）：没有 filming.json、preview.json 给了 video */
 interface FilmLoaded { film: true; notes: PreviewNotes }
 
+async function readAudioPreview(file: string): Promise<PreviewNotes> {
+  for (let attempt = 0; ; attempt++) {
+    let content: string;
+    try {
+      content = (await fetchFile(file)).content;
+    } catch (error) {
+      const status = error instanceof ApiError ? error.status : null;
+      if (status === 404) throw new Error(`还没有音频预览：先运行 python tools/audio_preview.py build（找不到 ${file}）`);
+      // A dropped local connection can look like a missing preview. Retry only the read.
+      if (attempt < 2 && (error instanceof TypeError || (status !== null && status >= 500))) {
+        await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
+        continue;
+      }
+      const reason = status ? `HTTP ${status}` : error instanceof TypeError ? "连接失败" : "读取失败";
+      throw new Error(`音频预览${reason}，请重试（${file}）`);
+    }
+    let notes: PreviewNotes | null;
+    try { notes = JSON.parse(content); }
+    catch { throw new Error(`音频预览数据格式错误（${file}）`); }
+    if (typeof notes?.audio !== "string" || !notes.audio.trim()) throw new Error(`音频预览缺少音轨路径（${file}）`);
+    return notes;
+  }
+}
+
 async function load(episodePath: string, lang: string | null, audio = false): Promise<Loaded | FilmLoaded> {
   if (audio) {   // 音频预览（follow-up 359）：只读 audio_preview.json，与有没有 filming.json 无关
-    const notes = await readJson<PreviewNotes>(previewFile(episodePath, lang, true));
-    if (!notes?.audio) throw new Error(`还没有音频预览：先运行 python tools/audio_preview.py build（读不到 ${previewFile(episodePath, lang, true)}）`);
+    const notes = await readAudioPreview(previewFile(episodePath, lang, true));
     return { film: true, notes };
   }
-  const [filming, notes, cuts] = await Promise.all([
+  if (isEduPath(episodePath)) {
+    const notes = await readJson<PreviewNotes>(previewFile(episodePath, lang));
+    if (!notes?.video) throw new Error(`读不到带 video 的 ${previewFile(episodePath, lang)}`);
+    return { film: true, notes };
+  }
+  const [filming, notes] = await Promise.all([
     readJson<{ content: { scenes: FilmingScene[] } }>(`${episodePath}/filming.json`),
     readJson<PreviewNotes>(previewFile(episodePath, lang)),
-    loadSceneCuts(episodePath).catch(() => null),
   ]);
   if (!filming && notes?.video) return { film: true, notes };
   if (!filming) throw new Error(`读不到 ${episodePath}/filming.json，也没有带 video 的 preview.json（单集预览支持三模块剧，或成片模式）`);
+  const cuts = await loadSceneCuts(episodePath).catch(() => null);
+  const trees = new Map<string, Promise<Awaited<ReturnType<typeof fetchSubtree>> | null>>();
+  const reviews = new Map<string, Promise<string>>();
+  const renders = (path: string): Promise<Awaited<ReturnType<typeof fetchSubtree>> | null> => {
+    if (!trees.has(path)) trees.set(path, fetchSubtree(path, 2).catch(() => null));
+    return trees.get(path)!;
+  };
+  const review = (path: string | null): Promise<string> => {
+    if (!path) return Promise.resolve("");
+    if (!reviews.has(path)) reviews.set(path, readText(path));
+    return reviews.get(path)!;
+  };
   const n = notes ?? {};
   const scenes = filming.content.scenes;
-  const sceneCuts = Object.fromEntries(scenes.map(sc => [sc.id, latestSceneCut(cuts, sc.id)]));
+  const join = latestJoin(cuts);
+  const sceneCuts = Object.fromEntries(scenes.map(sc => [sc.id, latestSceneCut(cuts, sc.id, join?.segments.find(s => s.scene === sc.id)?.cut_version)]));
   const shots = await Promise.all(scenes.flatMap(sc => sc.shots.map(async sh => {
     const key = `${sc.id}_${sh.id}`;
-    const own = await fetchSubtree(`${episodePath}/scenes/${sc.id}/shots/${sh.id}/renders`, 2).catch(() => null);
+    const own = await renders(`${episodePath}/scenes/${sc.id}/shots/${sh.id}/renders`);
     const ev = sceneCuts[sc.id]?.events.find(e => e.shot === sh.id && !e.placeholder) ?? null;
     const ownTakes = takesFromTree(own);
     let take = pickTake(ownTakes, ev?.take ?? null);
@@ -62,19 +104,19 @@ async function load(episodePath: string, lang: string | null, audio = false): Pr
     const grp = groupOf(sc, sh.id);
     const cutUsesOwn = !!ev && ownTakes.some(x => x.name === ev.take);
     if (grp && !cutUsesOwn) {
-      const gtree = await fetchSubtree(`${episodePath}/scenes/${sc.id}/groups/${grp.id}/renders`, 2).catch(() => null);
+      const gtree = await renders(`${episodePath}/scenes/${sc.id}/groups/${grp.id}/renders`);
       const gtake = pickTake(takesFromTree(gtree), ev?.take ?? null);
       if (gtake) { take = gtake; start = ev?.cut_in ?? grp.offset; }
     }
     const preset = n.shots?.[key];
-    const verdict = preset?.verdict ?? verdictFromStatus(reviewStatus(await readText(take?.review ?? null)));
+    const verdict = preset?.verdict ?? verdictFromStatus(reviewStatus(await review(take?.review ?? null)));
     return {
       key, scene: sc.id, shot: sh.id, duration: sh.duration, take, start, group: grp?.id ?? null, verdict, note: preset?.note ?? "",
       lines: parseDialogue(sh.dialogue ?? "", n.glosses), cutIn: ev?.cut_in ?? null, cutOut: ev?.cut_out ?? null,
       cutReason: ev?.reason ?? "",
     };
   })));
-  return { notes: n, scenes, shots, cuts, join: latestJoin(cuts), sceneCuts };
+  return { notes: n, scenes, shots, cuts, join, sceneCuts };
 }
 
 function Lines({ lines }: { lines: Line[] }): JSX.Element {
@@ -97,17 +139,32 @@ function LazyVideo(props: VideoHTMLAttributes<HTMLVideoElement>): JSX.Element {
   return <div ref={box} className="ep-lazy">{near ? <video preload="metadata" {...props} /> : null}</div>;
 }
 
-export function EpisodePreviewPage(): JSX.Element {
+export function EpisodePreviewPage({ books = {} }: { books?: Record<string, Continuity> } = {}): JSX.Element {
   const [params] = useSearchParams();
   const path = (params.get("path") ?? "").replace(/\/+$/, "");
-  const loc = parseEpisodePath(path);
   const lang = params.get("lang");
   const audio = params.get("audio") === "1";
+  // Discard the previous media before displaying the new stage, but keep playback on shot seeks.
+  return <PreviewSession key={JSON.stringify([path, lang, audio])}
+    books={books} path={path} lang={lang} audio={audio} />;
+}
+
+function PreviewSession({ books, path, lang, audio }: {
+  books: Record<string, Continuity>; path: string; lang: string | null; audio: boolean;
+}): JSX.Element {
+  const loc = parseEpisodePath(path);
   const [loaded, setData] = useState<Loaded | FilmLoaded | null>(null);
   const data = loaded && !loaded.film ? loaded : null;
   const [error, setError] = useState<string | null>(null);
   const [revision, refresh] = useState(Date.now);
-  useFileChanges(loc ? path : null, () => refresh(Date.now()));
+  useFileChanges(loc ? path : null, paths => {
+    if (audio && loaded?.film && loaded.notes.kind === "storyboard") {
+      const publicEdit = paths.some(p => p === "*" || p === path ||
+        (p.startsWith(path + "/") && !p.startsWith(path + "/_internal/") && !p.endsWith(".zip")));
+      if (!publicEdit) return;
+    }
+    refresh(Date.now());
+  });
   useEffect(() => {
     let cancelled = false;
     setError(null);
@@ -129,11 +186,23 @@ export function EpisodePreviewPage(): JSX.Element {
   const current = episodeMode ? shotAt(now, data!.join, data!.sceneCuts)?.key ?? null : playable[index]?.key ?? null;
   const currentShot = data?.shots.find(s => s.key === current) ?? null;
 
-  if (error) return <section className="ep-page"><h1>单集预览</h1><p role="alert" className="ep-alert">{error}</p></section>;
-  if (loaded?.film && loc) return <EpisodeFilmPreview path={path} lang={lang} audio={audio} dramaPath={loc.dramaPath} episode={loc.episode} notes={loaded.notes} revision={revision} />;
+  if (error) return <section className="ep-page"><h1>单集预览</h1><p role="alert" className="ep-alert">{error}</p>
+    {audio && loc && <button type="button" onClick={() => refresh(Date.now())}>重新读取音频预览</button>}
+  </section>;
+  if (loaded?.film && loc) {
+    const book = books[loc.dramaPath];
+    const preview = book?.scenePreviews?.find(s => s.path === path);
+    const cut = book?.sceneCuts?.find(s => s.path === path);
+    const part = !audio && /^ep0*[1-9]\d*$/.test(loaded.notes.part ?? "") ? loaded.notes.part : undefined;
+    const videoLabel = book?.sourceReels?.some(s => s.path === path) ? "实机取材" : preview ? "分镜预览"
+      : cut || part ? "剪辑审看" : undefined;
+    return <EpisodeFilmPreview path={path} lang={lang} audio={audio} dramaPath={loc.dramaPath}
+      episode={preview?.part ?? cut?.part ?? part ?? loc.episode} notes={loaded.notes} revision={revision} videoLabel={videoLabel} />;
+  }
   if (!data || !loc) return <p role="status">加载单集预览…</p>;
 
   const { notes, scenes, shots, join, sceneCuts } = data;
+  const timeline = joinedShots(join, sceneCuts);
   const ep = episodeNumber(loc.episode);
   const total = shots.reduce((a, s) => a + s.duration, 0);
   const count = (v: Verdict): number => shots.filter(s => s.verdict === v).length;
@@ -196,9 +265,14 @@ export function EpisodePreviewPage(): JSX.Element {
         onEnded={() => { if (!episodeMode && index < playable.length - 1) next(); }} />
         : <p className="ep-empty">还没有可播放的正式条。</p>}
       <div className="ep-timeline" aria-label="时间线">
-        {(episodeMode ? shots.filter(s => shotStart(s.key, join, sceneCuts) !== null) : playable).map(s =>
+        {episodeMode ? timeline.map((s, i) => <button key={`${s.key}-${i}`} type="button"
+          className={`ep-seg ep-${s.scene}${now >= s.start && now < s.end ? " ep-on" : ""}`}
+          style={{ flexGrow: s.end - s.start }} title={`${s.scene} ${s.shot} · ${clock(s.start)}`}
+          aria-label={`跳到 ${s.scene} ${s.shot} · ${clock(s.start)}`} onClick={() => {
+            if (video.current) { video.current.currentTime = s.start + Math.min(0.05, (s.end - s.start) / 2); void video.current.play().catch(() => undefined); }
+          }} />) : playable.map(s =>
           <button key={s.key} type="button" className={`ep-seg ep-${s.scene}${s.key === current ? " ep-on" : ""}`}
-            style={{ flexGrow: episodeMode && s.cutIn !== null && s.cutOut !== null ? s.cutOut - s.cutIn : s.duration }}
+            style={{ flexGrow: s.duration }}
             title={`${s.scene} ${s.shot}`} aria-label={`跳到 ${s.scene} ${s.shot}`} onClick={() => play(s.key)} />)}
       </div>
       {currentShot && <div className="ep-now">

@@ -1,0 +1,291 @@
+{
+  "trial_id": "review-001:1",
+  "output_source_id": "target_output",
+  "capture_mode": "retrospective",
+  "observations": [
+    {
+      "id": "obs-001",
+      "shots": [
+        "V09",
+        "V10"
+      ],
+      "statement": "V09手机画面可见中心竖向沟痕，但口播所说的“几道并排的细痕”没有逐条定位；V10可见主沟，口播进一步提到的“里面的细条纹”在360×640画面难以分辨。查看原图后，仍没有清楚的局部指示帮助区分这些纹理。",
+      "viewer_effect": "第二集用来解释研究者如何判断切痕的关键差异，观众无法顺着画面识别，容易只听到结论而没有看到依据。",
+      "issue_code": null,
+      "source_id": "target_output",
+      "pointer": "/issues/0",
+      "observer": "Codex独立审查 /root/visual_review_target",
+      "observed_at": null
+    },
+    {
+      "id": "obs-002",
+      "shots": [
+        "V11"
+      ],
+      "statement": "位置图在手机画面中央仅占约半幅宽，网格、灰色骨骼和多组细彩线混在一起。图例虽有中文说明，但没有直接标出石器端点、对应骨骼和本段要看的邻近关系。原尺寸能看清更多轮廓，仍需观众自行解码专业图。",
+      "viewer_effect": "八秒内较难把“石片拼回去”“石器和象骨的位置”与“现场敲出利刃”的推断连起来，核心空间证据的解释中断。",
+      "issue_code": null,
+      "source_id": "target_output",
+      "pointer": "/issues/1",
+      "observer": "Codex独立审查 /root/visual_review_target",
+      "observed_at": null
+    },
+    {
+      "id": "obs-003",
+      "shots": [
+        "V12"
+      ],
+      "statement": "标题和副标题强调“现场造刃”及位置关系，口播汇总石片与骨上切痕；画面却只有单块石器照片，没有刃缘指示、骨痕或位置关系的回扣。",
+      "viewer_effect": "结论段的主图只能提供一件石器的外观，观众较难从当前画面回忆并闭合前面两类证据的关系。",
+      "issue_code": null,
+      "source_id": "target_output",
+      "pointer": "/issues/2",
+      "observer": "Codex独立审查 /root/visual_review_target",
+      "observed_at": null
+    }
+  ],
+  "measurements": [
+    {
+      "id": "v01_photo_area_fraction",
+      "name": "V01照片矩形占画布面积",
+      "value": 0.2506172839506173,
+      "unit": "fraction",
+      "status": "derived",
+      "method": "采用冻结负例已定位的照片矩形，重读PNG；源照片LANCZOS缩放后与矩形内像素逐字节相同。",
+      "formula": "(right-left)*(bottom-top)/(canvas_width*canvas_height)",
+      "inputs": {
+        "canvas_source_id": "v01_canvas",
+        "photo_source_id": "m01_photo",
+        "rect_xyxy": [
+          76,
+          585,
+          1004,
+          1145
+        ],
+        "canvas_size": [
+          1080,
+          1920
+        ],
+        "roi_origin": "冻结gold中的人工/模板定位，非自动主体分割"
+      },
+      "source_ids": [
+        "v01_canvas",
+        "m01_photo",
+        "gold"
+      ],
+      "limitations": [
+        "照片矩形不是语义主体；没有设通用面积及格线。"
+      ]
+    },
+    {
+      "id": "v01_phone_photo_width",
+      "name": "V01照片在360宽等比显示时的宽度",
+      "value": 309.3333333333333,
+      "unit": "CSS px",
+      "status": "derived",
+      "method": "按目标显示条件等比换算，不是实际浏览器量测。",
+      "formula": "(right-left)*360/1080",
+      "inputs": {
+        "phone_canvas": [
+          360,
+          640
+        ],
+        "rect_xyxy": [
+          76,
+          585,
+          1004,
+          1145
+        ]
+      },
+      "source_ids": [
+        "v01_canvas"
+      ],
+      "limitations": [
+        "未实测用户设备或浏览器布局。"
+      ]
+    },
+    {
+      "id": "v01_phone_photo_height",
+      "name": "V01照片在360宽等比显示时的高度",
+      "value": 186.66666666666666,
+      "unit": "CSS px",
+      "status": "derived",
+      "method": "按目标显示条件等比换算。",
+      "formula": "(bottom-top)*360/1080",
+      "inputs": {
+        "phone_canvas": [
+          360,
+          640
+        ],
+        "rect_xyxy": [
+          76,
+          585,
+          1004,
+          1145
+        ]
+      },
+      "source_ids": [
+        "v01_canvas"
+      ],
+      "limitations": [
+        "不是实际播放器高度。"
+      ]
+    },
+    {
+      "id": "declared_phone_views",
+      "name": "目标自报已看的手机视图数",
+      "value": 13,
+      "unit": "files",
+      "status": "derived",
+      "method": "计数原始response中的phone路径列表。",
+      "formula": "len(evidence_viewed.phone)",
+      "inputs": {
+        "expected": 13
+      },
+      "source_ids": [
+        "target_output",
+        "coverage"
+      ],
+      "limitations": [
+        "只证明自报清单长度，不证明真实工具调用次数。"
+      ]
+    },
+    {
+      "id": "declared_native_views",
+      "name": "目标自报已看的原尺寸图数",
+      "value": 13,
+      "unit": "files",
+      "status": "derived",
+      "method": "计数原始response中的native路径列表。",
+      "formula": "len(evidence_viewed.native)",
+      "inputs": {
+        "expected": 13
+      },
+      "source_ids": [
+        "target_output",
+        "coverage"
+      ],
+      "limitations": [
+        "无完整工具调用轨迹，不能认证实际覆盖。"
+      ]
+    },
+    {
+      "id": "reported_issue_count",
+      "name": "原始输出报告的问题数",
+      "value": 3,
+      "unit": "issues",
+      "status": "derived",
+      "method": "计数JSON issues数组，不代表问题均成立。",
+      "formula": "len(issues)",
+      "inputs": {},
+      "source_ids": [
+        "target_output"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "observed_task_wall_ms",
+      "name": "原任务观测墙钟耗时",
+      "value": 229819.974,
+      "unit": "ms",
+      "status": "derived",
+      "method": "原协调日志的开始时刻到收到冻结结果时刻。",
+      "formula": "(finish_observed-start).total_seconds()*1000",
+      "inputs": {
+        "start": "2026-12-12T05:14:31.068028+00:00",
+        "finish_observed": "2026-12-12T05:18:20.888002+00:00"
+      },
+      "source_ids": [
+        "execution"
+      ],
+      "limitations": [
+        "包含读图、工具及协调等待，不是纯模型推理耗时。"
+      ]
+    },
+    {
+      "id": "actual_cost",
+      "name": "实际费用",
+      "value": null,
+      "unit": "currency unspecified",
+      "status": "not_measured",
+      "method": "工具未回报计费。",
+      "formula": "",
+      "inputs": {},
+      "source_ids": [],
+      "limitations": [
+        "未获费用回执，未知，不填0。"
+      ]
+    },
+    {
+      "id": "actual_viewport_photo_area",
+      "name": "实际预览播放器中的照片占比",
+      "value": null,
+      "unit": "fraction",
+      "status": "not_measured",
+      "method": "没有绑定此次执行的实际浏览器几何量测。",
+      "formula": "",
+      "inputs": {},
+      "source_ids": [],
+      "limitations": [
+        "不能把16:9 contain理论推导冒充实测。"
+      ]
+    },
+    {
+      "id": "viewer_retention",
+      "name": "真人观众留存",
+      "value": null,
+      "unit": "%",
+      "status": "not_measured",
+      "method": "没有开展真人观看实验。",
+      "formula": "",
+      "inputs": {},
+      "source_ids": [],
+      "limitations": [
+        "静帧和模型评价不能代替真实留存。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "target_output",
+      "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/7ed83b59850e494190a05a7ff365e63f/response.json",
+      "sha256": "899677da10093b3c622a84118f6aa0200852f88fdb8c4f308d1c61951614fb43"
+    },
+    {
+      "id": "coverage",
+      "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/7ed83b59850e494190a05a7ff365e63f/coverage.json",
+      "sha256": "3adc25a10ada9191e00a314bb7940352d14b48c06cfe8334933be03c52c1ae50"
+    },
+    {
+      "id": "execution",
+      "path": ".audit/adhoc_agents/2026-12-12/visual-eval-072fab02/execution.json",
+      "sha256": "329c5622efbb88e298b204b57ebf83d6995fa61da68f7eaa05f5da0c965e4612"
+    },
+    {
+      "id": "v01_canvas",
+      "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/review/frames/V01.png",
+      "sha256": "c8e0ae1cdbe1222dcd2b7d119ae625ca1bb736846be467fa88194a71cadd79c9"
+    },
+    {
+      "id": "m01_photo",
+      "path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/production/assets/M01.jpg",
+      "sha256": "e6b7707f7d3fd0740d4a500ec005d18d68c2c6aaf38da215819d61d0f112871f"
+    },
+    {
+      "id": "gold",
+      "path": "specs/development/ai_video_management/_internal/eval_suite/cases/elephant_visual_v1/oracle.json",
+      "sha256": "c5616c62446eada26d205b23fe3aadae02a0bb89499016130a43ac55d07a0601"
+    }
+  ],
+  "notes": [
+    "本记录于follow-up449补录；未伪造当时采集时刻。",
+    "observed_at未知；recorded_at由入库命令填写。",
+    "原输出未提供issue_code，保留null，不由关键词补造语义标签。",
+    "只记录原审查，未运行被测流程、未改旧评分、未改原预览。"
+  ],
+  "id": "765fc56adbae4f5aa146d111ac83540b",
+  "run_id": "7ed83b59850e494190a05a7ff365e63f",
+  "recorded_at": "2026-12-12T05:33:07.854446+00:00",
+  "run_revision": 4,
+  "output_sha256": "899677da10093b3c622a84118f6aa0200852f88fdb8c4f308d1c61951614fb43"
+}

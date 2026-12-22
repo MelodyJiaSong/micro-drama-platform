@@ -1,10 +1,10 @@
 {
- "note": "台词审（口播＋屏幕文字）。tools/edu_review.py new / check / issues 读这里；改标准只改这里。口播与屏幕文字标准不同，中英各自由本语言母语审稿人审。所有新审查每项使用一位 Kimi 独立审稿人：models 只留 a 位，a 位评分即最终分，不对比、不裁决；旧双审记录仍可读取。口播审稿逐句写「跟朋友会怎么说」再对比；程序口语黑名单先标可疑句；开场、串场、章节过渡、片尾与章节标题有一点怪就算必改，各轮不放宽。",
+ "note": "台词审（口播＋屏幕文字）。tools/edu_review.py new / check / issues 读这里；改标准只改这里。口播与屏幕文字标准不同，中英各自由本语言母语审稿人审。多人物对白另外必走character-sim逐角色说出口审查，不能以本表复述覆盖代替；口播改写不受原句长限制（follow-up066）。所有新审查每项使用一位与主会话同运行时的独立审稿人（Kimi 会话用 Kimi、Codex 会话用 Codex）：models 只留 a 位，a 位评分即最终分，不对比、不裁决；旧双审记录仍可读取。口播审稿逐句写「跟朋友会怎么说」再对比；程序口语黑名单先标可疑句；开场、串场、章节过渡、片尾与章节标题有一点怪就算必改，各轮不放宽。",
  "version": 3,
  "max_rounds": 3,
  "models": {
-  "a": "kimi",
-  "judge": "kimi"
+  "a": "auto",
+  "judge": "auto"
  },
  "scoring": [
   "0：没查或查不了（写 `原因：`）",
@@ -54,7 +54,7 @@
     [
      "V6",
      "改写",
-     "每句「有点怪 / 很怪」都给出可以直接替换、不更长的中文改写；列出最别扭的 5 句并排序"
+     "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
     ]
    ],
    "examples": [
@@ -100,7 +100,7 @@
     [
      "V6",
      "Rewrites",
-     "For every 'a bit off' / 'clearly off' line, a drop-in rewrite no longer than the original; rank the 5 most awkward lines"
+     "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
     ]
    ],
    "examples": [

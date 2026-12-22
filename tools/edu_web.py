@@ -141,6 +141,8 @@ def proj_dir(topic: ev.Topic, sid: str) -> Path:
 
 
 def cmd_render(topic: ev.Topic, sids: list[str]) -> None:
+    from tools.production_checklist import ProductionChecklist
+    ProductionChecklist().gate(topic.dir)
     tl = json.loads(topic.timeline_path.read_text(encoding="utf-8"))
     web = topic.dir / "scenes" / "web"
     sids = sids or [s for s, seg in tl["segments"].items() if "card" not in seg and (web / f"{s}.html").exists()]

@@ -1,0 +1,318 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-11-21T13:16:16",
+ "state": "进行中",
+ "models": {
+  "a": "kimi"
+ },
+ "author": "kimi",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 28,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "failed",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {},
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:16:37",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• 最低分：V1、V3 均 1 分。最严重：l20 指代不清且信息过密；l11 嵌套罗列、一遍难懂；l02 开场重复且有念稿感。  \n  报告：`reports/voice_zh__a.md`。  \n  tick 实际失败：“审查材料已经变化”，**未能打勾，任务未完成**。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v9_r1\\\\voice_zh_20261121-131637-216493\", \"resume_id\": \"\", \"error\": \"kimi 未完成本人 tick；不由协调者补勾\"}",
+       "replied_at": "2026-11-21T13:22:13"
+      }
+     ],
+     "note": "kimi 未完成本人 tick；不由协调者补勾",
+     "failed_at": "2026-11-21T13:22:13"
+    }
+   }
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 28,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "Most lines are speakable, but l20 is clearly off as a legal briefing rather than one person explaining; l12, l27, l35, and l41 are a bit off because of noun-heavy or crowded phrasing."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "The cold open l01–l07 develops a contrast rather than reading an agenda; l15, l24, l39, and l46 connect the sections, and all five silent chapter titles sound natural."
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l20 packs court consent, official immunity, ICC limits, and a jurisdiction caveat into one 18.1-second turn; l27's “them” can momentarily point to “numbers” rather than cuts."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l02 can lose both “top” and “as a group” without losing meaning, but the rest has little filler and l46 usefully calls back to l04."
+      },
+      "V5": {
+       "score": 1,
+       "evidence": "l20 lasts 18.1 seconds and contains three sentences with several legal qualifications, breaking the one-breath requirement; l35 and l41 also have conspicuous list-like rhythms."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every line marked off has a drop-in rewrite below; the five most awkward lines are ranked l20, l27, l41, l12, then l35."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:16:37",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我先读取指定审查任务书，确认材料范围、评分标准和本人报告路径。\n\n• 任务范围和评分规则已确认。接下来只读取指定的 `voice_en.md`，按句号逐句复述并独立评分。\n\n• 逐句听感复核已完成：主要问题集中在 l20 的信息过载与长句，另有四处轻微书面化或句法拥挤。现在写入本人报告，随后执行指定的本人 tick。\n\n• 最低分：V1/V3/V5（1 分）。最严重三项：① l20 法律信息过载且长达 18.1 秒，必改；② l27 措辞生硬、指代不清；③ l41 嵌套信息过多。  \n  报告：`reports/voice_en__a.md`  \n  Tick：已成功打勾，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v9_r1\\\\voice_en_20261121-131637-217999\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:20:23"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-11-21T13:20:13",
+     "report_sha": "3715dd01f131ed234bc03f256ee19a8dd4cefe100000ddf0f18e2e44fe8fc7d9",
+     "rows": 6
+    }
+   }
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 0,
+       "evidence": "l01–l48 各口播对应屏均标「（无截图）」，且未列屏幕文字；无法逐屏核对是否只列纲要及四项硬上限。仅五张章节卡可读，不能据此推断其余屏幕通过。"
+      },
+      "P2": {
+       "score": 0,
+       "evidence": "除章节卡外没有屏幕原文，无法对照口播检查逐字重复、新说法及术语一致性；口播本身不能代替屏幕文字证据。"
+      },
+      "P3": {
+       "score": 0,
+       "evidence": "截图目录为空，c_c1–c_c5 的截图字段也是空字符串；无法检查标题、要点、注释的层级，以及编号、目录项与章节名的前后一致性。"
+      },
+      "P4": {
+       "score": 0,
+       "evidence": "五张章节卡「两桌别串台」「这份宣言说了什么」「是不是外交秀」「竞争也要护栏」「接下来盯什么」读起来自然，但没有其余屏幕原文和排版画面，无法完成整项中文措辞与排版审查。"
+      },
+      "P5": {
+       "score": 0,
+       "evidence": "材料虽列口播时长，却没有对应屏幕文字和截图，无法按约 6 字/秒并兼顾字幕、图表的条件判断观众是否看得完。"
+      },
+      "P6": {
+       "score": 0,
+       "evidence": "可读的五个章节标题均未发现超限或不顺，无需改写；其余屏幕因原文缺失，无法逐处给出可直接替换的本语言文字。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:20:23",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，严格按其限定材料与评分规则独立审查。\n\n• 材料中仅有五张章节卡文字，其余各屏均标注“无截图”，截图目录也为空；我会按“查不了记 0 分”的规则处理，不凭口播推断通过。\n\n• P1–P6 均为 0 分：逐屏文字缺失、截图目录为空、无法验证阅读时长，故不能判定通过。五个章节标题自然简练，建议保留。\n\n  报告：`reviews/final_v9_r1/reports/screen_zh__a.md`\n\n  Tick：已打勾，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"screen_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v9_r1\\\\screen_zh_20261121-132023-081467\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:21:24"
+      }
+     ],
+     "by": "kimi/screen_zh__a",
+     "ticked_at": "2026-11-21T13:21:18",
+     "report_sha": "5144317c2235fbfc3eacccec0bdb42cd9a652f18ac5cf5e638880d916075835c",
+     "rows": 1
+    }
+   }
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "failed",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {},
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:21:24",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_en__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• P1–P6 均 0：逐屏文字与截图缺失，无法审查；仅有材料不足这一项存疑，无另外两条内容问题。  \n  报告：`...\\reviews\\final_v9_r1\\reports\\screen_en__a.md`  \n  Tick 实际失败：“审查材料已经变化”，**未打勾**。\n\n\n\n执行核验：{\"item\": \"screen_en\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v9_r1\\\\screen_en_20261121-132124-017803\", \"resume_id\": \"\", \"error\": \"kimi 未完成本人 tick；不由协调者补勾\"}",
+       "replied_at": "2026-11-21T13:22:57"
+      }
+     ],
+     "note": "kimi 未完成本人 tick；不由协调者补勾",
+     "failed_at": "2026-11-21T13:22:57"
+    }
+   }
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v9_r1/materials/screen_en.md": "46cf0398270f6eab78e06df729ba46bd82583124d8a35ed52cac928439e730fb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v9_r1/materials/screen_zh.md": "d725ec544580937bb4e362ddfa816b00f3c1ed094b153bf7045db6312d7f3f4e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v9_r1/materials/voice_en.md": "7429d78ea07740b48896c81c35e0fdc762c583b0a050f4a91541a2ead6bdfe42",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v9_r1/materials/voice_zh.md": "65388ab453636b27faf06c37edf6936f879e2d2eae11f6078003574a487c8655",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "ce97786d3bb5c7ba68991097fff171ce8b77ec063bf979ec7562917790ceb683",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "96f4ffed519d8df7bdc0b51e47417570cd0d650ea3d00270218e26f6eb1263e7",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ },
+ "log": [
+  {
+   "at": "2026-11-21T13:16:37",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:16:37",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:20:13",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-11-21T13:20:23",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:21:18",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "kimi/screen_zh__a"
+  },
+  {
+   "at": "2026-11-21T13:21:24",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:22:13",
+   "item": "voice_zh",
+   "event": "fail",
+   "note": "kimi 未完成本人 tick；不由协调者补勾",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:22:57",
+   "item": "screen_en",
+   "event": "fail",
+   "note": "kimi 未完成本人 tick；不由协调者补勾",
+   "slot": "a"
+  }
+ ]
+}

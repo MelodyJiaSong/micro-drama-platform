@@ -1,15 +1,15 @@
 /**
  * Lazy sidebar tree (follow-up 280).
  *
- * `/api/tree?lazy=1` returns the navigation skeleton plus the first folder
- * levels; deeper folders are `lazy` stubs. Each opened folder's contents come
- * from `/api/tree/subtree` and are kept in a cache keyed by folder path; the tree
+ * The index lists names. Project branches carry navigation metadata, and
+ * real folders load one level at a time, keyed by physical path. The tree
  * the app renders is always `applyLoaded(base, cache)`, so refetching the base or
  * one folder never loses what else was opened.
  */
 import type { TreeNode } from "../types";
 
 export interface LoadedDir {
+  branch?: TreeNode;
   children: TreeNode[];
   /** Folder levels the fetch expanded (0 = everything below). */
   depth: number;
@@ -29,9 +29,16 @@ const isUnder = (path: string, dir: string): boolean => path.startsWith(`${dir}/
 export function applyLoaded(base: TreeNode, loaded: LoadedDirs): TreeNode {
   if (loaded.size === 0) return base;
   const fill = (node: TreeNode): TreeNode => {
-    const entry = node.type === "directory" ? loaded.get(node.path) : undefined;
+    const entry = node.type === "directory" || node.type === "series" ? loaded.get(node.lazy_path ?? node.path) : undefined;
+    if (node.branch && entry?.branch) {
+      const branch = entry.branch;
+      return { ...branch, children: branch.children?.map(fill) };
+    }
     const hit = entry && (node.lazy || entry.depth === 0) ? entry : undefined;
-    const children = hit ? hit.children : node.children;
+    // A physical _internal stub can also carry projected files from its parent.
+    const loadedPaths = new Set(hit?.children.map(child => child.path));
+    const projected = node.lazy ? (node.children ?? []).filter(child => !loadedPaths.has(child.path)) : [];
+    const children = hit ? [...hit.children, ...projected] : node.children;
     if (!children) return node;
     const next = children.map(fill);
     if (!hit && next.every((child, i) => child === children[i])) return node;
@@ -42,12 +49,25 @@ export function applyLoaded(base: TreeNode, loaded: LoadedDirs): TreeNode {
   return fill(base);
 }
 
+/** The index includes series members for the drama picker. A member can be
+ * requested immediately, before its parent series has returned. */
+export function branchPaths(tree: TreeNode | null): Set<string> {
+  const paths = new Set<string>();
+  const walk = (node: TreeNode) => {
+    if (node.branch) paths.add(node.path);
+    if (!node.is_drama) node.children?.forEach(walk);
+  };
+  if (tree) walk(tree);
+  return paths;
+}
+
 /** Lazy folders in `tree` that lie on the way to `path` (outermost first). */
 export function lazyAncestors(tree: TreeNode | null, path: string): string[] {
   if (!tree) return [];
   const found = new Set<string>();
   const walk = (node: TreeNode): void => {
-    if (node.lazy && node.path && isUnder(path, node.path)) found.add(node.path);
+    const dir = node.lazy_path ?? node.path;
+    if (node.lazy && dir && isUnder(path, dir)) found.add(dir);
     for (const child of node.children ?? []) walk(child);
   };
   walk(tree);
@@ -58,7 +78,7 @@ export function lazyAncestors(tree: TreeNode | null, path: string): string[] {
 export function lazyDirs(tree: TreeNode | null): string[] {
   const out: string[] = [];
   const walk = (node: TreeNode): void => {
-    if (node.lazy && node.path) out.push(node.path);
+    if (node.lazy && node.path) out.push(node.lazy_path ?? node.path);
     for (const child of node.children ?? []) walk(child);
   };
   if (tree) walk(tree);
@@ -71,8 +91,14 @@ export function lazyDirs(tree: TreeNode | null): string[] {
 export function staleAfter(base: TreeNode | null, loaded: LoadedDirs, changed: readonly string[]):
   { base: boolean; dirs: string[] } {
   const stubs = lazyDirs(base);
-  const baseStale = changed.some(p => p === "*" || !stubs.some(dir => isUnder(p, dir)));
-  const dirs = [...loaded.keys()].filter(dir => changed.some(p => p === "*" || isUnder(p, dir)));
+  const baseStale = changed.some(p => p === "*" || !stubs.some(dir => isUnder(p, dir))
+    || stubs.some(dir => p === dir + "/README.md" || p === dir + "/OBSOLETE.md" || p === dir + "/series.json"));
+  const dirs = [...loaded.keys()].filter(dir => {
+    const branch = loaded.get(dir)?.branch;
+    // A change below a shot or asset folder cannot affect the project navigation.
+    const nested = branch ? lazyDirs(branch) : [];
+    return changed.some(p => p === "*" || (isUnder(p, dir) && !nested.some(child => isUnder(p, child))));
+  });
   return { base: baseStale, dirs };
 }
 

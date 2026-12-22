@@ -1,0 +1,113 @@
+{
+  "worker_id": "agent-28",
+  "reviewer": "kimi-independent-visual-prompts",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision221_v7_1_l10_back_reference_fix",
+  "scope": "prompt_design_only",
+  "verdict": "passed",
+  "status": "passed",
+  "passed": true,
+  "blockers": [],
+  "total_blockers": 0,
+  "supersedes": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision221/visual.final.json",
+    "sha256": "8bbb47e7edb3fc213e86a2171bc8de65554e9e6ab7446b848b6cc39533287745",
+    "first_review_preserved": true
+  },
+  "summary": "l10旧回指已删除：中文讲稿与v7_07提示词均逐字使用“先别管有多少个，我们就挑一个来看。”，英文讲稿对应为“Let's forget the count for now and just pick one.”。中文讲稿和v7_07提示词已绑定新SHA；首轮其余相关输入及四个角色/声音参考资产SHA均未变化。两句进入主芯片、实景与空间特效优先、无PPT/生成文字、禁止旧口型复用及manifest仅32个新Seedance镜头等结论仍成立，0 blocker。",
+  "checks": {
+    "l10_back_reference_removed": {
+      "result": "passed",
+      "evidence": "script.md与zh/v7_07.txt均为“这片薄硅片上有很多晶体管，金属线把它们彼此连起来，也接到芯片外面。先别管有多少个，我们就挑一个来看。”，两处均不再含“就照你说的”。script.en.md的l10以“and just pick one”收束，也无旧回指。"
+    },
+    "l10_prompt_exactly_matches_script": {
+      "result": "passed",
+      "evidence": "确定性字符串核对确认script.md的l10台词与v7_07提示词中林的中文台词逐字一致，说话人不变。"
+    },
+    "two_line_entry": {
+      "result": "passed",
+      "evidence": "v7_01、v7_02、v7_06及其plan/manifest哈希未变；仍为l01夜景提问、l02连续进入主芯片、v7_06无对白缩小落盘，没有新增导航或多芯片分工。"
+    },
+    "live_action_spatial_effects_not_ppt": {
+      "result": "passed",
+      "evidence": "v7_07仅l10措辞变化，镜头动作仍为宏观阵列连续汇聚到单个器件；四镜继续明确禁止课件构图、PPT边框、UI卡片和全息文字。"
+    },
+    "character_voice_and_native_lip_sync": {
+      "result": "passed",
+      "evidence": "manifest与四个角色/声音参考文件哈希均未变；v7_07仍同时引用林、凯各自turnaround.png和voice_zh.wav，并要求当前台词原生表演、不能套用旧口型、不复用旧台词视频。"
+    },
+    "no_generated_text_in_prompt_design": {
+      "result": "passed",
+      "evidence": "v7_07仍明确不要字幕、文字、字母、数字、标志、水印，所有科学标签与算式留到后期；其余三镜提示词哈希未变。"
+    },
+    "manifest_32_new_seedance_only": {
+      "result": "passed",
+      "evidence": "manifest哈希与首轮相同；重新解析仍为32个new_seedance镜头，l03–l09引用为空，首四项保持v7_01/l01、v7_02/l02、v7_06/无台词、v7_07/l10-l11。"
+    },
+    "unchanged_input_fingerprints": {
+      "result": "passed",
+      "evidence": "与visual.final.json相比，本轮绑定的制作输入仅script.md和v7_07_prompt的SHA改变；series_readme、plan、manifest、v7_01/v7_02/v7_06提示词及四个参考资产SHA全部保持不变。"
+    }
+  },
+  "inputs": {
+    "series_readme": {
+      "path": "edu_videos/tansuo/README.md",
+      "sha256": "eac1e8343f59f79c74a16cfc2d4dac7b95bcf03bb039897e347483145407e71c"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "a96bfbb751c96ec034ca21caba9a0123c7c6c0023fab30bb4a80487e62a50f11"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "864d654af93d3740e48bdaaea4d28850fd51b227ffaba71b3d676433ce15b2e8"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "8310c38fa1966bb56524b337cca74996528f49bb12145bc59af829d443d9df63"
+    },
+    "manifest": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/manifest.json",
+      "sha256": "a4bd179240a892b6f2743158da29cea4d082a94147597c096e9aa57c8142272b"
+    },
+    "v7_01_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_01.txt",
+      "sha256": "b19ab4ff8b45c2e68b5caf05bc8f2de8cc280d9a6ee643412c6f97008f4ada6b"
+    },
+    "v7_02_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_02.txt",
+      "sha256": "c60a78df80d2aff9f5187e70136e7602c602dc3a3ddb8a7a7d5a86886f7e7c05"
+    },
+    "v7_06_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_06.txt",
+      "sha256": "5d277e290cd16e28b5b0b1c361b2fd290264196ec1151b78d22c35fccf56f2f9"
+    },
+    "v7_07_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_07.txt",
+      "sha256": "5eddc475bc905c32d0e4728f58390ee89d1c1368e16144d85f7daadc48f9dd9a"
+    }
+  },
+  "reference_assets": {
+    "lin_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/turnaround.png",
+      "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b"
+    },
+    "kai_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/turnaround.png",
+      "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1"
+    },
+    "lin_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav",
+      "sha256": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9"
+    },
+    "kai_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav",
+      "sha256": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313"
+    }
+  },
+  "actual_video_review": {
+    "status": "not_reviewed",
+    "note": "提示词审不等于实际视频审。本轮只确认l10新措辞、提示词同步及当前文件指纹；没有观看或验收实际生成视频，人物一致性、连续运镜、实景质感、空间特效、无PPT/生成文字及实际原生口型仍须在生成后逐镜和连续播放验收。"
+  }
+}

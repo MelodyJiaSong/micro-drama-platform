@@ -1,0 +1,85 @@
+{
+  "id": "0d07fd5e09994ef0bdd25fab1f190959",
+  "policy_sha256": "ca09e8254774b3ead20ebebfa87bdd9817f0cc736bfe3ca40dd7e0db3a325e4f",
+  "task": "acceptance",
+  "name": "石片与骨痕｜第1集修订版 · 正文素材性质提示",
+  "revision": 1,
+  "created_at": "2026-12-13T05:49:54.206125+00:00",
+  "updated_at": "2026-12-13T05:49:54.206125+00:00",
+  "status": "running",
+  "dataset": {
+    "id": "material-zh455ep01-7d2b355a15b5",
+    "name": "石片与骨痕 · 正文素材提示复验",
+    "version": "1",
+    "description": "沿用 no_material_labels_v1 规则，单独绑定修订后第1集。",
+    "cases": [
+      {
+        "id": "material-labels-001",
+        "name": "正文无素材性质提示",
+        "input": "{\"exception\": \"只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\", \"not_targeted\": \"普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\", \"rule\": \"素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\", \"sha256\": \"7d2b355a15b5eb08a094e02e8fb0944bc622507a8126c44728acb23a11e03a2a\", \"video\": \"edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r1/elephant.zh.s1.34s.mp4\"}",
+        "reference": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/no_material_labels_v1/case.json SHA256=80e8db7c4c3c8f2515a9616f9e9e4987f441ca222fae8d832fa9a8b451c84f34",
+        "tags": [
+          "artifact_acceptance",
+          "ui:/evals/dataset/no-material-labels"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "material-label-compliance-v1"
+        ]
+      }
+    ]
+  },
+  "target": {
+    "id": "material-artifact-7d2b355a15b5",
+    "name": "石片与骨痕 · 第1集修订版",
+    "version": "7d2b355a15b5eb08a094e02e8fb0944bc622507a8126c44728acb23a11e03a2a",
+    "provider": "local_artifact",
+    "model": "被测对象为已有视频；独立审稿模型具体标识未暴露",
+    "prompt": "素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\n只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\n普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\n正文任一可确认的画面出现素材性质提示即不合格，记录镜头/时间、原文和所在区域；改成同义词、移到角落或短暂闪现仍违反规则。\n核对完整视频及可见文字层，正文没有此类提示；若有提示，只出现在符合例外的首尾独立提醒页。仅代表本条规则通过。\n材料缺失、画面不可辨认、未覆盖完整视频或无法判定是否独立提醒页时保持待审，不用没搜到关键词冒充通过。",
+    "tools": [
+      "ffprobe",
+      "OpenCV",
+      "view_image"
+    ],
+    "parameters": {
+      "eval_task": "acceptance",
+      "case_path": "/evals/dataset/no-material-labels",
+      "source_video_sha256": "7d2b355a15b5eb08a094e02e8fb0944bc622507a8126c44728acb23a11e03a2a",
+      "sampling": "816帧逐帧比对，43组图文状态，144帧动态区域，完整文字层。",
+      "generation_rerun": false
+    },
+    "notes": "成品独立验收。检查全部文字层、解码分组和动态区。语义意见与自动判定分列。"
+  },
+  "graders": [
+    {
+      "id": "material-label-compliance-v1",
+      "name": "正文素材性质提示合规",
+      "kind": "manual",
+      "rule": "",
+      "rubric": "素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。\n只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。\n普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。\n正文任一可确认的画面出现素材性质提示即不合格，记录镜头/时间、原文和所在区域；改成同义词、移到角落或短暂闪现仍违反规则。\n核对完整视频及可见文字层，正文没有此类提示；若有提示，只出现在符合例外的首尾独立提醒页。仅代表本条规则通过。\n材料缺失、画面不可辨认、未覆盖完整视频或无法判定是否独立提醒页时保持待审，不用没搜到关键词冒充通过。",
+      "threshold": 1,
+      "weight": 1,
+      "critical": true,
+      "calibration": []
+    }
+  ],
+  "fingerprint": "f10ea8dae970bfa136b21098782f85c065a4b64a71d6197b1ac569529180c490",
+  "split": "regression",
+  "repetitions": 1,
+  "pass_threshold": 1,
+  "trials": [
+    {
+      "id": "material-labels-001:1",
+      "case_id": "material-labels-001",
+      "attempt": 1,
+      "status": "pending_output",
+      "output": null,
+      "trace": "",
+      "artifacts": [],
+      "latency_ms": null,
+      "cost": null,
+      "error": "",
+      "judgements": []
+    }
+  ]
+}

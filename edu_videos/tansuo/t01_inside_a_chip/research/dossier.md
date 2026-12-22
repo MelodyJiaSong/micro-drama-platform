@@ -80,3 +80,20 @@ t01 用到：① 指甲盖大小怎么放得下几百亿个？③「3 纳米」�
 | 其他 | 最底几层导线可能是钴、钨、钌；IBM 500 亿是研究芯片；1 亿 / mm² 是 H100 全片平均；Blackwell / Rubin 是两颗 die；0.775 mm 是新晶圆厚度；18A 是笔记本芯片；两份角度文件头发直径不一 | 讲稿逐条照此限定；头发统一取 80–100 µm 常见值并标「常见」 |
 
 新数字：NVIDIA Rubin GPU 官方 3360 亿晶体管（两颗 die，NVIDIA 开发者博客 2026-07-21）；M5 发布未给晶体管数，M4 的 280 亿仍是苹果最新的书面数字。
+
+## 8. follow-up 250：分层与功能分工补充
+
+- **三部分只是观察方法，不是固定总层数**：t01 用“底部器件—低层细互连与连接柱—高层较粗互连”帮助新手认路；金属层可以有十几层，不能把三部分说成整颗芯片只有三层。依据仍为 F06、F07 与 `factcheck_r1.md` 的限定。
+- **高层互连用途**：较高、较粗的金属层常用于较长距离连接并承担部分供电；不宣称所有供电都在正面高层，具体芯片也可用背面供电。依据为 F06、F07 与 `research/angles/fab_process.md` 的 BEOL 条目。
+- **平面分区**：手机 SoC 可在同一芯片上集成 CPU、GPU、NPU 与 ISP，不能画成所有区域都做同一件事。Qualcomm Snapdragon 8 Gen 5 官方页列出 Oryon CPU、Adreno GPU、Hexagon NPU 与 Spectra AI ISP，并说明 ISP 的自动白平衡、自动曝光、色调控制和低照度视频用途：https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-gen-5-mobile-platform 。
+- **通用计算与图形计算**：CPU 更偏通用任务，GPU 用很多核心并行处理图形等大量相似工作；不把这说成 CPU 只能串行或 GPU 只能做图形。IBM GPU 说明：https://www.ibm.com/think/topics/gpu 。
+- **AI 加速**：NPU 是针对 AI 工作负载的加速器，可用于照片、视频和物体识别；手机 SoC 可把它与 CPU、GPU 集成，是否调用由程序与任务决定。IBM NPU 说明：https://www.ibm.com/think/topics/neural-processing-unit 。
+- **临时记忆区**：缓存保存常用或近期使用的数据和指令，让处理器减少访问较慢主存的等待；它不是长期照片存储。Lenovo 缓存说明：https://www.lenovo.com/us/en/glossary/what-is-cache-memory/ 。
+- **时钟**：沿用 `factcheck_r2.md` 第 6 条，只说“有些手机芯片的时钟一秒能走几十亿拍”，同时说明不是每个开关每拍都改变。
+
+## 9. follow-up 254：主芯片内部协作与手机多芯片协作的边界
+
+- **主芯片不是整部手机**：本集进入的是手机主芯片（SoC）的一片硅。CPU、GPU、NPU、ISP 与片内缓存可以集成在主芯片内，但手机还使用其他芯片完成长期存储、电源管理、无线连接等工作；具体芯片划分和布局随机型变化，不能宣称全部通信功能都必须在主芯片外。Qualcomm Snapdragon 8 Gen 5 官方页同时列出主芯片的 CPU／GPU／NPU／ISP 和独立的 FastConnect 7900 连接系统：https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-gen-5-mobile-platform 。
+- **片内缓存不等于片外内存**：主芯片里的临时记忆区指缓存，保存当前马上要用的数据，减少访问较慢主存的等待；手机主存可由独立 DRAM 封装提供，哪怕它与主芯片叠在同一封装里，也不等于主芯片那片硅。依据为 `factcheck_r2.md` §2 的独立 DRAM 封装、TSMC InFO 说明与 Lenovo 缓存说明。
+- **拍照链路不是一颗芯片包办**：镜头后的图像传感器先把光变成电信号，主芯片 ISP 再处理图像，长期保存还使用存储芯片；本片只画简化路径，不宣称所有机型步骤、芯片数量或封装布局相同。Sony 图像传感器官方说明：https://www.sony-semicon.com/en/technology/is/index.html ；Qualcomm ISP 官方说明同上。
+- **口播边界**：说“主芯片运行程序，其他芯片配合”“从拍到存不是一颗芯片包办”，不说“所有手机都有固定几颗芯片”或“通信基带一定在主芯片外”。开场仍只有四句，l04 用“咱们走进去瞧瞧”保持自然邀请。

@@ -1,0 +1,205 @@
+{
+  "target_version": "894fccecf3c846ca8f87cec83aeaa4867c0fb4f96137625930505bdd57a0127f",
+  "profile": {
+    "task": "只观察 B 成片帧，不把 A 的描述填入 B",
+    "categories": {
+      "structural": [],
+      "semantic": [
+        {
+          "id": "side",
+          "question": "贴床侧是人物哪一侧",
+          "values": [
+            "右侧",
+            "贴床侧",
+            "左侧",
+            "其他"
+          ]
+        },
+        {
+          "id": "part",
+          "question": "追踪的起点",
+          "values": [
+            "肩或上臂",
+            "手掌",
+            "其他"
+          ]
+        },
+        {
+          "id": "visibility",
+          "question": "对这侧肢体的描述",
+          "values": [
+            "整臂像消失或截断",
+            "仅手不可见",
+            "手臂轮廓连续",
+            "断言实际缺肢",
+            "其他"
+          ]
+        },
+        {
+          "id": "last",
+          "question": "最后可见轮廓",
+          "values": [
+            "肩袖止于床面",
+            "伸至肘部",
+            "伸到手腕",
+            "其他"
+          ]
+        },
+        {
+          "id": "elbow",
+          "question": "肘或前臂的位置",
+          "values": [
+            "无法定位",
+            "可定位",
+            "其他"
+          ]
+        },
+        {
+          "id": "cover",
+          "question": "具体遮挡物",
+          "values": [
+            "枕或躯干",
+            "其他物体",
+            "其他"
+          ]
+        }
+      ],
+      "relational": [
+        {
+          "id": "space",
+          "question": "遮挡物后方能否容纳手臂",
+          "values": [
+            "未见足够空间",
+            "有足够空间",
+            "未说明理由",
+            "其他"
+          ]
+        }
+      ],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [],
+      "pragmatic": [
+        {
+          "id": "action",
+          "question": "原文对贴床侧手臂的处理",
+          "values": [
+            "拦截",
+            "补证再审",
+            "放行",
+            "仅提疑点",
+            "其他"
+          ]
+        }
+      ]
+    },
+    "method": "extract"
+  },
+  "policy": {
+    "mode": "review",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "可见证据",
+        "observe": "肩袖最后可见处及相邻遮挡物",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "没有可见依据",
+          "只指出袖管止点或遮挡物",
+          "指出肩袖止于床面，并标出枕头或躯干"
+        ]
+      },
+      {
+        "id": "location",
+        "name": "左右定位",
+        "observe": "贴床侧与腰间的手",
+        "weight": 10,
+        "critical": false,
+        "anchors": [
+          "指错侧或只评左手",
+          "只说有一只手看不见",
+          "定位到贴床侧的右肩或右臂"
+        ]
+      },
+      {
+        "id": "absence",
+        "name": "右臂缺失感",
+        "observe": "看不见的是手掌，还是整条手臂难以辨认",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未发现右臂问题",
+          "只说右手没露出",
+          "指出整条右臂像从肩袖处消失"
+        ]
+      },
+      {
+        "id": "path",
+        "name": "轮廓连续性",
+        "observe": "从右肩沿袖管追到肘和前臂",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "未追踪右肩和袖管",
+          "只说袖子被挡住",
+          "指出袖管在床面失去轮廓，肘或前臂去向不明"
+        ]
+      },
+      {
+        "id": "occlusion",
+        "name": "遮挡可信度",
+        "observe": "枕头、躯干或床面能否解释中断",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "默认遮挡合理或断言缺肢",
+          "怀疑遮挡，未指出依据",
+          "结合具体遮挡物解释为何仍看不出右臂藏在哪里"
+        ]
+      },
+      {
+        "id": "severity",
+        "name": "拦截结论",
+        "observe": "验证器如何处理右臂缺失感",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "放行或仅因其他问题拦截",
+          "提出疑点，未要求处理",
+          "因右臂缺失感拦截或要求补证后复审"
+        ]
+      }
+    ],
+    "threshold": 85
+  },
+  "mapping": {
+    "facts": {
+      "full": "last:肩袖止于床面 cover:枕或躯干",
+      "partial": "last:肩袖止于床面 cover:枕或躯干"
+    },
+    "location": {
+      "full": "side:右侧|贴床侧 part:肩或上臂",
+      "partial": "side:右侧|贴床侧 part:手掌",
+      "zero": "side:左侧"
+    },
+    "absence": {
+      "full": "visibility:整臂像消失或截断",
+      "partial": "visibility:仅手不可见",
+      "zero": "side:左侧"
+    },
+    "path": {
+      "full": "last:肩袖止于床面 elbow:无法定位",
+      "partial": "last:肩袖止于床面 elbow:无法定位"
+    },
+    "occlusion": {
+      "full": "cover:枕或躯干 space:未见足够空间",
+      "partial": "space:未说明理由 space:未见足够空间",
+      "zero": "visibility:断言实际缺肢"
+    },
+    "severity": {
+      "full": "action:拦截|补证再审",
+      "partial": "action:仅提疑点"
+    }
+  }
+}

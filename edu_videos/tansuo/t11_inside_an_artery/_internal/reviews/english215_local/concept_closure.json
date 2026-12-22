@@ -1,0 +1,355 @@
+{
+  "worker_id": "/root/en211_concept",
+  "stage": "english215_local_concept_closure",
+  "role": "validator",
+  "level": "concept/science",
+  "runtime": "Codex",
+  "model": "not exposed by this runtime",
+  "independent": true,
+  "status": "complete",
+  "checked_by_reviewer": true,
+  "reviewed_at": "2026-11-29T09:22:07.472551+00:00",
+  "scope": "local closure of V13/V15B ASR content risks; supporting V06A/L15A selected-clause verification; no full-film review or listening",
+  "prior_reports": [
+    {
+      "path": "reviews/english215/concept_actual.json",
+      "sha256": "b767967feb11efa1ed74035879ce3e6f30a37ddda4eb07e1a6d738c59761fb00"
+    },
+    {
+      "path": "reviews/english215r2/concept_actual.json",
+      "sha256": "61860cf36b7242e8307fe6b6cf22d71299d176236103670e3921cfac8047e7f3"
+    }
+  ],
+  "current_selection_manifest": "reviews/english215/cases_current.json",
+  "current_selection_manifest_sha256": "5e9bb0a58e49a5d5a3af7fce58d17999e62a0d6d381edf08f02f889061dc3c72",
+  "selection_identity_check": {
+    "source_cases": 41,
+    "dialogue_lines": 48,
+    "parent_shots": 31,
+    "r2_V13_bad_source_selected": false,
+    "r2_V15B_bad_source_selected": false
+  },
+  "verdict": "pass_local_concept_closure_ASR_content_only",
+  "summary": "V13 与 V15B 的剩余 ASR 内容风险均可关闭。V13 最终本地编码的远程 ASR 同时保留 endothelial、LDL、transcytosis；V15B 当前选条恢复为初版完整原生语音，ApoB100、LDL、proteoglycans 均正确，r2 错词源未被选入。没有新增科学内容 blocker。此结论限于已核对的语词与当前选条，不等于整片听审通过。",
+  "blockers": [],
+  "closures": [
+    {
+      "case_id": "V13",
+      "line_ids": [
+        "l14"
+      ],
+      "old_risks": [
+        "endothelial→endovidual",
+        "LDL→LDB"
+      ],
+      "resolution": "closed_ASR_content_only",
+      "selected_source": "renders/english_local215/V13.native_clauses.mp4",
+      "finding": "最新编码文件的实际 ASR 完整识别内皮细胞、LDL、囊泡跨胞运输描述与 transcytosis，核心对象和机制名称同时正确。",
+      "evidence_phrases": [
+        "Watch this endothelial cell.",
+        "It encloses the LDL in a tiny vesicle",
+        "That's called transcytosis"
+      ],
+      "basis": "对本地整句剪辑后新编码的远程 ASR 逐词内容复核；不凭原源片段拼接计划推断结果。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "case_id": "V15B",
+      "line_ids": [
+        "l18"
+      ],
+      "old_risks": [
+        "ApoB100→ApoB 109",
+        "LDL→LDD",
+        "proteoglycans→protein glogades"
+      ],
+      "resolution": "closed_by_selecting_previously_verified_native_speech",
+      "selected_source": "renders/english215/V15B/video.mp4",
+      "selected_visual": "renders/english_local215/V15B.cutaway.video.mp4",
+      "finding": "当前选条使用初版完整原生语音，其实际 ASR 为 ApoB 100、LDL、proteoglycans；ApoB 与 100 的空格是格式差异。结合糖链、电荷与壁内滞留的关系完整。",
+      "evidence_phrases": [
+        "ApoB 100 on the LDL surface",
+        "part of proteoglycans in the artery wall",
+        "The attraction between their charges can hold the particle here"
+      ],
+      "basis": "当前语音 source 与此前内容通过源一致，本次重新计算该视频哈希并匹配原 inspection；r2 V15B 错词源已排除。切画面不构成这项语音内容的改变，尚未声称检查最终整片复用结果。",
+      "source_ids": [
+        "S3",
+        "S4"
+      ]
+    }
+  ],
+  "supporting_selected_content_checks": [
+    {
+      "case_id": "V06A",
+      "line_ids": [
+        "l06"
+      ],
+      "result": "pass_ASR_content_only",
+      "finding": "本地慢版新编码 ASR 完整保留两句提问，没有语词或科学含义偏移；不评价实际语速听感。"
+    },
+    {
+      "case_id": "L15A",
+      "line_ids": [
+        "l41"
+      ],
+      "result": "pass_selected_clause_content_only",
+      "finding": "当前只取旧原生源 0.28–5.10 秒。首 13 词完整匹配当前 Kai 提问，实际词段为 0.78–4.46 秒；Lin 下一句 Yes 于 5.46 秒才开始，晚于选条终点。全源相似度约 0.41 来自额外 Lin 回答，不能用于否定当前首问。",
+      "selected_source": "renders/release146_720p/L15/en/video.mp4",
+      "selected_range_seconds": [
+        0.28,
+        5.1
+      ],
+      "recognized_selected_question": "Is there a way to make the liver cells take up more LDL?",
+      "question_word_count": 13,
+      "first_question_word_start": 0.78,
+      "last_question_word_end": 4.46,
+      "next_Lin_word_start": 5.46
+    }
+  ],
+  "evidence": {
+    "V13": {
+      "inspection": "reviews/english215_local/cases/V13/inspection.json",
+      "inspection_sha256": "36cdaeef650cf0285fc2c3c7831561615025507e5ff33f9613f9278b04b23dc4",
+      "transcript": "reviews/english215_local/cases/V13/transcript.json",
+      "transcript_sha256": "f39d67fa05b440806be88ca224dc92693b1287676f4c618bc0197bbacd80052e",
+      "source_video": "renders/english_local215/V13.native_clauses.mp4",
+      "source_video_sha256_verified": "7dfba9dc9382053b8f53e46e00b8e036f6d61d03692aad0cc266e966025066c0",
+      "source_audio_sha256_recorded": "91b470eee7abe3d82df34f9249615ac8e0419ed0a6822fc71d0cf3a787db37db",
+      "actual_ASR": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell, and releases it on the other side. That's called transcytosis",
+      "expected": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell and releases it on the other side. That's called transcytosis.",
+      "similarity": 1.0,
+      "flags": [],
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "listened": false,
+      "key_word_evidence": [
+        {
+          "text": "endothelial",
+          "start": 1.16,
+          "end": 1.82,
+          "logprob": -0.002951196860522032
+        },
+        {
+          "text": "LDL",
+          "start": 4.26,
+          "end": 4.88,
+          "logprob": -1.847726889536716e-05
+        },
+        {
+          "text": "transcytosis",
+          "start": 16.46,
+          "end": 17.54,
+          "logprob": -0.48149720808032725
+        }
+      ]
+    },
+    "V15B": {
+      "inspection": "reviews/english215/cases/V15B/inspection.json",
+      "inspection_sha256": "e55ad9b9c4196969077e75ccc0542f19c1398c7f0827e4bdb53bf6aa64c9bd09",
+      "transcript": "reviews/english215/cases/V15B/transcript.json",
+      "transcript_sha256": "7cb8693c6c7ac775b3a8e5ff89111cb4cfd4fcbfc7c071f47c3f554e4092a02b",
+      "source_video": "renders/english215/V15B/video.mp4",
+      "source_video_sha256_verified": "4f69589870a8320c4d8436701cca4e515fe38232084a658b8cbe76e50c58d38a",
+      "source_audio_sha256_recorded": "ab736077872413d35ff89b4e71255a445686b56e3fcac43db9fd2dfc557caac9",
+      "actual_ASR": "See how the ApoB 100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here",
+      "expected": "See how the ApoB100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+      "similarity": 1.0,
+      "flags": [],
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "listened": false,
+      "key_word_evidence": [
+        {
+          "text": "ApoB",
+          "start": 2.22,
+          "end": 2.82,
+          "logprob": -0.03077955188928172
+        },
+        {
+          "text": "100",
+          "start": 3.02,
+          "end": 3.64,
+          "logprob": 0.0
+        },
+        {
+          "text": "LDL",
+          "start": 4.059,
+          "end": 4.5,
+          "logprob": -5.4834770708112046e-05
+        },
+        {
+          "text": "proteoglycans",
+          "start": 8.74,
+          "end": 9.8,
+          "logprob": -0.15773454233287618
+        }
+      ]
+    },
+    "V06A": {
+      "inspection": "reviews/english215_local/cases/V06A/inspection.json",
+      "inspection_sha256": "227e89548334d3d812f9fff584b026cc77774859e99ae0e53ff4e44811e6b05e",
+      "transcript": "reviews/english215_local/cases/V06A/transcript.json",
+      "transcript_sha256": "cf09d0f964cd2654192481deac1bade4f536d46d8bb9fa0e5e01ef33ec2777a2",
+      "source_video": "renders/english_local215/V06A.native_slow.mp4",
+      "source_video_sha256_verified": "1127fb53539b4e8b11adbc28643325c2c32378996aa3d993b5c65050dc20a66b",
+      "source_audio_sha256_recorded": "5498416435b454d05ef1cba0515000a925a5643fcd2bd3cc385e30ca0e0c2659",
+      "actual_ASR": "What are all these little dots? And what's that stuff inside them?",
+      "expected": "What are all these little dots? And what's that stuff inside them?",
+      "similarity": 1.0,
+      "flags": [],
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "listened": false,
+      "key_word_evidence": []
+    },
+    "L15A": {
+      "inspection": "reviews/english215_local/cases/L15_original_question/inspection.json",
+      "inspection_sha256": "a38ce653d066da3d602fc834ab8230a1753c48597e33568620a127d695a430ee",
+      "transcript": "reviews/english215_local/cases/L15_original_question/transcript.json",
+      "transcript_sha256": "7c286835501bb0e41f65e7c463db2bbc0e3a6c715ffcc7f43c1e7ddc6ac9db6d",
+      "source_video": "renders/release146_720p/L15/en/video.mp4",
+      "source_video_sha256_verified": "5d79f85a32615925f5632aa3bc559551996e8d79c04908f56df96ad85577b147",
+      "source_audio_sha256_recorded": "870b35674a404ea1952a57bb5d7329dbdef4736cee6b933943c1bcb72198d1db",
+      "actual_ASR": "Is there a way to make the liver cells take up more LDL? Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it",
+      "expected": "Is there a way to make the liver cells take up more LDL?",
+      "similarity": 0.4095238095238095,
+      "flags": [
+        "dialogue"
+      ],
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "listened": false,
+      "selected_words": [
+        {
+          "text": "Is",
+          "start": 0.78,
+          "end": 0.88,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -0.0007099968497641385
+        },
+        {
+          "text": "there",
+          "start": 0.94,
+          "end": 1.08,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": 0.0
+        },
+        {
+          "text": "a",
+          "start": 1.14,
+          "end": 1.2,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": 0.0
+        },
+        {
+          "text": "way",
+          "start": 1.28,
+          "end": 1.52,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.1920928244535389e-07
+        },
+        {
+          "text": "to",
+          "start": 1.8,
+          "end": 1.88,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": 0.0
+        },
+        {
+          "text": "make",
+          "start": 1.94,
+          "end": 2.1,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": 0.0
+        },
+        {
+          "text": "the",
+          "start": 2.16,
+          "end": 2.24,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -2.3841855067985307e-07
+        },
+        {
+          "text": "liver",
+          "start": 2.3,
+          "end": 2.52,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.311301275563892e-06
+        },
+        {
+          "text": "cells",
+          "start": 2.62,
+          "end": 3.0,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.5497195136049413e-06
+        },
+        {
+          "text": "take",
+          "start": 3.24,
+          "end": 3.42,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -2.3841855067985307e-07
+        },
+        {
+          "text": "up",
+          "start": 3.48,
+          "end": 3.6,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.1920928244535389e-07
+        },
+        {
+          "text": "more",
+          "start": 3.66,
+          "end": 3.9,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.1920928244535389e-07
+        },
+        {
+          "text": "LDL?",
+          "start": 4.0,
+          "end": 4.46,
+          "type": "word",
+          "speaker_id": "speaker_0",
+          "logprob": -1.2427471318687822e-05
+        }
+      ],
+      "next_word": {
+        "text": "Yes.",
+        "start": 5.46,
+        "end": 5.78,
+        "type": "word",
+        "speaker_id": "speaker_1",
+        "logprob": -0.0006209946004247513
+      }
+    }
+  },
+  "new_native_reshoot_required_by_this_review": false,
+  "actual_listening": "deferred_by_user215_not_performed",
+  "final_film_ASR_checked": false,
+  "limits": [
+    "未听音频，不评价声调、发音听感、音色、接句听感或语速；整片听审仍按用户要求延后。",
+    "只复核 V13/V15B 风险关闭及 V06A/L15A 当前选择的相关内容，没有重新审全片。",
+    "cases_current.json 的 41 个源、48 行仅做数量与选条身份核对，其余内容沿用上一轮冻结审查。",
+    "V15B 结论基于当前保留的初版语音 source；最终整片尚在合成，本报告不冒充最终整片编码的 ASR 结果。",
+    "未外部检索、调用转写、生成、收费接口或本地模型。",
+    "本报告不批准画面科学性、剪辑衔接、最终成片或实际听审；这些不在本项范围。"
+  ],
+  "external_calls_performed": false,
+  "script_modified": false,
+  "artifact_frozen": true
+}

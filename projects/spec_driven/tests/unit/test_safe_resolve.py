@@ -41,7 +41,7 @@ def test_resolves_nested_spec_path(resolver, repo_root):
 
 
 def test_resolves_dotkimi_skill(resolver):
-    p = resolver.resolve(".agents/skills/agent-team/SKILL.md")
+    p = resolver.resolve(".agents/skills/ai-videos-pipeline/SKILL.md")
     # Skill file may or may not exist depending on harness state, but it MUST
     # not be rejected pre-FS — i.e., it should resolve to an absolute path
     # under repo_root.

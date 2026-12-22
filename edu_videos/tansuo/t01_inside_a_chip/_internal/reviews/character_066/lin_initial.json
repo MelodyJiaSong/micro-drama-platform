@@ -1,0 +1,905 @@
+{
+  "worker_id": "lin_role_066",
+  "role": "independent-character-sim-lin",
+  "stage": "character-dialogue-initial-review",
+  "status": "complete",
+  "reviewer": "Codex",
+  "character": "lin",
+  "scope": "按提供的v2.6中文、英文和文字画面设计，逐一代入全部48个Lin句号；未听音频、未看实际成片，不构成事实核查或成片通过。",
+  "execution": {
+    "independent_context": true,
+    "author_context_received": false,
+    "other_review_files_read": false,
+    "services_called": false,
+    "source_prompt": ".audit/adhoc_agents/2026-11-15/chip-role-066/lin_prompt.txt",
+    "source_prompt_sha256": "94e5c1c84ab39922ab6fbb25f0675e251d316e837aa2e69094a772f1163f1f01",
+    "identity_note": "输入任务书含旧Kimi身份要求，本次实际执行者为独立Codex；未冒充Kimi。",
+    "counterpart_message_note": "原输入逐句判断框架形成后，父代理发来Kai拟改的四处衔接意图。未把其观点用作Lin原稿通过证据；这些新输入只在handoff_dependencies及proposed_handoff_lines中给条件式建议。"
+  },
+  "assumptions": [
+    "我只继承输入给定的Lin探索向导身份，不增加行业履历或个人往事。",
+    "台词中的此处、这种、示意模型、约、通常、平均、足够高的正电压均是范围条件；自然化不能删掉。",
+    "原始句号覆盖单位为脚本lNN；每行中多句话均包含在natural_zh/natural_en及对比理由内。",
+    "keep指对原输入的说出口判断；如前句改动导致答复不成立，需按单列衔接依赖重核。"
+  ],
+  "rows": [
+    {
+      "id": "l04",
+      "heard_or_seen": "我看见凯把样品凑到眼前，刚听他说一百九十亿个开关一个也看不见。",
+      "known_at_this_moment": "我知道这里的小开关叫晶体管；凯只知道数量，还没见过结构。",
+      "intent": "我要先接住他的不信，再告诉他我们在找的东西叫什么。",
+      "natural_zh": "真有那么多。这些小开关叫晶体管，这片薄薄的芯片就是靠它们干活的。",
+      "natural_en": "There really are that many. They’re called transistors, and all those tiny switches are what make this little slice work.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "前两句能回答他；中文末句“用许许多多这种开关干活的薄片”像临时下定义，英文 packed with enormous numbers 也把惊讶变成产品说明。对着他手里的薄片说它怎样干活更顺。",
+      "issue": "definition_instead_of_reply",
+      "original_zh": "是真的。这种小开关叫晶体管。芯片就是用许许多多这种开关干活的薄片。",
+      "original_en": "It's true. These tiny switches are called transistors. A chip is a tiny slice packed with enormous numbers of them."
+    },
+    {
+      "id": "l07",
+      "heard_or_seen": "我刚看着凯点亮手机，他问里面到底是谁在干活。",
+      "known_at_this_moment": "我能带他跟随代表点击的信号；这次只找参与工作的一个开关。",
+      "intent": "我要把他的问题变成两个人接下来要做的事。",
+      "natural_zh": "那咱们就跟着这一下进去，找找参与其中的一个开关。",
+      "natural_en": "Let’s follow that tap inside and find one of the switches at work.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "change"
+      },
+      "reason": "中文“参与其中的一个”守住了范围，而且是直接邀请，保留。英文 it flips 把参与直接写成这次点击必然翻转该开关，不如保持中文的范围；at work 是此刻对他问题的口头回应。",
+      "issue": "scope_alignment",
+      "original_zh": "那咱们就跟着这一下进去，找找参与其中的一个开关。",
+      "original_en": "Let's follow that tap inside and find one of the switches it flips."
+    },
+    {
+      "id": "l08",
+      "heard_or_seen": "我抬起手腕给凯看探索表，我们马上要缩小。",
+      "known_at_this_moment": "我知道表每格是十倍，后面是局部放大原子图，不是人物再变大去看原子；凯还不知道规则。",
+      "intent": "我要让他能看着表知道正在发生什么。",
+      "natural_zh": "看这块表，每转一格，我们就缩小十倍。先缩到能看清开关，再把局部画面放大，看看原子。",
+      "natural_en": "Each click makes us ten times smaller. We'll shrink to see the switches, then magnify the view to see atoms.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "keep"
+      },
+      "reason": "中文“再放大看看原子”省略放大的对象，容易被听成把我们放大；英文已有 magnify the view，动作清楚可留。中文去掉宣布规矩的口吻，指着表说，明确放大画面。",
+      "issue": "missing_referent",
+      "original_zh": "规矩是这样：这块表每转一格，我们就缩小十倍。缩到能看清开关，再放大看看原子。",
+      "original_en": "Each click makes us ten times smaller. We'll shrink to see the switches, then magnify the view to see atoms."
+    },
+    {
+      "id": "l11",
+      "heard_or_seen": "我正在带凯下降，他指着旁边的巨物问是不是头发。",
+      "known_at_this_moment": "我知道示例头发是八十到一百微米粗；蓝白光代表他的点击信号。",
+      "intent": "我要确认他认出来了，同时叫他跟上。",
+      "natural_zh": "是头发，八十到一百微米粗。跟紧那道蓝白光，它代表的就是你刚才点的那一下。",
+      "natural_en": "It’s a hair, about 80 to 100 micrometers thick. Follow that blue-white light. It stands for your tap.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "尺寸回答与带路动作连在一起成立，但“它就是那一下 / That’s your tap”会把表现手段当实物。加“代表 / stands for”即可说明，数字保留。",
+      "issue": "visual_representation_boundary",
+      "original_zh": "是头发，八十到一百微米粗。跟紧那道蓝白光，它就是你刚才点的那一下。",
+      "original_en": "It's a hair, about 80 to 100 micrometers thick. Follow that blue-white light. That's your tap."
+    },
+    {
+      "id": "l13",
+      "heard_or_seen": "我听到凯把板上的黑色块叫作芯片，眼前正好能展示它的里面。",
+      "known_at_this_moment": "我知道封装和内部薄硅片的区别，凯刚好把两者混了。",
+      "intent": "我要顺着他的指认，把外壳和里面的芯片分开。",
+      "natural_zh": "差一点。这是它的外壳，叫封装，护着里面的东西。真正的芯片，是里面那片薄薄的硅。",
+      "natural_en": "Close. That's the package, basically its protective case. The actual chip is the thin slice of silicon inside.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“差一点 / Close”是接他的判断，接着指外壳再指硅片，三句都在回答同一个误认，不是多讲一课。双语保留。",
+      "issue": null,
+      "original_zh": "差一点。这是它的外壳，叫封装，护着里面的东西。真正的芯片，是里面那片薄薄的硅。",
+      "original_en": "Close. That's the package, basically its protective case. The actual chip is the thin slice of silicon inside."
+    },
+    {
+      "id": "l15",
+      "heard_or_seen": "我和凯到了封装下面，他问这些亮球是什么、为什么这么多。",
+      "known_at_this_moment": "我知道焊球连接芯片和主板；凯还没听过名称或作用。",
+      "intent": "我要先让他知道这些球是连接进出的地方。",
+      "natural_zh": "这些是焊球，是芯片和主板之间的门。电从这儿进来，信号从这儿进进出出。",
+      "natural_en": "Those are solder balls, the doorways between the chip and the motherboard. Power comes in through them, and signals go in and out.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "用门解释进出是从眼前球阵出发；名称、连接两端、作用递进清楚，且没有抢答后续结构，双语保留。",
+      "issue": null,
+      "original_zh": "这些是焊球，是芯片和主板之间的门。电从这儿进来，信号从这儿进进出出。",
+      "original_en": "Those are solder balls, the doorways between the chip and the motherboard. Power comes in through them, and signals go in and out."
+    },
+    {
+      "id": "l16",
+      "heard_or_seen": "我刚说完焊球像门，凯的“怎么这么多”还没回答完，画面显示不同用途的焊球。",
+      "known_at_this_moment": "我知道送电、接地和数据都需要连接；凯没提出“只是连接几个部件”的理论。",
+      "intent": "我要接着回答为什么要留这么多连接。",
+      "natural_zh": "你看，送电要用，接地要用，传数据也要用，所以得有这么多连接。",
+      "natural_en": "They’re needed for power, ground connections, and data. That’s why there are so many of them.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "前半句有真实问题可答；后半句反驳一个凯没说过的判断，像预防审稿意见。英文 complete circuits 还把中文明确的接地换掉了。去掉无来由的否定，保留三类用途。",
+      "issue": "unprompted_rebuttal",
+      "original_zh": "门这么多，是因为送电、接地、传数据都得有门，不是只为同时跟几个部件传话。",
+      "original_en": "We need so many to supply power, complete circuits, and carry data—not just to connect different parts."
+    },
+    {
+      "id": "l20",
+      "heard_or_seen": "我看着封装展开，凯认出薄硅片，又问它为什么趴着。",
+      "known_at_this_moment": "我知道本示例开关和导线那面朝主板；凯刚看懂里面才是硅片。",
+      "intent": "我要用眼前朝向回答他，并指给他看电和信号从哪面进出。",
+      "natural_zh": "它是倒扣着装的：有开关和导线的那一面朝下，对着主板，电和信号就从这一面进出。",
+      "natural_en": "It's mounted upside down. The side with switches and wiring faces the motherboard, and that's where power and signals go in and out.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "倒扣、哪面朝下、从哪面进出是同一空间关系，原文足以配合翻转前画面；双语自然，可保留。",
+      "issue": null,
+      "original_zh": "它是倒扣着装的：有开关和导线的那一面朝下，对着主板，电和信号就从这一面进出。",
+      "original_en": "It's mounted upside down. The side with switches and wiring faces the motherboard, and that's where power and signals go in and out."
+    },
+    {
+      "id": "l22",
+      "heard_or_seen": "我刚说芯片倒扣着，凯说那就翻过来看。",
+      "known_at_this_moment": "我能翻的是结构示意，不是让运行中的真实芯片自己翻身。",
+      "intent": "我要答应他的观察办法，把眼前演示的边界顺口说清。",
+      "natural_zh": "行，我们把这个示意模型翻过来，看清楚点。真装在手机里时，它还是刚才那个朝向。",
+      "natural_en": "Sure. Let’s turn the model over so we can see it. Inside the phone, it stays facing the way it was.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文“真的芯片可不会翻”像提醒常识，英文 a real chip doesn’t do that 也含糊；我应说明我们翻的是示意模型及目的，既承接他的行动又不训他。",
+      "issue": "guide_tone_and_model_boundary",
+      "original_zh": "行，为了看清楚，我们把它翻过来。先说好，真的芯片可不会翻。",
+      "original_en": "Okay, let's flip it so we can see. Just to be clear, a real chip doesn't do that."
+    },
+    {
+      "id": "l24",
+      "heard_or_seen": "我看见凯俯瞰分区，他只问哪块是CPU。",
+      "known_at_this_moment": "我知道各区共同依靠底部开关；凯此时在辨位置，还没问全部区域的共同点。",
+      "intent": "我要指出CPU，让他继续找开关，不先替他上分类课。",
+      "natural_zh": "这块就是CPU。其他区的名字先放一放，我们先找开关。",
+      "natural_en": "Right here—that’s the CPU. We can leave the other names for now. Let’s find those switches.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文“后面就看它们的共同点”像说明节目安排，英文 focus on what these regions share 也像课堂指令；先回答位置再保留寻找开关的行动目标。共同依靠晶体管的事实由紧接的l28回答，不删除全段知识。",
+      "issue": "lesson_agenda_in_dialogue",
+      "original_zh": "这块是 CPU。别的区先不记名字，后面就看它们的共同点：最底下的开关。",
+      "original_en": "This is the CPU. Let's skip the other names and focus on what these regions share: the switches at the bottom."
+    },
+    {
+      "id": "l25",
+      "heard_or_seen": "我刚指给凯看CPU，示意分区颜色亮起又褪去。",
+      "known_at_this_moment": "我知道此处颜色人为添加，凯可能把我刚才的指认当作真实颜色可辨。",
+      "intent": "我要告诉他我们如何标出这些区。",
+      "natural_zh": "这些区是靠我们加的颜色才分出来的。从上面直接看，可没这么好认。",
+      "natural_en": "The colors we added are what let you tell these regions apart. You couldn’t identify them like this just by looking down from above.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "“不过说实话 / But honestly”像先前在隐瞒，不符合向导正常说明示意的态度。用刚指认的颜色作解释，保留俯视不能这样分区的限定。",
+      "issue": "needless_confession_tone",
+      "original_zh": "不过说实话，从上面看，其实分不清这些区。这些颜色，是我们涂上去的。",
+      "original_en": "But honestly, you couldn't tell these regions apart from up here. We added these colors ourselves."
+    },
+    {
+      "id": "l28",
+      "heard_or_seen": "凯看着几个分区，问开关到底在哪个区。",
+      "known_at_this_moment": "我知道每个区都靠晶体管，区别在器件和接法；凯的问题仍是位置。",
+      "intent": "我要先直接告诉他不是只有某一区有。",
+      "natural_zh": "这些区里都有。它们都靠晶体管干活，只是用的器件、接起来的方式不同，做的事也不同。",
+      "natural_en": "All of them have transistors. They do different jobs because the components and the way they’re connected are different.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文事实成立，但“器件和接法不同，功能也不同”是教材句，没把全区回答落地。用“都有 / All of them”接问，再解释为何做不同的事。",
+      "issue": "answer_needs_direct_anchor",
+      "original_zh": "这些区都靠晶体管工作。器件和接法不同，功能也不同。",
+      "original_en": "All these areas run on transistors. Different components and connections do different jobs."
+    },
+    {
+      "id": "l30",
+      "heard_or_seen": "我听见凯抱怨站了这么久还是没看到开关，眼前开关被导线盖着。",
+      "known_at_this_moment": "我知道要穿过十几层导线才到开关层。",
+      "intent": "我要解释他为什么看不到，然后继续带路。",
+      "natural_zh": "因为它们在最底下，上面还压着十几层导线。往下走。",
+      "natural_en": "Because they're at the very bottom, under more than a dozen layers of wiring. Let's head down.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "解释障碍后立刻给行动“往下走 / Let’s head down”，是向导对现场问题的自然回答。双语保留。",
+      "issue": null,
+      "original_zh": "因为它们在最底下，上面还压着十几层导线。往下走。",
+      "original_en": "Because they're at the very bottom, under more than a dozen layers of wiring. Let's head down."
+    },
+    {
+      "id": "l32",
+      "heard_or_seen": "我听到原输入中的凯把层叠导线认作开关。",
+      "known_at_this_moment": "我刚说过十几层导线，因此他的误认有衔接疑点；但就这一句问题，我知道眼前确实是导线。",
+      "intent": "我要纠正这次指认并说明主要材料。",
+      "natural_zh": "不是，这些是导线，大多是铜的，一共十几层。",
+      "natural_en": "Nope, these are wires, mostly copper. There are more than a dozen layers.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "孤立看原对话，“不是 / Nope”确实接得上凯的误认，铜与层数也在指眼前东西，保留原输入下判定。上文已告知导线造成的重复误认要由对手衔接解决；若l31改成认出导线，必须同步改l32，另列候选。",
+      "issue": null,
+      "original_zh": "不是，这些是导线，大多是铜的，一共十几层。",
+      "original_en": "Nope, these are wires, mostly copper. There are more than a dozen layers."
+    },
+    {
+      "id": "l33",
+      "heard_or_seen": "我和凯正在穿过不同粗细的导线，他刚用立交桥描述它们。",
+      "known_at_this_moment": "我知道上层承担较长距离和供电，下层靠近开关、短而密。",
+      "intent": "我要沿用他的道路印象，让他看出上下层不同。",
+      "natural_zh": "上层要送电、跑远路，像高速公路，又粗又宽。靠近开关的线路又短又多，下层就像小巷，又细又密。",
+      "natural_en": "Up top, long, thick routes carry power and signals like highways. Below, short, narrow connections near the switches form crowded alleys.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "道路比喻来自凯刚才的观察，粗宽与细密又有画面承接；是在指眼前两种线路，不是无缘无故换比喻。双语可留。",
+      "issue": null,
+      "original_zh": "上层要送电、跑远路，像高速公路，又粗又宽。靠近开关的线路又短又多，下层就像小巷，又细又密。",
+      "original_en": "Up top, long, thick routes carry power and signals like highways. Below, short, narrow connections near the switches form crowded alleys."
+    },
+    {
+      "id": "l34",
+      "heard_or_seen": "我看到线路互相交叉、相邻层换向，还有短柱贯通局部层间。",
+      "known_at_this_moment": "我知道绝缘防短路，换向利于布线，短柱承担需要接通处的连接；凯还不懂交叉与连接区别。",
+      "intent": "我要让他顺着眼前看清“看似交叉”和“真的接上”如何区分。",
+      "natural_zh": "看两层之间，隔着绝缘材料，交叉的线才不会短路。旁边这一层换了个方向，布线时常常这样安排，线更好走。真要上下接通，就从这些短柱过去。",
+      "natural_en": "See the insulation between the layers? It keeps crossing wires from shorting out. Neighboring layers often run in different directions so the wires are easier to route. Where they do need a connection between layers, these short posts join them.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文三个事实准确分开，但连续三个主语像说明书。改为指层间材料、指换向、再指短柱，三段仍按同一画面走；绝缘与换向的因果完全分开，“常常 / often”和按需连接保留。",
+      "issue": "detached_description",
+      "original_zh": "上下层之间有绝缘材料，交叉的线路才不会短路。相邻层常常换个方向，方便布线。要上下接通，就走这些短柱。",
+      "original_en": "Insulating material separates the layers, so crossing wires don't short out. Neighboring layers often run in different directions to make routing easier. Short posts connect the layers where needed."
+    },
+    {
+      "id": "l36",
+      "heard_or_seen": "我看到蓝白信号快速拐弯，凯把那速度当成电子跑得快。",
+      "known_at_this_moment": "我知道暖色点代表电子，蓝白光表现信号；凯刚混淆两者。",
+      "intent": "我要让他把视线移到真正代表电子的小点上。",
+      "natural_zh": "你看导线里这些橙黄色的小点，它们才是电子。它们可没跟着那道光一路跑过去。",
+      "natural_en": "See those little orange dots in the wire? Those are the electrons. They don't travel along with that light.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "指给他看点的颜色再说明没随光一路跑过去，是针对刚出现的误认；不需要额外术语，双语保留。",
+      "issue": null,
+      "original_zh": "你看导线里这些橙黄色的小点，它们才是电子。它们可没跟着那道光一路跑过去。",
+      "original_en": "See those little orange dots in the wire? Those are the electrons. They don't travel along with that light."
+    },
+    {
+      "id": "l37",
+      "heard_or_seen": "我刚指出电子小点，凯正看它们只在局部挪动，而信号已往前传。",
+      "known_at_this_moment": "我知道电子慢漂移与电场变化传播要区分；眼前没有机械碰撞推进证据。",
+      "intent": "我要解释为什么点没跑远，信号却往前了。",
+      "natural_zh": "这些电子只是在附近挪动，没一路跑到前面去。传得快的是电场的变化，你那一下就是这样往前传的。",
+      "natural_en": "Those electrons only move a little locally. They don’t race all the way ahead. The change in the electric field travels much faster—that’s how your tap moves along.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文“原地挤一挤”主动引出碰撞挤压意象；英文 jiggle in place 又把局部挪动说成抖动。用看见的局部挪动加电场变化传出去即可，后续凯提出地铁比喻再回答边界。",
+      "issue": "mechanical_metaphor_before_boundary",
+      "original_zh": "电子只是在原地挤一挤、挪一小步。传得快的是电场，它把那一下推了过去。",
+      "original_en": "The electrons jiggle in place and drift slightly. The electric field carries that push forward much faster."
+    },
+    {
+      "id": "l41",
+      "heard_or_seen": "我看到凯拿手机对焦失败，听见他在催手机。",
+      "known_at_this_moment": "我知道此处细节受可见光尺度限制，继续对焦不能解决。",
+      "intent": "我要先拦住他和手机较劲，让他愿意看原因。",
+      "natural_zh": "不怪你的手机，是光本身太粗了。",
+      "natural_en": "Your phone isn't the problem. Light itself is too blunt a tool for this.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“不怪你的手机”正接他的话，“光太粗 / too blunt a tool”是待下一句解释的比喻，短而有对象。双语保留，必须紧接波长与间距比较。",
+      "issue": null,
+      "original_zh": "不怪你的手机，是光本身太粗了。",
+      "original_en": "Your phone isn't the problem. Light itself is too blunt a tool for this."
+    },
+    {
+      "id": "l42",
+      "heard_or_seen": "我刚说不是手机问题，眼前正把彩虹光波和纳米结构摆在同一尺度。",
+      "known_at_this_moment": "我知道可见光波长四百到七百纳米，结构中心间距几十纳米，普通光学显微镜难分辨；凯不熟悉波长。",
+      "intent": "我要拿同尺度的两样东西比较，让他明白为何一直放大也看不清。",
+      "natural_zh": "看这道光波，可见光的波长是四百到七百纳米。再看这些导线和晶体管的结构，从一个中心到旁边那个中心，只有几十纳米，挤得这么近。普通光学显微镜也很难把它们分开看清，光是放大还不够。",
+      "natural_en": "Look at the light wave next to those structures. Visible light has a wavelength of 400 to 700 nanometers. The centers of neighboring wire and transistor features here are only tens of nanometers apart. They’re so close together that even an ordinary optical microscope struggles to tell them apart. Simply making the image bigger won’t fix that.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文从定义起步，英文 spans 400 to 700 没说 spans 的是波长，center-to-center spacing/resolve 连用是教材口吻。改为先指光波再指结构，保留波长、中心距、普通显微镜和单靠放大无效的限定。",
+      "issue": "technical_register",
+      "original_zh": "可见光的波长是四百到七百纳米。这里的导线和晶体管，相邻结构的中心间距只有几十纳米，普通光学显微镜很难分清。不是继续放大就能解决。",
+      "original_en": "Visible light spans 400 to 700 nanometers. Here, neighboring wire and transistor features have center-to-center spacing of tens of nanometers, so ordinary optical microscopes struggle to resolve them. More magnification won't help."
+    },
+    {
+      "id": "l43",
+      "heard_or_seen": "我正让凯看到同一个结构示意退成灰色，刚解释手机为什么拍不清。",
+      "known_at_this_moment": "我知道工程师使用电子显微镜、原图灰度；我们眼前仍是结构示意而非原照片，颜色为区分而加。",
+      "intent": "我要说明工程师用什么拍，并解释眼前颜色的来历。",
+      "natural_zh": "工程师要拍这些结构，会用电子显微镜，原图是灰的。我们这个示意里，进芯片后看到的材料颜色都是后来加上的，好分清哪儿是哪儿。",
+      "natural_en": "Engineers use electron microscopes to image these structures, and the raw images are gray. In our model, we added the colors you’ve been seeing inside the chip so we can tell the materials apart.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原中文“所以进芯片以后”是时间叙述插进因果，英文也没明确眼前是示意，可能让下一句把模型认成原电镜照片。加示意的称呼，原图灰度与后加颜色分开说。",
+      "issue": "model_and_image_boundary",
+      "original_zh": "工程师拍这儿，用的是电子显微镜，原图是灰的。所以进芯片以后，这些材料的颜色都是我们后加的，方便区分。",
+      "original_en": "Engineers use electron microscopes here, and the raw pictures are gray. We added colors to the chip's materials so we can tell them apart."
+    },
+    {
+      "id": "l46",
+      "heard_or_seen": "我听见凯问墙还是缝是三纳米，画面标出相邻墙的中心。",
+      "known_at_this_moment": "我知道示例栅距约五十纳米，三纳米是工艺名；凯正等一个指认答复。",
+      "intent": "我要先告诉他眼前两堵墙的实际间距，再去回答三纳米的含义。",
+      "natural_zh": "你说的这些墙，叫栅极。我们这里用一种先进工艺举例：从这道栅极的中心到旁边那道，大约五十纳米。照这个间距排，一根头发那么宽，能排一千六到两千道。",
+      "natural_en": "Those walls you’re pointing at are the gates. In the advanced process we’re using as an example, their centers are about 50 nanometers apart. At that spacing, you could fit 1,600 to 2,000 across the width of a hair.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "“拿一种先进工艺举例”把具体问题暂时换成课堂讲义；先指他叫墙的东西，仍保留仅以一种先进工艺举例、中心距约五十、头发宽度换算。l47仍需紧接解释工艺名。",
+      "issue": "delayed_answer",
+      "original_zh": "拿一种先进工艺举例：这些竖墙叫{栅极|珊极}，相邻{栅极|珊极}的中心间距约五十纳米。按这个间距，一根头发那么宽，能排一千六到两千道。",
+      "original_en": "In one advanced process, these walls are called gates. Their centers are about 50 nanometers apart, so 1,600 to 2,000 gates could fit side by side across one hair."
+    },
+    {
+      "id": "l47",
+      "heard_or_seen": "我刚给凯看了五十纳米的栅距，他还在找广告里说的三纳米。",
+      "known_at_this_moment": "我知道三纳米是工艺代号，不直接对应某条边。",
+      "intent": "我要解释为什么他在墙和缝里找不出那一个尺寸。",
+      "natural_zh": "你说的三纳米，是工艺代号，就像车的型号，不是说这里有哪条边正好三纳米。所以拿尺子找，是找不到它对应哪一条边的。",
+      "natural_en": "The “three nanometer” part is the process name, like a car model. It doesn’t mean one particular edge here measures three nanometers, so there isn’t a matching edge for you to find with a ruler.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "“你可别指望 / don’t expect”像纠正凯不该有的期待，而他的提问合理。用“你说的三纳米”把话还给原问，保留车型号比喻与不直接对应一条边。",
+      "issue": "unearned_admonishment",
+      "original_zh": "至于三纳米，你可别指望拿尺子在这里量出来。它是工艺代号，就像车的型号，不直接对应哪一条边。",
+      "original_en": "So don't expect to measure three nanometers with a ruler here. It's a process name, like a car model. It doesn't match any single edge."
+    },
+    {
+      "id": "l50",
+      "heard_or_seen": "我看见凯绕着不动的开关找把手，他问到底怎么开关，眼前出现硅片和包围它的栅极。",
+      "known_at_this_moment": "我知道纳米片模型的结构，也知道开关不靠机械把手；凯最想知道的是哪儿在起作用。",
+      "intent": "我要先接住找把手这件事，再指他需要看的硅片和栅极。",
+      "natural_zh": "这里没有会动的把手。先看里面：我们用一种先进的纳米片开关来示意，这三四片薄硅片像桥一样连着两头，每片大约六纳米厚。外面的栅极，从四面包住每一片。",
+      "natural_en": "There’s no moving handle here. Look inside this model of an advanced nanosheet switch: three or four thin silicon sheets connect the two ends, like little bridges. Each is about six nanometers thick, and the gate wraps around all four sides of every sheet.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文直接从“我们拿一种先进的……”开始，英文 Picture… 还像让站在结构旁的人凭空想象，两者都把他的当前疑惑晾在一边。先告诉他别在此找会动的把手，再指眼前，保留示意、三四片、约六纳米和四面包围。",
+      "issue": "ignored_current_question",
+      "original_zh": "我们拿一种先进的纳米片开关来示意：三四片薄硅片像桥一样连着两头，每片大约六纳米厚。{栅极|珊极}从四面包住每一片。",
+      "original_en": "Picture an advanced nanosheet switch. Three or four super-thin silicon sheets, each about six nanometers thick, connect the two ends. The gate wraps around every sheet."
+    },
+    {
+      "id": "l51",
+      "heard_or_seen": "我听见凯要找把手，眼前正切到会咔哒吸合的继电器对比。",
+      "known_at_this_moment": "我知道早年有些计算机确实用机械接触的继电器，能用来承接他的想象；继电器并非手动把手。",
+      "intent": "我要承认他预想的机械动作有来由，再让他看眼前的区别。",
+      "natural_zh": "你想的那种会动一下才接通的开关，早年有些计算机还真用过。它们用继电器，一通电，铁片被吸过去，咔哒一声，就接通了。",
+      "natural_en": "That handle you want? Some early computers did have something like that. They used relays. Apply power, and an electromagnet pulls a piece of iron over. Click—the contacts touch.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "keep"
+      },
+      "reason": "中文“你说的把手……还真有”把机械动作说成真的把手，英文 something like that 已保留类比边界可留。中文改成“会动一下才接通的开关”，不增加历史内容。",
+      "issue": "literal_handle_claim",
+      "original_zh": "你说的把手，早年有些计算机还真有。它们用继电器，一通电，铁片就被吸过去，咔哒一声，接通。",
+      "original_en": "That handle you want? Some early computers did have something like that. They used relays. Apply power, and an electromagnet pulls a piece of iron over. Click—the contacts touch."
+    },
+    {
+      "id": "l52",
+      "heard_or_seen": "我刚让凯看过继电器的吸合动作，画面切回静止的晶体管。",
+      "known_at_this_moment": "我知道这里开关没有机械零件运动；凯会把两种开关对照看。",
+      "intent": "我要把注意力拉回眼前这个静止结构。",
+      "natural_zh": "可这里，没有任何零件会动。",
+      "natural_en": "But here, not a single part moves.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“可这里 / But here”有明确刚展示的对比对象，短句落在静止画面上很自然。双语保留；若l50采用新版本，需要剪辑时避免相邻重复强调，但中间的继电器演示使此处仍有作用。",
+      "issue": null,
+      "original_zh": "可这里，没有任何零件会动。",
+      "original_en": "But here, not a single part moves."
+    },
+    {
+      "id": "l54",
+      "heard_or_seen": "我刚听见凯问“还算开关吗”，硅片完整却未导通的状态正在眼前。",
+      "known_at_this_moment": "我知道这个示例是N型晶体管，未施加相应栅压时关断；凯还没把开关理解成通断。",
+      "intent": "我要先答“算”，再请他看它现在怎样断着。",
+      "natural_zh": "算，开关要看能不能控制通断。你看我们这个N型晶体管，栅极还没加电压，现在是断着的。先看看为什么。",
+      "natural_en": "It does. What matters is whether it can control the connection. Look at this N-type transistor: with no voltage on the gate, it’s off. Let me show you why.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文直接转讲为何关断，漏答“算不算”；英文末尾 Why? 像考一个还没被教过的人。先给肯定再展示状态，不逼凯猜机制；“这种”范围保留。",
+      "issue": "missed_question_and_quiz_tone",
+      "original_zh": "这种 N 型晶体管，平时是断的。先看看为什么。",
+      "original_en": "This N-type transistor is normally off. Why?"
+    },
+    {
+      "id": "l56",
+      "heard_or_seen": "凯指出硅里本来就有电子，怀疑为什么还断着。",
+      "known_at_this_moment": "我知道有电子不等于形成接通两端的通道。",
+      "intent": "我要承认他的观察，再指出少了什么。",
+      "natural_zh": "有电子，可它们还没连成通道，把两头接通。所以现在是断的。",
+      "natural_en": "It does, but they haven't formed a channel connecting the two ends. So right now, it's off.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“有电子，可……”直接接他的反问；两端未接通正解释当前关态，双语自然，保留。",
+      "issue": null,
+      "original_zh": "有电子，可它们还没连成通道，把两头接通。所以现在是断的。",
+      "original_en": "It does, but they haven't formed a channel connecting the two ends. So right now, it's off."
+    },
+    {
+      "id": "l58",
+      "heard_or_seen": "凯刚复述硅片还在，只是通道没有，正看着完整硅片。",
+      "known_at_this_moment": "我知道他已分清材料与导电状态，不必再教同一结论。",
+      "intent": "我要确认他的理解，并把他的目光引到栅极的控制动作。",
+      "natural_zh": "对，硅片不用动，电子聚起来就能形成导电通道。看栅极怎么控制它。",
+      "natural_en": "Exactly. The silicon can stay put while the electrons gather into a conducting channel. Watch how the gate controls that.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "中文又说实体路，英文连续重复 silicon stays 和 physical road，把凯刚讲明白的意思重新讲一遍。用一次确认加电子聚成导电通道，顺势转栅极；知识仍保留。",
+      "issue": "redundant_reteaching",
+      "original_zh": "对。不是铺出一条实体路，而是电子聚成通道。看{栅极|珊极}怎么做。",
+      "original_en": "Right. We're not building a physical road. The silicon stays in place. More electrons make it conductive. Watch the gate do it."
+    },
+    {
+      "id": "l59",
+      "heard_or_seen": "我正在指栅极，画面显出它和硅片间那层很薄的绝缘材料。",
+      "known_at_this_moment": "我知道电场能隔着绝缘层作用，正常工作时仍可能有极小栅漏电；凯还没问绝缘层。",
+      "intent": "我要指清两者之间有什么，让随后隔层拉电子有可见依据。",
+      "natural_zh": "珊极和硅片间，隔着一层极薄的绝缘层。电场能透过去。珊极漏进硅的电流，正常工作时也极小。",
+      "natural_en": "A very thin insulator separates the gate from the silicon. The field acts through it, but any gate leakage into the silicon is normally tiny.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "原文三句围绕眼前这一层材料，英文 but 也清楚区分场作用与极小漏电；不是无端跳知识。可保留，漏电一句要伴随绝缘层特写，不把它读成旁注免责。",
+      "issue": null,
+      "original_zh": "{栅极|珊极}和硅片间，隔着一层极薄的绝缘层。电场能透过去。{栅极|珊极}漏进硅的电流，正常工作时也极小。",
+      "original_en": "A very thin insulator separates the gate from the silicon. The field acts through it, but any gate leakage into the silicon is normally tiny."
+    },
+    {
+      "id": "l60",
+      "heard_or_seen": "我准备让演示栅极加电压，凯看着绝缘层两边的变化。",
+      "known_at_this_moment": "我知道本N型示例用足够高的正栅压导通；原稿l67才说这个限定。",
+      "intent": "我要当着他示范一次，让他看电子怎么聚过来。",
+      "natural_zh": "现在，给栅极加上足够高的正电压。看，电场穿过绝缘层，把硅里的电子吸到绝缘层附近。",
+      "natural_en": "Now let’s put a high enough positive voltage on the gate. See? The electric field reaches through the insulator and pulls electrons in the silicon toward that layer.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "动作邀请与“看”本来很自然；但此处第一次实际加压，应该把已有l67的“足够高的正电压”提前说清，避免听成任意电压即可。不是新事实，只把本集既有限定放在示范发生时。",
+      "issue": "late_condition",
+      "original_zh": "现在，给{栅极|珊极}加上电压。看，电场穿过绝缘层，把硅里的电子吸到绝缘层附近。",
+      "original_en": "Now let's put a voltage on the gate. See? The electric field reaches through the insulator and pulls electrons in the silicon toward the insulating layer."
+    },
+    {
+      "id": "l61",
+      "heard_or_seen": "我和凯正看电子聚向绝缘层附近并形成连续通道。",
+      "known_at_this_moment": "我知道通道贯通后两端导通，凯需要把聚集与通断接上。",
+      "intent": "我要在变化发生时指给他看接通这一刻。",
+      "natural_zh": "电子越聚越多，连成一条通道。两头，通了。",
+      "natural_en": "More and more electrons gather there and form a continuous channel. The two ends are connected.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "中文“两头，通了”适合留出观看停顿；英文 continuous channel 和 connected 同样跟着可见动作。双语保留，不额外延伸。",
+      "issue": null,
+      "original_zh": "电子越聚越多，连成一条通道。两头，通了。",
+      "original_en": "More and more electrons gather there and form a continuous channel. The two ends are connected."
+    },
+    {
+      "id": "l62",
+      "heard_or_seen": "我刚让凯看到了导通，接下来演示撤去栅压。",
+      "known_at_this_moment": "我知道撤压后电子散开、通道消失，结构本身不移动。",
+      "intent": "我要让他比较同一个开关的另一个状态。",
+      "natural_zh": "再把电压撤掉：电子散开，通道没了，又断了。",
+      "natural_en": "Now take the voltage away. The electrons spread out, the channel disappears, and it's off again.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“再 / Now”紧接上一动作，散开—通道没了—关断按眼前过程发生，双语保留。",
+      "issue": null,
+      "original_zh": "再把电压撤掉：电子散开，通道没了，又断了。 [停1]",
+      "original_en": "Now take the voltage away. The electrons spread out, the channel disappears, and it's off again. [pause 1]"
+    },
+    {
+      "id": "l63",
+      "heard_or_seen": "凯刚完整看完加压和撤压，眼前结构始终没动。",
+      "known_at_this_moment": "我知道他起初找把手的疑惑还需要这次演示给答案。",
+      "intent": "我要把刚见到的变化和他最初的问题扣上。",
+      "natural_zh": "从头到尾，没有一个机械零件在动。变化的，是电场和电子的分布。",
+      "natural_en": "The whole time, not one mechanical part moved. What changed was the electric field and where the electrons were.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "这是演示后的有用回扣：机械不动与场、电子分布改变对照明确，没有凭空总结情绪。双语保留。",
+      "issue": null,
+      "original_zh": "从头到尾，没有一个机械零件在动。变化的，是电场和电子的分布。",
+      "original_en": "The whole time, not one mechanical part moved. What changed was the electric field and where the electrons were."
+    },
+    {
+      "id": "l65",
+      "heard_or_seen": "凯指着绝缘层问，隔着东西又碰不到，凭什么能拉电子。",
+      "known_at_this_moment": "我知道只能借磁铁说明不接触也能作用，真正机制是电场，不能说成磁场。",
+      "intent": "我要先让他想起熟悉的隔物作用，再把相似处与不同处讲明。",
+      "natural_zh": "你玩过磁铁吧？隔着桌子，铁屑也会跟着磁铁走，不碰到也能拉动。这里也是不用碰到就能起作用，不过拉电子的是电场，隔着那层绝缘材料也能起作用，不是磁场。",
+      "natural_en": "You know how a magnet can move iron filings even through a tabletop? It's pulling without touching them. Something similar is happening here, except this is an electric field, not a magnetic one.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "keep"
+      },
+      "reason": "英文已经先说明 pulling without touching 再划清电场磁场，顺着他的疑问自然。中文从磁铁例子突然跳“是电场……不是磁场”，缺了类比只借隔物作用这一桥梁，补上即可。",
+      "issue": "analogy_bridge",
+      "original_zh": "你玩过磁铁吧？隔着桌子，铁屑也会跟着磁铁走。是电场隔着绝缘层拉电子，不是磁场。",
+      "original_en": "You know how a magnet can move iron filings even through a tabletop? It's pulling without touching them. Something similar is happening here, except this is an electric field, not a magnetic one."
+    },
+    {
+      "id": "l67",
+      "heard_or_seen": "凯刚明白没有隐藏小机关，半信半疑地说就这样。",
+      "known_at_this_moment": "我知道他已经看过一次通断，原理边界限于这个N型例子。",
+      "intent": "我要确认这确实就是控制方法，不再加一轮讲解。",
+      "natural_zh": "就这样。珊极正电压够高，通。撤掉，断。",
+      "natural_en": "That's it. Enough positive voltage turns it on. Take it away, and it turns off.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "“就这样 / That’s it”有明确情绪回应；足够高正电压与撤压两状态也正好收束他的问题，短句是此刻的反应而非为镜长硬截。双语保留。",
+      "issue": null,
+      "original_zh": "就这样。{栅极|珊极}正电压够高，通。撤掉，断。",
+      "original_en": "That's it. Enough positive voltage turns it on. Take it away, and it turns off."
+    },
+    {
+      "id": "l69",
+      "heard_or_seen": "凯绕着器件看，问为什么四面包得那么严，一面不够吗。",
+      "known_at_this_moment": "我知道更完整包围通常控制更好、关态漏电更少，仍非零漏电。",
+      "intent": "我要解释四面包围到底换来什么。",
+      "natural_zh": "珊极包得越完整，通常越管得住通道，断开时漏电也越少。但不是绝对不漏，还可能有少量电流漏过去。",
+      "natural_en": "The more the gate wraps, the better it usually controls the channel. Less current leaks when it's off, but off doesn't mean zero current. A tiny amount can get through.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "答案直接对应包围的用处，通常和非零限定都自然嵌在因果里；没有引入新问题。双语保留。",
+      "issue": null,
+      "original_zh": "{栅极|珊极}包得越完整，通常越管得住通道，断开时漏电也越少。但不是绝对不漏，还可能有少量电流漏过去。",
+      "original_en": "The more the gate wraps, the better it usually controls the channel. Less current leaks when it's off, but off doesn't mean zero current. A tiny amount can get through."
+    },
+    {
+      "id": "l70",
+      "heard_or_seen": "我和凯正看平面、鳍式、环绕结构依次变化。",
+      "known_at_this_moment": "我知道这些结构变化与控制通道有关；凯刚听完包围的好处，但不熟悉“器件演进”这种说法。",
+      "intent": "我要顺着眼前变化指给他看，栅极怎样越来越包住通道。",
+      "natural_zh": "所以你看，原来是平面的，后来通道竖起来，像一道鳍，再到这里，栅极从四面把它包住。",
+      "natural_en": "That’s why the shapes changed. See how the flat structure becomes an upright fin? Then here, the gate wraps around all four sides.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文是百科式历史结语，英文 design evolved 尤明显；改为“看”与“这里”，让讲解落在变形画面，平面—竖鳍—四面包围顺序保留。",
+      "issue": "detached_evolution_summary",
+      "original_zh": "所以器件从平面结构，变成竖起的鳍式沟道，再变成{栅极|珊极}四面全包。",
+      "original_en": "That's why the design evolved from flat layers to upright fin channels, and now to gates wrapping all four sides."
+    },
+    {
+      "id": "l72",
+      "heard_or_seen": "凯认出自己的点击信号，接着问开关通断怎么跟照片消息有关。",
+      "known_at_this_moment": "我知道高低电压常表示一和零，开关产生传递信号；凯还没听到二进制这座桥。",
+      "intent": "我要先让他知道通断能控制携带一和零的电压信号。",
+      "natural_zh": "芯片里，常用高、低两种电压表示一和零。开关的通断，用来产生和传递这些信号。",
+      "natural_en": "In a chip, high and low voltages often represent ones and zeros. Switches turn on and off to create and pass along these signals.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "原文是必要的第一步回答，常用 / often 保留范围，随后反相器才演示组合；不用为了聊天添加反问。双语保留。",
+      "issue": null,
+      "original_zh": "芯片里，常用高、低两种电压表示一和零。开关的通断，用来产生和传递这些信号。",
+      "original_en": "In a chip, high and low voltages often represent ones and zeros. Switches turn on and off to create and pass along these signals."
+    },
+    {
+      "id": "l73",
+      "heard_or_seen": "我刚告诉凯高低电压表示一和零，两个开关的示意正组成输入输出反转电路。",
+      "known_at_this_moment": "我知道两个不同类型能组成反相器，但一个反相器自己不能存照片，要结合其他电路；凯还在等照片问题的答案。",
+      "intent": "我要让他看一个最简单的组合，再说清它和完整功能之间的距离。",
+      "natural_zh": "看这两个不同类型的开关，把它们接在一起：送进来一，出来是零；送进来零，出来是一。这就叫反相器。光靠这一个还存不了照片，得再和其他电路配合起来，才能做判断、存照片、放视频。",
+      "natural_en": "Watch these two different types of switches work together. Send in a one, and you get a zero. Send in a zero, and you get a one. That’s an inverter. This one circuit can’t store a photo on its own; it has to work with other circuits to make decisions, store photos, and play videos.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文“把两个……能做成反相器”先抛名词后解释，英文连续概括句像离开凯做科普旁白。先指两个不同类型的开关，演示输入输出，再给名称，最后回到他的照片问题；全部能力限定保留。",
+      "issue": "definition_before_demonstration",
+      "original_zh": "把两个不同类型的开关配合起来，能做成反相器：输入一，输出零。输入零，输出一。它自己不能存照片，要和其他电路组合，才能做判断、存照片、放视频。",
+      "original_en": "Two different types of switches can work together as an inverter. A one becomes a zero, and a zero becomes a one. An inverter can't store photos by itself. Different circuits work together to make decisions, store photos, and play videos."
+    },
+    {
+      "id": "l74",
+      "heard_or_seen": "凯在l71已经喊过点击信号来了，我们随后看完高低电压和反相器，此刻画面显示本级输出带动下一级。",
+      "known_at_this_moment": "我知道这是展开刚到达信号的作用，不是点击第二次才到；电压变化通过输出导线去下级。",
+      "intent": "我要让他看清这一下到达后具体改变了什么。",
+      "natural_zh": "看你那一下在这里做了什么：这个开关的栅极电压升高，通道通了，输出电压也跟着改变。这个变化再沿着导线传到下一级开关。",
+      "natural_en": "Now watch what your tap does here. The voltage rises at this switch’s gate, its channel conducts, and the output voltage changes. That change travels along the wire to the next stage.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原中文“你那一下到了”重复宣布已发生的抵达，英文也回到 reaches；像把演示当第一次发生。改为“看它在这里做了什么”，保留栅压、通道、输出电压、沿线影响下一级，且限定眼前这个开关而非所有类型同向导通。",
+      "issue": "repeated_arrival",
+      "original_zh": "你看，你那一下到了：{栅极|珊极}加电，通道通了。输出电压跟着改变，再沿导线影响下一级开关。",
+      "original_en": "Your tap reaches the gate: the channel conducts, changing the output voltage. A wire carries that change to the next stage."
+    },
+    {
+      "id": "l77",
+      "heard_or_seen": "我听见凯盯着局部放大窗一层层数到五，画面准备展示整片厚度。",
+      "known_at_this_moment": "我知道这个约六纳米示意模型对应四十几层，不能扩成所有方向、所有器件固定层数。",
+      "intent": "我要回应他的计数，让他感到这片硅究竟薄到哪一步。",
+      "natural_zh": "按这个六纳米的示意模型算，一片只有四十几层原子那么厚。这么薄的硅片，工程师真的能造出来。",
+      "natural_en": "In this six-nanometer example, each sheet is only forty-something atomic layers thick. Engineers really can make silicon sheets this thin.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "四十几层是对他正在数的直接回答，示意模型限定也明确；后半句强调能造出来，是眼前尺度带来的自然反应，双语保留。后接l78制造知识来源需另处理。",
+      "issue": null,
+      "original_zh": "按这个六纳米的示意模型算，一片只有四十几层原子那么厚。这么薄的硅片，工程师真的能造出来。",
+      "original_en": "In this six-nanometer example, each sheet is only forty-something atomic layers thick. Engineers really can make silicon sheets this thin."
+    },
+    {
+      "id": "l79",
+      "heard_or_seen": "我和凯离开原子局部放大窗，坐在晶体管阵列上，探索表还在手腕上。",
+      "known_at_this_moment": "我知道一路缩小的比例，凯一路看过尺度但没自己算总倍数。",
+      "intent": "我要让他回看这趟路到底走到了多小。",
+      "natural_zh": "猜猜，我们现在缩小了多少倍？",
+      "natural_en": "Guess how much smaller we are now.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "有表、有休息拍点，猜倍数是共同经历后的随口互动；不是让他猜未知半导体机制。双语保留。",
+      "issue": null,
+      "original_zh": "猜猜，我们现在缩小了多少倍？",
+      "original_en": "Guess how much smaller we are now."
+    },
+    {
+      "id": "l81",
+      "heard_or_seen": "凯看着表说才几格，猜一万倍。",
+      "known_at_this_moment": "我知道表是每格十倍、总七格多，人物现高约一百纳米，总缩小一千七百万倍。",
+      "intent": "我要把他看见的刻度和总倍率接起来。",
+      "natural_zh": "转了七格多，每格十倍。我们现在大概一百纳米高，比原来缩小了一千七百万倍。",
+      "natural_en": "Seven clicks and a bit, each making us ten times smaller. We're about 100 nanometers tall now, seventeen million times smaller than before.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "开头直接回应“几格”，再说当前身高与总倍率，近处参照与数字对应明确；约值限定保留，双语可留。",
+      "issue": null,
+      "original_zh": "转了七格多，每格十倍。我们现在大概一百纳米高，比原来缩小了一千七百万倍。",
+      "original_en": "Seven clicks and a bit, each making us ten times smaller. We're about 100 nanometers tall now, seventeen million times smaller than before."
+    },
+    {
+      "id": "l84",
+      "heard_or_seen": "原输入里凯问把芯片放大同样倍数后，每个开关的地盘是不是跟人差不多。",
+      "known_at_this_moment": "我知道示例平均分得面积一平方米多，整体面积约两个北京；这是按刚才倍率放大的面积。",
+      "intent": "我要回答他想象出来的大小，并让他把这巨大面积和手里小片对上。",
+      "natural_zh": "对，按刚才那个倍数放大，平均每个开关能分到一平方米多，整颗芯片的面积差不多有两个北京那么大。可缩回原来的大小，就只有指甲盖那么一小片，里面放着一两百亿个开关。",
+      "natural_en": "Yes. At that scale, each switch would have just over a square meter on average, and the whole chip would cover about twice Beijing’s area. Shrink it back down, and all those ten or twenty billion switches fit into that fingernail-sized slice.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "前半面积回答接得上，但“答案就是”忽然面向节目题目总结，英文 That’s how 也把比喻说成完整因果解释。明确“按刚才那个倍数放大”，再回到手里的小片；平均、约值、一两百亿都保留。",
+      "issue": "presenter_summary",
+      "original_zh": "对，平均每个开关能分到一平方米多。整颗芯片摊开，面积差不多两个北京。答案就是：指甲盖那么一小片，能放下一两百亿个开关。",
+      "original_en": "Yes. Each switch would take up just over a square meter on average. The chip would cover about twice Beijing's area. That's how a fingernail-sized slice holds ten or twenty billion switches."
+    },
+    {
+      "id": "l86",
+      "heard_or_seen": "我准备启动探索表返回，凯还在消化尺度对比。",
+      "known_at_this_moment": "我知道回程要开始，凯需要跟稳。",
+      "intent": "我要提醒他抓稳，并一起结束这次下探。",
+      "natural_zh": "抓稳，回家了。",
+      "natural_en": "Hold on. We're heading home.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "这是行动口令加共同目的地，简短有明确对象；双语保留。",
+      "issue": null,
+      "original_zh": "抓稳，回家了。",
+      "original_en": "Hold on. We're heading home."
+    },
+    {
+      "id": "l89",
+      "heard_or_seen": "我已和凯回到桌面，他自己按开关、导线、封装把过程捋一遍，最后问对吧。",
+      "known_at_this_moment": "我听到他的复述与本示例相符，他在等待确认。",
+      "intent": "我要给他的理解一个直接确认。",
+      "natural_zh": "对，就是这样。",
+      "natural_en": "Exactly. You've got it.",
+      "verdict": "keep",
+      "language_verdict": {
+        "zh": "keep",
+        "en": "keep"
+      },
+      "reason": "短肯定正好把发言权留给他；英文 You’ve got it 是对他说，不是对观众总结。双语保留。",
+      "issue": null,
+      "original_zh": "对，就是这样。",
+      "original_en": "Exactly. You've got it."
+    },
+    {
+      "id": "l91",
+      "heard_or_seen": "我刚听见凯再次追问只有通断怎么会做加法，他仍想继续。",
+      "known_at_this_moment": "我知道下一次继续进芯片讲组合运算；这次旅程已经结束。",
+      "intent": "我要保留他的这个问题，约他下次进去接着看。",
+      "natural_zh": "好，那下次我们接着进去，看看这些开关怎么一起算一加一。",
+      "natural_en": "Then next time we go in, let’s see how those switches work together to add one and one.",
+      "verdict": "change",
+      "language_verdict": {
+        "zh": "change",
+        "en": "change"
+      },
+      "reason": "原文“下一期 / for next time”先对节目排期交代，后才回应同行者。改为先接住他的好奇，再约下一次探索，不增加加法机制或预告新事实。",
+      "issue": "episode_scheduling_tone",
+      "original_zh": "这个呀，下一期，咱们接着进去看。",
+      "original_en": "Ah, that's for next time. We'll head back in and find out."
+    }
+  ],
+  "handoff_dependencies": [
+    "l24/l27：原l24已经说“这些区共同的最底下开关”，凯随后又问哪个区有；建议Lin l24只指CPU、保留找开关目标，l28再答每区都有。Kai自己的语气和最终问法由Kai角色代理决定。",
+    "l30/l31/l32：Lin l30已经交代上面是导线；原l31重复误认使l32虽能接眼前句子却与知识状态不连。父代理新意图是l31认出很多层导线，则l32必须由否定改确认，见proposed_handoff_lines；这不回写初审keep。",
+    "l37/l39：Lin需避免“挤一挤”先制造碰撞机制；原Kai l39能说出“电场、非碰撞、需时间”但此前未完整获教。父代理拟让Kai只提出挤地铁比喻，Lin可用新增l92解释相像和不同之处，保持这些必要限定而不让Kai背它们。",
+    "l43/l44：Lin应明确眼前是模型、原电镜图灰度。英文Kai原句“that’s an electron-microscope image”仍可能把模型当原照片；需Kai代理处理其确认对象，不由Lin替他盖通过。",
+    "l46/l47：两句连续时，l46应紧指眼前墙的实际示例尺寸，l47立即回三纳米工艺名；避免讲完头发换算后长期不答原问。",
+    "l49/l50/l51/l52/l53：当前问题是为什么不动也能开关。Lin l50先答没有会动的把手，再给结构；l51继电器作可见对照，l52拉回静止结构。若剪辑取消继电器演示，l52重复强调应一并复核。",
+    "l54/l55：Lin新句先答算开关，并明确栅极未加压；Kai随后“没加栅压也有电子”才有来自眼前和已知话语的依据，但他的完整知识状态仍由Kai代理决定。",
+    "l71/l72/l73/l74/l75：点击在l71已被认出，l74宜展开它现在造成的变化，不第二次宣布到达。l75可以是终于把现象看明白后的确认；实际剪辑需要避免另一次信号重新抵达。",
+    "l77/l78：Lin只说这么薄能造出来，不能因此假定Kai已知道整片同时制造。父代理拟将l78改问怎么造，Lin可用新增l93说明同片一起制造连接，事实来自原输入的l78与画面，不拓展制造步骤。",
+    "l79/l81：需先从原子局部放大窗回到两人和表，免得凯把原子画面倍率当作人物新缩小倍率。",
+    "l83/l84：原问题问平均单开关地盘，新Kai意图问整颗放大后多大，Lin应先答整体约两个北京，再补平均一平方米多，见proposed_handoff_lines；不得保留原先无对象的“对”。",
+    "l91：向导约同行者下次继续，下一期仍讲开关组合如何做加法；不增加具体制造或运算细节。"
+  ],
+  "proposed_handoff_lines": [
+    {
+      "id": "l32",
+      "condition": "仅当Kai l31采用“这么多层线，开关全压在底下啊？”或同义确认时使用。",
+      "natural_zh": "对，开关还在下面。眼前这些大多是铜线，得穿过这十几层才能下去。",
+      "natural_en": "Yes, the switches are still below us. Most of these wires are copper. We’ve got more than a dozen layers to go through.",
+      "reason": "改成确认，保留铜与层数；接住凯已经认出是导线的知识状态。"
+    },
+    {
+      "id": "l92",
+      "placement": "s11，紧接Kai的新l39地铁类比问题；新增ID保留现有编号。",
+      "condition": "Kai只问“就像挤地铁？我这边挪一下，那边也跟着挪一点？”等不自带科学结论的句子。",
+      "natural_zh": "像的是每个人只挪一点，变化却能传到远处。不过这里不是电子一个撞一个，是电场的变化往前传。传得很快，但也得花时间。",
+      "natural_en": "The similarity is that each person only moves a little, while the change can reach much farther. Here, though, it’s the change in the electric field that travels, not electrons bumping into one another. It travels very fast, but it still takes time.",
+      "reason": "回答凯当场提出的类比，明确相似处与边界；非碰撞和有限传播时间来自原l39，不是新知识扩展。"
+    },
+    {
+      "id": "l93",
+      "placement": "s19，紧接Kai由l78改出的制造问题。",
+      "condition": "Kai问薄硅片要做一两百亿个开关到底怎么造，不再断言自己已懂并行制造。",
+      "natural_zh": "是在整片硅上，把这些开关一起做出来，再连起来。你看，这一大片都是这样造的。",
+      "natural_en": "They’re made together on a whole slice of silicon and connected together. See that whole array? That’s how it’s made.",
+      "reason": "把原l78已有的制造信息还给有理由知道的向导，以画面的整片阵列回答；不增加光刻、步骤数量或“所有制造瞬间同步”等未经输入支持的细节。"
+    },
+    {
+      "id": "l84",
+      "condition": "仅当Kai l83改问“要是把芯片也放大这么多，会有多大？”时使用。",
+      "natural_zh": "按这个倍数放大，整颗芯片的面积差不多有两个北京那么大。平均到每个开关，能分到一平方米多。再缩回去，这一两百亿个开关，就都在指甲盖那么一小片里了。",
+      "natural_en": "At that scale, the whole chip would cover about twice Beijing’s area. Each switch would have just over a square meter on average. Shrink it back down, and all those ten or twenty billion switches are inside that fingernail-sized slice.",
+      "reason": "先回答凯改问的整体大小，再给平均单元尺度；保留倍数条件、面积、平均与约值，不拿身高直接等同面积。"
+    }
+  ],
+  "summary": {
+    "reviewed_line_count": 48,
+    "language_coverage": {
+      "zh": 48,
+      "en": 48
+    },
+    "keep_count": 22,
+    "change_count": 26,
+    "most_important": [
+      "l50/l54先回应凯的“没有把手还算开关吗”，不要转头先念结构定义、再考他为什么。",
+      "l16先反驳未提出的观点、l24讲节目安排、l84用“答案就是”、l91直接宣布下一期，几处是在对观众组织教材而非对凯说话。",
+      "l30-32、l37-39、l77-78、l83-84需跟对手改句一起验衔接，尤其专业限定应由有理由知道的Lin来回答。",
+      "l43画面模型与真实电镜照片、l60首次加压的正电压阈值、l74已抵达后的因果展示，需要在口语化时维持原有事实边界。"
+    ]
+  },
+  "frozen": true
+}

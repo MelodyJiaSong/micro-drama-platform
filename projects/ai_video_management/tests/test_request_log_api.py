@@ -12,7 +12,7 @@ from libs.infrastructure.readers.request_log__reader import RequestLogReader
 from tests.conftest import make_app
 
 
-def write_log(tmp_path, name="demo/episodes/ep01/request_log.md", count=5):
+def write_log(tmp_path, name="demo/episodes/ep01/_internal/request_log.md", count=5):
     file = tmp_path / "ai_videos" / name
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text("# 请求日志\n" + "".join("```json\n" + json.dumps({"event": "request", "n": i}) + "\n```\n" for i in range(count)), encoding="utf-8")
@@ -25,7 +25,7 @@ def test_reader_pages_newest_first_and_rejects_path_escape(tmp_path):
     assert reader.list().logs[0]["path"] == path
     result = reader.read(path, 1, 2)
     assert result.total == 5 and [e["n"] for e in result.entries] == [3, 2]
-    for invalid in ("../request_log.md", "ai_videos/../../outside/request_log.md", "ai_videos/demo/other.md"):
+    for invalid in ("../request_log.md", "ai_videos/../../outside/request_log.md", "ai_videos/demo/_internal/other.md"):
         with pytest.raises(FileNotFoundError):
             reader.read(invalid, 0, 5)
 

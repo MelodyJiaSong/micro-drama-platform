@@ -1,0 +1,98 @@
+{
+  "worker_id": "concept-final2",
+  "runtime": "kimi",
+  "independent": true,
+  "review_scope": "targeted:l21/l42_and_adjacent_turns",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "7de4d0b26afa94ba45619f7319e98bb88adc28a3c7497b99c1ecd52ffdc3e45b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "8c60d44fa933fa2e76b2ebc7b7e876dca1e31831ab97a5f6e269e15f5813fb51"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "17b854396dc13f69e9a7d941c8fc6e84c7a7613a3b9d886be0fd51362b525348"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "49f420ead16fe42a668b85daf6442c5b80f23c10b8f2d2f870191a4277820665"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "641070e278c89e22defb4297dc9cf530e0fa71dc2e7818299a149a76443639bc"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision250/concept.final.json",
+      "sha256": "5d6a8d1ed0cc7bf59d7f0d566a4f7d6f9f9d38095cf29dbd0c87235b3fd72697"
+    }
+  ],
+  "previous_blocker_review": {
+    "blocker_id": "B01",
+    "status": "closed",
+    "range": "script.md:s6/v7_30/l57; script.en.md:s6/v7_30/l57; storyboard/plan_v7.json:c06/v7_30; claims.json:C_l57",
+    "evidence": [
+      "中文l57已改为“开关、导线和这些功能区，得按任务配合，单靠哪一样都不够”，不再说“各个功能区，少哪一样都不行”。",
+      "英文同步为“have to work together as the task requires. None of them can do it alone”，与中文一样表达按任务协作和单靠不够，而非每种区域对每次任务都不可缺席。",
+      "plan的v7_30标题已改为“分层和分区一起配合”，note新增“强调按任务协作，不表示每个App必须调用所有区域”。",
+      "claims的C_l57明确登记“按任务协作，不要求每个App调用所有区域”。"
+    ],
+    "reason": "一审要求的语义收敛已在中文稿、英文稿、plan和claims四处落实。新句保留器件、互连与功能区共同完成任务的总结，同时消除了每个App必须使用全部功能区的过强含义。本轮只改l21/l42及其相关登记，不重开B01；B01维持关闭。"
+  },
+  "findings": [
+    {
+      "id": "T01",
+      "range": "script.md:s3/v7_11-v7_14/l20-l27; script.en.md:s3/l20-l27",
+      "status": "pass",
+      "evidence": [
+        "l20先说明细线就近连接、小柱接通不同层；新l21中文问“那两条线交叉，也算接上了吗？”，英文问“if two wires cross, does that mean they're connected?”。",
+        "l26紧接着以绝缘材料和“交叉不代表接上”回答，l27再限定只有设计好的垂直连接位置才接通；中英文保持同一问答顺序和限定。"
+      ],
+      "reason": "新l21是没有预设答案的观众提问，不产生“交叉必然连接”的事实断言，并为l26/l27提供了更自然的问题入口。中英问题含义完全相同，连接柱、绝缘和交叉线概念链保持正确。"
+    },
+    {
+      "id": "T02",
+      "range": "script.md:s5/v7_21-v7_22/l40-l43; script.en.md:s5/l40-l43",
+      "status": "pass",
+      "evidence": [
+        "l40-l41仍在图形区讨论大量相似计算的并行完成；新l42首句中文“对，很多相似的计算就是在这里一起完成的”直接肯定这一解释，英文为“Exactly. Many similar calculations are completed together here.”。",
+        "l42随后以“拍照时，图像处理区……／When you take a photo, this area processes what the camera captures”明确转向图像处理，l43继续总结夜景照片还依赖处理。"
+      ],
+      "reason": "新增首句补全了l41的并行计算问答，没有把并行计算归给通用计算区，也没有扩大为GPU只能做图形。后半句明确切换任务和区域，ISP处理摄像头信息、改善暗部和颜色的原有限定未改变；中英技术语义一致。"
+    },
+    {
+      "id": "T03",
+      "range": "storyboard/plan_v7.json:v7_11/v7_14/v7_21/v7_22",
+      "status": "pass",
+      "evidence": [
+        "v7_11引用l20-l21并以近处细线和连接柱建立问题，v7_14引用l26-l27并展示不同高度交叉线、绝缘和指定连接柱。",
+        "v7_21引用l40-l41并展示图形区并行单元，v7_22引用l42-l43并进入图像处理区的夜景处理。"
+      ],
+      "reason": "镜头分工继续支持两处问答。执行时v7_22开头应先承接v7_21的图形区语境，让l42首句的“这里／here”明确指图形区，补答完成后再随“拍照时”转入图像处理区；若镜头在首句前已完全切到ISP，指代会不够清楚。这是非阻断的视觉承接限定，不是新科学问题。"
+    },
+    {
+      "id": "T04",
+      "range": "claims.json:C_l20-C_l27/C_l40-C_l43; 当前双稿与plan结构",
+      "status": "pass",
+      "evidence": [
+        "claims的C_l21与C_l42 text分别等于当前中文新台词；全部51条claims text与当前中文逐句一致。",
+        "claims内双稿SHA与当前script.md、script.en.md匹配；中文、英文和plan仍为同一组51句且顺序一致。",
+        "C_l21的claim摘要仍概括为讲回近处互连和层间连接，C_l42的claim摘要只概括ISP，未完整覆盖新增交叉提问和并行补答。"
+      ],
+      "reason": "实际台词文本、指纹和镜头引用均已同步。两处claim摘要属于非阻断的元数据覆盖不完整，没有写入与新台词相反的科学断言，不影响本轮定向科学通过；后续若整理claims可将摘要补全。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "complete",
+  "summary": "定向终审通过。新l21以提问引出绝缘和“交叉不等于连接”，新l42先确认图形区并行计算再明确转向ISP，二者及相邻话轮均保持事实正确和中英语义一致，未引入新概念问题。51句双稿、plan与claims顺序保持一致，claims双稿指纹和全部中文文本匹配。此前B01关闭证据完整保留并维持关闭。另记录一个非阻断执行要求：v7_22须先承接图形区完成l42首句，再转入图像处理区，避免“这里”的视觉指代偏移。",
+  "limits": [
+    "本轮仅定向复核l21/l42、相邻话轮、对应镜头和相关claims登记，不重开其他场次或此前已经通过的概念范围。",
+    "未调用外部服务或重新检索科学来源；科学判断沿用既有已核研究边界。",
+    "未检查实际图片、视频、配音或剪辑；视觉承接意见针对plan与后续执行，不代表实际素材验收。",
+    "未修改任何制作源文件；本次仅写入concept.final2.json。"
+  ]
+}

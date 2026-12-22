@@ -1,0 +1,134 @@
+{
+  "worker_id": "/root/chip265_concept_first",
+  "audit_worker_key": "concept",
+  "runtime": "codex",
+  "stage": "revision274-design",
+  "role": "validator",
+  "status": "complete",
+  "angle": "三项局部概念与事实边界设计审",
+  "verdict": "design_supported_with_required_constraints",
+  "blockers": [],
+  "confidence": "high",
+  "reviewed_at": "2026-12-06T15:41:47+08:00",
+  "scope": {
+    "execution_mode": "independent-reviewer-followup",
+    "authoring_participation": false,
+    "inputs_are_final_dialogue": false,
+    "final_dialogue_approved": false,
+    "actual_visuals_reviewed": false,
+    "human_understanding_test_performed": false,
+    "limit": "只审meaning_changes、带相邻接话的meaning上下文，以及父代理明确提出的三卡/同硅框设计意图；冻结前已实读新增l41/l47的当前15句meaning。不是最终稿审，不重审未变旧句，不扩展制造或片外系统。"
+  },
+  "inputs": [
+    {
+      "path": ".audit/adhoc_agents/2026-12-06/chip274/meaning_changes.json",
+      "sha256": "697a6a2f3ead7b81f6075e7905640a1711a5269d74e8b346f1cfd3438dcb5c60"
+    },
+    {
+      "path": ".audit/adhoc_agents/2026-12-06/chip274/context_meaning_only.md",
+      "sha256": "588a20b6906cfe1b1cca9a235081108a9430d26f67f6a55cd1167608d574bbad"
+    }
+  ],
+  "summary": "三点修正方向成立：限定所看的是一类手机处理芯片，区分同硅内缓存与手机标称运行内存，保留游戏逻辑中位置供画面使用的关系，同时撤回固定缓存转交路线。需要把这些边界落实到最终台词、局部标题和实际图文，不能仅靠片尾一句‘示意’纠正前面强烈的串行画面。",
+  "design_constraints": [
+    {
+      "id": "D1",
+      "topic": "哪些功能可以在同一块硅上",
+      "meaning_assessment": "l01、l34-l36的方向正确；限定手机处理芯片后，通用计算、图形计算和片内缓存同处一块硅是可用的教学对象。不能据此说所有叫芯片的东西都同时具备这些功能，也不能把同封装自动当成同硅。",
+      "minimum_required_boundary": [
+        "在首次建立对象时明确‘这里看的是一类手机处理芯片/这种手机处理芯片的示意’，或等价地限定范围；后面继续用‘这颗’即可，不必句句加免责声明。",
+        "同硅框只表示本集这些功能电路可在这一块硅内；卡片是功能说明，位置和面积不代表某具体产品实测布局。",
+        "一般计算卡不要写‘判断区’或‘能不能走专属区’，墙与位置只是游戏程序计算的例子。"
+      ],
+      "evidence_sources": ["S1", "S2"],
+      "do_not_expand": "不需要新增CPU/GPU型号、SoC架构史或其他芯片分类；可用日常用途标卡。"
+    },
+    {
+      "id": "D2",
+      "topic": "片内缓存与十二G运行内存的界线",
+      "meaning_assessment": "l45-l46-l40的问答顺序可用。缓存先解释为片内小而快的存储空间，再用十二G运行内存作真实常见误解的对照；不要把全部临时存储都定义成缓存。",
+      "minimum_required_boundary": [
+        "l40要直接回答不是同一个：手机标称十二G运行内存通常指另外的内存硅片上的主存，片内缓存小得多。用‘通常’保留实现边界，不说任何设备的内存都一定在外部。",
+        "至少在该处旁注清楚：堆叠或放进同一封装仍可能是不同硅片；不能用外观上只有一个黑块证明都在同硅内。无需展开封装结构。",
+        "缓存功能可说保存部分常用或之后可能用到的信息；不要用‘整张照片/所有人物位置/所有临时数据必须存在这里’。",
+        "context中局部标题v7_24仍为‘先记住新位置’，最终应同步改为‘片内也有小存储/看看片内缓存’等功能标题，避免标题保留强制前置步骤。"
+      ],
+      "evidence_sources": ["S2", "S3"],
+      "do_not_expand": "不要求加入LPDDR代际、缓存层级、容量数字、封装剖面教学或整个存储系统。"
+    },
+    {
+      "id": "D3",
+      "topic": "游戏逻辑依赖不等于固定硬件路线",
+      "meaning_assessment": "l39问画面能否使用新位置、l48主动追问是不是必须经过缓存、l51否定固定路线，是必要纠偏。保留‘画面要用人物位置’有教学价值；撤回的是每次CPU算好位置必先写入某一片缓存、再由该片交给GPU的唯一实体路线。",
+      "minimum_required_boundary": [
+        "l45从‘会用新位置’接到缓存时要有功能切换或‘有些信息可暂存在片内缓存’的非必然表达，不能紧接成‘所以这个位置先存这里，再交给那边’。",
+        "l51明确这次是拆开看各部分的用途，不是每次必走的步骤图；实际存取和配合取决于程序、芯片设计及其工作机制。不要反向断言位置绝不经过缓存。",
+        "冻结前输入已新增l41/l47：由游戏规则是谁定的问起，回答人把规则和计算写成程序；此meaning修正成立，最终接话仍要保持该指代，不能变回程序每次显式安排某缓存搬运路线。只核本次相邻接话，不要求重写整个程序段。",
+        "画面可以表现‘新位置是画面计算要用的信息’这一逻辑关系，但不得把缓存卡画成该关系必经过的中转站。"
+      ],
+      "evidence_sources": ["S2"],
+      "evidence_limit": "所查官方资料展示互连、可选系统级缓存和硬件管理的一致性，没有给出本片某款游戏的实际数据路径。因此不能用这些来源替一个固定的CPU→缓存→GPU动画背书；本项是对无产品/程序证据的路线断言设边界，并非声称所有游戏都绕过缓存。",
+      "do_not_expand": "不需要讲渲染API、驱动、缓存一致性协议、DMA或片外数据路线。"
+    },
+    {
+      "id": "D4",
+      "topic": "取消编号后的图示仍须避免强制流水线",
+      "meaning_assessment": "三个无编号功能卡加同块硅边界，比1→2→3阶段图合适；但只删数字不足以去掉路线暗示。当前只收到设计说明，没有看到新图。",
+      "minimum_required_boundary": [
+        "三张卡使用并列功能标题，如一般计算、图形计算、片内缓存；同硅框表述限定到本次对象。",
+        "去掉贯穿一般计算→缓存→图形计算的单向粗箭头、强制行进光点或每次都按此顺序亮起的流水线；否则仍在用视觉声称缓存必经。",
+        "持续可见的短注应同时覆盖布局和信息存取方式均为示意；不能只写‘布局示意’却让具体路线看似真实。",
+        "讲到每项用途时可单独高亮对应卡；高亮顺序只是讲述顺序，不应被标成固定执行阶段。"
+      ],
+      "do_not_expand": "不要求按真实微架构画完整块图；也不因补事实边界改成多芯片巡游。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Qualcomm Snapdragon FAQs",
+      "url": "https://www.qualcomm.com/snapdragon/what-is-snapdragon",
+      "retrieved_date": "2026-12-06",
+      "relevant_section": "How does a Snapdragon processor work?",
+      "source_fact": "Qualcomm把Snapdragon描述为SoC，说明CPU、GPU等多个组件可集成在单个芯片。",
+      "supports": "支持以这种手机处理芯片为对象讲一般计算和图形计算同片共存。",
+      "does_not_support": "不支持任意芯片都含这些功能，不单独证明某张教学图的实际布局、缓存容量或某游戏路线。"
+    },
+    {
+      "id": "S2",
+      "title": "Arm System Interconnect SI L1",
+      "url": "https://www.arm.com/products/silicon-ip-system/interconnect/si-l1",
+      "retrieved_date": "2026-12-06",
+      "relevant_section": "What is SI L1? / Complete SoC fabric solution / QoS, coherency & MTE support",
+      "source_fact": "该SoC互连方案可组合CPU/GPU互连与可选的系统级缓存；页面还区分CPU到DRAM的访问延迟，并提及硬件管理的一致性。",
+      "supports": "支持计算、图形及缓存可共存的具体实现方向，以及存取方式随实现而变；可选系统级缓存不能被画成所有产品唯一固定中央缓存。",
+      "does_not_support": "不证明所有片内缓存只有一块，也不证明每次新位置都必须先进入某缓存再转给图形部分。系统级缓存可选不等于CPU或GPU必然完全没有其他缓存。"
+    },
+    {
+      "id": "S3",
+      "title": "Samsung Semiconductor Mobile PKG",
+      "url": "https://semiconductor.samsung.com/technologies/processor/mobile-pkg/",
+      "retrieved_date": "2026-12-06",
+      "relevant_section": "I-PoP (Interposer Package on Package) / FoWLP",
+      "source_fact": "Samsung将AP裸片与DRAM分开描述，介绍通过中介层或再分布层连接它们、并进行封装堆叠。",
+      "supports": "说明封装叠放不等于成为同一块硅，且运行主存与处理芯片内缓存不能仅凭封装外观混为一谈。",
+      "does_not_support": "该页不是具体十二G手机的物料表，也不足以证明全部手机型号都采用同一种封装。‘通常另硅片’应保留限定，不转成无例外断言。"
+    }
+  ],
+  "minimal_revision_boundary": {
+    "change": "只落实当前15句meaning（原13句加l41/l47必要相邻接话）、局部标题、同硅功能卡和短注；把唯一必经硬件路线改为功能说明，并区分缓存与手机标称运行内存。",
+    "retain": "保留一颗手机处理芯片的探索范围，保留前方是否有墙、新位置供画面使用这一日常例子，保留人写程序和必要开关/导线直觉。",
+    "exclude": "不扩展制造、缓存一致性细节、片外系统巡游，也不把补边界变成术语课。"
+  },
+  "next_review": {
+    "required": true,
+    "scope": "当前15句meaning对应的最终实际文字、必要相邻接话/局部标题，以及当前三卡图文设计。核对以上D1-D4，不全重审未变旧句。",
+    "not_approved_yet": "本报告不批准尚在创作的成稿，也不批准未见的图像或动画。"
+  },
+  "reviewer_attestation": {
+    "read_both_assigned_inputs_in_full": true,
+    "opened_three_official_sources": true,
+    "modified_formal_sources": false,
+    "report_frozen": true
+  }
+}

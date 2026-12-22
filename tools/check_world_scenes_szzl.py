@@ -15,7 +15,7 @@
     W6  平面图按 `planschema.resolve` 解析得到：自己拥有 `planning/blocks.toml`，或 `planning/plan.toml` 指向拥有它的目录
         （指针目录到此为止，W6 / W7 由被指的目录答）；拥有的那份过 `planschema.check`（bg 键只许指同级目录）且 `[meta] bg` ＝ 目录键
     W7  （拥有平面图的目录）floor plan 已出且是最新的：`planning/{bg}_floorplan.png` 与 `{bg}_blocks.md` 存在，md 抬头的 `blocks.toml@sha8` ＝ 当前 toml 的 sha8
-    W8  `ref/` 里至少一个 `.link.json` 指向存在的原版地图（图只进人眼）
+    W8  `ref/` 的剧级索引里至少一个逻辑 `.link.json` 指向存在的原版地图（图只进人眼）
     W9  prompt 正文（去掉首行路由键与 `参考:` 行）不含黄级专名（concept C3：世界内地名 / 种族名 / 职业名，
         text-only 实测放行之前一律不进生成块）。词表取世界树里 大陆 / 分区 / 地区 / 主城 / 聚居点 的
         简中名（≥3 字，城区是普通名词不收）+ 子区域名（≥4 字）+ 本剧特有的种族 / 职业译名；泛称（矮人、兽人、精灵）不算
@@ -37,6 +37,7 @@ import re
 import sys
 import tomllib
 from dataclasses import dataclass
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -45,6 +46,7 @@ from tools import wow_version_gate  # noqa: E402
 from tools.previz import planschema  # noqa: E402
 from tools.gen_world_scenes_szzl import TREE  # noqa: E402
 from tools import props_lib  # noqa: E402
+from projects.ai_video_management.libs.common import asset_link  # noqa: E402
 
 DRAMA = os.path.join(REPO, "ai_videos", "shengji_zhilu")
 SCENES = os.path.join(DRAMA, "2_世界观人设", "background")
@@ -220,19 +222,11 @@ def check_bg(d: str, reg: dict[str, dict], siblings: dict[str, str]) -> list[Iss
             cur = planschema.sha(d)
             if not m or m.group(1) != cur:
                 out.append(Issue(rel(d), "blocker", "W7", "floor plan 过期：blocks.md 记的是 %s，toml 现在是 %s——重跑 build_floorplan" % (m.group(1) if m else "无", cur)))
-    ref = os.path.join(d, "ref")
-    links = [f for f in os.listdir(ref)] if os.path.isdir(ref) else []
-    ok = False
-    for f in links:
-        if f.endswith(".link.json"):
-            try:
-                t = json.load(io.open(os.path.join(ref, f), encoding="utf-8")).get("target", "")
-                if os.path.isfile(os.path.join(REPO, t)):
-                    ok = True
-            except (OSError, ValueError):
-                pass
+    ref = Path(d) / "ref"
+    ok = any(asset_link.read(Path(REPO), link) is not None
+             for link in asset_link.links_in_directory(Path(REPO), ref))
     if not ok:
-        out.append(Issue(rel(d), "blocker", "W8", "ref/ 里没有指向存在文件的原版地图 .link.json"))
+        out.append(Issue(rel(d), "blocker", "W8", "ref/ 的索引里没有指向存在文件的原版地图链接"))
     for root, _, files in os.walk(d):
         for f in files:
             if f.lower().endswith(".glb"):
@@ -264,9 +258,9 @@ def check_zone(zdir: str, bgs: list[str]) -> list[Issue]:
     zid = os.path.basename(zdir)
     if not os.path.isfile(os.path.join(zdir, zid + ".md")):
         out.append(Issue(rel(zdir), "blocker", "Z1", "区目录缺同名区卡 md"))
-    ref = os.path.join(zdir, "ref")
-    if not (os.path.isdir(ref) and any(f.endswith(".link.json") for f in os.listdir(ref))):
-        out.append(Issue(rel(zdir), "blocker", "Z2", "区目录 ref/ 里没有原版区图链接"))
+    ref = Path(zdir) / "ref"
+    if not asset_link.links_in_directory(Path(REPO), ref):
+        out.append(Issue(rel(zdir), "blocker", "Z2", "区目录 ref/ 的索引里没有原版区图链接"))
     if not bgs:
         out.append(Issue(rel(zdir), "blocker", "Z3", "区目录下没有任何 bg"))
     if os.path.isdir(os.path.join(zdir, "_assets")):

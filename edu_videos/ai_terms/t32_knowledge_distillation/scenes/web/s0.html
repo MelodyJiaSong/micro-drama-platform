@@ -1,0 +1,31 @@
+<style>
+  .eb { position:absolute; left:var(--mx); top:var(--mt); }
+  #art { position:absolute; inset:130px 70px 120px 70px; }
+  .side { position:absolute; top:720px; width:520px; text-align:center; }
+  .teacher { left:170px; } .student { left:1140px; }
+  .question, .answer { position:absolute; left:750px; top:190px; width:1000px; text-align:center; }
+  .answer { top:180px; } .answer .display { font-size:112px; }
+  .hint { position:absolute; left:0; right:0; top:130px; text-align:center; }
+  html[lang=en] .answer .display { font-size:88px; }
+</style>
+<div class="eb eyebrow" data-zh="冷开场 · 部署难题" data-en="THE DEPLOYMENT PROBLEM"></div>
+<svg id="art" width="1780" height="820"></svg>
+<div class="side teacher h2" id="tl" data-zh="准 · 使用成本高" data-en="Capable · costly to run"></div>
+<div class="side student h2" id="sl" data-zh="轻 · 懂得少" data-en="Light · less capable"></div>
+<div class="question" id="q"><div class="h1" data-zh="大模型能教小模型吗？" data-en="Can big models teach small ones?"></div></div>
+<div class="answer" id="a"><div class="eyebrow" data-zh="办法" data-en="THE METHOD"></div><div class="display grad" data-zh="知识蒸馏" data-en="Knowledge distillation"></div></div>
+<div class="hint h1" id="h" data-zh="关键：老师怎么给答案" data-en="The teacher's answers"></div>
+<script>
+const svg = d3.select("#art");
+const teacher = network(svg, "teacherNet", 170, 80, 520, 480, [6, 10, 10, 4]);
+const student = network(svg, "studentNet", 1240, 230, 250, 260, [6, 6, 4], "--accent");
+const link = arrow(svg, "teach", "M760,330 C900,240 1050,250 1210,350");
+gsap.set(["#tl", "#sl", "#q", "#a", "#h", student.node(), link.g.node()], {opacity:0});
+EDU.in(teacher.node(), EDU.t("l01", .05), {y:0}); EDU.in("#tl", EDU.t("l01", .25));
+EDU.in(student.node(), EDU.t("l02", .05), {y:0}); EDU.in("#sl", EDU.t("l02", .25));
+EDU.in("#q", EDU.t("l03", .05)); EDU.in(link.g.node(), EDU.t("l03", .35), {y:0}); EDU.draw(link.p.node(), EDU.t("l03", .35), 1.2);
+EDU.out("#q", EDU.t("l04")); EDU.dim(teacher.node(), EDU.t("l04"), .25); EDU.dim(["#tl", "#sl"], EDU.t("l04"), .25);
+EDU.in("#a", EDU.t("l04", .08));
+EDU.out("#a", EDU.t("l05")); EDU.in("#h", EDU.t("l05", .1));
+EDU.dim([teacher.node(), student.node(), link.g.node()], EDU.t("l05"), .12);
+</script>

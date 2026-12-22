@@ -1,0 +1,154 @@
+{
+ "voice": {
+  "voice_id": "7200262470802346557"
+ },
+ "items": [
+  {
+   "id": "l01",
+   "text": "LLM as a judge means using a large language model to grade an answer against criteria you set.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "A coding assistant writes, “Count each user ID once.” The fix works. But does that comment explain the bug? Let’s ask a model to grade it.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Ask two engineers, “Would you accept this comment?” One says, “Sure, the fix works.” The other says, “How can it pass if it never explains the bug?”",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "A teammate can check the ticket or ask you. Our judge has no tools, so we have to give it the ticket. Grading hundreds of comments in batches saves time. But one vague rule can make the judge repeat the same mistake across the batch.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Let’s build a judge in four steps. We’ll start with that ticket. It asks, “How many people logged in today?” Without that question, counting logins would make sense too.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "This table holds only today’s logins. Each user has a unique ID. Lin logged in twice and Zhou once. The original query counts three rows. Counting distinct IDs gives us two.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "An assertion checks whether the query returns two. We’re grading the comment, “Count each user ID once.” Does it explain why we counted an extra person?",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Keep each ticket with its code and comments. Set some tickets aside for testing. Don’t use those to tune the judge’s instructions. Have engineers grade the rest independently and compare notes.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "In step two, we decide what counts as a pass. We asked two questions about the same comment in Chinese. Did it suggest a fix that works? The judge said yes. Did it explain the bug? The judge said no.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Ask “Was it helpful?” and a fix alone might pass. Our rubric asks for two things. When someone logs in twice, the original query counts them twice. That makes the user count too high.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "“Lin logged in twice and got counted as two people. That puts the total one too high.” The judge passed this comment. It explains both cause and effect without suggesting a fix.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Now for step three. What do we send the judge? The ticket, query, data and test results give it context. We keep the rubric separate. The comment goes in its own field as data.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Ask for a verdict, a quote and a reason in JSON. The judge rejected our first comment. Its quote translates to “Count each user ID once.” The comment gave a fix without explaining the overcount.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Check the format. Accept only pass, fail or abstain. A pass or fail requires an exact quote from the comment. Suppose it quotes “Actual three, expected two.” That’s from the test, so the response is invalid.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "If the judge needs the missing ticket to decide, it should abstain and say why. Then we can accept a null quote. Track abstentions and invalid replies separately for human review. With enough evidence, a missing explanation is a fail.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "A real quote can still back up a wrong verdict. For step four, have engineers grade the saved comments independently. Did each explain the double count and its effect? Resolve disagreements. Give the judge the same evidence, hide the engineers’ answers, then compare verdicts.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Of the comments engineers rejected, what fraction slipped through? Of the ones they approved, what fraction did the judge block? Suppose engineers passed ninety and failed ten. Approve everything and you get ninety percent agreement while missing all ten failures.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "What fraction got a valid pass or fail? A judge that always abstains makes no wrong calls, but people still have to read every comment.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Did a fix without an explanation slip through? Add our two earlier examples to the prompt. Explain why the one-line fix fails and the comment about Lin passes. Retest on fresh cases.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Once both error rates and the review workload are acceptable, keep the judge model and prompt fixed. Run the old and new assistants on the same code. Grade each comment separately and spot-check cases where the verdict changed.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "“Count each user ID once.” Good fix. No explanation. Your team sets the standard. Test whether the model can spot that difference before you use it at scale.",
+   "seeds": [
+    1
+   ]
+  }
+ ]
+}

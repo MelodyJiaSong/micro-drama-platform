@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "lang": "zh",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.json",
+ "total": 353.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "只追加事件表",
+   "start": 0.0,
+   "duration": 13,
+   "speech_need": 12.17,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "只追加事件表，就是每来一次新的变更就加一条记录，旧事件留着不覆盖。",
+     "start": 0.35,
+     "end": 5.54,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "这条数据流先留下源头发来的信息，再按查询需要，分别整理成不同的表。",
+     "start": 5.76,
+     "end": 11.67,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "五列业务数据的更新前后",
+   "start": 13.0,
+   "duration": 15,
+   "speech_need": 14.39,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "一月一日的完整快照有五列，员工号E001、姓名小林、部门销售、城市北京、状态在职。",
+     "start": 0.35,
+     "end": 7.89,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "二月五日收到局部更新，部门改研发、城市改上海，源头注明二月一日生效。",
+     "start": 8.11,
+     "end": 13.89,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "局部更新的内容与时间",
+   "start": 28.0,
+   "duration": 13,
+   "speech_need": 12.87,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这次更新没带姓名和在职状态，按我们的约定就保留旧值，不是把它们清空。",
+     "start": 0.35,
+     "end": 6.19,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "每条事件还带着编号、操作、生效日和记录日，里面的数据说明具体改了什么。",
+     "start": 6.41,
+     "end": 12.37,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "不同源，信息不同",
+   "start": 41.0,
+   "duration": 13,
+   "speech_need": 12.7,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这里的局部更新只发送改动字段，所以接收方必须知道，没发来的列该怎么处理。",
+     "start": 0.35,
+     "end": 6.27,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "数据库变更捕获能带来改前改后的值和顺序，但提交时间不一定是业务生效时间。",
+     "start": 6.49,
+     "end": 12.2,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "事件为什么值得保留",
+   "start": 54.0,
+   "duration": 15,
+   "speech_need": 14.47,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "定期快照只显示抽取那一刻的状态，没给生效日，就不能猜二月一日发生了变化。",
+     "start": 0.35,
+     "end": 6.92,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "留下已经捕获的完整变更，既方便追查依据，也能回放事件，重建新的查询表。",
+     "start": 7.14,
+     "end": 13.97,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "直接查日志的代价",
+   "start": 69.0,
+   "duration": 15,
+   "speech_need": 14.97,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "记录会越积越多，每次查询都从头回放事件更费力，重复和乱序的消息也得定好处理规则。",
+     "start": 0.35,
+     "end": 8.16,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "有了这些保留的事件，我们就能分别整理当前状态、有效历史和双时态这三种表。",
+     "start": 8.38,
+     "end": 14.47,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD1：完整当前行",
+   "start": 84.0,
+   "duration": 15,
+   "speech_need": 14.23,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD是缓慢变化维度的简称，SCD1覆盖员工描述信息的旧值，每人只留当前一行。",
+     "start": 0.35,
+     "end": 7.75,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "如果同一条更新事件又送来一次，我们要认出它，不能把同一次变化处理两遍。",
+     "start": 7.97,
+     "end": 13.73,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "重复消息，只应用一次",
+   "start": 99.0,
+   "duration": 15,
+   "speech_need": 14.64,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD1让每个员工号只保留一行，写入和查找都简单，通讯录直接读最新的部门和城市。",
+     "start": 0.35,
+     "end": 7.93,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "这一行的姓名和状态沿用原快照，部门和城市换成新值，五个业务列仍然齐全。",
+     "start": 8.15,
+     "end": 14.14,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "快，但不保留旧值",
+   "start": 114.0,
+   "duration": 15,
+   "speech_need": 14.47,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果按员工号把以前的工时关联到这张当前表，查到的也会是现在的部门和城市。",
+     "start": 0.35,
+     "end": 6.18,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "保留下来的完整事件能帮助重建历史，但只有当前这一行，就补不回已经丢掉的旧值。",
+     "start": 6.4,
+     "end": 13.97,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "SCD2：完整业务版本",
+   "start": 129.0,
+   "duration": 15,
+   "speech_need": 14.5,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD2给同一员工保留新旧两条完整记录，每条都有五个业务列，并用不同版本号区分。",
+     "start": 0.35,
+     "end": 7.72,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "旧版到二月一日结束，新版从这天开始，两步一起提交，保证不会只改一半。",
+     "start": 7.94,
+     "end": 14.0,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "按有效区间选版本",
+   "start": 144.0,
+   "duration": 13,
+   "speech_need": 12.69,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "按业务日期查，一月二十日选旧版、二月三日选新版，区间的结束日不算在内。",
+     "start": 0.35,
+     "end": 6.37,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "二月三日的八小时工时当天入库、此后未改，现在按业务生效日期查，会算到上海的研发部。",
+     "start": 6.59,
+     "end": 12.19,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "工时按工作日归属",
+   "start": 157.0,
+   "duration": 14,
+   "speech_need": 13.72,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这样分析工时，就能按工作当天有效的部门和城市归类，而不是一律用最新属性。",
+     "start": 0.35,
+     "end": 6.93,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "代价是版本更多、日期匹配更复杂，迟到的变更还得把对应的有效区间修整好。",
+     "start": 7.15,
+     "end": 13.22,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st1",
+   "src": "s5_st1",
+   "title": "只留有效历史还不够",
+   "start": 171.0,
+   "duration": 16,
+   "speech_need": 15.01,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "有效历史虽然已经改对，单看现在这张表，却看不出二月三日还没收到调岗消息。",
+     "start": 0.35,
+     "end": 6.61,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "同一笔工时，三日做报表时算在北京的销售部，到了六日再按业务历史查，就算在上海的研发部。",
+     "start": 6.83,
+     "end": 14.51,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st2",
+   "src": "s5_st2",
+   "title": "双时态：两种时间",
+   "start": 187.0,
+   "duration": 14,
+   "speech_need": 14.0,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "所以双时态要记两种时间，既记业务何时生效，也记这张表从何时开始这样记录。",
+     "start": 0.35,
+     "end": 7.29,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "这两种时间各自都有起止区间，所以只加一个开始日和结束日，还不算双时态。",
+     "start": 7.51,
+     "end": 13.5,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st3",
+   "src": "s5_st3",
+   "title": "旧认知也保留整行",
+   "start": 201.0,
+   "duration": 16,
+   "speech_need": 15.8,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "旧记录里的业务有效区间没有结束日，写的是小林在北京的销售部，我们把整行连同原区间保留。",
+     "start": 0.35,
+     "end": 7.5,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "二月五日，把旧记录的系统结束日设为当天，再加两条修正后的有效历史记录，这几步一起提交。",
+     "start": 7.72,
+     "end": 15.3,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st1",
+   "src": "s6_st1",
+   "title": "同时限制两个区间",
+   "start": 217.0,
+   "duration": 16,
+   "speech_need": 15.05,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "把业务日期和系统记录日期都设成二月三日，两套区间一起匹配，就会查到北京的销售部。",
+     "start": 0.35,
+     "end": 6.87,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "业务日期仍是二月三日，只把系统记录日期换成二月六日，就能查到这八小时算在上海的研发部。",
+     "start": 7.09,
+     "end": 14.55,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st2",
+   "src": "s6_st2",
+   "title": "业务日不动，系统日改变",
+   "start": 233.0,
+   "duration": 14,
+   "speech_need": 13.41,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "工时本身没有变，变的是这张表当时掌握的信息，所以我们能解释报表答案为何变化。",
+     "start": 0.35,
+     "end": 6.93,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "代价是记录更多，还要维护两套区间，查询的人也得讲清楚要查哪两个日期。",
+     "start": 7.15,
+     "end": 12.91,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st3",
+   "src": "s6_st3",
+   "title": "能重现，也更复杂",
+   "start": 247.0,
+   "duration": 15,
+   "speech_need": 14.82,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "只要保留的事件带齐这两类时间，再定好回放规则，也能据此生成这样的双时态表。",
+     "start": 0.35,
+     "end": 6.92,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "状态表会更新已有记录的系统结束日，底下的事件表则只追加新记录，两种操作要分清。",
+     "start": 7.14,
+     "end": 14.32,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st1",
+   "src": "s7_st1",
+   "title": "完整行与局部更新",
+   "start": 262.0,
+   "duration": 14,
+   "speech_need": 13.61,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "回到源头，本例二月一日生效是更新消息明确提供的，不能从五日收到这件事猜出来。",
+     "start": 0.35,
+     "end": 6.32,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "源头如果发来更新后的完整行，就能用完整行更新，只发改动字段就要合并已有的列。",
+     "start": 6.54,
+     "end": 13.11,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st2",
+   "src": "s7_st2",
+   "title": "快照无法确定的日期",
+   "start": 276.0,
+   "duration": 15,
+   "speech_need": 14.39,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果源头只有定期快照，又没提供业务生效日，我们就只能保留实际观察到的状态变化。",
+     "start": 0.35,
+     "end": 7.29,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "两次快照之间可能先改又改回，而任何模型都补不出源头从来没有捕获的那段历史。",
+     "start": 7.51,
+     "end": 13.89,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s7",
+   "id": "s7_st3",
+   "src": "s7_st3",
+   "title": "按查询需求选表",
+   "start": 291.0,
+   "duration": 14,
+   "speech_need": 13.86,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "比如通讯录直接读取SCD1的最新部门和城市，就不用每次从头回放原始事件。",
+     "start": 0.35,
+     "end": 5.93,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "工时按工作日分析时，就读取SCD2的有效版本，把这笔工时匹配到当天的部门和城市。",
+     "start": 6.15,
+     "end": 13.36,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st1",
+   "src": "s8_st1",
+   "title": "重现当时八小时的归属",
+   "start": 305.0,
+   "duration": 16,
+   "speech_need": 15.22,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果要重现二月三日当时的工时报表，就用双时态查询，把系统记录日也定在三日。",
+     "start": 0.35,
+     "end": 6.91,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "这些表是从同一份保留的事件按需构建的，并不是把SCD1一层层升级就能找回历史。",
+     "start": 7.13,
+     "end": 14.72,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st2",
+   "src": "s8_st2",
+   "title": "源没给生效日，能猜吗？",
+   "start": 321.0,
+   "duration": 16,
+   "speech_need": 15.67,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果源头只有二月五日的快照，没给生效日，我们能断言二月一日已经调岗吗？",
+     "start": 0.35,
+     "end": 6.71,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "不能，因为源头没有记录这个日期，换成只追加事件表或者双时态，也没办法凭空知道。",
+     "start": 8.93,
+     "end": 15.17,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s8",
+   "id": "s8_st3",
+   "src": "s8_st3",
+   "title": "保留变更，按需组织查询",
+   "start": 337.0,
+   "duration": 16,
+   "speech_need": 15.06,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "先问用表的人，要看现在的状态、过去哪天的状态，还是当时表里怎么记，再确认源里有对应信息。",
+     "start": 0.35,
+     "end": 7.53,
+     "cer": null
+    },
+    {
+     "speaker": "Narrator",
+     "text": "事件表留下收到的变更，再按查询需求整理成表，让用表的人直接得到需要的答案。",
+     "start": 7.75,
+     "end": 14.56,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

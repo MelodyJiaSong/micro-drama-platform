@@ -1,0 +1,151 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-native-v35-repair",
+  "role": "validator",
+  "level": "visible-performance-only",
+  "work_unit_id": "v7_35-face_projection_repair",
+  "status": "complete",
+  "decision": "pass_within_sampled_visible_cutaway_scope",
+  "blockers": [],
+  "confidence": "medium",
+  "reviewed_at": "2026-12-06T14:21:48.318511+00:00",
+  "source_video_sha256": "5a4dff97b41a1d2418a6a076c9b003cb5ca13f93db80fcc0a09eaf7a7d151f25",
+  "original_video_sha256": "30f95abc59eca50b20336fab799d0fb6c39503acc54c4afec9c3e1e4e3430c00",
+  "original_report_preserved": "takes_group6b_performance.json/.md",
+  "resolved_in_this_derivative_only": [
+    "G6B-V35-FACE-LIGHT"
+  ],
+  "coverage": {
+    "duration_seconds": 18.048005,
+    "page_count": 4,
+    "pages_actually_viewed": [
+      "sequence_01.jpg",
+      "sequence_02.jpg",
+      "sequence_03.jpg",
+      "sequence_04.jpg"
+    ],
+    "sample_count": 36,
+    "sample_times_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75,
+      4.25,
+      4.75,
+      5.25,
+      5.75,
+      6.25,
+      6.75,
+      7.25,
+      7.75,
+      8.25,
+      8.75,
+      9.25,
+      9.75,
+      10.25,
+      10.75,
+      11.25,
+      11.75,
+      12.25,
+      12.75,
+      13.25,
+      13.75,
+      14.25,
+      14.75,
+      15.25,
+      15.75,
+      16.25,
+      16.75,
+      17.25,
+      17.75
+    ],
+    "additional_native_resolution_stills_seconds": [
+      9.5,
+      10.0,
+      10.5
+    ],
+    "remote_asr_lines_read": [
+      {
+        "id": "l66",
+        "speaker": "林",
+        "text": "它们是在同一片很薄的材料上，一层一层做出来的，每层还得对准。不是先做好这么多小零件，再一个个装进去。",
+        "start": 0.84,
+        "end": 10.56,
+        "aligned_fraction": 1.0
+      },
+      {
+        "id": "l67",
+        "speaker": "阿凯",
+        "text": "这么细、这么多，还得一层层对准……这可比我想的难多了。",
+        "start": 11.84,
+        "end": 17.52,
+        "aligned_fraction": 1.0
+      }
+    ],
+    "actual_asr_text": "它们是在同一片很薄的材料上一层一层做出来的，每层还得对准。不是先做好这么多小零件，再一个个装进去。 这么细，这么多，还得一层层对准，这可比我想的难多了。",
+    "asr_differences": [],
+    "auditory_review": false,
+    "continuous_playback": false,
+    "precise_lip_sync_review": false
+  },
+  "pcm_comparison": {
+    "original": {
+      "sha256": "d4f80c820672d979713bb72f468d022beb75411a8d296c131dc2c8f58463055c",
+      "bytes": 3183668
+    },
+    "repair": {
+      "sha256": "d4f80c820672d979713bb72f468d022beb75411a8d296c131dc2c8f58463055c",
+      "bytes": 3183668
+    },
+    "equal": true
+  },
+  "observations": [
+    "实际看新四页36帧（0.25–17.75秒，2fps）和额外9.5/10.0/10.5秒1280×720单帧。9.5秒为两人指物对话，10.0秒切入对象局部，10.5秒延续同一局部；这是明确的主动cutaway，没有黑帧或叠出重复人物。切点前后从全景指认转到所指对象细节，视觉意图可读。非连续实播，不能保证切点微观运动/听觉连续。",
+    "原始v35在13.75–17.75秒的强烈发光眼和面颊白条已由替代画面遮盖。新9.25–9.75秒仍有轻微青蓝眼部反光，单帧9.5秒可见；与原后段大面积脸条/发光眼的变身观感程度不同，本次未将这一短暂光反射单独列为返工blocker。保留原始fail，不把旧产物改成通过。",
+    "替代段不是全程纯结构：10.5–11.25秒左边有一只正常指认手，随后退出；16.25秒后Kai从画面右边逐渐露出正常头脸和上身。实际未见重复人物、增生肢体或发光脸复现。对象的缓慢移动/取景变化延续，不是静帧摆件。",
+    "新Kai露脸时16.75/17.25秒有张口、17.75秒收口，与现有远程ASR凯11.84–17.52秒的末段粗时段相容，未见整段错人。替代画面来自另一镜，因此本次无声2fps证据绝不能证明其精确嘴型同步；大部分句子处于画外声范围，无屏内嘴型可审。",
+    "独立用ffmpeg解码两条音轨为s16le PCM后比较：原条与修复条各3183668字节，SHA同为d4f80c820672d979713bb72f468d022beb75411a8d296c131dc2c8f58463055c，逐字节相同。这个可确定检查证明音轨未被截改，不是听音或听感验收。新analysis远程ASR文字一致、l66为0.84–10.56秒，l67为11.84–17.52秒。"
+  ],
+  "candidate_keep_interval_seconds": [
+    0,
+    18.048005
+  ],
+  "must_preserve_actual_speech_boundaries_seconds": [
+    {
+      "id": "l66",
+      "start": 0.84,
+      "end": 10.56
+    },
+    {
+      "id": "l67",
+      "start": 11.84,
+      "end": 17.52
+    }
+  ],
+  "edit_recommendation": "本表演/局部cutaway范围可保留修复条0–18.048005秒，无新增必须修复的可见blocker。保留林0.84–10.56、Kai11.84–17.52秒及原自然尾部，不按旧时长截断。最终整片继续审字幕、结构标注及前后接点。",
+  "not_reviewed": [
+    "未听音、非连续实播，不签发音、声线、音色、韵律或精确口型/音素同步；PCM相等和ASR一致均不能代替听辨。",
+    "四页2fps覆盖全部时长采样，但0–0.25秒、末张17.75秒至18.048005秒和采样间隔未逐帧观看；额外三个切点静帧不等于动态切点全速验收。",
+    "结构科学、所指对象的准确对应由事实项审，本项不代签；16.25秒后人物再入画已如实记录，不能把整条声明为纯结构画面。",
+    "仅针对这条修复和其内部切点；未审接v32/后续v36的最终成片接点、字幕/标注覆盖或最终混音。",
+    "禁止CUA、付费、修改源均遵守；只新增本报告和审计文件，原group6b fail保持原样。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/video.mp4": "5a4dff97b41a1d2418a6a076c9b003cb5ca13f93db80fcc0a09eaf7a7d151f25",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/analysis/analysis.json": "cd3b38b4b1c0f93c139f2d7d7a2a1bec02b2ba1555079409a19bc3c70c557e32",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/analysis/sequence_01.jpg": "7afe1c201fc24af6a0c9e6c31fbe470aade5b9dd2ce1cd8c9bb0238c78c2b66a",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/analysis/sequence_02.jpg": "8991c0df94cb7030e9bd34491dc0279bdd7a67ec0bf1510dd5ae5d3a3abb70ca",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/analysis/sequence_03.jpg": "e51ff52effae4a12a6207af7cfd7cdf7fa5dc993d351393631c1e832fa890608",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/face_projection_repair/analysis/sequence_04.jpg": "80d319cb8c380018c9097dec2a3f3d990d2d55b431775825bee14c021a787152",
+    ".audit/adhoc_agents/2026-12-06/chip278/spawns/film_preflight/v35_repair_cut_9p5.png": "27c8017b3d1a51dd538397798c748159f3d68b7be2dc607fe7bba0f544860589",
+    ".audit/adhoc_agents/2026-12-06/chip278/spawns/film_preflight/v35_repair_cut_10p0.png": "d555c3529b2be7e7e22a302ef970d06068e42528728e371dc7bb314bcb00f289",
+    ".audit/adhoc_agents/2026-12-06/chip278/spawns/film_preflight/v35_repair_cut_10p5.png": "b054ec516560a1c25004405cc97f99291a1a0febf3df5c6af9655894978c3bf5",
+    ".audit/adhoc_agents/2026-12-06/chip278/spawns/film_preflight/v35_repair_pcm_comparison.json": "bfa1600bda20dc1fd159fee0ec78ca0f6433ac2ff429d76ccd8b3f3ba1e656ed",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_35/video.mp4": "30f95abc59eca50b20336fab799d0fb6c39503acc54c4afec9c3e1e4e3430c00",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/takes_group6b_performance.json": "f04518925a696cce54033d369d1cbc01f2d75f9ea6d9ba21c8a1b73c4ae517a4"
+  }
+}

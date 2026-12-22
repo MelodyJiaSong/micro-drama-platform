@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "lang": "en",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.en.json",
+ "total": 170.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "SCD1 and SCD2",
+   "start": 0.0,
+   "duration": 13,
+   "speech_need": 12.09,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD1 overwrites an old value. SCD2 keeps it in an earlier version and adds a new version. Each version records when its values were valid.",
+     "start": 0.6,
+     "end": 11.29,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "Slowly changing dimension",
+   "start": 13.0,
+   "duration": 12,
+   "speech_need": 11.49,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD stands for Slowly Changing Dimension. When a descriptive field changes, we decide whether to replace its previous value or keep that value with dates showing when it applied.",
+     "start": 0.6,
+     "end": 10.69,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "Write operations",
+   "start": 25.0,
+   "duration": 17,
+   "speech_need": 16.65,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD1, we update the existing record. With SCD2, we update the old version's end time, then insert a new version. Those two steps belong in one transaction, so they succeed together.",
+     "start": 0.6,
+     "end": 15.85,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "One customer, new city",
+   "start": 42.0,
+   "duration": 16,
+   "speech_need": 15.12,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Let's take a fictional customer called Lin, with customer ID C001. On January first, twenty twenty-six, Lin's registered city is Beijing. On February first, Lin moves to Shanghai. The customer ID stays the same.",
+     "start": 0.6,
+     "end": 14.32,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "SCD1: overwrite",
+   "start": 58.0,
+   "duration": 14,
+   "speech_need": 13.71,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD1, we find Lin's existing row and update the city from Beijing to Shanghai. We keep that row and its customer ID. We don't add a second row for the change.",
+     "start": 0.6,
+     "end": 12.9,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "Old value overwritten",
+   "start": 72.0,
+   "duration": 14,
+   "speech_need": 13.03,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Read that row now, and you get Shanghai. But that row alone can't tell you where Lin was registered in January. To answer that, we need to keep the old city value too.",
+     "start": 0.6,
+     "end": 12.23,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD2: keep versions",
+   "start": 86.0,
+   "duration": 16,
+   "speech_need": 15.21,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD2, we keep the Beijing version and give it an end date of February first. Then we add Shanghai, starting February first, with no end date yet. Each city now has its own valid range.",
+     "start": 0.6,
+     "end": 14.41,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "Select by date",
+   "start": 102.0,
+   "duration": 13,
+   "speech_need": 12.51,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "For January twentieth, the matching version says Beijing. For February first, it says Shanghai. Each range includes its start and excludes its end, so February first belongs only to the new version.",
+     "start": 0.6,
+     "end": 11.71,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "One customer, two versions",
+   "start": 115.0,
+   "duration": 14,
+   "speech_need": 13.47,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Both rows still carry customer ID C001. Version IDs one hundred one and one hundred two distinguish the rows, not different people. To see the current city, select the version still open.",
+     "start": 0.6,
+     "end": 12.67,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "Another move: Hangzhou",
+   "start": 129.0,
+   "duration": 9,
+   "speech_need": 8.34,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Now suppose Lin moves to Hangzhou on March first. How would each method record that change? Afterward, could you still find the city for January twentieth? Think through what happens to the existing rows.",
+     "start": 0.6,
+     "end": 5.54,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "Same latest value, different history",
+   "start": 138.0,
+   "duration": 16,
+   "speech_need": 15.75,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "SCD1 replaces Shanghai with Hangzhou. SCD2 closes Shanghai's range and adds version one hundred three for Hangzhou. January twentieth still gives Beijing. The current version gives Hangzhou. Type two can have more than two versions.",
+     "start": 0.6,
+     "end": 14.95,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "Keep the old value?",
+   "start": 154.0,
+   "duration": 16,
+   "speech_need": 15.43,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Choose separately for each field. If keeping the latest value is enough, you can overwrite it. If you need to look up earlier values, keep versions with effective dates, so you can find the value valid at a particular time.",
+     "start": 0.6,
+     "end": 14.63,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

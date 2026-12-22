@@ -1,0 +1,94 @@
+{
+  "worker_id": "facts122",
+  "runtime": "codex",
+  "independent": true,
+  "stage": "followup",
+  "followups": [140, 142],
+  "role": "reviewer",
+  "status": "complete",
+  "verdict": "pass",
+  "reviewed_at": "2026-11-28",
+  "confidence": "high",
+  "scope": "当前v10.3双语稿唯一口播改句l42及S6邻接的文字医学复核，另审指定双语片尾字幕的表意。不签图像、空间特效、真人质感、口语、音频、动态、成片或平台标签通过。",
+  "input_sha256": {
+    "script.md": "fefb2aa4c423b18d5f07b7589eaf42df13a86e7b9fc8c7b7704c5ae21ae50e5c",
+    "script.en.md": "963df21143d8954cd690bd6cf5da714fe8e31e665413f5503b8c0ab0fd5bd7cd"
+  },
+  "supporting_inputs_sha256": {
+    "reviews/vldl140/fact_constraints.json": "9a96cfbc64868bd4d1b5176f50c6e1f84e41bd79cb802499470f40ef2b143946",
+    "reviews/focus134/facts.json": "24e1a28f16b5e7fe6e382595f60a7986df27f8d9165385852edb14c18989b006"
+  },
+  "input_line_count": {"zh_dialogue": 56, "en_dialogue": 56},
+  "method": "实际读取当前两稿l42及l52/l30/l31/l53/l54/l41/l32/l56/l55/l43邻接。未变命题沿用focus134 revision2的实际证据及其引用，不全片重审。未读作者候选，不改canonical。",
+  "findings": [
+    {
+      "id": "F01_vldl_first_definition",
+      "line_ids": ["l42"],
+      "physical_lines": [47],
+      "verdict": "pass",
+      "finding": "中文明确VLDL为极低密度脂蛋白、肝脏把脂质装入颗粒并释放入血；英文明确肝释放名为VLDL/very-low-density lipoproteins的颗粒。两者都把载体颗粒与脂质载荷分开，未把VLDL叫成TG分子或LDL别名。"
+    },
+    {
+      "id": "F02_cargo",
+      "line_ids": ["l42"],
+      "physical_lines": [47],
+      "verdict": "pass",
+      "finding": "主要运送甘油三酯、也载胆固醇/mainly carry triglycerides, but also carry cholesterol表述成立；主要不是只含，未把VLDL画成纯油或让胆固醇在变LDL时凭空产生。"
+    },
+    {
+      "id": "F03_lipolysis_and_partial_conversion",
+      "line_ids": ["l42"],
+      "physical_lines": [47],
+      "verdict": "pass",
+      "finding": "甘油三酯逐步被分解与颗粒继续变化、部分成为LDL均保留；英文也以As...are broken down与some...change further表达同一过程。可省IDL及酶名，不等于原样改名或全部VLDL必转LDL。",
+      "boundary": "中文分解后是脂解步骤的概括，未说全部甘油三酯分解完或LDL不含任何TG。后续特效不得把这一省略演成完全掏空、完整油滴直接飞走或固定比例转化。"
+    },
+    {
+      "id": "F04_neighbouring_liver_chain",
+      "line_ids": ["l52", "l30", "l42", "l31", "l53", "l54", "l41", "l32", "l56", "l55", "l43"],
+      "physical_lines": [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+      "verdict": "pass",
+      "finding": "先展示正常肝来源，再问正常LDL摄取；此后才引入他汀抑制合成关键酶及原有反馈增LDLR，顺序未被l42定义打断。l55仍明确问肝释放VLDL，l43以可能/Some studies限定产生端影响，并保留增加受体摄取为降LDL主链。没有新增凯的治疗决定。"
+    }
+  ],
+  "closing_subtitles": {
+    "source": "本轮父级明确提供的最终字幕文字；只审表意，未查看实际片尾成图或成片。",
+    "zh": "本视频仅用于科普，不构成医疗建议。个人诊疗请咨询医生。",
+    "en": "For science education only. This video is not medical advice. Consult a clinician about your own care.",
+    "meaning_verdict": "pass",
+    "finding": "两版都声明科普目的、非个人医疗建议、个人诊疗需向临床专业人员咨询。英文clinician在此是照护专业人员的一般表述，不冒充本片医生署名。",
+    "boundary": "此提示不否认正文医学事实，也不替代正文的个体获益风险、医生评估及严重症状及时就医提醒；不赋予任何剂量、启停或换药建议许可。",
+    "audio_scope": "指定为片尾字幕，无新增人物口播；本轮未生成、重提或核听音频。",
+    "ai_label_scope": "片内AI额外提示按142由制作侧移除、制作审计保留，不属本报告的医学判定；未检查平台自动标签，不能据本报告声明标签已验证。"
+  },
+  "sources_and_read_scope": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=reader",
+      "kind": "Endotext权威教材原文",
+      "scope": "沿用本会话140约束阶段刚重新定位的VLDL/IDL/LDL、LPL及摘要原文，支持肝分泌、TG丰富而含胆固醇、脂解与颗粒代谢；未借口检验一个改句而重跑全部引用。"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308544/",
+      "kind": "EAS2020共识原文",
+      "scope": "沿用140约束阶段实际重新核读Figure2及相邻段：VLDL脂解与重塑、残粒清除及LDL形成；不引入其中特定条件的转化比例。"
+    },
+    {
+      "artifact": "reviews/focus134/facts.json revision2及其明确引用",
+      "scope": "正常肝脏、他汀机制及未改安全、个体获益风险等沿用已审医学命题；旧报告不能单独覆盖当前新SHA，l42及邻接已在本报告另核。"
+    }
+  ],
+  "issues": [],
+  "minimal_required_changes": [],
+  "blockers": [],
+  "pending_visual_dependencies": [
+    "真人主角与空间特效仍须区分VLDL颗粒和脂质载荷，TG分解后产物转运，不是完整油滴跳出。",
+    "颗粒代谢重塑的变化、部分转化和正常分泌/摄取方向，须对实际新分镜或视频另审；此报告没有签对应镜头通过。",
+    "片尾字幕的实际语言、可读性、展示时长及平台标签均未验收。"
+  ],
+  "limitations": [
+    "仅当前两稿l42及邻接、指定片尾文字表意通过；不签口语自然、空间真人效果、图像、布局、动态、声音或整片。",
+    "没有全片重跑未变命题；个人诊疗仍需医生，不是完整脂代谢综述或药品说明书。",
+    "未改canonical、未读角色候选、未另开代理、无收费或声音生成调用。",
+    "任何文字改动后须复核受影响项并更新输入SHA，不能转用本次结论。"
+  ]
+}

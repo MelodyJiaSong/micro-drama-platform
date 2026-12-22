@@ -1,0 +1,81 @@
+{
+  "followup": "ai_video_management 408",
+  "new_submissions": 3,
+  "results": [
+    {
+      "name": "pro_check",
+      "job_id": "13203f98-c5c0-4e78-9846-7bf10929e16b",
+      "task": "prompt_check",
+      "model": "doubao_v21_turbo_pro",
+      "state": "unknown",
+      "structured": false,
+      "account_observation_window_s": 42.358656,
+      "observed_credit_delta": 0,
+      "stream": {
+        "wait_s": 300,
+        "complete": false,
+        "interrupted": "read_timeout",
+        "event_count": 1
+      }
+    },
+    {
+      "name": "qwen_check",
+      "job_id": "b8ce35b0-be31-4aa9-91f1-3a5ac1cfe636",
+      "task": "prompt_check",
+      "model": "qwen_3_8_max",
+      "state": "completed",
+      "structured": true,
+      "account_observation_window_s": 38.959285,
+      "observed_credit_delta": 0,
+      "stream": {
+        "wait_s": 300,
+        "complete": true,
+        "interrupted": null,
+        "event_count": 47
+      }
+    },
+    {
+      "name": "draft",
+      "job_id": "62424b1f-1a6b-49be-9dba-bbc4b51a4a02",
+      "task": "storyboard_draft",
+      "model": "doubao_v21_turbo_pro",
+      "state": "completed",
+      "structured": true,
+      "account_observation_window_s": 33.747624,
+      "observed_credit_delta": 0,
+      "stream": {
+        "wait_s": 300,
+        "complete": true,
+        "interrupted": null,
+        "event_count": 209
+      }
+    }
+  ],
+  "conclusion": "小范围单一目标已取得可用语义检查和文字候选；优先确定性本地检查+少量语义任务。模型优劣和并行吞吐尚未完成同条件比较。",
+  "transport_fix": "首个Pro检查因固定15秒读超时中断；随后修复urllib socket读超时使用剩余监听预算；本地真实HTTP延迟流回归验证，服务端129项通过后重启。该unknown原ID未重提。",
+  "policy": "保留服务当前默认模型；Pro仅为本轮明确选用的候选实验，不自动切换默认、不自动回退。",
+  "recommended_workflow": [
+    "本地先核SHA、镜号、台词覆盖、数量与时长，过滤能确定性判断的问题。",
+    "按1场或1–3镜及一种语义问题组装context；提供源约束、候选、相邻状态，略去无关全剧材料。",
+    "检查输出最多2–3条带证据的问题；创作每次1个候选，先小场景，目标长度仅作偏好。",
+    "保留请求ID/输入指纹和原文，复用仍适配的已完成结果；unknown只查询原ID。",
+    "主代理核证、拒绝误报并选用；Prompt内容回源分镜再编译；独立QC不变。"
+  ],
+  "limits": [
+    "两个成功样本任务不同，不能用39秒vs34秒推断模型速度排名。",
+    "人工植入矛盾比自然审查简单；2/2且0误报只适用于此小样。",
+    "余额前后观测窗口包含查询和通信，不是纯模型推理时间。",
+    "三次账户观测delta均0，但可能存在延迟结算或其他活动，不宣称永久免费。",
+    "仅串行验证，未证明多订阅共享工作区的并行吞吐与隔离效果。"
+  ],
+  "production_sources_modified": false,
+  "validation": {
+    "service_tests": "129 passed; delayed local HTTP SSE regression included",
+    "service_deployment": "无queued/running任务后核实8771进程，定向重启成功；后续两个新任务均completed",
+    "sync": "Kimi/Codex配置一致",
+    "skills": "9 checked",
+    "workflow_catalog": "fix变更0处，check11组251源编号连续",
+    "global_workflow_tests": "13 passed, 1 skipped",
+    "new_production_media": "none"
+  }
+}

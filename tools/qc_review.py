@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""多视角独立审稿：另起全新的 Kimi CLI 进程判审稿类检查。
+"""多视角独立审稿：按当前会话另起全新的 Kimi 或 Codex CLI 进程。
 
 用法（仓库根目录）：
     python tools/qc_review.py <出片目录> [--when 一镜到底]      # 出片后：看拼图（+ 峰值图）
     python tools/qc_review.py <技能目录> --pre                  # 出片前：看规格 + 开场图 + 峰值图
-    通用参数：[--reviewer auto|kimi] [--sheet 拼图] [--timeout 300] [--dry-run]
+    通用参数：[--reviewer auto|kimi|codex] [--sheet 拼图] [--timeout 300] [--dry-run]
+    python tools/qc_review.py <审查单目录> --review-run [--item 代号] [--jobs 1]
 
 设计（dota_yingxiong follow-up 263 / 266）
 ------------------------------------------
@@ -14,7 +15,7 @@
     director  —— 规格、结构、比例、起势收势；
     audience  —— 第一次看的观众，**不给规格**，只看画面说出发生了什么；
     fidelity  —— 原版还原，额外附峰值图对照。
-· **Kimi 单审**：默认每个视角只起一个 `kimi -p` 进程，并行跑；失败记「未审」写原因，绝不由作者代判。
+· **单一运行时**：默认跟随当前会话，只选 Kimi 或 Codex；每个视角独立进程，失败记「未审」，不换另一个运行时补审。
 · 还没有机检工具的机检项（auto = false）先由导演视角兜底，证据标「审稿兜底，待机检工具」。
 · **三种结论、两层**（follow-up 354）：pass / fail / 审不了（材料缺 / 看不清），取消「拿不准就判 fail」；
   每项标【通用】（只看画面本身，不拿规格数字当判据）或【对照规格】（只有大偏差 fail，容差见 qc.SPEC_TOLERANCE）。
@@ -40,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import qc  # noqa: E402
 import qc_pre  # noqa: E402
 import scale_table  # noqa: E402
+import review_runtime  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 SHEET_GLOBS = ("sheet*.jpg", "*_4fps*.jpg", "mc_*.jpg")
@@ -71,7 +73,7 @@ class Task:
 
 
 def pick(order: str) -> list[str]:
-    return ["kimi"]
+    return [review_runtime.resolve(order)]
 
 
 def find_sheet(rd: Path, art: Path, explicit: str, make: bool = True) -> Path:
@@ -195,7 +197,7 @@ def prompt_for(task: Task, t: Target) -> str:
 
 
 def run_reviewer(who: str, prompt: str, images: list[Path], work: Path, timeout: int) -> str:
-    if who != "kimi":
+    if who not in ("kimi", "codex"):
         raise ValueError(f"未知审稿运行时：{who}")
     local = []
     for i, img in enumerate(images):
@@ -204,6 +206,16 @@ def run_reviewer(who: str, prompt: str, images: list[Path], work: Path, timeout:
         local.append(dst)
     task_file = work / "prompt.md"
     task_file.write_text(prompt, encoding="utf-8")
+    if who == "codex":
+        final = work / "final.md"
+        cmd = [review_runtime.executable(who), "--no-daemon", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "-C", str(work), "-o", str(final)]
+        for img in local:
+            cmd += ["--image", str(img)]
+        result = subprocess.run(cmd + ["-"], cwd=work, input=prompt, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=timeout)
+        if result.returncode:
+            raise RuntimeError(f"codex 退出码 {result.returncode}：{result.stderr[-1000:]}")
+        return final.read_text(encoding="utf-8") if final.exists() else result.stdout
     reads = "、".join(str(path) for path in local)
     instruction = f"先用 Read 读取 {task_file}，再用 ReadMediaFile 逐张读取图片：{reads}。严格按任务输出。"
     cmd = ["kimi", "--agent-file", str(REPO / ".agents" / "agents" / "qc-reviewer.md"),
@@ -299,11 +311,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pre", action="store_true", help="出片前：审技能目录的规格、开场图与峰值图")
     ap.add_argument("--stage", default="video")
     ap.add_argument("--when", action="append", default=[])
-    ap.add_argument("--reviewer", default="auto", choices=("auto", "kimi"))
+    ap.add_argument("--reviewer", "--runner", default="auto", choices=("auto", "kimi", "codex"))
     ap.add_argument("--sheet", default="")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--dry-run", action="store_true", help="只打印各视角的提示词，不调审稿人、不写任何文件")
+    ap.add_argument("--review-run", action="store_true", help="恢复审查单的独立单审（跟随会话或显式指定）；审稿人自己写报告并 tick")
+    ap.add_argument("--item", action="append", default=[], help="只恢复指定审稿项；可重复，默认所有未完成项")
+    ap.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1, help="审查单并发上限（每项独立进程）")
+    ap.add_argument("--audit-dir", default="", help="审查单执行审计目录，必须在仓库 .audit 下")
+    ap.add_argument("--resume-id", default="", help="仅Codex：恢复指定未完成项上次独立审稿线程，补受限步骤和本人tick")
+    ap.add_argument("--native-handoff", "--prepare-task", action="store_true", help="仅Codex单项：准备原生fresh-context委派任务与派单记录；不启动CLI、不代审或代tick")
     a = ap.parse_args(argv)
+    if a.review_run:
+        import qc_review_run
+        return qc_review_run.execute(Path(a.target).resolve(), a.item, a.jobs, a.timeout, a.dry_run, a.audit_dir, a.reviewer, a.resume_id, a.native_handoff)
+    if a.item or a.audit_dir or a.jobs != 1 or a.resume_id or a.native_handoff:
+        ap.error("审查单执行选项仅用于 --review-run")
     t = build_target(Path(a.target).resolve(), a.pre, a)
     reg = qc.registry(qc.drama_dir_of(t.path))
     checks = [c for c in reg.values() if c.stage in t.stages and (c.kind == "review" or not c.auto)

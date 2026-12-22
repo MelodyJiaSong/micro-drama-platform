@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { fetchFile } from "../api";
 import type { StoryboardScene } from "../lib/episodeStoryboard";
-import { audioPreviewHref } from "../lib/episodePreview";
+import { STORYBOARD_PREVIEW_ROUTE, audioPreviewHref } from "../lib/episodePreview";
 import { useFileChanges } from "../lib/fileEvents";
 import { ShotCard } from "./EpisodeStoryboard";
 import "./EpisodeWorkflowPage.css";
@@ -11,10 +11,10 @@ import "./EpisodeStoryboard.css";
 /** 故事板预览（follow-up 359）：没有 filming.json 的系列（教学视频等）用 `<path>/storyboard/storyboard.json`，
  *  与短剧「影视改编」故事板同样式：每场一节（场名、比例尺 / 时间、本场目的、总秒数、镜数），每镜一张卡（图、时长、人物、台词、展开全文）。
  *  数据由各系列的适配脚本写（如 edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py）。 */
-export const STORYBOARD_PREVIEW_ROUTE = "/storyboard-preview";
+export { STORYBOARD_PREVIEW_ROUTE } from "../lib/episodePreview";
 
 interface BoardScene extends StoryboardScene { question?: string }
-interface Board {
+export interface Board {
   title: string; eyebrow?: string; lang?: string; version?: string; updated?: string;
   notes?: string[]; links?: { label: string; path?: string; href?: string }[]; scenes: BoardScene[];
 }
@@ -38,10 +38,16 @@ export function StoryboardPreviewPage(): JSX.Element {
       .catch(err => { if (!cancelled) setError(`读不到 ${file}：${String(err)}`); });
     return () => { cancelled = true; };
   }, [file, path, tick]);
+  const scene = params.get("scene");
+  useEffect(() => {
+    if (scene && board?.scenes.some(s => s.id === scene)) {
+      document.getElementById("storyboard-" + scene)?.scrollIntoView?.({ block: "start" });
+    }
+  }, [scene, board]);
   if (error) return <div className="episode-workflow"><h1>故事板</h1><p role="alert" className="workflow-error">{error}</p></div>;
   if (!board) return <p role="status">加载故事板…</p>;
   const shots = board.scenes.flatMap(s => s.shots);
-  const total = shots.reduce((a, s) => a + (Number(s.duration) || 0), 0);
+  const total = Math.round(shots.reduce((a, s) => a + (Number(s.duration) || 0), 0) * 100);
   const ready = shots.filter(s => s.image).length;
   return <div className="episode-workflow storyboard-wide">
     <header><div><p className="workflow-eyebrow">{board.eyebrow ?? "故事板"}{board.version ? ` · ${board.version}` : ""}{board.updated ? ` · ${board.updated}` : ""}</p>
@@ -55,7 +61,7 @@ export function StoryboardPreviewPage(): JSX.Element {
       : <Link key={l.label} to={`/file/${encodeURIComponent(l.path ?? "")}`}>{l.label}</Link>)}</p> : null}
     <section className="storyboard" aria-label="故事板">
       <div className="storyboard-head">
-        <h3>故事板 <span className="storyboard-muted">{board.scenes.length} 场 · {shots.length} 镜 · 图已出 {ready}/{shots.length}{total ? ` · 共 ${Math.floor(total / 60)} 分 ${total % 60} 秒` : ""}</span></h3>
+        <h3>故事板 <span className="storyboard-muted">{board.scenes.length} 场 · {shots.length} 镜 · 图已出 {ready}/{shots.length}{total ? ` · 共 ${Math.floor(total / 6000)} 分 ${total % 6000 / 100} 秒` : ""}</span></h3>
         {board.scenes.length > 1 && <nav className="storyboard-jump" aria-label="跳到场次">
           {board.scenes.map(s => <a key={s.id} href={`#storyboard-${s.id}`}>{s.id}<small>{s.shots.length} 镜</small></a>)}
         </nav>}

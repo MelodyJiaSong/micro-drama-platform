@@ -1,0 +1,212 @@
+{
+  "worker_id": "/root/en211_concept",
+  "stage": "english222_native_L16_concept_closure",
+  "role": "validator",
+  "level": "concept/science_actual_encoded_text",
+  "runtime": "Codex",
+  "model": "not exposed by this runtime",
+  "independent": true,
+  "status": "complete",
+  "checked_by_reviewer": true,
+  "reviewed_at": "2026-11-29T10:19:32.201551+00:00",
+  "verdict": "pass_repaired_L16_actual_ASR_content_only",
+  "summary": "已逐词核对修复后实际 AAC 对应的完整远程 ASR：两次 VLDL、very low density lipoproteins、两次 triglycerides、cholesterol、some、change further 和末尾 LDL 全部正确，整句与 canonical 文本仅有标点和连字符差异。L16 的语词/概念 blocker 可在本次修复 AAC 范围关闭。本人未听审，未签实际声音听辨或最终整片放行。",
+  "line_id": "l42",
+  "expected": "The liver releases particles called VLDL, or very-low-density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+  "actual_whole_encoded_ASR": "The liver releases particles called VLDL or very low density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+  "normalized_whole_line_match": true,
+  "term_checks": [
+    {
+      "id": "term_first_VLDL",
+      "expected": "VLDL",
+      "actual": "VLDL",
+      "result": "pass",
+      "ASR_clock": [
+        2.74,
+        4.019
+      ]
+    },
+    {
+      "id": "expanded_full_name",
+      "expected": "very-low-density lipoproteins",
+      "actual": "very low density lipoproteins",
+      "result": "pass",
+      "finding": "density 已正确识别，raw 的 residue 不在本次修复文本中。"
+    },
+    {
+      "id": "cargo",
+      "expected": "They mainly carry triglycerides, but also carry cholesterol.",
+      "actual": "They mainly carry triglycerides, but also carry cholesterol.",
+      "result": "pass",
+      "finding": "主要载甘油三酯并同时载胆固醇的限定完整。"
+    },
+    {
+      "id": "partial_conversion",
+      "expected": "some VLDL particles change further and become LDL",
+      "actual": "some VLDL particles change further and become LDL",
+      "result": "pass",
+      "finding": "some 保留，并非所有 VLDL 都成为 LDL；change further 保留后续变化语义。"
+    },
+    {
+      "id": "term_second_VLDL",
+      "expected": "VLDL",
+      "actual": "VLDL",
+      "result": "pass",
+      "ASR_clock": [
+        14.8,
+        15.8
+      ]
+    },
+    {
+      "id": "term_final_LDL",
+      "expected": "LDL",
+      "actual": "LDL",
+      "result": "pass",
+      "ASR_clock": [
+        18,
+        18.7
+      ]
+    },
+    {
+      "id": "whole_line_l42",
+      "result": "pass_ASR_semantic_content_only",
+      "finding": "没有凭片段各自正确推断拼接正确；本结论依据拼接并编码后的整句实际转写。"
+    }
+  ],
+  "key_word_evidence": [
+    {
+      "text": "VLDL",
+      "start": 2.74,
+      "end": 4.019,
+      "logprob": -0.2927669808198061
+    },
+    {
+      "text": "density",
+      "start": 5.2,
+      "end": 5.56,
+      "logprob": -0.009762401692569256
+    },
+    {
+      "text": "lipoproteins.",
+      "start": 5.66,
+      "end": 6.54,
+      "logprob": -0.0016478595084313734
+    },
+    {
+      "text": "triglycerides,",
+      "start": 8.1,
+      "end": 8.94,
+      "logprob": -0.033985957829697454
+    },
+    {
+      "text": "cholesterol.",
+      "start": 9.84,
+      "end": 10.42,
+      "logprob": -1.6589852833703844e-06
+    },
+    {
+      "text": "triglycerides",
+      "start": 12.1,
+      "end": 12.8,
+      "logprob": -0.00010501786891836673
+    },
+    {
+      "text": "some",
+      "start": 14.52,
+      "end": 14.74,
+      "logprob": -6.318072337307967e-06
+    },
+    {
+      "text": "VLDL",
+      "start": 14.8,
+      "end": 15.8,
+      "logprob": -3.087458631512163e-05
+    },
+    {
+      "text": "change",
+      "start": 16.4,
+      "end": 16.66,
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "further",
+      "start": 16.74,
+      "end": 17.08,
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "become",
+      "start": 17.52,
+      "end": 17.9,
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": "LDL.",
+      "start": 18.0,
+      "end": 18.7,
+      "logprob": -0.01961866137571633
+    }
+  ],
+  "closures": [
+    {
+      "prior_risk": "最终/干净编码两次 VLDL 被识别为 VLDD",
+      "resolution": "closed_for_current_repaired_AAC_ASR_content",
+      "basis": "当前实际整句转写两次均为 VLDL。"
+    },
+    {
+      "prior_risk": "新 raw native 条全称被识别为 very low residue lipoproteins",
+      "resolution": "closed_for_current_repaired_AAC_ASR_content",
+      "basis": "当前实际整句为 very low density lipoproteins；raw 证据保持独立，不覆盖。"
+    }
+  ],
+  "concept_blockers": [],
+  "blockers": [],
+  "actual_hearing": {
+    "performed": false,
+    "seconds": 0,
+    "approved": false
+  },
+  "full_film_release_signed": false,
+  "gate_scope": "允许概念/实际 ASR 内容项使用本次 L16 关闭证据。最终 fine_v2 仍需绑定实际选条和输出指纹；实际听审缺失不签，不得将本报告标成声音已听审。",
+  "inputs": {
+    "video": "renders/english222_native/L16/native_clause_repaired.mp4",
+    "video_sha256_verified": "c792d147d0873f8bdddc6b173e9c2387bf56a6da4743238c6e1a4e215668662b",
+    "duration_seconds": 22.048021,
+    "encoded_audio": "reviews/english222/native_L16/repaired.encoded_audio.flac",
+    "encoded_audio_sha256_verified": "7524a3159273287fb9bfa7bddaf11d4a2709ab427efcaf024bc63a8cce605c74",
+    "inspection": "reviews/english222/native_L16/inspection.json",
+    "inspection_sha256": "c8e23b551703a61a173abd4474908883d45320f1e45dc03a05352d07f8f401b4",
+    "actual_transcript": "reviews/english222/native_L16/repaired.transcript.json",
+    "actual_transcript_sha256": "9a804705cec18c94607a12baf9d6a8948be3d142c59af6f591fa9ca2ae9af4f5",
+    "provider": "elevenlabs",
+    "model": "scribe_v2",
+    "edit_record": "reviews/english222/native_L16/native_clause_edit.json",
+    "edit_record_sha256": "557f48018b982690847c4b7d8dc7c055278676f7153fdb442882416d7c2b1793"
+  },
+  "raw_history_preserved": [
+    {
+      "path": "reviews/english222/native_L16/raw_inspection.json",
+      "sha256": "a69a1768abfcd033e560d7cd53246d59a1ea74be94c5de361181967f55b56297"
+    },
+    {
+      "path": "reviews/english222/native_L16/transcript.json",
+      "sha256": "f734ef236ae6838edba100ed92fa28ec538ec97d6694275c311205cbed8a079a"
+    }
+  ],
+  "prior_initial_report": {
+    "path": "reviews/english222/concept_initial.json",
+    "sha256": "683b9f3d353fd307139637864a6be3ac126e19d8826302b2ddbe68873f05b238"
+  },
+  "nonblocking_note": "连字符与标点差异不改变科学含义；flags=[] 只是辅助信息，实际整句已由本审稿人逐词比对。",
+  "limits": [
+    "实际听审 0 秒；没有签发音、末字母听感、接句连贯、音色一致或音乐可懂度的听审通过。",
+    "只关闭修复后 L16 AAC 对应的语词与科学含义风险，不代表尚未绑定到本报告的最终 fine_v2 整片声音已经验证。",
+    "其他 47 行沿用先前已冻结实际全文内容证据，本次没有重审全文。",
+    "native_clause_edit.json 中 actual_ASR_pending 仍为 true，是编辑时的旧状态；本次 inspection、repaired.transcript 和文件哈希已证明实际 ASR 完成。未修改该编辑源记录。",
+    "整主句/同位语及完整后两句的剪辑方式依据编辑记录；没有假称亲耳核验静音边界。",
+    "没有新检索、外部 ASR、付费调用、生成或本地模型。"
+  ],
+  "external_calls_performed": false,
+  "author_files_modified": false,
+  "artifact_frozen": true
+}

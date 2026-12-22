@@ -38,6 +38,8 @@ from libs.common.origin import BoundOrigin, is_guarded
 from libs.common.repo_root import RepoRoot
 from libs.infrastructure.writers.downloads__writer import DOWNLOADS_ENV_VAR
 from tests.conftest import make_app
+from tests.game_capture_fixture import API as CAPTURE_API, install_library
+from tests.test_game_music import install_music
 
 # base_url makes every request carry `Host: 127.0.0.1:8766`, the bound address.
 BACKEND = "http://127.0.0.1:8766"
@@ -106,15 +108,26 @@ def sandbox(tmp_path: Path, turntable: bytes, monkeypatch: pytest.MonkeyPatch) -
         else:
             path.write_text(content, encoding="utf-8")
     (repo / EPISODE).mkdir(parents=True, exist_ok=True)
+    install_library(repo)
+    install_music(repo)
     downloads.mkdir()
     (downloads / "c1-2.png").write_bytes(b"new view")  # character view key → the hero's folder
     monkeypatch.setenv(DOWNLOADS_ENV_VAR, str(downloads))
     return Sandbox(base=tmp_path, repo=repo, downloads=downloads)
 
 
+@pytest.fixture(autouse=True)
+def fake_media_gateway(monkeypatch):
+    import httpx
+    from apps.api.routes import tool__route
+    real_client=httpx.AsyncClient
+    transport=httpx.MockTransport(lambda request: httpx.Response(200,json={'forwarded':True}))
+    monkeypatch.setattr(tool__route.httpx,'AsyncClient',lambda **kwargs: real_client(**kwargs,transport=transport))
+    monkeypatch.setenv('PUBLISHER_TOKEN', 'test-publisher-token')
+
 def _client(sandbox: Sandbox) -> TestClient:
-    app = make_app(RepoRoot(path=sandbox.repo), BoundOrigin(host="127.0.0.1", port=8766))
-    return TestClient(app, base_url=BACKEND)
+    app=make_app(RepoRoot(path=sandbox.repo), BoundOrigin(host='127.0.0.1',port=8766))
+    return TestClient(app,base_url=BACKEND)
 
 
 def _snapshot(base: Path) -> dict[str, bytes | None]:
@@ -234,20 +247,134 @@ def _video_marked(_sb: Sandbox, client: TestClient, _body: dict[str, Any]) -> No
     assert _workspace(client)["videos"] == {"vid00000001": {"bookmarked": True}}
 
 
+def _tool_submission_body(client: TestClient) -> dict[str, Any]:
+    prepared = client.post("/api/tools/jimeng/prepare", json={
+        "mode": "video", "options": {"text": "固定镜头，人物挥手", "duration_s": 5},
+    }, headers=OWN)
+    assert prepared.status_code == 200, prepared.text
+    return {"submit_id": prepared.json()["submit_id"], "authorization": "我确认本次提交可能消耗即梦积分，并已审阅请求参数。"}
+
+
+def _tool_prepared(_sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
+    assert body["sent"] is False and body["operation"] == "prepare"
+
+
+def _tool_submitted(sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
+    assert body["sent"] is True
+    task = sb.repo / ".audit/service_requests/ui_tool_tests" / body["submit_id"] / "task.json"
+    assert json.loads(task.read_text(encoding="utf-8"))["sent"] is True
+
+
+def _tool_queried(_sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
+    assert body["result"]["complete"] is True
+
+
+def _eval_workspace(client: TestClient) -> dict[str, Any]:
+    workspace = client.get("/api/evals").json()["workspace"]
+    if not workspace["targets"]:
+        workspace["targets"] = [{"id": "guard", "name": "guard", "version": "1", "provider": "test", "model": "test", "prompt": "", "tools": [], "parameters": {}, "notes": ""}]
+        workspace = client.put("/api/evals/workspace", json=workspace, headers=OWN).json()
+    return workspace
+
+
+def _eval_create_body(client: TestClient) -> dict[str, Any]:
+    return {"name": "guard", "dataset_id": "starter", "target_id": "guard", "split": "development", "workspace_revision": _eval_workspace(client)["revision"]}
+
+
+def _eval_run(client: TestClient, prepare: str = "") -> dict[str, Any]:
+    cached = getattr(client.app.state, "eval_guard_run", None)
+    if cached is not None:
+        return cached
+    body = _eval_create_body(client)
+    if prepare == "fail":
+        body["split"] = "holdout"
+    record = client.post("/api/evals/runs", json=body, headers=OWN).json()
+    if prepare:
+        record = client.post(f"/api/evals/runs/{record['id']}/outputs", json={"revision": record["revision"], "outputs": [{"trial_id": record["trials"][0]["id"], "output": "bad" if prepare == "fail" else "a\nb\nc\nd\ne\nf"}]}, headers=OWN).json()
+    client.app.state.eval_guard_run = record
+    return record
+
+
+def _eval_body(client: TestClient, kind: str) -> dict[str, Any]:
+    record = _eval_run(client, "review" if kind == "reviews" else "fail" if kind == "regression" else "")
+    base = {"revision": record["revision"]}
+    if kind == "outputs":
+        return {**base, "outputs": [{"trial_id": "dialogue:1", "output": "a\nb\nc\nd\ne\nf"}]}
+    if kind == "actions":
+        return {**base, "action": "pause"}
+    if kind == "reviews":
+        return {**base, "trial_id": "dialogue:1", "grader_id": "knowledge", "score": 1, "evidence": "实际证据", "reviewer": "测试"}
+    return {"trial_id": "shot-json:1", "dataset_id": "starter", "workspace_revision": _eval_workspace(client)["revision"]}
+
+
+def _eval_saved(sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    assert body["revision"] > 0
+    assert (sb.repo / "specs/development/ai_video_management/_internal/eval_suite/workspace.json").exists()
+
+
+def _eval_run_saved(sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    assert json.loads((sb.repo / f".audit/eval_suite/runs/{body['id']}/run.json").read_text(encoding="utf-8")) == body
+
+
+def _eval_calibration_body(client: TestClient) -> dict[str, Any]:
+    grader = client.get("/api/evals").json()["workspace"]["graders"][0]
+    grader["calibration"] = [{"id": "sample", "output": "a\nb\nc\nd\ne\nf", "expected_pass": True}]
+    return grader
+
+
+def _eval_calibrated(sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    assert body["calibration"][0]["observed_score"] == 1
+
+
 @dataclass(frozen=True)
 class Case:
     method: str
     route: str  # as registered on the router
-    url: str
+    url: str | Callable[[TestClient], str]
     body: Callable[[TestClient], dict[str, Any] | None]
     done: Callable[[Sandbox, TestClient, dict[str, Any]], None]  # asserts the write took effect
     headers: Callable[[Sandbox], dict[str, str]] = field(default=lambda _sb: {})
+    expected_status: int = 200
 
     def send(self, sandbox: Sandbox, client: TestClient, origin: dict[str, str], body: dict[str, Any] | None) -> Any:
-        return client.request(self.method, self.url, json=body, headers={**self.headers(sandbox), **origin})
+        url = self.url(client) if callable(self.url) else self.url
+        return client.request(self.method, url, json=body, headers={**self.headers(sandbox), **origin})
+
+
+def _capture_request(client: TestClient) -> dict[str, Any]:
+    params = {"drama": DRAMA, "scene": "G001"}
+    revision = client.get(CAPTURE_API, params=params).json()["revision"]
+    return {**params, "action": "retake", "note": "门口", "revision": revision}
+
+
+def _capture_saved(_sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    assert body["scene_note"] == "门口"
+    assert client.get(CAPTURE_API, params={"drama": DRAMA}).json()["status"] == "retake"
+
+
+def _music_request(client: TestClient) -> dict[str, Any]:
+    revision = client.get(CAPTURE_API + "/music", params={"drama": DRAMA}).json()["revision"]
+    return {"drama": DRAMA, "version": "A", "track": 31, "revision": revision}
+
+
+def _music_saved(_sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    assert body["tracks"][0]["selected"] == "A"
+    assert client.get(CAPTURE_API + "/music", params={"drama": DRAMA}).json()["tracks"][0]["selected"] == "A"
 
 
 CASES: list[Case] = [
+    Case("POST", CAPTURE_API + "/music", CAPTURE_API + "/music", _music_request, _music_saved),
+    Case("POST", CAPTURE_API, CAPTURE_API, _capture_request, _capture_saved),
+    Case("PUT", "/api/evals/workspace", "/api/evals/workspace", lambda client: client.get("/api/evals").json()["workspace"], _eval_saved),
+    Case("POST", "/api/evals/calibrate", "/api/evals/calibrate", _eval_calibration_body, _eval_calibrated),
+    Case("POST", "/api/evals/runs", "/api/evals/runs", _eval_create_body, _eval_run_saved),
+    *[Case("POST", f"/api/evals/runs/{{run_id}}/{kind}",
+           lambda client, operation=kind: f"/api/evals/runs/{_eval_run(client)['id']}/{operation}",
+           lambda client, operation=kind: _eval_body(client, operation),
+           _eval_saved if kind == "regression" else _eval_run_saved)
+      for kind in ("outputs", "reviews", "actions", "regression")],
+    Case("POST", "/api/publisher/{path:path}", "/api/publisher/releases", lambda _c: {"fixture": True},
+         lambda _sb, _c, body: body["forwarded"]),
     Case("PUT", "/api/file", "/api/file", lambda _c: {"path": README, "content": NEW_README}, _file_written,
          headers=_readme_unmodified_since),
     Case("POST", "/api/episode-workflow", "/api/episode-workflow", _story_save, _story_saved),
@@ -269,6 +396,8 @@ CASES: list[Case] = [
          lambda _c: {"status": "shortlist"}, _series_marked),
     Case("PUT", "/api/research/dataset/{dataset}/video/{video_id}/mark", "/api/research/dataset/ds/video/vid00000001/mark",
          lambda _c: {"bookmarked": True}, _video_marked),
+    Case("POST", "/api/tools/{rest:path}", "/api/tools/generate", lambda _c: {"prompt":"fixture"},
+         lambda _sb,_c,body: body["forwarded"]),
 ]
 CASE_IDS = [f"{case.method} {case.route}" for case in CASES]
 
@@ -298,7 +427,7 @@ def test_foreign_origin_is_refused_before_the_handler_runs(sandbox: Sandbox, cas
 def test_own_origin_is_admitted_and_the_write_happens(sandbox: Sandbox, case: Case) -> None:
     client = _client(sandbox)
     response = case.send(sandbox, client, OWN, case.body(client))
-    assert response.status_code == 200, response.text
+    assert response.status_code == case.expected_status, response.text
     case.done(sandbox, client, response.json())
 
 

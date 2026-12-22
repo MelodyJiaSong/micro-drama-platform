@@ -344,11 +344,9 @@ def images(drama: str, os_: list[Outfit], engine: str, force: bool) -> list[str]
                     print(f"  ✓ {out.name} {eng} {len(t)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
                     ok = True
                     break
-                except (SystemExit, Exception) as e:  # noqa: BLE001 —— auto 时ElevenLabs 失败就换下一家（dota 066）；都失败记下、继续
+                except (SystemExit, Exception) as e:  # noqa: BLE001 —— 记录失败；不换引擎
                     errs.append(f"{eng}：{str(e)[:200]}")
                     print(f"    ! {out.name} {errs[-1]}", flush=True)
-                    if not ie.fallback_ok(eng, e):
-                        break
             if not ok:
                 failed.append(out.name)
         if all(own(drama, o, n, view).is_file() for n, view in VIEWS):

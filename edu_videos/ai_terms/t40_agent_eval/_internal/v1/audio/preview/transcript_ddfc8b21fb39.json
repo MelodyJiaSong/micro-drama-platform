@@ -1,0 +1,9008 @@
+{
+  "provider": "elevenlabs",
+  "model": "scribe_v2",
+  "source_sha256": "ddfc8b21fb39cc5e6995205f02bd27feffeb1657d6e1daeea382213b5958a000",
+  "http_status": 200,
+  "actual_transcription": {
+    "language_code": "zho",
+    "language_probability": 0.9902830719947815,
+    "text": "你跟AI助手说：帮我把周五下午两点的项目会挪到三点，别通知任何人。它回你：改好了。可你打开日历一看，周五那场会还是下午两点。这个AI助手能自己决定下一步做什么，还能用日历工具帮你改时间。这样的助手叫智能体。怎么知道它靠不靠谱？咱们先说好怎样算改对了，让它试几次，每次都查一查做到了没有。这就叫智能体评测，英文叫Agent Eval。先把日历复制到测试账号里，让助手动手改一回。它用的模型、收到的指令、用到的工具就都测到了。这道题得把原来那场会挪到三点开始，时长、参会人这些都照旧，也不能多出一场会。把改动前后的日历一对，再查通知的发送记录。只要发出去过，就算后来撤回了，也得判失败。助手可以先查列表再改，也可以直接按会议编号改。要是规定它必须先查列表才给分，第二种明明改对了，也得算错。咱们模拟三次，每次都把测试日历恢复原样，单独记下有没有发通知。三次助手都说改好了。第一次日历没动，也没发通知。第二次时间改对了，通知也发出去了。第三次时间改对了，通知一条没发。只看回复，三次全过，真去查日历和发送记录，就剩第三次能过了。你看，成功过一次跟次次都成功，差得可远了。光凭这三次模拟，也看不出助手上线以后能有多大把握。研究人员怎么查呢？在一项叫Top Bench的测试里，他们让另一个AI扮成顾客跟助手对话，聊完再查数据库，看结果跟预期对不对得上。回到咱们这道题，光看最后的日历，第二次就蒙混过关了。像时间对不对，通知发没发，都可以交给程序查。要是还想知道助手把事情解释清楚了没有呢？先请人给几段回复打分，再让AI照同样的标准打。要是分数不一样，就看看差在哪。把标准改明白了再试。有些错，算个平均分就看不出来了。比如擅自发通知得单独记一笔，话说得再客气也抵不了。第二次怎么发了通知？看看助手给日历下的指令，根本没说要不要发。这个模拟日历有个特点，你不特意关掉通知，它就会自动发出去。咱们先只改这一点。你说别通知助手改会的时候就得选不发通知。新旧两版在同样的条件下各试几遍。再加一道题，要求通知所有参会人，看看它会不会一律关掉通知。还得留几道题，调试时先别用，最后用它们验收，看看换了新题还管不管用，再决定要不要更新。你也来出道题。找一次助手办砸了的事，删掉姓名、电话这些隐私。写清当时的情况，你让它干什么。再想想怎样算办成。去哪查证。先让它把会挪到空着的时段。要是三点有别的安排呢？这道题，咱们要求它先问你还挪不挪。再试一次，叮嘱它挪时间的时候别取消任何会议。先记下旧版的表现，查清原因，改一处，再把练习题全测一遍。碰到新错就加道题，以后再犯就能抓住。刚才咱们查了日历和通知，要是你说帮我写封邮件存成草稿，千万别发。你会去哪查？先看草稿写了什么，收件人是谁，再查发送记录，确认没发出去。 ",
+    "words": [
+      {
+        "text": "你",
+        "start": 0.68,
+        "end": 0.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "跟",
+        "start": 0.78,
+        "end": 0.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "AI",
+        "start": 0.88,
+        "end": 1.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "助",
+        "start": 1.14,
+        "end": 1.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 1.28,
+        "end": 1.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 1.48,
+        "end": 1.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "：",
+        "start": 1.68,
+        "end": 2.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.79
+      },
+      {
+        "text": "帮",
+        "start": 2.06,
+        "end": 2.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "我",
+        "start": 2.18,
+        "end": 2.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 2.3,
+        "end": 2.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "周",
+        "start": 2.48,
+        "end": 2.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "五",
+        "start": 2.64,
+        "end": 2.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 2.8,
+        "end": 2.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "午",
+        "start": 2.98,
+        "end": 3.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "两",
+        "start": 3.12,
+        "end": 3.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 3.3,
+        "end": 3.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 3.44,
+        "end": 3.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "项",
+        "start": 3.56,
+        "end": 3.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "目",
+        "start": 3.72,
+        "end": 3.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 3.88,
+        "end": 4.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 4.16,
+        "end": 4.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 4.3,
+        "end": 4.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 4.48,
+        "end": 4.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 4.66,
+        "end": 4.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 4.86,
+        "end": 5.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 5.16,
+        "end": 5.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 5.26,
+        "end": 5.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 5.44,
+        "end": 5.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "任",
+        "start": 5.54,
+        "end": 5.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "何",
+        "start": 5.7,
+        "end": 5.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 5.84,
+        "end": 6.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 6.04,
+        "end": 6.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 6.68,
+        "end": 6.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.18
+      },
+      {
+        "text": "回",
+        "start": 6.82,
+        "end": 6.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 6.96,
+        "end": 7.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "：",
+        "start": 7.14,
+        "end": 7.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "改",
+        "start": 7.7,
+        "end": 7.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "好",
+        "start": 7.84,
+        "end": 8.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 8.0,
+        "end": 8.039,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 8.039,
+        "end": 8.039,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "可",
+        "start": 8.48,
+        "end": 8.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 8.58,
+        "end": 8.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "打",
+        "start": 8.72,
+        "end": 8.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "开",
+        "start": 8.86,
+        "end": 9.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 9.02,
+        "end": 9.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 9.18,
+        "end": 9.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 9.32,
+        "end": 9.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 9.44,
+        "end": 9.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 9.7,
+        "end": 10.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "周",
+        "start": 10.08,
+        "end": 10.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "五",
+        "start": 10.24,
+        "end": 10.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "那",
+        "start": 10.38,
+        "end": 10.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "场",
+        "start": 10.52,
+        "end": 10.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 10.76,
+        "end": 11.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "还",
+        "start": 11.4,
+        "end": 11.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 11.56,
+        "end": 11.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 11.7,
+        "end": 11.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "午",
+        "start": 11.86,
+        "end": 11.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "两",
+        "start": 11.96,
+        "end": 12.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 12.16,
+        "end": 12.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 12.34,
+        "end": 12.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 12.8,
+        "end": 12.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "个",
+        "start": 12.9,
+        "end": 13.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "AI",
+        "start": 13.0,
+        "end": 13.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 13.24,
+        "end": 13.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "手",
+        "start": 13.36,
+        "end": 13.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "能",
+        "start": 13.52,
+        "end": 13.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "自",
+        "start": 13.68,
+        "end": 13.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "己",
+        "start": 13.78,
+        "end": 13.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "决",
+        "start": 13.92,
+        "end": 14.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "定",
+        "start": 14.08,
+        "end": 14.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 14.24,
+        "end": 14.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 14.38,
+        "end": 14.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "步",
+        "start": 14.48,
+        "end": 14.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "做",
+        "start": 14.62,
+        "end": 14.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "什",
+        "start": 14.78,
+        "end": 14.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 14.88,
+        "end": 15.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 15.02,
+        "end": 15.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "还",
+        "start": 15.28,
+        "end": 15.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 15.4,
+        "end": 15.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 15.5,
+        "end": 15.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "日",
+        "start": 15.64,
+        "end": 15.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 15.76,
+        "end": 15.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "工",
+        "start": 15.92,
+        "end": 16.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "具",
+        "start": 16.12,
+        "end": 16.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "帮",
+        "start": 16.3,
+        "end": 16.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 16.44,
+        "end": 16.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 16.56,
+        "end": 16.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 16.74,
+        "end": 16.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "间",
+        "start": 16.88,
+        "end": 17.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 17.1,
+        "end": 17.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.04
+      },
+      {
+        "text": "这",
+        "start": 17.5,
+        "end": 17.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 17.58,
+        "end": 17.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 17.7,
+        "end": 17.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 17.82,
+        "end": 17.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 17.98,
+        "end": 18.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "叫",
+        "start": 18.18,
+        "end": 18.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "智",
+        "start": 18.38,
+        "end": 18.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 18.54,
+        "end": 18.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "体",
+        "start": 18.74,
+        "end": 18.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 18.86,
+        "end": 18.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "怎",
+        "start": 19.36,
+        "end": 19.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 19.44,
+        "end": 19.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 19.56,
+        "end": 19.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 19.64,
+        "end": 19.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 19.8,
+        "end": 19.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "靠",
+        "start": 19.94,
+        "end": 20.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 20.08,
+        "end": 20.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "靠",
+        "start": 20.18,
+        "end": 20.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "谱",
+        "start": 20.38,
+        "end": 20.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 20.56,
+        "end": 21.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 21.36,
+        "end": 21.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 21.44,
+        "end": 21.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 21.56,
+        "end": 21.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 21.72,
+        "end": 21.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "好",
+        "start": 21.88,
+        "end": 22.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "怎",
+        "start": 22.42,
+        "end": 22.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "样",
+        "start": 22.54,
+        "end": 22.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "算",
+        "start": 22.7,
+        "end": 22.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 22.88,
+        "end": 23.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 23.02,
+        "end": 23.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 23.2,
+        "end": 23.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 23.32,
+        "end": 23.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 23.84,
+        "end": 23.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 23.98,
+        "end": 24.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 24.12,
+        "end": 24.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "几",
+        "start": 24.26,
+        "end": 24.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 24.44,
+        "end": 24.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 24.66,
+        "end": 25.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "每",
+        "start": 25.02,
+        "end": 25.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 25.16,
+        "end": 25.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 25.28,
+        "end": 25.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 25.42,
+        "end": 25.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 25.6,
+        "end": 25.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 25.72,
+        "end": 25.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "做",
+        "start": 26.3,
+        "end": 26.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 26.44,
+        "end": 26.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 26.56,
+        "end": 26.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 26.66,
+        "end": 26.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 26.8,
+        "end": 26.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 26.96,
+        "end": 26.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 27.98,
+        "end": 28.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 28.1,
+        "end": 28.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "叫",
+        "start": 28.22,
+        "end": 28.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "智",
+        "start": 28.42,
+        "end": 28.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 28.56,
+        "end": 28.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "体",
+        "start": 28.74,
+        "end": 28.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "评",
+        "start": 28.9,
+        "end": 29.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 29.12,
+        "end": 29.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 29.34,
+        "end": 29.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "英",
+        "start": 29.78,
+        "end": 29.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "文",
+        "start": 29.9,
+        "end": 30.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "叫",
+        "start": 30.08,
+        "end": 30.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "Agent",
+        "start": 30.46,
+        "end": 30.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.34
+      },
+      {
+        "text": " ",
+        "start": 30.82,
+        "end": 30.9,
+        "type": "spacing",
+        "speaker_id": "speaker_0",
+        "logprob": -0.3
+      },
+      {
+        "text": "Eval。",
+        "start": 30.9,
+        "end": 31.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.24
+      },
+      {
+        "text": "先",
+        "start": 39.58,
+        "end": 39.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 39.74,
+        "end": 39.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 39.9,
+        "end": 40.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 40.02,
+        "end": 40.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "复",
+        "start": 40.22,
+        "end": 40.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "制",
+        "start": 40.38,
+        "end": 40.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 40.52,
+        "end": 40.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 40.7,
+        "end": 40.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 40.9,
+        "end": 41.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "账",
+        "start": 41.04,
+        "end": 41.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.06
+      },
+      {
+        "text": "号",
+        "start": 41.22,
+        "end": 41.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.06
+      },
+      {
+        "text": "里",
+        "start": 41.38,
+        "end": 41.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 41.52,
+        "end": 42.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 42.24,
+        "end": 42.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 42.4,
+        "end": 42.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.1
+      },
+      {
+        "text": "手",
+        "start": 42.54,
+        "end": 42.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "动",
+        "start": 42.72,
+        "end": 42.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 42.86,
+        "end": 43.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 43.02,
+        "end": 43.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 43.16,
+        "end": 43.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "回",
+        "start": 43.28,
+        "end": 43.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.35
+      },
+      {
+        "text": "。",
+        "start": 43.5,
+        "end": 43.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 43.82,
+        "end": 43.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 43.94,
+        "end": 44.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 44.08,
+        "end": 44.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "模",
+        "start": 44.18,
+        "end": 44.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "型",
+        "start": 44.38,
+        "end": 44.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "、",
+        "start": 44.38,
+        "end": 44.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "收",
+        "start": 44.72,
+        "end": 44.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 44.86,
+        "end": 45.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 45.0,
+        "end": 45.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "指",
+        "start": 45.14,
+        "end": 45.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.07
+      },
+      {
+        "text": "令",
+        "start": 45.32,
+        "end": 45.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.07
+      },
+      {
+        "text": "、",
+        "start": 45.52,
+        "end": 45.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 45.72,
+        "end": 45.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 45.86,
+        "end": 45.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 45.98,
+        "end": 46.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "工",
+        "start": 46.08,
+        "end": 46.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "具",
+        "start": 46.3,
+        "end": 46.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "就",
+        "start": 46.76,
+        "end": 46.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 46.86,
+        "end": 47.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 47.02,
+        "end": 47.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 47.18,
+        "end": 47.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 47.36,
+        "end": 47.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 47.48,
+        "end": 47.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 48.04,
+        "end": 48.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 48.14,
+        "end": 48.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 48.3,
+        "end": 48.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "得",
+        "start": 48.82,
+        "end": 48.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 48.92,
+        "end": 49.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "原",
+        "start": 49.04,
+        "end": 49.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "来",
+        "start": 49.2,
+        "end": 49.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "那",
+        "start": 49.22,
+        "end": 49.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "场",
+        "start": 49.32,
+        "end": 49.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 49.48,
+        "end": 49.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 49.62,
+        "end": 49.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 49.72,
+        "end": 49.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 49.84,
+        "end": 49.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 49.98,
+        "end": 50.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "开",
+        "start": 50.14,
+        "end": 50.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "始",
+        "start": 50.36,
+        "end": 50.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 50.54,
+        "end": 51.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.28
+      },
+      {
+        "text": "时",
+        "start": 51.06,
+        "end": 51.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "长",
+        "start": 51.2,
+        "end": 51.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "、",
+        "start": 51.42,
+        "end": 51.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "参",
+        "start": 51.6,
+        "end": 51.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 51.78,
+        "end": 51.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 51.92,
+        "end": 52.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 52.2,
+        "end": 52.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "些",
+        "start": 52.3,
+        "end": 52.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 52.42,
+        "end": 52.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "照",
+        "start": 52.56,
+        "end": 52.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "旧",
+        "start": 52.76,
+        "end": 52.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 52.96,
+        "end": 53.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 53.58,
+        "end": 53.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 53.7,
+        "end": 53.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 53.8,
+        "end": 53.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "多",
+        "start": 53.94,
+        "end": 54.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 54.1,
+        "end": 54.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 54.26,
+        "end": 54.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "场",
+        "start": 54.38,
+        "end": 54.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 54.6,
+        "end": 54.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 54.72,
+        "end": 54.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 55.18,
+        "end": 55.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 55.3,
+        "end": 55.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "动",
+        "start": 55.48,
+        "end": 55.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "前",
+        "start": 55.66,
+        "end": 55.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 55.84,
+        "end": 55.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 55.98,
+        "end": 56.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 56.06,
+        "end": 56.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 56.2,
+        "end": 56.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.2
+      },
+      {
+        "text": "一",
+        "start": 56.32,
+        "end": 56.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 56.48,
+        "end": 56.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 56.68,
+        "end": 57.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 57.14,
+        "end": 57.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 57.26,
+        "end": 57.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 57.42,
+        "end": 57.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 57.62,
+        "end": 57.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 57.72,
+        "end": 57.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 57.88,
+        "end": 58.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.16
+      },
+      {
+        "text": "送",
+        "start": 58.08,
+        "end": 58.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.16
+      },
+      {
+        "text": "记",
+        "start": 58.28,
+        "end": 58.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "录",
+        "start": 58.44,
+        "end": 58.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 58.62,
+        "end": 58.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "只",
+        "start": 59.66,
+        "end": 59.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 59.78,
+        "end": 59.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 59.92,
+        "end": 60.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 60.1,
+        "end": 60.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 60.26,
+        "end": 60.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "过",
+        "start": 60.46,
+        "end": 60.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 60.64,
+        "end": 61.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 61.04,
+        "end": 61.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "算",
+        "start": 61.16,
+        "end": 61.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 61.34,
+        "end": 61.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "来",
+        "start": 61.48,
+        "end": 61.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "撤",
+        "start": 61.62,
+        "end": 61.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "回",
+        "start": 61.82,
+        "end": 62.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 62.0,
+        "end": 62.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 62.16,
+        "end": 62.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 62.5,
+        "end": 62.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "得",
+        "start": 62.6,
+        "end": 62.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "判",
+        "start": 62.74,
+        "end": 62.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "失",
+        "start": 62.96,
+        "end": 63.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "败",
+        "start": 63.14,
+        "end": 63.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 63.3,
+        "end": 63.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 63.84,
+        "end": 64.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 64.0,
+        "end": 64.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "可",
+        "start": 64.239,
+        "end": 64.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "以",
+        "start": 64.34,
+        "end": 64.459,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 64.459,
+        "end": 64.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 64.68,
+        "end": 64.879,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "列",
+        "start": 64.879,
+        "end": 65.019,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "表",
+        "start": 65.019,
+        "end": 65.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 65.22,
+        "end": 65.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 65.4,
+        "end": 65.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 65.6,
+        "end": 65.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 65.92,
+        "end": 66.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "可",
+        "start": 66.02,
+        "end": 66.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "以",
+        "start": 66.1,
+        "end": 66.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "直",
+        "start": 66.2,
+        "end": 66.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "接",
+        "start": 66.34,
+        "end": 66.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "按",
+        "start": 66.44,
+        "end": 66.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 66.62,
+        "end": 66.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "议",
+        "start": 66.74,
+        "end": 66.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "编",
+        "start": 66.96,
+        "end": 67.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "号",
+        "start": 67.0,
+        "end": 67.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 67.18,
+        "end": 67.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 67.36,
+        "end": 67.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 68.38,
+        "end": 68.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 68.5,
+        "end": 68.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "规",
+        "start": 68.68,
+        "end": 68.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "定",
+        "start": 68.82,
+        "end": 68.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 68.96,
+        "end": 69.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "必",
+        "start": 69.14,
+        "end": 69.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "须",
+        "start": 69.26,
+        "end": 69.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 69.44,
+        "end": 69.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 69.62,
+        "end": 69.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "列",
+        "start": 69.78,
+        "end": 69.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "表",
+        "start": 69.98,
+        "end": 70.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "才",
+        "start": 70.24,
+        "end": 70.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "给",
+        "start": 70.38,
+        "end": 70.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "分",
+        "start": 70.54,
+        "end": 70.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 70.74,
+        "end": 71.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 71.18,
+        "end": 71.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "二",
+        "start": 71.26,
+        "end": 71.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "种",
+        "start": 71.38,
+        "end": 71.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "明",
+        "start": 71.56,
+        "end": 71.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "明",
+        "start": 71.7,
+        "end": 71.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 71.88,
+        "end": 72.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 72.06,
+        "end": 72.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 72.22,
+        "end": 72.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 72.38,
+        "end": 73.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 73.06,
+        "end": 73.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "得",
+        "start": 73.14,
+        "end": 73.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "算",
+        "start": 73.32,
+        "end": 73.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "错",
+        "start": 73.54,
+        "end": 73.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 73.56,
+        "end": 73.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 77.9,
+        "end": 77.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 77.98,
+        "end": 78.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "模",
+        "start": 78.08,
+        "end": 78.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "拟",
+        "start": 78.18,
+        "end": 78.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 78.3,
+        "end": 78.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 78.52,
+        "end": 78.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 78.72,
+        "end": 79.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "每",
+        "start": 79.28,
+        "end": 79.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 79.4,
+        "end": 79.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 79.52,
+        "end": 79.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 79.62,
+        "end": 79.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 79.76,
+        "end": 79.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 79.9,
+        "end": 80.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 80.02,
+        "end": 80.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 80.14,
+        "end": 80.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "恢",
+        "start": 80.3,
+        "end": 80.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "复",
+        "start": 80.46,
+        "end": 80.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "原",
+        "start": 80.58,
+        "end": 80.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 80.76,
+        "end": 80.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 80.96,
+        "end": 81.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "单",
+        "start": 81.2,
+        "end": 81.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "独",
+        "start": 81.36,
+        "end": 81.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "记",
+        "start": 81.5,
+        "end": 81.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 81.62,
+        "end": 81.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 81.78,
+        "end": 81.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 81.88,
+        "end": 81.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 81.94,
+        "end": 82.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 82.04,
+        "end": 82.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 82.16,
+        "end": 82.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 82.36,
+        "end": 82.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 82.52,
+        "end": 82.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 82.92,
+        "end": 83.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "次",
+        "start": 83.12,
+        "end": 83.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "助",
+        "start": 83.5,
+        "end": 83.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 83.62,
+        "end": 83.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 83.76,
+        "end": 83.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 83.88,
+        "end": 84.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 84.04,
+        "end": 84.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "好",
+        "start": 84.2,
+        "end": 84.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 84.36,
+        "end": 84.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 84.36,
+        "end": 84.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 84.9,
+        "end": 85.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 85.0,
+        "end": 85.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 85.14,
+        "end": 85.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 85.66,
+        "end": 85.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 85.8,
+        "end": 85.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 85.94,
+        "end": 86.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "动",
+        "start": 86.12,
+        "end": 86.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 86.32,
+        "end": 86.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 86.68,
+        "end": 86.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 86.78,
+        "end": 86.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 86.92,
+        "end": 87.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 87.06,
+        "end": 87.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 87.28,
+        "end": 87.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 87.46,
+        "end": 87.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 87.76,
+        "end": 87.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "二",
+        "start": 87.86,
+        "end": 88.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 88.02,
+        "end": 88.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 88.52,
+        "end": 88.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "间",
+        "start": 88.66,
+        "end": 88.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 88.82,
+        "end": 88.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 88.98,
+        "end": 89.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 89.16,
+        "end": 89.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 89.28,
+        "end": 89.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 89.54,
+        "end": 89.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 89.72,
+        "end": 89.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 89.84,
+        "end": 89.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 89.96,
+        "end": 90.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 90.1,
+        "end": 90.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 90.26,
+        "end": 90.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 90.4,
+        "end": 90.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 90.4,
+        "end": 90.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 90.66,
+        "end": 90.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 90.78,
+        "end": 90.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 90.98,
+        "end": 91.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 91.36,
+        "end": 91.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "间",
+        "start": 91.48,
+        "end": 91.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 91.66,
+        "end": 91.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 91.84,
+        "end": 92.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 92.0,
+        "end": 92.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 92.12,
+        "end": 92.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 92.4,
+        "end": 92.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 92.56,
+        "end": 92.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 92.68,
+        "end": 92.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "条",
+        "start": 92.76,
+        "end": 92.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 92.9,
+        "end": 93.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 93.06,
+        "end": 93.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 93.18,
+        "end": 93.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "只",
+        "start": 93.64,
+        "end": 93.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 93.78,
+        "end": 93.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "回",
+        "start": 93.96,
+        "end": 94.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "复",
+        "start": 94.16,
+        "end": 94.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "，",
+        "start": 94.38,
+        "end": 94.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 94.66,
+        "end": 94.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 94.86,
+        "end": 95.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "全",
+        "start": 95.0,
+        "end": 95.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "过",
+        "start": 95.24,
+        "end": 95.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.16
+      },
+      {
+        "text": "，",
+        "start": 95.42,
+        "end": 95.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.06
+      },
+      {
+        "text": "真",
+        "start": 95.74,
+        "end": 95.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 95.9,
+        "end": 96.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 96.06,
+        "end": 96.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 96.24,
+        "end": 96.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "历",
+        "start": 96.38,
+        "end": 96.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "和",
+        "start": 96.58,
+        "end": 96.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 96.74,
+        "end": 96.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "送",
+        "start": 96.9,
+        "end": 97.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "记",
+        "start": 97.08,
+        "end": 97.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "录",
+        "start": 97.22,
+        "end": 97.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 97.42,
+        "end": 97.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 97.9,
+        "end": 98.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "剩",
+        "start": 98.06,
+        "end": 98.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 98.24,
+        "end": 98.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 98.38,
+        "end": 98.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 98.58,
+        "end": 98.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 98.72,
+        "end": 98.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "过",
+        "start": 98.9,
+        "end": 99.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 99.06,
+        "end": 99.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 99.16,
+        "end": 99.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 99.62,
+        "end": 99.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.07
+      },
+      {
+        "text": "看",
+        "start": 99.74,
+        "end": 99.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.07
+      },
+      {
+        "text": "，",
+        "start": 99.98,
+        "end": 100.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "成",
+        "start": 100.3,
+        "end": 100.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "功",
+        "start": 100.48,
+        "end": 100.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "过",
+        "start": 100.66,
+        "end": 100.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 100.82,
+        "end": 101.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.1
+      },
+      {
+        "text": "次",
+        "start": 101.0,
+        "end": 101.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.1
+      },
+      {
+        "text": "跟",
+        "start": 101.86,
+        "end": 102.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "次",
+        "start": 102.02,
+        "end": 102.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 102.16,
+        "end": 102.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 102.3,
+        "end": 102.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "成",
+        "start": 102.46,
+        "end": 102.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "功",
+        "start": 102.66,
+        "end": 102.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "，",
+        "start": 102.86,
+        "end": 103.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "差",
+        "start": 103.2,
+        "end": 103.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "得",
+        "start": 103.36,
+        "end": 103.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "可",
+        "start": 103.52,
+        "end": 103.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "远",
+        "start": 103.66,
+        "end": 103.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 103.86,
+        "end": 104.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 104.0,
+        "end": 104.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "光",
+        "start": 105.08,
+        "end": 105.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "凭",
+        "start": 105.26,
+        "end": 105.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 105.42,
+        "end": 105.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 105.54,
+        "end": 105.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 105.74,
+        "end": 105.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "模",
+        "start": 105.9,
+        "end": 106.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "拟",
+        "start": 106.06,
+        "end": 106.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 106.28,
+        "end": 106.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 106.78,
+        "end": 106.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 106.9,
+        "end": 107.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 107.06,
+        "end": 107.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 107.18,
+        "end": 107.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.53
+      },
+      {
+        "text": "助",
+        "start": 107.36,
+        "end": 107.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 107.5,
+        "end": 107.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "上",
+        "start": 107.66,
+        "end": 107.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "线",
+        "start": 107.82,
+        "end": 107.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "以",
+        "start": 107.98,
+        "end": 108.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 108.12,
+        "end": 108.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 108.52,
+        "end": 108.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 108.64,
+        "end": 108.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "多",
+        "start": 108.74,
+        "end": 108.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "大",
+        "start": 108.88,
+        "end": 109.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 109.06,
+        "end": 109.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "握",
+        "start": 109.28,
+        "end": 109.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 109.4,
+        "end": 109.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "研",
+        "start": 113.7,
+        "end": 113.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "究",
+        "start": 113.74,
+        "end": 113.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 113.88,
+        "end": 114.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "员",
+        "start": 114.0,
+        "end": 114.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "怎",
+        "start": 114.16,
+        "end": 114.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 114.24,
+        "end": 114.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 114.38,
+        "end": 114.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "呢",
+        "start": 114.58,
+        "end": 114.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 114.74,
+        "end": 115.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "在",
+        "start": 115.02,
+        "end": 115.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 115.16,
+        "end": 115.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "项",
+        "start": 115.26,
+        "end": 115.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "叫",
+        "start": 115.42,
+        "end": 115.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.09
+      },
+      {
+        "text": "Top",
+        "start": 115.62,
+        "end": 115.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.14
+      },
+      {
+        "text": " ",
+        "start": 115.62,
+        "end": 115.84,
+        "type": "spacing",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "Bench",
+        "start": 115.84,
+        "end": 116.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 116.1,
+        "end": 116.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 116.22,
+        "end": 116.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 116.42,
+        "end": 116.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "里",
+        "start": 116.56,
+        "end": 116.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 116.72,
+        "end": 117.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "他",
+        "start": 117.02,
+        "end": 117.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 117.12,
+        "end": 117.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 117.24,
+        "end": 117.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "另",
+        "start": 117.42,
+        "end": 117.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 117.54,
+        "end": 117.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "个",
+        "start": 117.62,
+        "end": 117.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "AI",
+        "start": 117.76,
+        "end": 118.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "扮",
+        "start": 118.14,
+        "end": 118.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "成",
+        "start": 118.28,
+        "end": 118.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "顾",
+        "start": 118.48,
+        "end": 118.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "客",
+        "start": 118.66,
+        "end": 118.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "跟",
+        "start": 119.28,
+        "end": 119.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 119.44,
+        "end": 119.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 119.58,
+        "end": 119.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 119.78,
+        "end": 119.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "话",
+        "start": 119.96,
+        "end": 120.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 120.14,
+        "end": 120.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "聊",
+        "start": 121.04,
+        "end": 121.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "完",
+        "start": 121.2,
+        "end": 121.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 121.92,
+        "end": 122.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 122.08,
+        "end": 122.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "数",
+        "start": 122.28,
+        "end": 122.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "据",
+        "start": 122.44,
+        "end": 122.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "库",
+        "start": 122.62,
+        "end": 122.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 122.82,
+        "end": 123.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 123.06,
+        "end": 123.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "结",
+        "start": 123.26,
+        "end": 123.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "果",
+        "start": 123.42,
+        "end": 123.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "跟",
+        "start": 123.58,
+        "end": 123.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "预",
+        "start": 123.72,
+        "end": 123.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "期",
+        "start": 123.86,
+        "end": 124.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 124.06,
+        "end": 124.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 124.18,
+        "end": 124.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "对",
+        "start": 124.28,
+        "end": 124.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "得",
+        "start": 124.42,
+        "end": 124.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "上",
+        "start": 124.54,
+        "end": 124.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 124.68,
+        "end": 124.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "回",
+        "start": 125.1,
+        "end": 125.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 125.2,
+        "end": 125.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 125.34,
+        "end": 125.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 125.46,
+        "end": 125.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 125.56,
+        "end": 125.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 125.66,
+        "end": 125.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 125.8,
+        "end": 126.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 126.0,
+        "end": 126.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "光",
+        "start": 126.32,
+        "end": 126.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 126.48,
+        "end": 126.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "最",
+        "start": 126.66,
+        "end": 126.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 126.8,
+        "end": 126.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 126.92,
+        "end": 127.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 127.02,
+        "end": 127.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 127.16,
+        "end": 127.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 127.34,
+        "end": 127.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 127.66,
+        "end": 127.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "二",
+        "start": 127.74,
+        "end": 127.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 127.86,
+        "end": 128.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 128.0,
+        "end": 128.139,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "蒙",
+        "start": 128.139,
+        "end": 128.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "混",
+        "start": 128.3,
+        "end": 128.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "过",
+        "start": 128.46,
+        "end": 128.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "关",
+        "start": 128.62,
+        "end": 128.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 128.8,
+        "end": 128.919,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 128.919,
+        "end": 128.919,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "像",
+        "start": 129.4,
+        "end": 129.639,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 129.639,
+        "end": 129.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "间",
+        "start": 129.78,
+        "end": 129.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "对",
+        "start": 129.96,
+        "end": 130.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 130.08,
+        "end": 130.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.39
+      },
+      {
+        "text": "对",
+        "start": 130.18,
+        "end": 130.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.39
+      },
+      {
+        "text": "，",
+        "start": 130.4,
+        "end": 130.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 130.56,
+        "end": 130.759,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 130.759,
+        "end": 130.919,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 130.919,
+        "end": 131.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 131.08,
+        "end": 131.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 131.24,
+        "end": 131.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.23
+      },
+      {
+        "text": "，",
+        "start": 131.44,
+        "end": 131.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "都",
+        "start": 131.86,
+        "end": 132.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "可",
+        "start": 132.0,
+        "end": 132.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "以",
+        "start": 132.1,
+        "end": 132.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "交",
+        "start": 132.22,
+        "end": 132.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "给",
+        "start": 132.38,
+        "end": 132.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "程",
+        "start": 132.52,
+        "end": 132.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "序",
+        "start": 132.7,
+        "end": 132.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 132.86,
+        "end": 132.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 132.98,
+        "end": 132.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 133.44,
+        "end": 133.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 133.6,
+        "end": 133.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "还",
+        "start": 133.72,
+        "end": 133.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "想",
+        "start": 133.88,
+        "end": 134.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 134.06,
+        "end": 134.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 134.2,
+        "end": 134.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 134.58,
+        "end": 134.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 134.72,
+        "end": 134.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 134.88,
+        "end": 135.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "事",
+        "start": 135.02,
+        "end": 135.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "情",
+        "start": 135.16,
+        "end": 135.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "解",
+        "start": 135.4,
+        "end": 135.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "释",
+        "start": 135.56,
+        "end": 135.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "清",
+        "start": 135.72,
+        "end": 135.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "楚",
+        "start": 135.94,
+        "end": 136.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 136.06,
+        "end": 136.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 136.16,
+        "end": 136.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 136.32,
+        "end": 136.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "呢",
+        "start": 136.44,
+        "end": 136.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 136.62,
+        "end": 136.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 137.42,
+        "end": 137.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "请",
+        "start": 137.58,
+        "end": 137.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 137.74,
+        "end": 137.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "给",
+        "start": 137.92,
+        "end": 138.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "几",
+        "start": 138.06,
+        "end": 138.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "段",
+        "start": 138.2,
+        "end": 138.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "回",
+        "start": 138.42,
+        "end": 138.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "复",
+        "start": 138.62,
+        "end": 138.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "打",
+        "start": 138.76,
+        "end": 138.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "分",
+        "start": 138.94,
+        "end": 139.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 139.12,
+        "end": 139.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 139.5,
+        "end": 139.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 139.6,
+        "end": 139.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "AI",
+        "start": 139.74,
+        "end": 139.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "照",
+        "start": 139.96,
+        "end": 140.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "同",
+        "start": 140.12,
+        "end": 140.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 140.26,
+        "end": 140.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 140.38,
+        "end": 140.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "标",
+        "start": 140.5,
+        "end": 140.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.31
+      },
+      {
+        "text": "准",
+        "start": 140.66,
+        "end": 140.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.31
+      },
+      {
+        "text": "打",
+        "start": 140.84,
+        "end": 141.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.47
+      },
+      {
+        "text": "。",
+        "start": 141.02,
+        "end": 141.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 141.52,
+        "end": 141.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 141.66,
+        "end": 141.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "分",
+        "start": 141.78,
+        "end": 141.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "数",
+        "start": 141.96,
+        "end": 142.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 142.12,
+        "end": 142.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 142.26,
+        "end": 142.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 142.38,
+        "end": 142.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 142.6,
+        "end": 143.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 143.04,
+        "end": 143.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 143.14,
+        "end": 143.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 143.24,
+        "end": 143.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "差",
+        "start": 143.4,
+        "end": 143.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "在",
+        "start": 143.58,
+        "end": 143.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "哪",
+        "start": 143.74,
+        "end": 143.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 143.9,
+        "end": 143.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 144.62,
+        "end": 144.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "标",
+        "start": 144.74,
+        "end": 144.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "准",
+        "start": 144.88,
+        "end": 145.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 145.08,
+        "end": 145.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "明",
+        "start": 145.22,
+        "end": 145.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "白",
+        "start": 145.4,
+        "end": 145.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 145.52,
+        "end": 145.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 145.64,
+        "end": 145.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 145.82,
+        "end": 145.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 145.98,
+        "end": 145.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 146.44,
+        "end": 146.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "些",
+        "start": 146.58,
+        "end": 146.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "错",
+        "start": 146.74,
+        "end": 146.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.28
+      },
+      {
+        "text": "，",
+        "start": 146.98,
+        "end": 147.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "算",
+        "start": 147.48,
+        "end": 147.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "个",
+        "start": 147.62,
+        "end": 147.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "平",
+        "start": 147.74,
+        "end": 147.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "均",
+        "start": 147.88,
+        "end": 148.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "分",
+        "start": 148.06,
+        "end": 148.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 148.26,
+        "end": 148.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 148.38,
+        "end": 148.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 148.52,
+        "end": 148.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 148.62,
+        "end": 148.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "来",
+        "start": 148.78,
+        "end": 148.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "了",
+        "start": 148.94,
+        "end": 149.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "。",
+        "start": 149.08,
+        "end": 149.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "比",
+        "start": 149.52,
+        "end": 149.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "如",
+        "start": 149.62,
+        "end": 149.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "擅",
+        "start": 149.88,
+        "end": 150.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "自",
+        "start": 150.06,
+        "end": 150.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 150.22,
+        "end": 150.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 150.38,
+        "end": 150.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.05
+      },
+      {
+        "text": "知",
+        "start": 150.58,
+        "end": 151.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.05
+      },
+      {
+        "text": "得",
+        "start": 151.0,
+        "end": 151.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "单",
+        "start": 151.14,
+        "end": 151.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "独",
+        "start": 151.3,
+        "end": 151.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "记",
+        "start": 151.46,
+        "end": 151.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 151.6,
+        "end": 151.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "笔",
+        "start": 151.72,
+        "end": 151.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "，",
+        "start": 151.9,
+        "end": 152.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.63
+      },
+      {
+        "text": "话",
+        "start": 152.26,
+        "end": 152.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.53
+      },
+      {
+        "text": "说",
+        "start": 152.42,
+        "end": 152.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.53
+      },
+      {
+        "text": "得",
+        "start": 152.54,
+        "end": 152.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 152.66,
+        "end": 152.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "客",
+        "start": 152.84,
+        "end": 153.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "气",
+        "start": 153.0,
+        "end": 153.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 153.22,
+        "end": 153.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "抵",
+        "start": 153.42,
+        "end": 153.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 153.54,
+        "end": 153.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 153.64,
+        "end": 153.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 153.64,
+        "end": 153.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "第",
+        "start": 157.9,
+        "end": 157.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "二",
+        "start": 157.98,
+        "end": 158.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 158.1,
+        "end": 158.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "怎",
+        "start": 158.4,
+        "end": 158.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 158.5,
+        "end": 158.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 158.64,
+        "end": 158.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 158.82,
+        "end": 158.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 158.94,
+        "end": 159.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 159.18,
+        "end": 159.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 159.34,
+        "end": 159.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 160.28,
+        "end": 160.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 160.42,
+        "end": 160.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 160.6,
+        "end": 160.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 160.76,
+        "end": 160.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "给",
+        "start": 160.96,
+        "end": 161.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 161.1,
+        "end": 161.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 161.22,
+        "end": 161.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 161.34,
+        "end": 161.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 161.48,
+        "end": 161.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "指",
+        "start": 161.6,
+        "end": 161.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "令",
+        "start": 161.76,
+        "end": 161.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 161.98,
+        "end": 162.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "根",
+        "start": 162.26,
+        "end": 162.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "本",
+        "start": 162.38,
+        "end": 162.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 162.5,
+        "end": 162.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 162.68,
+        "end": 162.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 162.84,
+        "end": 163.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 163.0,
+        "end": 163.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 163.0,
+        "end": 163.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 163.22,
+        "end": 163.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 163.42,
+        "end": 163.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 164.32,
+        "end": 164.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "个",
+        "start": 164.42,
+        "end": 164.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "模",
+        "start": 164.52,
+        "end": 164.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "拟",
+        "start": 164.66,
+        "end": 164.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 164.8,
+        "end": 164.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 164.94,
+        "end": 165.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 165.06,
+        "end": 165.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "个",
+        "start": 165.2,
+        "end": 165.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "特",
+        "start": 165.34,
+        "end": 165.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 165.52,
+        "end": 165.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 165.72,
+        "end": 166.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 166.12,
+        "end": 166.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 166.22,
+        "end": 166.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "特",
+        "start": 166.34,
+        "end": 166.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "意",
+        "start": 166.46,
+        "end": 166.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "关",
+        "start": 166.6,
+        "end": 166.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "掉",
+        "start": 166.74,
+        "end": 166.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 166.88,
+        "end": 167.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 167.12,
+        "end": 167.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 167.28,
+        "end": 167.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 167.8,
+        "end": 167.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 167.92,
+        "end": 168.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 168.04,
+        "end": 168.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "自",
+        "start": 168.2,
+        "end": 168.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "动",
+        "start": 168.32,
+        "end": 168.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 168.52,
+        "end": 168.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 168.68,
+        "end": 168.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 168.84,
+        "end": 169.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 169.02,
+        "end": 169.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 169.46,
+        "end": 169.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 169.56,
+        "end": 169.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 169.72,
+        "end": 169.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "只",
+        "start": 169.92,
+        "end": 170.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 170.06,
+        "end": 170.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 170.24,
+        "end": 170.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 170.36,
+        "end": 170.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 170.48,
+        "end": 170.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 170.68,
+        "end": 170.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 171.62,
+        "end": 171.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 171.78,
+        "end": 172.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 172.08,
+        "end": 172.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 172.22,
+        "end": 172.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 172.44,
+        "end": 172.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 173.06,
+        "end": 173.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.43
+      },
+      {
+        "text": "手",
+        "start": 173.22,
+        "end": 173.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.43
+      },
+      {
+        "text": "改",
+        "start": 173.4,
+        "end": 173.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 173.58,
+        "end": 173.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 173.72,
+        "end": 173.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 173.84,
+        "end": 174.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "候",
+        "start": 174.0,
+        "end": 174.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 174.68,
+        "end": 174.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.28
+      },
+      {
+        "text": "得",
+        "start": 174.8,
+        "end": 174.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "选",
+        "start": 174.96,
+        "end": 175.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 175.32,
+        "end": 175.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 175.44,
+        "end": 175.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 175.6,
+        "end": 175.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 175.8,
+        "end": 175.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 175.98,
+        "end": 175.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "新",
+        "start": 176.48,
+        "end": 176.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "旧",
+        "start": 176.68,
+        "end": 176.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "两",
+        "start": 176.84,
+        "end": 177.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "版",
+        "start": 177.04,
+        "end": 177.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "在",
+        "start": 177.28,
+        "end": 177.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "同",
+        "start": 177.44,
+        "end": 177.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 177.56,
+        "end": 177.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 177.68,
+        "end": 177.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "条",
+        "start": 177.76,
+        "end": 177.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "件",
+        "start": 177.92,
+        "end": 178.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 178.1,
+        "end": 178.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "各",
+        "start": 178.36,
+        "end": 178.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "试",
+        "start": 178.54,
+        "end": 178.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "几",
+        "start": 178.7,
+        "end": 178.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "遍",
+        "start": 178.88,
+        "end": 179.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 179.06,
+        "end": 179.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.25
+      },
+      {
+        "text": "再",
+        "start": 179.8,
+        "end": 179.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "加",
+        "start": 179.96,
+        "end": 180.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 180.14,
+        "end": 180.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 180.26,
+        "end": 180.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 180.46,
+        "end": 180.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 180.68,
+        "end": 180.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 180.92,
+        "end": 181.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "求",
+        "start": 181.06,
+        "end": 181.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 181.22,
+        "end": 181.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 181.4,
+        "end": 181.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "所",
+        "start": 181.58,
+        "end": 181.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 181.72,
+        "end": 181.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "参",
+        "start": 181.86,
+        "end": 182.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 182.04,
+        "end": 182.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 182.22,
+        "end": 182.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 182.42,
+        "end": 182.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 182.86,
+        "end": 183.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 183.0,
+        "end": 183.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 183.16,
+        "end": 183.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.05
+      },
+      {
+        "text": "会",
+        "start": 183.32,
+        "end": 183.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 183.46,
+        "end": 183.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 183.56,
+        "end": 183.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 183.7,
+        "end": 183.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "律",
+        "start": 183.82,
+        "end": 183.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "关",
+        "start": 183.96,
+        "end": 184.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "掉",
+        "start": 184.12,
+        "end": 184.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "通",
+        "start": 184.28,
+        "end": 184.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 184.52,
+        "end": 184.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 184.64,
+        "end": 184.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "还",
+        "start": 185.06,
+        "end": 185.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "得",
+        "start": 185.2,
+        "end": 185.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "留",
+        "start": 185.32,
+        "end": 185.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "几",
+        "start": 185.48,
+        "end": 185.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 185.6,
+        "end": 185.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 185.78,
+        "end": 186.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 186.0,
+        "end": 186.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "调",
+        "start": 186.34,
+        "end": 186.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.1
+      },
+      {
+        "text": "试",
+        "start": 186.5,
+        "end": 186.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.1
+      },
+      {
+        "text": "时",
+        "start": 186.7,
+        "end": 186.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 186.92,
+        "end": 187.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 187.1,
+        "end": 187.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 187.24,
+        "end": 187.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 187.44,
+        "end": 187.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "最",
+        "start": 187.74,
+        "end": 187.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 187.88,
+        "end": 188.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 188.0,
+        "end": 188.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 188.14,
+        "end": 188.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 188.26,
+        "end": 188.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "验",
+        "start": 188.36,
+        "end": 188.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "收",
+        "start": 188.56,
+        "end": 188.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "，",
+        "start": 188.78,
+        "end": 189.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 189.12,
+        "end": 189.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 189.26,
+        "end": 189.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "换",
+        "start": 189.4,
+        "end": 189.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 189.54,
+        "end": 189.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "新",
+        "start": 189.64,
+        "end": 189.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 189.82,
+        "end": 190.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "还",
+        "start": 190.04,
+        "end": 190.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "管",
+        "start": 190.2,
+        "end": 190.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 190.34,
+        "end": 190.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "管",
+        "start": 190.44,
+        "end": 190.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "用",
+        "start": 190.58,
+        "end": 190.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 190.76,
+        "end": 190.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 191.48,
+        "end": 191.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "决",
+        "start": 191.62,
+        "end": 191.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "定",
+        "start": 191.76,
+        "end": 191.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 191.92,
+        "end": 192.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 192.06,
+        "end": 192.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 192.14,
+        "end": 192.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "更",
+        "start": 192.24,
+        "end": 192.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "新",
+        "start": 192.44,
+        "end": 192.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 192.44,
+        "end": 192.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 196.8,
+        "end": 196.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "也",
+        "start": 196.88,
+        "end": 196.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "来",
+        "start": 196.96,
+        "end": 197.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 197.1,
+        "end": 197.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.47
+      },
+      {
+        "text": "道",
+        "start": 197.22,
+        "end": 197.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.47
+      },
+      {
+        "text": "题",
+        "start": 197.38,
+        "end": 197.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 197.58,
+        "end": 197.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "找",
+        "start": 198.32,
+        "end": 198.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 198.46,
+        "end": 198.56,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 198.56,
+        "end": 198.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "助",
+        "start": 198.72,
+        "end": 198.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "手",
+        "start": 198.84,
+        "end": 199.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "办",
+        "start": 199.0,
+        "end": 199.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "砸",
+        "start": 199.18,
+        "end": 199.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "了",
+        "start": 199.32,
+        "end": 199.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "的",
+        "start": 199.42,
+        "end": 199.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "事",
+        "start": 199.54,
+        "end": 199.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 199.74,
+        "end": 200.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "删",
+        "start": 200.1,
+        "end": 200.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "掉",
+        "start": 200.26,
+        "end": 200.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "姓",
+        "start": 200.42,
+        "end": 200.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "名",
+        "start": 200.58,
+        "end": 200.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "、",
+        "start": 200.58,
+        "end": 200.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "电",
+        "start": 201.22,
+        "end": 201.34,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "话",
+        "start": 201.34,
+        "end": 201.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 201.48,
+        "end": 201.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "些",
+        "start": 201.6,
+        "end": 201.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "隐",
+        "start": 201.74,
+        "end": 201.96,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "私",
+        "start": 201.96,
+        "end": 202.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 202.16,
+        "end": 202.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "写",
+        "start": 202.98,
+        "end": 203.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "清",
+        "start": 203.14,
+        "end": 203.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "当",
+        "start": 203.32,
+        "end": 203.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 203.5,
+        "end": 203.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 203.6,
+        "end": 203.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "情",
+        "start": 203.72,
+        "end": 203.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "况",
+        "start": 203.92,
+        "end": 203.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 204.14,
+        "end": 204.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 204.52,
+        "end": 204.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 204.62,
+        "end": 204.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 204.74,
+        "end": 204.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "干",
+        "start": 204.86,
+        "end": 205.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "什",
+        "start": 205.04,
+        "end": 205.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 205.14,
+        "end": 205.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 205.26,
+        "end": 205.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 206.06,
+        "end": 206.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "想",
+        "start": 206.2,
+        "end": 206.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "想",
+        "start": 206.44,
+        "end": 207.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "怎",
+        "start": 207.02,
+        "end": 207.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "样",
+        "start": 207.12,
+        "end": 207.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "算",
+        "start": 207.26,
+        "end": 207.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "办",
+        "start": 207.44,
+        "end": 207.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "成",
+        "start": 207.62,
+        "end": 207.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.03
+      },
+      {
+        "text": "。",
+        "start": 207.84,
+        "end": 207.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 208.74,
+        "end": 208.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.58
+      },
+      {
+        "text": "哪",
+        "start": 208.88,
+        "end": 209.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 209.04,
+        "end": 209.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "证",
+        "start": 209.24,
+        "end": 209.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 209.3,
+        "end": 209.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "先",
+        "start": 209.74,
+        "end": 209.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "让",
+        "start": 209.86,
+        "end": 210.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 210.02,
+        "end": 210.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.13
+      },
+      {
+        "text": "把",
+        "start": 210.2,
+        "end": 210.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 210.36,
+        "end": 210.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 210.52,
+        "end": 210.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 210.66,
+        "end": 210.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "空",
+        "start": 210.86,
+        "end": 211.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "着",
+        "start": 211.06,
+        "end": 211.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 211.16,
+        "end": 211.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 211.3,
+        "end": 211.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "段",
+        "start": 211.44,
+        "end": 211.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 211.64,
+        "end": 211.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 212.62,
+        "end": 212.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 212.76,
+        "end": 212.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "三",
+        "start": 212.9,
+        "end": 213.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "点",
+        "start": 213.06,
+        "end": 213.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "有",
+        "start": 213.18,
+        "end": 213.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 213.3,
+        "end": 213.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 213.44,
+        "end": 213.44,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "安",
+        "start": 213.44,
+        "end": 213.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "排",
+        "start": 213.64,
+        "end": 213.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "呢",
+        "start": 213.82,
+        "end": 213.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 213.94,
+        "end": 213.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "这",
+        "start": 214.9,
+        "end": 215.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 215.02,
+        "end": 215.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 215.2,
+        "end": 215.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 215.4,
+        "end": 215.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 215.7,
+        "end": 215.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.23
+      },
+      {
+        "text": "们",
+        "start": 215.82,
+        "end": 215.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.23
+      },
+      {
+        "text": "要",
+        "start": 215.9,
+        "end": 216.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "求",
+        "start": 216.06,
+        "end": 216.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "它",
+        "start": 216.22,
+        "end": 216.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 216.48,
+        "end": 216.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "问",
+        "start": 216.66,
+        "end": 216.78,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 216.78,
+        "end": 216.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "还",
+        "start": 216.92,
+        "end": 217.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 217.1,
+        "end": 217.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "不",
+        "start": 217.26,
+        "end": 217.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 217.4,
+        "end": 217.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 217.58,
+        "end": 217.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 218.62,
+        "end": 218.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "试",
+        "start": 218.8,
+        "end": 218.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 218.94,
+        "end": 219.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "次",
+        "start": 219.08,
+        "end": 219.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 219.3,
+        "end": 219.66,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "叮",
+        "start": 219.66,
+        "end": 219.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.01
+      },
+      {
+        "text": "嘱",
+        "start": 219.8,
+        "end": 219.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "它",
+        "start": 219.94,
+        "end": 220.1,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "挪",
+        "start": 220.1,
+        "end": 220.24,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 220.24,
+        "end": 220.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "间",
+        "start": 220.36,
+        "end": 220.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 220.48,
+        "end": 220.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "时",
+        "start": 220.6,
+        "end": 220.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "候",
+        "start": 220.74,
+        "end": 221.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 221.0,
+        "end": 221.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "取",
+        "start": 221.16,
+        "end": 221.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "消",
+        "start": 221.32,
+        "end": 221.48,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "任",
+        "start": 221.48,
+        "end": 221.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "何",
+        "start": 221.64,
+        "end": 221.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 221.8,
+        "end": 221.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "议",
+        "start": 221.94,
+        "end": 222.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 222.06,
+        "end": 222.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 222.5,
+        "end": 222.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "记",
+        "start": 222.68,
+        "end": 222.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "下",
+        "start": 222.82,
+        "end": 223.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "旧",
+        "start": 223.02,
+        "end": 223.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "版",
+        "start": 223.16,
+        "end": 223.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "的",
+        "start": 223.28,
+        "end": 223.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "表",
+        "start": 223.36,
+        "end": 223.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "现",
+        "start": 223.54,
+        "end": 223.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 223.76,
+        "end": 224.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 224.02,
+        "end": 224.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "清",
+        "start": 224.18,
+        "end": 224.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "原",
+        "start": 224.36,
+        "end": 224.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "因",
+        "start": 224.52,
+        "end": 224.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 224.7,
+        "end": 225.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "改",
+        "start": 225.0,
+        "end": 225.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "一",
+        "start": 225.14,
+        "end": 225.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "处",
+        "start": 225.26,
+        "end": 225.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 225.46,
+        "end": 225.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 225.74,
+        "end": 225.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "把",
+        "start": 225.86,
+        "end": 225.98,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "练",
+        "start": 225.98,
+        "end": 226.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "习",
+        "start": 226.14,
+        "end": 226.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 226.26,
+        "end": 226.4,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "全",
+        "start": 226.4,
+        "end": 226.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "测",
+        "start": 226.58,
+        "end": 226.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "一",
+        "start": 226.72,
+        "end": 226.84,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "遍",
+        "start": 226.84,
+        "end": 227.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "。",
+        "start": 227.0,
+        "end": 227.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "碰",
+        "start": 227.68,
+        "end": 227.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "到",
+        "start": 227.82,
+        "end": 228.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "新",
+        "start": 228.0,
+        "end": 228.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "错",
+        "start": 228.2,
+        "end": 228.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 228.38,
+        "end": 228.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "加",
+        "start": 228.52,
+        "end": 228.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "道",
+        "start": 228.64,
+        "end": 228.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "题",
+        "start": 228.8,
+        "end": 229.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 229.02,
+        "end": 229.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "以",
+        "start": 229.42,
+        "end": 229.52,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "后",
+        "start": 229.52,
+        "end": 229.68,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 229.68,
+        "end": 229.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "犯",
+        "start": 229.82,
+        "end": 230.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "就",
+        "start": 230.0,
+        "end": 230.12,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "能",
+        "start": 230.12,
+        "end": 230.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "抓",
+        "start": 230.28,
+        "end": 230.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "住",
+        "start": 230.46,
+        "end": 230.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 230.6,
+        "end": 230.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "刚",
+        "start": 231.04,
+        "end": 231.2,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "才",
+        "start": 231.2,
+        "end": 231.36,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "咱",
+        "start": 231.36,
+        "end": 231.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "们",
+        "start": 231.46,
+        "end": 231.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 231.6,
+        "end": 231.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 231.74,
+        "end": 231.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "日",
+        "start": 231.86,
+        "end": 232.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "历",
+        "start": 232.0,
+        "end": 232.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "和",
+        "start": 232.16,
+        "end": 232.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "通",
+        "start": 232.32,
+        "end": 232.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "知",
+        "start": 232.54,
+        "end": 232.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 232.72,
+        "end": 232.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "要",
+        "start": 233.58,
+        "end": 233.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.13
+      },
+      {
+        "text": "是",
+        "start": 233.72,
+        "end": 233.82,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.13
+      },
+      {
+        "text": "你",
+        "start": 233.82,
+        "end": 234.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "说",
+        "start": 234.0,
+        "end": 234.0,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "帮",
+        "start": 234.68,
+        "end": 234.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "我",
+        "start": 234.8,
+        "end": 234.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "写",
+        "start": 234.92,
+        "end": 235.08,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "封",
+        "start": 235.08,
+        "end": 235.22,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "邮",
+        "start": 235.22,
+        "end": 235.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "件",
+        "start": 235.42,
+        "end": 235.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "存",
+        "start": 236.0,
+        "end": 236.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "成",
+        "start": 236.28,
+        "end": 236.28,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "草",
+        "start": 236.28,
+        "end": 236.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "稿",
+        "start": 236.46,
+        "end": 236.7,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 236.7,
+        "end": 236.9,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "千",
+        "start": 236.9,
+        "end": 237.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "万",
+        "start": 237.04,
+        "end": 237.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "别",
+        "start": 237.18,
+        "end": 237.38,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 237.38,
+        "end": 237.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 237.54,
+        "end": 237.54,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "你",
+        "start": 238.5,
+        "end": 238.62,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "会",
+        "start": 238.62,
+        "end": 238.76,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 238.76,
+        "end": 238.88,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "哪",
+        "start": 238.88,
+        "end": 239.04,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "查",
+        "start": 239.04,
+        "end": 239.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "？",
+        "start": 239.26,
+        "end": 239.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "先",
+        "start": 240.26,
+        "end": 240.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "看",
+        "start": 240.42,
+        "end": 240.58,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "草",
+        "start": 240.58,
+        "end": 240.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "稿",
+        "start": 240.74,
+        "end": 240.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "写",
+        "start": 240.94,
+        "end": 241.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "了",
+        "start": 241.06,
+        "end": 241.18,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "什",
+        "start": 241.2,
+        "end": 241.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "么",
+        "start": 241.32,
+        "end": 241.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 241.46,
+        "end": 241.86,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "收",
+        "start": 241.86,
+        "end": 242.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "件",
+        "start": 242.02,
+        "end": 242.14,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "人",
+        "start": 242.14,
+        "end": 242.32,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "是",
+        "start": 242.32,
+        "end": 242.5,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "谁",
+        "start": 242.5,
+        "end": 242.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 242.72,
+        "end": 242.72,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "再",
+        "start": 243.62,
+        "end": 243.74,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.29
+      },
+      {
+        "text": "查",
+        "start": 243.74,
+        "end": 243.94,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 243.94,
+        "end": 244.06,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "送",
+        "start": 244.06,
+        "end": 244.26,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": -0.02
+      },
+      {
+        "text": "记",
+        "start": 244.26,
+        "end": 244.42,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "录",
+        "start": 244.42,
+        "end": 244.6,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "，",
+        "start": 244.6,
+        "end": 245.02,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "确",
+        "start": 245.02,
+        "end": 245.16,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "认",
+        "start": 245.16,
+        "end": 245.3,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "没",
+        "start": 245.3,
+        "end": 245.46,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "发",
+        "start": 245.46,
+        "end": 245.64,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "出",
+        "start": 245.64,
+        "end": 245.8,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "去",
+        "start": 245.8,
+        "end": 245.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": "。",
+        "start": 245.92,
+        "end": 245.92,
+        "type": "word",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 245.92,
+        "end": 245.92,
+        "type": "spacing",
+        "speaker_id": "speaker_0",
+        "logprob": 0.0
+      }
+    ],
+    "transcription_id": "79c4fLy9H8hRyPFSedsV",
+    "audio_duration_secs": 246.967
+  },
+  "scope": "recognized words and timestamps; not a tonal-pronunciation or listening verdict"
+}

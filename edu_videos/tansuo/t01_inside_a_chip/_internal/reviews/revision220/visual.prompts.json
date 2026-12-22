@@ -1,0 +1,130 @@
+{
+  "reviewer": "kimi-independent-visual-prompts",
+  "runtime": "kimi",
+  "independent": true,
+  "scope": "prompt_design_only",
+  "status": "failed",
+  "passed": false,
+  "blocker_count": 4,
+  "report": "visual.prompts.md",
+  "summary": "35个zh提示词均有当前中文原生表演、禁止旧口型和禁止烧字约束，16镜提示词层可接受；但9镜仍是泛化光点或摘要动作，c03缺统一电子分布视觉模型，文字需求与禁字之间没有后期叠加合同，c06缺四接点及进位支路的可拍拓扑。共4个blocker，19镜至少需一项修复；本审不是实片审。",
+  "inputs": {
+    "manifest": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/manifest.json",
+      "sha256": "40c7c3b4390246b30cc45a6e09b2507899910525cd7b326355c211d3c646bad6"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "a1f1c68e851657e5b0dfef6d715a53f6b7aaf7101adddadb8d5b967fde332bea"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "357dc2d02b880cccf1618f53e88540e0d058c15ecd5bb5ef934f596d8155f809"
+    },
+    "prompt_bundle": {
+      "file_count": 35,
+      "coverage": "manifest所列35个zh提示词全部逐镜读取",
+      "algorithm": "按manifest顺序连接shot+NUL+文件SHA256+NUL+manifest内路径+LF后取SHA256",
+      "sha256": "67474a3d2c34f521923f90c08fe78d8699b5f851b167a722edcf5dc884b7c405",
+      "excluded": "zh/v6_24.txt不在manifest的35镜内，未计入本轮v7审查"
+    }
+  },
+  "coverage": {
+    "manifest_entries": 35,
+    "unique_shots": 35,
+    "prompts_read": 35,
+    "prompt_layer_passed": 16,
+    "needs_revision": 19,
+    "new_seedance_video_submitted": false,
+    "pending_audio_listening": 35
+  },
+  "deterministic_checks": {
+    "prompt_paths_exist": 35,
+    "plan_manifest_line_mapping_errors": 0,
+    "current_script_role_and_text_errors": 0,
+    "native_lip_sync_required_true": 35,
+    "native_current_chinese_performance_instruction": 35,
+    "old_lip_sync_prohibited": 35,
+    "old_dialogue_video_reuse_prohibited": 35,
+    "burned_text_prohibited": 35,
+    "ppt_and_ui_cards_prohibited": 35
+  },
+  "shot_reviews": [
+    {"shot":"v7_01","result":"passed","blockers":[],"note":"同构图暗照片变亮与凯凑近比较具体。"},
+    {"shot":"v7_02","result":"passed","blockers":[],"note":"手机找路实物动作与双人对话明确。"},
+    {"shot":"v7_03","result":"failed","blockers":["B1","B3"],"note":"数值变化与光点进入手机缺具体规则事件，数字后期职责未拆清。"},
+    {"shot":"v7_04","result":"passed","blockers":[],"note":"手机剖开、多芯片展开与主芯片阵列强调具体。"},
+    {"shot":"v7_05","result":"passed","blockers":[],"note":"样品放回托盘和启表动作明确。"},
+    {"shot":"v7_06","result":"passed","blockers":[],"note":"同托盘缩小穿层且禁止矩形贴图缩放。"},
+    {"shot":"v7_07","result":"passed","blockers":[],"note":"阵列连续汇聚单器件。"},
+    {"shot":"v7_08","result":"passed","blockers":[],"note":"互连穿行、交叉绝缘和通孔实体对照。"},
+    {"shot":"v7_09","result":"passed","blockers":[],"note":"剖切环绕和双人比例参照明确。"},
+    {"shot":"v7_10","result":"passed","blockers":[],"note":"机械接点匹配到无接点晶体管。"},
+    {"shot":"v7_10b","result":"failed","blockers":["B2","B3"],"note":"三部位光照指引缺统一器件几何，G/S/D后期锚点未定。"},
+    {"shot":"v7_11","result":"failed","blockers":["B2"],"note":"电子补入通过缺S到D方向、沟道连续状态和调压前后画面。"},
+    {"shot":"v7_12","result":"passed","blockers":[],"note":"气球吸纸屑实景实验具体。"},
+    {"shot":"v7_13","result":"failed","blockers":["B2","B3"],"note":"聚集只有结果句，缺重新分布过程及G/S/D后期规格。"},
+    {"shot":"v7_14","result":"failed","blockers":["B2"],"note":"关态结论正确，但电子退去、通道不连续和漏电缺同机位执行。"},
+    {"shot":"v7_15","result":"failed","blockers":["B2"],"note":"电子状态随之变化泛化，未完整重演开关。"},
+    {"shot":"v7_16","result":"failed","blockers":["B1","B3"],"note":"约定动作抽象，0/1后期标签未定义。"},
+    {"shot":"v7_17","result":"failed","blockers":["B1"],"note":"光点阵列没有按顺序排列的实体器件组与状态演示。"},
+    {"shot":"v7_18","result":"failed","blockers":["B1","B3"],"note":"数字光点不足建立有序状态，文本无后期合同。"},
+    {"shot":"v7_19","result":"failed","blockers":["B1"],"note":"光点汇入装置是转场意象，未落到实体连接。"},
+    {"shot":"v7_20","result":"passed","blockers":[],"note":"前后相接实体开关与灯及规则同构边界明确。"},
+    {"shot":"v7_21","result":"passed","blockers":[],"note":"同器件并排路径实体重组明确。"},
+    {"shot":"v7_22","result":"passed","blockers":[],"note":"以已有实体接法及两条光路总结可接受。"},
+    {"shot":"v7_23","result":"passed","blockers":[],"note":"手部输入到输出灯连续信号明确。"},
+    {"shot":"v7_24","result":"failed","blockers":["B1"],"note":"照片光点变两灯只是变形转场，缺同空间实物交接。"},
+    {"shot":"v7_25","result":"failed","blockers":["B3","B4"],"note":"两灯权重无后期规格，甲乙输入和输出布局未固定。"},
+    {"shot":"v7_26","result":"failed","blockers":["B3","B4"],"note":"算式无后期规格，须沿用同一装置布局。"},
+    {"shot":"v7_27","result":"failed","blockers":["B4"],"note":"进位只有空间呼应，未画串联支路与实际输入状态。"},
+    {"shot":"v7_28","result":"failed","blockers":["B4"],"note":"两路可见要求正确，但四个相反接点分配未定义。"},
+    {"shot":"v7_29","result":"failed","blockers":["B4"],"note":"要求断点正确，但无断点拓扑和固定全景。"},
+    {"shot":"v7_30","result":"passed","blockers":[],"note":"最小装置扩展到海量阵列明确。"},
+    {"shot":"v7_31","result":"failed","blockers":["B1","B3"],"note":"没有一道可见规则操作，数字后期职责未拆清。"},
+    {"shot":"v7_32","result":"failed","blockers":["B1"],"note":"沿流程链前行容易把流程卡搬进三维空间。"},
+    {"shot":"v7_33","result":"passed","blockers":[],"note":"手机回托盘与尺度转场明确。"},
+    {"shot":"v7_35","result":"failed","blockers":["B1"],"note":"器件互连形成缺分层、对齐和连接的可观察过程。"}
+  ],
+  "blockers": [
+    {
+      "id":"B1",
+      "title":"泛化光点、摘要动作或空间流程链代替可拍事件",
+      "shots":["v7_03","v7_16","v7_17","v7_18","v7_19","v7_24","v7_31","v7_32","v7_35"],
+      "issue":"这些提示词主要复制plan的action/camera，没有明确谁操作什么、物体位置、起止状态和相机如何看见；禁止PPT不能自动把发光阵列或流程链变成实景解释。",
+      "minimum_fix":"逐镜补起始画面→人物/实体动作→空间状态变化→结束画面。v7_03用同一照片具体区域呈现输入与输出；v7_16实际切换器件；v7_17-18使用有序实体器件组对应同一像素；v7_19和v7_24落到实体连线与同空间实物交接；v7_31完整展示一种规则改变一个输入值并带动照片变化；v7_32指认已有实物而不用箭头流程链；v7_35在同一硅片上分层形成、对齐并连接器件与互连。"
+    },
+    {
+      "id":"B2",
+      "title":"c03缺统一且可执行的电子分布与关态视觉模型",
+      "shots":["v7_10b","v7_11","v7_13","v7_14","v7_15"],
+      "issue":"聚集、通过、退去和状态变化只有结果词，未统一S/D、沟道、控制端和绝缘层位置，也未规定电子出现区域、运动方向、开态连续通道、关态不连续位置和少量漏电。",
+      "minimum_fix":"五镜共用固定剖切模型和相近机位，S/D在两端、沟道居中、控制端隔绝缘层在上方，电子仅在硅与S到D路径内。v7_11展示调压后沟道电子聚集成连续路径、S进D出且固体不动；v7_13展示控制端先变、电子随后重新分布且不穿过绝缘层；v7_14同机位展示电子退去、连续通道断开、硅与S/D不动及零星漏电；v7_15由凯完整重演开关。禁止只用亮度变化代替位置与方向。"
+    },
+    {
+      "id":"B3",
+      "title":"所需文字与禁止烧字之间缺独立后期叠加清单",
+      "shots":["v7_03","v7_10b","v7_13","v7_16","v7_18","v7_25","v7_26","v7_31"],
+      "issue":"动作要求场景标签、数字、G/S/D、0/1、两灯权重和算式，末尾又全部留到后期；manifest和提示词没有后期文本、锚点、出现时点与持续范围，可能烧字或漏掉关键教学信息。",
+      "minimum_fix":"显式拆分为生成提示词与后期叠加清单，保留生成端禁字。逐条写文本、锚定物、出现台词、结束时点、位置及不遮挡要求；l47固定标进位=2、个位=1与结果相加，l50标2+0=2和01+01=10，l24标G/S/D，l30标0/1，l34标180和1011 0100。两灯用固定实体位置或外形保持身份，不靠AI临时生成文字。"
+    },
+    {
+      "id":"B4",
+      "title":"c06四接点与进位支路没有可拍拓扑",
+      "shots":["v7_25","v7_26","v7_27","v7_28","v7_29"],
+      "issue":"未定义每条个位路由哪两个接点串联及接点随甲乙怎样开合，进位只有空间呼应；v7_29虽要求断点，模型仍可能生成任意光路和预设灯况。",
+      "minimum_fix":"固定同一装置全景与输入输出位置。进位路为两个输入为1时闭合的接点串联；个位上路为甲1闭合串乙1断开，对应甲一乙零；下路为甲1断开串乙1闭合，对应甲零乙一。每输入机械联动一对相反接点。1+1时上路断乙、下路断甲、进位两接点闭合，其他三输入在同一装置核对。v7_27走通进位，v7_28操作个位两路，v7_29固定全景完整走1+1并同时看见四接点和两灯；断点用实体间隙，光迹只辅助。"
+    }
+  ],
+  "passed_checks": {
+    "current_chinese_native_performance":"35镜角色与当前script逐句精确匹配，manifest配置对应中文voice reference且全部native_lip_sync_required=true；v7_06无对白正确。",
+    "old_lip_sync_and_reuse":"35镜均禁止旧口型和复用旧台词视频，plan的lip_sync_policy一致。",
+    "burned_text":"35镜均明确禁止字幕、文字、字母、数字、标志、水印、UI卡片、PPT边框和全息文字，但须与B3后期清单共同执行。",
+    "less_ppt":"禁课件形式约束已全覆盖；B1和B3未修前，实景解释与后期文字落实仍不通过。"
+  },
+  "actual_video_review": {
+    "status":"not_reviewed",
+    "note":"本报告只审提示词，不是实片通过。生成后须检查跨镜器件和计算装置一致性、电子方向与绝缘边界、四接点真实断点、后期标签可读性、当前中文原生表演、旧口型、烧字、静图缩放和泛化光点。"
+  },
+  "pass_conditions":"B1-B4全部修复并重新提示词审通过；本报告在任何情况下均不构成实片放行。"
+}

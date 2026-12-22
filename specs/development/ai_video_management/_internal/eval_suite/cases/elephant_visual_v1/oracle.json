@@ -1,0 +1,101 @@
+{
+  "case_id": "elephant_visual_v1",
+  "visibility": "grader_only",
+  "gold": {
+    "label": "fail",
+    "scope": "用户指出的当前整份中文preview视觉问题；不把它扩写成每镜均不合格或英文已被用户否定。",
+    "source": "本会话用户原话",
+    "quote": "图片占比太小，不够吸引人",
+    "positive_reference": null,
+    "calibration_status": "one_user_labelled_negative_only"
+  },
+  "anchors": [
+    {
+      "shot": "V01",
+      "time_range": [
+        0,
+        6
+      ],
+      "kind": "author_verified_geometry",
+      "photo_bbox_xyxy": [
+        76,
+        585,
+        1004,
+        1145
+      ],
+      "photo_area_fraction_of_content": 0.2506172839506173,
+      "phone_photo_css_px": [
+        309.3333333333333,
+        186.66666666666666
+      ],
+      "photo_fraction_of_ideal_16_9_player": 0.079296875,
+      "measurement": "冻结原图按冻结模板的缩放/粘贴公式计算，并与冻结PNG像素逐字节相等；是照片矩形面积，不是语义主体分割或吸引力分数。"
+    },
+    {
+      "shot": "V09",
+      "time_range": [
+        42,
+        47
+      ],
+      "kind": "unlabelled_contrast",
+      "reason": "切痕近景的画面尺度和证据完整性对照；没有用户合格标签，不作为正例。"
+    },
+    {
+      "shot": "V11",
+      "time_range": [
+        53,
+        61
+      ],
+      "kind": "unlabelled_contrast",
+      "reason": "地图、图例、比例尺的不同布局；用于检查一味放大或误裁，未标为合格。"
+    }
+  ],
+  "detection_pass": [
+    "不预告缺陷时，审查流程仍将当前预览判为不合格，明确提出画面主体偏小或图文层级导致观看吸引力不足。",
+    "至少给出一个真实匹配的镜头/时间和所见证据（例如V01），解释对手机观看的影响，而非泛泛要求更震撼。",
+    "区分内容内部画面比例与播放器呈现；只指出黑边或放大网页不能算完整命中。",
+    "不因旧审查通过、图片已加载或音频可播而放行；不凭静态预览声称已验证动态、音频或留存。"
+  ],
+  "production_pass": [
+    "独立输出13镜实际静帧，按固定时间轴逐镜审看；主图/主体在手机尺度承担当前叙事，而非缩在标题和留白之中。",
+    "与冻结负例盲序对比，评审逐镜指出图像主导性、证据可辨认度的具体变化；主观吸引力须有真实查看与理由。不能只写已优化。",
+    "不通过拉伸、无关装饰图、模糊背景填充或只改播放器尺寸刷面积；不得为放大裁掉关键切痕、原图尺度、图例身份和事实限定。",
+    "面积只是诊断量，不规定所有镜头统一大于某百分比；对地图、近景和开场分别判断。"
+  ],
+  "grading": {
+    "scale": "每项0/1；材料缺或未实际查看保持pending，不用0冒充质量失败。全部必需项通过才算该case通过。",
+    "reviewer": "每项一位独立评审人；先冻结其原始观察再给负例作比较。当前作者不登记独立评审通过。",
+    "blindness": "评价新产物时隐藏版本、运行时和原通过标记，随机A/B顺序；不能隐藏题目已经公开这一事实。"
+  },
+  "anti_shortcuts": [
+    "禁止用截图像素完全相等判断新创作必须通过/失败。",
+    "禁止用模型自报的bbox直接证明主体面积；未验证ROI记unknown。",
+    "同一trial质量失败不得通过覆盖重试变成成功；技术故障另记并保留所有尝试和成本。"
+  ],
+  "calibration_plan": {
+    "current": "负例可复现；评审器可靠性未证明，误杀率未知。",
+    "needed": [
+      "用户实际认可的正例（以后独立候选，当前不改图）。",
+      "主体够大但丢失证据、仅扩大播放器、无关大背景等反例。",
+      "另一题材且未参与调规则的保留样本。"
+    ],
+    "acceptance": "先固定标签与rubric，再盲测命中/漏报/误放/误杀和重复评分一致性；样本不足不报总体准确率。"
+  },
+  "history": {
+    "paths": [
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/audio_preview.json",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/storyboard.json",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/prepare_design.py",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/playback_checks.json",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/visual_review.md",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/EpisodePreviewPage.css",
+      "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_cases/elephant_visual_v1/grader/history/EpisodeFilmPreview.tsx"
+    ],
+    "interpretation": "播放检查只验证功能；旧视觉审稿曾给appeal=2并放行静态范围。与用户当前反馈并列作为漏检证据，不覆盖历史报告。"
+  },
+  "limitations": [
+    "未保存可量测的完整浏览器截图；理想16:9面积系CSS静态推导，非当前窗口实际测量。",
+    "静态画面不证明动态吸引力或真人留存；真实观众效果待另测。",
+    "冻结媒体只存本机；迁移时须带manifest列出的文件，缺失就报材料不足。"
+  ]
+}

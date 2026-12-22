@@ -1,0 +1,125 @@
+{
+  "review": "science.design.r2",
+  "revision": "revision220",
+  "reviewer": "independent science reviewer, post-revision recheck",
+  "scope": "current static script, storyboard plan, claims and science overlays",
+  "overall": "passed",
+  "science": "passed",
+  "claims_integrity": "passed",
+  "overlays_integrity": "passed",
+  "blocker_count": 0,
+  "science_blockers": [],
+  "actual_inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "3e531112165152befbe85e920b150d4c9b7a2751497265a5449851c9bba9938b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "a1f1c68e851657e5b0dfef6d715a53f6b7aaf7101adddadb8d5b967fde332bea"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "a14a5f7a230f60141d5ab3db9457f10f87b2976851f0a095281e2614083c9759"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "8d90a54d033b15fa13b8747eb097259fd28bb67bd8f4bb864256fb9a6a41e605"
+    }
+  ],
+  "coverage": {
+    "script_lines_read": 69,
+    "storyboard_shots_read": 37,
+    "claims_read": 69,
+    "plan_line_coverage": "l01-l69 complete; no missing or extra lines",
+    "claims_line_coverage": "l01-l69 complete; no missing or extra lines",
+    "claims_text_mismatches": 0,
+    "claims_script_sha_matches_actual": true,
+    "overlays_script_sha_matches_actual": true,
+    "overlay_line_ids_all_valid": true,
+    "overlay_shot_ids_all_valid": true,
+    "c_l48_complete_and_matches_script": true
+  },
+  "focus_checks": [
+    {
+      "id": "l24_l27_electron_distribution_and_leakage",
+      "status": "passed",
+      "evidence": [
+        "script.md l24-l27",
+        "science_overlays.json l24 and l26 overlays",
+        "science_overlays.json shot_requirements v7_13 and v7_14",
+        "plan_v7.json v7_13 and v7_14"
+      ],
+      "finding": "开态仍是电压使电子聚集并重新分布，电子不从控制端穿绝缘层；关态仍是电子退去、材料与S/D保留、易通通道消失且保留少量漏电，未改成绝对零电流。"
+    },
+    {
+      "id": "l38_no_spoiler_series_rule_remains_valid",
+      "status": "passed",
+      "evidence": [
+        "script.md l38-l39 and l43",
+        "plan_v7.json v7_20",
+        "science_overlays.json l43 overlay and v7_20 requirement"
+      ],
+      "finding": "l38只给串联结构与操作任务，不提前公布双开才亮；l39通过实验归纳规则。制作action中的预期灯况不是观众口播泄底，机械模型仍仅作规则同构。"
+    },
+    {
+      "id": "l47_l56_all_four_inputs",
+      "status": "passed",
+      "evidence": [
+        "script.md l47-l56",
+        "plan_v7.json v7_25-v7_29",
+        "science_overlays.json l47, l50, l52, l53 and l55"
+      ],
+      "finding": "0+0、1+0、0+1和1+1全部覆盖；进位权重2、个位权重1，01+01=10与2+0=2正确，四种输入均被l56明确核对。"
+    },
+    {
+      "id": "ones_two_candidate_paths",
+      "status": "passed",
+      "evidence": [
+        "script.md l53-l56",
+        "science_overlays.json v7_28 and v7_29 requirements"
+      ],
+      "finding": "两路为A AND NOT B与NOT A AND B，并联构成XOR；输入不同恰一路通，11两路均断，进位为A AND B。"
+    },
+    {
+      "id": "l62_l63_closure_not_oversimplified",
+      "status": "passed",
+      "evidence": [
+        "script.md l59-l63",
+        "plan_v7.json v7_31-v7_33",
+        "science_overlays.json l59 overlay"
+      ],
+      "finding": "l62是已建立概念链的压缩复述，不与前文矛盾；l59及overlay保留真实夜景更多步骤的边界。l63只迁移输入、规则、输出结构，未冒充具体导航算法或宣称预存答案。"
+    }
+  ],
+  "xor_verification": {
+    "sum": "(A AND NOT B) OR (NOT A AND B)",
+    "carry": "A AND B",
+    "truth_table": [
+      {"A": 0, "B": 0, "path_A1B0": "open", "path_A0B1": "open", "sum": 0, "carry": 0, "result": 0},
+      {"A": 0, "B": 1, "path_A1B0": "open", "path_A0B1": "closed", "sum": 1, "carry": 0, "result": 1},
+      {"A": 1, "B": 0, "path_A1B0": "closed", "path_A0B1": "open", "sum": 1, "carry": 0, "result": 1},
+      {"A": 1, "B": 1, "path_A1B0": "open", "path_A0B1": "open", "sum": 0, "carry": 1, "result": 2}
+    ],
+    "all_satisfy_2C_plus_S_equals_A_plus_B": true,
+    "status": "passed"
+  },
+  "numeric_checks": {
+    "green_180_binary": "10110100",
+    "script_display": "1011 0100",
+    "status": "passed"
+  },
+  "targeted_shots": [
+    {"shots": ["v7_13", "v7_14"], "status": "passed", "minimum_fix": "无；保持电子聚集/退去、控制端电子不穿绝缘层及少量漏电。"},
+    {"shots": ["v7_20"], "status": "passed", "minimum_fix": "无；操作后由l39揭晓，机械模型只作规则同构。"},
+    {"shots": ["v7_25", "v7_26"], "status": "passed", "minimum_fix": "无；保持灯权重与四种输入读法一致。"},
+    {"shots": ["v7_27", "v7_28", "v7_29"], "status": "passed", "minimum_fix": "无；实际画面须正确显示两条个位路径及11时断路位置。"},
+    {"shots": ["v7_32", "v7_33"], "status": "passed", "minimum_fix": "无；保留l59简化边界，不新增具体算法承诺。"}
+  ],
+  "not_reviewed": [
+    "实际画面中的电子运动、机械接点连线与灯况",
+    "音频、配音、口型和音画同步",
+    "claims所列外部出处的逐条原文复核",
+    "最终成片与发布闸门"
+  ]
+}

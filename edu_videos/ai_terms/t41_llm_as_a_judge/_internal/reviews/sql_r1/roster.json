@@ -1,0 +1,314 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-12-18T15:34:06",
+ "state": "已收轮",
+ "models": {
+  "a": "codex"
+ },
+ "author": "codex",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 16,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l01「这样的评审，你给几分？」像直接问我，l14「给出判定」稍像念文档。"
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "l11 刚换章节就单独念「需求、原来的 SQL、三行数据」等五个名词短语，听不出讲解者接下来要做什么动作。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l06 的三次登录和两个人能心算，l17 两个「它」指评论，紧接上一句的「代码」容易听岔。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l08 先承认单测足够验证样例，l09 再把待测对象换成评论。两句都有用，未发现可整句删去的空话。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l06「三行记录，两个人」收得利落，l19 最后一句先说对照再连问两种错误，需要换气。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "下表按别扭程度排出 l11、l17、l10、l19、l14 五处，每处给可直接念的替换句。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-12-18T15:51:39",
+     "report_sha": "4d56dcfc20f474d73fcd8a0e8da0a0bf68c8b2e7523e6025b3fce09c80b61f9c",
+     "rows": 5
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 16,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l19 shifts into procedural prose with “Resolve disagreements among engineers” and then compares a judge with decisions."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "l11 opens a chapter with back-to-back commands and a five-item inventory after “Include the ticket”."
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l02 delays “that it struggled to explain before” until after “it now explains clearly”. On first hearing I had already closed the question."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l08 “Absolutely.” could go. The next sentence already says what the test does. A short answer to “why not” would work better."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l06 “Three rows, two people” lands cleanly. In l19 three instructions in a row flatten the rhythm before the two short questions."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "The table ranks the five roughest passages, l02, l19, l11, l08 and l10, with a spoken replacement for each."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-12-18T15:52:37",
+     "report_sha": "2748b28312aff959a13fe93d62c6d1bd1cd1cca6b88c649990491e3875569a0c",
+     "rows": 5
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "l06 图内 18 字，l09 为 17 字，l20 为 20 字，都超单块 16 字。20 屏各 2 块，标题最多 8 字，全屏最多 26 字。"
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l07 用两行 SQL 对照 3 和 2，口播解释数行和去重的区别。l02「这一次」没点明评的是助手。"
+      },
+      "P3": {
+       "score": 1,
+       "evidence": "l02 左边「同事」是人，右边「这一次」是时间，同构卡并排却读不出关系。l13 原因、影响两栏顺畅。"
+      },
+      "P4": {
+       "score": 1,
+       "evidence": "c_real「换句评论试试」和 l16「换条评论」量词不一，后一种符合开发者说一条代码评论的习惯。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l06 的 25 字按 9.6 秒估算约 2.60 字/秒，全片最高。章卡最长 7 字，2.6 秒够读。截图没有字幕，未查实片遮挡。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "l06 去掉具体时刻后图内 12 字，l09 两卡压至 12 字，l20 保留两种测试的不同问题，图内 16 字。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-12-18T15:48:42",
+     "report_sha": "d17448d13bfcf3d5e3fd4d028db4cc768fe98cbd1b6ed5d7753d99dc974521c8",
+     "rows": 7
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "The l06 chart has 12 words and l20 has 10, both over nine. Each slide has two blocks, at most five headline words and at most 17 words overall."
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l07 pairs each query with its result while the speaker explains the difference. In l02, “Clearer?” has no clear subject after “Engineers.”"
+      },
+      "P3": {
+       "score": 1,
+       "evidence": "The l01 right card has only a few pixels of padding around “Logic is correct” at 1920×1080. The two l02 cards pair a group of people with a time."
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "The five chapter titles read naturally, including “What are we testing?” in chapter 02. The article drops in l04 sound clipped."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "At 17 words in 9.6 seconds, l06 peaks at 1.77 words/s. The longest chapter card takes about 1.33 of its 2.6 seconds to read. Frames exclude final subtitles."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "Removing clock times brings l06 down to six chart words. The l20 replacement keeps the unit test and fixed judge in nine chart words."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-12-18T15:48:43",
+     "report_sha": "d440ee6098ba3248466c0d9557ff65edb9201e9b8d66832ac8199abbfd9d0e51",
+     "rows": 7
+    }
+   },
+   "disagree": [],
+   "audit": []
+  }
+ ],
+ "materials": {
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen_en.md": "f6a7722e19884ffc109836b57dc29032b6630483bf0e8c820fa601e5996bbd4d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen_zh.md": "a6ac32d4aeaf447da7a9f90ac59fae7e54a5ad1e5880e18cdf3a55e4be421d33",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/voice_en.md": "28ee80bf4893fd74cd13226ba537d785c058f53d6d6983df2da8fb47afd0a609",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/voice_zh.md": "65a2dd0144dc402e5c579826d96101c070dc86574be5b49104c4c2e0a0393cb2",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s1_l01.png": "8f850a82944cbcc3c59c8bebae8c515ef37ce0ac02827d2aaed69c25bb65368a",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s1_l02.png": "f8f1970f491e1394d863c61202635c4d3c06489d692208444d39c24304b2e06e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s1_l03.png": "1e95653f871b4b3d6d5544a06e118b69830d10bb3dbcea571faae33fb486389b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s2_l04.png": "365b36c820b41a0f0f84a5586c06df5f8a336c4aa3467b88fb4c3dab805245f6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s2_l05.png": "35ffc87cff771cbe30b3eafae27072c912d729db6671f8c5f54478076e8be118",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s2_l06.png": "76b1f55833657132536f961eb51780643551f9a05507581323c8fe54772c7cd7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s3_l07.png": "ba174d3f7f6cabeee83cb60d555e85dcdbff7d46d1542dc6e523bb0a3713aed7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s3_l08.png": "cb500c484f59877b45122c18d66eff8375af21b9071b7e8e6b5c4a3345321143",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s3_l09.png": "9ca95fb367e54547aaea5b28bab77c6a384b0a6032694898de955c10fbebfae5",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s3_l10.png": "919e120e9692f92a1eb08115663c4d2ab241e5d4d22e501c7ba56bc182f2bd63",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s4_l11.png": "7bc4e541543195fd299544a28f21b47d042af184133bf06c1f6145a37dc38799",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s4_l12.png": "a51a2883952da47cc7cb8477aead6a1705ad1519f141c854762e3348431edb7b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s4_l13.png": "52d5561d506c6d4b1d80f1dc6c8752606be29566ffa43d681cb5fe9f32fda64c",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s4_l14.png": "d31a17a7790391bb0ac82b5e84be2865d250d455b0ea026df43d8c856637aedb",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s5_l15.png": "8059dc63a557a9cb5c11dd90507aa5acfad078ff923b66d2620acf0e1e410af7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s5_l16.png": "782afb9abee9af588574b1ee8e7a7a78cc4259a3995cc9b6e5ac4dca92164f5a",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s5_l17.png": "46af5f0c6242efbfe67aef49ebbc16ad6803f0eb18dd230bf63881bf2968aed7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s6_l18.png": "e548aa693e0b6e5776b4429c1691eb24b6e90f37ec51b4038bd58263c59c5fdf",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s6_l19.png": "5d3077c3b6d16f73ece2dd26cfaf9d4dbe1a8f3450280ff7aff93e614429c414",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/en/s6_l20.png": "4aaba7d4d3af33a5d814891eb94a728b87bfa3fafcc798296b1e8b84f09f69e1",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s1_l01.png": "88006a0f65267dd3991c9f2a554b5431c2974a42e0597b9882a0fd9dc1f7cc0b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s1_l02.png": "a30ea91e4779a63e72492adbe717f25be2b510e8b0185ebad604cac4effc1d01",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s1_l03.png": "6c95d80a4ea1dcff6592de1e2d3f27ede6a73b235f5636af71b299b0e644266b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s2_l04.png": "ee463b2644478ca313e644207a22459098c2579cbea7cae238395efb9e50f9f2",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s2_l05.png": "e1c74825f2952d905b38aa1d1b6abeee00e731b8eea9bf431f5de32ecf0a82a9",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s2_l06.png": "b64f3427815280188d5b5fd9f4536dc7b96544a2105c0cae1f35991c13b8be25",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s3_l07.png": "b280ea2c4f1406c41ee3b28451db69068a7d81034966ec870a3e971f103b928d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s3_l08.png": "cf0cde0cf1344c6c4b2146c044d67dfb16340121114853373cea540c50d3bf40",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s3_l09.png": "0c508a9a5a944766e89f797fc69677cf5b275692ea9d266e510b52b5d452390a",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s3_l10.png": "ed9693de5c73947a49587ea6e7e5a78343558b2074dae2112ccdfc5c9b0c0764",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s4_l11.png": "7b26424e34fa2b1546646b123604eab0a280d7c413fdb3589529033f91a5ce48",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s4_l12.png": "de7b176c2a330e1a3e85e6c68bfae1d32f7608874b314dcf417227d8541a3226",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s4_l13.png": "670ddf8d24fa2bb137a8afcd9cb9f0ad4d3018a2a0bedbd805764627026d6178",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s4_l14.png": "18bbcb8dde127e9dee1dd09fe2418645afc9b85e1c1f7dbfccadb6b2ec74a1d9",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s5_l15.png": "83df6dc4395d1e83b2cab4774958e16639411f85350bfd48c7d40ce0b2b0ddc6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s5_l16.png": "ccd41725f74b87e77627d64cf3ea8b011344ccc07c06b70e860264c9bccb08af",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s5_l17.png": "fe3bceeb02d9c7335de14842f233a4c66c7104ded6262c37660127e58d5c72db",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s6_l18.png": "26bb26f4a2568091fabf8c5b265da57495a86af00279f1edb3fe4369fa581452",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s6_l19.png": "cf202e18f7bc22949f9ece73bd132ed471607d8c393b12e463e9237ee1724b80",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/sql_r1/materials/screen/zh/s6_l20.png": "5d9bfcbe45bcd936fc66d132817c7b4a79e35588365f9bb41e44e4fb3b802778",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md": "3394670453a5078f96fb94ecc01f9333493053f79c0977163d5401fec9948156",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.md": "197ffdfc936d674f7c888957787e7054d898d5fde3e5accf9d3bb9b5b4179f6c",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/learning.json": "e8b688d6f2697ddd960da011c495dc7053175520906c023d709c1308e0957695"
+ },
+ "log": [
+  {
+   "at": "2026-12-18T15:48:42",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-12-18T15:48:43",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  },
+  {
+   "at": "2026-12-18T15:51:39",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-12-18T15:52:37",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  }
+ ],
+ "concluded_at": "2026-12-18T16:44:45",
+ "verdict": "不通过：4 项未过；已按问题清单修改，开下一轮复核"
+}

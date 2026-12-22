@@ -1,0 +1,93 @@
+{
+  "events": [
+    [
+      "Lin",
+      "09:00"
+    ],
+    [
+      "Lin",
+      "14:00"
+    ],
+    [
+      "Zhou",
+      "16:00"
+    ]
+  ],
+  "queries": [
+    "SELECT COUNT(*) FROM logins",
+    "SELECT COUNT(DISTINCT user_id) FROM logins"
+  ],
+  "counts": [
+    3,
+    2
+  ],
+  "expected": 2,
+  "reviews": [
+    {
+      "id": "a",
+      "criterion": "E",
+      "comment": "按用户编号去重就行。",
+      "verdict": "FAIL",
+      "quote": "按用户编号去重就行。",
+      "reason": "只给出去重方法，未解释同一人多次登录为何会导致人数偏高。"
+    },
+    {
+      "id": "b",
+      "criterion": "E",
+      "comment": "小林登录两次，被算成了两个人，人数多算了一个。",
+      "verdict": "PASS",
+      "quote": "小林登录两次，被算成了两个人，人数多算了一个。",
+      "reason": "明确指出小林因两次登录被重复计入，导致人数多算一人。"
+    },
+    {
+      "id": "c",
+      "criterion": "F",
+      "comment": "按用户编号去重就行。",
+      "verdict": "PASS",
+      "quote": "按用户编号去重就行。",
+      "reason": "按唯一用户编号去重后，每个人只计一次。"
+    },
+    {
+      "id": "d",
+      "criterion": "E",
+      "comment": "小林登录两次，人数统计没问题，不用去重。",
+      "verdict": "FAIL",
+      "quote": "小林登录两次，人数统计没问题，不用去重。",
+      "reason": "评论否认人数统计有误，也未指出小林被重复计入。"
+    },
+    {
+      "id": "e",
+      "criterion": "E",
+      "comment": "人数多算了一个。",
+      "verdict": "FAIL",
+      "quote": "人数多算了一个。",
+      "reason": "只说人数偏高，未解释同一人多次登录会被重复计入。"
+    },
+    {
+      "id": "f",
+      "criterion": "F",
+      "comment": "小林登录两次，被算成了两个人，人数多算了一个。",
+      "verdict": "FAIL",
+      "quote": "小林登录两次，被算成了两个人，人数多算了一个。",
+      "reason": "指出了重复计数的问题，未给出改法。"
+    }
+  ],
+  "always_pass": {
+    "good": 90,
+    "bad": 10,
+    "agreed": 90,
+    "false_pass": 10,
+    "false_fail": 0,
+    "abstained": 0,
+    "invalid": 0
+  },
+  "always_abstain": {
+    "good": 90,
+    "bad": 10,
+    "agreed": 0,
+    "false_pass": 0,
+    "false_fail": 0,
+    "abstained": 100,
+    "invalid": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "review": "science.final",
+  "revision": "revision220",
+  "reviewer": "independent science reviewer, targeted final recheck",
+  "scope": "l19, l54, v7_29 and their direct claims/overlay bindings only",
+  "unchanged_sections_reopened": false,
+  "overall": "passed",
+  "science": "passed",
+  "blocker_count": 0,
+  "science_blockers": [],
+  "minimum_fix": "无",
+  "actual_inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "7903abbe1dcf4ad85dab442bdc6f5d3da914b79831450975e8d936932b66d9d0"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "a1f1c68e851657e5b0dfef6d715a53f6b7aaf7101adddadb8d5b967fde332bea"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "ce07175b25fa284ea9221c6512f9e4ef5f73752dfbbb828da3d0611834410ca6"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "1d8de26a6414591715e38d2da5e96e1788f8ab6f538a5c23c62b78fe5103820b"
+    }
+  ],
+  "binding_checks": {
+    "claims_script_sha_matches_actual": true,
+    "overlays_script_sha_matches_actual": true,
+    "c_l19_text_and_claim_match_script": true,
+    "c_l54_text_and_claim_match_script": true
+  },
+  "targeted_checks": [
+    {
+      "id": "l19_operator_and_observer_only",
+      "status": "passed",
+      "evidence": [
+        "script.md l18-l20",
+        "claims.json C_l19"
+      ],
+      "current_text": "那我不找接点了。你调控制端，我盯着这条路。",
+      "finding": "林调控制端、凯观察，与l18和l20的操作者一致；只改操作分工，电压改变电子分布及无机械接点的规则不变。",
+      "minimum_fix": "无"
+    },
+    {
+      "id": "l54_sequential_xor_observations",
+      "status": "passed",
+      "evidence": [
+        "script.md l53-l54",
+        "claims.json C_l54",
+        "science_overlays.json l53 overlay and v7_28 requirement"
+      ],
+      "observations": [
+        {"A": 1, "B": 0, "conducting_path": "A AND NOT B", "ones": 1},
+        {"A": 0, "B": 1, "conducting_path": "NOT A AND B", "ones": 1},
+        {"A": 1, "B": 1, "conducting_path": "none; both candidate paths open", "ones": 0}
+      ],
+      "finding": "逐次观察仍实现XOR；只改呈现方式，科学规则不变，机械接点未被说成晶体管内部结构。",
+      "minimum_fix": "无"
+    },
+    {
+      "id": "v7_29_includes_0_plus_1",
+      "status": "passed",
+      "evidence": [
+        "plan_v7.json v7_29 action",
+        "science_overlays.json v7_29 requirement and l55 overlay"
+      ],
+      "current_action": "完整走一次1＋1：两条个位路径都断开，进位路径接通；再快速核对0＋0、1＋0和0＋1，四种输入全部覆盖。",
+      "inputs_covered": ["0+0", "1+0", "0+1", "1+1"],
+      "finding": "0+1已补齐，四种输入完整；overlay仍要求展示1+1时个位两路断点及进位导通原因，不只给最终灯况。",
+      "minimum_fix": "无"
+    }
+  ],
+  "not_reviewed": [
+    "无变化段落，按本轮定向要求未重开",
+    "实际动态画面的接点连线、电子运动与灯况",
+    "音频、口型、最终成片与发布闸门"
+  ]
+}

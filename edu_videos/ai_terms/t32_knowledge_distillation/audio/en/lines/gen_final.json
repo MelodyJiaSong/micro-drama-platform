@@ -1,0 +1,348 @@
+{
+ "voice": {
+  "voice_id": "7200262470802346557"
+ },
+ "retry_of": "f294538b-90f3-51da-a401-8f1951d64938",
+ "retry_reason": "前次修订文本连续失败后回退到已成功原句；其余句子为最终修订",
+ "retry_lines": [
+  "l10"
+ ],
+ "items": [
+  {
+   "id": "l01",
+   "text": "Big models can predict well, but they're expensive to run.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "A smaller model can fit on a phone, but it may not know as much.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "What if, instead of shrinking the big model, we let it teach the small one?",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "We can. It's called knowledge distillation.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "The trick is in how the teacher gives its answers.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The big model has already been trained and acts as the teacher. We train a smaller model, called the student.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The teacher provides answers. After training, the student works alone.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Distillation isn't removing parts of the big model or shrinking its file.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "We train the student to make judgments like its teacher.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Why bother? A hard label alone usually offers less training information. A useful soft answer adds relationships among the other options.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Let's look at one handwritten digit.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Suppose the correct answer for this image is two.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "An ordinary label just says, \"It's a two,\" and nothing else.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "But the teacher might say, \"I think it's most likely a two, though a one is almost as likely. A three or a seven is very unlikely.\"",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "A soft answer gives a confidence score for every possibility, instead of just naming a winner.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "A soft answer adds detail about this particular image: here, the teacher finds a two and a one hard to tell apart.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "The student learns how the scores compare, rather than simply learning to choose two. That doesn't mean every two looks like a one.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "These judgments can be wrong. \"Teacher\" and \"student\" are just metaphors—the models don't teach or understand like people.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Now let's run an actual distillation experiment.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "We have one thousand seven hundred ninety-seven handwritten digits, each just eight by eight pixels.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "We'll train on one thousand seventy-eight digits and use three hundred sixty to choose settings. The remaining three hundred fifty-nine are reserved for the final test.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "Parameters are the numbers a model uses in its calculations. The teacher has seventeen thousand two hundred twenty-six; the student has only one thousand two hundred ten—ninety-three percent fewer.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "Both students start from the same point with the same structure, images, and number of training steps.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "One gets hard labels. The other gets hard labels and soft teacher answers.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "We use validation images—never test images—to tune the soft answers and decide how much they should count compared with the correct labels.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "On the final test, the teacher gets three hundred fifty answers right.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "The label-only student gets three hundred forty-six.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "The student with soft answers gets three hundred forty-eight.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "All three accuracies are within about one percentage point.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "That's only two extra correct answers, so it doesn't prove that distillation always helps.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Yet with ninety-three percent fewer parameters, the student nearly matches the teacher.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l32",
+   "text": "How might soft answers help the student? A label points to the right answer, while the teacher shows which other answers are plausible for this image.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l33",
+   "text": "Some methods use a setting called temperature to make confidence scores more even. Despite the name, it has nothing to do with heat.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l34",
+   "text": "A higher temperature makes the scores less extreme, so the top option doesn't stand out as much. After training, the student is normally used with temperature set back to one.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l35",
+   "text": "Usually, students learn from both correct labels and soft answers.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l36",
+   "text": "The student can inherit the teacher's mistakes.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l37",
+   "text": "A weak teacher, tiny student, or poor settings can keep distillation from helping.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l38",
+   "text": "The digits showed us how this works. Now let's see it in practice with DistilBERT.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l39",
+   "text": "In twenty nineteen, DistilBERT learned from BERT's answers during its own initial training.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l40",
+   "text": "The authors reported that it used forty percent fewer parameters and generated predictions sixty percent faster.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l41",
+   "text": "On nine GLUE language-understanding tests, it achieved ninety-seven percent of BERT's overall score.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l42",
+   "text": "That compares macro-averaged development-set scores, not accuracy on every task.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l43",
+   "text": "Quantization represents a model's numbers with less precision. Distillation trains a smaller model. They can work together.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l44",
+   "text": "Running the student saves computing power. Training the teacher still isn't free.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l45",
+   "text": "Distillation doesn't directly shrink the big model. It trains a smaller one to make similar judgments.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l46",
+   "text": "In this experiment, the student learns both the correct label and the teacher's confidence across the options.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l47",
+   "text": "Check how good the teacher is and whether the student is big enough.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l48",
+   "text": "Next time, we'll look at mixture-of-experts models.",
+   "seeds": [
+    1
+   ]
+  }
+ ]
+}

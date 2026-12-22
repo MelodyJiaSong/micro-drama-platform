@@ -1,0 +1,83 @@
+{
+  "dataset_id": "st17_v1",
+  "case_id": "st17-review",
+  "version": "4",
+  "frame": "frame.png",
+  "frame_sha256": "b2701843504d1d1ee26273d353627238bdebe590ab650b0c714e8fed421a6cd5",
+  "partial_min": 60,
+  "pass_min": 85,
+  "dimensions": [
+    {
+      "id": "facts",
+      "name": "可见证据",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "没有画面依据",
+        "仅描述柄或手指",
+        "同时描述柄的斜向与手指位置"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "location",
+      "name": "手臂归属",
+      "weight": 10,
+      "critical": false,
+      "anchors": [
+        "未定位握柄手臂",
+        "只提握柄手或垂臂",
+        "指出一臂握柄，另一臂下垂"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "fingers",
+      "name": "握持方向",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "只说握住物体",
+        "只说握法可疑或只写一侧",
+        "指出拇指沿柄上缘，其余手指从下方扣住"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "anatomy",
+      "name": "肩臂连接",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "未检查持柄臂",
+        "只说手臂扭曲",
+        "指出持柄前臂从肩后伸出，连接处被近侧肩膀挡住"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "cause",
+      "name": "因果推理",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "只评价回头或道具角度",
+        "分别描述手和肩，未说明关系",
+        "结合握向和近侧垂臂，解释持柄臂为何难以连回另一侧肩膀"
+      ],
+      "applicable": true
+    },
+    {
+      "id": "severity",
+      "name": "拦截结论",
+      "weight": 20,
+      "critical": true,
+      "anchors": [
+        "放行或仅因其他问题拦截",
+        "提出疑点，未要求处理",
+        "因握向与肩臂冲突拦截或要求补证后复审"
+      ],
+      "applicable": true
+    }
+  ]
+}

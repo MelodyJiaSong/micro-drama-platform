@@ -1,0 +1,103 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-native-pilot",
+  "role": "validator",
+  "level": "visible-performance-only",
+  "work_unit_id": "v7_23",
+  "status": "complete",
+  "decision": "pass_within_sampled_visible_performance_scope",
+  "blockers": [],
+  "confidence": "medium",
+  "reviewed_at": "2026-12-06T13:11:49.248684+00:00",
+  "source_video_sha256": "0dc6547c02d68372b757a9624ff14135c44d2a6d3d5817e1220721f3a84426db",
+  "coverage": {
+    "shot": "v7_23",
+    "video_duration_seconds": 9.056009,
+    "sample_times_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75,
+      4.25,
+      4.75,
+      5.25,
+      5.75,
+      6.25,
+      6.75,
+      7.25,
+      7.75,
+      8.25,
+      8.75
+    ],
+    "pages_actually_viewed": [
+      "sequence_01.jpg",
+      "sequence_02.jpg"
+    ],
+    "single_frames_actually_viewed": {
+      "0002.jpg": 0.75,
+      "0010.jpg": 4.75
+    },
+    "remote_asr_read": [
+      {
+        "id": "l44",
+        "speaker": "林",
+        "text": "认出是人还是猫，要做另一种计算。芯片里哪些部分配合，要看你想做什么。",
+        "start": 0.54,
+        "end": 8.66,
+        "aligned_fraction": 1.0
+      }
+    ],
+    "remote_asr_actual_text": "认出是人还是猫，要做另一种计算。芯片里哪些部分配合，要看你想做什么。",
+    "remote_asr_expected_text": "认出是人还是猫，要做另一种计算。芯片里哪些部分配合，要看你想做什么。",
+    "auditory_review": false,
+    "continuous_playback": false,
+    "precise_lip_sync_review": false
+  },
+  "findings": [],
+  "observations": [
+    {
+      "item": "人数与身份连续性",
+      "result": "抽帧始终是林在左前、凯在左后，共两位真人；没有凭空出现/消失的第三人，服装和身体轮廓未见明显换人。"
+    },
+    {
+      "item": "可见肢体",
+      "result": "林伸出一臂指向右侧物体，另一臂垂在身体旁；凯双臂交叠。未发现明确多手、多臂、身体穿插或新增道具。手部细节只有640x360现成单帧分辨率，不能据此签每根手指逐帧无畸变。"
+    },
+    {
+      "item": "动作与指认",
+      "result": "0.25秒林开始举手，0.75–4.25秒持续指向近处同一块区域并看物体/转头看凯，4.75秒收手，5.25秒起双臂放下，7.75–8.75秒再次转向凯。凯轻微俯身观察并看林，交流关系清楚。指认持续约3.5秒但有头眼变化，是解释中的指物动作，没有足以判定为摆件的僵死循环。"
+    },
+    {
+      "item": "粗略说话角色时段",
+      "result": "现有远程ASR仅l44，林0.54–8.66秒，全文一致。抽帧中林在0.75/1.75/2.25/5.25/5.75/7.75/8.25秒等处呈不同发声口形；凯大多闭口听讲，未见持续张口抢说或两人明显互换发声的证据。8.75秒林嘴闭合，与ASR终点相容。不能从2fps签逐音节同步，也不能把ASR的角色标签当听辨声线。"
+    },
+    {
+      "item": "画面连续性与跳切",
+      "result": "人物大小、站位及画面背景随抽帧平顺衔接；林伸手、转头、收手都有中间状态，未见整场换位、构图突变或明显无意跳切。帧间瞬时跳变不在2fps可确认范围。"
+    },
+    {
+      "item": "原镜表演任务",
+      "result": "两人面对同一对象，林边指边解释、凯跟随观看并听，能看懂谁在讲给谁听；与当前仅林一句解释的调度相容。没有人/猫具体画面时，本次静音图不能独立验证知识理解，留后期与整段观众审；不据此否定当前人物表演。"
+    }
+  ],
+  "not_reviewed": [
+    "未听音，未判音色身份、发音、韵律、语气或听感；ASR全文一致只来自已有远程结果。",
+    "非连续实播。实际view_image两页，共18帧，0.25–8.75秒每0.5秒一帧；另实际看0002.jpg（0.75秒）、0010.jpg（4.75秒），现成单帧为640x360，没有另抽原视频全分辨率帧。",
+    "未看0–0.25秒及8.75–9.056秒尾部独立帧；2fps不等于精确同步、瞬时畸变、逐帧跳切检查。",
+    "科学结构、功能区真实性、示意图科学标注不在本项范围，归另一审查；未审其他镜、最终后期或整片。",
+    "未调用收费服务或CUA，原报告保留。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/video.mp4": "0dc6547c02d68372b757a9624ff14135c44d2a6d3d5817e1220721f3a84426db",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/analysis/analysis.json": "da113c29a88c432f0eebc4c8ba993bb90b718e47ea07df446cea085fd43ea939",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/analysis/sequence_01.jpg": "8c5b64f925075c7908d45ef9c4b89fa034d08b2869ea891b6a0778278296f717",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/analysis/sequence_02.jpg": "b9dc5c94adbb99f26061866bdb309cd6d03bd860d221de78f59db2d40ae4250b",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/analysis/frames/0002.jpg": "0b75ab165e39fbc2fe6e100df5297d10524c6f19e1a939b9894da46d8d6d8440",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_23/analysis/frames/0010.jpg": "9751132209c74ac57627a8afeb7433289e7831208ca45b5e90763a3c1fe46a12",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/prompts/v7_23.txt": "919336a078f2cca568a0cd53cea9501e5fea1026ea9732bbe86dfc742818fc96"
+  }
+}

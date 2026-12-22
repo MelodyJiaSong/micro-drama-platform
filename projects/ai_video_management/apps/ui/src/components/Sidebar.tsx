@@ -3,8 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import type { TreeNode, TreeNodeType } from "../types";
 import { ResearchNav } from "./ResearchNav";
 import { ReviewNav } from "./ReviewNav";
+import { ToolsNav } from "./ToolsNav";
+import { EvalSuiteNav } from "./evals/EvalSuiteNav";
 import { workflowNavigation } from "../lib/workflowData";
-import { matchesNavigation } from "../lib/globalWorkflow";
+import { selectedNode } from "../lib/continuity";
 import { useGlobalWorkflow } from "./GlobalWorkflowContext";
 import { ObsoleteBadge } from "./ObsoleteBadge";
 import { DemoFinalBadge } from "./DemoFinalBadge";
@@ -33,15 +35,15 @@ export interface SidebarProps {
   onToggleCollapsed?: () => void;
   /** Load a `lazy` folder's contents once it is opened (follow-up 280). */
   onExpandLazy?: (path: string) => void;
+  onExplore?: (path: string) => void;
 }
 
 interface FlatNode { node: TreeNode; depth: number; parentPath: string | null; }
 
-export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = false, onToggleCollapsed, onExpandLazy }: SidebarProps): JSX.Element {
+export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = false, onToggleCollapsed, onExpandLazy, onExplore }: SidebarProps): JSX.Element {
   const navigate = useNavigate();
-  const demoStatus = useDemoStatus();
   const location = useLocation();
-  const { catalog, error: globalError } = useGlobalWorkflow();
+  const { catalog, error: globalError, ensure } = useGlobalWorkflow();
   const workflowTree = useMemo(() => workflowNavigation(catalog), [catalog]);
   const selection = new URLSearchParams(location.search);
   const treeRef = useRef<HTMLDivElement>(null);
@@ -61,10 +63,17 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
   }, [tree, workflowTree]);
 
   useEffect(() => {
+    if (expanded[workflowTree.path] || location.pathname.startsWith(workflowTree.path)) ensure?.();
+  }, [expanded, workflowTree.path, location.pathname, ensure]);
+
+  const lastReviewNode = useRef("");
+  useEffect(() => {
+    let active = "";
     const opened: Record<string, boolean> = {};
     const walk = (node: TreeNode, ancestors: string[]): boolean => {
-      const matches = matchesNavigation(node.navigation_href, location.pathname, location.search);
+      const matches = selectedNode(node, location.pathname, location.search);
       if (matches) {
+        active = node.path;
         for (const path of ancestors) opened[path] = true;
         if (node.children?.length) opened[node.path] = true;
       }
@@ -74,7 +83,19 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
     };
     walk(workflowTree, []);
     if (tree) walk(tree, []);
-    setExpanded(prev => ({ ...prev, ...opened }));
+    // Collapse unrelated branches within this review tree only on an explicit change of selection.
+    // Refreshing a file or advancing playback must leave manually opened folders alone.
+    const marker = "/stages/continuity/";
+    const prefix = active.includes(marker) && active !== lastReviewNode.current
+      ? active.slice(0, active.indexOf(marker) + marker.length) : "";
+    lastReviewNode.current = active;
+    setExpanded(prev => {
+      const next = { ...prev, ...opened };
+      if (prefix) for (const key of Object.keys(prev)) {
+        if (key.startsWith(prefix) && !opened[key]) next[key] = false;
+      }
+      return next;
+    });
   }, [location.pathname, location.search, workflowTree, tree]);
 
   useEffect(() => {
@@ -94,11 +115,14 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
   useEffect(() => {
     if (!tree || !onExpandLazy) return;
     const walk = (node: TreeNode): void => {
-      if (node.lazy && expanded[node.path]) onExpandLazy(node.path);
+      if (expanded[node.path]) {
+        if (node.lazy) onExpandLazy(node.lazy_path ?? node.path);
+        if (/\/stages\/continuity\/(library|research)$/.test(node.path)) onExplore?.(node.path);
+      }
       for (const child of node.children ?? []) walk(child);
     };
     walk(tree);
-  }, [tree, expanded, onExpandLazy]);
+  }, [tree, expanded, onExpandLazy, onExplore]);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent): void => {
@@ -136,6 +160,33 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
     }
     return out;
   }, [tree, expanded, workflowTree]);
+
+  const demoStatus = useDemoStatus(flat.some(item => item.node.path.includes("/characters/") && item.node.type === "directory"));
+  const shown = useRef("");
+  useEffect(() => {
+    const route = location.pathname + location.search;
+    if (collapsed) return;
+    if (!/^(?:\/(?:game-capture|storyboard-preview|episode-preview)|\/drama\?)/.test(route)) {
+      shown.current = "";
+      return;
+    }
+    const selected = treeRef.current?.querySelector<HTMLElement>(".tree-active");
+    if (!selected) return;
+    const reveal = () => {
+      shown.current = route;
+      const bounds = selected.getBoundingClientRect();
+      const sidebar = selected.closest(".sidebar")?.getBoundingClientRect();
+      if (!sidebar || bounds.top < sidebar.top + 30 || bounds.bottom > sidebar.bottom - 14)
+        selected.scrollIntoView?.({ block: "center" });
+    };
+    if (typeof requestAnimationFrame === "undefined") return reveal();
+    const frame = shown.current === route ? undefined : requestAnimationFrame(reveal);
+    window.addEventListener("resize", reveal);
+    return () => {
+      if (frame != null) cancelAnimationFrame(frame);
+      window.removeEventListener("resize", reveal);
+    };
+  }, [flat, location, collapsed]);
 
   const toggle = useCallback((path: string) => {
     setExpanded((prev) => ({ ...prev, [path]: !prev[path] }));
@@ -178,7 +229,7 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
       event.preventDefault();
       if (item.node.navigation_href) {
         navigate(item.node.navigation_href);
-        if (!isLeaf) toggle(item.node.path);
+        if (!isLeaf && (!isOpen || !item.node.path.includes("/stages/continuity/"))) toggle(item.node.path);
       }
       else if (item.node.type === "workflow") navigate(workflowUrl(item.node));
       else if (isFileLeaf(item.node.type)) onSelect(item.node.path);
@@ -188,6 +239,10 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
 
   const globalNavigation = (
       <div className="sidebar-toolbar">
+        <button type="button" className="sidebar-nav-link" aria-label="打开发布中心" onClick={() => navigate("/publisher")}>发布中心</button>
+        <button type="button" className="sidebar-nav-link" aria-label="打开创作工作台" title="生成图片、视频、配音和音乐" onClick={() => navigate("/tools")}>
+          创作工作台
+        </button>
         <button type="button" className="sidebar-nav-link" aria-label="查看外部服务请求日志" onClick={() => navigate("/request-logs")}>
           📋 请求日志
         </button>
@@ -244,6 +299,8 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
   return (
     <nav className="sidebar" aria-label="File tree">
       {globalNavigation}
+      <ToolsNav />
+      <EvalSuiteNav />
       {globalError ? <p role="status" className="sidebar-toast sidebar-toast-err">全局目录加载失败，可在工作流页刷新。</p> : null}
       {/* 审查单是导航里的一个类（follow-up 333）：剧 → 集 → 每轮审查单。 */}
       <ReviewNav />
@@ -252,8 +309,8 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
           const isLeaf = isLeafType(item.node.type);
           const hasChildren = (item.node.children ?? []).length > 0 || item.node.lazy === true;
           const isOpen = expanded[item.node.path] === true || (item.depth === 0 && !item.node.navigation_href);
-          const isActive = matchesNavigation(item.node.navigation_href, location.pathname, location.search) || (Boolean(currentPath) && currentPath === item.node.path) || (item.node.type === "workflow" && location.pathname === "/drama"
-            && selection.get("drama") === item.node.drama_path && (selection.get("module") || "story") === item.node.workflow_module
+          const isActive = selectedNode(item.node, location.pathname, location.search) || (Boolean(currentPath) && currentPath === item.node.path) || (item.node.type === "workflow" && location.pathname === "/drama"
+            && !selection.has("deck") && !selection.has("manage") && selection.get("drama") === item.node.drama_path && (selection.get("module") || "story") === item.node.workflow_module
             && (selection.get("episode") || "ep01") === item.node.workflow_episode && !selection.get("scene") && !selection.get("shot"));
           const isFocused = focusedPath === item.node.path;
           const dramaPathParts = item.node.path ? item.node.path.split("/") : [];
@@ -271,6 +328,7 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
               role="treeitem"
               tabIndex={isFocused || (focusedPath === null && item === flat[0]) ? 0 : -1}
               data-path={item.node.path}
+              title={item.node.path.includes("/stages/continuity/game/") ? item.node.name : undefined}
               aria-level={item.depth + 1}
               aria-expanded={isLeaf ? undefined : isOpen}
               aria-selected={isActive}
@@ -282,7 +340,7 @@ export function Sidebar({ tree, currentPath, onSelect, loadError, collapsed = fa
                 e.stopPropagation();
                 if (item.node.navigation_href) {
                   navigate(item.node.navigation_href);
-                  if (hasChildren) toggle(item.node.path);
+                  if (hasChildren && (!isOpen || !item.node.path.includes("/stages/continuity/"))) toggle(item.node.path);
                   return;
                 }
                 if (item.node.type === "workflow") { navigate(workflowUrl(item.node)); return; }

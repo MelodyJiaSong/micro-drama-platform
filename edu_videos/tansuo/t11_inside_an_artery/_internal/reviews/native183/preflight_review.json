@@ -1,0 +1,71 @@
+{
+  "worker_id": "native183_preflight",
+  "stage": "局部出片前设计检查",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "followup": 183,
+  "shot": "V01 / S1st1",
+  "decision": "design_pass_only",
+  "blockers": [],
+  "confidence": "high",
+  "scope": "只检查冻结 native183 输入设计、身份映射、参考一致性及原速原生音画约束；未重新审全片角色或科学。",
+  "input_sha256": {
+    "renders/native183/V01/pack/manifest.json": "6340fc39170dc9336994e2cfb90ef952dce65a093f94df9d5b885580e36a63cd",
+    "renders/native183/V01/pack/prompt.txt": "902a13d36f30475f0bb1113e05375296447dc7e508e39a8343ba6bd714505bb1",
+    "reviews/native183/reference_and_cause_review.json": "5e586ac278801d94d6c570fb69da763adff9fd25381bb3634316516fbb686943",
+    "renders/native183/V01/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native183/V01/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native183/V01/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native183/V01/pack/voice_1_kai.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "renders/native183/V01/pack/voice_2_lin.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "renders/native183/V01/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14",
+    "reviews/opening178/revision_plan.r3.json": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888"
+  },
+  "checks": [
+    {
+      "id": "references_and_identity",
+      "result": "pass",
+      "evidence": "已用 view_image 逐张看三张 pack 图片。医院图为凯左林右、单张报告；林的低发髻、灰外套、深灰裤、左腕表与袖口条，凯的卷发、深蓝帽衫与卡其包带和身份图一致。三张现文件 SHA 与 manifest、r178 对应参考项一致；两张身份图也与各自共享源文件逐字节一致。",
+      "boundary": "静态参考的一致性不证明新片的人脸连续性、动作自然度或口型。"
+    },
+    {
+      "id": "voice_mapping",
+      "result": "pass_mapping_only",
+      "evidence": "manifest 顺序 voice_1_kai / 阿凯 对应 prompt @音频1 男声；voice_2_lin / 林 对应 @音频2 女声。两份文件 SHA 不同，各自与共享角色 voice_zh.wav 及 r178 对应声样 SHA 相同。没有交换或复用同一文件的静态证据。",
+      "boundary": "只核文件身份及映射，未回听声样，不鉴定声样本人；不同 SHA 不证明音色必然不同，更不证明 Seedance 实际服从映射。"
+    },
+    {
+      "id": "silent_original_motion_reference",
+      "result": "pass_technical_and_design_only",
+      "evidence": "新加视频明确标成 original_accepted_motion_style_only_silent；prompt 只取真人运动、皮肤衣料、光线、表情、连续性，并排除旧对白、回放旧片和旧节奏。ffprobe 证实静音文件只有 h264 视频流、无音频流，视频时长 6.016667 秒。与 release146 原文件分别用 ffmpeg -c copy -f streamhash 读取视频包所得 SHA256 均为 1dd136c42dfa91fbfe89976216253fabff7bd04e2c5d2857e236ccfb44f0a49f。容器 SHA 不同是去音轨后的正常结果，图像载荷相同。",
+      "boundary": "本次未逐帧审该原片的动作质量；沿用其已使用身份，只验证新增视频用途与无旧声轨。新片是否改善须实际审。"
+    },
+    {
+      "id": "dialogue_and_duration",
+      "result": "pass_feasibility_only",
+      "evidence": "两句对白与已审 r178 revision_plan.r3.json 的 opening.dialogue 两项逐字匹配；该源文件 SHA 也与 manifest 相同。两句共 66 个汉字，另有 LDL 三个字母读音。24 秒容纳约 69 个主要发音单位、换话停顿和短反应，在自然语速下具有可行性；prompt 未给两句硬切秒点，并明令不为卡秒赶语速。",
+      "boundary": "这是文字容量判断，不是实测自然时长。长术语、LDL 字母读法、完整吐字、停顿和收尾需在实际原速片中回听；不足不能靠分段变速或替配音修成通过。"
+    },
+    {
+      "id": "native_original_speed_policy",
+      "result": "pass_design_only",
+      "evidence": "prompt 从第一秒双人中景、凯开头自然说话，明确不先空拍报告；一条稳定中景与轻动作替代繁复调度。manifest 明列 native_original_audio、original_speed、no_dubbing_replacement、no_piecewise_retiming。prompt 要求同次原生同步生成，并禁慢动作、定格、回环及后期变速。只允许整镜头首尾静音裁切、轻标注字幕、增益与背景音乐混合。",
+      "boundary": "清单和提示约束不证明最终交付遵守；实际下载原件、音画同步、动作节奏及后处理记录仍待验。"
+    }
+  ],
+  "not_certified": [
+    "新片真实动作、表情、皮肤衣料与人物连续性",
+    "实际生成音色是否保持两位原角色、是否混声或换播音腔",
+    "新片发音、完整对白、原速自然时长与口型同步",
+    "完整生产清单、付费调用授权、外部服务审计或生成提交就绪",
+    "全片角色、全片科学、其他镜头或后续批量任务"
+  ],
+  "execution": {
+    "external_service_calls": 0,
+    "generation_calls": 0,
+    "media_modified": false,
+    "supplemental_reads": "仅为核证既有声明，读取 r178 manifest 的参考身份项、r3 的开场两句，并对源参考文件作 SHA / ffprobe / 视频包 streamhash；不扩大语义审查。"
+  },
+  "freeze": "本报告只对上述输入 SHA 有效；任一输入变化需先判断受影响检查，不能沿用本结论认证新音画。"
+}

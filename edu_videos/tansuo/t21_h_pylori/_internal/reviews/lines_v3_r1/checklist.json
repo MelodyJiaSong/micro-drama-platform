@@ -1,0 +1,1042 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "lines_v3_r1",
+ "chain": "_internal/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "_internal · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/tansuo/t21_h_pylori/_internal",
+ "episode": "_internal",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-12-01T21:51:39",
+ "author": "kimi",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l11「光靠粘得住，也活不下来吧」像自然追问；但 l02「提示你现在就有感染」、l28「铋剂四联方案」仍有明显书面腔。"
+      },
+      "V2": {
+       "score": 2,
+       "evidence": "l04「我们进去看看」和 l22「细菌不是在胃里吗」承接自然；但 l28 章首先报方案名，再解释组成，仍像宣读资料。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l12 先讲尿素酶分解尿素，再讲局部没那么酸，一遍能跟上；l23 的碳标记链条名词反复，听取负担稍高。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l16「但不是人人都会」简短且有限定作用；l23 连续重复「尿素」「二氧化碳」，l28 重复「铋剂」，可说得更省。"
+      },
+      "V5": {
+       "score": 1,
+       "evidence": "l38 在 8.3 秒内说了 63 个汉字（不计标点），先列多种反应再连讲杀菌和疗效，节奏明显赶，问题见问题表。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "问题表已为 l02、l23、l28、l38、l44 五句全部提供可直接替换的口播改写，并在下文排出最别扭的五句。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-01T21:52:10",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，再仅按其允许范围完成独立审查。\n\n• 已听完材料中的 45 句。整体对答顺，但开场、方案说明和片尾仍有几处书面腔；我正在逐句复述并整理可替换改写。\n\n• 摘要：最低分 **V5＝1**。最严重三条：**l38** 副作用罗列且 8.3 秒过赶；**l28** 章首方案名堆叠、宣读感强；**l02**「提示你现在就有感染」书面腔明显。\n\n  报告：`C:\\workspace\\micro-drama-platform\\edu_videos\\tansuo\\t21_h_pylori\\_internal\\reviews\\lines_v3_r1\\reports\\voice_zh__a.md`\n\n  Tick：**已打勾**，教学原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-12-01\\\\qc_review\\\\lines_v3_r1\\\\voice_zh_20261201-215208-928080\", \"resume_id\": \"\"}",
+       "replied_at": "2026-12-01T21:56:13"
+      }
+     ],
+     "by": "kimi/voice_zh__a",
+     "ticked_at": "2026-12-01T21:56:01",
+     "report_sha": "1e1fb96a9e53f8243cc226b93f79d4c361b3e4ce2a58dd6c39ca05814db12fa1",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 2,
+     "a_ev": "l11「光靠粘得住，也活不下来吧」像自然追问；但 l02「提示你现在就有感染」、l28「铋剂四联方案」仍有明显书面腔。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 2,
+     "a_ev": "l04「我们进去看看」和 l22「细菌不是在胃里吗」承接自然；但 l28 章首先报方案名，再解释组成，仍像宣读资料。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 2,
+     "a_ev": "l12 先讲尿素酶分解尿素，再讲局部没那么酸，一遍能跟上；l23 的碳标记链条名词反复，听取负担稍高。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 2,
+     "a_ev": "l16「但不是人人都会」简短且有限定作用；l23 连续重复「尿素」「二氧化碳」，l28 重复「铋剂」，可说得更省。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 1,
+     "a_ev": "l38 在 8.3 秒内说了 63 个汉字（不计标点），先列多种反应再连讲杀菌和疗效，节奏明显赶，问题见问题表。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表已为 l02、l23、l28、l38、l44 五句全部提供可直接替换的口播改写，并在下文排出最别扭的五句。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 2,
+    "V3": 2,
+    "V4": 2,
+    "V5": 1,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "Most lines sound like a natural doctor–patient explainer, but l34's “the bacteria are no longer killed,” l36's “need to be chosen,” and l26's “result may be left over” are mildly written or awkward rather than idiomatic speech."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "The cold open moves naturally from l01's surprise to l02–l04's answer and look inside; l22 motivates the breath-test chapter, and l42–l45 closes the treatment loop without a read-aloud TOC. All chapter cards are natural questions."
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "References and new terms are generally clear in sequence, especially urease in l12 and its reuse in l23. The small exception is l26: a positive result is not literally “left over”; the antibodies are, which briefly blurs the explanation."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "The dialogue is generally economical, but l19 repeats the vague wording “problems” / “another stomach problem,” and l38 uses two consecutive sentences to make essentially the same side-effect-versus-efficacy point."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "The narrator and patient maintain a warm, consistent voice with useful question–answer rhythms. However, l38 packs 44 words, a six-item symptom list, and four sentences into 10.8 seconds, making it the clearest breath and pacing strain."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every line marked “a bit off” below has a drop-in rewrite in the issue table. The five wording/rhythm priorities, most awkward first, are l34, l26, l36, l38, and l19."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-01T21:52:10",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，并严格按其材料和操作限制独立完成审查。\n\n• 已按盲审限制逐句听完文本。主要问题是少量被动句式、指代措辞和一处过长症状列举；冷开场、章节过渡与结尾未发现必改项。接下来写入本人报告并执行本人 tick。\n\n• 审查完成，无必改项。最低分维度：V1/V3/V4/V5 均为 2 分。最严重三条：\n  1. l34 被动句式生硬；\n  2. l26 “result left over”指代不准确；\n  3. l36 被动表达不够口语化。\n\n  报告：`edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/reports/voice_en__a.md`\n\n  Tick 实际结果：**已打勾，原评分规则校验通过**。\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-12-01\\\\qc_review\\\\lines_v3_r1\\\\voice_en_20261201-215208-929079\", \"resume_id\": \"\"}",
+       "replied_at": "2026-12-01T21:56:18"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-12-01T21:56:08",
+     "report_sha": "bf5807918976a6a12a1e32da1bc58c781393018319dc4ad1887f18e02b28698f",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "Most lines sound like a natural doctor–patient explainer, but l34's “the bacteria are no longer killed,” l36's “need to be chosen,” and l26's “result may be left over” are mildly written or awkward rather than idiomatic speech.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "The cold open moves naturally from l01's surprise to l02–l04's answer and look inside; l22 motivates the breath-test chapter, and l42–l45 closes the treatment loop without a read-aloud TOC. All chapter cards are natural questions.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 2,
+     "a_ev": "References and new terms are generally clear in sequence, especially urease in l12 and its reuse in l23. The small exception is l26: a positive result is not literally “left over”; the antibodies are, which briefly blurs the explanation.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "The dialogue is generally economical, but l19 repeats the vague wording “problems” / “another stomach problem,” and l38 uses two consecutive sentences to make essentially the same side-effect-versus-efficacy point.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 2,
+     "a_ev": "The narrator and patient maintain a warm, consistent voice with useful question–answer rhythms. However, l38 packs 44 words, a six-item symptom list, and four sentences into 10.8 seconds, making it the clearest breath and pacing strain.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every line marked “a bit off” below has a drop-in rewrite in the issue table. The five wording/rhythm priorities, most awkward first, are l34, l26, l36, l38, and l19.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 2,
+       "evidence": "已核对 l01–l45，标题均不超过 10 字、其余单块不超过 15 字、同屏不超过 4 块且总字数不超过 36 字；但 l27 标题与要点同义复述，多屏右上标签重复“示意”。"
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l24「胃→血液→肺→呼气」等屏幕内容能提炼口播结构；但串场 l04「位置 / 定植 / 影响」中的「定植」未在对应口播出现，且比口播的「待在哪儿、会做些什么」更术语化。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l01–l45 均稳定采用左上 56px 标题、底部 36px 要点、右上 26/24px 示意信息的三级层级；l32–l33 同屏复用一致，各章节名称与过渡屏没有前后冲突。"
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "全片短语均无句末句号，问号及「≠」「→」用法统一；但 l13「长期留下，可能没有感觉」与 l39「一般不留明显长期问题」的动宾搭配和名词化表达略显生硬。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "文字最多的 l26 为 36 字 / 8.9 秒，l34 为 35 字 / 8.9 秒；较短的 l32 虽仅 3.5 秒，主标题也只有 10 字，结合截图层级均可在口播内读完。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "问题表已为 l04、l13、l27、l39 及重复“示意”的标签给出可直接替换文本；本轮没有超硬上限而漏给改写的条目。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-01T21:52:09",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾"
+      },
+      {
+       "n": 2,
+       "at": "2026-12-01T21:57:46",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_2.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾"
+      }
+     ],
+     "by": "kimi/screen_zh__a",
+     "ticked_at": "2026-12-01T22:13:38",
+     "report_sha": "ab507d4bcf3b4aa83234b7c2f9c8efeece3fcabba88d60f78310d55731764091",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 2,
+     "a_ev": "已核对 l01–l45，标题均不超过 10 字、其余单块不超过 15 字、同屏不超过 4 块且总字数不超过 36 字；但 l27 标题与要点同义复述，多屏右上标签重复“示意”。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 2,
+     "a_ev": "l24「胃→血液→肺→呼气」等屏幕内容能提炼口播结构；但串场 l04「位置 / 定植 / 影响」中的「定植」未在对应口播出现，且比口播的「待在哪儿、会做些什么」更术语化。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "l01–l45 均稳定采用左上 56px 标题、底部 36px 要点、右上 26/24px 示意信息的三级层级；l32–l33 同屏复用一致，各章节名称与过渡屏没有前后冲突。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 2,
+     "a_ev": "全片短语均无句末句号，问号及「≠」「→」用法统一；但 l13「长期留下，可能没有感觉」与 l39「一般不留明显长期问题」的动宾搭配和名词化表达略显生硬。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 3,
+     "a_ev": "文字最多的 l26 为 36 字 / 8.9 秒，l34 为 35 字 / 8.9 秒；较短的 l32 虽仅 3.5 秒，主标题也只有 10 字，结合截图层级均可在口播内读完。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表已为 l04、l13、l27、l39 及重复“示意”的标签给出可直接替换文本；本轮没有超硬上限而漏给改写的条目。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 2,
+    "P2": 2,
+    "P3": 3,
+    "P4": 2,
+    "P5": 3,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 2,
+       "evidence": "Most screens use compact labels, such as l24 “Stomach → blood → lungs → breath”; l20 still uses the eight-word sentence “Not every ulcer is caused by H. pylori.” All 45 screenshots satisfy the 6-word title, 9-word block, 4-block, and 22-word screen limits."
+      },
+      "P2": {
+       "score": 1,
+       "evidence": "l28 turns the narration’s qualified “In China … often” into the unconditional “Four medicines for 14 days”; by contrast, l18 “Most H. pylori infections → no cancer” preserves the narration’s qualification."
+      },
+      "P3": {
+       "score": 1,
+       "evidence": "The strict linking screen l04 gives the vague, overlapping preview “Location · colonization · effects”; every screenshot also duplicates “Illustrative” in two top-right lines."
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "Cold-open l01 “Positive without symptoms?” and transition l22 “How can breath reveal stomach bacteria?” read naturally, but l19 “Clearing bacteria isn’t a guarantee” leaves the guarantee’s object awkwardly implicit."
+      },
+      "P5": {
+       "score": 2,
+       "evidence": "Titles and takeaway boxes are large and readable; l20 introduces 15 counted words in 4.2 seconds (3.6 words/s), above the approximately 3 words/s guide while subtitles also demand attention."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "Every issue below has a shorter drop-in rewrite; l20 falls from 15 to 11 counted words, while l28 restores both the regional and frequency qualifiers."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-12-01T21:56:13",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾"
+      },
+      {
+       "n": 2,
+       "at": "2026-12-01T21:57:47",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_en__a_2.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾"
+      }
+     ],
+     "by": "kimi/screen_en__a",
+     "ticked_at": "2026-12-01T22:15:49",
+     "report_sha": "189a0bedb06a7b6e745f962a0380bd48af9e488ea8e68f0b6d7fe85b717c4411",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 2,
+     "a_ev": "Most screens use compact labels, such as l24 “Stomach → blood → lungs → breath”; l20 still uses the eight-word sentence “Not every ulcer is caused by H. pylori.” All 45 screenshots satisfy the 6-word title, 9-word block, 4-block, and 22-word screen limits.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 1,
+     "a_ev": "l28 turns the narration’s qualified “In China … often” into the unconditional “Four medicines for 14 days”; by contrast, l18 “Most H. pylori infections → no cancer” preserves the narration’s qualification.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 1,
+     "a_ev": "The strict linking screen l04 gives the vague, overlapping preview “Location · colonization · effects”; every screenshot also duplicates “Illustrative” in two top-right lines.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 2,
+     "a_ev": "Cold-open l01 “Positive without symptoms?” and transition l22 “How can breath reveal stomach bacteria?” read naturally, but l19 “Clearing bacteria isn’t a guarantee” leaves the guarantee’s object awkwardly implicit.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 2,
+     "a_ev": "Titles and takeaway boxes are large and readable; l20 introduces 15 counted words in 4.2 seconds (3.6 words/s), above the approximately 3 words/s guide while subtitles also demand attention.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every issue below has a shorter drop-in rewrite; l20 falls from 15 to 11 counted words, while l28 restores both the regional and frequency qualifiers.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 1,
+    "P4": 2,
+    "P5": 2,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "kimi/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-12-01T22:23:34",
+ "result": "结果.md",
+ "verdict": {
+  "result": "不通过",
+  "text": "不通过：2 项未过；已按问题清单修改，开下一轮复核"
+ },
+ "log": [
+  {
+   "at": "2026-12-01T21:52:09",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T21:52:10",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T21:52:10",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T21:56:01",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "kimi/voice_zh__a"
+  },
+  {
+   "at": "2026-12-01T21:56:08",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-12-01T21:56:13",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T21:57:46",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 2 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T21:57:47",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 2 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-12-01T22:13:38",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "kimi/screen_zh__a"
+  },
+  {
+   "at": "2026-12-01T22:15:49",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "kimi/screen_en__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen_en.md": "d584847d6278aa3389cf41716fa2b370be27ef51787353ae629c829fde186480",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen_zh.md": "d8e6175763c833c01e9678a8cd4d46c4b0f1cfb0a3e5525e657e51023808b638",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/voice_en.md": "a4817abb1a7e15b8ca8c951134a2ddf46ae4c295d181b10010ba89b7a393687b",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/voice_zh.md": "bc2fa7ac51b1a60e66b7d1191291c281138a47ca1ee80c62ee273d6797716807",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s1_l01.png": "1c88eeaa8ecf6e3fe97a83a9697b2482c11a7b45ea01bb2afa20fa81884f724f",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s1_l02.png": "81c2c7dd761bb2adb9716b93791471c415a11822352d14ac221e47e1bb99ebc7",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s1_l03.png": "e224816aaef84e302e17a28cfd86f9d199665bf574e5370bf4207b64761aa1f0",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s1_l04.png": "6be709479247e70213b31e5d49ef518b539bf881c586d4359e5758417768dd08",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s2_l05.png": "6b8a67be6bd444443cbc592dd5e628f0762cf9e19bae83dce34d8e8fa172129b",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s2_l06.png": "02f9d4a23d75d71381cff6a34d313399e817ac08a09bacef333809b5a55efae3",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s2_l07.png": "38a71d1ada2685fce1774cc4e94eb3859305812a471df293a40a6d3aaf4e40fd",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s2_l08.png": "aadd44d98e6cad10e4775c3c27be95edfb41f9ffb7b645bb2cdfbaa3fc4c434a",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s2_l09.png": "b32496e534b4d0d71d5d41ea78d08201365b16fa95ed2fd71c728269944fb4ad",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s3_l10.png": "665f2305f5711b22c28154c1e31567420e46dc5b95732eb07a18d7819b0ceb78",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s3_l11.png": "2c2242bb563a8fbd2436d8214c50313ddf4b76206f1383eaffa5b6ff4e851a0e",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s3_l12.png": "bec1b2eafaca40f0c19cb6ce878b4a239bc3f07cbc617da37f85827c3fbd5994",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s3_l13.png": "a0c5a49d17881e9d1f9701f4c7054b472c91738b40f39aa10ea04a5a92a0b96a",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s3_l14.png": "8410b35743ccb08b8e734488310234affa924735d128ea1d6d64872a479c11f3",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l15.png": "8fc23a4151cf85b88726a16e24ca66ac6f5235eaca58199bde188c43bbadb0ef",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l16.png": "12e760efce29fef2027bf2cb0a3f7da527c86f7209fb151baaf2a79e1ea778c5",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l17.png": "619c505e3c6b22075267bb5dd6c12566b3e83eb5e9fdb15e815e681b81497cab",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l18.png": "3c1f7b89f7dc7e9e88070182dc9f53024ae65fc959502c621a35f67ec1dd64c6",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l19.png": "651ac9c58354d1ae10e5dcac650822ac07424fd5c17bb014bfeb5c251fb29b3c",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l20.png": "0881023872b66a84bd83375abaa1c949871ade33cf1da27bf589cda4c36ac372",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l21.png": "918c725f4b8472e8f7bdd78749c397a0ef084bfa845b43b9ceb356751a227d0c",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s4_l22.png": "1ceb6896944b4b3b1ceba44d0bee971b934932e3527944fe8e2a70cc4ec02cb9",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s5_l23.png": "437a9ddd65dab1a2092a18aa8cf54d10b3521d7bdc4ac97e25e78d4bed2aaf18",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s5_l24.png": "d81d07024b3da54a66154e9149e76c433daf2a8704567b83e8ff930d29ad26e7",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s5_l25.png": "033eb266b209520ca84485dd3c8d18b0359aa4cf4505c745b94cad47a44b92a1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s5_l26.png": "8f3d179321994b32eabcb54a72f5058ad47c5ad48e73627a7f2ad2412c99a680",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s5_l27.png": "687398a1ce9fbb20ffb548a92b52b9ac2409ea5e69420aa08ebf0f1bab9a3671",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l28.png": "f48f8675d3fda4f3d4eb2836ed578b46e641b1b61a85053dade95d9bb169afea",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l29.png": "b751380df65176fb914e985cf023b653e619467cf0af0898778cfafdf044e355",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l30.png": "6eff43118a032b2e28aafe9fc7d30689656826c83bc12756d30d11dec9f90fa6",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l31.png": "6d067dd3a516b8baf057ec3b69fcc3b09228a11fd9eb474174aa4c47367d1fe7",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l32.png": "30309c4adf9c0ac2df7dd02b512bd70066ed5cc09c9de20532c81172e7c695bf",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l33.png": "30309c4adf9c0ac2df7dd02b512bd70066ed5cc09c9de20532c81172e7c695bf",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l34.png": "a2c3a97116a6901f2d7e35dbc64690cf134e03afa5270340077cdf69152c18ca",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l35.png": "be5877617dfb4b5398cbe01248eb579cad0466cbb1752992bb331d529122e504",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s6_l36.png": "7eb99a7cadf62aca0f9ba5250ef636b6d20e4e4d839e3dfdb0ff26cc360a8330",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l37.png": "4ba84620dedf60bb8208cac066d94b807eddeb5dde7f1d9c82cc5b7a15611dea",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l38.png": "f9e94ded7e2b6fb38e90f691f09912a782ca2f6e15d080fb1bd23f56a1ea3ad1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l39.png": "5b0936b7da7d78bdb9ee69afa9a1aef7866fe0cf62e3a4de6adc30fefa0acaed",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l40.png": "531306f38907861e09ae51f12f4e5cd35519c4fdf5b1c0e996280bc329d1c277",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l41.png": "4a95696e8109e2625da04f360fa550e1f794381cc02b407dd00a6815735a71a4",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l42.png": "bfdae22119585e181b4e98934e664f52820071476b1957f88b153d4ac35ca4aa",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l43.png": "62f328aa72a866eef2c0731e68f866f092019fa6dc94ea370e16a8c94a4d9fcd",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l44.png": "5538159c289eeb277fa1affa2bdf9bb72e620591c92ca9a546371a3fffba9595",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/en/s7_l45.png": "d8aee87f637b2f61529e470ebb7d2a2b9cda3806e89c86b05a3a08da09071c09",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s1_l01.png": "3fbc8e472f9fe0bbc545698b0c7b02cb4440fd8ec0e9e00e4092ade1b1e03bf1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s1_l02.png": "9b601bf6e2f2158317ec4dbde503093a3fb41be4b89e5432575e541ee93a275f",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s1_l03.png": "db9bf10e752ddddf3404dec42687e28cff45c6ba3a3d3ae5cb79706ed0389404",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s1_l04.png": "98efc272fc729245753c1e068f3c11d3a064a26ee2161986f95e3021a7cab476",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s2_l05.png": "d50fce91232958f3833d037ac311c44e7ef81e31975d3aca79dcac1809a08249",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s2_l06.png": "0eb364b0dace8b8a4729fe2ab42223f4ac6def21d0dbe13fd57c96b7b5a3de3a",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s2_l07.png": "f58b1cb6c098e3fd7a1d3bd8017378c106dd75427a5d51ad9620171d58d13966",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s2_l08.png": "5c3c1bf27bde9b579781d8adbd34b4bf72cba8e01d0f53f1f23dd586095ee5ee",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s2_l09.png": "e7eda8927baeab00ca918a8136cc8df1cc512fd73ebffdd2c419001b06dc08b9",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s3_l10.png": "0f256e8396729d942d73e4b251ed79653fb0a590b242460b2a34cdbf1050f1c9",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s3_l11.png": "9d90bdfbf1ea7e9b40b7a7da5f79adb0e19eefe772f2bed3bd601145b45180c8",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s3_l12.png": "7fd09398182dcd4cc813b45769f334789ec8fa9ddd63560eb3c893cce45d96c1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s3_l13.png": "105deef323b883c6485110f7ab88ffbf24b1efb08a3fb3a4a0fdf5fadf6fd167",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s3_l14.png": "6ca8d74025973626eb1fb1a499972a8d9ec69ca5c0d10b57268f6bc2efd6171b",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l15.png": "bd925ed4e82f71e86bffd4516a9054da5147b9ffa13934c3871647f58e5f3aec",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l16.png": "e6e79a6d3ebeb71a6ffa8bb5ebbfd5b8be50cf06dad548ae859c267ccb500410",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l17.png": "4498b4af1b4724129d0045ddf543362d784c9c2a5b0b45eb1d104979a96148a1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l18.png": "f5d12dcc22ccee6b16100b8d1843102a4fadb551a2c76321154b2f2333768f33",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l19.png": "4dd4eefc46228f40b4138fae3338b91903b3d157a485580510a82ac344df51fb",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l20.png": "d12cf7ea2162c00c288a54994c43bdf8378dffb7cbeb8dd55650a8867c12f798",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l21.png": "8aea517cf6298a1a6f03ada368316806e289d3e073de42968a21031eb35e7297",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s4_l22.png": "fccff2a8362d9e5a2dc63a20cb962d4920f4b0851747131bef87f7fc5bb9ed1c",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s5_l23.png": "1795e36e2330a8a79cafdc81ea948ba2e56fed1e0d9f6f2d3012e7b03262e9eb",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s5_l24.png": "cf6a285905d1ac0bfd257d09851be1bf15745660349cc37bf8159d009508b6c6",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s5_l25.png": "1ca52069d48d38a488b6241c912f0801b8d7f284de32e4b9f2a0d14eedab01e1",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s5_l26.png": "b00dda5dfa5762aede498a09985ec9779c30907f25b73310d229a307b40613d5",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s5_l27.png": "54fc32c8d61e863692bcafb85dee03a585001d45b32c7e45afa9e2d57a24e830",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l28.png": "2a0ac92ed0f8d73d8455abb22b85c3505bd1cbfea41c004ce5f1f5f2dbd9edec",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l29.png": "99c4b0f5d8ed01a1f986a8b086659bd9a0ad7ca0fef5527255a8961c1d2f842c",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l30.png": "e3ecd723d7bf9d3254dd222b9ca2acf9677b48aa2941a2ec28533a007003493e",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l31.png": "1ae07d75c1206578ffa78e520e0a152979559192d849091204bfdff69e03e50e",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l32.png": "7eb30e69c3cf17a3fbbc1f711a3365d74b66f81c8a35f39fc35be621c8fd9faa",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l33.png": "7eb30e69c3cf17a3fbbc1f711a3365d74b66f81c8a35f39fc35be621c8fd9faa",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l34.png": "17b7d0c5fad592a2769be195e30f7b48ec09620cc2b3537dadd65a67b29a49e2",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l35.png": "5b6a17ad3b8d9e65e5fe89d67fa560026487dd46e976faf616ea1ec015efa018",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s6_l36.png": "4df80c5b4635a9662537ddf2fe325f0624352ad87da14b87226722e5e479fe16",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l37.png": "b3951fad5791f4c8351c2f686331e64aa2cb2ea5fb3ad45e23027d37c4302aff",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l38.png": "900bec5cfb824ccf95ac8825165ae3a7a368947ff1e4b3dde9db7f2624830204",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l39.png": "153aa5603b3f4973659dbf35c240292c25c2bd65e34b6bb9e9ce4e49dd6475ea",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l40.png": "ff8179207d55bd219a9ad5790894905b188bcbc97eec2c095738a66968bb99cb",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l41.png": "f780ca1db66e81af40fdf89f97e22ec3dfb5ba0c1d70bf645656cbd844687c5b",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l42.png": "45b12ff699d6e66b5a582d9c550368c9da413eb5784a0aec5b3085857e66809a",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l43.png": "64006ddc61b5289674872aa26d8d3d0feac2ab28061f3429206b2b95034c32a0",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l44.png": "c20678e6739651b64cb4dfe77b042ae79297bee8c7613da81b0090fd3b405e0d",
+  "edu_videos/tansuo/t21_h_pylori/_internal/reviews/lines_v3_r1/materials/screen/zh/s7_l45.png": "fe20adf5a3bbb0fb6b09ba7132f1d81070e2b0fd3b7d2f45adb16fb70db1b9a1",
+  "edu_videos/tansuo/t21_h_pylori/script.en.md": "892dec7a1736677ca75caed41804dc30903bfbc23dfcc2979d2b8e24ee389dfc",
+  "edu_videos/tansuo/t21_h_pylori/script.md": "5164559b5f40306fb9583309217bedd18cf464843fc791a04f298213bda5cd94",
+  "edu_videos/tansuo/t21_h_pylori/script_shots.json": "2db76dba8ed5c8299ff33e16640e9094b28f7db7c85bd2cdf465dfab57449999",
+  "edu_videos/tansuo/t21_h_pylori/learning.json": "2e17b590fafdccfe9d76b157ebf69b7cf2f388a7a4d5d3100b46cbd4340cc21c"
+ }
+}

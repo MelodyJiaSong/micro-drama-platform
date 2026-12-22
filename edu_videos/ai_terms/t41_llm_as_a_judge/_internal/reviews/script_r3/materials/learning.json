@@ -1,0 +1,61 @@
+{
+  "vision": "开发者听完能实现一个能给评审意见判分的模型裁判，能检验它有没有把正确修法误当成清楚的解释。",
+  "audience": "工程师与开发者。熟悉接口、测试和日志，无需 AI 训练背景。",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "第一句能复述定义，知道人工与模型在补充上下文、统一标准、批量重跑上的差异。",
+      "en": "Define LLM as a Judge and compare human follow-up with a batched model call."
+    },
+    {
+      "id": "g2",
+      "zh": "给同一条评论换两种标准，解释判定为什么改变。",
+      "en": "Show how two criteria can yield different verdicts on the same review."
+    },
+    {
+      "id": "g3",
+      "zh": "能把事实、评论和判据组装成请求，校验判定与引文，区分弃判和不通过。",
+      "en": "Build a request, validate its verdict and evidence, and separate abstentions from failures."
+    },
+    {
+      "id": "g4",
+      "zh": "用未参与调试的人工标注分别查误放和误拦，再比较助手版本。",
+      "en": "Measure both error types on held-out labels before comparing releases."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "同事会翻工单，这个评测脚本只调用一次模型。工单没传入，谁能补上？",
+      "en": "The judge has no tools. What happens if you omit the ticket?",
+      "answer": "人可以追问，脚本需提供依据或转人工，不能默许模型猜。"
+    },
+    {
+      "id": "q2",
+      "zh": "代码助手只说「把秒乘一千」。改法正确，能通过“解释耗时为何偏小”这一项吗？",
+      "en": "A review just says “Multiply by 1,000.” Does it explain an understated latency?",
+      "answer": "不能。指出把秒当作毫秒、数值因此偏小才说明了原因和影响。"
+    },
+    {
+      "id": "q3",
+      "zh": "裁判的引文准确复述测试结果，却在评论里找不到。怎么办？",
+      "en": "A quote comes from the test, not the comment. What should the caller do?",
+      "answer": "标记无效结果交人查原文。引文匹配只证明出处，不证明语义判定正确。"
+    },
+    {
+      "id": "q4",
+      "zh": "人工判 95 条合格、5 条不合格。裁判全部放过，一致率和误放率各多少？",
+      "en": "If 95 of 100 reviews pass human review and a judge passes all, what does it miss?",
+      "answer": "总体一致率 95%，五条不合格全部误放，误放率 5/5。"
+    }
+  ],
+  "teach_back": "从一次裁判调用讲到一次验收。说清谁写评论、谁看证据、谁定标准，为什么给出正确改法仍可能判不过。",
+  "misconceptions": [
+    "模型知道团队没写出来的要求",
+    "模型替代确定性断言",
+    "给了修法就解释了原因",
+    "格式和引文没问题就可信",
+    "一致率很高就可以批量使用"
+  ],
+  "human_test": "待真人听审和迁移测验"
+}

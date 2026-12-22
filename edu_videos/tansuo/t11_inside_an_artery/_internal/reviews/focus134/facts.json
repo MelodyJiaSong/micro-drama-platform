@@ -1,0 +1,150 @@
+{
+  "worker_id": "facts122",
+  "runtime": "codex",
+  "independent": true,
+  "stage": "followup",
+  "followups": [134, 135],
+  "role": "reviewer",
+  "status": "complete",
+  "verdict": "pass",
+  "revision": 2,
+  "previous_report": {
+    "path": "reviews/focus134/facts_r1.json",
+    "sha256": "9dd4c02a5926b930d1cf1f2442b21d11d7d9cad18f91aa697e3f74ea1bd189ae",
+    "preservation": "主代理已按字节保存r1；本轮实际核对其SHA等于前次冻结值，不改r1。"
+  },
+  "reviewed_at": "2026-11-28",
+  "confidence": "high",
+  "scope": "当前最终v10.2双语稿改句及邻接限定的文字医学事实和过度压缩检查。只审讲稿文字，不签口语自然度、卡面、静帧、动作、音频、布局或实际视听通过。4张肝脏卡的医学文字、概念箭头及靶点另见reviews/liver135/cards_facts.json。",
+  "input_sha256": {
+    "script.md": "b2d06c2929be45c8275f27c350eb77924e9cd76ac330d2f059982fcbdc4d6de1",
+    "script.en.md": "7f3b88efafebba9803b9f286b68c15f4fc707bb136828dd97dd8ca4de0a5c8c0"
+  },
+  "supporting_inputs_sha256": {
+    "reviews/focus134/fact_constraints.json": "60f2314b1dc5a0b51cfc5370d21dba4c0aa3c59ac40b0d1c22058e1e6430b6a4",
+    "reviews/liver135/fact_constraints.json": "80a8acd93b8161447a716c09894dd17179067dc9da5c3a22d74afcd69d2779e6",
+    "reviews/statin128/facts.json": "4aca9c7c9d86cac2fa4398354359f86d9e6e6d831b693d7fd265b554fbd43fc6"
+  },
+  "input_line_count": {"zh_dialogue": 56, "en_dialogue": 56},
+  "method": "r1已读v10.2完整两稿；本轮重新读取最终两稿l55/l43及S6前后全部邻接，按冻结134/135约束定点复核，未变命题分析沿用r1及其明确引用的已审来源。未读取角色即兴或写作诊断，未改canonical。physical_lines为两稿自第1行起的实际行号。",
+  "revision_checks": [
+    {
+      "line_id": "l55",
+      "physical_line": 54,
+      "verdict": "pass",
+      "finding": "中英均明确追问肝脏向血中释放VLDL会否减少，不再用含混的前面产生颗粒指代。它是问题，l43仍以可能及部分研究限定回答，没有变成所有人的分泌必减少。"
+    },
+    {
+      "line_id": "l43",
+      "physical_line": 55,
+      "verdict": "pass",
+      "finding": "英文去掉receptor-mediated uptake术语后，仍是增加LDL受体、使肝细胞摄取更多LDL的同一医学含义。main effect在此是降LDL主链的语境，不是把药物直接靶点从HMGCR改成LDLR；前文l32和l56仍明确先合成抑制、再反馈增加受体。some studies的VLDL产生/分泌补充保留。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01_ldl_c",
+      "line_ids": ["l09"],
+      "physical_lines": [16],
+      "verdict": "pass",
+      "finding": "同样多的血/same volume of blood明确浓度的分母，所比较的是LDL所载胆固醇，不是全身总量、单颗平均装载量或LDL颗粒数。量的是/measures在此是指标含义的概括，未断言所有检验均直接分离并逐颗检测。",
+      "compression_result": "只保留该镜核心区别，没有再开ApoB计数或检验方法支线。",
+      "source_refs": ["134约束C01–C03", "EAS2020 LDL particle heterogeneity及既有C03核读记录"]
+    },
+    {
+      "id": "F02_uptake_not_clearance",
+      "line_ids": ["l19", "l20"],
+      "physical_lines": [30, 31],
+      "verdict": "pass",
+      "finding": "明确吞入不等于脂质已经清走，并保留进入超过处理/转运能力时才积存的条件。中文处理、运走与英文process and move out相连，不是把胆固醇彻底分解消失，也没有说巨噬细胞全无外排能力。",
+      "compression_result": "可不说氧化和聚集，仍是可成立的摄取概括；文字没有把先氧化说成所有摄取的唯一前提，也未否认修饰参与。",
+      "source_refs": ["134约束C04–C05", "Brown1979", "EAS2020 Figure1及native LDL胞饮段"]
+    },
+    {
+      "id": "F03_droplets_and_location",
+      "line_ids": ["l21", "l22"],
+      "physical_lines": [32, 33],
+      "verdict": "pass",
+      "finding": "脂滴为储存的细胞内脂质，细胞仍在血管壁内，因此细胞内摄取没有自动完成出壁清除。省去泡沫细胞名称不改变这个中心事实；没有把脂滴说成气泡或把单个细胞叫整斑块。",
+      "boundary": "这里描述当前仍有脂滴的细胞，不是断言其所有胆固醇永远不能输出。若之后画外排，输出细胞也不等于已经输出血管壁或身体。",
+      "source_refs": ["134约束C04–C06", "Brown1979", "He2020"]
+    },
+    {
+      "id": "F04_long_term_plaque_compression",
+      "line_ids": ["l23", "l24", "l25"],
+      "physical_lines": [34, 35, 36],
+      "verdict": "pass",
+      "finding": "多年与脂质、细胞、纤维组织共同组成眼前病变，避免了泡沫细胞直接变成整斑块的等号。英文can form及中文这样的斑块定位于本段示意病例，不是说每个细胞和每个人必然同样进展。",
+      "compression_result": "这是长期病变的组成及演化概括，没有穷举炎症、细胞死亡等机制，也没有声称这些过程不存在。省去术语可接受；实际画面不能把它补成三个静止材料瞬时机械拼接的斑块。",
+      "handoff_boundary": "上面这层/that layer on top需由同一剖面实际定位为斑块朝血流侧的覆盖层。纤维帽名词可交画面，但未交审图不能在本报告中当成已定位通过。l25仍只说部分斑块破裂可生血栓，不是唯一急性机制。",
+      "source_refs": ["134约束C07–C08及fibrous_cap_handoff", "EAS2020 Figure1、Fibrous cap、Box6"]
+    },
+    {
+      "id": "F05_normal_liver_before_drug",
+      "line_ids": ["l52", "l30", "l42", "l31", "l53", "l54"],
+      "physical_lines": [45, 46, 47, 48, 49, 50],
+      "verdict": "pass",
+      "finding": "先看正常来源及回收：VLDL进入血中，其中一部分经变化成为LDL；已在血中的LDL结合肝细胞表面受体再进入细胞；肝细胞所需胆固醇可来自自身合成和LDL摄取。没有用药前没有回收功能的错误。",
+      "boundaries": "部分与经变化避免全转化和纯改名；未说肝脏绝不直接输出LDL。l54是所展示的两条供给途径，没有用只有排除残粒等其他来源。正常摄取不是胆固醇消灭，也未说肝脏是唯一摄取组织。",
+      "visual_dependency": "本轮文字未给血侧膜拓扑、颗粒内吞与受体循环的实际画面证据，按135 visual_contract另核。",
+      "source_refs": ["135约束L01–L05", "Endotext NBK305896 LDL receptor/endogenous pathway", "EAS2020 Figure2"]
+    },
+    {
+      "id": "F06_statin_target_feedback",
+      "line_ids": ["l41", "l32", "l56"],
+      "physical_lines": [51, 52, 53],
+      "verdict": "pass",
+      "finding": "正常过程之后才引出药物；先抑制胆固醇合成关键酶、合成减少，再因细胞胆固醇下降而增LDLR与摄取，符合反馈机制。英文block后紧接make less，不意味着停止所有合成。",
+      "boundaries": "正常胆固醇反馈不是他汀凭空创造的新功能；文本没有如此宣称。口播省去HMGCR可接受；实际靶点图须对应HMG-CoA还原酶，不能把药物贴在表面LDLR上当促摄取按钮。",
+      "source_refs": ["135约束L05–L06", "Endotext NBK305896 SREBP pathway", "FDA2026 CRESTOR §12.1–12.2"]
+    },
+    {
+      "id": "F07_production_supplement",
+      "line_ids": ["l55", "l43"],
+      "physical_lines": [54, 55],
+      "verdict": "pass",
+      "finding": "也可能和有些研究/Some studies保留产生端的适用限度；明确增加受体介导摄取是主要方式，没有硬分二选一或给各端固定占比。",
+      "boundaries": "不能把这句扩展为所有药、所有剂量和所有人的产生效应一致；原阿托伐他汀标签动物模型句的限制仍有效，当前未以它作无条件人体量化保证。",
+      "source_refs": ["135约束L07", "Endotext NBK395573 Mechanism of Action", "DailyMed指定阿托伐他汀§12.1"]
+    },
+    {
+      "id": "F08_safety_and_individual_context_carried_forward",
+      "line_ids": ["l44", "l45", "l46", "l47", "l48", "l49", "l50", "l51", "l33", "l34", "l35", "l36", "l37", "l38", "l39", "l40"],
+      "physical_lines": [56, 57, 58, 59, 60, 61, 62, 63, 64, 67, 68, 69, 72, 73, 74, 75],
+      "verdict": "pass",
+      "finding": "核对现稿后确认安全与个人获益限定的已审意图保持：多数可耐受不等于无风险，肌痛不一概归药，肝酶不必然等于损伤，小幅糖尿病风险不是个人固定值，复查按情况、调整由医生，严重疼痛/无力/茶尿任一警号及时就医而非强忍；不自行长期停药不管不是要求带严重症状继续用药。群体结果不直套个人。",
+      "reuse": "沿用reviews/statin128/facts.json revision2的F05–F09及其CTT、FDA/NICE、CDC原文证据，本轮只复核衔接未产生相反含义，不把全部未变安全命题重新当成新研究任务。"
+    }
+  ],
+  "unchanged_claims_reused": {
+    "prior_reports": [
+      {"path": "reviews/statin128/facts.json", "sha256": "4aca9c7c9d86cac2fa4398354359f86d9e6e6d831b693d7fd265b554fbd43fc6", "scope": "v10.1已审安全、个人获益风险及继承的机制边界；本轮对应命题核对未变意图。"},
+      {"path": "reviews/content122/facts.json", "scope": "LDL与红细胞量级、运输、完整内皮转胞、选择性滞留及ApoB—糖链、血栓机制等未改命题的原始来源与限制；l18中文最终分句已由statin128 revision2另核。"}
+    ],
+    "rule": "旧报告只作为原始证据与未变命题分析，不单独覆盖v10.2新SHA；新改段判定在本报告逐项完成。"
+  },
+  "sources_and_actual_read_scope": [
+    {"id": "EAS2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308544/", "official_pdf": "https://eas-society.org/wp-content/uploads/2022/05/2020_Consensus-LDL-causality-2.pdf", "kind": "学会共识原文", "scope": "沿用本会话134/135制定约束时实际核读的Figure1、修饰/胞饮、纤维帽及Figure2段；并非新近重跑全篇引文。"},
+    {"id": "Brown1979", "url": "https://pubmed.ncbi.nlm.nih.gov/229107/", "kind": "原始细胞实验", "scope": "沿用134实际核读的检索摘要：摄取、细胞内储存及可输出；正文访问不完整，不将培养模型套成人体病程。"},
+    {"id": "He2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7229689/", "kind": "原始示踪/共培养实验", "scope": "沿用134实际核读的细胞间输出原文，用于区分出细胞与出组织；不把它增写成唯一人体路径。"},
+    {"id": "Endotext NBK305896", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=reader", "kind": "权威教材原文", "scope": "沿用135实际核读的内源性通路、LDLR内吞与SREBP正常反馈段。"},
+    {"id": "Endotext NBK395573", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK395573/", "kind": "权威教材原文", "scope": "沿用128实际核读的他汀主链与some studies的VLDL产生/分泌补充。"},
+    {"id": "FDA2026 CRESTOR", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s047lbl.pdf", "kind": "官方说明书", "scope": "机制及安全段实际核读范围、数字适用限度按128事实简报；本次未新增剂量或目标值。"},
+    {"id": "DailyMed atorvastatin", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604a011e-6c64-4895-8f6e-d28f119c4c22", "kind": "官方标签", "scope": "§12.1产生效应的动物模型范围按128实际核读记录，不升级证据。"}
+  ],
+  "issues": [],
+  "minimal_required_text_changes": [],
+  "blockers": [],
+  "pending_visual_dependencies_not_signed": [
+    "S4须实际显示富脂细胞与脂滴仍在壁内；不能用单个细胞直接变整斑块。",
+    "S4多年整体病变须让纤维帽处于朝血流侧，供l24上面这层指代；本轮未核卡图。",
+    "S6正常来源与血侧LDLR结合内吞在用药前已有；药物作用定位真实合成酶，反馈及摄取在后。",
+    "正常肝脏/反馈四卡的医学文字、概念箭头及靶点另见reviews/liver135/cards_facts.json；即使卡文另审通过，本报告仍不代签实际内吞动作、解剖膜结构或播放。"
+  ],
+  "limitations": [
+    "不评口语自然、角色动机、节奏、实际播放可读性或听感；这些仍需对应独立审查。",
+    "不构成完整病理、生理或药品说明书；不作个人风险、剂量、启停或换药处方。",
+    "未调用收费服务、外部文字Agent、本地模型或其他代理，未改canonical或既有冻结报告。",
+    "任何改字后须核受影响节点并重新绑定输入SHA；本报告不可转用不同讲稿。"
+  ]
+}

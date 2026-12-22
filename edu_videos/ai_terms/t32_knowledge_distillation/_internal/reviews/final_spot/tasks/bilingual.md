@@ -1,0 +1,1 @@
+你是独立双语编辑。只读 `reviews/final_spot/input_sha256.json`、当前 `script.md`、`script.en.md`、`reviews/script_r2/reports/bilingual.md`。核对哈希，逐项复核 l14 相对把握、l36 非复制与老师错误、l45 核心定义，以及其他改动句的事实、数字和限定语气是否一致。只报实质语义必改，不比较字面。写 `reviews/final_spot/reports/bilingual.md`，首行 `结论：PASS` 或 `结论：FAIL`，逐项证据；不改源文件。

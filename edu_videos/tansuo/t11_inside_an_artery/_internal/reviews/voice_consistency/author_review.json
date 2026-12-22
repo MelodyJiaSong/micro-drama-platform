@@ -1,0 +1,53 @@
+{
+  "reviewer": "Kimi author self-review",
+  "scope": "当前双语成片、真实分段时间轴与逐秒联系表；不重出视频",
+  "issues": [
+    {
+      "id": "audio-voice-consistency",
+      "severity": "high",
+      "evidence": "用户明确指出多处声音不consistent；原制作按98个视频分段分别生成声音，无法保证跨段音色稳定。",
+      "action": "整片改用media_generation_service既有固定角色音轨，每语言40句全部替换，不做局部拼凑。不调用视频生成；用原无字幕母版本地重烧与新音轨匹配的字幕。"
+    },
+    {
+      "id": "english-cards-not-localized",
+      "severity": "medium",
+      "shots": ["V10", "V29", "V33", "V38"],
+      "evidence": "英文版网页信息卡、图例、片尾说明仍为中文，只有底部对白字幕英文化。",
+      "action": "本次按用户要求不重出视频，暂不修改画面；后续应制作英文网页卡并回贴。"
+    },
+    {
+      "id": "zh-v20-red-eyes",
+      "severity": "low",
+      "shot": "V20",
+      "global_second": 262.944,
+      "evidence": "中文V20首帧阿凯双眼明显红色高亮，下一秒恢复正常，像生成伪影而非叙事需要。",
+      "action": "保留为画面问题，不重出视频。"
+    },
+    {
+      "id": "segment-seams",
+      "severity": "low",
+      "shot": "V11",
+      "evidence": "部分续段边界可见竖向接缝和构图突变，说明按末帧续接仍不完全无缝。",
+      "action": "不重出视频；后续剪辑可尝试短交叉淡化，但需另审。"
+    },
+    {
+      "id": "evidence-card-density",
+      "severity": "medium",
+      "shots": ["V29", "V38"],
+      "evidence": "研究引文与出处卡在720p全屏视频中阅读负担较高，英文版还叠加中文卡面；V38仅13秒，观众难以完整阅读。",
+      "action": "本次保留；后续优先用preview可点击链接承载完整出处，视频只留一句结论。"
+    },
+    {
+      "id": "lip-sync-after-repair",
+      "severity": "medium",
+      "evidence": "后期统一配音能保证音色一致，但原视频口型由其他音轨生成，局部口型不会因此变得准确。",
+      "action": "不重出视频，交付时明确这一限制。"
+    }
+  ],
+  "positive": [
+    "主线围绕LDL进入血管壁后的去留展开，进入、滞留、累积、斑块和降低暴露基本连成一条知识链。",
+    "V29已避免雨伞类比和假设算例，直接使用研究原文短摘录。",
+    "新版字幕为白色填充深色描边，先前重影已修复。"
+  ],
+  "remote_asr": "not_run_unavailable"
+}

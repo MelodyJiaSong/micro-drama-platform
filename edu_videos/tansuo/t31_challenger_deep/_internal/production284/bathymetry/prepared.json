@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "worker_id": "v2_bathymetry",
+  "stage": "research",
+  "role": "researcher",
+  "status": "complete",
+  "as_of": "2026-12-06T15:54:15.071883+00:00",
+  "dataset": "ETOPO 2022 v1 15 arc-second surface elevation",
+  "official_product_url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "official_license_url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/docs/1.2%20ETOPO%202022%20User%20Guide.pdf",
+  "license": "Official User Guide section 4 explicitly permits private, academic and commercial uses.",
+  "citation": "NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. NOAA National Centers for Environmental Information. doi:10.25921/fd45-gt74. Accessed 2026-12-06.",
+  "source_endpoint": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer",
+  "raw_path": "assets/references/bathymetry_v2/etopo2022_challenger_native15s_360x240.tif",
+  "raw_bytes": 332881,
+  "raw_sha256": "ab15902da04a8b68074982c94151749e7e7086efdc8bfed4127873d4235fa94b",
+  "dimensions": {
+    "rows": 240,
+    "columns": 360
+  },
+  "bbox_edges_lonlat": [
+    141.5,
+    10.8,
+    143,
+    11.8
+  ],
+  "pixel_size_degrees": [
+    0.004166666666666667,
+    0.004166666666666667
+  ],
+  "pixel_size_arcseconds": [
+    15.0,
+    15.0
+  ],
+  "horizontal_crs": "EPSG:4326 WGS84",
+  "vertical_datum": "EGM2008 geoid EPSG:3855; approximate mean sea level, not instantaneous water depth",
+  "units": "longitude/latitude degrees; elevation metres positive upward; ocean values negative",
+  "min_elevation_m": -10581.1337890625,
+  "max_elevation_m": -2845.00048828125,
+  "min_cell": {
+    "row": 106,
+    "column": 224,
+    "lon": 142.43541666666667,
+    "lat": 11.356250000000001
+  },
+  "max_cell": {
+    "row": 0,
+    "column": 303,
+    "lon": 142.76458333333332,
+    "lat": 11.797916666666667
+  },
+  "valid_cells": 86400,
+  "nodata_cells": 0,
+  "grid_native": "grid_native15s.json",
+  "mesh_grid": "grid_mesh30s.json",
+  "mesh_dimensions": {
+    "rows": 120,
+    "columns": 180
+  },
+  "vertical_exaggeration": 1,
+  "limitations_zh": [
+    "这是官方综合栅格数据，不是本项目新做的多波束原始声呐测量；不可将本栅格派生点阵称为原始回波点云。",
+    "15角秒格距约450米，只支撑区域地形；不能精确再现10935米极值或米级海床细节，极值字幕必须另用原始测深研究及误差。",
+    "未提取Source ID逐像元网格，不能声称每个格点均由直接船载实测覆盖。",
+    "原生网格最深样本与更高精度极深点不是同一测量尺度；禁止把网格改成10935米或根据AI概念图捏造地形。",
+    "三维重建时经纬度须先换成水平米制坐标；使用经度差乘cos纬度、纬度差换距离，Z保持米；不得把度与米直接同尺度使用。",
+    "颜色、光照和揭示过程是可视化设计；若夸大纵轴须明示倍数。"
+  ],
+  "failed_candidates": [
+    {
+      "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/ETOPO_2022/ImageServer?f=pjson",
+      "result": "HTTP 200 but JSON error.code=404 Service not found"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/15s/15s_surface_elev_netcdf/ETOPO_2022_v1_15s_N15E135_surface.nc.ascii?lat[0:1:2],lon[0:1:2]",
+      "result": "HTTP 500 HTML Internal Server Error; no data accepted"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/15s/15s_surface_elev_netcdf/ETOPO_2022_v1_15s_N15E135_surface.nc.das",
+      "result": "HTTP 503 HTML Service Unavailable; no data accepted"
+    }
+  ],
+  "paid_service_calls": 0,
+  "audio_or_video_generated": false,
+  "grid_native15s.json_sha256": "4a5d179abb3cfa4229a09cb7aa57569968825c4aa336315eaf78c0f5ff5c6ef5",
+  "grid_mesh30s.json_sha256": "92bb0c95e246b4de76eccee184c739973a815d529c8193e2033f4013717d7452",
+  "verification": "verification.json",
+  "metric_mesh": "grid_mesh_metric.json",
+  "data_interpretation_zh": "文件名native15s仅表示按产品标称原生15角秒格距导出；已核实输出范围、单位和负高程，未与原始NetCDF逐值交叉核对。区域数据可用于三维地形示意，不能称全海深精测。"
+}

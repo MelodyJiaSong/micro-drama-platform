@@ -1,0 +1,763 @@
+{
+  "worker_id": "kimi-subagent",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "review_version": 2,
+  "rewrite_first": true,
+  "materials": [
+    "C:/workspace/micro-drama-platform/edu_videos/tansuo/t01_inside_a_chip/script.md",
+    "C:/workspace/micro-drama-platform/edu_videos/tansuo/t01_inside_a_chip/script.en.md"
+  ],
+  "input_sha256": {
+    "C:/workspace/micro-drama-platform/edu_videos/tansuo/t01_inside_a_chip/script.md": "4feb45366052f1aef62f62c7cda86b3bf34e4915106b7bcbd9bf5807ae46c44a",
+    "C:/workspace/micro-drama-platform/edu_videos/tansuo/t01_inside_a_chip/script.en.md": "3e83e38eadc1c9037f58edb0c36be547a12cd3f27dfe9f9b83ff15bb1f912037"
+  },
+  "summary": {
+    "overall_verdict": "pass",
+    "covered_rows": 35,
+    "coverage": "l01-l35，中英文逐轮及全部相邻话轮",
+    "blocker_count": 0,
+    "zh_dictionary_validation": "not_performed",
+    "zh_dictionary_note": "当前运行时未连接 zh-dict-mcp，无法调用 lookup_dictionary；D1 仅按当前语境做语义直读检查，未做字典验证。",
+    "review_note": "先为每一轮分别写出自然中文和英文开口版本，再对照当前文本。35 轮均成立；未发现整齐问答、复述对方、人物替作者递问题、书面腔或模板总结 blocker。"
+  },
+  "blockers": [],
+  "rows": [
+    {
+      "id": "l01",
+      "purpose": "用按快门即得照片的日常经验开场，并把疑问落到眼前芯片是否参与其中。",
+      "turn_connection": "作为首轮无需承接上文；照片经验给 l02 的“不是它一个”提供可纠正的具体假设。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“我一按快门，照片就出来了。手机就靠这块小芯片吗？”对照：当前“我按一下”保留动作感，“这片小东西”符合指着实物说话；“就靠”虽略简化芯片作用，但正是下一轮可纠正的观众假设，不像作者预告课程。",
+      "spoken_en_reason": "Rewrite first: “I take a picture, and there it is. This little chip helps do that?” Comparison: The shutter action and immediate photo make a natural spoken opening. “This little thing” is plausible deixis, and the question leaves Lin a real correction to make rather than feeding a lecture cue.",
+      "zh_d_checks": {
+        "D1": "pass：按快门、出照片、问芯片作用均字面直达；未做字典验证。",
+        "D2": "pass：无对仗、排比或为节奏而设的装饰。",
+        "D3": "pass：“快门”是拍照动作中的常用词，无长嵌套。",
+        "D4": "pass：“这片小东西”由眼前实物消歧。",
+        "D5": "pass：两个短句只保留经历和疑问。",
+        "D6": "pass：先说动作结果，再追问原因。"
+      },
+      "evidence": {
+        "zh": "[凯] 我按一下快门，照片就出来了。手机里就靠这片小东西？",
+        "en": "[Kai] I press the shutter, and there's my photo. And this little thing helps make that happen?"
+      }
+    },
+    {
+      "id": "l02",
+      "purpose": "纠正单芯片完成一切的假设，同时给出开关数量级，为后续“通断怎样计算”制造认知落差。",
+      "turn_connection": "直接回答 l01 的“就靠”，再用“上百亿个开关”自然引出 l03 对简单开关如何计算的追问。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“不只靠它，别的芯片也在配合。这种芯片里，能有上百亿个开关。”对照：当前“有些这样的芯片”避免把所有同类芯片都说成同一规模，说法稳妥；“不是它一个”是即时纠偏，不像接提示讲课。",
+      "spoken_en_reason": "Rewrite first: “Not just this one. Other chips help too, and a chip like this can hold tens of billions of switches.” Comparison: “Not by itself” answers the exact assumption, while “Some chips like this” keeps the quantity claim appropriately scoped. The three short sentences sound like an explanation offered in response, not a scripted heading.",
+      "zh_d_checks": {
+        "D1": "pass：否定单独作用、说明配合和数量，字面即意图；未做字典验证。",
+        "D2": "pass：数量对比承载信息，不是形式装饰。",
+        "D3": "pass：“芯片、开关”均由主题和实物锚定。",
+        "D4": "pass：“它”承接 l01 的芯片，“这样的芯片”指同类芯片。",
+        "D5": "pass：没有客套或同义反复。",
+        "D6": "pass：先纠正，再补充协作者，最后给规模。"
+      },
+      "evidence": {
+        "zh": "[林] 不是它一个，手机里还有别的芯片配合。有些这样的芯片，里面装着上百亿个开关。",
+        "en": "[Lin] Not by itself. Other chips in your phone help too. Some chips like this pack in tens of billions of switches."
+      }
+    },
+    {
+      "id": "l03",
+      "purpose": "把数量信息转化为本集核心疑问：只有通断状态的开关为什么能产生计算。",
+      "turn_connection": "紧咬 l02 的“开关”，先复述其日常功能作为质疑前提而非复述对方答案；l04 接受这个具体问题。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“可开关只会开和关，手机拿它怎么算？”对照：“开一下、关一下”带出手动开关的日常感，“算东西”比突然说“计算”更符合凯此时的口语；这是他自己的矛盾，不是替作者递标准问题。",
+      "spoken_en_reason": "Rewrite first: “But a switch only goes on and off. How can a phone calculate with that?” Comparison: “Work things out” is especially natural for a nonexpert and avoids premature technical register. The objection follows directly from the new scale information and does not simply restate Lin.",
+      "zh_d_checks": {
+        "D1": "pass：直接质疑通断与计算的关系；未做字典验证。",
+        "D2": "pass：“开一下、关一下”是在描述两种状态，不是装饰性反复。",
+        "D3": "pass：无术语和复杂句法。",
+        "D4": "pass：“这个”明确指开关通断这件事。",
+        "D5": "pass：日常前提与疑问都不可删。",
+        "D6": "pass：先给前提，再问如何计算。"
+      },
+      "evidence": {
+        "zh": "[凯] 可开关不就是开一下、关一下吗？手机怎么靠这个算东西？",
+        "en": "[Kai] But a switch just turns on or off. How does a phone use that to work things out?"
+      }
+    },
+    {
+      "id": "l04",
+      "purpose": "把核心疑问转成进入芯片实地寻找答案的行动，并完成进入前放回芯片的空间动作。",
+      "turn_connection": "回答 l03 的方式不是立刻给结论，而是承接“找答案”；“先”把托盘动作排在进入之前，接到 l05 的内部观察。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“那我们进去看看。先把芯片放回托盘。”对照：当前“找这个答案”明确扣住 l03，不会成为突兀的场景口令；两句分别承担探索和行动指令，简洁且有现场理由。",
+      "spoken_en_reason": "Rewrite first: “Let's go inside and find out. First, put the chip back on the tray.” Comparison: “Find out” answers Kai's question with an activity rather than an abstract promise. The tray instruction is practical and correctly ordered before entering, so it does not read as an author-only transition.",
+      "zh_d_checks": {
+        "D1": "pass：提出进入寻找答案并要求放回芯片，意图直接；未做字典验证。",
+        "D2": "pass：无装饰结构。",
+        "D3": "pass：“托盘”是当前动作中的具体物件，无晦涩术语。",
+        "D4": "pass：“这个答案”回指 l03 的问题。",
+        "D5": "pass：两句各有一个必要动作。",
+        "D6": "pass：“先”显式标记放回芯片先于进入。"
+      },
+      "evidence": {
+        "zh": "[林] 咱们就进去找这个答案。先把芯片放回托盘。",
+        "en": "[Lin] Let's go in and find out. Put the chip back on the tray first."
+      }
+    },
+    {
+      "id": "l05",
+      "purpose": "进入内部后先确认巨大数量与薄硅片之间的尺度反差。",
+      "turn_connection": "承接 l02 的数量和 l04 的进入动作，以眼前所见发问；l06 的“对”直接确认。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“上百亿个开关，都在这么薄的硅片上？”对照：当前用“这么多”避免机械重复精确数字，“全都做在”把关注点从容纳转向制造基底，符合刚进入后抬头确认的语气。",
+      "spoken_en_reason": "Rewrite first: “All those switches fit on this thin piece of silicon?” Comparison: “Built on” is more exact for the observed structure while remaining ordinary speech. The question grows out of the new visual scale and sets up Lin's confirmation without feeding a predetermined explanation.",
+      "zh_d_checks": {
+        "D1": "pass：直接确认数量与硅片的关系；未做字典验证。",
+        "D2": "pass：“薄薄的”描述实物，不是修饰性堆叠。",
+        "D3": "pass：“硅片”是当前实物名称，句法简单。",
+        "D4": "pass：“这片”由现场实物消歧。",
+        "D5": "pass：单句完成尺度确认。",
+        "D6": "pass：先数量，后所在基底，疑问焦点明确。"
+      },
+      "evidence": {
+        "zh": "[凯] 这么多开关，全都做在这片薄薄的硅片上？",
+        "en": "[Kai] All those switches are built on this thin piece of silicon?"
+      }
+    },
+    {
+      "id": "l06",
+      "purpose": "确认开关位于硅片，并补充金属线负责内部互连和外部连接。",
+      "turn_connection": "“对”回答 l05；新增“金属线”让 l07 可以从总体结构缩小到单个开关的观察要求。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“对。这些金属线把开关连起来，也连到芯片外面。”对照：当前“把它们互相接起来”与前句“开关”衔接清楚；补充外部连接有实际结构信息，不是为显得专业而加术语。",
+      "spoken_en_reason": "Rewrite first: “Yes. These metal lines link the switches together and connect them to the outside of the chip.” Comparison: The current version combines the same two connection types without becoming stiff. “To each other” has a clear antecedent and the visible lines motivate the remark.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明确认和连接关系；未做字典验证。",
+        "D2": "pass：内部与外部连接是两类必要信息，不是对仗装饰。",
+        "D3": "pass：“金属线”直观且可由画面看到。",
+        "D4": "pass：“它们”回指开关，“上面这些”回指可见金属线。",
+        "D5": "pass：无冗余铺垫。",
+        "D6": "pass：先确认位置，再说明连接。"
+      },
+      "evidence": {
+        "zh": "[林] 对。上面这些金属线，把它们互相接起来，也接到芯片外面。",
+        "en": "[Lin] Yes. These metal lines connect them to each other and to the outside of the chip."
+      }
+    },
+    {
+      "id": "l07",
+      "purpose": "把总体观察推进到单个开关，明确要看的是实际通断过程。",
+      "turn_connection": "由 l06 的整体连接结构主动缩小观察范围；l08 随即呈现寻找过程中的线路交叉细节。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“带我去看一个吧，我想看它怎么开、怎么关。”对照：“那带我找一个”有承接现场导览的语气，“通断”沿用本集已说过的开关状态，口语上仍短而直接，不是术语炫示。",
+      "spoken_en_reason": "Rewrite first: “Show me one. I want to watch it switch on and off.” Comparison: The current request is equally direct, and “actually” conveys Kai's desire to observe rather than merely hear another explanation. It naturally initiates the search that continues in l08.",
+      "zh_d_checks": {
+        "D1": "pass：直接提出带路和观察要求；未做字典验证。",
+        "D2": "pass：无形式装饰。",
+        "D3": "pass：“通断”已由开关开关语境解释。",
+        "D4": "pass：“一个”明确指一个开关。",
+        "D5": "pass：请求与目的各半句，简明。",
+        "D6": "pass：先请求看一个，再说明要看什么。"
+      },
+      "evidence": {
+        "zh": "[凯] 那带我找一个，我想看它怎么通断。",
+        "en": "[Kai] Show me one. I want to see how it actually switches."
+      }
+    },
+    {
+      "id": "l08",
+      "purpose": "在寻找开关途中呈现一个容易误判的结构：线路交叉却有隔层。",
+      "turn_connection": "承接 l07 的寻找，先由凯说出自己的观察；l09 针对“交叉但未接上”进行纠偏。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“这两条线看着交叉了，中间却还有东西。”对照：当前用“可”保留发现与预期不符的语气，“隔着东西”是不懂内部结构的人对画面的自然描述，并非替作者列出知识点。",
+      "spoken_en_reason": "Rewrite first: “These lines cross, but there's still something between them.” Comparison: The observation is concrete and appropriately incomplete: Kai can see separation without needing to name the material. That gives Lin something genuine to clarify in l09.",
+      "zh_d_checks": {
+        "D1": "pass：直接描述所见交叉与隔离；未做字典验证。",
+        "D2": "pass：交叉与隔开的对比是观察内容。",
+        "D3": "pass：无未解释术语。",
+        "D4": "pass：“这两条线”和“中间”都由当前画面锚定。",
+        "D5": "pass：一句保留两个关键视觉事实。",
+        "D6": "pass：先说交叉，再用“可”转入隔离。"
+      },
+      "evidence": {
+        "zh": "[凯] 这两条线交叉了，可中间还隔着东西。",
+        "en": "[Kai] These two lines cross, but there's something between them."
+      }
+    },
+    {
+      "id": "l09",
+      "purpose": "区分几何交叉与电气连接，指出小柱子的作用，并继续向下寻找开关。",
+      "turn_connection": "“对”认可 l08 的观察而非只给答案；解释交叉和小柱子后，“开关还在下面”把行动接回 l07，导向 l10 找到目标。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“对，交叉不代表接通。真要接，得走那边的小柱子。开关还在下面。”对照：当前“交叉不等于接上”直接利用凯的原观察作纠偏，不是复述充时长；“那边”配合指引动作很自然。",
+      "spoken_en_reason": "Rewrite first: “Right. Crossing isn't connecting. You need one of those little posts. The switches are below us.” Comparison: “Crossing doesn't mean they're connected” is clear spoken correction, while “for that” explicitly ties the posts to connection. The final sentence restores the search goal instead of lecturing on layers.",
+      "zh_d_checks": {
+        "D1": "pass：明确说明交叉、连接、柱子和位置；未做字典验证。",
+        "D2": "pass：“交叉不等于接上”是必要辨析，不是装饰句式。",
+        "D3": "pass：“小柱子”以外形指代可见结构，避免无解释 jargon。",
+        "D4": "pass：“那边”“下面”有现场方向与当前层级作锚点。",
+        "D5": "pass：每句推进一个必要事实。",
+        "D6": "pass：先纠偏，再给真正连接方式，最后回到寻找目标。"
+      },
+      "evidence": {
+        "zh": "[林] 对，交叉不等于接上。要真连起来，得靠那边的小柱子。开关还在下面。",
+        "en": "[Lin] Right. Crossing doesn't mean they're connected. You need one of those little posts for that. The switches are farther down."
+      }
+    },
+    {
+      "id": "l10",
+      "purpose": "找到单个开关，并解释为何用放大模型而不是实物继续观察。",
+      "turn_connection": "完成 l07 开始、l09 继续的寻找；模型一出现，l11 对中间始终相连的质疑就有具体对象。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“找到了。真的开关用普通光看不清，我们先看放大的模型。”对照：当前“实物”与“放大模型”对举是为交代观察条件，不是文学装饰；先报找到再说限制，符合导览者当下反应。",
+      "spoken_en_reason": "Rewrite first: “There it is. We can't see the real switch clearly with ordinary light, so let's use an enlarged model.” Comparison: “Found one” is a natural search-completion beat. The causal “so” makes the model a practical response to visibility, not an arbitrary teaching insertion.",
+      "zh_d_checks": {
+        "D1": "pass：报告找到并说明改用模型的原因；未做字典验证。",
+        "D2": "pass：实物与模型对比承载观察条件。",
+        "D3": "pass：“普通光、放大模型”在演示语境中可直接理解。",
+        "D4": "pass：“实物”相对后句模型，指真实开关。",
+        "D5": "pass：无多余庆贺或背景说明。",
+        "D6": "pass：先找到，再说明限制，最后选择模型。"
+      },
+      "evidence": {
+        "zh": "[林] 找到了。实物用普通光看不清，咱们先看放大模型。",
+        "en": "[Lin] Found one. Ordinary light can't show us the real thing clearly, so we're using an enlarged model."
+      }
+    },
+    {
+      "id": "l11",
+      "purpose": "用固定连接的直观经验质疑模型为何能叫开关，暴露“开关必须有机械动作”的假设。",
+      "turn_connection": "直接观察 l10 提供的模型后打断；“等等”来自真实视觉冲突，l12 因而调整观察对象而不是重复定义。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“等等，中间一直连着啊，这怎么算开关？”对照：当前“不是一直连着吗”把自己的误判明说，“这也叫开关”保留口语质疑强度；不是按教学提纲发问。",
+      "spoken_en_reason": "Rewrite first: “Wait, the middle is connected the whole time. How can that be a switch?” Comparison: “Hang on” marks a spontaneous objection, and the question is grounded in what Kai sees. It sets up the moving-part misconception without naming it prematurely.",
+      "zh_d_checks": {
+        "D1": "pass：直接质疑持续连接与开关名称的冲突；未做字典验证。",
+        "D2": "pass：无装饰结构。",
+        "D3": "pass：全为日常口语。",
+        "D4": "pass：“中间”指 l10 模型的可见中部。",
+        "D5": "pass：打断词、观察和疑问各有语用作用。",
+        "D6": "pass：先打断并描述异常，再提问。"
+      },
+      "evidence": {
+        "zh": "[凯] 等等，中间不是一直连着吗？这也叫开关？",
+        "en": "[Kai] Hang on—the middle stays connected. How is that a switch?"
+      }
+    },
+    {
+      "id": "l12",
+      "purpose": "纠正寻找机械零件的观察方式，引导凯看电子，并实际执行从关到开。",
+      "turn_connection": "针对 l11 隐含的“会动才叫开关”假设给出反指令；“我把它从关调到开”触发 l13 的即时观察。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“别看有没有零件在动。盯着电子，我把它打开。”对照：当前“别找会动的零件”准确点出误区，“从关调到开”让接下来看到的变化有明确方向；这是实验操作指令，不是抽象讲解。",
+      "spoken_en_reason": "Rewrite first: “Don't look for movement. Watch the electrons while I turn it on.” Comparison: “Don't look for a moving part” addresses the precise misconception, while “from off to on” makes the live demonstration legible. The two imperatives are natural in a guided experiment.",
+      "zh_d_checks": {
+        "D1": "pass：直接要求改看电子并说明操作；未做字典验证。",
+        "D2": "pass：两个指令承担不同动作，不是排比装饰。",
+        "D3": "pass：“电子”是即将观察的对象，无复杂术语。",
+        "D4": "pass：“它”指当前开关模型。",
+        "D5": "pass：无客套，操作信息完整。",
+        "D6": "pass：先排除错误观察目标，再给正确目标和操作。"
+      },
+      "evidence": {
+        "zh": "[林] 别找会动的零件。你盯着电子，我把它从关调到开。",
+        "en": "[Lin] Don't look for a moving part. Watch the electrons while I switch it from off to on."
+      }
+    },
+    {
+      "id": "l13",
+      "purpose": "让凯亲自报告两个同时发生的事实：电子通过且结构不动。",
+      "turn_connection": "观察结果紧接 l12 的操作；两个事实并列形成真正的发现，l14 再据此重释“开”和“关”。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“电子过去了！可开关本身根本没动。”对照：当前“电子能过了”强调由不能到能的变化，比单纯“过去了”更贴实验；“它”承接开关，现场指代清楚。",
+      "spoken_en_reason": "Rewrite first: “The electrons are through! But the switch didn't move at all.” Comparison: “Are getting through” captures the change as it happens, and “nothing actually moved” preserves Kai's broader visual observation. The excitement followed by doubt sounds reactive rather than recited.",
+      "zh_d_checks": {
+        "D1": "pass：直接报告通过和不动的观察；未做字典验证。",
+        "D2": "pass：能与不动构成实验矛盾，非装饰对比。",
+        "D3": "pass：短句，无晦涩表达。",
+        "D4": "pass：“它”在 l12 开关操作后明确指开关。",
+        "D5": "pass：两个观察均不可删。",
+        "D6": "pass：先报告新现象，再报告与预期冲突的现象。"
+      },
+      "evidence": {
+        "zh": "[凯] 电子能过了！可它真的一点都没动。",
+        "en": "[Kai] The electrons are getting through! But nothing actually moved."
+      }
+    },
+    {
+      "id": "l14",
+      "purpose": "根据实验重新定义此处的通断：是电子通过难易，不是机械连接和断开。",
+      "turn_connection": "直接解释 l13 的两个观察；新定义又使 l15 对“不碰中间为何能改变”的因果追问成立。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“所以开关说的是电子好不好通过，不是中间真的接上、断开。”对照：当前“难走还是好走”符合模型前边指边说的语言，并用“不是”排除刚才的错误理解；结论来自刚才证据，不是模板总结。",
+      "spoken_en_reason": "Rewrite first: “So on and off just mean how easily electrons get through. The middle isn't actually joining and breaking apart.” Comparison: “Here” properly limits the definition to this kind of switch. The second sentence answers Kai's exact mechanical concern without adding a canned moral or recap.",
+      "zh_d_checks": {
+        "D1": "pass：直接定义通断并排除机械解释；“路”义未涉及，未做字典验证。",
+        "D2": "pass：难易与接断是两种机制的必要对照。",
+        "D3": "pass：用“难走、好走”解释，不用未解释术语。",
+        "D4": "pass：“这里”限定当前电子开关，“中间”沿用模型位置。",
+        "D5": "pass：没有重复实验过程。",
+        "D6": "pass：“所以”先引出定义，再排除旧定义。"
+      },
+      "evidence": {
+        "zh": "[林] 所以这里的开和关，说的是电子难走还是好走，不是把中间接上又断开。",
+        "en": "[Lin] Here, on and off describe how easily electrons can pass. Nothing in the middle is physically connecting or disconnecting."
+      }
+    },
+    {
+      "id": "l15",
+      "purpose": "从状态定义进一步追问控制原因：没有接触，中间为何改变。",
+      "turn_connection": "承接 l14 否定机械接断以及此前未见接触的画面，问题针对新疑点；l16 用静电经验回应。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“可你没碰中间，它是怎么变的？”对照：当前“你都没碰到中间”强调亲手观察到的操作条件，“怎么让它变的”追问控制机制，推进了一层而非重复“不动”。",
+      "spoken_en_reason": "Rewrite first: “But you didn't touch the middle. How did you change it?” Comparison: The current “never touched” refers to the whole action Kai just watched, making the causal question credible. It moves from what switching means to how switching is produced.",
+      "zh_d_checks": {
+        "D1": "pass：直接询问无接触变化的原因；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：日常词语与简单问句。",
+        "D4": "pass：“中间”沿用模型中部，“它”指中间的状态。",
+        "D5": "pass：前提与问题都简洁。",
+        "D6": "pass：先说无接触事实，再追因果。"
+      },
+      "evidence": {
+        "zh": "[凯] 可你都没碰到中间，怎么让它变的？",
+        "en": "[Kai] But you never touched the middle. How did you change it?"
+      }
+    },
+    {
+      "id": "l16",
+      "purpose": "用气球吸纸屑的熟悉经验解释静电可以无接触施力，为电压控制电子搭桥下定义前先给直觉。",
+      "turn_connection": "以常见例子回答 l15 的“不碰到怎么变”；l17 将该经验主动映射回电子，检验类比是否适用。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“气球能把小纸屑吸起来，你见过吧？不用碰，静电就能把它们吸过去。”对照：当前先问经验再命名“静电”，符合先直觉后名称；“那就是”把现象与原因直接连上，没有书面定义腔。",
+      "spoken_en_reason": "Rewrite first: “You know how a balloon can pick up scraps of paper? Static electricity pulls them without touching them.” Comparison: “Ever seen” invites recall rather than assuming knowledge, and the dash gives a natural spoken explanation. It answers the causal question with a concrete analogy before introducing voltage.",
+      "zh_d_checks": {
+        "D1": "pass：直接描述静电无接触吸引；类比明示，不是暗示；未做字典验证。",
+        "D2": "pass：无对仗或修辞装饰。",
+        "D3": "pass：“静电”随即由气球纸屑现象解释。",
+        "D4": "pass：“它们”明确指小纸屑。",
+        "D5": "pass：经验提问与机制说明均有信息作用。",
+        "D6": "pass：先唤醒经验，再命名机制，最后说明无接触结果。"
+      },
+      "evidence": {
+        "zh": "[林] 见过气球把小纸屑吸起来吗？那就是静电在起作用，不用碰到纸屑，也能把它们吸过来。",
+        "en": "[Lin] Ever seen a balloon pick up little bits of paper? That's static electricity—it can pull them in without touching them."
+      }
+    },
+    {
+      "id": "l17",
+      "purpose": "让凯把静电类比迁移到当前开关，确认无接触影响电子这一关键对应。",
+      "turn_connection": "以“所以”标出从 l16 到当前模型的推理；不是复述气球例子，而是提出新的映射问题，l18 对映射作确认并具体化。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“你是说，这里也不用碰，就能影响电子？”对照：当前“这里也是”清楚区分气球场景和开关场景，问的是自己刚建立的对应关系；这类确认是学习中的主动推理，不是整齐复述。",
+      "spoken_en_reason": "Rewrite first: “So the same thing happens here? Something affects the electrons without touching them?” Comparison: The one-sentence current version avoids an unnecessary analogy recap and states only the transferable principle. “Here, too” makes the mapping explicit and gives Lin a focused confirmation to answer.",
+      "zh_d_checks": {
+        "D1": "pass：直接确认无接触影响是否适用；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：无新增术语。",
+        "D4": "pass：“这里”指开关模型，“那些电子”指 l12 起观察的电子。",
+        "D5": "pass：只问类比的关键对应，无重复铺陈。",
+        "D6": "pass：“所以”先示推理，再给出待确认结论。"
+      },
+      "evidence": {
+        "zh": "[凯] 所以这里也是不用碰到，就能影响那些电子？",
+        "en": "[Kai] So here, too, the electrons are affected without anything touching them?"
+      }
+    },
+    {
+      "id": "l18",
+      "purpose": "确认类比并揭示具体控制量：外部电压让电子聚到中间，使通路容易通过。",
+      "turn_connection": "“对”回答 l17；把抽象“影响”落实为电压、电子聚集和通路变化，l19 因而能提出反向操作预测。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“对。只调外面的电压，电子就会聚到中间，这条路就好走了。”对照：当前“只改变外面的电压”保留实验操作感，后续两步说清电子和通路如何变化；信息虽密，但因果顺序像边演示边解释。",
+      "spoken_en_reason": "Rewrite first: “Yes. We only change the voltage outside. Electrons gather in the middle, and the path gets easier to cross.” Comparison: The imperative “Change only…” is natural as narration of an action Lin is performing. The sequence explains the analogy rather than merely agreeing, and prepares the reversibility test.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明电压、电子聚集和通过难易；“路”指电子通路，未做字典验证。",
+        "D2": "pass：无装饰性结构。",
+        "D3": "pass：“电压”由外部调节动作和电子结果具象化，没有额外术语堆叠。",
+        "D4": "pass：“这条路”指电子经过中间的路径。",
+        "D5": "pass：每一步均承担机制信息。",
+        "D6": "pass：按控制量到电子分布再到通路结果的因果顺序。"
+      },
+      "evidence": {
+        "zh": "[林] 对。只改变外面的电压，电子就聚到中间，这条路就变得好走了。",
+        "en": "[Lin] Yes. Change only the voltage outside, and electrons gather in the middle. The path becomes easier to pass through."
+      }
+    },
+    {
+      "id": "l19",
+      "purpose": "由开的过程预测调回电压会恢复难通过，主动检验开关是否可逆。",
+      "turn_connection": "紧接 l18 的电压与通路因果，提出反向条件；l20 以实际“关”状态确认，而不是另起知识点。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“那电压调回去，这条路又不好走了？”对照：当前省略“这条路”但“又难走了”在紧邻语境中只能指通路，符合真实对话中的省略；这是基于机制的预测，不是给林递解释提示。",
+      "spoken_en_reason": "Rewrite first: “And when you change the voltage back, it gets hard to cross again?” Comparison: “Put the voltage back” is idiomatic for restoring a setting, and “harder again” preserves the comparison with the on state. Kai is testing a mechanism, not repeating Lin's sentence.",
+      "zh_d_checks": {
+        "D1": "pass：直接询问反向调节的结果；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：无新增术语或复杂句法。",
+        "D4": "pass：“又难走”由 l18 的“这条路好走”唯一消歧。",
+        "D5": "pass：利用上下文省略主语，简洁而不损信息。",
+        "D6": "pass：先给调回条件，再问反向结果。"
+      },
+      "evidence": {
+        "zh": "[凯] 那把电压调回去，就又难走了？",
+        "en": "[Kai] And if you put the voltage back, it gets harder again?"
+      }
+    },
+    {
+      "id": "l20",
+      "purpose": "确认可逆预测，强调路径没有物理消失，并把当前状态命名为关。",
+      "turn_connection": "“对”回答 l19；“路还在”再次纠正机械断开直觉，“这就是关”完成 l12 开始的开关循环，为 l21 回顾一个开关提供闭环。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“对。路没断，只是电子又难通过了。这就是关。”对照：当前“路还在，只是又难通过了”保留实验所见，“你看”指向正在呈现的状态，不是额外模板总结。",
+      "spoken_en_reason": "Rewrite first: “Exactly. The path is still there; it's just harder to use. That's off.” Comparison: “Just harder to pass through” is more precise and still spoken. Naming the visible state “off” closes the demonstration cleanly without a generalized lesson recap.",
+      "zh_d_checks": {
+        "D1": "pass：直接确认路径仍在、通过变难和关状态；未做字典验证。",
+        "D2": "pass：仍在与难通过是必要辨析。",
+        "D3": "pass：无术语新增。",
+        "D4": "pass：“路”承接 l18-l19 的通路，“这就是关”指当前演示状态。",
+        "D5": "pass：三个短分句无多余修饰。",
+        "D6": "pass：先确认预测，再描述状态，最后命名。"
+      },
+      "evidence": {
+        "zh": "[林] 对，路还在，只是又难通过了。你看，这就是关。",
+        "en": "[Lin] Right. The path is still there, just harder to pass through. That's off."
+      }
+    },
+    {
+      "id": "l21",
+      "purpose": "在单个开关闭环后回到最初的核心矛盾：简单单元怎样承担手机的复杂功能。",
+      "turn_connection": "首句概括的是亲自完成的实验而非复述林的话；“可”把已理解部分与未理解部分分开，l22 因此缩小到两个开关演示。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“我懂一个开关了。可手机那么多复杂的事，真都是这些开关做的？”对照：当前“知道一个开关是怎么回事”自然标记阶段理解，“那些事”不替作者列举功能；这是凯主动把微观观察带回 l03 的大问题。",
+      "spoken_en_reason": "Rewrite first: “Okay, I understand one switch now. But can switches really handle all the complicated things a phone does?” Comparison: “I get one switch now” is convincingly conversational and bounded to the demonstration. The follow-up reconnects to the opening question rather than introducing a teacher-selected topic.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明已理解范围并提出复杂功能疑问；未做字典验证。",
+        "D2": "pass：已知与未知的对比承载推理。",
+        "D3": "pass：没有抽象计算术语。",
+        "D4": "pass：“它们”指这类开关。",
+        "D5": "pass：阶段确认与新问题均必要。",
+        "D6": "pass：先限定已懂内容，再提出未懂部分。"
+      },
+      "evidence": {
+        "zh": "[凯] 我现在知道一个开关是怎么回事了。可手机能做的那些事那么复杂，真都靠它们？",
+        "en": "[Kai] Okay, I get one switch now. But can switches like this really do everything a phone does?"
+      }
+    },
+    {
+      "id": "l22",
+      "purpose": "把上百亿开关的复杂问题缩成两个开关和一盏灯的可操作实验。",
+      "turn_connection": "针对 l21 的规模与复杂度，先用“先别想”减负，再用“你来开灯”让凯参与；l23 是凯从接线现象推导条件。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“先别管上百亿个，只看两个。你来开灯试试。”对照：当前“你来开灯”比“我们研究逻辑门”更符合现场教学，不提前泄露规则；缩减规模直接回应凯的困惑。",
+      "spoken_en_reason": "Rewrite first: “Forget the billions. Let's start with two. You turn on the light.” Comparison: “For a moment” makes the redirection less dismissive, and “You're going to turn on a light” sets up participation naturally. The guide demonstrates before naming any abstract rule.",
+      "zh_d_checks": {
+        "D1": "pass：直接缩减观察数量并分配开灯动作；未做字典验证。",
+        "D2": "pass：两个与上百亿个是必要规模对照。",
+        "D3": "pass：无逻辑门等未解释术语。",
+        "D4": "pass：“两个”明确指两个开关，“你”指凯。",
+        "D5": "pass：短句只含必要演示安排。",
+        "D6": "pass：先排除规模干扰，再给观察数和任务。"
+      },
+      "evidence": {
+        "zh": "[林] 先别想上百亿个，就看两个。你来开灯。",
+        "en": "[Lin] Forget the billions for a moment. Just watch two. You're going to turn on a light."
+      }
+    },
+    {
+      "id": "l23",
+      "purpose": "让凯从当前串联现象提出“两个都开灯才亮”的条件判断。",
+      "turn_connection": "承接 l22 的操作任务，以观察后的猜测发问；l24 先确认这一条件，再改接法形成对照。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“是不是两个都开，灯才亮？”对照：当前语序更像看到结果后立刻核对条件，“才”准确抓住必要性；没有先说“你的意思是”去复述林。",
+      "spoken_en_reason": "Rewrite first: “So the light comes on only if both switches are on?” Comparison: The current question has the same necessary-condition focus and sounds like an inference from the demonstration. It gives Lin a precise yes/no point before the wiring is changed.",
+      "zh_d_checks": {
+        "D1": "pass：直接核对两个开关与亮灯的必要条件；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：日常词语。",
+        "D4": "pass：“这两个”回指 l22 的两个开关。",
+        "D5": "pass：单句问清条件。",
+        "D6": "pass：先条件后结果，符合验证顺序。"
+      },
+      "evidence": {
+        "zh": "[凯] 这两个都开，灯才亮？",
+        "en": "[Kai] Both switches have to be on for the light to come on?"
+      }
+    },
+    {
+      "id": "l24",
+      "purpose": "确认串联需要两个都开，再用两条并联路径说明任一开关闭合都可亮灯。",
+      "turn_connection": "先回答 l23，再改变同一实验的接法；这一对照直接催生 l25“开关没变、规则变了”的判断。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“对。现在电子得先后过两个开关，所以都得开。换成两条并排的路，一边一个，开哪个灯都亮。”对照：当前补出“电子只有一条路”使原因完整；后半虽长，但在边改模型边演示时成立，“并排的路、各放一个”避开生硬术语，并非书面定义。",
+      "spoken_en_reason": "Rewrite first: “Right. This path goes through both switches, so both have to be on. Put them on separate parallel paths, and either switch can light the lamp.” Comparison: The current turn is long but each clause tracks a visible change: one path, two required switches, then parallel paths and either switch. “Right. Right now” is mild spontaneous repetition, not a template; no blocker.",
+      "zh_d_checks": {
+        "D1": "pass：直接解释串联与并排路径的结果；“路”为电流路径，未做字典验证。",
+        "D2": "pass：两种接法对照是实验设计，不是形式对仗。",
+        "D3": "pass：不用“串联、并联、或门”等术语，句长由可操作分句支撑。",
+        "D4": "pass：“哪一个”在“各放一个开关”后明确指任一开关。",
+        "D5": "pass：路径、顺序、条件和改接结果均不可删；无额外总结。",
+        "D6": "pass：先当前路径和结果，再改接法和新结果。"
+      },
+      "evidence": {
+        "zh": "[林] 对，现在电子只有一条路，要依次穿过两个开关，所以两个都得开。改成两条并排的路、各放一个开关，随便开哪一个，灯都能亮。",
+        "en": "[Lin] Right. Right now there's only one path, and it has to go through both switches, so both must be on. If we put the switches on two parallel paths instead, either one can light the lamp."
+      }
+    },
+    {
+      "id": "l25",
+      "purpose": "让凯从两次亮灯实验归纳出：元件不变，接法改变规则。",
+      "turn_connection": "“还是”“却”明确对照 l24 的两种接法；问题“是接法决定的”是凯自己的归纳，l26 将接法进一步用于照片数字处理。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“开关没变，规则变了。是接法在变？”对照：当前“规矩”比“逻辑规则”更像学习者脱口而出的说法；先陈述发现再确认原因，不是复述林的讲解。",
+      "spoken_en_reason": "Rewrite first: “Same switches, different rule. The wiring changes what they do?” Comparison: “Same two switches” retains the experimental control explicitly, and the short question is a natural learner inference. It advances from observation to a cause rather than echoing Lin verbatim.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明不变量、变化和待确认原因；未做字典验证。",
+        "D2": "pass：对照表达实验事实，非为整齐而整齐。",
+        "D3": "pass：“规矩、接法”均为演示中可理解的常用说法。",
+        "D4": "pass：“接法”唯一指 l24 的路径连接方式。",
+        "D5": "pass：两句短而信息充分。",
+        "D6": "pass：先归纳异同，再追问决定因素。"
+      },
+      "evidence": {
+        "zh": "[凯] 开关还是那两个，规矩却变了。是接法决定的？",
+        "en": "[Kai] Same two switches, different rule. So the wiring makes the difference?"
+      }
+    },
+    {
+      "id": "l26",
+      "purpose": "把接法规则接回开场照片：颜色先数字化，开关通断再用一和零表示数字。",
+      "turn_connection": "承接 l25 的规则可用于处理信息，选择 l01 的照片作例子而非另起抽象主题；l27 同一说话人继续完成一个具体规则，不需要凯插问。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“照片的颜色可以先变成数字。开算一，关算零，一串开关就能表示这些数字。”对照：当前“记成”比正式定义更口语，“先”标明表示数字之前的步骤；两句从照片到表示方式，桥接 l01 与后续规则例子。",
+      "spoken_en_reason": "Rewrite first: “First, the colors in a photo become numbers. Call on one and off zero, and a string of switches can stand for those numbers.” Comparison: “A photo's colors” recalls the concrete opening example, and “if we call” marks one/zero as a convention. The same-speaker continuation into l27 is justified because representation and rule use form one example.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明颜色数字化及一零表示约定；未做字典验证。",
+        "D2": "pass：开一关零是约定内容，不是装饰对仗。",
+        "D3": "pass：“数字”由照片颜色转化语境支撑，无二进制 jargon。",
+        "D4": "pass：“这些数字”回指照片颜色变成的数字。",
+        "D5": "pass：无不必要背景或重复定义。",
+        "D6": "pass：“先”及后句顺序明确：颜色到数字，再到开关表示。"
+      },
+      "evidence": {
+        "zh": "[林] 照片里的颜色能先变成数字。把开记成一、关记成零，一串开关的通断就能表示这些数字。",
+        "en": "[Lin] A photo's colors can be turned into numbers first. If we call on one and off zero, a row of switches can represent those numbers with their on-off states."
+      }
+    },
+    {
+      "id": "l27",
+      "purpose": "用“照片太暗”和“夜景模式开着”两个输入演示与规则如何产生调亮输出，再把此类规则归纳为数字处理。",
+      "turn_connection": "承接 l26 的照片数字与 l24 的“两个都开才通”，同一轮完成具体例子；l28 是凯在例子之后形成的理解，不是替林总结全文。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“比如，把‘照片太暗’和‘夜景模式开着’当成两个条件。两个都满足，就按刚才的规则把颜色数字调大，照片就亮了。很多这样的规则合起来，就能处理数字。”对照：当前用“输入、输出”给条件与结果命名，但每个术语都有引号内实例和 l24 规则支撑；长句按演示因果推进，末句只归纳本例，不是空泛课程总结，书面腔未达 blocker。",
+      "spoken_en_reason": "Rewrite first: “Say ‘the photo is too dark’ and ‘night mode is on’ are our two inputs. Under the both-on rule, they switch on ‘increase the color values,’ so the photo gets brighter. Lots of rules like this make up digital processing.” Comparison: This is the densest English turn, but the quoted inputs, explicit both-on condition, visible brightening, and final category all do distinct work. It sounds like a guided worked example rather than a canned recap, so it passes.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明两输入、规则、输出和提亮结果；未做字典验证。",
+        "D2": "pass：两输入的并列是规则所需，不是排比装饰。",
+        "D3": "pass：“输入、输出”分别由两个条件和调亮动作即时解释，“数字处理”由整例支撑。",
+        "D4": "pass：“分别”将两个引号条件对应两个输入，“才”明确两条件同时满足。",
+        "D5": "pass：虽长但无客套、同义并列或可删复述；每段承担一步。",
+        "D6": "pass：依次给输入、调用已示规则、输出、视觉结果和类别归纳。"
+      },
+      "evidence": {
+        "zh": "[林] 比如，“照片太暗”和“夜景模式开着”分别作为两个输入，按刚才“两个都开才通”的规则结合，才输出“把颜色数字调大”，照片就提亮了。许多这样的规则合起来，就是数字处理。",
+        "en": "[Lin] For example, “the photo is too dark” and “night mode is on” are two inputs. Using the “both must be on” rule, they produce “increase the color values” only when both are on, and the photo gets brighter. Lots of rules like this add up to digital processing."
+      }
+    },
+    {
+      "id": "l28",
+      "purpose": "让凯在完整照片例子后说出自己的核心理解：计算差异来自开关连接方式而非单个开关。",
+      "turn_connection": "“哦，我明白了”回应 l27 的完整示例；内容回收 l25 但认识层级已从两盏灯实验扩展到数字处理，随后 l29 转向制造尺度，不构成连续模板总结。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“我明白了。不是开关自己会算，是它们的接法让计算发生。”对照：当前“关键不在……在……”是学习者压缩刚懂的关系，虽然回到接法，但经过 l26-l27 后已是照片处理语境中的确认；一句即停，没有模板化全课复盘。",
+      "spoken_en_reason": "Rewrite first: “Oh, I get it. The switch isn't doing the thinking; the connections decide what happens.” Comparison: The current wording stays closer to the demonstrated contrast and avoids introducing an extra claim about thinking. It is a brief learner realization after a worked example, not a narrator-like summary of the episode.",
+      "zh_d_checks": {
+        "D1": "pass：直接指出关键在于连接方式；未做字典验证。",
+        "D2": "pass：“不在……在……”承载排除与归因，不是空装饰。",
+        "D3": "pass：无术语和长句。",
+        "D4": "pass：“它们”指这些开关。",
+        "D5": "pass：用一句完成认识确认，无额外复述。",
+        "D6": "pass：先标记理解，再排除开关本身并归因接法。"
+      },
+      "evidence": {
+        "zh": "[凯] 哦，我明白了。关键不在开关本身，在它们怎么接。",
+        "en": "[Kai] Oh, I see. It's not about the switch itself—it's how they're connected."
+      }
+    },
+    {
+      "id": "l29",
+      "purpose": "在理解原理后提出新的尺度问题：开关需要多小才能纳入这片芯片。",
+      "turn_connection": "“可”表示原理已通但制造疑问仍在，承接 l28 而不重复计算话题；l30 针对“多小”给可比较对象。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“那这些开关得多小，才装得进这片芯片？”对照：当前“可这样的开关得做多小”把关注点从工作原理转向制造尺寸，是前一轮理解后自然出现的新问题，不像作者按目录切章。",
+      "spoken_en_reason": "Rewrite first: “So how small do these switches have to be to fit in this chip?” Comparison: “But” preserves the remaining difficulty after the conceptual explanation. The physical chip and earlier billions claim make the size question motivated rather than a supplied section cue.",
+      "zh_d_checks": {
+        "D1": "pass：直接询问可容纳于芯片所需尺寸；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：无制造术语。",
+        "D4": "pass：“这样的开关”回指演示对象，“这片芯片”由现场实物消歧。",
+        "D5": "pass：单句问题无铺垫。",
+        "D6": "pass：从对象到尺寸条件再到容纳目标。"
+      },
+      "evidence": {
+        "zh": "[凯] 可这样的开关得做多小，才能塞进这片芯片？",
+        "en": "[Kai] But how tiny would these switches have to be to fit inside this chip?"
+      }
+    },
+    {
+      "id": "l30",
+      "purpose": "用硅片作参照给出六纳米厚度，尝试把抽象尺寸变成可观察比较。",
+      "turn_connection": "针对 l29 的尺寸问题，先解释单看开关不足，再提供硅片和六纳米；l31 对这个数值仍无直觉，形成下一步放大的真实需要。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“单看开关还是看不出大小。跟这片硅比一下，模型里它只有六纳米厚。”对照：当前“光看开关，还是看不出有多小”直接回应上一轮疑问，“拿这片硅比比吧”是现场邀请而非书面定义；数字有明确参照物。",
+      "spoken_en_reason": "Rewrite first: “The switch by itself doesn't give us a sense of scale. Compare it with this sheet of silicon. In the model, it's just six nanometers thick.” Comparison: “Doesn't tell us much” is natural shorthand in context, and the invitation to compare motivates the number. Pronoun placement keeps the six-nanometer thickness attached to the sheet.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明比较需要及硅片厚度；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：“六纳米”是所问尺度的必要数值，直觉不足由 l31-l32 继续处理。",
+        "D4": "pass：“它”紧跟“这片硅”，指硅片而非开关。",
+        "D5": "pass：三句分别承担限制、比较和数值。",
+        "D6": "pass：先说单看不足，再给参照，最后报尺寸。"
+      },
+      "evidence": {
+        "zh": "[林] 光看开关，还是看不出有多小。拿这片硅比比吧。模型里，它只有六纳米厚。",
+        "en": "[Lin] The switch alone doesn't tell us much. Let's compare it with this silicon sheet. In the model, the sheet is only six nanometers thick."
+      }
+    },
+    {
+      "id": "l31",
+      "purpose": "承认六纳米数值没有形成尺度直觉，推动解释从数字转向原子层。",
+      "turn_connection": "直接回应 l30 的数字而不是假装理解；省略号表现短暂消化，l32 因此有理由继续放大。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“六纳米是多厚？我还是想不出来。”对照：当前重复数值后说“还是没概念”，是听到陌生数量级时很自然的反馈；不是给作者递“请再解释”的空话，因为它明确指出数字无效。",
+      "spoken_en_reason": "Rewrite first: “Six nanometers… that still doesn't mean much to me.” Comparison: “I still can't picture that” specifically requests a more visual scale, which is exactly what the atomic-layer comparison supplies. The pause and admission prevent an implausibly neat instant understanding.",
+      "zh_d_checks": {
+        "D1": "pass：直接表达数值未形成概念；未做字典验证。",
+        "D2": "pass：重复数值是消化信息，不是装饰反复。",
+        "D3": "pass：反馈本身无晦涩表达。",
+        "D4": "pass：“没概念”明确指六纳米的厚薄尺度。",
+        "D5": "pass：极短且传达必要理解障碍。",
+        "D6": "pass：先接住数值，再说明理解状态。"
+      },
+      "evidence": {
+        "zh": "[凯] 六纳米……还是没概念。",
+        "en": "[Kai] Six nanometers… I still can't picture that."
+      }
+    },
+    {
+      "id": "l32",
+      "purpose": "把六纳米进一步转成几十层原子的可视尺度，回应数值无概念的问题。",
+      "turn_connection": "“再放大”是 l31 无法理解后的具体行动；原子层比较使 l33 能同时讨论薄和制造精度。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“再放大看。这片硅一共也就几十层原子那么厚。”对照：当前“你看”配合画面，“厚度，也就几十层原子”把抽象数值换成可数的层，直接解决上一轮困难，没有额外科普旁枝。",
+      "spoken_en_reason": "Rewrite first: “Zoom in again. This whole sheet is only a few dozen atomic layers thick.” Comparison: “The whole sheet” emphasizes total thickness and remains tied to the same object. The new comparison responds to Kai's stated inability to picture nanometers instead of merely adding another number.",
+      "zh_d_checks": {
+        "D1": "pass：直接要求放大并说明厚度层数；未做字典验证。",
+        "D2": "pass：无装饰。",
+        "D3": "pass：“原子”是基础尺度概念，由放大画面承载。",
+        "D4": "pass：“这片硅”延续 l30 同一硅片。",
+        "D5": "pass：只保留操作和新比较。",
+        "D6": "pass：先改变观察，再给出厚度解释。"
+      },
+      "evidence": {
+        "zh": "[林] 再放大。你看，这片硅的厚度，也就几十层原子。",
+        "en": "[Lin] Zoom in again. The whole sheet is only a few dozen layers of atoms."
+      }
+    },
+    {
+      "id": "l33",
+      "purpose": "把极薄尺度与大量结构、线路都要正确结合，形成制造难在哪里的具体问题。",
+      "turn_connection": "“这么薄”承接 l32，“还得”加入此前看到的复杂结构；不是泛泛问制造，而是问这两个条件叠加为何困难，l34 正面回答。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“薄成这样，还要把那么多结构和线都做对。到底难在哪儿？”对照：当前“造起来究竟难在哪里”在列举难点后收口，语气像真正困惑而非论文设问；“做对”保留学习者口语。",
+      "spoken_en_reason": "Rewrite first: “It's that thin, and you still have to get all those structures and wires right. What actually makes it so hard to manufacture?” Comparison: The current turn names both observed demands before asking why, so the question is earned. “Build” is natural and broad enough for Kai's present understanding.",
+      "zh_d_checks": {
+        "D1": "pass：直接列出薄、结构线正确与制造困难的矛盾；未做字典验证。",
+        "D2": "pass：条件叠加是问题内容，不是修辞排比。",
+        "D3": "pass：“结构和线”沿用已观察对象，无未解释制造术语。",
+        "D4": "pass：“这么薄”回指硅片，“那么多”回指芯片内部结构。",
+        "D5": "pass：两个前提均有用，问题不空泛。",
+        "D6": "pass：先尺度，再精度要求，最后问制造难点。"
+      },
+      "evidence": {
+        "zh": "[凯] 这么薄，还得把那么多结构和线都做对，造起来究竟难在哪里？",
+        "en": "[Kai] It's that thin, and all those structures and connections still have to be made correctly. What makes it so hard to build?"
+      }
+    },
+    {
+      "id": "l34",
+      "purpose": "回答制造难点：微小开关要成批形成并共同工作，不能靠逐件装配现成零件。",
+      "turn_connection": "“难就在这儿”直接接 l33；前半说制造规模与协同，后半排除凯可能持有的机械装配直觉，l35 因答案而想实地看制造。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“难就难在，开关这么小，要成批做在硅上，还得一起正常干活，不能拿现成零件一个个装。”对照：当前“得一起工作”简洁说明协同要求，“可不是……”直接纠正常见直觉；没有未经铺垫的工艺清单或作者式宏大总结。",
+      "spoken_en_reason": "Rewrite first: “The hard part is making huge numbers of tiny switches on silicon and getting them all to work together. You can't assemble them one by one from ready-made parts.” Comparison: “Here's the hard part” signals a direct answer, and both batch fabrication and cooperation address the question. The final contrast is practical and concise, not a decorative concluding slogan.",
+      "zh_d_checks": {
+        "D1": "pass：直接说明成批制造、共同工作和不可逐件装配；未做字典验证。",
+        "D2": "pass：并列要求是难点本身，不是装饰排比。",
+        "D3": "pass：不用光刻、良率等未解释术语。",
+        "D4": "pass：“这儿”回指 l33 的困难，“这么小的开关”对象明确。",
+        "D5": "pass：答案只含核心机制和错误直觉纠正。",
+        "D6": "pass：先给难点，再说规模与协同，最后排除装配方式。"
+      },
+      "evidence": {
+        "zh": "[林] 难就在这儿：这么小的开关，得在硅上成批做出来，还得一起工作。可不是把现成零件一个一个塞进去。",
+        "en": "[Lin] Here's the hard part. You have to make huge numbers of these tiny switches on silicon, and they all have to work together. You can't put ready-made parts in one by one."
+      }
+    },
+    {
+      "id": "l35",
+      "purpose": "以凯主动提出参观制造现场收尾，把当前理解转成下一步真实观看欲望。",
+      "turn_connection": "紧接 l34 的成批制造答案，“下次”合理另开实地观察而非当场继续讲课；“这”指制造过程，形成行动型收束。",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先写：“下次我们去芯片厂吧，我想亲眼看看怎么造。”对照：当前“造芯片的地方”比突然使用专业厂名更符合凯的既有措辞，“这我得亲眼看看”由制造难点自然激发；不是“今天我们学到了”的模板结尾。",
+      "spoken_en_reason": "Rewrite first: “Next time, can we visit a chip factory? I want to see how they're made.” Comparison: “Let's visit” gives Kai agency and sets a concrete next outing. “The place where these chips are made” remains natural nonexpert speech, and the final line expresses curiosity rather than summarizing the lesson.",
+      "zh_d_checks": {
+        "D1": "pass：直接提出下次参观和亲眼看制造的愿望；未做字典验证。",
+        "D2": "pass：无收束性对仗或升华。",
+        "D3": "pass：无厂务、工艺术语。",
+        "D4": "pass：“这”由 l34 的成批制造内容消歧。",
+        "D5": "pass：建议与动机各半句，简洁。",
+        "D6": "pass：先提出下次行动，再说明想看的原因。"
+      },
+      "evidence": {
+        "zh": "[凯] 下次去造芯片的地方吧，这我得亲眼看看。",
+        "en": "[Kai] Next time, let's visit the place where these chips are made. I want to see how it's done."
+      }
+    }
+  ]
+}

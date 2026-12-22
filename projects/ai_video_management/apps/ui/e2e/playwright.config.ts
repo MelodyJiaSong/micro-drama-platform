@@ -9,6 +9,7 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: ".",
+  workers: process.env.EVAL_E2E_ISOLATED === "1" ? 1 : undefined,
   timeout: 30_000,
   retries: 0,
   use: {

@@ -1,0 +1,41 @@
+{
+  "vision": "看完能用一句大白话解释：知识蒸馏是让大模型当老师，把小模型教会，不是把大模型文件硬挤小。",
+  "goals": [
+    {"id": "g1", "zh": "说出老师、学生与软答案分别是什么", "en": "Identify the teacher, student, and soft targets"},
+    {"id": "g2", "zh": "解释软答案为什么比唯一正确标签多一层学习信号", "en": "Explain why soft targets add a learning signal beyond one hard label"},
+    {"id": "g3", "zh": "说出蒸馏的目的、一个现实案例与两个限制", "en": "State distillation's purpose, one real example, and two limitations"}
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "一张图的标准答案只有“2”。与只学这个标准答案相比，蒸馏学生还从老师的软答案里学到什么？",
+      "en": "A hard label only says '2.' What does the student additionally learn from the teacher's soft answer?",
+      "choices": {
+        "zh": ["2 这个标签只有一半可信", "老师对这张图里 2、1、3、7 等选项分别有多大把握", "直接删掉老师的一半参数", "让测试题一定变得更简单"],
+        "en": ["The label is only half reliable", "The teacher's relative confidence in 2, 1, 3, 7, and the other options for this image", "Half of the teacher's parameters are deleted", "The test is guaranteed to become easier"]
+      },
+      "answer": 1
+    },
+    {
+      "id": "q2",
+      "zh": "下面哪句话最准确？",
+      "en": "Which statement is most accurate?",
+      "choices": {
+        "zh": ["蒸馏总会让学生超过老师", "蒸馏就是量化", "学生可能连老师的错误一起学", "学生不需要训练"],
+        "en": ["Distillation always beats the teacher", "Distillation is quantization", "Students can inherit teacher errors", "Students need no training"]
+      },
+      "answer": 2
+    }
+  ],
+  "explain_back": {
+    "zh": "不用公式，向朋友解释知识蒸馏，并说出软答案比唯一标准答案多给了什么。",
+    "en": "Explain knowledge distillation to a friend without equations, including what soft targets add to a hard label."
+  },
+  "misconceptions": [
+    "把大模型文件直接压缩或复制一份小权重",
+    "把老师置信度当成客观事实概率",
+    "认为蒸馏必然提高成绩或让学生超过老师",
+    "把蒸馏、量化、剪枝当成同一件事"
+  ],
+  "human_validation": "待 3–5 位真人盲看；AI 学生审查只用于筛题，不作为真人理解通过"
+}

@@ -191,9 +191,11 @@ if ($startFrontend) {
 
 $script:startedPids = @()
 $previousPort = $env:BACKEND_PORT
+$previousPythonPath = $env:PYTHONPATH
 try {
     # Inherited by both children: the backend binds it, the Vite proxy targets it.
     if ($Project -eq 'ai_video_management') { $env:BACKEND_PORT = "$($config.BackendPort)" }
+    $env:PYTHONPATH = (@($projectPath, $PSScriptRoot, $previousPythonPath) | Where-Object { $_ }) -join [IO.Path]::PathSeparator
 
     $backend = Start-Logged 'backend' $pythonPath (@('-m', 'apps.api.main') + $config.BackendArgs) $projectPath
     if ($startFrontend) {
@@ -202,6 +204,7 @@ try {
     }
 } finally {
     $env:BACKEND_PORT = $previousPort
+    $env:PYTHONPATH = $previousPythonPath
     if ($script:startedPids) { Save-Pids }
 }
 

@@ -2,7 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import "@google/model-viewer";   // registers the <model-viewer> custom element
 import "./styles.css";
 
 const container = document.getElementById("root");

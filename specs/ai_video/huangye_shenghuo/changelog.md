@@ -363,3 +363,130 @@ Auto-updated:
 
 No conflicts found in: 未改其他剧；仓库级改动另记 ai_video_management 361、363
 
+
+## Follow-up 027 — 2026-11-14 23:15:47
+Source: user_input/follow_ups/202611.md - section 027
+Summary: 用户看过整集预览后同意出片：EP01 全集 67 镜按 r3 审查结论跳过草稿直接提交 720p 正片（Seedance，扣积分），提交后轮询下载并记录
+
+Auto-updated:
+- ai_videos/huangye_shenghuo/episodes/ep01/scenes/*/shots/*/renders/ — 原授权720p出片已由后续028补收至67镜；此次重启接续按现存视频与028记录补齐日志，不补造历史请求。
+
+验证: 029接续检查：67个现行剪辑事件视频存在且SHA与时间线一致；原批次生成、失败和回执以各条元数据及ep01/request_log.md为准。正式条齐备不代表独立审片或锁片通过。
+费用: 历史成功条回执合计8580积分；原记录余额差8670积分，差90未归因。本次补记未调用收费服务。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 028 — 2026-11-15 10:36:37
+Source: user_input/follow_ups/202611.md - section 028
+Summary: 接续 Claude 中断的 EP01 出片收尾
+
+Auto-updated:
+- ai_videos/huangye_shenghuo/episodes/ep01/decisions/filming.md、README.md、scenes/*/edit/final/、reviews/ep01_20261115-105419_take_r1及ep01_20261115-175127_take_r2 — 原续跑已补齐67镜、r1十四项完成、三镜质量重出成功及s1本地复用；重启时r2为1/10，未完成工作转029。
+
+验证: 029按现存文件核实：67镜选条SHA与时间线一致、shot_pack 67 ok；r1报告14/14但因下游修改当前标为已作废，保留历史证据；r2尚1/10且gate不通过，不标审片通过。人工听辨、场及整集审查、用户锁片批准未完成。
+费用: 历史三镜重出submit 39c27c66 / 395b39ba / 39192fad回执共400积分；s1复用不收费。本次补记未调用收费服务。
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 029 — 2026-11-15 19:43:49
+Source: user_input/follow_ups/202611.md - section 029
+Summary: 核对 EP01 三镜重出后的审查与剪辑断点并接续
+
+Auto-updated:
+- ai_videos/huangye_shenghuo/README.md — 记录重启断点、已完成粗剪、Kimi额度阻塞及恢复顺序。
+- episodes/ep01/scenes/s5/edit/final/cut_v1.json与s7/edit/final/cut_v1.json — 按已有决定补渲染干净版和标注版，分别79.500秒/102.625秒，720p24fps、无黑段。
+- .audit/adhoc_agents/2026-11-15/huangye-reboot-029/ — resume_validation.json验证67镜完整解码与SHA；episode_candidate/cut_v1.json及episode_findings.json保存415.833秒整集候选和疑点；resume_state.json保留恢复步骤。整集视频在episodes/ep01/edit/final/ep01_final_v1.mp4。
+- reviews/ep01_20261115-194937_cut_r1 — 67镜材料与5项场剪辑审查准备完成，0/5未审；take_r2仍1/10，续审dialogue因Kimi额度失败，未伪造通过。
+- specs/ai_video/huangye_shenghuo/ — 经followup工具补齐027/028历史执行记录，未造历史请求；必需审查入口修复另记ai_video_management/368。
+
+验证: 67镜完整解码无错误、8场时间线与选条SHA无问题、shot_pack 67 ok；整集9979帧、415.833秒、1280x720、24fps，55.917秒疑似镜内切换和4个未检出切点未获独立结论，片尾黑段属计划淡出；r2与cut_r1材料一致但gate均不通过。Kimi实际返回5小时额度用尽。已询问本次是否允许独立Codex替代，尚无答复。未锁片。sync_agent_config、check_agent_skills、workflow_catalog、followup check均执行通过，其他会话未收尾提示保留。
+费用: 本次无新增收费媒体生成。
+
+No conflicts found in: 保留工作区原有探索芯片/血脂等其他会话改动；未改故事、分镜、prompt或视频源条。
+
+
+## Follow-up 030 — 2026-11-15 19:59:34
+Source: user_input/follow_ups/202611.md - section 030
+Summary: 接续三镜重出复核、场剪辑与整集粗剪审查
+
+Auto-updated:
+- 定向take r2完成10/10独立审稿与本人tick：保留1项历史Kimi，9项Codex原生fresh-context；报告SHA在收轮前全一致，收轮不可出片，62项问题逐条登记方案/不适用原因，不代勾、不把未听辨判通过。
+- 渲染s3 v3树冠裁切26秒、s8 v4夜景本地修复候选68秒/1632帧；均未锁片，s8改动使原r2仅作修复前证据，须后续新剪辑复核。旧415.833秒整集候选未包含新版本，不交付。
+- 经审计生成4张图片候选，选s4_st5 v3与s8_st5 v1，备好12秒/6秒完整Prompt候选及验收清单；拟重出两镜估360积分，未提交新增收费视频。10段原音频供实际听辨；README、filming决策与接续审计更新。
+
+验证: 原生9份真实回复归档；10份报告SHA有效；本地渲染完整回读、无黑段；s8 v4剪辑check无问题（ASR尾停提示不当真人台词依据）；正式67镜资料包check一致。MCP一致、8skills、工作流288源；审稿运行时软件与覆盖验证见共用369。
+费用: 4次Codex内置图片生成，使用订阅额度且具体费用未公开；新增扣积分视频0。两镜重出仅估算360积分，未授权/未提交。
+
+No conflicts found in: 保留原素材、旧版本、历史审稿来源及其他会话改动；正式分镜/首帧/Prompt未被候选替换；声音、场/整集审、锁片仍待完成。
+
+
+## Follow-up 031 — 2026-11-21 15:02:14
+Source: user_input/follow_ups/202611.md - section 031
+Summary: 确认整集预览交付要求，提供现有整集 v1 并说明版本限制
+
+Auto-updated:
+- ai_videos/huangye_shenghuo/README.md — 记录 preview 为剪辑好的整集连续播放链接
+- ai_videos/huangye_shenghuo/README.md — 记录 preview 为剪辑好的整集连续播放链接
+
+验证: ffprobe确认整集v1为415.833秒、1280x720并含音轨；HEAD不支持返回404，实际Range GET在5174和8766均返回206 video/mp4及有效MP4文件头；v1未合入s3 v3和s8 v4，未锁片，未宣称QC通过
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 032 — 2026-11-21 15:04:58
+Source: user_input/follow_ups/202611.md - section 032
+Summary: 接回整集剪辑元数据并确保页面时间轴匹配实际剪辑版本
+
+Auto-updated:
+- ai_videos/huangye_shenghuo/episodes/ep01/edit/final/cut_v1.json — 从既有审计恢复与整集MP4指纹一致的剪辑元数据
+- ai_videos/huangye_shenghuo/episodes/ep01/preview.json — 标明粗剪v1与未合入版本
+- ai_videos/huangye_shenghuo/README.md — 引用共用预览标准
+
+验证: 整集SHA256=15bb5533f69751ee1a728de07b921ffeacf7c03b2868c0ce9cf75e86da1102e9；API返回415.833秒与8场绑定版本；浏览器host不可用，实际播放点击未验；QC仍未通过，未锁片
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 033 — 2026-11-21 15:48:46
+Source: user_input/follow_ups/202611.md - section 033
+Summary: 检查现有整集接缝并制作新的精剪与声音衔接候选，独立审查后交预览
+
+Auto-updated:
+- episodes/ep01/scenes/s1–s8/edit/final/cut_vN.json及对应场片 — 精修版本3/3/4/3/2/3/2/6；恢复空地停留、s7重排、s8去灯锅倒退；纯环境声重混
+- episodes/ep01/edit/final/cut_v2.json、cut_v3.json及整集MP4 — 缩短长叠化、J/L尾声与环境铺底；旧版本保留
+- episodes/ep01/preview.json、剧README — 默认精修v3并明确未锁片及遗留问题
+- reviews/ep01_20261121-*、.audit/adhoc_agents/2026-11-21/huangye-fine-033/ — 独立诊断、复核、渲染脚本、来源指纹及机检；用户缺陷2条已登记
+
+验证: v3 SHA256=eaf4bfd64f921120716d5405d04093d59a41c57afd157efbc1e49501fe8b10ec；405.167秒9724帧720p24fps完整解码，无意外切点，黑段仅片尾淡出；-24.21LUFS/-3.30dBTP/0削波样本；2处接缝18.47/21.21dB降至2.94/2.99dB；API验证整集与8场版本，媒体206；独立定向视觉复核修正s8；实际听感、浏览器点击、整集完整QC未完成，按30分钟工作单元边界保留未审，不锁片
+费用: 无新增付费生成，现有素材本地重剪重混
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 034 — 2026-11-21 16:49:13
+Source: user_input/follow_ups/202611.md - section 034
+Summary: 修复033引入的短环境声循环并记录漏检原因
+
+Auto-updated:
+- 与035同一用户反馈；压缩后未看到inbox而重复登记。修复及验证统一记录035。
+
+验证: 核对034与035指令同一；034仅合并登记，不表示成片通过
+费用: 无
+
+No conflicts found in: （未单独核查）
+
+
+## Follow-up 035 — 2026-11-21 16:59:35
+Source: user_input/follow_ups/202611.md - section 035
+Summary: 撤除全片人为短循环铺底并核查导出，不把机器检查冒充听审
+
+Auto-updated:
+- 制作整集v4，八场撤除短donor循环；独立技术复核后把无有效handle的80/100ms淡化减至3ms。v3视频流原样复制；preview与README明确候选、未听审，补剧级回归要求。034重复登记合并。
+
+验证: v4 SHA beb84d258cfb67f59b5ef58d56f0c4be78e3c5ca01c221a5f0dcb43862695bc5；405.167秒9724帧；视频流与v3相同。全解码无错误及削顶，-24.50LUFS/-2.92dBTP；旧循环周期相关最高0.0173。独立技术复核报告no_loop_035/independent_review_v2.md；八处原条尾端低谷仍待听，当前无音频听辨能力，实际听审未完成，不放行。媒体Range206。
+费用: 仅本机处理，无收费请求
+
+No conflicts found in: 保留旧版及其他会话改动；原素材未改
+

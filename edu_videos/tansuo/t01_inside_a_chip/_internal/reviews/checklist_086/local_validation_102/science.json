@@ -1,0 +1,28 @@
+{
+  "agent_id": "agent-18",
+  "worker_id": "chip102_science",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "scope": "l02-l04 bilingual facts and v6_04b only; other science checks retain prior matching evidence",
+  "input_sha256": {
+    "script.md": "c42a75ee190cb4af757b232df4a0547ee680e60637d747738dbfcfdb0725aac6",
+    "script.en.md": "71b5b854938d8d987f7740d72d2930cf4f30285f78e72d438943baebfb4b9dcb",
+    "claims.json": "b060710bb7d8343153c2b7f75789ef409335f6fa172c5b4e9566898c0a40d665",
+    "storyboard/plan_v6.json": "33cd09b6aa627b517ab938590fb6d925a954fb798f13406ca9639e487590d207",
+    "storyboard/science_overlays.json": "4684427b19c7c88dc043b3bb5e52f9af18b9626a0358d0cc48c0e9ff996f2833",
+    "storyboard/chip_operating_vfx.py": "5d6c0d40b3516141795b5ac1a5a858caa440d26d100533c54bda75480dea4f5c",
+    "storyboard/vfx/chip_operating_zh.mp4": "77b0b61e9a1d23902537c4be37f822f29226bd35dc2e79232f716dfb98e78ddf",
+    "storyboard/vfx/chip_operating_en.mp4": "899c20af566eff3db2665331cbc53d209da775de90c84caa74a3a24866953c84",
+    "reviews/checklist_086/chip_operating_contact.png": "929b51d2644997a1a567ab0e517da8439dee28fa43914e9ebc4874b2bbdfce29"
+  },
+  "checks": [
+    {"id":"S00_l03_bilingual","status":"pass","scope":"script.md/script.en.md l02-l04 及 claims C_l03","evidence":"l02 均为多芯片配合且只有部分此类芯片含上百亿个开关；l03 均以开关简单通断与手机计算之间的矛盾提问，未夹带事实断言；l04 均为继续探索并先把芯片放回托盘。C_l03 正确登记为 dialogue。"},
+    {"id":"S13_chip_operating_vfx","status":"pass","scope":"plan、science_overlays、chip_operating_vfx.py 与双语收据","evidence":"冷白蓝仅为电压/信号变化示意，不是可见光子或电子飞驰；琥珀仅为局部电子漂移；base_scene 不变，仅裁剪缩放模拟镜头运动。中英图例均标 signal change/electron drift (illustration) 和结构固定，未宣称完整计算流程。"},
+    {"id":"V01_vfx_media","status":"pass","scope":"双语 PNG、MP4 参数及中文 MP4 第0/48/96/144帧抽样","evidence":"独立审稿人真实查看双语静帧与 chip_operating_contact.png。四个时间点冷白蓝光迹位置与接力组合明显变化；琥珀始终为少量局部点；线路连接、层状实体与柱结构保持一致。整体轻微平移和尺度变化属于镜头推进。ffprobe 验证双语 MP4 均为 H.264、1280x720、24fps、192帧、8.000秒、无音频流。"}
+  ],
+  "blockers": [],
+  "visual_independently_reviewed": true,
+  "limits": "动态验收为当前中文 MP4 四个抽样时间点及局部音频预览程序动画；未逐帧检查全部192帧，不代表未来 Seedance 动态成片审查，也不评价华丽程度。",
+  "summary": "l02-l04 双语语义与 v6_04b 科学契约、静帧和抽样动态均无 blocker。"
+}

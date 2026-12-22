@@ -1,0 +1,292 @@
+{
+  "review_id": "revision222.spoken.final",
+  "worker_id": "agent-27",
+  "runtime": "kimi",
+  "independent": true,
+  "reviewer_role": "独立中文口语审稿人（非作者）",
+  "source_version": "v7.2",
+  "review_round": "极短开场与 l02→l10 定点复核",
+  "verdict": "failed",
+  "passed": false,
+  "summary": {
+    "reviewed_lines": [
+      "l01",
+      "l02",
+      "l10"
+    ],
+    "passed_lines": [
+      "l01",
+      "l10"
+    ],
+    "failed_lines": [
+      "l02"
+    ],
+    "remaining_blocker_count": 1,
+    "zh_opening": "passed",
+    "en_opening": "failed",
+    "zh_l02_to_l10": "passed",
+    "en_l02_to_l10": "failed"
+  },
+  "inputs": [
+    {
+      "language": "zh",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "a475df9c6f23ad3c9d530a2bdf96d1a6235176ae49ae6fb018505fe3a72066c4"
+    },
+    {
+      "language": "en",
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "45a7f2d67f27151fb535a54c1cc4decc48c60bf92f99f57e8ad8f9be164c961d"
+    }
+  ],
+  "method": {
+    "skill": "project talkstyle-skill v0.1",
+    "sequence": "先按当下处境写自然说法，再对照当前 l01/l02/l10；逐句检查中文 D1–D6，并检查英文口语、语义对应和相邻承接。",
+    "natural_opening_medium": "文本即兴，不是发声朗读；未合成或播放音频。",
+    "dictionary_validation": {
+      "zh_dict_mcp_available": false,
+      "performed": false,
+      "qualification": "未调用 zh-dict-mcp；D1 是保守文本语义判断，不宣称完成字典验证。"
+    },
+    "d6_boundary": "D6 判句内顺序；l02→l10 的跨话轮与场景承接另列 adjacent_flow。"
+  },
+  "natural_opening_first": {
+    "l01": "手机拍的夜景，是怎么变亮的？",
+    "l02": "靠芯片处理照片。我们进去看看。",
+    "l02_english": "The phone's chip processes the photo. Let's go inside and see how.",
+    "comparison": "当前中文比自然说法更短，但仍保留问题、概括回答和进入芯片的行动；当前英文 compute it 没有同样清楚的宾语。"
+  },
+  "line_reviews": [
+    {
+      "line": "l01",
+      "speaker": "凯",
+      "zh": "手机夜景怎么变亮的？",
+      "en": "How does Night mode brighten a photo?",
+      "intent": {
+        "passed": true,
+        "evidence": "用一个直接问题询问夜景照片变亮的原因，符合新手当下反应。"
+      },
+      "spoken_naturalness": {
+        "passed": true,
+        "evidence": "‘手机夜景’是手机夜景拍摄或夜景照片的自然简称；省略‘拍的’和‘照片’不妨碍口语理解。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "字面直接询问手机夜景变亮的方式，无活比喻、反语或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "单句提问，无对仗、排比、押韵或装饰性反复。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "用词常见，句法简单，没有术语堆叠或长嵌套。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "‘手机夜景’在当前夜景照片语境中指向手机拍摄的夜景效果；英文 Night mode 和 a photo 明确对应同一意图。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "只保留核心问题，没有客套铺垫、冗余动名词或同义反复。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "先提出观察对象‘手机夜景’，再询问‘怎么变亮’，问句内部顺序直接。"
+        }
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "How does Night mode brighten a photo? 是清楚、自然的直接提问。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "两稿都询问手机夜景照片如何变亮；英文把中文简称展开为 Night mode 和 photo，没有改变意图。"
+      },
+      "verdict": "passed"
+    },
+    {
+      "line": "l02",
+      "speaker": "林",
+      "zh": "靠芯片计算，我们进去看看。",
+      "en": "The phone's chips compute it. Let's go inside.",
+      "intent": {
+        "passed": true,
+        "evidence": "先给出芯片计算这一概括回答，再进入芯片寻找具体机制，意图成立。"
+      },
+      "spoken_naturalness": {
+        "zh_passed": true,
+        "zh_evidence": "‘靠芯片计算’能自然概括回答，‘进去’承接芯片；短但没有缺掉当前话轮所需的回答和行动。",
+        "en_passed": false,
+        "en_evidence": "The phone's chips compute it 中 it 没有清楚的计算对象；compute a photo 或 compute brightening 都不是这里自然的英文表达。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "中文直陈‘芯片计算’和‘进去看看’，无修辞替代。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "两个短分句不是对仗或排比，没有为字数整齐添加装饰。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "中文用词常见，句法极简，无生僻字、古汉语或长嵌套。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "中文‘进去’唯一承接本句的‘芯片’；英文复数 chips 与 it 的指代问题另列英文 blocker，不混作中文 D4 失败。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "前半句回答，后半句行动；删除任一部分都会损失当前话轮信息。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "按‘概括回答→进入查看’排列，答问和行动顺序正确。"
+        }
+      },
+      "adjacent_flow": {
+        "zh_passed": true,
+        "zh_evidence": "l02 进入芯片，l10 落到薄硅片并看到晶体管和金属线，空间承接成立。",
+        "en_passed": false,
+        "en_evidence": "复数 The phone's chips 后的 Let's go inside 未明确进入哪一颗；l10 随即转为单数 This thin piece of silicon，英文承接不够明确。"
+      },
+      "english_spoken_check": {
+        "passed": false,
+        "evidence": "需要明确处理对象，例如处理照片或执行计算；compute it 既含糊也不如中文‘靠芯片计算’自然。"
+      },
+      "bilingual_semantics": {
+        "broad_intent_passed": true,
+        "evidence": "两稿都想表达芯片负责计算并进入芯片查看；blocker 是英文指代与口语自然度，不是中文意图或整体方向错译。"
+      },
+      "verdict": "failed",
+      "blocker_ids": [
+        "B01"
+      ]
+    },
+    {
+      "line": "l10",
+      "speaker": "林",
+      "zh": "这片薄硅片上有很多晶体管，金属线把它们彼此连起来，也接到芯片外面。先别管有多少个，我们就挑一个来看。",
+      "en": "This thin piece of silicon holds many transistors. Metal lines connect them to one another and to the outside of the chip. Let's forget the count for now and just pick one.",
+      "natural_opening_first": "这片硅上有很多晶体管，金属线把它们连起来，也连到芯片外面。先别管总数，我们挑一个看。",
+      "intent": {
+        "passed": true,
+        "evidence": "进入芯片后先交代所在结构和互连，再收束到一个晶体管，承接目标明确。"
+      },
+      "spoken_naturalness": {
+        "passed": true,
+        "evidence": "‘这片薄硅片’给出到达后的具体对象，随后用‘先别管……我们就……’自然缩小观察范围。"
+      },
+      "dimensions": {
+        "D1": {
+          "status": "pass",
+          "evidence": "硅片、晶体管、金属线、连接和挑选都按字面使用，无活比喻或暗示。"
+        },
+        "D2": {
+          "status": "pass",
+          "evidence": "无对仗、排比、押韵、字数对齐或装饰性反复。"
+        },
+        "D3": {
+          "status": "pass",
+          "evidence": "无生僻字、文言、未展开缩写或长嵌套；晶体管是当前直接观察对象。"
+        },
+        "D4": {
+          "status": "pass",
+          "evidence": "‘它们’回指晶体管；‘这片薄硅片’在中文里明确承接 l02 进入的芯片。"
+        },
+        "D5": {
+          "status": "pass",
+          "evidence": "整体结构、内外互连和收束范围均承载信息，无客套或句内同义反复。"
+        },
+        "D6": {
+          "status": "pass",
+          "evidence": "按‘整体结构→暂时忽略数量→挑选一个’排列，主次顺序清楚。"
+        }
+      },
+      "adjacent_flow": {
+        "zh_passed": true,
+        "zh_evidence": "中文形成‘进去看看→看到这片薄硅片→挑一个晶体管’的连续动作。",
+        "en_passed": false,
+        "en_evidence": "本句自身清楚，但英文 l02 的复数 chips 没有给 Let's go inside 选定进入对象，导致到本句单数硅片的承接仍有缺口。"
+      },
+      "english_spoken_check": {
+        "passed": true,
+        "evidence": "This thin piece of silicon 与后续 one/transistor 本身自然明确；问题来自英文 l02，不要求改本句。"
+      },
+      "bilingual_semantics": {
+        "passed": true,
+        "evidence": "中英均交代薄硅片上的晶体管及内外互连，再决定挑一个观察。"
+      },
+      "verdict": "passed"
+    }
+  ],
+  "opening_rhythm": {
+    "zh": {
+      "verdict": "passed",
+      "evidence": "l01 只问夜景怎样变亮，l02 立即回答并进入芯片；没有目录、客套、重复设问或复述对方。极短仍保留‘问题→概括回答→行动’。"
+    },
+    "en": {
+      "verdict": "failed",
+      "evidence": "句数虽短，但 compute it 的宾语与 chips/inside 的指代不清楚，不能以极短为由豁免。"
+    },
+    "duration_qualification": "只能确认文本极短；未真实听审，不能据此验证实际十秒、语速或停顿。"
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "status": "open",
+      "severity": "blocker",
+      "lines": [
+        "l02",
+        "l10"
+      ],
+      "languages": [
+        "en"
+      ],
+      "categories": [
+        "english_spoken_naturalness",
+        "reference_clarity",
+        "l02_l10_transition"
+      ],
+      "finding": "英文 l02 的 compute it 没有明确、自然的计算对象；复数 chips 后的 Let's go inside 也未明确进入哪一颗芯片，使得到 l10 单片硅的承接不如中文清楚。",
+      "evidence": [
+        "l01 询问 Night mode brighten a photo，并未提供可直接作为 compute it 中 it 的名词性计算对象。",
+        "英文用 The phone's chips 复数，随后用 inside 单数空间方向，l10 则是 This thin piece of silicon 单数。",
+        "中文 l02→l10 没有该问题，因此只需修英文表达并重审这一过渡。"
+      ],
+      "minimum_fix": "英文用明确的处理或计算对象替代 compute it，并让进入的对象与 l10 的单片硅一致，例如明确手机的芯片或主处理器后再 go inside；修改后复核 l01/l02 和 l02→l10。",
+      "blocker_remaining": true
+    }
+  ],
+  "remaining_blockers": [
+    "B01"
+  ],
+  "scope": {
+    "detailed_reviewed_lines": [
+      "l01",
+      "l02",
+      "l10"
+    ],
+    "not_reopened": [
+      "l11 及以后未改句",
+      "旧审结论",
+      "视觉动作与镜头时长"
+    ],
+    "script_modified": false
+  },
+  "audio_review": {
+    "performed": false,
+    "statement": "未真实听审",
+    "not_reviewed": [
+      "真实配音及旧配音",
+      "音色与发音",
+      "实际语速、停顿与开场秒数",
+      "口型与音画同步",
+      "整集音频试听"
+    ]
+  },
+  "qualification": "failed 表示当前双稿 SHA 下仍有英文 B01；中文 l01/l02、极短开场和 l02→l10 均通过，l10 自身通过。未真实听审，不能据此判定实际十秒、配音自然度、发音、口型或用户试听。"
+}

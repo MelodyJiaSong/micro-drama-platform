@@ -1,7 +1,7 @@
 """审查单索引（follow-up 333）：左侧导航「审查单」一类要列出所有剧的审查单。
 
-审查单由 `tools/review_run.py`（短剧）与 `tools/edu_review.py`（教学视频 `edu_videos/<系列>/<知识点>/reviews/lines_rN/`）写在 `ai_videos/<剧>/reviews/<集>_<时间>_<阶段>_r<轮>/checklist.json`
-（剧在系列下时多一层：`ai_videos/<系列>/<剧>/reviews/…`）。这里只读、只摘要：标题、状态、轮次、几位审稿人打了勾、
+审查单由 `tools/review_run.py`（短剧）与 `tools/edu_review.py`（教学视频 `edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/`）写在 `ai_videos/<剧>/_internal/reviews/<集>_<时间>_<阶段>_r<轮>/checklist.json`
+（剧在系列下时多一层：`ai_videos/<系列>/<剧>/_internal/reviews/…`）。这里只读、只摘要：标题、状态、轮次、几位审稿人打了勾、
 各严重度的问题数；细节由页面再读 checklist.json 与报告。只扫这两层固定位置，不 rglob 整棵 ai_videos。
 """
 from __future__ import annotations
@@ -12,14 +12,14 @@ from typing import Any
 
 from libs.common.exposed_tree import ExposedTree
 from libs.infrastructure.daos.review_run__dao import ReviewRunDao
+from tools.internal_archive import InternalArchive
 
 SEVERITIES = ("重出", "可剪", "记录", "存疑")
-PATTERNS = ("ai_videos/*/reviews/*/checklist.json", "ai_videos/*/*/reviews/*/checklist.json",
-            # 教学视频的台词审（tools/edu_review.py new，用户 2026-11-08「审查结果记录在审查单下面」）
-            "edu_videos/*/*/reviews/*/checklist.json")
+PATTERNS = ("ai_videos/*/_internal/reviews/*/checklist.json", "ai_videos/*/*/_internal/reviews/*/checklist.json",
+            "edu_videos/*/*/_internal/reviews/*/checklist.json", "edu_videos/*/*/*/*/_internal/reviews/*/checklist.json")
 # 一张审查单的目录（与 PATTERNS 同两层）。checklist.json 会超过通用 /api/file 的 1 MiB 上限（v5 双审单常到 1.5 MB），
 # 审查页经 /api/review-runs/checklist 单独读，上限放宽到 16 MiB。
-RUN_DIR = re.compile(r"^(?:ai_videos/(?:[^/]+/){1,2}|edu_videos/[^/]+/[^/]+/)reviews/[^/]+$")
+RUN_DIR = re.compile(r"^(?:ai_videos/(?:[^/]+/){1,2}|edu_videos/(?:[^/]+/)+)_internal/reviews/[^/]+$")
 CHECKLIST_MAX_BYTES = 16 * 1024 * 1024
 
 
@@ -43,7 +43,7 @@ class ReviewRunReader:
                     continue
                 if isinstance(run, dict):
                     summary = self._summary(rel_dir, run)
-                    summary["corrections"] = (file.parent / "corrections.json").is_file()   # 左侧导航每轮的「修复」入口
+                    summary["corrections"] = InternalArchive.exists(file.parent / "corrections.json")   # 左侧导航每轮的「修复」入口
                     runs.append(summary)
         runs.sort(key=lambda r: r["created_at"], reverse=True)
         return ReviewRunDao(runs)
@@ -70,7 +70,7 @@ class ReviewRunReader:
             for key, value in (item.get("findings") or {}).items():
                 if key in totals and isinstance(value, int):
                     totals[key] += value
-        drama = rel_dir.rsplit("/reviews/", 1)[0]
+        drama = rel_dir.rsplit("/_internal/reviews/", 1)[0]
         return {
             "dir": rel_dir, "drama": drama, "drama_name": drama.rsplit("/", 1)[-1],
             "id": str(run.get("id", rel_dir.rsplit("/", 1)[-1])), "title": str(run.get("title", "")),

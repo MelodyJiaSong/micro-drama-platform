@@ -1,0 +1,3624 @@
+{
+ "version": 5,
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（必须说明原因）",
+   "1": "有问题（问题表里要有对应条目）",
+   "2": "基本没问题，有小瑕疵",
+   "3": "没问题"
+  },
+  "evidence_rule": "打 2 或 3 分必须写证据：指到镜头、秒数、图上位置、文件行或计算数字；没有证据的高分按「没查」处理，打不了勾。",
+  "disagreement": "两位审稿人同一维度分数相差 ≥2，或一人 ≤1、另一人 ≥2，就是分歧，交裁决人。（v6 起单审（v7 随主会话选择 Kimi 或 Codex）：只有一位审稿人时没有分歧与裁决，按这一位的分定。）",
+  "audit": "两人都打 ≥2 的维度，裁决人每个审稿项随机抽 2 维复核证据，专抓两个模型共同的盲点。"
+ },
+ "adjudicator": {
+  "runner": "codex",
+  "model": "codex"
+ },
+ "id": "ep01_20261122-225412_pregen_r1",
+ "chain": "ep01_20261122-225412_pregen_r1",
+ "loop": 1,
+ "max_loops": 2,
+ "parent": "",
+ "title": "去木板与板下生火：受影响范围局部验证",
+ "target": "ai_videos/shike/episodes/ep01",
+ "episode": "ep01",
+ "stage": "pregen",
+ "stage_name": "出片前（故事＋分镜＋prompt＋首帧/故事板）",
+ "gate_stage": true,
+ "scenes": [
+  "s1"
+ ],
+ "created_at": "2026-11-22T22:54:13",
+ "author": "Codex",
+ "known": "",
+ "changes": "",
+ "roster_sha": "4d6f3c8c209656e508cdfe4d7cf9e9a426514e26669b02848e503228f8c17174",
+ "materials": {
+  "ai_videos/shike/episodes/ep01/filming.json#s1": "5a85ad6b887da9c81004f138d1e9bae4f01a2afd8d789fb7a762ee37757664e2",
+  "ai_videos/shike/episodes/ep01/story.json": "b35c8212a47ffbeffe766e4bcea82001cf5a2862fe778863eb3f3eeea3b49cd3",
+  "ai_videos/shike/episodes/ep01/prompts.json#s1": "8cd16259974fc620d43c615aa6c4c7bd79bd3d1208e57bf70394c74cefef420d",
+  "ai_videos/shike/2_世界观人设/characters/c1_Cook/c1_Cook.md": "4b24c91cd7e953916269732f7743da8dc3d4f8134f9de6a5150b131db4f4308f",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st1/资料包/prompt.txt": "70ef1f46b742dd00250f8746f26afbe6aebc12380e8969ec1a863fa0cbecd76b",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st2/资料包/prompt.txt": "c6c5f78db484e4b962c15d339ef5770c723d02d7f0d88524b2c14ad48a0dea3d",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st3/资料包/prompt.txt": "927d91db07255e2c34159c4930831685dfe23b476de9e3ee275a9e0f128427c5",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st4/资料包/prompt.txt": "f2bbfd200f245db3e0e99049d06834f29d7e21f54af070e674b61ae503d82b18",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st5/资料包/prompt.txt": "78d41abe78fa3f5e2df115db312e40aefc1a4ec055d59fa6e5df871524efb6be",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st6/资料包/prompt.txt": "a22839e001c18ed48e829afe88f7f9a4453df0ee30848faa65af659a965889da",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st7/资料包/prompt.txt": "f49775ec90c625928fa5b412638f54e467fef8aba85cc88fb4ddaf8ed2b75cdc",
+  "ai_videos/shike/episodes/ep01/scenes/s1/shots/st8/资料包/prompt.txt": "37c74576e84421f5f0e25f7ab33b2dd2491848aef9616e02aa4ef6ecdf7d9473"
+ },
+ "fp_scope": "scenes",
+ "items": [
+  {
+   "id": "physics",
+   "law": "physics",
+   "law_name": "世界物理",
+   "color": "#c0502e",
+   "scope": [
+    "s1"
+   ],
+   "checks": "重力与支撑（东西被谁、用哪只手托着？有没有悬空、黏在手上）；手的数量（自拍占一只手，其余动作只剩一只手）；道具守恒（凭空出现、消失、变形、数量变化）；道具交接后去向；穿模；身体变形（多手指、肢体扭曲、脸或身体溶解/半透明）；运动物理（滑步、瞬移）；火、烟、水、蒸汽、光影；画面突然溶解成另一画面。 另查效果有没有来源、动作速度像不像真人（P9、P10）（用户 2026-11-10，chuanyue_yiri follow-up 058：EP1 s2 st1 要讲街就是排水沟，成片只有湿路面、她慢吞吞走、踩在干石头上溅水花，审核放行）。",
+   "how": "逐镜看 sheet4.jpg 每一格，盯手、手里的东西、脚和地面、画面边缘进出的物体；疑点用 ffmpeg 加密抽帧或放大裁切确认。对照 spec.md，也指出分镜文字本身做不到、或没交代道具来源与去向的地方。",
+   "blind": false,
+   "must": [
+    {
+     "id": "P1",
+     "text": "手数：自拍镜只剩一只手可用；每个时刻每只手在干什么、有没有多出或少掉的手"
+    },
+    {
+     "id": "P2",
+     "text": "道具来源与去向：每件道具进场时在哪、出场时在哪；没有凭空出现或消失"
+    },
+    {
+     "id": "P3",
+     "text": "交接三段：交接写清从哪拿、交到哪、对方怎么握住或收起；钱、灯、刮板都要"
+    },
+    {
+     "id": "P4",
+     "text": "重力与支撑：没有悬空的物体；放下的东西有支撑；液体、粉末、蒸汽方向对"
+    },
+    {
+     "id": "P5",
+     "text": "身体可行：转身、迈步、上台阶、坐下是真人做得到的，时长够；没有 180° 扭头、滑步"
+    },
+    {
+     "id": "P6",
+     "text": "穿模与距离：人、动物、道具之间的距离够，走位路线不穿墙、不撞人"
+    },
+    {
+     "id": "P7",
+     "text": "服装与动作相容：衣服允许这个动作（短袖不能卷袖、塞进腰里的下摆不会自己跑出来）"
+    },
+    {
+     "id": "P8",
+     "text": "首帧 = 第 0 秒：首帧画的正是第 0 秒的状态，和节拍第一拍接得上"
+    },
+    {
+     "id": "P9",
+     "text": "水花、溅泥、扬尘、影子、反光、湿脚印只出现在有来源的地方（踩在干的石头顶面不溅水，没风不扬尘）"
+    },
+    {
+     "id": "P10",
+     "text": "动作速度像真人：迈一步约 0.5 秒、跨三块垫脚石约 2 秒；分镜给的时长比真实动作长时，是加了别的内容还是把动作拉慢了（拉慢判 ✗）"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/physics.md",
+   "prompt": "items/physics.md",
+   "what": "画面里的东西要遵守真实世界的物理：东西不会悬空、不会凭空出现或消失，手的数量对得上，人走路、拿东西、转身是真人做得到的。",
+   "problem": "生成模型最常犯、观众一眼就看出的硬伤：面包黏在指尖、铜钱悬空、刮板凭空出现、自拍时却两只手都在干活。",
+   "method": [
+    "逐镜按秒走一遍节拍，画一张「手与道具」表：每拍两只手各在干什么、每件道具在哪",
+    "看首帧放大到手和道具，核第 0 秒状态",
+    "按站位图量距离和路线，判断穿模和时长",
+    "每个维度打分并写证据（镜头·秒数·图上位置）"
+   ],
+   "model_why": "看图找细节与空间推理：首帧、站位图里手、道具、支撑、运动是否做得到",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "手数",
+     "question": "自拍镜只剩一只手可用；每个时刻每只手在干什么、有没有多出或少掉的手",
+     "critical": false
+    },
+    {
+     "id": "P2",
+     "name": "道具来源与去向",
+     "question": "每件道具进场时在哪、出场时在哪；没有凭空出现或消失",
+     "critical": false
+    },
+    {
+     "id": "P3",
+     "name": "交接三段",
+     "question": "交接写清从哪拿、交到哪、对方怎么握住或收起；钱、灯、刮板都要",
+     "critical": false
+    },
+    {
+     "id": "P4",
+     "name": "重力与支撑",
+     "question": "没有悬空的物体；放下的东西有支撑；液体、粉末、蒸汽方向对",
+     "critical": false
+    },
+    {
+     "id": "P5",
+     "name": "身体可行",
+     "question": "转身、迈步、上台阶、坐下是真人做得到的，时长够；没有 180° 扭头、滑步",
+     "critical": false
+    },
+    {
+     "id": "P6",
+     "name": "穿模与距离",
+     "question": "人、动物、道具之间的距离够，走位路线不穿墙、不撞人",
+     "critical": false
+    },
+    {
+     "id": "P7",
+     "name": "服装与动作相容",
+     "question": "衣服允许这个动作（短袖不能卷袖、塞进腰里的下摆不会自己跑出来）",
+     "critical": false
+    },
+    {
+     "id": "P8",
+     "name": "首帧 = 第 0 秒",
+     "question": "首帧画的正是第 0 秒的状态，和节拍第一拍接得上",
+     "critical": false
+    },
+    {
+     "id": "P9",
+     "name": "效果有来源",
+     "question": "水花、溅泥、扬尘、影子、反光、湿脚印只出现在有来源的地方（踩在干的石头顶面不溅水，没风不扬尘）",
+     "critical": false
+    },
+    {
+     "id": "P10",
+     "name": "真实速度",
+     "question": "动作速度像真人：迈一步约 0.5 秒、跨三块垫脚石约 2 秒；分镜给的时长比真实动作长时，是加了别的内容还是把动作拉慢了（拉慢判 ✗）",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/physics__a",
+   "ticked_by_list": [
+    "codex/physics__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/physics__a.md",
+     "prompt": "items/physics__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:13",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/physics__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 physics（世界物理）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/physics__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+       "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+       "replied_at": "2026-11-22T22:58:36"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:57:31",
+     "by": "codex/physics__a",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "st3双手托冷板；st8右前方单手握柴；st4/st5各一手握夹；st6左叉右刀，无第三只手职责。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "st8第0秒已燃火柴在手、木纤维与细枝在地；st6第0秒刀叉和深切缝已在位，退出与叉起方向明确。"
+      },
+      "P3": {
+       "score": 0,
+       "evidence": "N/A，本轮无人际物件交接，不套用钱灯交接模板。"
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "五张当前首帧岩片均有两侧石头承托；st6刀叉接触肉，食材留板面；生成图未标定，不从像素断言精确厘米。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "st3初态托板仅降5厘米后退手；st8点火后退手；st6完成已有切缝，不要求额外全身动作或快速搬运。"
+      },
+      "P6": {
+       "score": 2,
+       "evidence": "st8柴杆端点插值在x2.10–2.16时y=1.844–1.772，小于支撑前缘1.86；手火间距约31.4厘米；首帧杆从右前空隙进入。"
+      },
+      "P7": {
+       "score": 3,
+       "evidence": "st3/st8/st4/st5/st6均为橄榄绿卷袖和必要短前臂，热板操作用长柄夹，st6已声明降温。"
+      },
+      "P8": {
+       "score": 3,
+       "evidence": "st8首帧仅柴端火苗、纤维与细枝未燃，符合0秒；st6刀在深切缝、叉稳前片，符合仅断底部连接初态。"
+      },
+      "P9": {
+       "score": 3,
+       "evidence": "st8火源为已燃长火柴，0.7–2秒纤维接火、3–4秒舔细枝；st6下方无火苗，熄火降温经画外时间。"
+      },
+      "P10": {
+       "score": 3,
+       "evidence": "st8四秒只点引火物并退手；st4五秒抬12厘米翻落；st5四秒翻单椒；st6六秒只断少量连接并抬3厘米。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:13",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/physics__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 physics（世界物理）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/physics__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+     "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+     "replied_at": "2026-11-22T22:58:36"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:57:31",
+   "scores": {
+    "P1": {
+     "name": "手数",
+     "a": 3,
+     "a_ev": "st3双手托冷板；st8右前方单手握柴；st4/st5各一手握夹；st6左叉右刀，无第三只手职责。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P2": {
+     "name": "道具来源与去向",
+     "a": 3,
+     "a_ev": "st8第0秒已燃火柴在手、木纤维与细枝在地；st6第0秒刀叉和深切缝已在位，退出与叉起方向明确。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P3": {
+     "name": "交接三段",
+     "a": 0,
+     "a_ev": "N/A，本轮无人际物件交接，不套用钱灯交接模板。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "P4": {
+     "name": "重力与支撑",
+     "a": 2,
+     "a_ev": "五张当前首帧岩片均有两侧石头承托；st6刀叉接触肉，食材留板面；生成图未标定，不从像素断言精确厘米。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 2,
+     "final": 2
+    },
+    "P5": {
+     "name": "身体可行",
+     "a": 3,
+     "a_ev": "st3初态托板仅降5厘米后退手；st8点火后退手；st6完成已有切缝，不要求额外全身动作或快速搬运。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P6": {
+     "name": "穿模与距离",
+     "a": 2,
+     "a_ev": "st8柴杆端点插值在x2.10–2.16时y=1.844–1.772，小于支撑前缘1.86；手火间距约31.4厘米；首帧杆从右前空隙进入。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 2,
+     "final": 2
+    },
+    "P7": {
+     "name": "服装与动作相容",
+     "a": 3,
+     "a_ev": "st3/st8/st4/st5/st6均为橄榄绿卷袖和必要短前臂，热板操作用长柄夹，st6已声明降温。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P8": {
+     "name": "首帧 = 第 0 秒",
+     "a": 3,
+     "a_ev": "st8首帧仅柴端火苗、纤维与细枝未燃，符合0秒；st6刀在深切缝、叉稳前片，符合仅断底部连接初态。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P9": {
+     "name": "效果有来源",
+     "a": 3,
+     "a_ev": "st8火源为已燃长火柴，0.7–2秒纤维接火、3–4秒舔细枝；st6下方无火苗，熄火降温经画外时间。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "P10": {
+     "name": "真实速度",
+     "a": 3,
+     "a_ev": "st8四秒只点引火物并退手；st4五秒抬12厘米翻落；st5四秒翻单椒；st6六秒只断少量连接并抬3厘米。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:57:31",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 0,
+    "P4": 2,
+    "P5": 3,
+    "P6": 2,
+    "P7": 3,
+    "P8": 3,
+    "P9": 3,
+    "P10": 3
+   },
+   "must_result": {
+    "P1": "✓",
+    "P2": "✓",
+    "P3": "✗",
+    "P4": "✓",
+    "P5": "✓",
+    "P6": "✓",
+    "P7": "✓",
+    "P8": "✓",
+    "P9": "✓",
+    "P10": "✓"
+   },
+   "done_at": "2026-11-22T22:57:31"
+  },
+  {
+   "id": "character",
+   "law": "character",
+   "law_name": "人物逻辑",
+   "color": "#7a4fb0",
+   "scope": [
+    "s1"
+   ],
+   "checks": "对每个有戏的人分别代入他自己：此刻知道什么、想要什么、该看向哪里、对别人的话或动作该有什么反应。查视线、反应缺失或不合情理、动作动机、站桩不演、当地人对奇装异服陌生人的反应是否可信、主持人对观众说话的时机。 另查听的人有没有手上的活、反应是否钉在台词的词上，以及关掉声音看人是否像真人（C8、C9，用户 2026-11-10：EP1 s3 Felix 听她说话时僵着、s2 裤子梗僵硬）。 另查动机是否来自人物而不是情节需要（C10），配角反应是否过演（C11）（用户 2026-11-14，chuanyue_yiri follow-up 062：EP1 s3 面包师被问路时「头也不抬、没有任何手势」——为让她猜不出方向硬写的，看着很走戏；她只问一个词「Garum?」，对方和观众都不知道她要什么；最后单独一镜面包师张嘴吸气想喊、摇头笑出声，表情很傻）。",
+   "how": "以 sheet1.jpg 为主，需要时看 sheet4；先读故事稿与人物卡的文字设定。也指出分镜里人物动机或反应写得不清、重出还会错的地方。 跨镜头的情绪与动机（C7）按 materials/junctions.md 逐个接点看上一镜结尾和下一镜开头的情绪。",
+   "blind": false,
+   "must": [
+    {
+     "id": "C1",
+     "text": "知道什么：每个人此刻知道什么、不知道什么，行为不越过他的认知"
+    },
+    {
+     "id": "C2",
+     "text": "想要什么：每个人此刻的目的清楚，动作服务于目的"
+    },
+    {
+     "id": "C3",
+     "text": "视线：每个时刻每个人看向谁，合理（不无缘无故看镜头、不无视身边的怪事）"
+    },
+    {
+     "id": "C4",
+     "text": "反应拍：配角的反应单独占拍，不被吞掉；反应和身份、性格相符"
+    },
+    {
+     "id": "C5",
+     "text": "主持人性格：Riley 的反应符合人设（好奇、敢试、自嘲），对当地人有回应"
+    },
+    {
+     "id": "C6",
+     "text": "路人：路人有合理的反应且不雷同，不抢主笑点"
+    },
+    {
+     "id": "C7",
+     "text": "动机连贯：跨镜头的情绪与动机连得上，没有突然的转变"
+    },
+    {
+     "id": "C10",
+     "text": "每个不寻常的举动（避而不看、不回答、不指方向、突然停住）抛开剧情问「他为什么这么做」：答案只有「情节需要」就 ✗；分镜替他写的心理理由不算数，要看画面上观众能不能读出这个理由"
+    },
+    {
+     "id": "C11",
+     "text": "配角的反应是不是过演：大表情（张大嘴、张嘴吸气、瞪大眼、鼓腮、笑出声）、单独一整镜的反应、比事情本身还大的情绪一律 ✗；宁可少一个反应，不要一张傻脸"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/character.md",
+   "prompt": "items/character.md",
+   "what": "每个人物此刻知道什么、想要什么、该看向谁、该怎么反应，要合乎他的身份和处境；配角的反应拍不能被吞掉。",
+   "problem": "人物「不像真人」：当地人对穿裤子的外国女人毫无反应、面包师眼看她走错路却不看她、观众看不懂人物为什么这么做。",
+   "method": [
+    "为每个有戏的人物写一行「此刻知道 / 想要 / 看向」",
+    "找出被吞掉或雷同的反应拍",
+    "核对主持人的反应是否符合人设"
+   ],
+   "model_why": "读长文本、讲人物动机与反应逻辑",
+   "rubric": [
+    {
+     "id": "C1",
+     "name": "知道什么",
+     "question": "每个人此刻知道什么、不知道什么，行为不越过他的认知",
+     "critical": false
+    },
+    {
+     "id": "C2",
+     "name": "想要什么",
+     "question": "每个人此刻的目的清楚，动作服务于目的",
+     "critical": false
+    },
+    {
+     "id": "C3",
+     "name": "视线",
+     "question": "每个时刻每个人看向谁，合理（不无缘无故看镜头、不无视身边的怪事）",
+     "critical": false
+    },
+    {
+     "id": "C4",
+     "name": "反应拍",
+     "question": "配角的反应单独占拍，不被吞掉；反应和身份、性格相符",
+     "critical": false
+    },
+    {
+     "id": "C5",
+     "name": "主持人性格",
+     "question": "Riley 的反应符合人设（好奇、敢试、自嘲），对当地人有回应",
+     "critical": false
+    },
+    {
+     "id": "C6",
+     "name": "路人",
+     "question": "路人有合理的反应且不雷同，不抢主笑点",
+     "critical": false
+    },
+    {
+     "id": "C7",
+     "name": "动机连贯",
+     "question": "跨镜头的情绪与动机连得上，没有突然的转变",
+     "critical": false
+    },
+    {
+     "id": "C8",
+     "name": "听者在干什么",
+     "question": "别人说话或画面焦点在别人身上时，其余每个人逐秒在做什么：有手上的活、反应钉在台词的具体词上；没有站成摆件的空白段（分镜里没写动作、出片里静止超过 1.5 秒都扣分）",
+     "critical": false
+    },
+    {
+     "id": "C9",
+     "name": "像真人",
+     "question": "把声音关掉看：每个人像活人还是摆件——反应及时（不超过 1.5 秒）、幅度合身份、不僵不夸张；一个梗是否拖成好几拍、同一个梗是否重复用",
+     "critical": false
+    },
+    {
+     "id": "C10",
+     "name": "动机来自人物",
+     "question": "每个不寻常的举动（避而不看、不回答、不指方向、突然停住）抛开剧情问「他为什么这么做」：答案只有「情节需要」就 ✗；分镜替他写的心理理由不算数，要看画面上观众能不能读出这个理由",
+     "critical": false
+    },
+    {
+     "id": "C11",
+     "name": "反应合比例",
+     "question": "配角的反应是不是过演：大表情（张大嘴、张嘴吸气、瞪大眼、鼓腮、笑出声）、单独一整镜的反应、比事情本身还大的情绪一律 ✗；宁可少一个反应，不要一张傻脸",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/character__a",
+   "ticked_by_list": [
+    "codex/character__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/character__a.md",
+     "prompt": "items/character__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:14",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/character__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 character（人物逻辑）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/character__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+       "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+       "replied_at": "2026-11-22T22:58:37"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:55:51",
+     "by": "codex/character__a",
+     "scores": {
+      "C1": {
+       "score": 3,
+       "evidence": "st8空板冷态点火，st6熄火降温后切肉；操作行为没有越过已交代的阶段。"
+      },
+      "C2": {
+       "score": 3,
+       "evidence": "st8用长火柴点燃木纤维再退手，st6切断底部连接再叉起；两次动作目的可直接读出。"
+      },
+      "C3": {
+       "score": 0,
+       "evidence": "不露脸、无眼部，视线没有适用对象。"
+      },
+      "C4": {
+       "score": 0,
+       "evidence": "没有配角或人际反应，模板反应拍不适用。"
+      },
+      "C5": {
+       "score": 0,
+       "evidence": "没有Riley或主持人，不适用旅行博主人设。"
+      },
+      "C6": {
+       "score": 0,
+       "evidence": "没有路人，不适用路人反应。"
+      },
+      "C7": {
+       "score": 3,
+       "evidence": "junctions的st3→st8架稳后点火、st8→st4省略预热、st5→st6省略熄火静置，操作目的连贯；只评文字动机。"
+      },
+      "C8": {
+       "score": 0,
+       "evidence": "无说话人与听者，不适用听者工作及台词触发反应。"
+      },
+      "C9": {
+       "score": 0,
+       "evidence": "未生成视频，不能判断动态手部是否僵硬或反应延迟；未审，不等同通过。"
+      },
+      "C10": {
+       "score": 3,
+       "evidence": "st8接触引火物后退出、st6叉稳再切再叉起，操作本身给出目的；无避答或反常剧情动作。"
+      },
+      "C11": {
+       "score": 0,
+       "evidence": "无配角、脸部或情绪反应，不适用过演维度。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "a1d278c5b76d3ab374a0204796e405c638039e80054eda8ee0dfb6d7825d112f"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:14",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/character__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 character（人物逻辑）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/character__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+     "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+     "replied_at": "2026-11-22T22:58:37"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:55:51",
+   "scores": {
+    "C1": {
+     "name": "知道什么",
+     "a": 3,
+     "a_ev": "st8空板冷态点火，st6熄火降温后切肉；操作行为没有越过已交代的阶段。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "C2": {
+     "name": "想要什么",
+     "a": 3,
+     "a_ev": "st8用长火柴点燃木纤维再退手，st6切断底部连接再叉起；两次动作目的可直接读出。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "C3": {
+     "name": "视线",
+     "a": 0,
+     "a_ev": "不露脸、无眼部，视线没有适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C4": {
+     "name": "反应拍",
+     "a": 0,
+     "a_ev": "没有配角或人际反应，模板反应拍不适用。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C5": {
+     "name": "主持人性格",
+     "a": 0,
+     "a_ev": "没有Riley或主持人，不适用旅行博主人设。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C6": {
+     "name": "路人",
+     "a": 0,
+     "a_ev": "没有路人，不适用路人反应。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C7": {
+     "name": "动机连贯",
+     "a": 3,
+     "a_ev": "junctions的st3→st8架稳后点火、st8→st4省略预热、st5→st6省略熄火静置，操作目的连贯；只评文字动机。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "C8": {
+     "name": "听者在干什么",
+     "a": 0,
+     "a_ev": "无说话人与听者，不适用听者工作及台词触发反应。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C9": {
+     "name": "像真人",
+     "a": 0,
+     "a_ev": "未生成视频，不能判断动态手部是否僵硬或反应延迟；未审，不等同通过。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "C10": {
+     "name": "动机来自人物",
+     "a": 3,
+     "a_ev": "st8接触引火物后退出、st6叉稳再切再叉起，操作本身给出目的；无避答或反常剧情动作。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "C11": {
+     "name": "反应合比例",
+     "a": 0,
+     "a_ev": "无配角、脸部或情绪反应，不适用过演维度。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:55:51",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "C1": 3,
+    "C2": 3,
+    "C3": 0,
+    "C4": 0,
+    "C5": 0,
+    "C6": 0,
+    "C7": 3,
+    "C8": 0,
+    "C9": 0,
+    "C10": 3,
+    "C11": 0
+   },
+   "must_result": {
+    "C1": "✓",
+    "C2": "✓",
+    "C3": "✗",
+    "C4": "✗",
+    "C5": "✗",
+    "C6": "✗",
+    "C7": "✓",
+    "C8": "✗",
+    "C9": "✗",
+    "C10": "✓",
+    "C11": "✗"
+   },
+   "done_at": "2026-11-22T22:55:51"
+  },
+  {
+   "id": "continuity",
+   "law": "continuity",
+   "law_name": "连续性",
+   "color": "#2f74b5",
+   "scope": [
+    "s1"
+   ],
+   "checks": "先建全集道具状态表（钱币逐次核账、食物、器物、灯等），找对不上的地方；服装与头发状态；同场光向与场间时段推进；跳轴与左右对调；场景布置跨镜一致。 另逐个接点看「上一镜结尾 ↔ 下一镜开头」：表演、情绪、视角来源（谁在拍）接不接得上（K8、K9）（用户 2026-11-10，chuanyue_yiri follow-up 056：EP1 s1 st1 他拍全景里低声惊叹「That's Pompeii up there」，下一镜 st2 直接变成自拍里欢快的「Good morning from Pompeii!」——画面和台词都不搭。K5、C7 早就有「接得上」的检查项，但材料是一镜一份，没人逐个接点看，所以漏了）。",
+   "how": "看每场 bounds.jpg（镜头接口两帧）与 scene1.jpg（整场每秒 1 帧），加每镜 spec.md；附上道具状态表。 出片前先看 materials/junctions.md（每个接点上一镜结尾 ↔ 下一镜开头，⚠＝机检的「重新开场」类疑点，ℹ＝视角来源切换）；出片后另看每场 <场>_junctions.md（接点两侧各 4 秒听到的话）。",
+   "blind": false,
+   "must": [
+    {
+     "id": "K1",
+     "text": "道具状态表：逐镜列出每件道具进、出场状态，前后接得上"
+    },
+    {
+     "id": "K2",
+     "text": "钱账：每次付钱前后的枚数和种类，全集账平"
+    },
+    {
+     "id": "K3",
+     "text": "服装与发型：衣服、腰带、布包、头发干湿与发型，镜与镜一致"
+    },
+    {
+     "id": "K4",
+     "text": "光与时间：光向、时段、天色随时间推进合理，同场一致"
+    },
+    {
+     "id": "K5",
+     "text": "站位接续：上一镜结束的位置、朝向接下一镜开始"
+    },
+    {
+     "id": "K6",
+     "text": "环境接续：同一地点的建筑、陈设、路人、动物在各镜一致，没有凭空出现"
+    },
+    {
+     "id": "K7",
+     "text": "跨场引用：台词或画面提到前面的事（面包、方向、钱），前面确实发生过"
+    },
+    {
+     "id": "K8",
+     "text": "逐个接点（materials/junctions.md 每一条，含没有机检标记的）判：上一镜最后一拍的位置、朝向、视线、手里的东西、情绪和音量，和下一镜第 0 秒接得上；接不上时要有切的理由（跳过时间、换地点、反应插入、主观镜头）写在下一镜开头。报告里列接点表：每个接点一行，✓ 或 ✗ 加一句理由"
+    },
+    {
+     "id": "K9",
+     "text": "每镜是谁在拍（自拍 / 跟拍 / 架着的相机 / 主观）；同一刻里来源切换（尤其她正对着一台相机说话，下一镜换成另一台）有没有交代（拿起、放下、架好、递给），或符合本剧视角约定（bible）；和「重新开场」一起出现的一律 ✗"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/continuity.md",
+   "prompt": "items/continuity.md",
+   "what": "跨镜头、跨场的一致：道具状态、钱的账、服装发型、光的方向、站位，前一镜结束的样子和下一镜开始的样子接得上。",
+   "problem": "单镜看都对、连起来就穿帮：钱越花越多、油灯换了四种样子、头发湿了又干、两人左右对调跳轴。",
+   "method": [
+    "建一张全范围的道具 / 钱 / 服装 / 光向台账（每镜一行）",
+    "相邻镜头比对结束与开始的状态",
+    "跨场核对台词里引用的前事",
+    "台账附在报告里",
+    "逐个接点（junctions.md 全部条目，不只看带 ⚠ 的）判 K8、K9，报告里附接点表：接点、✓/✗、理由"
+   ],
+   "model_why": "跨镜头记账（道具、钱、服装、光向、站位）+ 看图核对",
+   "rubric": [
+    {
+     "id": "K1",
+     "name": "道具状态表",
+     "question": "逐镜列出每件道具进、出场状态，前后接得上",
+     "critical": false
+    },
+    {
+     "id": "K2",
+     "name": "钱账",
+     "question": "每次付钱前后的枚数和种类，全集账平",
+     "critical": false
+    },
+    {
+     "id": "K3",
+     "name": "服装与发型",
+     "question": "衣服、腰带、布包、头发干湿与发型，镜与镜一致",
+     "critical": false
+    },
+    {
+     "id": "K4",
+     "name": "光与时间",
+     "question": "光向、时段、天色随时间推进合理，同场一致",
+     "critical": false
+    },
+    {
+     "id": "K5",
+     "name": "站位接续",
+     "question": "上一镜结束的位置、朝向接下一镜开始",
+     "critical": false
+    },
+    {
+     "id": "K6",
+     "name": "环境接续",
+     "question": "同一地点的建筑、陈设、路人、动物在各镜一致，没有凭空出现",
+     "critical": false
+    },
+    {
+     "id": "K7",
+     "name": "跨场引用",
+     "question": "台词或画面提到前面的事（面包、方向、钱），前面确实发生过",
+     "critical": false
+    },
+    {
+     "id": "K8",
+     "name": "镜间接点",
+     "question": "逐个接点（materials/junctions.md 每一条，含没有机检标记的）判：上一镜最后一拍的位置、朝向、视线、手里的东西、情绪和音量，和下一镜第 0 秒接得上；接不上时要有切的理由（跳过时间、换地点、反应插入、主观镜头）写在下一镜开头。报告里列接点表：每个接点一行，✓ 或 ✗ 加一句理由",
+     "critical": false
+    },
+    {
+     "id": "K9",
+     "name": "视角来源",
+     "question": "每镜是谁在拍（自拍 / 跟拍 / 架着的相机 / 主观）；同一刻里来源切换（尤其她正对着一台相机说话，下一镜换成另一台）有没有交代（拿起、放下、架好、递给），或符合本剧视角约定（bible）；和「重新开场」一起出现的一律 ✗",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/continuity__a",
+   "ticked_by_list": [
+    "codex/continuity__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/continuity__a.md",
+     "prompt": "items/continuity__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:14",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/continuity__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 continuity（连续性）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/continuity__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+       "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+       "replied_at": "2026-11-22T22:58:37"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:57:37",
+     "by": "codex/continuity__a",
+     "scores": {
+      "K1": {
+       "score": 3,
+       "evidence": "下表八镜保持同一岩片；st8空板与引火物、st4肉先入场、st5七件配菜、st6原餐食切片都有画外阶段。"
+      },
+      "K2": {
+       "score": 0,
+       "evidence": "N/A，全片无钱币或购买交易。"
+      },
+      "K3": {
+       "score": 3,
+       "evidence": "已看五张当前首帧均为相同棕肤色手与橄榄绿袖口，无本轮新增服装或发型状态；头部不入画。"
+      },
+      "K4": {
+       "score": 3,
+       "evidence": "五张首帧维持阴天冷绿溪岸，st8仅柴端局部暖火；st6无明火，文字明确经过烹饪降温静置。"
+      },
+      "K5": {
+       "score": 3,
+       "evidence": "st3远侧双手→st8右前单手→st4/st5右侧夹→st6近侧刀叉，各镜独立架机且有省略，未宣称连续人体走位。"
+      },
+      "K6": {
+       "score": 2,
+       "evidence": "五张首帧皆为同类砾石溪岸、黑岩片与双石支撑；st6无木板盘碟；静图未标定，不将边缘细微变化当厘米级一致。"
+      },
+      "K7": {
+       "score": 0,
+       "evidence": "N/A，单场无对白，无跨场台词引用需核账。"
+      },
+      "K8": {
+       "score": 3,
+       "evidence": "逐一核对下表七个接点；st7干燥、st8后预热与首面煎制、st5后熄火静置皆有明确时间省略。"
+      },
+      "K9": {
+       "score": 3,
+       "evidence": "八镜camera均固定架设，spec和Prompt有明确相机来源；junctions的“未写”是提取缺省，无自拍或换持相机动作矛盾。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:14",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/continuity__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 continuity（连续性）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/continuity__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+     "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+     "replied_at": "2026-11-22T22:58:37"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:57:37",
+   "scores": {
+    "K1": {
+     "name": "道具状态表",
+     "a": 3,
+     "a_ev": "下表八镜保持同一岩片；st8空板与引火物、st4肉先入场、st5七件配菜、st6原餐食切片都有画外阶段。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "K2": {
+     "name": "钱账",
+     "a": 0,
+     "a_ev": "N/A，全片无钱币或购买交易。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "K3": {
+     "name": "服装与发型",
+     "a": 3,
+     "a_ev": "已看五张当前首帧均为相同棕肤色手与橄榄绿袖口，无本轮新增服装或发型状态；头部不入画。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "K4": {
+     "name": "光与时间",
+     "a": 3,
+     "a_ev": "五张首帧维持阴天冷绿溪岸，st8仅柴端局部暖火；st6无明火，文字明确经过烹饪降温静置。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "K5": {
+     "name": "站位接续",
+     "a": 3,
+     "a_ev": "st3远侧双手→st8右前单手→st4/st5右侧夹→st6近侧刀叉，各镜独立架机且有省略，未宣称连续人体走位。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "K6": {
+     "name": "环境接续",
+     "a": 2,
+     "a_ev": "五张首帧皆为同类砾石溪岸、黑岩片与双石支撑；st6无木板盘碟；静图未标定，不将边缘细微变化当厘米级一致。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 2,
+     "final": 2
+    },
+    "K7": {
+     "name": "跨场引用",
+     "a": 0,
+     "a_ev": "N/A，单场无对白，无跨场台词引用需核账。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "K8": {
+     "name": "镜间接点",
+     "a": 3,
+     "a_ev": "逐一核对下表七个接点；st7干燥、st8后预热与首面煎制、st5后熄火静置皆有明确时间省略。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "K9": {
+     "name": "视角来源",
+     "a": 3,
+     "a_ev": "八镜camera均固定架设，spec和Prompt有明确相机来源；junctions的“未写”是提取缺省，无自拍或换持相机动作矛盾。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:57:37",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "K1": 3,
+    "K2": 0,
+    "K3": 3,
+    "K4": 3,
+    "K5": 3,
+    "K6": 2,
+    "K7": 0,
+    "K8": 3,
+    "K9": 3
+   },
+   "must_result": {
+    "K1": "✓",
+    "K2": "✗",
+    "K3": "✓",
+    "K4": "✓",
+    "K5": "✓",
+    "K6": "✓",
+    "K7": "✗",
+    "K8": "✓",
+    "K9": "✓"
+   },
+   "done_at": "2026-11-22T22:57:37"
+  },
+  {
+   "id": "dialogue",
+   "law": "dialogue",
+   "law_name": "台词（时长与逻辑）",
+   "color": "#1f8a5b",
+   "scope": [
+    "s1"
+   ],
+   "checks": "口语自然度（给改写）；按自然语速念完需要多久、开口前和说完后的留白够不够——不够时修法是延长镜头（到 30 秒上限） / 加镜头 / 加场 / 重写镜头或整场 / 重排节拍，**不删台词、不为语速改句子**（2026-11-08 用户：台词以像真人说话为第一；不为长度或语速删改台词——说不下就延长镜头（到 30 秒上限）、加镜头、加场、重写镜头或整场、重排节拍，镜头跟着台词调）；识别结果与台词不一致处判断是读错还是识别器问题；外语（如拉丁语）语法、时代口吻、发音（另用对应语言模型转写核对）；说话人是否正确；故事稿台词前后逻辑（编号、回收）。 跨镜接续：同一个人在相邻两镜里接着说时，两句连起来读是不是同一个人在同一刻接着说（D7）（用户 2026-11-10，chuanyue_yiri follow-up 056：EP1 s1 st1 他拍全景里低声惊叹「That's Pompeii up there」，下一镜 st2 直接变成自拍里欢快的「Good morning from Pompeii!」——画面和台词都不搭。K5、C7 早就有「接得上」的检查项，但材料是一镜一份，没人逐个接点看，所以漏了）。 跨语言交流要让对方和观众都看懂（D8）（用户 2026-11-14，chuanyue_yiri follow-up 062：EP1 s3 面包师被问路时「头也不抬、没有任何手势」——为让她猜不出方向硬写的，看着很走戏；她只问一个词「Garum?」，对方和观众都不知道她要什么；最后单独一镜面包师张嘴吸气想喊、摇头笑出声，表情很傻）。",
+   "how": "读各镜 spec.md 的台词、节拍、语音识别与区间，加故事稿；可用本机 faster-whisper 重听片段。",
+   "blind": false,
+   "must": [
+    {
+     "id": "D1",
+     "text": "时间够念：按正常语速（约 2.5 词/秒；语速要正常，不能靠说快塞进镜头）算出每句需要的时间与留白（开口前 ≥1 秒、说完后 ≥1.5 秒），给数字；不够时写「镜头要延长到 X 秒 / 节拍怎么重排 / 要加的镜头或场」，不建议删词或改短句子"
+    },
+    {
+     "id": "D2",
+     "text": "节拍对位：台词和动作节拍对得上（说到哪句做哪个动作）"
+    },
+    {
+     "id": "D3",
+     "text": "外语与专名：拉丁语语法与出处、注音进了 prompt；专名不易读错"
+    },
+    {
+     "id": "D4",
+     "text": "台词逻辑：编号、回收、前后说法一致（目标一二、dextram、钱数）"
+    },
+    {
+     "id": "D5",
+     "text": "说话人：每句的说话人对，画内该张嘴的人张嘴，不说话的人不出声"
+    },
+    {
+     "id": "D6",
+     "text": "听得清：环境声不盖过台词；悄悄话、远处的话能听清"
+    },
+    {
+     "id": "D7",
+     "text": "同一个人跨镜头接着说话时，把上一镜最后一句和下一镜第一句连起来出声读：像不像同一个人在同一刻接着说——不重新打招呼、不重复刚说过的地点和名字、情绪和音量的转变有一句话或一个动作交代；有意的重开要在台词里说出来"
+    },
+    {
+     "id": "D8",
+     "text": "Riley 对听不懂英语的人说话时：她的意图有完整说法加手势，对方的回答配了观众看得懂的动作；只有一个词、没有手势的问句 ✗"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/dialogue.md",
+   "prompt": "items/dialogue.md",
+   "what": "台词在给定时间里说得完、说完留出呼吸；拉丁语和专名读得对；台词前后逻辑（编号、回收、谁说的）一致。",
+   "problem": "台词太满被挤压、节奏发急；Vespasian 被读成 Vespalian；「Mission one」编号对不上开场目标。 2026-11-08 用户：过去为卡语速上限把台词改短、改碎，台词因此不自然；改为镜头跟着台词调。",
+   "method": [
+    "用脚本数每句词数，按节拍时段算每句需要的时长与留白（不够就给延长镜头的建议，不建议删词），给出数字",
+    "核外语原文出处、语法与注音",
+    "核台词前后逻辑与回收",
+    "按 materials/junctions.md 逐个有台词的接点，把上一镜最后一句与下一镜第一句连起来出声读（D7）"
+   ],
+   "model_why": "算语速与留白（脚本）、核外语与专名、台词逻辑",
+   "rubric": [
+    {
+     "id": "D1",
+     "name": "说得完",
+     "question": "时间够念：按正常语速（约 2.5 词/秒；语速要正常，不能靠说快塞进镜头）算出每句需要的时间与留白（开口前 ≥1 秒、说完后 ≥1.5 秒），给数字；不够时写「镜头要延长到 X 秒 / 节拍怎么重排 / 要加的镜头或场」，不建议删词或改短句子",
+     "critical": false
+    },
+    {
+     "id": "D2",
+     "name": "节拍对位",
+     "question": "台词和动作节拍对得上（说到哪句做哪个动作）",
+     "critical": false
+    },
+    {
+     "id": "D3",
+     "name": "外语与专名",
+     "question": "拉丁语语法与出处、注音进了 prompt；专名不易读错",
+     "critical": false
+    },
+    {
+     "id": "D4",
+     "name": "台词逻辑",
+     "question": "编号、回收、前后说法一致（目标一二、dextram、钱数）",
+     "critical": false
+    },
+    {
+     "id": "D5",
+     "name": "说话人",
+     "question": "每句的说话人对，画内该张嘴的人张嘴，不说话的人不出声",
+     "critical": false
+    },
+    {
+     "id": "D6",
+     "name": "听得清",
+     "question": "环境声不盖过台词；悄悄话、远处的话能听清",
+     "critical": false
+    },
+    {
+     "id": "D7",
+     "name": "跨镜接续",
+     "question": "同一个人跨镜头接着说话时，把上一镜最后一句和下一镜第一句连起来出声读：像不像同一个人在同一刻接着说——不重新打招呼、不重复刚说过的地点和名字、情绪和音量的转变有一句话或一个动作交代；有意的重开要在台词里说出来",
+     "critical": false
+    },
+    {
+     "id": "D8",
+     "name": "跨语言说清",
+     "question": "Riley 对听不懂英语的人说话时：她的意图有完整说法加手势，对方的回答配了观众看得懂的动作；只有一个词、没有手势的问句 ✗",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/dialogue__a",
+   "ticked_by_list": [
+    "codex/dialogue__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/dialogue__a.md",
+     "prompt": "items/dialogue__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:15",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/dialogue__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 dialogue（台词（时长与逻辑））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/dialogue__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+       "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+       "replied_at": "2026-11-22T22:58:37"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:55:52",
+     "by": "codex/dialogue__a",
+     "scores": {
+      "D1": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D2": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D3": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D4": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D5": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D6": {
+       "score": 0,
+       "evidence": "无台词且没有生成后音轨；对白可懂度不适用，实际环境声与动作声听感未审。"
+      },
+      "D7": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      },
+      "D8": {
+       "score": 0,
+       "evidence": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "87d39da9952b1f787477fba225963429a3d8aeee6064839ec17d48d5f7b54ad2"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:15",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/dialogue__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 dialogue（台词（时长与逻辑））",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/dialogue__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+     "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+     "replied_at": "2026-11-22T22:58:37"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:55:52",
+   "scores": {
+    "D1": {
+     "name": "说得完",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D2": {
+     "name": "节拍对位",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D3": {
+     "name": "外语与专名",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D4": {
+     "name": "台词逻辑",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D5": {
+     "name": "说话人",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D6": {
+     "name": "听得清",
+     "a": 0,
+     "a_ev": "无台词且没有生成后音轨；对白可懂度不适用，实际环境声与动作声听感未审。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D7": {
+     "name": "跨镜接续",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "D8": {
+     "name": "跨语言说清",
+     "a": 0,
+     "a_ev": "lines.md台词0句，八镜spec均标台词（无）；本维度没有对白、外语或说话人适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:55:52",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "D1": 0,
+    "D2": 0,
+    "D3": 0,
+    "D4": 0,
+    "D5": 0,
+    "D6": 0,
+    "D7": 0,
+    "D8": 0
+   },
+   "must_result": {
+    "D1": "✗",
+    "D2": "✗",
+    "D3": "✗",
+    "D4": "✗",
+    "D5": "✗",
+    "D6": "✗",
+    "D7": "✗",
+    "D8": "✗"
+   },
+   "done_at": "2026-11-22T22:55:52"
+  },
+  {
+   "id": "native_ear",
+   "law": "native_ear",
+   "law_name": "母语听感",
+   "color": "#0f766e",
+   "scope": [
+    "s1"
+   ],
+   "checks": "以英语母语观众（美国、英国、加拿大、澳洲的年轻 vlog 观众）的耳朵逐句听 Riley 的英文台词，核心问题只有一个：**一个真人在这个处境下，会不会张嘴这么说**。先做「说出口测试」：每句先遮住原句，只看画面说明（谁、在哪、多累、对谁说、想表达什么），自己写一句真人会怎么说，再揭开原句对比；差得越远越怪。再数修辞痕迹：自问自答（Bed? Found.）、三连排比、停顿抖包袱（…Gone.）、过于工整的对仗、字幕 / 广告文案腔——这些是「写出来的台词」，不是「说出来的话」。再看处境匹配：音量、精力、语气和处境对得上（深夜独处小声、刚被赶出门、嘴里塞着面包）。另外照旧查：中文直译句式、电报式罗列、视角或时态说不通（她是穿越者）、讲解腔、指代不清、观众不懂的词、没落地的笑点。**结构巧妙、笑点工整、回收漂亮都不加分；只有像真人随口说出来才加分。**每句给自然 / 有点怪 / 很怪和更顺的改写：改写只求像真人说话，**长短、词数、语速都不设限**，比原句长也可以（2026-11-08 用户：台词以像真人说话为第一；不为长度或语速删改台词——说不下就延长镜头（到 30 秒上限）、加镜头、加场、重写镜头或整场、重排节拍，镜头跟着台词调）。 另外，镜头切开的地方要连着读：同一个人前一镜最后一句和下一镜第一句，像不像同一个人在同一刻接着说（N10）（用户 2026-11-10，chuanyue_yiri follow-up 056：EP1 s1 st1 他拍全景里低声惊叹「That's Pompeii up there」，下一镜 st2 直接变成自拍里欢快的「Good morning from Pompeii!」——画面和台词都不搭。K5、C7 早就有「接得上」的检查项，但材料是一镜一份，没人逐个接点看，所以漏了）。",
+   "how": "只用 materials/lines.md；用与主会话同运行时的全新独立上下文（Kimi 或 Codex）审；逐句先写自己的说法再看原句（说出口测试）；不得全部判「自然」——必须列出最不像真人说话的至少 5 句并给改写；改写只求自然、前后呼应一致，不考虑长度和语速（说不下由影视改编延长镜头（到 30 秒上限）、加镜头、加场、重写镜头或整场）。",
+   "blind": true,
+   "blind_note": "**你是英语母语观众，盲审：只读 `materials/lines.md`（全集台词按播放顺序，附一句画面说明），不要读 spec.md、story、分镜、prompt 或别的审稿报告。**",
+   "must": [
+    {
+     "id": "N1",
+     "text": "自然度：逐句：母语观众听着自然 / 有点怪 / 很怪"
+    },
+    {
+     "id": "N2",
+     "text": "别扭原因：直译句式、电报式、时态或视角、讲解腔、指代不清、生僻词"
+    },
+    {
+     "id": "N3",
+     "text": "笑点与回收：笑点母语观众接得住；开场目标与结尾、dextram 回收得上"
+    },
+    {
+     "id": "N4",
+     "text": "人设口吻：像一个二十多岁、亲切的旅行博主在说话，前后口吻一致"
+    },
+    {
+     "id": "N5",
+     "text": "改写：每句「有点怪 / 很怪」都给最自然的改写（长度不限）"
+    },
+    {
+     "id": "N6",
+     "text": "最不像真人说话的 5 句：必须列满至少 5 句并排序、各给改写；不允许「全部自然、无可列」"
+    },
+    {
+     "id": "N7",
+     "text": "说出口测试：逐句先遮住原句、按画面说明写自己的说法，再对比原句；原句离真人随口说法越远分越低（写出差距最大的几句的两种说法）"
+    },
+    {
+     "id": "N8",
+     "text": "修辞痕迹：自问自答、三连排比、停顿抖包袱、工整对仗、字幕 / 广告文案腔的句子数；每处都列出，像「写出来的台词」就扣分"
+    },
+    {
+     "id": "N9",
+     "text": "处境匹配：语气、音量、精力和当时处境对得上（深夜独处、刚被赶、边嚼边说、累了一天），不像主持人对镜头念稿"
+    },
+    {
+     "id": "N10",
+     "text": "lines.md 里同一个人相邻两镜的台词连起来读：中间被切开的地方，听着像不像同一个人在同一刻接着说话；像重新开场、重新打招呼、情绪突然换挡的，列出来并给改写（可以加一句过渡，长度不限）"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/native_ear.md",
+   "prompt": "items/native_ear.md",
+   "what": "用英语母语观众的耳朵逐句听 Riley 的英文：真人会不会这么说。盲审，只看台词表，用与主会话同运行时的全新独立上下文（Kimi 或 Codex）审。",
+   "problem": "台词「语法对、母语者听着怪」：中文直译句式、电报式罗列、穿越者视角说不通、讲解腔。原来的台词审稿人没抓到，用户指出后加的。2026-11-08 用户又指出「Okay. Bed? Found. Garum? Tasted. Budget? …Gone」内容没错、两位审稿人都判「自然」，但真人不会这么说：旧问法只问「听不听得懂、别不别扭」，审稿模型又偏爱有设计感的句子。于是加了说出口测试、修辞痕迹计数、处境匹配和强制列句（N6–N9），并明确「结构巧妙不加分」。",
+   "method": [
+    "只读 lines.md，按播放顺序逐句：先遮住原句、看画面说明写自己的说法，再看原句、出声读",
+    "逐句数修辞痕迹（自问自答、三连、停顿抖包袱、对仗、文案腔），核对处境（音量、精力、对谁说）",
+    "每句给结论、原因和最自然的改写（长度不限）；列出最不像真人说话的至少 5 句",
+    "同一个人相邻两镜的台词连起来出声读，切开处像不像接着说（N10）",
+    "最后通读一遍看口吻与回收；结构巧妙不加分"
+   ],
+   "model_why": "英语语感：母语观众听着自然不自然",
+   "rubric": [
+    {
+     "id": "N1",
+     "name": "自然度",
+     "question": "逐句：母语观众听着自然 / 有点怪 / 很怪",
+     "critical": false
+    },
+    {
+     "id": "N2",
+     "name": "别扭原因",
+     "question": "直译句式、电报式、时态或视角、讲解腔、指代不清、生僻词",
+     "critical": false
+    },
+    {
+     "id": "N3",
+     "name": "笑点与回收",
+     "question": "笑点母语观众接得住；开场目标与结尾、dextram 回收得上",
+     "critical": false
+    },
+    {
+     "id": "N4",
+     "name": "人设口吻",
+     "question": "像一个二十多岁、亲切的旅行博主在说话，前后口吻一致",
+     "critical": false
+    },
+    {
+     "id": "N5",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给最自然的改写（长度不限）",
+     "critical": false
+    },
+    {
+     "id": "N6",
+     "name": "最不像真人说话的 5 句",
+     "question": "必须列满至少 5 句并排序、各给改写；不允许「全部自然、无可列」",
+     "critical": false
+    },
+    {
+     "id": "N7",
+     "name": "说出口测试",
+     "question": "逐句先遮住原句、按画面说明写自己的说法，再对比原句；原句离真人随口说法越远分越低（写出差距最大的几句的两种说法）",
+     "critical": false
+    },
+    {
+     "id": "N8",
+     "name": "修辞痕迹",
+     "question": "自问自答、三连排比、停顿抖包袱、工整对仗、字幕 / 广告文案腔的句子数；每处都列出，像「写出来的台词」就扣分",
+     "critical": false
+    },
+    {
+     "id": "N9",
+     "name": "处境匹配",
+     "question": "语气、音量、精力和当时处境对得上（深夜独处、刚被赶、边嚼边说、累了一天），不像主持人对镜头念稿",
+     "critical": false
+    },
+    {
+     "id": "N10",
+     "name": "连着读",
+     "question": "lines.md 里同一个人相邻两镜的台词连起来读：中间被切开的地方，听着像不像同一个人在同一刻接着说话；像重新开场、重新打招呼、情绪突然换挡的，列出来并给改写（可以加一句过渡，长度不限）",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/native_ear__a",
+   "ticked_by_list": [
+    "codex/native_ear__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/native_ear__a.md",
+     "prompt": "items/native_ear__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:16",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/native_ear__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 native_ear（母语听感）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/native_ear__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+       "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+       "replied_at": "2026-11-22T22:58:38"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:55:53",
+     "by": "codex/native_ear__a",
+     "scores": {
+      "N1": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N2": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N3": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N4": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N5": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N6": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N7": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N8": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N9": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      },
+      "N10": {
+       "score": 0,
+       "evidence": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "36a780116fcfba9371648dfecc1de57d202f7c654e633fab5f6cb9c1ce3cf8c3"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:16",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/native_ear__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 native_ear（母语听感）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/native_ear__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+     "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+     "replied_at": "2026-11-22T22:58:38"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:55:53",
+   "scores": {
+    "N1": {
+     "name": "自然度",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N2": {
+     "name": "别扭原因",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N3": {
+     "name": "笑点与回收",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N4": {
+     "name": "人设口吻",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N5": {
+     "name": "改写",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N6": {
+     "name": "最不像真人说话的 5 句",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N7": {
+     "name": "说出口测试",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N8": {
+     "name": "修辞痕迹",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N9": {
+     "name": "处境匹配",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "N10": {
+     "name": "连着读",
+     "a": 0,
+     "a_ev": "materials/lines.md没有台词，英文0句；无母语自然度、旅行博主口吻、修辞或跨镜接话适用对象。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:55:53",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "N1": 0,
+    "N2": 0,
+    "N3": 0,
+    "N4": 0,
+    "N5": 0,
+    "N6": 0,
+    "N7": 0,
+    "N8": 0,
+    "N9": 0,
+    "N10": 0
+   },
+   "must_result": {
+    "N1": "✗",
+    "N2": "✗",
+    "N3": "✗",
+    "N4": "✗",
+    "N5": "✗",
+    "N6": "✗",
+    "N7": "✗",
+    "N8": "✗",
+    "N9": "✗",
+    "N10": "✗"
+   },
+   "done_at": "2026-11-22T22:55:53"
+  },
+  {
+   "id": "era",
+   "law": "era",
+   "law_name": "时代与世界观",
+   "color": "#8a6d1f",
+   "scope": [
+    "s1"
+   ],
+   "checks": "时代可信度（建筑、街道、器物、服装发型、食物；有无现代物件）；系列禁区（以 bible 为准，规则源本身有矛盾也要报）；画面不出现相机、手机、自拍杆、文字；主角服装是否始终符合设定。",
+   "how": "以 scene1.jpg 为主，疑点看 sheet1/sheet4 或自己放大；读 bible 与考据资料；同时检查分镜与 prompt 里会诱发问题的写法。",
+   "blind": false,
+   "must": [
+    {
+     "id": "E1",
+     "text": "器物：器物是公元 75 年庞贝有的（陶灯、双耳罐、铜币），没有现代或中世纪器物"
+    },
+    {
+     "id": "E2",
+     "text": "建筑与材质：抹灰、红瓦、玄武岩石板、凝灰岩；没有城垛、百叶窗、玻璃格窗、托斯卡纳农舍"
+    },
+    {
+     "id": "E3",
+     "text": "服饰与发型：当地人 tunica/palla、男人刮脸；主持人现代旅行装且无首饰"
+    },
+    {
+     "id": "E4",
+     "text": "系列禁区：画面不出现烟柱、白烟、冒白气的山；prompt 不写火山词；维苏威不提"
+    },
+    {
+     "id": "E5",
+     "text": "文字：画面里没有可读的文字、字母、数字（墙、船、招牌、钱币）"
+    },
+    {
+     "id": "E6",
+     "text": "史实一致：台词和画面里的史实与考据一致（地震年份、浴场时间、物价、尿税）"
+    },
+    {
+     "id": "E7",
+     "text": "规则源：场景卡、道具卡、考据负面词里没有和以上冲突的写法"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/era.md",
+   "prompt": "items/era.md",
+   "what": "画面和台词符合公元 75 年的庞贝：器物、建筑、服饰、发型都对；遵守系列禁区（画面不出现烟柱、维苏威不提）；不出现现代物件和文字。",
+   "problem": "穿越剧最怕出戏：中世纪小镇、百叶窗、玻璃灯罩、耳环、相机，或开场城上一缕白烟被当成火山预兆。",
+   "method": [
+    "列出首帧和场景图里看得见的所有器物、建筑构件、衣着，逐项判断年代",
+    "放大找文字和类字母的涂痕",
+    "读 prompt 和卡片找火山词、禁区词",
+    "台词里的史实对照考据 dossier"
+   ],
+   "model_why": "看图认器物建筑服饰，加史实知识",
+   "rubric": [
+    {
+     "id": "E1",
+     "name": "器物",
+     "question": "器物是公元 75 年庞贝有的（陶灯、双耳罐、铜币），没有现代或中世纪器物",
+     "critical": false
+    },
+    {
+     "id": "E2",
+     "name": "建筑与材质",
+     "question": "抹灰、红瓦、玄武岩石板、凝灰岩；没有城垛、百叶窗、玻璃格窗、托斯卡纳农舍",
+     "critical": false
+    },
+    {
+     "id": "E3",
+     "name": "服饰与发型",
+     "question": "当地人 tunica/palla、男人刮脸；主持人现代旅行装且无首饰",
+     "critical": false
+    },
+    {
+     "id": "E4",
+     "name": "系列禁区",
+     "question": "画面不出现烟柱、白烟、冒白气的山；prompt 不写火山词；维苏威不提",
+     "critical": false
+    },
+    {
+     "id": "E5",
+     "name": "文字",
+     "question": "画面里没有可读的文字、字母、数字（墙、船、招牌、钱币）",
+     "critical": false
+    },
+    {
+     "id": "E6",
+     "name": "史实一致",
+     "question": "台词和画面里的史实与考据一致（地震年份、浴场时间、物价、尿税）",
+     "critical": false
+    },
+    {
+     "id": "E7",
+     "name": "规则源",
+     "question": "场景卡、道具卡、考据负面词里没有和以上冲突的写法",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/era__a",
+   "ticked_by_list": [
+    "codex/era__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/era__a.md",
+     "prompt": "items/era__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:15",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/era__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 era（时代与世界观）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/era__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+       "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+       "replied_at": "2026-11-22T22:58:37"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:55:51",
+     "by": "codex/era__a",
+     "scores": {
+      "E1": {
+       "score": 0,
+       "evidence": "本片是现代户外烹饪，庞贝公元75年器物年代维度不适用。"
+      },
+      "E2": {
+       "score": 0,
+       "evidence": "没有庞贝建筑设定，古城建筑材质维度不适用。"
+      },
+      "E3": {
+       "score": 0,
+       "evidence": "无当地人或主持人发型服饰设定，古代服装模板不适用。"
+      },
+      "E4": {
+       "score": 0,
+       "evidence": "维苏威与庞贝火山禁区不适用，不能据此否定正常炉火与热气。"
+      },
+      "E5": {
+       "score": 0,
+       "evidence": "此项需实际看图逐处查文字；本任务只核文字适用性，未看图，保留未审。"
+      },
+      "E6": {
+       "score": 0,
+       "evidence": "无历史台词和庞贝史实，不适用地震、物价、尿税考据。"
+      },
+      "E7": {
+       "score": 0,
+       "evidence": "仅核现代设定适用范围，未重跑完整图像、规则源时代审；庞贝专用规则不适用。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "8a6f957a3e52d73a9ecde16c9a4e61dec2fc8331f1c977d64a42214142dd7b3d"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:15",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/era__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 era（时代与世界观）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/era__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_audience，只分配['character', 'era', 'dialogue', 'native_ear']",
+     "reply": "---\nworker_id: fire_audience\nstage: pregen\nrole: validator\nstatus: complete\nblockers: []\nconfidence: medium\n---\n\n# 局部适用性审稿回执\n\n冻结单：ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1。\n\ncharacter、era、dialogue、native_ear四份报告已写入该单reports/<id>__a.md，并由本审稿人分别运行review_run.py tick；四次均返回「已打勾」、状态done。\n\n未发现本轮局部新major。character仅C1/C2/C7/C10的操作目的文字评3，其余保留0；era、dialogue、native_ear各维均保留0，逐项说明不适用或未审。13秒准备/17秒食物仍合理，前次st3语序与review_scope本轮8镜问题已修。没有查看图片或音轨，不宣称图像时代、文字、手部动态、ASMR通过；native_ear明确未执行英文盲审，仅因lines.md无任何台词做N/A登记。\n\n没有修改制作源、没有调用外部服务、没有代签用户批准。报告写完并tick后冻结，不再改写原报告。",
+     "replied_at": "2026-11-22T22:58:37"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:55:51",
+   "scores": {
+    "E1": {
+     "name": "器物",
+     "a": 0,
+     "a_ev": "本片是现代户外烹饪，庞贝公元75年器物年代维度不适用。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E2": {
+     "name": "建筑与材质",
+     "a": 0,
+     "a_ev": "没有庞贝建筑设定，古城建筑材质维度不适用。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E3": {
+     "name": "服饰与发型",
+     "a": 0,
+     "a_ev": "无当地人或主持人发型服饰设定，古代服装模板不适用。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E4": {
+     "name": "系列禁区",
+     "a": 0,
+     "a_ev": "维苏威与庞贝火山禁区不适用，不能据此否定正常炉火与热气。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E5": {
+     "name": "文字",
+     "a": 0,
+     "a_ev": "此项需实际看图逐处查文字；本任务只核文字适用性，未看图，保留未审。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E6": {
+     "name": "史实一致",
+     "a": 0,
+     "a_ev": "无历史台词和庞贝史实，不适用地震、物价、尿税考据。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "E7": {
+     "name": "规则源",
+     "a": 0,
+     "a_ev": "仅核现代设定适用范围，未重跑完整图像、规则源时代审；庞贝专用规则不适用。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:55:51",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+   },
+   "must_result": {
+    "E1": "✗",
+    "E2": "✗",
+    "E3": "✗",
+    "E4": "✗",
+    "E5": "✗",
+    "E6": "✗",
+    "E7": "✗"
+   },
+   "done_at": "2026-11-22T22:55:51"
+  },
+  {
+   "id": "framing",
+   "law": "framing",
+   "law_name": "镜头规格",
+   "color": "#476070",
+   "scope": [
+    "s1"
+   ],
+   "checks": "节拍逐拍对时间（早了晚了多少）；景别、机位方向、运镜、自拍还是他拍、一镜到底；画内人数；镜组条里模型自己切镜的位置与设计分界；剪辑区间有没有切掉必要拍点；节拍是否过满、景别与动作是否冲突；镜组板与俯视图是否一致（模型会照板子出）。 另查每镜看点画不画得出来（F8）（用户 2026-11-10，chuanyue_yiri follow-up 058：EP1 s2 st1 要讲街就是排水沟，成片只有湿路面、她慢吞吞走、踩在干石头上溅水花，审核放行）。",
+   "how": "把 spec.md 的节拍换算到成片用的区间，对照 sheet4.jpg 的时间码。",
+   "blind": false,
+   "must": [
+    {
+     "id": "F1",
+     "text": "景别与人物大小：按站位图距离与焦距算出的人物画高，和首帧实测相差不超过约 25%"
+    },
+    {
+     "id": "F2",
+     "text": "机位与朝向：站位图的机位方向、首帧的视角、文字的「镜头」三者一致"
+    },
+    {
+     "id": "F3",
+     "text": "画面位置：人和关键道具在画面里的左右上下位置，三处一致"
+    },
+    {
+     "id": "F4",
+     "text": "节拍秒数：动作节拍的秒数排得下（走多远、几秒到），没有挤压"
+    },
+    {
+     "id": "F5",
+     "text": "画内人数：写了几个人就几个人（含 extras），首帧一致"
+    },
+    {
+     "id": "F6",
+     "text": "轴线：同一场前后镜头的左右关系不跳轴"
+    },
+    {
+     "id": "F7",
+     "text": "一镜到底：单镜内不需要切镜；镜头运动写清且做得到"
+    },
+    {
+     "id": "F8",
+     "text": "每镜的 point（这一镜要观众看懂什么）靠哪些画面元素传达；这些元素在 prompt 里写成看得见的具体样子、首帧里就看得到（例：满街流动的水、只有石头顶面是干的）；没写 point 的镜头判 ✗"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/framing.md",
+   "prompt": "items/framing.md",
+   "what": "镜头规格：景别、机位、取景、人在画面里多大、节拍的秒数、画内人数，都和分镜、俯视站位图、首帧三者一致。",
+   "problem": "模型会照着首帧和故事板出：首帧画错一格、站位图和首帧对不上，整条视频就跟着错，或中途重新构图。",
+   "method": [
+    "从 overhead.toml 取机位、焦距、人物坐标，算出人物应有的画高和画面位置",
+    "在首帧上实测人物画高和位置，算偏差",
+    "核对机位朝向与首帧视角",
+    "按节拍和走位速度算时间够不够"
+   ],
+   "model_why": "看图 + 几何计算：按站位图算人在画面里多大、在哪，和首帧实测比",
+   "rubric": [
+    {
+     "id": "F1",
+     "name": "景别与人物大小",
+     "question": "按站位图距离与焦距算出的人物画高，和首帧实测相差不超过约 25%",
+     "critical": false
+    },
+    {
+     "id": "F2",
+     "name": "机位与朝向",
+     "question": "站位图的机位方向、首帧的视角、文字的「镜头」三者一致",
+     "critical": false
+    },
+    {
+     "id": "F3",
+     "name": "画面位置",
+     "question": "人和关键道具在画面里的左右上下位置，三处一致",
+     "critical": false
+    },
+    {
+     "id": "F4",
+     "name": "节拍秒数",
+     "question": "动作节拍的秒数排得下（走多远、几秒到），没有挤压",
+     "critical": false
+    },
+    {
+     "id": "F5",
+     "name": "画内人数",
+     "question": "写了几个人就几个人（含 extras），首帧一致",
+     "critical": false
+    },
+    {
+     "id": "F6",
+     "name": "轴线",
+     "question": "同一场前后镜头的左右关系不跳轴",
+     "critical": false
+    },
+    {
+     "id": "F7",
+     "name": "一镜到底",
+     "question": "单镜内不需要切镜；镜头运动写清且做得到",
+     "critical": false
+    },
+    {
+     "id": "F8",
+     "name": "看点画得出来",
+     "question": "每镜的 point（这一镜要观众看懂什么）靠哪些画面元素传达；这些元素在 prompt 里写成看得见的具体样子、首帧里就看得到（例：满街流动的水、只有石头顶面是干的）；没写 point 的镜头判 ✗",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/framing__a",
+   "ticked_by_list": [
+    "codex/framing__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/framing__a.md",
+     "prompt": "items/framing__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:16",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/framing__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 framing（镜头规格）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/framing__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_visual，只分配['framing', 'prompt_text']",
+       "reply": "---\nworker_id: fire_visual\nstage: pregen\nrole: validator\nlevel: framing_and_prompt_text\nwork_unit_id: ep01_followup005\nstatus: complete\nblockers: []\nconfidence: high\n---\n\n已完成冻结单ep01_20261122-225412_pregen_r1的framing/prompt_text局部独立审查，两项均由本人运行review_run tick并见“已打勾”。无major/critical。F1完整人体画高不适用保留0；其余F项3。T2否定措辞、T7重复信息各2分，仅记录；其余T项3。已实际view当前去木板bg、st8、正式st6竖屏图、st1/st5、scene_board与两张overhead_ref。st6正式941×1672，不以旧候选放行。火柴前绕路径几何可行，七件暖色配菜一致。未审视频动态、声音或用户生成批准。\n\n报告已冻结：\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/framing__a.md\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/prompt_text__a.md\n\n本任务未改制作源、未调用外部服务。仓库全局四项收尾检查由主代理合并本轮执行。",
+       "replied_at": "2026-11-22T22:58:38"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:56:36",
+     "by": "codex/framing__a",
+     "scores": {
+      "F1": {
+       "score": 0,
+       "evidence": "本片只有手与食物，完整人物画高及25%人体校准无适用对象；不以AI参考图冒称真实摄影内参。"
+      },
+      "F2": {
+       "score": 3,
+       "evidence": "st8 overhead相机高0.39米、目标高0.04米、水平距约0.606米，对应俯30度；图见岩片顶面及板下火，st6机高0.61018米、目标0.18米、水平距0.61436米对应俯35度，图为近侧俯视。"
+      },
+      "F3": {
+       "score": 3,
+       "evidence": "st8仅右缘一手与斜向火柴，木纤维居板下中央；st6双手从下缘进入、左叉右刀，七件配菜在后、切肉在前，与两镜blocking一致。"
+      },
+      "F4": {
+       "score": 3,
+       "evidence": "总时长2+3+3+3+4+5+4+6=30秒；st8只移火端约1厘米、2–3秒退手，st6预有深缝，1–2.5秒仅切底部连接，3.5–4.5秒抬肉3厘米，动作可排下。"
+      },
+      "F5": {
+       "score": 3,
+       "evidence": "st8首帧只一只右缘手；st6首帧只有两手短前臂，st1无人，未见头脸或完整人物。"
+      },
+      "F6": {
+       "score": 3,
+       "evidence": "st3远侧双手架板后退出，st8操作侧改右前方，st4/st5工具从右进入，st6正面近侧左叉右刀；各镜有明确独立动作及省略，未形成持续动作跳轴。"
+      },
+      "F7": {
+       "score": 3,
+       "evidence": "st8四秒单次点燃并退手，st6六秒单次切断并叉起；两镜固定相机，均能在单一画幅内完成，无需内部切镜。"
+      },
+      "F8": {
+       "score": 3,
+       "evidence": "st8首帧火柴小焰紧邻纤维、细枝与两处支撑同框，能够表现火源；st6深切缝、叉刀、焦壳与七件暖色配菜同框，具有叉起切面的空间。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "bbe83729123b4e1eb8b66e50a897ba555fb8b8ed4bd0dc631b4ec96abb2278e5"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:16",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/framing__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 framing（镜头规格）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/framing__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_visual，只分配['framing', 'prompt_text']",
+     "reply": "---\nworker_id: fire_visual\nstage: pregen\nrole: validator\nlevel: framing_and_prompt_text\nwork_unit_id: ep01_followup005\nstatus: complete\nblockers: []\nconfidence: high\n---\n\n已完成冻结单ep01_20261122-225412_pregen_r1的framing/prompt_text局部独立审查，两项均由本人运行review_run tick并见“已打勾”。无major/critical。F1完整人体画高不适用保留0；其余F项3。T2否定措辞、T7重复信息各2分，仅记录；其余T项3。已实际view当前去木板bg、st8、正式st6竖屏图、st1/st5、scene_board与两张overhead_ref。st6正式941×1672，不以旧候选放行。火柴前绕路径几何可行，七件暖色配菜一致。未审视频动态、声音或用户生成批准。\n\n报告已冻结：\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/framing__a.md\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/prompt_text__a.md\n\n本任务未改制作源、未调用外部服务。仓库全局四项收尾检查由主代理合并本轮执行。",
+     "replied_at": "2026-11-22T22:58:38"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:56:36",
+   "scores": {
+    "F1": {
+     "name": "景别与人物大小",
+     "a": 0,
+     "a_ev": "本片只有手与食物，完整人物画高及25%人体校准无适用对象；不以AI参考图冒称真实摄影内参。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "F2": {
+     "name": "机位与朝向",
+     "a": 3,
+     "a_ev": "st8 overhead相机高0.39米、目标高0.04米、水平距约0.606米，对应俯30度；图见岩片顶面及板下火，st6机高0.61018米、目标0.18米、水平距0.61436米对应俯35度，图为近侧俯视。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F3": {
+     "name": "画面位置",
+     "a": 3,
+     "a_ev": "st8仅右缘一手与斜向火柴，木纤维居板下中央；st6双手从下缘进入、左叉右刀，七件配菜在后、切肉在前，与两镜blocking一致。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F4": {
+     "name": "节拍秒数",
+     "a": 3,
+     "a_ev": "总时长2+3+3+3+4+5+4+6=30秒；st8只移火端约1厘米、2–3秒退手，st6预有深缝，1–2.5秒仅切底部连接，3.5–4.5秒抬肉3厘米，动作可排下。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F5": {
+     "name": "画内人数",
+     "a": 3,
+     "a_ev": "st8首帧只一只右缘手；st6首帧只有两手短前臂，st1无人，未见头脸或完整人物。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F6": {
+     "name": "轴线",
+     "a": 3,
+     "a_ev": "st3远侧双手架板后退出，st8操作侧改右前方，st4/st5工具从右进入，st6正面近侧左叉右刀；各镜有明确独立动作及省略，未形成持续动作跳轴。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F7": {
+     "name": "一镜到底",
+     "a": 3,
+     "a_ev": "st8四秒单次点燃并退手，st6六秒单次切断并叉起；两镜固定相机，均能在单一画幅内完成，无需内部切镜。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "F8": {
+     "name": "看点画得出来",
+     "a": 3,
+     "a_ev": "st8首帧火柴小焰紧邻纤维、细枝与两处支撑同框，能够表现火源；st6深切缝、叉刀、焦壳与七件暖色配菜同框，具有叉起切面的空间。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:56:36",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "F1": 0,
+    "F2": 3,
+    "F3": 3,
+    "F4": 3,
+    "F5": 3,
+    "F6": 3,
+    "F7": 3,
+    "F8": 3
+   },
+   "must_result": {
+    "F1": "✗",
+    "F2": "✓",
+    "F3": "✓",
+    "F4": "✓",
+    "F5": "✓",
+    "F6": "✓",
+    "F7": "✓",
+    "F8": "✓"
+   },
+   "done_at": "2026-11-22T22:56:36"
+  },
+  {
+   "id": "prompt_text",
+   "law": "prompt_text",
+   "law_name": "Prompt 文本",
+   "color": "#5b6b2a",
+   "scope": [
+    "s1"
+   ],
+   "checks": "送给生成模型的文字与参考：过期与图文矛盾；物理上做不到的指令（手数、道具来源）；同一 prompt 内前后矛盾或歧义；节拍过满；镜组 prompt 的镜头切换与分界；系列硬规则与负面词是否写全、有无诱发禁区的词；规则源（bible、场景卡、考据）与 prompt 是否一致。最后给「重出前必须改」清单。",
+   "how": "读 filming.json、prompts.json、各资料包 prompt.txt 与 manifest.json、镜组板与首帧 prompt、人物卡、bible；只在需要验证时看成片。",
+   "blind": false,
+   "must": [
+    {
+     "id": "T1",
+     "text": "自相矛盾：正文要的东西没有被负面词禁掉；同一 prompt 内前后一致"
+    },
+    {
+     "id": "T2",
+     "text": "否定句：正文里没有「没有 X」「看不到 X」这类会招来 X 的否定句"
+    },
+    {
+     "id": "T3",
+     "text": "过期描述：人物、场景、道具描述是现行版本（发色、造型、卡片）"
+    },
+    {
+     "id": "T4",
+     "text": "图文一致：文字和挂的首帧、站位图、场景图一致"
+    },
+    {
+     "id": "T5",
+     "text": "混入别镜：「本场」「场景」行没有把别的镜头的内容带进来"
+    },
+    {
+     "id": "T6",
+     "text": "参考清单：参考图齐全、顺序与用法说明对得上，没有多余或缺失"
+    },
+    {
+     "id": "T7",
+     "text": "长度与重点：prompt 不超长，关键动作写在前面、写得清楚"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/prompt_text.md",
+   "prompt": "items/prompt_text.md",
+   "what": "送给视频模型的 prompt 文字本身：有没有自相矛盾（正文要的东西负面词里禁了）、否定句、过期描述、图文不一致、别镜的内容混进来。",
+   "problem": "prompt 是模型唯一看到的文字：写错一个词，模型就照着错。例如负面词禁了「木桶」、正文却要拉一桶灰浆。",
+   "method": [
+    "逐个读编译后的 prompt.txt 全文",
+    "正文与负面词逐词交叉比对",
+    "对照挂的图看图文是否一致",
+    "对照卡片看描述是否过期"
+   ],
+   "model_why": "逐行读 prompt 找自相矛盾、过期描述、图文不一致",
+   "rubric": [
+    {
+     "id": "T1",
+     "name": "自相矛盾",
+     "question": "正文要的东西没有被负面词禁掉；同一 prompt 内前后一致",
+     "critical": false
+    },
+    {
+     "id": "T2",
+     "name": "否定句",
+     "question": "正文里没有「没有 X」「看不到 X」这类会招来 X 的否定句",
+     "critical": false
+    },
+    {
+     "id": "T3",
+     "name": "过期描述",
+     "question": "人物、场景、道具描述是现行版本（发色、造型、卡片）",
+     "critical": false
+    },
+    {
+     "id": "T4",
+     "name": "图文一致",
+     "question": "文字和挂的首帧、站位图、场景图一致",
+     "critical": false
+    },
+    {
+     "id": "T5",
+     "name": "混入别镜",
+     "question": "「本场」「场景」行没有把别的镜头的内容带进来",
+     "critical": false
+    },
+    {
+     "id": "T6",
+     "name": "参考清单",
+     "question": "参考图齐全、顺序与用法说明对得上，没有多余或缺失",
+     "critical": false
+    },
+    {
+     "id": "T7",
+     "name": "长度与重点",
+     "question": "prompt 不超长，关键动作写在前面、写得清楚",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/prompt_text__a",
+   "ticked_by_list": [
+    "codex/prompt_text__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 2,
+    "存疑": 0
+   },
+   "rows": 2,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/prompt_text__a.md",
+     "prompt": "items/prompt_text__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:17",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/prompt_text__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 prompt_text（Prompt 文本）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/prompt_text__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_visual，只分配['framing', 'prompt_text']",
+       "reply": "---\nworker_id: fire_visual\nstage: pregen\nrole: validator\nlevel: framing_and_prompt_text\nwork_unit_id: ep01_followup005\nstatus: complete\nblockers: []\nconfidence: high\n---\n\n已完成冻结单ep01_20261122-225412_pregen_r1的framing/prompt_text局部独立审查，两项均由本人运行review_run tick并见“已打勾”。无major/critical。F1完整人体画高不适用保留0；其余F项3。T2否定措辞、T7重复信息各2分，仅记录；其余T项3。已实际view当前去木板bg、st8、正式st6竖屏图、st1/st5、scene_board与两张overhead_ref。st6正式941×1672，不以旧候选放行。火柴前绕路径几何可行，七件暖色配菜一致。未审视频动态、声音或用户生成批准。\n\n报告已冻结：\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/framing__a.md\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/prompt_text__a.md\n\n本任务未改制作源、未调用外部服务。仓库全局四项收尾检查由主代理合并本轮执行。",
+       "replied_at": "2026-11-22T22:58:38"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:56:37",
+     "by": "codex/prompt_text__a",
+     "scores": {
+      "T1": {
+       "score": 3,
+       "evidence": "st8仅表现点燃木纤维与细枝，预热在st4前省略；st6写明烹饪完成、熄火充分降温与静置，之后只切底部连接并抬肉3厘米，负面词未禁火柴、岩片、刀叉或暖色配菜。"
+      },
+      "T2": {
+       "score": 2,
+       "evidence": "场景卡及正文仍含“不摆木砧板、盘碟或绿色装饰”，st6有“没有木砧板或盘碟”，st8有“没有牛排或配菜”；属于可压缩否定措辞，当前正向物件范围及实图已明确，无实际错误证据。"
+      },
+      "T3": {
+       "score": 3,
+       "evidence": "st6现行画面与走位均写同岩片中心(2,2)，旧木砧板位置(2.7,2)已退出；st8四秒与30秒八镜版本一致，bg1当前图右平石空置。"
+      },
+      "T4": {
+       "score": 3,
+       "evidence": "st8现行画面改为上部可见空置顶面，匹配首帧；st6正式首帧有前端深切缝及左叉右刀，后部2红2黄彩椒3胡萝卜，与正文一致。"
+      },
+      "T5": {
+       "score": 3,
+       "evidence": "场景行的近水清洗位明确是另一区域，st8灶位空置，st6食物集中同岩片；未把其他镜的倒水、架板动作要求混入本镜动作。"
+      },
+      "T6": {
+       "score": 3,
+       "evidence": "st8/st6 manifest均按首帧、overhead、同一双手、p1岩片、bg1场景五图顺序，key与参考用途相符；st6第一图指向正式st6_first_frame.png而非旧非9:16候选。"
+      },
+      "T7": {
+       "score": 2,
+       "evidence": "st8/st6各有明确动作与分秒段落，但天然石形、冷绿光线和无配乐要求多处重复；新增点火与切肉主动作仍可定位，重复属非阻断简化机会。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 2,
+      "存疑": 0
+     },
+     "rows": 2,
+     "clean": false,
+     "finding_rows": [
+      {
+       "raw": "| st8/st6及场景行 | 0–4 / 0–6 | T2 | 记录 | ③ prompt 或首帧 | 冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现 | 便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料 |",
+       "cells": [
+        "st8/st6及场景行",
+        "0–4 / 0–6",
+        "T2",
+        "记录",
+        "③ prompt 或首帧",
+        "冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现",
+        "便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料"
+       ],
+       "shot": "st8/st6及场景行",
+       "sec": "0–4 / 0–6",
+       "sub": "T2",
+       "sev": "记录",
+       "gate": "③ prompt 或首帧",
+       "evidence": "冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现",
+       "fix": "便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料"
+      },
+      {
+       "raw": "| st8/st6 | 0–4 / 0–6 | T7 | 记录 | ③ prompt 或首帧 | 同一石形和光线在道具/场景/画面/光线/风格重复 | 便宜：后续编译器常规维护可去重，当前局部版无需追加流程 |",
+       "cells": [
+        "st8/st6",
+        "0–4 / 0–6",
+        "T7",
+        "记录",
+        "③ prompt 或首帧",
+        "同一石形和光线在道具/场景/画面/光线/风格重复",
+        "便宜：后续编译器常规维护可去重，当前局部版无需追加流程"
+       ],
+       "shot": "st8/st6",
+       "sec": "0–4 / 0–6",
+       "sub": "T7",
+       "sev": "记录",
+       "gate": "③ prompt 或首帧",
+       "evidence": "同一石形和光线在道具/场景/画面/光线/风格重复",
+       "fix": "便宜：后续编译器常规维护可去重，当前局部版无需追加流程"
+      }
+     ],
+     "report_sha": "badac79d7eaf8fbf66109d9bfe9a081729a9009c7b09b1a0fd5c1851c6672c35"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:17",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/prompt_text__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 prompt_text（Prompt 文本）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/prompt_text__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_visual，只分配['framing', 'prompt_text']",
+     "reply": "---\nworker_id: fire_visual\nstage: pregen\nrole: validator\nlevel: framing_and_prompt_text\nwork_unit_id: ep01_followup005\nstatus: complete\nblockers: []\nconfidence: high\n---\n\n已完成冻结单ep01_20261122-225412_pregen_r1的framing/prompt_text局部独立审查，两项均由本人运行review_run tick并见“已打勾”。无major/critical。F1完整人体画高不适用保留0；其余F项3。T2否定措辞、T7重复信息各2分，仅记录；其余T项3。已实际view当前去木板bg、st8、正式st6竖屏图、st1/st5、scene_board与两张overhead_ref。st6正式941×1672，不以旧候选放行。火柴前绕路径几何可行，七件暖色配菜一致。未审视频动态、声音或用户生成批准。\n\n报告已冻结：\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/framing__a.md\n- ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/prompt_text__a.md\n\n本任务未改制作源、未调用外部服务。仓库全局四项收尾检查由主代理合并本轮执行。",
+     "replied_at": "2026-11-22T22:58:38"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:56:37",
+   "scores": {
+    "T1": {
+     "name": "自相矛盾",
+     "a": 3,
+     "a_ev": "st8仅表现点燃木纤维与细枝，预热在st4前省略；st6写明烹饪完成、熄火充分降温与静置，之后只切底部连接并抬肉3厘米，负面词未禁火柴、岩片、刀叉或暖色配菜。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "T2": {
+     "name": "否定句",
+     "a": 2,
+     "a_ev": "场景卡及正文仍含“不摆木砧板、盘碟或绿色装饰”，st6有“没有木砧板或盘碟”，st8有“没有牛排或配菜”；属于可压缩否定措辞，当前正向物件范围及实图已明确，无实际错误证据。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 2,
+     "final": 2
+    },
+    "T3": {
+     "name": "过期描述",
+     "a": 3,
+     "a_ev": "st6现行画面与走位均写同岩片中心(2,2)，旧木砧板位置(2.7,2)已退出；st8四秒与30秒八镜版本一致，bg1当前图右平石空置。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "T4": {
+     "name": "图文一致",
+     "a": 3,
+     "a_ev": "st8现行画面改为上部可见空置顶面，匹配首帧；st6正式首帧有前端深切缝及左叉右刀，后部2红2黄彩椒3胡萝卜，与正文一致。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "T5": {
+     "name": "混入别镜",
+     "a": 3,
+     "a_ev": "场景行的近水清洗位明确是另一区域，st8灶位空置，st6食物集中同岩片；未把其他镜的倒水、架板动作要求混入本镜动作。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "T6": {
+     "name": "参考清单",
+     "a": 3,
+     "a_ev": "st8/st6 manifest均按首帧、overhead、同一双手、p1岩片、bg1场景五图顺序，key与参考用途相符；st6第一图指向正式st6_first_frame.png而非旧非9:16候选。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "T7": {
+     "name": "长度与重点",
+     "a": 2,
+     "a_ev": "st8/st6各有明确动作与分秒段落，但天然石形、冷绿光线和无配乐要求多处重复；新增点火与切肉主动作仍可定位，重复属非阻断简化机会。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 2,
+     "final": 2
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:56:37",
+   "finding_rows": [
+    {
+     "raw": "| st8/st6及场景行 | 0–4 / 0–6 | T2 | 记录 | ③ prompt 或首帧 | 冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现 | 便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料 |",
+     "cells": [
+      "st8/st6及场景行",
+      "0–4 / 0–6",
+      "T2",
+      "记录",
+      "③ prompt 或首帧",
+      "冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现",
+      "便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料"
+     ],
+     "shot": "st8/st6及场景行",
+     "sec": "0–4 / 0–6",
+     "sub": "T2",
+     "sev": "记录",
+     "gate": "③ prompt 或首帧",
+     "evidence": "冻结版有“不摆木砧板”“没有牛排或配菜”等；当前图准确，未见被否定物件出现",
+     "fix": "便宜：后续常规修订优先保留“空置岩片顶面”“砂砾和石头”等正向范围；本轮不要求重出图或解冻材料",
+     "from": [
+      "a"
+     ]
+    },
+    {
+     "raw": "| st8/st6 | 0–4 / 0–6 | T7 | 记录 | ③ prompt 或首帧 | 同一石形和光线在道具/场景/画面/光线/风格重复 | 便宜：后续编译器常规维护可去重，当前局部版无需追加流程 |",
+     "cells": [
+      "st8/st6",
+      "0–4 / 0–6",
+      "T7",
+      "记录",
+      "③ prompt 或首帧",
+      "同一石形和光线在道具/场景/画面/光线/风格重复",
+      "便宜：后续编译器常规维护可去重，当前局部版无需追加流程"
+     ],
+     "shot": "st8/st6",
+     "sec": "0–4 / 0–6",
+     "sub": "T7",
+     "sev": "记录",
+     "gate": "③ prompt 或首帧",
+     "evidence": "同一石形和光线在道具/场景/画面/光线/风格重复",
+     "fix": "便宜：后续编译器常规维护可去重，当前局部版无需追加流程",
+     "from": [
+      "a"
+     ]
+    }
+   ],
+   "clean": false,
+   "final_scores": {
+    "T1": 3,
+    "T2": 2,
+    "T3": 3,
+    "T4": 3,
+    "T5": 3,
+    "T6": 3,
+    "T7": 2
+   },
+   "must_result": {
+    "T1": "✓",
+    "T2": "✓",
+    "T3": "✓",
+    "T4": "✓",
+    "T5": "✓",
+    "T6": "✓",
+    "T7": "✓"
+   },
+   "done_at": "2026-11-22T22:56:37"
+  },
+  {
+   "id": "role_c1",
+   "law": "role",
+   "law_name": "角色立场·Cook",
+   "color": "#b45309",
+   "scope": [
+    "s1"
+   ],
+   "checks": "你就是「Cook」（c1）。逐镜、逐拍用第一人称回答：我在哪、面对的是谁（他是什么人、懂不懂我的话）、我此刻知道什么、想要什么；然后看分镜给我写的——①我说的话（措辞、长短、语种、音量）面对这个人合不合适、他能不能明白我要什么；②我的手和身体（手势、姿态、距离）合不合我的身份、对方的身份和场合；③我的表情和强度合不合处境（不过演）；④我看谁、什么时候看；⑤别人对我说话、做动作时，我会怎么回应、多快；⑥我做的每件事我自己知道为什么，不是为了剧情。每一条不合适的都写出「此刻的我会怎么说 / 怎么做」。 材料：`materials/roles/c1.md`（你出现的每一镜）。 代入这一个人，逐镜、逐拍判他的语言、肢体、表情、视线、回应、动机（V1–V6）；每条不合适的写出「此刻的我会怎么说 / 怎么做」（用户 2026-11-14，chuanyue_yiri follow-up 063：每一个动作、表情、语言表达都要站在角色的立场上审——我是 Riley，面对一个面包师，只问一个词 Garum 合不合适、我的肢体语言该是什么；站在面包师的立场，我该怎么回应眼前这个陌生女人；这种审查贯穿全片）。 同一位审稿人只扮演这一个人，贯穿整集；台词逐句先从当下所见所闻与意图说出口，再对照原句，中英分别做；方法见 .agents/skills/ai-videos-character-sim/SKILL.md「逐角色说出口审查」（edu_videos follow-up066）。对照行为档案和前几集，抓跨集不一致（V7，用户 2026-11-14，chuanyue_yiri follow-up 064）。",
+   "how": "只读 materials/roles/<你的键>.md（你出现的每一镜原文）和你的人物卡；需要时看 spec.md 与首帧 / 拼图。只用这个人此刻知道的事判断；剧情需要、作者写的心理说明都不算理由。出片后对照拼图看画面里的你。",
+   "blind": false,
+   "must": [
+    {
+     "id": "V1",
+     "text": "我说的话（措辞、长短、语种、音量）面对此刻这个人合不合适；对方听不懂我的语言时，他能不能明白我要什么"
+    },
+    {
+     "id": "V2",
+     "text": "我的手势、姿态、和对方的距离，合不合我的身份、对方的身份和这个场合"
+    },
+    {
+     "id": "V3",
+     "text": "我的表情和强度合不合此刻的处境；不过演、不面无表情"
+    },
+    {
+     "id": "V4",
+     "text": "我看谁、什么时候看；被人问话、递东西时我会看着对方"
+    },
+    {
+     "id": "V5",
+     "text": "别人对我说话、做动作时，我会怎么回应、多快；分镜写的回应是不是此刻的我会给的"
+    },
+    {
+     "id": "V6",
+     "text": "我做的每件事我自己知道为什么；只因为剧情需要的举动判 ✗，作者写的心理说明不算数"
+    },
+    {
+     "id": "V7",
+     "text": "跨集一致：和行为档案（人物目录 behavior.md）、前几集的我对照——说话方式、口头禅、对陌生人的态度、肢体习惯、表情分寸、不会做的事，这一集有没有变；变了要有这一集里看得见的原因，没有原因判 ✗。审完在报告末尾写「## 行为档案增补」：这一集新立住的行为，每条带镜头编号"
+    }
+   ],
+   "status": "done",
+   "report": "reconcile/role_c1.md",
+   "prompt": "items/role_c1.md",
+   "role": "c1",
+   "what": "你就是「Cook」（c1）。逐镜、逐拍用第一人称回答：我在哪、面对的是谁（他是什么人、懂不懂我的话）、我此刻知道什么、想要什么；然后看分镜给我写的——①我说的话（措辞、长短、语种、音量）面对这个人合不合适、他能不能明白我要什么；②我的手和身体（手势、姿态、距离）合不合我的身份、对方的身份和场合；③我的表情和强度合不合处境（不过演）；④我看谁、什么时候看；⑤别人对我说话、做动作时，我会怎么回应、多快；⑥我做的每件事我自己知道为什么，不是为了剧情。每一条不合适的都写出「此刻的我会怎么说 / 怎么做」。 材料：`materials/roles/c1.md`（你出现的每一镜）。 代入这一个人，逐镜、逐拍判他的语言、肢体、表情、视线、回应、动机（V1–V6）；每条不合适的写出「此刻的我会怎么说 / 怎么做」（用户 2026-11-14，chuanyue_yiri follow-up 063：每一个动作、表情、语言表达都要站在角色的立场上审——我是 Riley，面对一个面包师，只问一个词 Garum 合不合适、我的肢体语言该是什么；站在面包师的立场，我该怎么回应眼前这个陌生女人；这种审查贯穿全片）。 同一位审稿人只扮演这一个人，贯穿整集；台词逐句先从当下所见所闻与意图说出口，再对照原句，中英分别做；方法见 .agents/skills/ai-videos-character-sim/SKILL.md「逐角色说出口审查」（edu_videos follow-up066）。对照行为档案和前几集，抓跨集不一致（V7，用户 2026-11-14，chuanyue_yiri follow-up 064）。",
+   "problem": "原来的人物审查按场切两半、一个人同时替所有角色想，审的是「照没照分镜演」；EP1 s3 面包师被问路头也不抬、Riley 只问一个词「Garum?」、面包师张嘴吸气的傻脸都过了审。（用户 2026-11-14，chuanyue_yiri follow-up 063：每一个动作、表情、语言表达都要站在角色的立场上审——我是 Riley，面对一个面包师，只问一个词 Garum 合不合适、我的肢体语言该是什么；站在面包师的立场，我该怎么回应眼前这个陌生女人；这种审查贯穿全片）",
+   "method": [
+    "先写一行：我是谁、在这一天里我知道什么、想要什么",
+    "按镜头顺序，每一拍问：面对谁、我会怎么说、怎么做、什么表情、看哪里、怎么回应",
+    "和分镜写的对照，不合适的逐条写「此刻的我会……」",
+    "最后列出全片我最不像自己的 3 处",
+    "对照 behavior.md 与「前几集的你」，列出这一集和以前不一致的地方；报告末尾写「## 行为档案增补」"
+   ],
+   "model_why": "代入人物、判人情世故与表演分寸",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "语言",
+     "question": "我说的话（措辞、长短、语种、音量）面对此刻这个人合不合适；对方听不懂我的语言时，他能不能明白我要什么",
+     "critical": false
+    },
+    {
+     "id": "V2",
+     "name": "肢体",
+     "question": "我的手势、姿态、和对方的距离，合不合我的身份、对方的身份和这个场合",
+     "critical": false
+    },
+    {
+     "id": "V3",
+     "name": "表情",
+     "question": "我的表情和强度合不合此刻的处境；不过演、不面无表情",
+     "critical": false
+    },
+    {
+     "id": "V4",
+     "name": "视线",
+     "question": "我看谁、什么时候看；被人问话、递东西时我会看着对方",
+     "critical": false
+    },
+    {
+     "id": "V5",
+     "name": "回应",
+     "question": "别人对我说话、做动作时，我会怎么回应、多快；分镜写的回应是不是此刻的我会给的",
+     "critical": false
+    },
+    {
+     "id": "V6",
+     "name": "动机",
+     "question": "我做的每件事我自己知道为什么；只因为剧情需要的举动判 ✗，作者写的心理说明不算数",
+     "critical": false
+    },
+    {
+     "id": "V7",
+     "name": "跨集一致",
+     "question": "跨集一致：和行为档案（人物目录 behavior.md）、前几集的我对照——说话方式、口头禅、对陌生人的态度、肢体习惯、表情分寸、不会做的事，这一集有没有变；变了要有这一集里看得见的原因，没有原因判 ✗。审完在报告末尾写「## 行为档案增补」：这一集新立住的行为，每条带镜头编号",
+     "critical": false
+    }
+   ],
+   "ticked_by": "codex/role_c1__a",
+   "ticked_by_list": [
+    "codex/role_c1__a"
+   ],
+   "findings": {
+    "重出": 0,
+    "可剪": 0,
+    "记录": 0,
+    "存疑": 0
+   },
+   "rows": 0,
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/role_c1__a.md",
+     "prompt": "items/role_c1__a.md",
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-22T22:54:14",
+       "runner": "codex",
+       "model": "codex",
+       "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+       "prompt": "agents/role_c1__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 role（角色立场·Cook）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/role_c1__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+       "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+       "replied_at": "2026-11-22T22:58:37"
+      }
+     ],
+     "ticked_at": "2026-11-22T22:57:37",
+     "by": "codex/role_c1__a",
+     "scores": {
+      "V1": {
+       "score": 0,
+       "evidence": "N/A，全部镜头无对白，也无面对他人的语种、措辞或音量可审。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "st8右前方单手长柴避开支撑，点燃后2–3秒退出；st6左叉稳前片、右刀仅断底部，不为展示硬做额外动作。"
+      },
+      "V3": {
+       "score": 0,
+       "evidence": "N/A，仅手和短前臂入画，无面部表情可审。"
+      },
+      "V4": {
+       "score": 0,
+       "evidence": "N/A，眼睛不入画且无他人递问，不能用工具朝向冒充实际视线证据。"
+      },
+      "V5": {
+       "score": 0,
+       "evidence": "N/A，独自操作，无别人说话或动作需要人物回应。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "st3冷板落稳退手，st8为加热引燃且不在热源旁停手，st4/st5翻烤，st6静置后断连接叉起，动作均有烹饪意图。"
+      },
+      "V7": {
+       "score": 0,
+       "evidence": "N/A，首集没有前几集可供跨集比较；已核当前behavior的操作侧与工具约定，但不冒充跨集通过。"
+      }
+     },
+     "findings": {
+      "重出": 0,
+      "可剪": 0,
+      "记录": 0,
+      "存疑": 0
+     },
+     "rows": 0,
+     "clean": true,
+     "finding_rows": [],
+     "report_sha": "fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5"
+    }
+   },
+   "agents": [
+    {
+     "n": 1,
+     "at": "2026-11-22T22:54:14",
+     "runner": "codex",
+     "model": "codex",
+     "context": "独立于作者的原生Codex子代理；同一审稿人仅查自己分配的局部条目，不完整validation重跑",
+     "prompt": "agents/role_c1__a_1.md",
+     "skills": [
+      "审稿人名册 .agents/references/project/review_roster.json · 法则 role（角色立场·Cook）",
+      "审稿说明 BRIEF.md（材料、规则、报告格式）",
+      "任务书 items/role_c1__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+     ],
+     "slot": "a",
+     "note": "实际 /root/fire_continuity，只分配['physics', 'continuity', 'role_c1']",
+     "reply": "---\nworker_id: fire_continuity\nstage: pregen-local\nrole: validator\nstatus: complete\nblockers: []\n---\n\n独立 Codex 三项局部复核已完成，报告内容已冻结。只覆盖 follow-up005 改动及依赖，未完整重跑 validation。已实际看当前 st3/st8/st4/st5/st6 五张首帧，并对照冻结 spec、接点、角色卡、Prompt、manifest 和几何。\n\nFIRE-GEO-01已修：32厘米长柴杆从右前绕石，x2.10–2.16处y=1.844–1.772，小于右支撑前缘1.86；握持至火端约31.4厘米。st8空板、火源链和退手对齐。st6无木板，深切缝、降温静置与同岩片七件配菜成立；当前未发现major或critical。\n\n报告目录：`ai_videos/shike/reviews/ep01_20261122-225412_pregen_r1/reports/`。\n\n| 报告 | SHA256 | 本人tick结果 |\n|---|---|---|\n| physics__a.md | 6bf949c8ff6f6f6eebd1761124e6f1e53a490176051216b7c7cfc6ed772cb673 | 已打勾，done；P3不适用0 |\n| continuity__a.md | 06597845049f812542f495c1bcd84d418c425b399f94615ab49cff4f618cceae | 已打勾，done；K2/K7不适用0 |\n| role_c1__a.md | fb260246a5f6b72607ee3e192ab9e80471b76d6b1e72842cb86d6bec4082e8e5 | 已打勾，done；V1/V3/V4/V5/V7不适用0 |\n\n其余适用项最低2分（静帧与设计几何不作为摄影测量标定）；动态视频、真实声音、石材适用性和用户批准未审、未代签。末次tick回显9/9、审查单已完成；收轮和不适用排除由主代理处理。",
+     "replied_at": "2026-11-22T22:58:37"
+    }
+   ],
+   "ticked_at": "2026-11-22T22:57:37",
+   "scores": {
+    "V1": {
+     "name": "语言",
+     "a": 0,
+     "a_ev": "N/A，全部镜头无对白，也无面对他人的语种、措辞或音量可审。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "V2": {
+     "name": "肢体",
+     "a": 3,
+     "a_ev": "st8右前方单手长柴避开支撑，点燃后2–3秒退出；st6左叉稳前片、右刀仅断底部，不为展示硬做额外动作。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "V3": {
+     "name": "表情",
+     "a": 0,
+     "a_ev": "N/A，仅手和短前臂入画，无面部表情可审。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "V4": {
+     "name": "视线",
+     "a": 0,
+     "a_ev": "N/A，眼睛不入画且无他人递问，不能用工具朝向冒充实际视线证据。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "V5": {
+     "name": "回应",
+     "a": 0,
+     "a_ev": "N/A，独自操作，无别人说话或动作需要人物回应。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    },
+    "V6": {
+     "name": "动机",
+     "a": 3,
+     "a_ev": "st3冷板落稳退手，st8为加热引燃且不在热源旁停手，st4/st5翻烤，st6静置后断连接叉起，动作均有烹饪意图。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 3,
+     "final": 3
+    },
+    "V7": {
+     "name": "跨集一致",
+     "a": 0,
+     "a_ev": "N/A，首集没有前几集可供跨集比较；已核当前behavior的操作侧与工具约定，但不冒充跨集通过。",
+     "b": null,
+     "b_ev": "",
+     "verdict": "单审",
+     "agreed": 0,
+     "final": 0
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "reconciled_at": "2026-11-22T22:57:37",
+   "finding_rows": [],
+   "clean": true,
+   "final_scores": {
+    "V1": 0,
+    "V2": 3,
+    "V3": 0,
+    "V4": 0,
+    "V5": 0,
+    "V6": 3,
+    "V7": 0
+   },
+   "must_result": {
+    "V1": "✗",
+    "V2": "✓",
+    "V3": "✗",
+    "V4": "✗",
+    "V5": "✗",
+    "V6": "✓",
+    "V7": "✗"
+   },
+   "done_at": "2026-11-22T22:57:37"
+  }
+ ],
+ "state": "已收轮",
+ "log": [
+  {
+   "at": "2026-11-22T22:54:13",
+   "item": "physics",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:14",
+   "item": "continuity",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:14",
+   "item": "role_c1",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:14",
+   "item": "character",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:15",
+   "item": "era",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:15",
+   "item": "dialogue",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:16",
+   "item": "native_ear",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:16",
+   "item": "framing",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:54:17",
+   "item": "prompt_text",
+   "event": "dispatch",
+   "by": "codex",
+   "note": "codex · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-22T22:55:51",
+   "item": "character",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/character__a"
+  },
+  {
+   "at": "2026-11-22T22:55:51",
+   "item": "character",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:55:51",
+   "item": "era",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/era__a"
+  },
+  {
+   "at": "2026-11-22T22:55:51",
+   "item": "era",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:55:52",
+   "item": "dialogue",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/dialogue__a"
+  },
+  {
+   "at": "2026-11-22T22:55:52",
+   "item": "dialogue",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:55:53",
+   "item": "native_ear",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/native_ear__a"
+  },
+  {
+   "at": "2026-11-22T22:55:53",
+   "item": "native_ear",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:56:36",
+   "item": "framing",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/framing__a"
+  },
+  {
+   "at": "2026-11-22T22:56:36",
+   "item": "framing",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:56:37",
+   "item": "prompt_text",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/prompt_text__a"
+  },
+  {
+   "at": "2026-11-22T22:56:37",
+   "item": "prompt_text",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:57:31",
+   "item": "physics",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/physics__a"
+  },
+  {
+   "at": "2026-11-22T22:57:31",
+   "item": "physics",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:57:37",
+   "item": "continuity",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/continuity__a"
+  },
+  {
+   "at": "2026-11-22T22:57:37",
+   "item": "continuity",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:57:37",
+   "item": "role_c1",
+   "slot": "a",
+   "event": "tick",
+   "by": "codex/role_c1__a"
+  },
+  {
+   "at": "2026-11-22T22:57:37",
+   "item": "role_c1",
+   "event": "reconcile",
+   "note": "单审（只有 a 位）→ 完成"
+  },
+  {
+   "at": "2026-11-22T22:58:24",
+   "event": "fix",
+   "item": "physics",
+   "note": "I1 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:24",
+   "event": "fix",
+   "item": "character",
+   "note": "I2 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:25",
+   "event": "fix",
+   "item": "character",
+   "note": "I3 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:25",
+   "event": "fix",
+   "item": "character",
+   "note": "I4 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:25",
+   "event": "fix",
+   "item": "character",
+   "note": "I5 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:25",
+   "event": "fix",
+   "item": "character",
+   "note": "I6 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:25",
+   "event": "fix",
+   "item": "character",
+   "note": "I7 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:26",
+   "event": "fix",
+   "item": "character",
+   "note": "I8 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:26",
+   "event": "fix",
+   "item": "continuity",
+   "note": "I9 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:26",
+   "event": "fix",
+   "item": "continuity",
+   "note": "I10 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:26",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I11 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:26",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I12 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:27",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I13 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:27",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I14 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:27",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I15 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:27",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I16 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:28",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I17 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:28",
+   "event": "fix",
+   "item": "dialogue",
+   "note": "I18 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:28",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I19 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:28",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I20 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:29",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I21 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:29",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I22 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:29",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I23 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:29",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I24 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:29",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I25 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:30",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I26 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:30",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I27 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:30",
+   "event": "fix",
+   "item": "native_ear",
+   "note": "I28 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:30",
+   "event": "fix",
+   "item": "era",
+   "note": "I29 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:31",
+   "event": "fix",
+   "item": "era",
+   "note": "I30 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:31",
+   "event": "fix",
+   "item": "era",
+   "note": "I31 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:31",
+   "event": "fix",
+   "item": "era",
+   "note": "I32 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:31",
+   "event": "fix",
+   "item": "era",
+   "note": "I33 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:32",
+   "event": "fix",
+   "item": "era",
+   "note": "I34 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:32",
+   "event": "fix",
+   "item": "era",
+   "note": "I35 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:32",
+   "event": "fix",
+   "item": "framing",
+   "note": "I36 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:32",
+   "event": "fix",
+   "item": "role_c1",
+   "note": "I37 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:32",
+   "event": "fix",
+   "item": "role_c1",
+   "note": "I38 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:33",
+   "event": "fix",
+   "item": "role_c1",
+   "note": "I39 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:33",
+   "event": "fix",
+   "item": "role_c1",
+   "note": "I40 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:33",
+   "event": "fix",
+   "item": "role_c1",
+   "note": "I41 → wontfix：保留独立报告原始0分和适用范围说明，不伪造高分；现代单场无对白美食片无此语言/人际/庞贝/完整人物/前集对象。未看的专属检查不冒充已做，当前视觉与操作只采用各自"
+  },
+  {
+   "at": "2026-11-22T22:58:33",
+   "event": "fix",
+   "item": "prompt_text",
+   "note": "I42 → wontfix：保留独立审稿记录的非阻断静态差异和出片后核验限制；用户本次审阅实际首帧，暂不再重出图或改动已冻结素材。"
+  },
+  {
+   "at": "2026-11-22T22:58:34",
+   "event": "fix",
+   "item": "prompt_text",
+   "note": "I43 → wontfix：保留独立审稿记录的非阻断静态差异和出片后核验限制；用户本次审阅实际首帧，暂不再重出图或改动已冻结素材。"
+  },
+  {
+   "at": "2026-11-22T22:58:34",
+   "event": "conclude",
+   "note": "可出片：可出片：去木板、点火刻画与暖色配菜修订已完成局部验证，30秒8镜材料ready供用户review；无未处理的实际major/critical，N/A仍保留0分，真实动态与声音尚待出片后核验。"
+  }
+ ],
+ "concluded_at": "2026-11-22T22:58:34",
+ "result": "结果.md",
+ "verdict": {
+  "result": "可出片",
+  "text": "可出片：去木板、点火刻画与暖色配菜修订已完成局部验证，30秒8镜材料ready供用户review；无未处理的实际major/critical，N/A仍保留0分，真实动态与声音尚待出片后核验。",
+  "reasons": []
+ }
+}

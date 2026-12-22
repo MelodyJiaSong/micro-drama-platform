@@ -2,19 +2,9 @@
 
 个人 AI 短剧制作仓库：多部短剧、共用资产库、制作 skills，以及 FastAPI + React 管理应用。Kimi 与 Codex 共用规范、制作流程、管理界面和审计；Claude 已停用，历史记录保留。
 
-短剧创作走六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后三个待设计）。Research 与人物、场景等资产独立支持；先在魔兽世界 EP1 开始小型 POC。旧流程已于 2026-10-11 删除，旧剧目录只作数据保留（根目录有 `OBSOLETE.md`）。下面的软件六阶段流程仅用于 spec-driven 开发任务。
+短剧创作走六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后期完整流程逐步设计/试行）。Research 与人物、场景等资产独立支持；先在魔兽世界 EP1 开始小型 POC。旧流程已于 2026-10-11 删除，旧剧目录只作数据保留（根目录有 `OBSOLETE.md`）。软件任务按目标、证据和当前模型能力选择方法，不强制预定义阶段。
 
-```
-┌─── Six-stage spec-driven pipeline ─────────────────────────────────────┐
-│  1 Intake              raw prompt → revised_prompt.md                  │
-│  2 Interview           multi-choice Q&A → interview/qa.md              │
-│  3 Research            parallel researcher fan-out → findings/         │
-│  4 Spec compilation    revised + qa + dossier → final_specs/spec.md    │
-│  5 Validation strategy parallel level-specialists → validation/        │
-│  6 Execute ⇄ validate  per-unit code + parallel validators (events)    │
-│                        outputs → projects/{name}/                     │
-└────────────────────────────────────────────────────────────────────────┘
-```
+软件项目的意图与决策保存在 `specs/`，实现保存在 `projects/`，验证与运行审计可追溯。
 
 ## Repo layout
 
@@ -26,20 +16,19 @@
 | `.agents/agents/` / `.kimi-code/plugin/` | 自定义 Kimi agents 与可安装的 hooks 插件。 |
 | `pyproject.toml`                           | Canonical Python deps. `uv sync` reads this. |
 | `requirements.txt`                         | Mirror of the above, kept for the pip fallback path. |
-| `.agents/skills/agent-team/SKILL.md`       | The pipeline-orchestrator skill. |
-| `.agents/skills/agent-team/playbooks/*.md` | Stage playbooks (interview, research, validation) the parent reads inline. |
 | `.agents/references/{interview,research,validation}/*.md` | Accumulated institutional memory per stage. |
 | `specs/`                                   | Persistence layer for the spec-driven workflow (`user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/`). |
 | `projects/`                                | All projects, including the platform itself. User code outputs land here. |
 | `projects/spec_driven/`                    | The FastAPI + React platform that drives the pipeline. Run backend + frontend in two terminals. |
 | `ai_videos/`                               | User AI-video task outputs. |
+| 各剧/知识点/资产组的 `_internal/` | 代理状态、机器数据、完整审稿与请求日志；普通导航标为「内部资料（无需阅读）」。 |
 | `.audit/adhoc_agents/`                     | Local-only audit trail for worker subagents and stage events (gitignored). |
 | `.venv/`                                   | Local Python virtualenv (gitignored). |
 
 ## Two ways to drive the pipeline
 
-1. **From Kimi Code / Codex** — Kimi 软件任务使用 `/skill:agent-team`，短剧使用 `/skill:ai-videos-pipeline`；Codex 对应 `$agent-team` 与 `$ai-videos-pipeline`。自然语言指定流程也可以。主代理读相同 playbooks / refs，按当前环境的能力协调工作。
-2. **From the browser** — run `spec_driven` (FastAPI backend + React frontend) and drive the same phases through a UI with a live event log. Same playbooks, same artifacts, same `specs/` persistence — different surface.
+1. **From Kimi Code / Codex** — 直接描述软件目标；代理根据证据自主选择方法。短剧可按需使用现有制作技能。
+2. **From the browser** — run `spec_driven` (FastAPI backend + React frontend) and drive the same phases through a UI with a live event log. 保留旧项目的显式重建与历史资料查看能力；不作为新任务的强制入口。
 
 ## 共用 skill 命令
 
@@ -51,9 +40,19 @@
 | 补人物资产 | `/skill:ai-videos-char-assets` | `$ai-videos-char-assets` |
 | ChatGPT 订阅出图，无需 API key | `/skill:codex-imagegen` | `$codex-imagegen` |
 
-软件流程使用 `/skill:agent-team`。也可以直接写「用 ai-videos-pipeline 继续 shengji_zhilu 第 1 集的影视改编」。源文件都在 `.agents/skills/`，无需生成入口或别名映射。调用格式见 [Kimi Agent Skills 文档](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html)。Codex 同样可执行完整流程；图片生成仍由 `tools/codex_image.py` 记录请求后调用。独立审稿保持现有 Kimi 单审规则。
+软件任务直接描述目标，无需固定流程技能。也可以直接写「用 ai-videos-pipeline 继续 shengji_zhilu 第 1 集的影视改编」。源文件都在 `.agents/skills/`，无需生成入口或别名映射。调用格式见 [Kimi Agent Skills 文档](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html)。Codex 同样可执行完整流程；图片生成仍由 `tools/codex_image.py` 记录请求后调用。独立审稿保持现有 Kimi 单审规则。
 
 ## Quick start
+
+### 自我进化内容工作台
+
+「生长」提供可查看的知识库、来源图谱、决策依据、用户反馈、检索策略实验与后台调度。入口 [http://127.0.0.1:8790](http://127.0.0.1:8790)，启动与能力范围见 [项目 README](projects/rsi_content_agent/README.md)，研究依据见 [执行设计](specs/development/rsi_content_agent/research.md)。
+
+### 媒体生成服务与创作工作台
+
+生成后端独立维护在 `C:\workspace\media_generation_service`，本仓库保留前端和制作编排。先运行新仓库 `start.ps1`，再运行本仓库 `start.ps1`，打开 [创作工作台](http://127.0.0.1:8766/tools)。
+
+**启动、API / MCP / CLI / Python 用法及排障见 [媒体生成服务接入说明](.agents/references/project/media_generation_service.md)。** Kimi / Codex 后续调用和新增模型接入也从该说明开始。
 
 ### Windows: micro-drama management
 
@@ -151,7 +150,6 @@ Worker subagents are traced to `.audit/adhoc_agents/{date}/{task_id}/spawns/{wor
 维护源 skill 的 name / description 后运行：
 
 ```powershell
-python tools/check_agent_skills.py
 python tools/check_agent_skills.py
 ```
 

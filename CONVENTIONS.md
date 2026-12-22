@@ -1,10 +1,10 @@
 # CONVENTIONS.md — Kimi / Codex 共用工作约定
 
-Hosts a **spec-driven workflow** and the platform that drives it. New spec-driven development projects use six stages; AI dramas use their dedicated pipeline. Existing-project fixes and convention maintenance stay scoped to the requested change. Artifacts are plain files so Kimi can inspect and resume them.
+Hosts a **spec-driven workflow** and the platform that drives it. Development methods are selected for the goal and current model capability; AI dramas use their dedicated pipeline. Existing-project fixes and convention maintenance stay scoped to the requested change. Artifacts are plain files so Kimi can inspect and resume them.
 
 ## State surfaces (explicit determinism)
 
-All workflow / `agent_team` state lives in one of these surfaces. No hidden caches, no other locations:
+All task state lives in one of these surfaces. No hidden caches, no other locations:
 
 1. **`AGENTS.md` + `CONVENTIONS.md`** — shared entry and rules, loaded directly by Kimi and Codex.
 2. **Runtime configuration** — `.agents/mcp.json` owns project MCP definitions; `tools/sync_agent_config.py --fix` generates `.kimi-code/mcp.json` and `.codex/config.toml`. Keep these generated files limited to MCP; personal model, permission and authentication settings stay in user configuration. `.kimi-code/plugin/` owns the installable Kimi hooks plugin. `.agents/skills/<name>/` owns each skill body and `.agents/agents/` owns custom agents; Both runtimes discover the shared skills directly; `.agents/agents/` contains Kimi-specific agents used by the independent review tools. `tools/check_agent_skills.py` validates skill metadata without generating adapters. Runtime permissions and connected tools come from the active Kimi or Codex session.
@@ -88,72 +88,53 @@ micro-drama-platform/
 └── .audit/adhoc_agents/{YYYY-MM-DD}/{task_id}/   # gitignored; events.jsonl + spawns/
 ```
 
+### 读者优先与 Git 卫生
+
+- **先按读者分类。** 用户阅读层只保留 README、精华故事/讲稿、决策与正式交付；代理规则在 `.agents/`，运行审计在 `.audit/`。每部剧、知识点或资产组内的状态、JSON/JSONL、完整审稿、请求日志、研究证据、快照和中间件放最近的 `_internal/`。根 `AGENTS.md` / `CONVENTIONS.md`、包管理器配置及运行框架强制路径是发现/运行入口，不为分类另建副本。
+- **活跃输入不破坏寻址。** `workflow.json`、`story.json`、`filming.json`、`prompts.json`、资产 `item.toml` 等现有工具契约可暂留固定路径；管理树必须把它们投影到「内部资料（无需阅读）」，真实 `_internal/` 不在普通内容树展开。今后新设计的机器文件直接进 `_internal/`；迁移旧输入须同时改读写方、测试与指纹，不靠复制第二份维持兼容。
+- **历史小文件合并。** 已关闭的审稿等内部文件，用 `tools/internal_archive.py pack <目录> <归档.jsonl>` 合并；归档逐文件记录相对路径、字节 SHA 与内容，`check` 验证后才删原件，`extract` 可完整恢复，`list` 与 `read` 按原逻辑路径查看。进行中及已完成未收轮的审查不动；关闭轮次保留可写的 `checklist.json`（教学审稿另有 `roster.json`），其余报告、快照与修正记录可归档，QC/UI 必须能从归档读取或原位更新。当前续跑输入不打包。提交用 `archive.jsonl` 只收 Git 跟踪文本；未跟踪内容留在已忽略的 `archive.local.jsonl`，不把媒体 Base64 或本机审计带进 commit。逐句配音记录统一为相应 `lines/_internal/records.json`，由 `tools/media_audio.py` 的 `LineRecords` 读写。
+- **链接与退役内容集中。** 资产复用记录按剧集中到 `_internal/asset_links.json`，键沿用原 `*.link.json` 逻辑路径，UI 继续投影目标资产；不再新增每链接一个 sidecar。根目录有 `OBSOLETE.md` 的旧剧完整移到已忽略的 `archive/obsolete_ai_videos/<剧>/`，原路径退出 Git，本机内容保留且不续跑。
+- **本地运行产物不上传。** 请求审计写归属目录的 `_internal/request_log.md`，本机保留、UI 可查、Git 忽略；缓存、`_build/`、媒体与几何二进制、错误日志、PID、`temp/` 同样处理。新增 ignore 后检查 `git ls-files -ci --exclude-standard`，已跟踪项须取消跟踪，默认不删除本机原件；明确的临时垃圾才删除。
+- **交付前核对。** 普通内容页不得平铺 JSON/日志；内部归档须可校验，续跑工具和审查闸门须读到新路径。不得为减少文件数丢失审查证据、请求审计或未提交修改。
+
 ## task_type enum
 
 Required when starting a production / development pipeline. Choose from the known target; ask if unclear. Common convention maintenance is not a new production task and needs no fabricated task_type / project.
 
-- `development` — software outputs land in `projects/{name}/`. Walks the **six-stage `agent_team`** workflow below.
-- `ai_video` — AI 短剧产物落在 `ai_videos/{name}/`；不走 agent_team。新流程用 `ai-videos-pipeline` 的六模块（故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付，后三个待设计），Research与资产独立支持；媒体制作按需执行原有人工关卡。见下文「AI 短剧创作」。
+- `development` — software outputs land in `projects/{name}/`. Uses the adaptive execution principle below; no fixed stages are required.
+- `ai_video` — AI 短剧产物落在 `ai_videos/{name}/`。新流程用 `ai-videos-pipeline` 的六模块（故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付，后期完整流程逐步设计/试行），Research与资产独立支持；媒体制作按需执行原有人工关卡。见下文「AI 短剧创作」。
 
-- `edu_video` — 代码渲染的教学视频，产物落在 `edu_videos/{系列}/tNN_{知识点}/`；不走 agent_team，也不走短剧六模块。流程与工具在 `edu_videos/README.md`（试行，试点跑通后再升为共用 skill）；意图与 follow-up 记在 `specs/edu_video/edu_videos/`。外部服务审计、商用条款与媒体不进 git 同 ai_video。
+- `edu_video` — 代码渲染的教学视频，产物落在 `edu_videos/{系列}/tNN_{知识点}/`；不走短剧六模块。流程与工具在 `edu_videos/README.md`（试行，试点跑通后再升为共用 skill）；意图与 follow-up 记在 `specs/edu_video/edu_videos/`。外部服务审计、商用条款与媒体不进 git 同 ai_video。
 
-## The six-stage workflow (task_type=development)
+**多角色对白跨路由必查**（edu_videos follow-up 066，用户要求 Codex / Kimi 共用）：短剧与教学探索片均执行 `.agents/skills/ai-videos-character-sim/SKILL.md`「逐角色说出口审查」，一位代理只代入一个人物贯穿全片；先根据当下已知、所见所闻与意图开口，再逐句对照。教学路由、一般母语听感审查、旧版通过记录均不豁免；具体方法只维护在该技能，主代理按实际执行证据汇报。
 
-The skill `agent-team` is the single entry point for **`development`** tasks and walks all six stages. Users invoke it as `/skill:agent-team`, `/agent-team`, or by asking for a spec-driven software task. **For `task_type=ai_video`, use `ai-videos-pipeline` instead (§ AI 短剧创作).**
+## Goal-driven execution
 
-| # | Stage | Output | Coordination |
-|---|---|---|---|
-| 1 | Intake | `user_input/{raw,revised}_prompt.md` | parent-direct, no workers |
-| 2 | Interview | `interview/qa.md` | parent-direct, optional category workers |
-| 3 | Research | `findings/{angle-*.md, dossier.md}` | parent-direct + parallel angle workers |
-| 4 | Spec compilation | `final_specs/spec.md` | parent-direct, no workers |
-| 5 | Validation strategy | `validation/{strategy.md, ...}` | parent-direct + parallel level-specialist workers |
-| 6 | Execution + streaming validation | `projects/{name}/` | parent-direct + validators per work unit when available |
+**方法选择原则（用户 2026-12-03，follow-up 438）**：以用户目标、可验证证据和当前模型能力选择方法；预定义流程与技能是可替换的工具，不得因历史流程限制模型的判断与执行能力。不默认要求固定阶段、固定角色或固定代理团队；按任务需要研究、实现和验证。`agent-team` 已删除，不再调用或恢复。用户明确的授权边界、数据保护、外部请求审计和交付验收仍须遵守。
 
-The procedural detail for each coordinated stage lives in `.agents/skills/agent-team/playbooks/{interview,research,validation}.md`. The parent-direct coordination model — and why there is no manager-subagent layer — is documented once in § Tool scoping and team coordination.
+任务意图与关键决策落在 `specs/`，代码落在 `projects/`，运行证据落在 `.audit/`。保留可追溯的输入、变更与验证结果；不为填满固定阶段而制造文件。旧 spec_driven 界面的分阶段重建仅在用户显式选择时适用，不是新任务入口。
 
 ## AI 短剧创作
 
 three-module-v1的影视改编按episode→scene→shot组织。scene表示剧情场次，环境资产称background（《魔兽世界》资产目录已迁为background）。分镜及prompt契约唯一正文在共用pipeline modules/filming.md与prompts.md；稳定key采用ep1_s1_st1，编号不随重排改变。历史日志不回写，媒体迁移保持字节及bg编号并同步实际路径引用。
 
-新流程为六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后三个待设计、暂无集文档）；Research 与资产独立支持。`workflow.json` 声明 `three-module-v1`，本剧输入输出在 `episodes/epNN/{story,filming,prompts}.json`。
+新流程为六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后期完整流程逐步设计/试行）；Research 与资产独立支持。`workflow.json` 声明 `three-module-v1`，本剧输入输出在 `episodes/epNN/{story,filming,prompts}.json`。
 唯一编排源是 `.agents/skills/ai-videos-pipeline/SKILL.md` 及其 `modules/`、`resources/`。
 一次只改一个模块；下游提出上游修改请求，不擅自重写。上游确定版本后交接，上游改变则下游保留并标记待更新。创作结果绑定输入版本；prompt编译是固定转换。
 旧流程（0–7 阶段、规则库、审查 skills 与工具、评测系统）已于 2026-10-11 删除（ai_video_management follow-up 233）；旧剧目录只作数据保留并在根目录放 `OBSOLETE.md`，不再续跑旧流程。新结构先在魔兽世界落地。服务审计、人工生成/剪辑继续有效。
 
 ## Skill + playbook naming
 
-- Canonical skills live in `.agents/skills/<name>/SKILL.md`, with matching lowercase ASCII hyphenated names (`agent-team`, `ai-videos-*`). `.agents/references/` holds shared references and `.agents/agents/` holds custom Kimi agents. Kimi discovers all three directly; no generated adapters or alias map.
+- Canonical skills live in `.agents/skills/<name>/SKILL.md`, with matching lowercase ASCII hyphenated names (`ai-videos-*`, `hotspot-tracking`). `.agents/references/` holds shared references and `.agents/agents/` holds custom Kimi agents. Kimi discovers all three directly; no generated adapters or alias map.
 - Kimi 用 `/skill:<name>` 或未冲突的 `/<name>`，也可用自然语言。参数放在命令后；未写占位符时 Kimi 自动附加原始参数。源文件内的相对路径以源目录为准。
-- Stage playbooks live under `.agents/skills/agent-team/playbooks/`. They are NOT subagent definitions — they are runbooks the parent reads inline.
 - Workers, when available and permitted, are general-purpose Kimi subagents driven by playbook prompts, captured under `.audit/adhoc_agents/{date}/{task_id}/spawns/`.
 - YAML frontmatter `description` field has a hard ceiling of **500 characters**; `tools/check_agent_skills.py` validates it.
 
 ## Stage playbooks and reference docs
 
-Two folders sit alongside the workflow, with intentionally separate lifecycles:
+`.agents/skills/` 保存按需使用的工具知识，`.agents/references/` 保存有来源的共用经验。按当前任务读取相关资料，不强制逐阶段预读、固定团队或阶段事件。项目意图与例外留在 `specs/{type}/{name}/`；不把项目知识写入代理私有 memory。
 
-- **Playbooks** at `.agents/skills/agent-team/playbooks/{interview,research,validation}.md` — the procedural runbook for each coordinated stage. The contract for *what the parent does*.
-- **Refs** at `.agents/references/` — accumulated institutional memory. *What the parent has learned*. Two scopes:
-  - **Stage-scoped:** `.agents/references/{interview,research,validation}/{general.md, <task_type>.md}` — what's been learned at each stage.
-  - **Project-scoped:** `.agents/references/project/{general.md, <task_type>.md}` — cross-cutting rules about the *outputs* (e.g., light-theme app chrome for development webapps). NOT for project-specific facts (those go under `specs/`) and NOT for harness contracts (those stay in `CONVENTIONS.md`).
-
-**Pre-reading contract.** Before each coordinated stage (2, 3, 5) and before each stage-6 work-unit `validation.started`, the parent MUST read:
-1. The stage playbook.
-2. `.agents/references/{stage}/general.md`.
-3. `.agents/references/{stage}/<task_type>.md`, if present.
-4. `.agents/references/project/general.md`.
-5. `.agents/references/project/<task_type>.md`, if present.
-
-The parent records each file it actually read as `{path, sha256}` (SHA-256 of the file's bytes at read time) in a single `pre_reading_consulted` array on the run's first `events.jsonl` event for that stage (or on each `validation.started` event in stage 6). The hash turns the event into a reproducibility receipt — two runs can diff "did the playbook or a ref drift between us?" without git archaeology. A missing or empty array is a **critical failure** — institutional memory wasn't loaded.
-
-**Precedence when rules conflict:** per-task-type ref > matching `general.md` in same folder; project-scoped ref > stage-scoped ref > playbook default. A project-specific spec under `specs/{type}/{name}/` may override project-scoped refs for that one project, with a note explaining the divergence.
-
-**Update protocol.** Surgical only — one new principle / severity row / required move at a time, with a one-line citation of the source run / follow-up. Wholesale rewrites are anti-patterns; the goal is to grow institutional memory.
-
-**Why three folders, not one:** different lifecycles. Playbooks change rarely; stage refs accumulate per stage; project refs accumulate per task-type. Folding them together would either balloon the playbook past readability or conflate stage-time-of-use with output-time-of-use.
-
-The spec_driven webapp's `EXPOSED_TREE` recursive globs (`.agents/skills/agent-team/playbooks/*.md`, `.agents/references/**/*.md`) auto-pick up new subfolders.
+优先级：用户当前指令 > 项目专属约定 > 项目类型参考 > 通用参考。更新共用规则须有来源并保持局部修改；不自动把模型反思升级为仓库规范。
 
 ## Project rules (under `projects/`)
 
@@ -172,10 +153,13 @@ The spec_driven webapp's `EXPOSED_TREE` recursive globs (`.agents/skills/agent-t
 ## AI video rules (under `ai_videos/`)
 
 - **外部服务调用必留痕**：遵本文件 § 外部服务请求审计（全局必经）及 `.agents/references/project/paid_services.md`；所有剧与独立调用均适用。
-- **出图与出片的授权（2026-10-10 用户定，follow-up 229）**：**图片**（场景 / 背景变体、人物、物件）成本低，代理在修一致性问题时（例如背景图的时辰、光线与场次不符）可以直接重出或新出，不用先问；照常先写请求日志，引擎按 `tools/image_engine.py`（2026-11-08 起只用 Codex 内置出图，ElevenLabs 出图须用户允许，follow-up 341；图片不用即梦，即梦只用于视频，follow-up 270）。**扣积分的视频**（Seedance / 即梦等收费生成）仍要用户决定，「生成」永远人点；**不扣积分的视频**（本地 Blender、网页场景、Manim 等渲染，不花钱）代理可以直接出（2026-11-14 用户定，ai_video_management follow-up 360）。
-- **出视频前先审整集音频预览（2026-11-14 用户定，ai_video_management follow-up 360）**：每集（教学视频每个知识点）在提交扣积分的视频之前，先用 `python tools/audio_preview.py build <清单>`（短剧 `from-filming <集目录>`）把整集对白按人物声样用本地 VoxCPM2 合成、按镜头排成一条音轨，交用户在 `/episode-preview?path=<集或知识点>&audio=1` 听：播放器上方是当前镜头的故事板或首帧、叠当前台词，下方是场 / 镜进度条。每镜时长 = 起势 + 台词 + 句间停顿 + 收尾（取整秒，不少于 4 秒；超过 15 秒要拆镜），写在 `audio/preview/timeline.json`，就是之后出视频的目标时长与台词起点；代理出片前也用它自检时长与节奏。改台词、分镜或时长后重跑。用户听过、同意之后才提交扣积分的视频；不扣积分的本地视频不用等。音频只是听感预览，不进成片。
+- **出图与出片的授权（2026-10-10 用户定，follow-up 229；2026-11-21 follow-up 393 扩大默认授权）**：**图片**（场景 / 背景变体、人物、物件）成本低，代理在修一致性问题时（例如背景图的时辰、光线与场次不符）可以直接重出或新出，不用先问；照常先写请求日志，引擎按 `tools/image_engine.py`（2026-11-08 起只用 Codex 内置出图，图片不用即梦，即梦只用于视频，follow-up 270）。**Seedance 视频生成须用户明确授权，授权后代理可经 Dreamina 提交，不要求网页人点；其他制作生成、查询、下载、恢复与重试默认授权代理执行，不再逐项询问。** 外部服务审计、商业条款、质量验收和发布规则不因此省略；本地 Blender、网页场景、Manim 等不扣积分的视频仍可直接出。
+- **核实无产物后的恢复（ai_video_management follow-up 393）**：请求处于 `unknown` 时先保存原 ID，核对任务状态、服务端审计、产物与回执，确认原请求不在运行且没有完整产物或有效回执后，允许用新请求 ID 重试，无需再次询问；原新 ID、检查证据与结果都留痕。已有完整产物时优先恢复原产物，不重新生成；未核清前不得换 ID 绕过。`audio_preview` 重试时在逐句 `gen.json` 记录 `retry_of`、`retry_reason`、`retry_lines`，重建清单必须保留受影响句的这些字段，不能悄悄回到旧 ID。
+- **出视频前先审整集音频预览（2026-11-14 用户定，ai_video_management follow-up 360）**：每集（教学视频每个知识点）在提交扣积分的视频之前，先用 `python tools/audio_preview.py build <清单>`（短剧 `from-filming <集目录>`）经 `media_generation_service` 的非本地声音后端把整集对白按人物声样合成、按镜头排成一条音轨，交用户在 `/episode-preview?path=<集或知识点>&audio=1` 听：播放器上方是当前镜头的故事板或首帧、叠当前台词，下方是场 / 镜进度条。每镜时长 = 起势 + 台词 + 句间停顿 + 收尾（取整秒，不少于 4 秒；超过当前作品模型上限要拆镜），写在 `audio/preview/timeline.json`，就是之后出视频的目标时长与台词起点；代理出片前也用它自检时长与节奏。改台词、分镜或时长后重跑。用户听过、同意之后才提交扣积分的视频；不扣积分的本地视频不用等。音频只是听感预览，不进成片。
+- **完整验证默认一次，修订后由用户选范围（ai_video_management follow-up 402）**：同一制作轮次后续修订不自动重跑完整 validation；主代理说明影响范围，询问用户选择「局部验证后直接 ready」或「重新完整验证」，未选择不放行。局部验证与既有授权边界见 [AI Video 全局工作流](.agents/references/project/ai_video_workflow.md#完整验证次数与修订选择follow-up-402)。
 - **镜头时长（2026-10-10 用户定，follow-up 229）**：overhead、静帧或子代理发现镜头时长不够（走不完、景别到不了、动作塞不下），代理直接改分镜时长并同步分拍、overhead，写进场级决策记录；不用先问。
-- **声音**：Seedance prompt明确保留本镜指定对白、自然环境声和动作声，禁止背景音乐/配乐，无对白镜明确没有人说话，出片后试听核对；由Prompt编译固定写入（见 `.agents/skills/ai-videos-pipeline/modules/prompts-rules.md`），配乐在后期独立设计。
+- **所有声音生成统一走媒体服务（2026-11-22 用户定）**：所有剧、季、集、共享资产及独立任务的配音、声样、声音克隆、环境音、音效、背景音乐、主题曲、歌曲与音频预览，都必须经 `C:/workspace/media_generation_service` 生成。制作仓库只保留 `tools/media_audio.py`、`tools/audio_preview.py` 等统一编排与 HTTP 客户端，不维护替代引擎、后端参数或失败回退；声音生成、转写、回听和质检均不使用本地 GPU 或本地模型；没有远程 ASR 时明确记为未做，不以本地结果冒充通过。配音和音乐默认使用即梦；只有本条被审查打回时才用 ElevenLabs，技术失败、超时或 unknown 不算打回。混音、剪辑、格式转换与响度处理不是生成，仍可用本机后期工具。
+- **声音**：Seedance prompt明确保留本镜指定对白、自然环境声和动作声，禁止背景音乐/配乐，无对白镜明确没有人说话，出片后试听核对；由Prompt编译固定写入（见 `.agents/skills/ai-videos-pipeline/modules/prompts-rules.md`），配乐在后期独立设计。**正片声音参考只取主角自己建立视频或其提取声轨；preview 配音音色只用于听稿，不得作为正片 reference（follow-up 399）。**
 - **媒体不进 git**：`ai_videos/` 下的图片、视频、音频由 `.gitignore` 排除，只存本机；不再同步到 R2（2026-10-16 起，ai_video_management follow-up 264）。
 - 单剧偏离写 `specs/ai_video/{name}/` 的 divergence。
 
@@ -210,11 +194,15 @@ Unknown fields are allowed (forward-compatible). Missing required fields are a c
 
 ## Prompt triage gate (every prompt)
 
+**跨剧字幕字号（用户2026-12-06，edu_videos follow-up279/280）**：后期对白字幕默认读取[共用字号配置](.agents/references/project/subtitle_style.json)，以短边1080为基准中文96、英文88，底部锚点距边260像素，其他分辨率同比缩放；这是279版再缩小20%、整体上移120像素后的最新值，后续各剧及教学视频自动沿用，不再逐剧要求用户提醒。超宽时重分短句／换行并调整来源标注，保持安全区，不静默缩字；实际原生渲染检查边界与遮挡。用户本次明确指定可覆盖，不自动重渲历史作品。
+
+视频制作统一前置条件：每部剧、教学每期的 `production_checklist.json` 九项必须有当前版本证据并标记 complete，才可提交／渲染新视频；缺项、过期或暂停时不生成。唯一模板与操作规则见 [.agents/references/project/ai_video_workflow.md](.agents/references/project/ai_video_workflow.md)。此为用户2026-11-21明确要求的全仓规则（follow-up 390），不得通过直连外部服务绕过；静帧／对白音频预览及已有视频查询下载仍可进行。
+
 Before doing any work, triage how the current prompt relates to the spec-driven ecosystem. This runs on **every** prompt — including casual ones — and produces exactly one of three outcomes:
 
 1. **Common-level rule** — the prompt establishes a rule, convention, or contract that affects all spec-driven projects, the workflow itself, or the harness. Extract the abstracted rule (NOT the prompt's wording or its non-spec-driven framing) and update the right common surface:
    - Workflow contracts, state surfaces, cross-cutting conventions → `CONVENTIONS.md`.
-   - Stage-procedure changes → `.agents/skills/agent-team/SKILL.md` or `.agents/skills/agent-team/playbooks/{interview,research,validation}.md`.
+   - 方法选择或执行约束 → 本文件；具体工具能力知识 → 对应仍有效的 skill。
    - Accumulated institutional memory (stage-scoped or output-scoped) → `.agents/references/{interview,research,validation,project}/{general.md,<task_type>.md}` per § Stage playbooks and reference docs.
    - AI 短剧跨剧流程规则 → `.agents/skills/ai-videos-pipeline/`（`SKILL.md`、`modules/`、`resources/`），并登记 `workflow_catalog.json`；不再写 `.agents/references/project/ai_video.md` 或 stage refs 下的 `ai_video.md`。
    - Harness config → `.agents/mcp.json`（生成两端 MCP 配置）、`.kimi-code/plugin/`；用户级权限与模型设置留在当前电脑的 Kimi / Codex 配置，不写入仓库。Claude 不再作为活跃运行时；历史审计与产物不改写来源。
@@ -274,13 +262,15 @@ The `spec_driven` webapp emits **copy-paste regeneration prompts** the user past
 - **`# EXECUTION MODE: INTERACTIVE`** — default. Use the active runtime's user-input capability when intent is genuinely ambiguous and not inferable from existing artifacts (see § Tool scoping and team coordination).
 - **No header** = INTERACTIVE.
 
-**高风险本地操作不用先问（2026-10-11 用户定）。** 删除文件或目录、清理旧产物与旧环境、覆盖或改名等高风险本地操作，代理按最佳判断直接做，不用先问；Kimi / Codex 主代理与子任务、INTERACTIVE 与 AUTONOMOUS 都适用。做之前照常核对目标（绝对路径、范围、没有链接指到范围外），不可再生的内容先备份到 `.audit/`，事后在报告里列出删了什么、备份在哪。这条授权不包括：别人（用户或其他会话）未提交的改动——仍按「保留用户和其他会话的改动」，不用会清掉它们的 git 命令（clean / stash / checkout / reset）；对外发布、发送消息、改账号与权限；收费调用的审计（照常先写请求日志）与「扣积分的视频生成永远人点」（除非用户另有授权，如 shengji_zhilu follow-up 031）。
+**高风险本地操作不用先问（2026-10-11 用户定）。** 删除文件或目录、清理旧产物与旧环境、覆盖或改名等高风险本地操作，代理按最佳判断直接做，不用先问；Kimi / Codex 主代理与子任务、INTERACTIVE 与 AUTONOMOUS 都适用。做之前照常核对目标（绝对路径、范围、没有链接指到范围外），不可再生的内容先备份到 `.audit/`，事后在报告里列出删了什么、备份在哪。这条授权不包括：别人（用户或其他会话）未提交的改动——仍按「保留用户和其他会话的改动」，不用会清掉它们的 git 命令（clean / stash / checkout / reset）；对外发布、发送消息、改账号与权限；收费调用的审计（照常先写请求日志）与「Seedance 视频生成须用户明确授权」；其他制作生成按 ai_video_management follow-up 393 默认授权。
 
 **What the webapp generates.** `POST /api/regen-prompt` (FR-14c) inlines the project's current `revised_prompt.md` (or `raw_prompt.md` if no revised yet) plus every `user_input/follow_ups/*.md`. A pasted regen prompt is therefore self-contained.
 
 **Defaults.** The webapp's autonomous-mode toggle defaults to **off** (interactive); accidental autonomous runs should not be the path of least resistance. The toggle persists in browser `localStorage` under `spec_driven.autonomous_mode.v1` (no server-side persistence — autonomous is per-prompt, not global).
 
-### Regeneration semantics: read-zero from prior outputs
+### Regeneration semantics: explicit legacy UI action only
+
+仅当用户明确要求旧 spec_driven 分阶段重建时适用；日常开发不得据此启动固定流程或删除产物。
 
 A regeneration deletes the regenerated stage's prior outputs and rewrites from scratch. Surgical preservation of prior text is **forbidden** during regen — it makes the output a function of (input ∧ all previous runs) and defeats the workflow.
 
@@ -297,10 +287,10 @@ Per-stage delete-then-regenerate contract:
 | Stage | Delete first | Preserve | Inputs |
 |---|---|---|---|
 | 1 — Intake | (none — `revised_prompt.md` rewritten in place from raw + follow-ups) | n/a | `user_input/raw_prompt.md`, `user_input/follow_ups/*.md` |
-| 2 — Interview | `interview/qa.md` | `interview/promoted.md` | `user_input/revised_prompt.md`, `interview/promoted.md`, `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/interview.md}`, `.agents/references/{interview,project}/*.md` |
-| 3 — Research | `findings/*` except `promoted.md` | `findings/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/promoted.md`, `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/research.md}`, `.agents/references/{research,project}/*.md` |
+| 2 — Interview | `interview/qa.md` | `interview/promoted.md` | `user_input/revised_prompt.md`, `interview/promoted.md`, `CONVENTIONS.md`, `.agents/references/{interview,project}/*.md` |
+| 3 — Research | `findings/*` except `promoted.md` | `findings/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/promoted.md`, `CONVENTIONS.md`, `.agents/references/{research,project}/*.md` |
 | 4 — Spec | `final_specs/spec.md` | `final_specs/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/dossier.md` (+ angles if useful), `final_specs/promoted.md` |
-| 5 — Validation | every file under `validation/` except `promoted.md` | `validation/promoted.md` | `final_specs/spec.md`, `validation/promoted.md`, `CONVENTIONS.md`, `.agents/skills/agent-team/{SKILL.md, playbooks/validation.md}`, `.agents/references/{validation,project}/*.md` |
+| 5 — Validation | every file under `validation/` except `promoted.md` | `validation/promoted.md` | `final_specs/spec.md`, `validation/promoted.md`, `CONVENTIONS.md`, `.agents/references/{validation,project}/*.md` |
 | 6 — Execution | the explicitly selected development outputs under `projects/{name}/` (respect user edits) | (no v1 promoted.md in stage 6) | `final_specs/spec.md`, every file under `validation/`, `CONVENTIONS.md`, `.agents/references/project/*.md` |
 
 Operational notes:
@@ -310,7 +300,7 @@ Operational notes:
 - **Selective module regen.** If the prompt selects only some stage modules (e.g., only `validation/security.md` + `performance.md`), delete only those files. Default copy-paste prompts select all.
 - **`changelog.md` and `.audit/` are NEVER regen outputs.** They are the audit log; they get appended to with a record of what was deleted/regenerated.
 - **Project README and Makefile** may be stage-6 outputs; regenerate them only when selected in the requested development scope, preserving unrelated user edits.
-- **The `agent_team` skill, playbooks, and `.agents/references/`** are NOT regen outputs — they are harness context. Never deleted by a project-scoped regen.
+- **Shared skills and `.agents/references/`** are NOT regen outputs — they are harness context. Never deleted by a project-scoped regen.
 
 Audit-event contract for any regen: emit `regen.delete.planned` (one line per file before delete), `regen.delete.completed` (with count), `regen.write.completed` (path + size after write) into `events.jsonl`. The webapp's `build_regen_prompt__query.py` includes this contract in every assembled prompt's `### Constraints` section.
 
@@ -329,7 +319,7 @@ Each spec-pipeline stage (interview, findings, final_specs, validation) supports
 
 **人物资产文件名（2026-10-03，全剧通用）**：所有剧、季、集及系列共享资产的所有 character（主配角、NPC、龙套、怪物）今后新建、补齐、重生成、抽帧或导入三视图/声样，统一 `characters/{角色}/views/{角色}_front.png`、`{角色}_side.png`、`{角色}_back.png`、`{角色}_audio.mp3`；`{角色}`＝角色目录名。换装图保留各造型子目录，用 `{造型键}_front/side/back.png`，声音复用角色自己的 `_audio.mp3`。front/side/back 分别是正/侧/背，生成与导入不得再写 views1/2/3、views.mp3 或中文方向后缀；不按旧数字顺序猜方向。迁移先看图、保留字节与哈希、更新真实路径及按镜资料包，不能靠改名宣布原图质量过审。Kimi / Codex 执行同一规则；其他旧剧已有文件兼容读取，不批量改名，这不豁免其今后的新产物。
 
-**三视图合图交接（2026-10-03，follow-up 102）**：所有剧、所有character今后的资产流程在三张源图齐备后，用 `python tools/character_sheet.py ai_videos/{剧}` 确定性拼接；左front、中side、右back，原像素保留，尺寸不同时等宽格内居中补边，不裁切/拉伸/重画。基础输出 `views/{角色目录名}_views.png`，换装输出 `{造型键}_views.png`；三张源图及 `_audio.mp3` 保留。合图内写源图SHA，源图改变须重建合图；每个出场人物上传合图与声样，不同时上传三张单图；缺合图/源指纹过期即阻碍。此规则适用于今后的所有剧和角色。合图三格代表同一角色三个角度；原图朝向质量问题仍须单独验收。
+**三视图合图交接（2026-10-03，follow-up 102）**：所有剧、所有character今后的资产流程在三张源图齐备后，用 `python tools/character_sheet.py ai_videos/{剧}` 确定性拼接；左front、中side、右back，原像素保留，尺寸不同时等宽格内居中补边，不裁切/拉伸/重画。基础输出 `views/{角色目录名}_views.png`，换装输出 `{造型键}_views.png`；三张源图及 `_audio.mp3` 保留。合图内写源图SHA，源图改变须重建合图；每个人物备齐合图与可复用声样；编译只上传出场者合图和本镜说话者的声样，不同时上传三张单图；缺合图/源指纹过期即阻碍。此规则适用于今后的所有剧和角色。合图三格代表同一角色三个角度；原图朝向质量问题仍须单独验收。
 
 ## Tool scoping and team coordination
 
@@ -343,12 +333,14 @@ Each spec-pipeline stage (interview, findings, final_specs, validation) supports
 | 委派与等待 | Agent / AgentSwarm / TaskOutput / WaitFor | collaboration 工具；只有当前指令允许委派时使用，限额不足分批 |
 | 看本地图片 / 浏览器 | ReadMediaFile、已连接的浏览器 MCP / 插件 | view_image、已连接的浏览器工具 / 插件 |
 | 技能参数 / 后台任务 | $ARGUMENTS / run_in_background / 后台 task id | 读取用户实参；exec / write_stdin 或 wait 按返回的会话 ID 续跑 |
-| 出片独立审稿（fresh context） | `python tools/qc_review.py <出片目录>`：另起 `kimi -p`，在临时空目录使用只读 QC agent，只给拼图与规格；失败记未审 | 同一 `qc_review.py`，继续调用 Kimi 独立审稿，不由 Codex 作者自审替代 |
+| 出片独立审稿（fresh context） | `python tools/qc_review.py <出片目录>`：另起独立 Kimi，只给相应视角允许的材料；失败记未审 | 同一 `qc_review.py`，另起独立 Codex；作者不自审替代 |
 | 收尾与出片前拦截 | 安装插件后的 Stop hook（`followup.py check --all --hook`）；每回合显式跑 `python tools/followup.py check --all`。`skill_pack.py submit` 提交前自查**本会话**日志，`qc.py gate` 管交付 | 显式执行相同检查，不假定 Kimi hooks 在 Codex 中生效 |
 
 **提问契约**：由主代理向用户提问，优先支持选项的工具。按本环境的题数、选项数、异步和模式限制分批。异步调用返回不代表已回答；答案到达前可做独立工作，依赖答案的步骤等待。已有答案和授权继续有效。默认选项、超时、自主模式都不等于人工审批；必须的剪辑审批或人点生成仍保留。没有提问工具时用对话问，不能伪造用户选择。AUTONOMOUS 不提问，记录判断依据；无法满足人工审批的环节保持待人工。
 
 **协调契约**：主代理读 playbook + refs、分工、综合。并行仅用于独立工作，不并发写同一文件；以当前环境许可和限额为准。普通研究 / 验证在子代理缺失时可由主代理执行，审计记 `execution_mode: parent-direct`，不伪造 spawn。fresh-context 观众 / 审稿检查是例外：需要没有作者上下文的独立审稿人；支持隔离时使用隔离，否则交独立会话或人工，记录 `未审`，不得盖独立审稿通过章。子代理只收到所需材料及最小共用工具约定，不能给「只看屏幕」审稿人额外剧本或作者解释。
+
+**审稿运行时（用户 2026-11-15，follow-up 369）**：全部审查每项只用一位，随当前主会话选 Kimi 或 Codex；Kimi 会话用独立 Kimi，Codex 会话用独立 Codex，不双审、不自动失败回退。工具不能识别当前会话时由协调者显式传入运行时，不猜默认。已完成报告保留原运行时、模型与指纹；跨会话续跑只切换未完成项并留派单历史，不改写旧报告来源，不重审已完成项。独立上下文、材料权限、评分证据、审稿人本人打勾及失败记未审继续执行。
 
 **worker 产物与审计**：真实委派写 canonical artifact 和 `.audit/adhoc_agents/{date}/{task_id}/spawns/{worker_id}/{prompt.md,output.md}`。若运行时不提供子代理文件写入，主代理可保存实际发出的 prompt 和原样收到的结果，并记录写入者；不得补造不存在的调用。
 
@@ -370,7 +362,7 @@ Both the canonical artifact and the audit `output.md` MUST begin with a YAML fro
    ```
    Required fields: `worker_id`, `stage`, `role`, `status`. The remaining fields are role-conditional per the comments above. The parent rejects worker outputs missing the envelope (or with unknown `status`) and re-spawns once before halting with `pipeline.halted`.
 
-主代理直接综合 qa.md / dossier.md / strategy.md，并在各协调阶段首事件记录 `pre_reading_consulted`。单代理执行也记录已读文件及执行方式。
+主代理按任务需要综合结果，记录关键依据、执行方式与验证结果；不要求固定阶段文件或事件。
 
 **能力缺失**：明确记录缺少什么、受影响范围及可继续部分。研究工具缺失不凭训练记忆冒充已查证，不编引用；必要 QC / 独立审稿缺失标 blocker / 未审，不能宣称通过。工具调用名不同不是能力缺失。
 
@@ -379,6 +371,23 @@ Both the canonical artifact and the audit `output.md` MUST begin with a YAML fro
 **hooks 与收尾**：Kimi 没有项目级 hooks 文件；`.kimi-code/plugin/` 是可安装插件源，安装并 `/reload` 后才自动执行 UserPromptSubmit / Stop。`.kimi-code/mcp.json` 只声明连接，不证明当前会话已加载。改分镜、overhead 或参考资产后，对本次范围显式运行 `python tools/shot_pack.py sync <集目录> [镜头key]`（只报告用 `check`），核对输出：`sync` 把需要重编译的资料包置为失效后仍返回 0，`check` 有缺包、不一致或失效时返回 1。工作流目录或共用源增删迁移后运行 `python tools/workflow_catalog.py --fix` 再 `--check`；改 skill 名称或描述后运行 `python tools/check_agent_skills.py`。每回合都显式执行这些检查；插件 Stop hook 每回合跑 `shot_pack.py sync --all --quiet` 与 `workflow_catalog.py --check --quiet` 兜底。
 
 **优先级**：本节解释现有 skill 的工具术语；现行规范优先于历史记录，不从 git 历史或旧审计恢复已删除的流程与工具。
+
+### 文本创作与检查原则
+
+适用于创作、生成准备和 validation（ai_video_management follow-up 409/414）。即梦 Agent 文字接口和 harness 已移除，默认由当前 Kimi/Codex 会话与本地确定性工具完成，不接入外部文字服务。主代理负责定义任务、核证和整合，工具承担明确的候选或检查工作；是否值得调用，取决于能否减少总工作量，不以调用次数或“免费”作为目标。
+
+| 环节 | 通用做法 |
+|---|---|
+| 分工 | 可确定性判断的文件、版本、数量、格式与数值交给本地工具；当前 Kimi/Codex 会话处理需要语义判断或创意探索的部分。已有可靠答案时直接复用。 |
+| 定义任务 | 一次请求有明确目标与选用标准。创作请求给目标、已定事实、允许变化的字段；验证请求给待检内容、源约束和需检查的关系，避免把自由扩写与缺陷判定混在一起。 |
+| 划分范围 | 以能独立判断的最小完整单元组织输入，保留因果、状态和必要相邻上下文；同类问题适当合并，不机械按固定字数、句数或镜数切碎，也不默认整项目发送。 |
+| 约束输出 | 只要下一步能使用的候选或问题清单，限制数量与解释篇幅。检查要求位置、引文证据与最小修法，允许无问题或信息不足；长度、数量等软偏好仍须核对。 |
+| 核证选用 | 分别检查“问题是否成立”和“修法是否正确”，区分缺陷、待验证风险与编辑偏好。记录采纳 / 部分采纳 / 不采纳及理由；结构化成功不等于内容正确，候选不直接覆盖正式源。 |
+| 复用结果 | 绑定输入版本、任务、约束与实际请求模型，复用仍适配的已完成结果；材料改变时先确定受影响范围，沿用未失效证据，不因此自动重跑完整验证。 |
+| 衡量收益 | 看有效产出、误报 / 漏报、端到端等待、主代理核证与返工时间及实际费用。比模型或提示词尽量保持样本、标准和接收条件一致；小样只支持局部判断，不能推为全局排名。 |
+| 处理失败 | 分清能力未接通、提交未确认、传输中断、输出不完整、结构无效与内容质量问题，先修对应环节，不把技术失败判成模型能力差。未知请求按原 ID 查询，不盲目换 ID 重提；并行前先确认任务独立、资源限额与结果隔离。 |
+
+以上是分工原则，不新增审批或审查层。调用仍遵现行授权、外部服务请求审计与材料权限；辅助结果不替代规定的独立审查、实际验收或人工决定。模型和参数从当前能力目录读取，不将案例型号、耗时或零扣分观测写成通用保证。
 
 ## 用户报问题：查同类与流程原因，按授权修复
 

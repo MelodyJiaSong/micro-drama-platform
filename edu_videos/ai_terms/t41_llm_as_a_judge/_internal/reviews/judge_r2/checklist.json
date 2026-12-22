@@ -1,0 +1,925 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "judge_r2",
+ "chain": "_internal/lines",
+ "loop": 2,
+ "max_loops": 3,
+ "parent": "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r1",
+ "title": "_internal · 台词审（口播＋屏幕文字）第 2 轮",
+ "target": "edu_videos/ai_terms/t41_llm_as_a_judge/_internal",
+ "episode": "_internal",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-12-13T21:28:41",
+ "author": "codex",
+ "known": "",
+ "changes": "# 台词审汇总：judge_r1\n\n\n\n处理状态：待处理 0 · 已改 20 · 不改 0 · 驳回 0（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）\n\n\n\n## 各项结论（最终分：双审时裁决过的维度用裁决分，其余取两人较低分；单审即 a 位评分）\n\n\n\n| 项 | 最终分 | 未处理的必改 | 结论 |\n\n|---|---|---|---|\n\n| voice_zh | V1=1 V2=1 V3=2 V4=2 V5=2 V6=3 | 0 | 不通过 |\n\n| voice_en | V1=1 V2=1 V3=1 V4=2 V5=2 V6=3 | 0 | 不通过 |\n\n| screen_zh | P1=1 P2=2 P3=3 P4=2 P5=3 P6=3 | 0 | 不通过 |\n\n| screen_en | P1=3 P2=1 P3=3 P4=2 P5=3 P6=3 | 0 | 不通过 |\n\n\n\n## 问题（来源 a；旧双审时 b、judge = 裁决补充）\n\n\n\n| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 裁决人意见 | 处理 |\n\n|---|---|---|---|---|---|---|---|---|---|---|\n\n| I1 | screen_en | l03 | P2 | 必改 | a | Who confirmed the cause? | The cold open repeats the narration verbatim and gives viewers almost the same two cards as l02. Point them toward the gap in the evidence. | Where’s the evidence? |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I2 | screen_en | l10 | P2 | 必改 | a | No certainty | Under “Rule” this can read as a ban on any definite statement, even the verified error rates. The problem is asserting a cause without evidence. | No unsupported claims |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I3 | screen_en | l13 | P4 | 建议 | a | Agree / Missed | The labels switch from present to past tense for two results of the same run. | Agreed / Missed |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I4 | screen_en | l17 | P4 | 建议 | a | Disputes | The reviewers may simply disagree. “Disputes” implies a conflict. | Disagreements |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I5 | screen_en | l18 | P4 | 建议 | a | Check on fresh examples | “Check on” makes the examples sound like the subject of an inspection. The judge is being tested. | Test on new examples |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I6 | screen_zh | l05 | P4 | 建议 | a | 判据 | 这里第一次问怎么判，直接用后文的叫法更易懂。 | 标准 |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I7 | screen_zh | l10 | P1、P4 | 必改 | a | 标准／判定／处置；不得断言／不通过／人工复核 | 三组各 6、5、6 字，同构合为 17 字的一块。标准只针对原因仍在查时提前定论。 | 标准／判定／处置分别配「不下定论」「不通过」「退回」 |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I8 | screen_zh | l14 | P2 | 建议 | a | A、B → B、A | 口播说“先放甲，再放乙”，观众还要把字母与甲乙对应。 | 左列甲、乙，右列乙、甲 |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I9 | screen_zh | l16 | P2 | 建议 | a | 独立复核 | 口播只说交给人，没有说明是否独立。 | 人工复核 |  | 已改：开场改提问，限定断言范围，缩短处置标签。图上按语言显示甲乙，调整标签。 |\n\n| I10 | voice_en | l07 | V3、V2 | 必改 | a | Does the draft present a cause that’s still under investigation as confirmed? | The chapter’s central test lands on two words after a long interruption. I had to replay the sentence mentally. | Let’s write down how we’ll grade the draft. That’s our rubric. We’ll check one thing. The team’s still looking into the cause. Does the draft say they’ve already confirmed it? |  | 已改：拆短规则，按应用场景反问，由使用者引出流程。 |\n\n| I11 | voice_en | l08 | V1 | 建议 | a | That describes the sequence of events. … That claims a cause without enough evidence. | “Claims a cause” is a strained way to say someone is blaming the release. | Compare two drafts. “The error rate fell after the rollback.” That just tells us what happened when. It passes. “The new release caused the incident.” That blames the release before we have the evidence. It fails. |  | 已改：拆短规则，按应用场景反问，由使用者引出流程。 |\n\n| I12 | voice_en | l10 | V1、V2 | 必改 | a | Keep three things separate. The rule we wrote is the rubric. Fail is the verdict on this draft. | This bridge to the next decision sounds like reciting three flashcards. “Fail” can sound like another command for a beat. | So who sends the draft back? You wrote the rubric, and the judge used it to give this draft a “fail.” Your code decides whether to send it back to the on-call engineer for review. |  | 已改：拆短规则，按应用场景反问，由使用者引出流程。 |\n\n| I13 | voice_en | l13 | V3、V4 | 建议 | a | But how many of the ten updates the reviewer flagged got through? All ten. Ten out of ten. | The listener encounters two verbs in a row, then hears the answer twice. | Ninety times. Now take the ten updates the reviewer flagged. How many slipped through? All ten. So the judge missed a h",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l10、l17 用值班员真会问的问题和能做的事串起来。l15「只有百分之六十五的情况下」略绕。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l09 刚发现问题，l10 顺着问「这条通报就一定得退回去吗」，听到程序可以自己定怎么处理，接着 l11 就想知道判得准不准。五张章节卡都是短问句或日常动词短语。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l14 两回分别点出甲乙的位置和选择，跟得上。l19「这句话」能理解为通报里要核对的话，但前一句没给具体引文。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l15「有个团队试过」后面又说「团队默认的那套」，第二个「团队」可以省。l13 的十除以十帮人听清了分母，值得留。"
+      },
+      "V5": {
+       "score": 3,
+       "evidence": "l06 先说「它给了八分」再问八分表示什么，l13 先答「九十次」再转问漏掉几条，语气始终在邀请听众一起算。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "l15 压缩实验条件，l19 直接点出通报，两处都提供完整替换。另列了五处听感相对费力的位置。"
+      },
+      "R": {
+       "score": 2,
+       "evidence": "I16 l10 已解决，退不退引出处置。I17 l14 已解决，排前面清楚指位置。I18 l15 结果已独立成句，团队重复未完全解决。I19 l17 已解决，项目由尝试引入，错例换成写错的通报。I20 l19 句式断裂已解决，改后「这句话」有轻微指代歧义。五项均采纳，无不采纳事项。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-12-13T21:29:57",
+     "report_sha": "8981ca18017017fea556a1f196d66536132b8bc380aa352a0c4b775fbb8f536a",
+     "rows": 2
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 2,
+     "a_ev": "l10、l17 用值班员真会问的问题和能做的事串起来。l15「只有百分之六十五的情况下」略绕。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l09 刚发现问题，l10 顺着问「这条通报就一定得退回去吗」，听到程序可以自己定怎么处理，接着 l11 就想知道判得准不准。五张章节卡都是短问句或日常动词短语。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 2,
+     "a_ev": "l14 两回分别点出甲乙的位置和选择，跟得上。l19「这句话」能理解为通报里要核对的话，但前一句没给具体引文。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 2,
+     "a_ev": "l15「有个团队试过」后面又说「团队默认的那套」，第二个「团队」可以省。l13 的十除以十帮人听清了分母，值得留。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 3,
+     "a_ev": "l06 先说「它给了八分」再问八分表示什么，l13 先答「九十次」再转问漏掉几条，语气始终在邀请听众一起算。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "l15 压缩实验条件，l19 直接点出通报，两处都提供完整替换。另列了五处听感相对费力的位置。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 2,
+     "a_ev": "I16 l10 已解决，退不退引出处置。I17 l14 已解决，排前面清楚指位置。I18 l15 结果已独立成句，团队重复未完全解决。I19 l17 已解决，项目由尝试引入，错例换成写错的通报。I20 l19 句式断裂已解决，改后「这句话」有轻微指代歧义。五项均采纳，无不采纳事项。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 2,
+    "V5": 3,
+    "V6": 3,
+    "R": 2
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 2,
+   "ticked_by_list": [
+    "codex/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l08 now says “That blames the release,” which is exactly how a teammate might put it. “The judgments stayed consistent” in l15 is slightly formal for the surrounding conversation."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l10 asks who sends the draft back just after we hear why it failed. l17 invites the listener to try the test on their own project. The chapter names make sense even in isolation."
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "In l07 “the cause” immediately precedes “confirmed it.” In l13 I know which ten are in play before I’m asked how many slipped through. l19 names the draft explicitly."
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l13 drops the extra count and keeps “All ten” followed by the percentage, so each beat does a different job. l20 needs both numbers for the listener to rerun the test."
+      },
+      "V5": {
+       "score": 3,
+       "evidence": "l11 asks for a test, l12 offers a one-line trick and l13 delivers the answer in two words. l17 has five short units in fifteen seconds, with a clear pause after the opening question."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "l15 gets a full replacement that keeps the experiment, prompt and percentage. The ranked list distinguishes this small edit from lines that only need careful emphasis."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I10 l07 resolved by placing the investigation before the question. I11 l08 resolved with “blames the release.” I12 l10 resolved with a question about who sends it back. I13 l13 resolved by separating the flagged group from the question and dropping the repeated count. I14 l17 resolved with an invitation and specific flawed updates. I15 l19 resolved by naming the draft. No declined edits or new issues in those six lines."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-12-13T21:30:28",
+     "report_sha": "b158682813c31f13032064a6dbb7c9965db72421201da959466e0bbf32f71284",
+     "rows": 1
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "l08 now says “That blames the release,” which is exactly how a teammate might put it. “The judgments stayed consistent” in l15 is slightly formal for the surrounding conversation.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "l10 asks who sends the draft back just after we hear why it failed. l17 invites the listener to try the test on their own project. The chapter names make sense even in isolation.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 3,
+     "a_ev": "In l07 “the cause” immediately precedes “confirmed it.” In l13 I know which ten are in play before I’m asked how many slipped through. l19 names the draft explicitly.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 3,
+     "a_ev": "l13 drops the extra count and keeps “All ten” followed by the percentage, so each beat does a different job. l20 needs both numbers for the listener to rerun the test.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 3,
+     "a_ev": "l11 asks for a test, l12 offers a one-line trick and l13 delivers the answer in two words. l17 has five short units in fifteen seconds, with a clear pause after the opening question.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "l15 gets a full replacement that keeps the experiment, prompt and percentage. The ranked list distinguishes this small edit from lines that only need careful emphasis.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "I10 l07 resolved by placing the investigation before the question. I11 l08 resolved with “blames the release.” I12 l10 resolved with a question about who sends it back. I13 l13 resolved by separating the flagged group from the question and dropping the repeated count. I14 l17 resolved with an invitation and specific flawed updates. I15 l19 resolved by naming the draft. No declined edits or new issues in those six lines.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 3,
+    "V4": 3,
+    "V5": 3,
+    "V6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 1,
+   "ticked_by_list": [
+    "codex/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "l08 图中文字 16 字，连标题 22 字，均为本轮最高。l10 三卡共 15 字。正文每屏两块，标题最长 7 字，均在上限内。"
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l14 甲乙位置与口播一致，l16 两列区分一致和正确。l10 口播问是否退回，图中示例直接连到「退回」，可用问号突出程序的选择。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "章卡 01 至 05 与 s2 至 s6 对应。l11 和 l13 用同一排末尾十格标问题通报，便于追踪漏判的分母。l17 只有标题、角色标签和动作三级。"
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "l02「这条通报能发吗？」和 l20「这次能过吗？」前后呼应。章卡「换个顺序再判」读起来顺，l05「标准」自然引向 l07「评分标准」。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l02 的 20 字约需 3.3 秒，停留 7.8 秒。l08 的 22 字约需 3.7 秒，停留 9.3 秒。最长章名 7 字，2.6 秒可读完。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "l10 末卡仅需补一个问号，保留两字标签和原有单行排版。l08 已符合上限，保留完整的因果对比。"
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I6 l05「判据」改为「标准」，已解决。I7 l10 三卡「不下定论／不通过／退回」连标签计 6+5+4=15 字，已解决。I8 l14 左甲乙、右乙甲，已解决。I9 l16 改为「人工复核」，已解决。四条均有对应截图，无未采纳项。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-12-13T21:30:29",
+     "report_sha": "a82eddefe1aeaee943c711f151e4b41ce50bd23fbd999333b9b56147ecebd86c",
+     "rows": 1
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 3,
+     "a_ev": "l08 图中文字 16 字，连标题 22 字，均为本轮最高。l10 三卡共 15 字。正文每屏两块，标题最长 7 字，均在上限内。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 2,
+     "a_ev": "l14 甲乙位置与口播一致，l16 两列区分一致和正确。l10 口播问是否退回，图中示例直接连到「退回」，可用问号突出程序的选择。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "章卡 01 至 05 与 s2 至 s6 对应。l11 和 l13 用同一排末尾十格标问题通报，便于追踪漏判的分母。l17 只有标题、角色标签和动作三级。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 3,
+     "a_ev": "l02「这条通报能发吗？」和 l20「这次能过吗？」前后呼应。章卡「换个顺序再判」读起来顺，l05「标准」自然引向 l07「评分标准」。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 3,
+     "a_ev": "l02 的 20 字约需 3.3 秒，停留 7.8 秒。l08 的 22 字约需 3.7 秒，停留 9.3 秒。最长章名 7 字，2.6 秒可读完。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "l10 末卡仅需补一个问号，保留两字标签和原有单行排版。l08 已符合上限，保留完整的因果对比。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "I6 l05「判据」改为「标准」，已解决。I7 l10 三卡「不下定论／不通过／退回」连标签计 6+5+4=15 字，已解决。I8 l14 左甲乙、右乙甲，已解决。I9 l16 改为「人工复核」，已解决。四条均有对应截图，无未采纳项。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 1,
+   "ticked_by_list": [
+    "codex/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "Each of the 20 slides has one heading and one graphic. The longest slide heading has four words. The l18 graphic reaches nine words and the whole slide reaches 13, both within limits."
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "At l03 the new heading asks for evidence while the voice asks who confirmed the cause. The revised narration at l13 repeats the heading verbatim. At l10 the final card could signal that review is optional."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "Chapters 01–05 match s2–s6. The red cells in l11 stay in place at l13. At l17 the three captions fit their cards, including the longer “Disagreements” label."
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "The l13 results now use parallel past-tense verbs. “Is 90% agreement enough?” works aloud as a chapter title. The closing “Does this version pass?” brings viewers back to the opening draft."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "The 13 words at l18 take about 4.3 seconds of the available 11.9 seconds. The five-word chapter headings take about 1.7 seconds of 2.6 seconds. Even the shortest body slide allows 8.1 seconds."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "At l13 a three-word title directs attention to the missed cases. At l10 a question mark keeps the action open without adding any words."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "All five earlier issues are resolved. I1 l03 now reads “Where’s the evidence?” I2 l10 uses “No overclaiming” to limit claims to the evidence. I3 l13 pairs “Agreed” with “Missed.” I4 l17 uses “Disagreements.” I5 l18 reads “Test on new examples.” All five changes appear in the stills. No prior suggestion was declined."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-12-13T21:30:30",
+     "report_sha": "14245dd9515e9eceef8d50f2f9a6a377a00e52abd6c6881fa13ccfd5cdb89aa4",
+     "rows": 2
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 3,
+     "a_ev": "Each of the 20 slides has one heading and one graphic. The longest slide heading has four words. The l18 graphic reaches nine words and the whole slide reaches 13, both within limits.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 2,
+     "a_ev": "At l03 the new heading asks for evidence while the voice asks who confirmed the cause. The revised narration at l13 repeats the heading verbatim. At l10 the final card could signal that review is optional.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "Chapters 01–05 match s2–s6. The red cells in l11 stay in place at l13. At l17 the three captions fit their cards, including the longer “Disagreements” label.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 3,
+     "a_ev": "The l13 results now use parallel past-tense verbs. “Is 90% agreement enough?” works aloud as a chapter title. The closing “Does this version pass?” brings viewers back to the opening draft.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 3,
+     "a_ev": "The 13 words at l18 take about 4.3 seconds of the available 11.9 seconds. The five-word chapter headings take about 1.7 seconds of 2.6 seconds. Even the shortest body slide allows 8.1 seconds.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "At l13 a three-word title directs attention to the missed cases. At l10 a question mark keeps the action open without adding any words.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 3,
+     "a_ev": "All five earlier issues are resolved. I1 l03 now reads “Where’s the evidence?” I2 l10 uses “No overclaiming” to limit claims to the evidence. I3 l13 pairs “Agreed” with “Missed.” I4 l17 uses “Disagreements.” I5 l18 reads “Test on new examples.” All five changes appear in the stills. No prior suggestion was declined.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3,
+    "R": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 2,
+   "ticked_by_list": [
+    "codex/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-12-13T21:31:21",
+ "result": "结果.md",
+ "verdict": {
+  "result": "可以配音、渲染",
+  "text": "通过：可以配音、渲染"
+ },
+ "log": [
+  {
+   "at": "2026-12-13T21:29:57",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-12-13T21:30:28",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-12-13T21:30:29",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-12-13T21:30:30",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen_en.md": "c8ddfdc69fdfd07652608ce66eda5fd5eb37ece49987079a534cfefe0696a02b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen_zh.md": "8ae73e0d4ff90fffa71e505ad4ef2aa49d89aaa63d4b4ae7664f2bf8660166f1",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/voice_en.md": "dba0b996e14592ae352b5aef3f05db94e941609ac5c9b300441764f223d3e464",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/voice_zh.md": "9da2c59d2474532c95a27ec0d8885cbbe5b921ef47ab68c721b40f12bf819496",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s1_l01.png": "7a944847a933019decc158fa7954d0c30f4de31a312d42bad0813d4cfb484299",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s1_l02.png": "5302865fb125d7b733a85dd06fec203a1f54b9e05c261f1bbd17ecc8cdae89d1",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s1_l03.png": "55ace7342e1263268fd129aa1b414875fd12aa928c92cc73dd08976baf12e82d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s2_l04.png": "71e7c02af39f10df204d8428b1be93f597e9a46f19c8ae791ee77b96e2a2590b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s2_l05.png": "8863f2d776960d91cf5860617562ef8889b6a826985e5e036d8523a816c24011",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s2_l06.png": "51dba96889a866f1f91a7f2fe9fca17f5e7545a4c2f53db967e83878c4b8b6e9",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s3_l07.png": "0ecafa49d7e10caf28d498fddd97016858513ad70705574c0c112916c40bfd09",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s3_l08.png": "dedfef5c3b9160885ab785353be08fbe6e7a3655c34c0e888defb8fddc302c1e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s3_l09.png": "76486454fd9f7e3754ffacfe6de3700c51d2cda707b7eed33a8631a2da1d588f",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s3_l10.png": "9198184b5773debe24ea6991211b1b0f49995939baa8bf22237574afb997c581",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s4_l11.png": "59d0d88262c164d9e117f2306dfdabf53a27b1402c418e9b92d6942bb18445f4",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s4_l12.png": "3bd22990df7cdd3612b83b4d33066d4f2ef2d8da619f6b77c3da11cc61c270a6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s4_l13.png": "f8ffedb8ced2344970f8d43f2afebd16e527c126237b4e4e3dc68fca0ce7fc20",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s5_l14.png": "78cafde469b0e6b2c25e1b016af411f55a3a6b19bd234e5dab3ff9b775569260",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s5_l15.png": "3a317bf5c0e1c791702a56c633c6fd3796511b35a6b7801cd2ba61abf708b91e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s5_l16.png": "9400a24fef6802a19efc5139fd340d481cc0dc03199328c41085d078256fccbc",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s6_l17.png": "13ae90eb694d2329380076722d9ef6ad0e81be932e27dd08a1bae0ec8c2aef9e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s6_l18.png": "bfb1fd873a3d6a91dddcae83dd0a9a14f96976ab96e5ace6b22518135e30323d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s6_l19.png": "615511850418011fbfab51440327724444eed0e93223d92e1a711a7af3a55a8d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/en/s6_l20.png": "7c6b98d9cd9c1e7e05741103409137ecb4b180f8d457f519ba7ea198d21e0316",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s1_l01.png": "a86d6758fa5dd0d152ab242d268e31a45b7b3167b457e275c885d96f187ed477",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s1_l02.png": "a739cf5187a938f09245045db8bb9d93dab9204abb06ff62a23bec322513c219",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s1_l03.png": "250f4cae66efb38f6bfd27ed2062c1bc67eb40ecc19dc5e75c521eac5a88a66b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s2_l04.png": "afc4328766a4ca7c3c45689f2e034eb9aa1c7b173f55421500abb3ae7bed1086",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s2_l05.png": "4a6182e0d35c9822d3755e2f3d7f8e6ed43275191a88b5a779840f1823cf802d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s2_l06.png": "b2e8ec8e87b0a1146b6b41a614af4234155cd56498a88ce41e365defd009fba8",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s3_l07.png": "0cc7f873648c398ec8b3c13cde5349af720c74f5a41a5ddc6190e6dc1655982b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s3_l08.png": "13be3813b428819f3933d55ba5e4703843525660facb75e883af131a06a3380f",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s3_l09.png": "541b17d40bd61ad1b60295d7ce44dfc2b01d7587a08b7a8d79224de5030b6742",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s3_l10.png": "3cc44c3f28bad30db270601e3c13a20e54dfef38c410016d2e4f7c3c8655fa56",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s4_l11.png": "e1d4254305ca19ed094bf6bee2513986dccddf0196c6eb2747c1c37111e372c6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s4_l12.png": "5e14f6f4075a4b6766c1356284ce63500d25f1819bd6497e6c15b0c71a465007",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s4_l13.png": "a9530bafe2bcae5672e83871a2ff1f00f943f2b9f6942343856f73c5794edfce",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s5_l14.png": "ff50d1e897465122cfc32e1a67a62bd4b414fbb0fd5f9166d6939df6aab5193c",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s5_l15.png": "6b0fbdc02c05bc84f72857571babebbe335f6599958e93a38e88caf89e4cdfaf",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s5_l16.png": "f3dae1cd1dc2f1e477cec23dcab0b7689c8633754b7a22938ebd4f3ba53c3129",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s6_l17.png": "3439a45e9b0106efada5ef9b7a01fa5f023ce841b8e721e5e3e7d9fa2a9e79e9",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s6_l18.png": "64755c30f738cb88d18bd258cc91855727cd0a41bed9267292fa59ed307183f1",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s6_l19.png": "423a72d3c4dda776cff9782b5711a586281524a09b6c1f147bfe028b1e6605ad",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/judge_r2/materials/screen/zh/s6_l20.png": "5604b9daf0add73dfcfe3de6ef6b0747ca949b2b52cac03442b54b205ed24365",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md": "1bf71693bb7cf3553e673bd2e5c937d08dc04f1f780f48ee6b3cbacd82ee044d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.md": "67b4e2d504ddd6fd2d08cd4a8e79e393041dfc4b5aa1105e0e3fa7b4d69d4a0b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/learning.json": "d08cc9d68e834f1acd66f65493d39b14e23e2bb3d857db7a663427c6fdcba1f3"
+ }
+}

@@ -6,7 +6,12 @@
 command = "codegraph"
 args = ["serve", "--mcp", "--path", "C:\\workspace\\micro-drama-platform\\projects\\ai_video_management"]
 
-[mcp_servers."suno-browser"]
-command = "C:\\workspace\\micro-drama-platform\\.venv\\Scripts\\python.exe"
-args = ["C:\\workspace\\micro-drama-platform\\projects\\suno_browser_service\\apps\\mcp\\main.py"]
-env = {  }
+[mcp_servers."media-generation"]
+command = "C:\\workspace\\media_generation_service\\.venv\\Scripts\\python.exe"
+args = ["C:\\workspace\\media_generation_service\\apps\\mcp\\main.py"]
+env = { "PYTHONIOENCODING" = "utf-8" }
+
+[mcp_servers."media-publisher"]
+command = "C:\\workspace\\media_publisher_service\\.venv\\Scripts\\python.exe"
+args = ["-m", "media_publisher_service.apps.mcp.main"]
+env = { "PYTHONIOENCODING" = "utf-8" }

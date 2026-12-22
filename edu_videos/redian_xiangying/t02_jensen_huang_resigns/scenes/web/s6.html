@@ -1,73 +1,16 @@
-<style>
-  /* 屏 A：一句话卡（左图右字）＋那条线是谁画的 */
-  #mg { position: absolute; left: var(--mx); top: 250px; width: 760px; }
-  .one { position: absolute; left: 960px; right: var(--mx); top: 290px; }
-  .one .h1 { margin-top: 10px; white-space: nowrap; }
-
-  #ln { display: block; margin-top: 46px; }
-  .one .body { margin-top: 14px; color: var(--ink2); }
-
-  /* 屏 B：接下来要看（三件），右边 sd4 空听证席；视频不在时清单居中 */
-  .watch { position: absolute; left: var(--mx); width: 900px; top: 230px; }
-  html.no-v4 .watch { left: 510px; }
-  .watch .r { display: grid; grid-template-columns: 340px 1fr; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--hair); }
-  html[lang=en] .watch .r { grid-template-columns: 310px 1fr; }
-  .watch .r .k { font-size: var(--fs-h2); font-weight: 700; white-space: nowrap; }
-  .watch .r .h2 { font-weight: 500; }
-  .watch .r .pill { margin-left: 14px; }
-  #fx4 { left: 1080px; top: 250px; width: 720px; height: 405px; }
-  .foot { position: absolute; left: 0; right: 0; top: 470px; text-align: center; }
-</style>
-
-<div class="eb eyebrow" data-ch="c6"></div>
-
-<!-- 屏 A -->
-<figure class="slot" id="mg" data-src="img/source/ai/ai_magnifier.png" style="--h:428px"></figure>
-<div class="one" id="one">
-  <div class="h1" id="qz1" data-zh="卖的东西越要紧" data-en="Critical product,"></div>
-  <div class="h1 grad" id="qz2" data-zh="私事越容易变成公事" data-en="less private life"></div>
-  <svg id="ln" width="760" height="20"><path id="lnp" d="M4,10 L756,10" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14" fill="none"/></svg>
-  <div class="body" id="who" data-zh="说了算的：公司卖的东西" data-en="Where privacy ends: the product decides"></div>
-</div>
-
-<!-- 屏 B -->
-<div class="watch" id="watch">
-  <div class="eyebrow" style="margin-bottom:14px" data-zh="接下来要看" data-en="What to watch"></div>
-  <div class="r" id="w1"><span class="k" data-zh="11 月 17 日" data-en="Nov 17"></span><span class="h2" data-zh="首份没有黄仁勋的财报" data-en="First earnings without Huang"></span></div>
-  <div class="r" id="w2"><span class="k" data-zh="去国会" data-en="Congress"></span><span class="h2" data-zh="日期还在谈" data-en="His visit: no date"></span></div>
-  <div class="r" id="w3"><span class="k" data-zh="调查" data-en="Probes"></span><span class="h2" data-zh="都还没有结论" data-en="No conclusions yet"></span></div>
-</div>
-<div class="footage" id="fx4"><video id="v4" src="img/footage/sd4_hearing_room.mp4" data-start="{{t:l69:0.2}}" data-duration="{{d:l69:0.2>l70:0.6|6}}"
-  data-media-start="0" data-track-index="1" muted playsinline></video></div>
-<div class="foot h2" id="foot" data-zh="截至 11 月 14 日 · 不构成投资建议" data-en="As of Nov 14 · Not investment advice"></div>
-
-<script>
-const T = EDU.tl;
-// 中文点题句与片尾卡同一句：取 package.json quote（讲稿作者改了重跑 data.py 即可）
-if (!EN && D.quote) { document.getElementById("qz1").textContent = D.quote.zh[0]; document.getElementById("qz2").textContent = D.quote.zh[1]; }
-gsap.set(["#mg", "#one", "#ln", "#who", "#watch", "#w1", "#w2", "#w3", "#foot"], { opacity: 0 });
-EDU.in(".eb", 0);
-
-// l66 留下的道理：卖的东西越要紧，掌门人的私事越不是私事
-EDU.in("#mg", EDU.t("l66", 0));
-EDU.in("#one", EDU.t("l66", .1));
-// l67 那条线不是他自己画的，是他公司卖的东西画的
-EDU.in("#ln", EDU.t("l67", .02), { y: 0, d: .2 });
-EDU.draw("#lnp", EDU.t("l67", .05), 1.1);
-EDU.in("#who", EDU.t("l67", .35));
-ourTake(["l66", "l67"]);
-
-// l68 接下来：11-17 第一份没有黄仁勋的财报
-EDU.out(["#mg", "#one"], EDU.t("l68", 0));
-EDU.in("#watch", EDU.t("l68", .03), { y: 0, d: .01 });
-EDU.in("#w1", EDU.t("l68", .15));
-srcNote("英伟达新闻稿 · 2026-11-12", "Nvidia release · Nov 12, 2026", EDU.t("l68", .2), EDU.end("l68") + .1);
-// l69 去国会还在谈；几方调查都没结论（sd4 空听证席）
-EDU.dim("#w1", EDU.t("l69", 0), .45);
-EDU.in("#w2", EDU.t("l69", .05));
-EDU.in("#w3", EDU.t("l69", .5));
-srcNote("众院外委会主席（经 CNBC）· 英伟达董事会 · 新加坡内政部", "House Foreign Affairs chair (via CNBC) · Nvidia board · Singapore Ministry of Home Affairs", EDU.t("l69", .2), EDU.end("l69") + .1);
-// l70 截至 11 月 14 日，不构成投资建议：清单先收起，免责声明单独一行（I54、I20）
-EDU.out("#watch", EDU.t("l70", 0));
-EDU.in("#foot", EDU.t("l70", 0) + .4);
-</script>
+<style>.media-shot{position:absolute;inset:0;opacity:0;background:#111418}.hero{position:absolute;left:0;top:0;width:1920px;height:880px;object-fit:cover}.v2-overlay{position:absolute;inset:0;width:1920px;height:1080px}</style>
+<div class="media-shot" id="v2-l66"><img class="hero" data-v2="l66_hero.jpg"><img class="v2-overlay" data-v2="l66_overlay.png"></div>
+<div class="media-shot" id="v2-l67"><img class="hero" data-v2="l67_hero.jpg"><img class="v2-overlay" data-v2="l67_overlay.png"></div>
+<div class="media-shot" id="v2-l68"><img class="hero" data-v2="l68_hero.jpg"><img class="v2-overlay" data-v2="l68_overlay.png"></div>
+<div class="media-shot" id="v2-l69"><img class="hero" data-v2="l69_hero.jpg"><img class="v2-overlay" data-v2="l69_overlay.png"></div>
+<div class="media-shot" id="v2-l70"><img class="hero" data-v2="l70_hero.jpg"><img class="v2-overlay" data-v2="l70_overlay.png"></div>
+<script>document.querySelectorAll("[data-v2]").forEach(e=>e.src="img/media_v2/"+EDU.lang+"_"+e.dataset.v2);
+EDU.tl.set("#v2-l66", {opacity:1}, 0);
+EDU.tl.set("#v2-l66", {opacity:0}, EDU.t("l67", 0));
+EDU.tl.set("#v2-l67", {opacity:1}, EDU.t("l67", 0));
+EDU.tl.set("#v2-l67", {opacity:0}, EDU.t("l68", 0));
+EDU.tl.set("#v2-l68", {opacity:1}, EDU.t("l68", 0));
+EDU.tl.set("#v2-l68", {opacity:0}, EDU.t("l69", 0));
+EDU.tl.set("#v2-l69", {opacity:1}, EDU.t("l69", 0));
+EDU.tl.set("#v2-l69", {opacity:0}, EDU.t("l70", 0));
+EDU.tl.set("#v2-l70", {opacity:1}, EDU.t("l70", 0));</script>

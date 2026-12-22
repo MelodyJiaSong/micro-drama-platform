@@ -1,0 +1,491 @@
+{
+  "version": "v9权威证据精简预览",
+  "date": "2026-11-22",
+  "followup": [
+    80,
+    82,
+    88,
+    91,
+    98,
+    100
+  ],
+  "image_policy": "复用22张生成式首帧与5个网页镜头；对照段只留权威证据卡，未新增付费图片",
+  "audio_policy": "成片只使用Seedance生成视频的原生配音，不用其他外部TTS覆盖。中英文分别生成并保留对应原声音轨；media_generation_service生成的音频只用于出片前整集听感预览。5个网页镜头另出Seedance原生配音载体视频，只提取其音轨配到网页画面。",
+  "web_shots": [
+    "V10",
+    "V21",
+    "V22",
+    "V29",
+    "V38",
+    "V33"
+  ],
+  "keyframe_style": "Create a clean 16:9 cinematic science-documentary keyframe for a Seedance video. Photorealistic high-end film VFX, immersive three-dimensional space, realistic organic materials, controlled volumetric light, subtle atmospheric depth, elegant warm amber and cool cyan palette, clear subject hierarchy and enough darker negative space for labels added in post. Scientific shapes and colors remain explicitly illustrative, not literal microscopy. No text, letters, numbers, subtitles, logos, UI or watermark; no flat infographic, cheap plastic 3D, decorative circuitry or meaningless light trails.",
+  "video_style": "以验收后的生成式首帧为视觉起点，16:9电影写实科学纪录片，高规格电影特效、真实有机材质、受控体积光与空间景深。主体身份、尺寸级别、膜内外空间和血流方向连续；特效只强调本镜真实生理过程，不添加装饰性电路、无意义粒子、随机爆炸或魔法变形。AI画面不生成文字、字幕、数字、标志或水印，标签与数据全部后期叠加。本镜对白必须由Seedance随视频原生生成并保留在成片音轨中，不得用ElevenLabs、VoxCPM或其他外部TTS替换；同一角色全片音色一致，说话人不得互换。保留自然环境声与动作声，不加背景音乐，不增加人物或额外对白；人物不入画时台词为画外音。超过单段生成长度的镜头按约8–12秒拆段，以下一段承接上一段末帧，不新增故事镜号；每段只生成本段对白，不重复整镜台词，正式时长以Seedance原声回听校准。",
+  "video_style_en": "Use the approved generated keyframe as the visual starting point. Create a 16:9 photorealistic cinematic science documentary with high-end VFX, realistic organic materials, controlled volumetric light and spatial depth. Preserve subject identity, scale, membrane topology and blood-flow direction. Effects must clarify the actual physiological process only: no decorative circuitry, meaningless particles, random explosions or magical transformations. Do not generate text, subtitles, numbers, logos or watermarks; all labels and data will be added in post. Seedance must generate the specified English dialogue natively with the video, and that original audio must remain in the final cut. Never replace it with ElevenLabs, VoxCPM or any other external TTS. Keep each character's voice consistent throughout the film and never swap speakers. Preserve natural ambience and action sounds, with no background music, extra people or additional dialogue; dialogue is voice-over when the speaker is off screen. Split shots exceeding the single-generation limit into roughly 8–12 second continuations from the previous final frame without adding story shot IDs. Generate only the dialogue assigned to each segment, never repeat the whole shot's dialogue in every segment, and calibrate final timing against the actual Seedance audio.",
+  "native_voice_style": "本任务为网页镜头制作Seedance原生配音载体视频，最终只提取视频原声音轨配到网页画面，不使用生成的画面，也不用ElevenLabs、VoxCPM或其他外部TTS补配。16:9写实科学纪录片风格，画面保持简单稳定、无文字、字幕、数字、标志或水印，不添加背景音乐、额外人物或额外对白。说话人按指定声样保持全片一致音色；人物不入画时生成对应角色的画外音。超过单段生成长度时按约8–12秒拆段，每段只生成本段对白，不重复整镜台词。",
+  "native_voice_style_en": "Create a Seedance video solely as the native-audio carrier for a web-rendered shot. Only its original audio track will be extracted and placed under the web visuals; its generated visuals will not be used. Do not replace the audio with ElevenLabs, VoxCPM or any other external TTS. Use simple, stable 16:9 photorealistic science-documentary visuals with no text, subtitles, numbers, logos or watermarks. No background music, extra people or additional dialogue. Match each specified voice reference and keep the same character voice throughout the film; use the designated character's voice-over when nobody is on screen. Split long shots into roughly 8–12 second generations, with only the dialogue assigned to each segment and no repetition of the full shot dialogue.",
+  "shots": {
+    "V01": {
+      "motion": "焦点从出院单自然转移到体检单箭头，纸张、手指和光线真实；只保留克制的电影景深，不加科幻特效。",
+      "preview_image": "keyframes/V01_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V01_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V02": {
+      "motion": "凯收好两张纸、林抬眼回应，镜头轻推；表演安静克制，保持医院长椅轴线与人物身份。",
+      "preview_image": "keyframes/V02_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V02_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "模型是教学物，不是父亲检查影像；情绪、道具连续性交导演审。"
+    },
+    "V03": {
+      "motion": "林左腕探索表泛起琥珀色同心刻度涟漪，涟漪扩展并轻微折射周围光线，最终充满画面匹配血管弧线；健康模型保持不变形、不出现斑块。",
+      "preview_image": "keyframes/V03_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V03_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "继续维持虚构探索框架，不能误述真实诊断。"
+    },
+    "V04": {
+      "motion": "双凹红细胞随血流从近景掠过，带真实流体拖曳、柔和组织反光与慢动作层次；林指向细胞间隙，人物不触碰血细胞。",
+      "preview_image": "keyframes/V04_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V04_eleven080_v2.json",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V05": {
+      "motion": "琥珀刻度涟漪扫过，镜头从红细胞微米尺度连续深入纳米视野，旧尺度红细胞远去，LDL逐渐可分辨；不把红细胞缩成LDL大小。",
+      "preview_image": "keyframes/V05_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V05_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V06": {
+      "motion": "一颗脂蛋白表面打开小剖窗，内部脂质核心与单层表面分层显现，局部暖光只用于看清结构；剖面随后合拢，不形成漂浮自由油滴。",
+      "preview_image": "keyframes/V06_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V06_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "颜色和核心球滴是符号，不按比例或真实分子结构宣称；已足以区分颗粒和载荷。"
+    },
+    "V07": {
+      "motion": "乳糜微粒、VLDL、LDL、HDL按口播依次被柔和轮廓光照亮，镜头最后推向LDL；保持比较平面与相对尺寸，不用红绿风险色。",
+      "preview_image": "keyframes/V07_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V07_eleven080_v2.json",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V08": {
+      "motion": "镜头绕同一LDL小角度运行，表面剖窗显露胆固醇相关载荷并以暖琥珀光强调，随后货物变暗，注意力回到表面蛋白。",
+      "preview_image": "keyframes/V08_eleven080_v3.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V08_eleven080_v3.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "金色透明切面与球棍图应标结构/颜色示意，不称精确胆固醇化学结构；核心不是空水囊。背景红细胞为远处示意，不参与直径比较。"
+    },
+    "V09": {
+      "motion": "浅白高光沿唯一一条连续ApoB蛋白轮廓缓慢移动，再拉回完整颗粒；不得新增第二条腰带或装饰环。",
+      "preview_image": "keyframes/V09_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V09_eleven080_v2.json",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V11": {
+      "motion": "先让LDL与受体结合并完成膜内陷，再用明确的时间/空间转场进入独立长期暴露画面；不能从一次正常摄取直接长成斑块。",
+      "preview_image": "keyframes/V11_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V11_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V12": {
+      "motion": "内皮层连续完整，血流转折与组织微光建立上下空间，镜头缓慢锁定一颗待转运LDL；不得出现裂缝或破口。",
+      "preview_image": "keyframes/V12_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V12_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V13": {
+      "motion": "唯一高亮LDL被囊泡包裹，随囊泡穿过内皮细胞并在另一侧释放；用连续运动或末帧衔接保持同一颗粒身份，不复制残影。",
+      "preview_image": "diagrams/V13.png",
+      "image_provider": "local_diagram",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "本地单颗粒功能示意图；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V14": {
+      "motion": "用两个明确代表粒子分别演示离开与滞留，镜头跟随滞留分支进入纤维基质；这是命运分支比较，不让同一颗在画面中复制。",
+      "preview_image": "keyframes/V14_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V14_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V15": {
+      "motion": "首帧已是接触状态，仅沿糖链和接触点做局部高亮与轻推镜，不重复演示吸住过程；浅白高亮沿蛋白聚糖负电糖链移动到ApoB100正电区域，不画反接触过程。",
+      "preview_image": "diagrams/V15.png",
+      "image_provider": "local_diagram",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "本地接触关系示意图；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V16": {
+      "motion": "半透明乳白色巨噬细胞伸出伪足包住滞留颗粒，内部脂滴逐渐形成，细胞膜与颗粒边界始终可辨；不提前出现成熟斑块。",
+      "preview_image": "keyframes/V16_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V16_eleven080_v2.json",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立视觉审查通过，动态未审",
+      "scientific_guardrails": []
+    },
+    "V17": {
+      "motion": "从含脂滴细胞缓慢拉远，琥珀时间涟漪表示多年压缩，更多壁内细胞变化逐渐显现；不瞬间变成巨大斑块。",
+      "preview_image": "keyframes/V17_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V17_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V18": {
+      "motion": "在同一段血管壁内，脂质核心随时间压缩逐渐增大，纤维帽覆盖血流侧，血流保持左向右；黄色核心不漂进血腔。",
+      "preview_image": "keyframes/V18_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V18_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V19": {
+      "motion": "纤维帽先完整后出现局部小裂口，血小板与纤维蛋白在裂口聚集并向腔内生长，镜头轻拉显示流道变窄；非血腥，不演成对父亲的诊断。",
+      "preview_image": "keyframes/V19_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V19_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V20": {
+      "motion": "凯紧张但克制地转头看林，背景病变降暗，上游早期滞留点重新被柔和琥珀光照亮，视线自然引向下一镜。",
+      "preview_image": "keyframes/V20_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V20_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V23": {
+      "motion": "镜头斜俯推进解剖结构可信的肝脏，琥珀同心刻度涟漪缓慢扩展，进入局部细胞细节时作明确尺度剪辑；器官尺度不出现LDL。",
+      "references": [
+        "storyboard/liver_motion/V23_poster.png",
+        "storyboard/P03.png"
+      ],
+      "manual_keyframe": true,
+      "preview_image": "keyframes/V23_v1.png",
+      "visual_medium": "历史Codex首帧候选；独立视觉审查通过，动态未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/readiness_v9/visuals.json",
+      "scientific_guardrails": []
+    },
+    "L01": {
+      "motion": "同一条浅白ApoB-100在内质网装配位点逐步形成并被脂质包裹，MTP在膜侧协助加脂，最终成为有载荷VLDL；脂蛋白单层与内质网双层始终可分。",
+      "references": [
+        "storyboard/liver_motion/v5/L01_poster.png",
+        "storyboard/P08.png"
+      ],
+      "manual_keyframe": true,
+      "preview_image": "keyframes/L01_v1.png",
+      "visual_medium": "历史Codex首帧候选；科学结构待修或未审，不能放行视频",
+      "scientific_review_status": "pending",
+      "scientific_review": null,
+      "scientific_guardrails": []
+    },
+    "L02": {
+      "motion": "镜头环绕同一颗粒并转为剖面，甘油三酯与胆固醇酯核心、磷脂单层、游离胆固醇和ApoB分层可读；剖切只是展示手段。",
+      "preview_image": "keyframes/L02_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L02_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "L03": {
+      "motion": "运输囊泡带同一VLDL靠近高尔基，经明确剪辑省略转运后抵达细胞表面，囊泡膜与细胞膜融合并释放颗粒；囊泡包装与内部颗粒不能混为一体。",
+      "preview_image": "keyframes/L03_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L03_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "可作融合交货单一时刻。动画仍需独立呈现新分泌囊泡，不能沿用本泡穿过高尔基；剖面透明是观察手段。"
+    },
+    "L04": {
+      "motion": "大VLDL经过固定于毛细血管内侧的LPL，甘油三酯被拆开，脂肪酸小点向周围组织移动，颗粒逐渐缩小且ApoB保留；不把甘油三酯变成胆固醇。",
+      "preview_image": "keyframes/L04_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L04_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "标清脂肪酸小点和TG水解；动画仅产物向组织转运，大颗粒不能穿墙。本图尺度为示意。"
+    },
+    "L05": {
+      "motion": "用两颗代表IDL分开演示：一颗回肝，另一颗继续减少甘油三酯并成为较小LDL；原来ApoB-100持续保留，不让一颗分裂成两颗。",
+      "preview_image": "keyframes/L05_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L05_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "当前只覆盖肝回收分支；另一IDL变LDL分支后续另审。近处红细胞与粒子不作比例参照，后期标纳米放大示意。"
+    },
+    "L06": {
+      "motion": "摄影机掠过大小、密度与载荷连续变化的LDL群，每颗仍只有一条浅白ApoB；不设统一型号，不用颜色把大颗粒标安全、小颗粒标危险。",
+      "preview_image": "keyframes/L06_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L06_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "L07": {
+      "motion": "放大受体与配体接触，LDL的ApoB-100和残粒ApoE分别在位点结合，青色HDL从旁经过；光效只强调识别，不表现肝脏给颗粒打好坏分。",
+      "preview_image": "keyframes/L07_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L07_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；科学结构待修或未审，不能放行视频",
+      "scientific_review_status": "pending",
+      "scientific_review": null,
+      "scientific_guardrails": []
+    },
+    "L08": {
+      "motion": "跟住同一LDL，连续细胞膜向内凹陷并封口成囊泡，受体始终留在囊泡膜上；颗粒被包进细胞而非直接穿过膜。",
+      "references": [
+        "storyboard/liver_motion/v5/L08_poster.png",
+        "storyboard/P08.png"
+      ],
+      "manual_keyframe": true,
+      "preview_image": "keyframes/L08_v2.png",
+      "visual_medium": "历史Codex首帧候选；科学结构待修或未审，不能放行视频",
+      "scientific_review_status": "pending",
+      "scientific_review": null,
+      "scientific_guardrails": []
+    },
+    "L09": {
+      "motion": "酸性内体中LDL与受体分离，受体进入回收小泡返回细胞表面，LDL继续向细胞内部运输；两条路线同时可读，主体身份不互换。",
+      "preview_image": "keyframes/L09_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L09_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "保持拓扑至回收泡融合细胞表面；酸化和分离时序尚未由静帧验收。"
+    },
+    "L10": {
+      "motion": "LDL进入溶酶体后外层与蛋白逐步酶解，白色蛋白碎片与金色游离胆固醇分开；是受控拆包，不是爆炸或完整颗粒继续穿出。",
+      "preview_image": "keyframes/L10_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L10_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "金色多面体只能作为分子符号，不能称胆固醇结晶或病理结石；用示意标识/图例解释，不以本图证明实际分子形态。"
+    },
+    "L11": {
+      "motion": "从胞内胆固醇池分别跟随到膜结构利用、脂滴储存和胆汁相关出口，末尾仍保留胞内池；不标固定分流比例，不表现全部立即排出。",
+      "preview_image": "keyframes/L11_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L11_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；科学结构待修或未审，不能放行视频",
+      "scientific_review_status": "pending",
+      "scientific_review": null,
+      "scientific_guardrails": []
+    },
+    "L12": {
+      "motion": "青色ApoA-I在ABCA1附近逐步获得磷脂与胆固醇，形成盘状初生HDL，再经LCAT作用转为成熟球形；保留HDL异质性，不画成单一规格。",
+      "preview_image": "keyframes/L12_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L12_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "L13": {
+      "motion": "青色HDL停靠SR-BI，金色胆固醇酯选择性进入细胞，HDL蛋白轮廓留在膜外并在卸货后离开；不整颗内吞，也不宣称永不降解。",
+      "preview_image": "keyframes/L13_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L13_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "L14": {
+      "motion": "CETP协助下，金色胆固醇酯与橙色甘油三酯在HDL和含ApoB颗粒间反向交换，随后含ApoB颗粒朝回收方向移动；颗粒身份不互换。",
+      "preview_image": "keyframes/L14_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L14_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "CETP及两种载荷需后期图例；CE与TG交换方向在动画验收。背景红细胞不按同一比例解释；无须为缺少运动而重生。"
+    },
+    "L15": {
+      "motion": "白色他汀功能标记结合HMG-CoA还原酶作用节点，合成产物出现频率下降但不停；不直接抓走血中颗粒，不溶解斑块。",
+      "preview_image": "keyframes/L15_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L15_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "L16": {
+      "motion": "SCAP携带SREBP2从内质网到高尔基，加工后的调节片段进入细胞核，新LDL受体随后经运输囊泡抵达膜面；用时间压缩表达反馈，不改写基因。",
+      "references": [
+        "storyboard/keyframes/L16_v2.png",
+        "storyboard/keyframes/L08_v2.png",
+        "storyboard/liver_motion/v5/L16_poster.png",
+        "storyboard/P08.png"
+      ],
+      "manual_keyframe": true,
+      "preview_image": "keyframes/L16_v3.png",
+      "visual_medium": "历史Codex首帧候选；科学结构待修或未审，不能放行视频",
+      "scientific_review_status": "pending",
+      "scientific_review": null,
+      "scientific_guardrails": []
+    },
+    "L17": {
+      "motion": "紫色PCSK9与受体结合后，受体随内体转向溶酶体降解，正常回膜分支作对照；PCSK9不是剪刀，受体不会被瞬间剪碎。",
+      "preview_image": "keyframes/L17_eleven080_v2.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L17_eleven080_v2.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science_v2.json",
+      "scientific_guardrails": "可作为结合后分流前时刻。后续送溶酶体而非PCSK9剪断；背景模糊受体不用于讲解拓扑，以前景明确主体为准。"
+    },
+    "L18": {
+      "motion": "拉远同时看到颗粒释放与受体回收，更多回收位点工作但仍有颗粒持续循环；不能清空全部颗粒或暗示遗传原因与风险归零。",
+      "preview_image": "keyframes/L18_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/L18_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V33": {
+      "motion": "证据卡淡出，单据进入并停留，不做风险点阵或雨伞动画。",
+      "preview_image": "diagrams/V33.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V33_eleven080_v1.json",
+      "visual_medium": "网页生活化动画首帧；动态动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": "雨伞只是两组人风险比较的生活化类比；数字为假设，不是疗效预测，不把两组画成同一组前后。"
+    },
+    "V34": {
+      "motion": "琥珀涟漪缩回林左腕，恢复正常人体尺度，镜头下移匹配凯手中两张单据；医院空间、人物服装和单据位置承接开场。",
+      "preview_image": "keyframes/V34_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V34_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V35": {
+      "motion": "双人侧面自然交流，年龄、家族史和既往病史只作后期简短信息层，不让AI生成文字或自动形成治疗结论。",
+      "preview_image": "keyframes/V35_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V35_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V36": {
+      "motion": "凯叠好两张单据并看向林，镜头从中近景缓慢拉到双人，探索表关闭，背景不再出现复杂微观结构。",
+      "preview_image": "keyframes/V36_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V36_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V37": {
+      "motion": "两人向走廊出口走两步并停下，林转身回应；肝脏定位小图由后期渐现，画面最终淡入片尾卡，不增加其他人物。",
+      "preview_image": "keyframes/V37_eleven080_v1.png",
+      "image_provider": "elevenlabs",
+      "image_receipt": "keyframes/V37_eleven080_v1.json",
+      "visual_medium": "ElevenLabs API首帧候选；独立静帧科学结构审通过，视频动作未审",
+      "scientific_review_status": "pass",
+      "scientific_review": "reviews/production080_r2/images_science.json",
+      "scientific_guardrails": []
+    },
+    "V29": {
+      "motion": "来源卡依次出现，链接和短句保持静止可阅读，不用点阵、雨伞或风险动画。",
+      "scientific_guardrails": "雨伞只是两组人风险比较的生活化类比；数字为假设，不是疗效预测，不把两组画成同一组前后。",
+      "visual_medium": "网页生活化动画首帧；动态动作未审"
+    },
+    "V30": {
+      "motion": "雨滴落下，右队雨伞依次打开，左右圆点小人保持对齐，形成可数的对照。",
+      "scientific_guardrails": "雨伞只是两组人风险比较的生活化类比；数字为假设，不是疗效预测，不把两组画成同一组前后。",
+      "visual_medium": "网页生活化动画首帧；动态动作未审"
+    },
+    "V31": {
+      "motion": "10个湿点与8个湿点同步出现，两个差额点从队列中移到中央放大，绝不做成真实疗效曲线。",
+      "scientific_guardrails": "雨伞只是两组人风险比较的生活化类比；数字为假设，不是疗效预测，不把两组画成同一组前后。",
+      "visual_medium": "网页生活化动画首帧；动态动作未审"
+    },
+    "V32": {
+      "motion": "雨线加密，20个湿点与16个湿点依次点亮，4个差额点放大，再与上一屏2个差额点并列。",
+      "scientific_guardrails": "雨伞只是两组人风险比较的生活化类比；数字为假设，不是疗效预测，不把两组画成同一组前后。",
+      "visual_medium": "网页生活化动画首帧；动态动作未审"
+    }
+  }
+}

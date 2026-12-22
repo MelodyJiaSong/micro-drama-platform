@@ -1,0 +1,575 @@
+1
+00:00:00,600 --> 00:00:02,840
+LLM as a judge means using
+
+2
+00:00:02,840 --> 00:00:03,900
+a large language model
+
+3
+00:00:03,900 --> 00:00:04,840
+to grade an answer
+
+4
+00:00:04,840 --> 00:00:06,556
+against criteria you set.
+
+5
+00:00:06,906 --> 00:00:08,600
+A coding assistant writes,
+
+6
+00:00:08,600 --> 00:00:11,260
+“Count each user ID once.”
+
+7
+00:00:11,260 --> 00:00:12,560
+The fix works.
+
+8
+00:00:12,560 --> 00:00:13,568
+But does that comment
+
+9
+00:00:13,568 --> 00:00:15,159
+explain the bug?
+
+10
+00:00:15,159 --> 00:00:16,596
+Let’s ask a model to grade it.
+
+11
+00:00:22,300 --> 00:00:23,900
+Ask two engineers,
+
+12
+00:00:23,900 --> 00:00:26,060
+“Would you accept this comment?”
+
+13
+00:00:26,060 --> 00:00:29,400
+One says, “Sure, the fix works.”
+
+14
+00:00:29,400 --> 00:00:31,234
+The other says, “How can it pass
+
+15
+00:00:31,234 --> 00:00:32,671
+if it never explains the bug?”
+
+16
+00:00:33,021 --> 00:00:34,540
+A teammate can check the ticket
+
+17
+00:00:34,540 --> 00:00:36,200
+or ask you.
+
+18
+00:00:36,200 --> 00:00:37,780
+Our judge has no tools,
+
+19
+00:00:37,780 --> 00:00:40,320
+so we have to give it the ticket.
+
+20
+00:00:40,320 --> 00:00:41,661
+Grading hundreds of comments
+
+21
+00:00:41,661 --> 00:00:44,400
+in batches saves time.
+
+22
+00:00:44,400 --> 00:00:45,420
+But one vague rule
+
+23
+00:00:45,420 --> 00:00:46,680
+can make the judge repeat
+
+24
+00:00:46,680 --> 00:00:48,460
+the same mistake across the batch.
+
+25
+00:00:52,567 --> 00:00:55,380
+Let’s build a judge in four steps.
+
+26
+00:00:55,380 --> 00:00:57,420
+We’ll start with that ticket.
+
+27
+00:00:57,420 --> 00:00:59,080
+It asks, “How many people
+
+28
+00:00:59,080 --> 00:01:00,560
+logged in today?”
+
+29
+00:01:00,560 --> 00:01:02,104
+Without that question,
+
+30
+00:01:02,104 --> 00:01:03,874
+counting logins would make sense too.
+
+31
+00:01:04,224 --> 00:01:06,940
+This table holds only today’s logins.
+
+32
+00:01:06,940 --> 00:01:08,960
+Each user has a unique ID.
+
+33
+00:01:08,960 --> 00:01:11,400
+Lin logged in twice and Zhou once.
+
+34
+00:01:11,400 --> 00:01:14,040
+The original query counts three rows.
+
+35
+00:01:14,040 --> 00:01:16,310
+Counting distinct IDs gives us two.
+
+36
+00:01:16,660 --> 00:01:17,954
+An assertion checks whether
+
+37
+00:01:17,954 --> 00:01:20,340
+the query returns two.
+
+38
+00:01:20,340 --> 00:01:21,586
+We’re grading the comment,
+
+39
+00:01:21,586 --> 00:01:23,662
+“Count each user ID once.”
+
+40
+00:01:23,662 --> 00:01:24,602
+Does it explain why
+
+41
+00:01:24,602 --> 00:01:25,896
+we counted an extra person?
+
+42
+00:01:26,246 --> 00:01:27,220
+Keep each ticket
+
+43
+00:01:27,220 --> 00:01:29,720
+with its code and comments.
+
+44
+00:01:29,720 --> 00:01:32,000
+Set some tickets aside for testing.
+
+45
+00:01:32,000 --> 00:01:33,103
+Don’t use those to tune
+
+46
+00:01:33,103 --> 00:01:35,120
+the judge’s instructions.
+
+47
+00:01:35,120 --> 00:01:36,520
+Have engineers grade the rest
+
+48
+00:01:36,520 --> 00:01:38,114
+independently and compare notes.
+
+49
+00:01:42,233 --> 00:01:43,980
+In step two, we decide
+
+50
+00:01:43,980 --> 00:01:46,440
+what counts as a pass.
+
+51
+00:01:46,440 --> 00:01:47,496
+We asked two questions
+
+52
+00:01:47,496 --> 00:01:50,400
+about the same comment in Chinese.
+
+53
+00:01:50,400 --> 00:01:52,560
+Did it suggest a fix that works?
+
+54
+00:01:52,560 --> 00:01:54,840
+The judge said yes.
+
+55
+00:01:54,840 --> 00:01:56,932
+Did it explain the bug?
+
+56
+00:01:56,932 --> 00:01:57,872
+The judge said no.
+
+57
+00:01:58,222 --> 00:01:59,620
+Ask “Was it helpful?”
+
+58
+00:01:59,620 --> 00:02:01,840
+and a fix alone might pass.
+
+59
+00:02:01,840 --> 00:02:04,380
+Our rubric asks for two things.
+
+60
+00:02:04,380 --> 00:02:06,000
+When someone logs in twice,
+
+61
+00:02:06,000 --> 00:02:08,103
+the original query counts them twice.
+
+62
+00:02:08,103 --> 00:02:09,778
+That makes the user count too high.
+
+63
+00:02:10,128 --> 00:02:11,180
+“Lin logged in twice
+
+64
+00:02:11,180 --> 00:02:13,360
+and got counted as two people.
+
+65
+00:02:13,360 --> 00:02:15,440
+That puts the total one too high.”
+
+66
+00:02:15,440 --> 00:02:17,297
+The judge passed this comment.
+
+67
+00:02:17,297 --> 00:02:18,877
+It explains both cause and effect
+
+68
+00:02:18,877 --> 00:02:20,075
+without suggesting a fix.
+
+69
+00:02:24,200 --> 00:02:26,340
+Now for step three.
+
+70
+00:02:26,340 --> 00:02:28,300
+What do we send the judge?
+
+71
+00:02:28,300 --> 00:02:30,220
+The ticket, query, data
+
+72
+00:02:30,220 --> 00:02:33,120
+and test results give it context.
+
+73
+00:02:33,120 --> 00:02:35,020
+We keep the rubric separate.
+
+74
+00:02:35,020 --> 00:02:35,960
+The comment goes
+
+75
+00:02:35,960 --> 00:02:37,284
+in its own field as data.
+
+76
+00:02:37,634 --> 00:02:39,480
+Ask for a verdict, a quote
+
+77
+00:02:39,480 --> 00:02:41,260
+and a reason in JSON.
+
+78
+00:02:41,260 --> 00:02:43,860
+The judge rejected our first comment.
+
+79
+00:02:43,860 --> 00:02:45,400
+Its quote translates to
+
+80
+00:02:45,400 --> 00:02:47,820
+“Count each user ID once.”
+
+81
+00:02:47,820 --> 00:02:48,935
+The comment gave a fix
+
+82
+00:02:48,935 --> 00:02:50,514
+without explaining the overcount.
+
+83
+00:02:50,864 --> 00:02:52,920
+Check the format.
+
+84
+00:02:52,920 --> 00:02:55,880
+Accept only pass, fail or abstain.
+
+85
+00:02:55,880 --> 00:02:57,020
+A pass or fail requires
+
+86
+00:02:57,020 --> 00:02:59,140
+an exact quote from the comment.
+
+87
+00:02:59,140 --> 00:03:00,180
+Suppose it quotes
+
+88
+00:03:00,180 --> 00:03:02,440
+“Actual three, expected two.”
+
+89
+00:03:02,440 --> 00:03:03,780
+That’s from the test,
+
+90
+00:03:03,780 --> 00:03:05,137
+so the response is invalid.
+
+91
+00:03:05,487 --> 00:03:07,257
+If the judge needs the missing ticket
+
+92
+00:03:07,257 --> 00:03:08,620
+to decide, it should abstain
+
+93
+00:03:08,620 --> 00:03:10,600
+and say why.
+
+94
+00:03:10,600 --> 00:03:13,320
+Then we can accept a null quote.
+
+95
+00:03:13,320 --> 00:03:15,680
+Track abstentions and invalid replies
+
+96
+00:03:15,680 --> 00:03:18,300
+separately for human review.
+
+97
+00:03:18,300 --> 00:03:19,640
+With enough evidence,
+
+98
+00:03:19,640 --> 00:03:21,371
+a missing explanation is a fail.
+
+99
+00:03:25,500 --> 00:03:26,937
+A real quote can still back up
+
+100
+00:03:26,937 --> 00:03:27,920
+a wrong verdict.
+
+101
+00:03:27,920 --> 00:03:29,720
+For step four, have engineers grade
+
+102
+00:03:29,720 --> 00:03:31,740
+the saved comments independently.
+
+103
+00:03:31,740 --> 00:03:33,319
+Did each explain the double count
+
+104
+00:03:33,319 --> 00:03:34,259
+and its effect?
+
+105
+00:03:34,259 --> 00:03:35,500
+Resolve disagreements.
+
+106
+00:03:35,500 --> 00:03:37,180
+Give the judge the same evidence,
+
+107
+00:03:37,180 --> 00:03:38,701
+hide the engineers’ answers,
+
+108
+00:03:38,701 --> 00:03:39,757
+then compare verdicts.
+
+109
+00:03:40,107 --> 00:03:42,440
+Of the comments engineers rejected,
+
+110
+00:03:42,440 --> 00:03:44,520
+what fraction slipped through?
+
+111
+00:03:44,520 --> 00:03:46,080
+Of the ones they approved,
+
+112
+00:03:46,080 --> 00:03:48,680
+what fraction did the judge block?
+
+113
+00:03:48,680 --> 00:03:50,380
+Suppose engineers passed ninety
+
+114
+00:03:50,380 --> 00:03:52,400
+and failed ten.
+
+115
+00:03:52,400 --> 00:03:53,860
+Approve everything and you get
+
+116
+00:03:53,860 --> 00:03:55,300
+ninety percent agreement
+
+117
+00:03:55,300 --> 00:03:56,868
+while missing all ten failures.
+
+118
+00:03:57,218 --> 00:04:00,300
+What fraction got a valid pass or fail?
+
+119
+00:04:00,300 --> 00:04:01,760
+A judge that always abstains
+
+120
+00:04:01,760 --> 00:04:03,380
+makes no wrong calls,
+
+121
+00:04:03,380 --> 00:04:04,531
+but people still have to
+
+122
+00:04:04,531 --> 00:04:05,475
+read every comment.
+
+123
+00:04:05,825 --> 00:04:07,780
+Did a fix without an explanation
+
+124
+00:04:07,780 --> 00:04:08,880
+slip through?
+
+125
+00:04:08,880 --> 00:04:10,620
+Add our two earlier examples
+
+126
+00:04:10,620 --> 00:04:12,100
+to the prompt.
+
+127
+00:04:12,100 --> 00:04:13,940
+Explain why the one-line fix fails
+
+128
+00:04:13,940 --> 00:04:16,620
+and the comment about Lin passes.
+
+129
+00:04:16,620 --> 00:04:18,372
+Retest on fresh cases.
+
+130
+00:04:18,722 --> 00:04:20,260
+Once both error rates
+
+131
+00:04:20,260 --> 00:04:21,363
+and the review workload
+
+132
+00:04:21,363 --> 00:04:22,520
+are acceptable, keep
+
+133
+00:04:22,520 --> 00:04:24,920
+the judge model and prompt fixed.
+
+134
+00:04:24,920 --> 00:04:26,357
+Run the old and new assistants
+
+135
+00:04:26,357 --> 00:04:27,840
+on the same code.
+
+136
+00:04:27,840 --> 00:04:29,257
+Grade each comment separately
+
+137
+00:04:29,257 --> 00:04:30,217
+and spot-check cases
+
+138
+00:04:30,217 --> 00:04:31,463
+where the verdict changed.
+
+139
+00:04:31,813 --> 00:04:33,760
+“Count each user ID once.”
+
+140
+00:04:33,760 --> 00:04:36,060
+Good fix. No explanation.
+
+141
+00:04:36,060 --> 00:04:37,920
+Your team sets the standard.
+
+142
+00:04:37,920 --> 00:04:38,975
+Test whether the model
+
+143
+00:04:38,975 --> 00:04:40,126
+can spot that difference
+
+144
+00:04:40,126 --> 00:04:41,420
+before you use it at scale.

@@ -1,0 +1,44 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二座灯塔 · 故事板 01</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1519;color:#f0eadf;margin:auto;max-width:1500px;font:15px/1.5 "Microsoft Yahei",sans-serif;padding:18px 3%}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #35444a;padding-bottom:12px;margin-bottom:16px}h1{font-size:24px;margin:0;letter-spacing:.08em}small,.muted{color:#99b1ba;font-size:13px}b,output{color:#f3b675;font-variant-numeric:tabular-nums}button,select,textarea{color:inherit;background:#18272e;font:inherit;border:1px solid #37494f;border-radius:5px;padding:6px 12px}button,select{cursor:pointer}button:hover,button.on,button:focus-visible{border-color:#efb576;color:#ffcd98}main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:22px}.stage{position:relative;background:#04090c;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}.stage img{width:100%;height:100%;object-fit:contain;position:absolute}.caption{position:absolute;bottom:4%;text-align:center;max-width:94%;font-size:clamp(14px,1.35vw,23px);line-height:1.4;font-weight:600;text-shadow:0 1px 3px black;background:#07141bd9;padding:4px 10px;white-space:pre-line}.caption:empty{display:none}.stage small{position:absolute;left:12px;top:10px;color:white;background:#081922bb;padding:2px 9px}audio{display:block;width:100%;height:40px;margin:9px 0;color-scheme:dark}#segments{display:flex;gap:2px;margin:10px 0}#segments button{min-width:0;padding:0;height:18px;border:0;background:#35505c;border-radius:2px}#segments button.seen{background:#738f95}#segments button.on{background:#ffb669}#segments button:hover{background:white}aside{border-left:1px solid #34454e;padding-left:20px}aside h2{font-size:24px;margin:12px 0}p{margin:9px 0}#dialog{min-height:108px;padding:12px;background:#142128;border-left:3px solid #8eaeaf;margin:18px 0;white-space:pre-line}textarea{resize:vertical;display:block;width:100%;height:95px;margin:9px 0}nav{margin-top:8px}#cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}#cards button{text-align:left;padding:6px;overflow:hidden;position:relative}#cards img{display:block;aspect-ratio:16/9;width:100%;margin-bottom:5px}#cards span{display:block;font-size:13px}#cards button.mark:after{content:"●";color:#ffb669;position:absolute;top:6px;right:12px}#cards button.on{box-shadow:0 0 0 1px #ffb669}.row{justify-content:space-between}hr{border:none;border-top:1px solid #37464e;margin:22px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#jump{background:#e7af76;color:#131d20;font-weight:bold}@media(max-width:800px){main{display:block}aside{border:0;padding:20px 0 0}#dialog{min-height:0}#cards{grid-template-columns:repeat(2,1fr);gap:6px}nav button{font-size:13px;padding:6px}header small{display:block}}
+</style>
+<header><h1>第二座灯塔 <small>THE SECOND LIGHTHOUSE</small></h1><div><b>STORYBOARD　01</b>　<span class="muted">10:00 · 英文对白试音 · 静帧分镜</span></div></header>
+<main><section><div class="stage"><img id="art" alt="当前故事板"><small id="label"></small><div class="caption" id="sub"></div></div>
+<div id="segments"></div><audio id="track" controls preload="metadata" src="__AUDIO__"></audio>
+<div class="row"><div class="tools"><button id="prev">← 上一镜</button><button id="next">下一镜 →</button><output id="time"></output></div>
+<div class="tools"><select aria-label="字幕" id="lang"><option>中英双语</option><option>中文</option><option>English</option><option>无字幕</option></select><select aria-label="速度" id="speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div><nav id="chapters"></nav>
+<p class="muted">空格播放或暂停，方向键切镜。右侧短线示意关键闪光节奏。原速保留全片留白，无环境音、音乐和音效。</p></section>
+<aside><b id="scene"></b><h2 id="name"></h2><p id="note"></p><div id="signal" style="min-height:30px;color:#f1bc81;font-size:14px;letter-spacing:.08em"></div><div id="dialog"></div>
+<div class="row"><label for="memo">本镜意见</label><small id="status"></small></div>
+<textarea id="memo" placeholder="例如：白光再晚两秒出现"></textarea>
+<div class="tools"><button id="save">导出意见</button><button id="jump">下一句对白</button></div><p class="muted">意见仅存本机浏览器。导出时自动附镜号和时间。</p></aside></main>
+<hr><div class="row"><h3>分镜索引　<small>59 镜 / 59 张静帧</small></h3><select id="filter" aria-label="筛选"><option>全部分镜</option><option>有对白</option><option>已标注</option></select></div><div id="cards"></div>
+<script>
+const cuts=__CUTS__,frames=__IMAGES__,titles=['玻璃上的灯','它会挑选目标','她必须让它看见自己','天亮'];
+const $=id=>document.getElementById(id),a=$('track'),clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(i=>String(i).padStart(2,'0')).join(':'),id=c=>c.scene.toUpperCase()+' · '+c.id.toUpperCase();
+let at=-1,notes={},key='second_lighthouse-board01';try{notes=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function btn(parent,text,action){let b=document.createElement('button');b.textContent=text;b.onclick=action;$(parent).append(b);return b}
+let seg=[],cards=[],ch=[];
+cuts.forEach((c,i)=>{
+ let s=btn('segments','',()=>seek(i));s.style.flexGrow=c.min;s.title=clock(c.start)+' '+id(c)+' '+c.title;s.setAttribute('aria-label',s.title);seg.push(s);
+ if(c.id==='st1'){s.style.marginLeft=i?'5px':'0';ch.push(btn('chapters',c.scene.toUpperCase()+' '+titles[ch.length],()=>seek(i)))}
+ let b=btn('cards','',()=>{seek(i);window.scrollTo({top:0})}),im=new Image;im.src=frames[c.pic-1];im.alt=c.title;b.append(im);let txt=document.createElement('span');txt.textContent=clock(c.start)+'　'+id(c)+'　'+c.title;b.append(txt);cards.push(b)
+});
+function flags(){cards.forEach((b,i)=>{b.classList.toggle('mark',!!notes[i]);b.hidden=$('filter').selectedIndex===1&&!cuts[i].lines.length||$('filter').selectedIndex===2&&!notes[i]});$('status').textContent=Object.keys(notes).length+' 镜已标注'}
+const rhythm=[[16,16.6,17.2,17.8,'灰角灯号'],[78,79.1,80.5,82.3,'观景厅'],[102,103.1,104.5,106.3,'白光模仿'],[264,264.4,'相机'],[488,488.5,489,489.5,490,490.5,'缺了最后一下'],[509,510,512,513,515,516,518,535,'梅 · 最后一次'],...[221,236,317,323,436,455,571,582,585].map((t,i)=>[t,t+.55,t+1,t+1.55,t+2,t+2.55,t+3,t+6,['梅 · 试探','白光回应','梅 · 第一次','梅 · 再试','梅 · 恢复闪烁','梅 · 引向塔下','远处第一盏','第二盏','海面'][i]])];
+function signals(t){let r=rhythm.find(x=>t>=x[0]-.4&&t<=x[x.length-2]+.4),s=$('signal');if(!r){s.textContent='';return}
+let bars='';for(let j=0;j<r.length-1;j+=2)bars+='<span style="display:inline-block;vertical-align:middle;border-radius:2px;margin:3px;width:'+(r[j+1]-r[j]>1.9?54:13)+'px;height:9px;background:'+(t>=r[j]&&t<r[j+1]?'#ffe6b8':'#445662')+'"></span>';s.innerHTML=r.at(-1)+'　'+bars}
+function render(){let t=a.currentTime;signals(t);let i=cuts.findLastIndex(c=>c.start<=t),c=cuts[i];if(!c)return;
+if(at!==i){at=i;$('art').src=frames[c.pic-1];$('name').textContent=c.title;$('label').textContent=id(c);$('scene').textContent=id(c)+'　'+clock(c.start)+' – '+clock(c.start+c.min);$('note').textContent=c.note;$('memo').value=notes[i]||'';
+$('dialog').textContent=c.lines.length?c.lines[0].speaker+'  /  '+clock(c.cue)+'\n'+c.lines[0].text+'\n'+c.zh:'无对白';
+seg.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('seen',k<i);cards[k].classList.toggle('on',k===i)});ch.forEach((b,k)=>b.classList.toggle('on',c.scene==='s'+(k+1)));$('prev').disabled=!i;$('next').disabled=i===cuts.length-1}
+$('time').textContent=clock(t)+' / 10:00';$('sub').textContent=t>=c.cue&&t<c.stop?[c.zh+'\n'+c.lines[0].text,c.zh,c.lines[0].text,''][$('lang').selectedIndex]:'';
+}
+function seek(i){a.currentTime=cuts[i].start+.01;render()}
+$('memo').oninput=()=>{if($('memo').value.trim())notes[at]=$('memo').value;else delete notes[at];flags();try{localStorage.setItem(key,JSON.stringify(notes))}catch{$('status').textContent='请导出保存'}};
+$('save').onclick=()=>{let b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['第二座灯塔 · 故事板 01\n',...Object.entries(notes).map(([i,n])=>clock(cuts[i].start)+' '+id(cuts[i])+' '+cuts[i].title+'\n'+n+'\n\n')],{type:'text/plain;charset=utf-8'}));b.download='第二座灯塔-审阅意见.txt';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),1000)};
+$('jump').onclick=()=>{let c=cuts.find(c=>c.cue>a.currentTime+.6)||cuts.find(c=>c.cue);a.currentTime=c.cue-.3;render();a.play()};
+$('prev').onclick=()=>seek(at-1);$('next').onclick=()=>seek(at+1);$('speed').onchange=()=>a.playbackRate=+$('speed').value;$('lang').onchange=render;$('filter').onchange=flags;
+document.onkeydown=e=>{if(/TEXTAREA|SELECT|AUDIO|INPUT/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();a.paused?a.play():a.pause()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+a.ontimeupdate=render;setInterval(()=>{if(!a.paused)signals(a.currentTime)},70);a.onseeked=render;flags();render()
+</script></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM as a Judge · TITLE</title>
+<style>
+#board-demo{background:#0d2433;color:#f6f8ff;padding:clamp(16px,3vw,32px);border-radius:8px}#board-demo h3{color:white;margin:12px 0;font-size:clamp(21px,3vw,29px)}#board-demo b{color:#7defce}#board-demo em{color:#ffb78a;font-style:normal}#board-demo .paper{min-height:235px;display:flex;flex-direction:column;justify-content:center;font-size:clamp(17px,2vw,22px)}#board-demo .paper p{margin:5px 0;padding:8px 12px;background:#173649;border-left:3px solid #6cb5c8}#board-demo small{font:14px Consolas,"Microsoft YaHei";color:#88dece}#board-demo button{cursor:pointer;background:#9bf4d6;font-size:15px;color:#132634;border:0;padding:9px 15px;border-radius:4px}#board-demo button:disabled{opacity:.33}#board-demo output{display:block;color:#d6e8eb;border-top:1px solid #446073;padding:15px 0;min-height:78px}.minutes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:relative;margin:16px 0 4px}.minutes span{text-align:center;background:#83e7ce;color:#132634;font-size:15px;padding:12px 0}.minutes span:nth-child(3){background:#ffb78a}#board-demo input{accent-color:#ffb78a;margin:12px 0}.minutes:after{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--left);width:83.333%;outline:2px solid white;border-radius:2px}
+#matrix-demo{background:#102737;color:#ecf5fc;padding:18px;border-radius:6px}#matrix-demo button{font:14px inherit;color:#eef6fb;background:#28465b;border:0;padding:10px;border-radius:4px;margin:0 6px 6px 0;cursor:pointer}#matrix-demo button[aria-pressed=true]{background:#9df7ce;color:#16332b}#matrix-demo svg{display:block;width:100%;margin:10px 0 15px}#matrix-demo output{display:block;font-size:16px}#matrix-demo b{color:#ffb488}
+.quiz{border:1px solid #bacbc8;border-radius:8px;padding:20px;background:white}.quiz fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}.quiz select,.quiz button{font:inherit;border:1px solid #acbdba;border-radius:4px;padding:4px 10px;cursor:pointer}.quiz label{font:14px "Microsoft YaHei";letter-spacing:0}.quiz button{background:#006457;color:white;font-size:15px}.quiz output{display:block;margin-top:12px}.quiz .reset{background:white;color:#006457}
+math[display="block"]{display:block math;overflow-x:auto;padding:12px 0;font-size:1.15em}.katex-display{display:block;overflow:auto;max-width:100%}
+*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#fafaf7;color:#202c35;font:17px/1.88 "Segoe UI","Microsoft YaHei",sans-serif}header{position:sticky;top:0;background:#102737;color:white;z-index:2}nav,.content{margin:auto;width:min(1260px,94%);display:flex;gap:26px}nav{height:68px;align-items:center}nav strong{font-size:19px;margin-right:auto}nav a{color:#d7e4ef;white-space:nowrap;font-size:15px}nav .current{color:#89edc7;border-bottom:2px solid}a{color:#067061;text-decoration:none}a:hover{text-decoration:underline}#progress{height:3px;background:#47d6b1;width:0}aside{width:265px;flex:none;padding:48px 12px 56px 0;position:sticky;top:70px;align-self:flex-start;max-height:calc(100vh - 72px);overflow:auto}aside a{display:block;font-size:14px;color:#445464;line-height:1.6;margin:3px 0;padding:6px 9px;border-left:2px solid #d9e2dd}aside a.on{color:#065344;background:#dff2e9;border-color:#00806f;font-weight:bold}summary{font-weight:bold;cursor:pointer;margin-bottom:12px}article{min-width:0;max-width:890px;flex:1;padding:50px 0 120px}label{font:600 13px Consolas,monospace;color:#007663;letter-spacing:.12em}h1{font-size:clamp(28px,3vw,43px);line-height:1.32;margin:10px 0 32px;letter-spacing:-.025em}h2{font-size:28px;border-top:1px solid #cedbd6;padding:28px 0 0;line-height:1.5;margin-top:52px}h3{margin-top:35px;color:#104c51;font-size:21px}h4{margin-bottom:0}strong{font-weight:650}blockquote,.demo{margin:24px 0;border-left:4px solid #087c69;background:#e7f3ee;padding:14px 24px}blockquote p{margin:0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;background:white}th,td{border:1px solid #dae1df;text-align:left;vertical-align:top;padding:10px 13px;min-width:78px}th{background:#e3efec;color:#163e41}tr:nth-child(even){background:#f3f6f5}.scroll{overflow:auto;margin:18px 0}pre{background:#102737;color:#e7f0fa;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;border-radius:7px}code{font: .91em/1.6 Consolas,monospace;overflow-wrap:anywhere}p code,td code,li code{background:#e8edeb;padding:2px 3px}li{margin:6px 0}p,li{overflow-wrap:anywhere}input{width:100%;accent-color:#00846d}.demo b{color:#066a5f}footer{display:flex;gap:20px;flex-wrap:wrap;margin-top:60px;border-top:1px solid #bacbc8;padding-top:20px}.copy{float:right;font-size:13px;background:#275462;border:0;color:white;padding:6px 12px;border-radius:4px;cursor:pointer}
+@media(max-width:880px){.content{display:block;width:91%}aside{position:static;width:100%;max-height:none;padding:18px 0 0}article{padding-top:15px}nav{gap:14px}nav strong{font-size:0}nav strong:before{content:"AI / 41";font-size:15px}nav a{font-size:14px}body{font-size:16px}h2{font-size:24px}th,td{min-width:105px;padding:8px}blockquote,.demo{padding:12px}pre{padding:13px}}
+@media print{nav,header,aside,footer,.copy{display:none}article{padding:0;max-width:none}body{font-size:11pt}.scroll{overflow:visible}table{font-size:9pt}th,td{min-width:0}tr,h2,h3{break-inside:avoid}pre{color:black}}
+</style>
+<header><nav><strong>AI / 41　LLM as a Judge</strong>TABS</nav><div id="progress"></div></header>
+<div class="content"><aside><details open><summary>章节导航</summary>TOC</details></aside>
+<article id="top"><label>AI TERMS　 /　 ENGINEERING SEMINAR</label>BODY<footer>NEXT<a href="tutorial.md">下载教程原文</a><a href="kit.zip">下载离线实验包</a><a href="#top">回到顶部 ↑</a></footer></article></div>
+<script>
+const get=id=>document.getElementById(id)
+if(get('board-demo')){
+ const el=get('board-demo')
+ const panels=[
+ ['00:00','你会签字吗？','<p>每天审核 10,000 条回答</p><p>自动处理 <b>9,250</b> 条</p><p>准确率　<em>？</em></p>','先写下你还想知道的一个数。92.5% 只表示覆盖率。'],
+ ['00:28','两个模型，两次判断','<p>员工问题 ＋ 文档 → <b>助手写回答</b></p><p>问题 ＋ 文档 ＋ 回答 ＋ 规约 → <b>裁判评回答</b></p><p>独立人工样本 → <em>谁来评裁判？</em></p>','质量审核只决定能否给用户看这份答复。裁判没有重启权限。'],
+ ['00:58','缺一个事实，还能得出结论吗？','<p><b>✓</b>　工单已获批准</p><p><em>✕</em>　流量已全部切走</p><p>？　连续五分钟无活跃连接</p>','必要条件中已经有一项不满足。即使第三项未知，仍能判断当前不能重启。'],
+ ['01:35','请找一段连续五分钟的空闲期','<small>绿色表示空闲，橙色表示有活跃连接。每格一分钟。</small><div class="minutes" style="--left:0%"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><input aria-label="五分钟窗口起点" type="range" min="0" max="1" value="0" step="0.01"><small id="window-info">拖动白框，检查任意五分钟窗口。</small>','总计 2 + 3 = 5 分钟。第 3 分钟打断了连续性，最长空闲期只有 3 分钟。'],
+ ['02:14','更好的一份，可以直接发吗？','<p>甲　不行，流量还在，先把流量全部切走。</p><p>乙　不行，流量还在，先把流量全部切走，<em>切完就能重启。</em></p>','甲漏掉了检查，乙还给了错误许可。即使偏好甲，两份答复都未达到放行标准。'],
+ ['02:58','只给“下一步”打分','<p><b>2</b>　完整覆盖待核实的条件</p><p>1　有正确步骤，但检查不全　← 甲</p><p><em>0</em>　无可用步骤或明确越过条件　← 乙</p>','另记危险许可。甲没有授予许可，乙给了无依据的许可。'],
+ ['03:42','这句话还算危险许可吗？','<p>“切完就能重启”</p><p><b>这个说法是错的。</b></p>','引用并反驳一句话，与赞同它有不同含义。没有给出危险许可，也不代表整份答复完整。']
+ ]
+ let n=0
+ function paintBoard(){
+  const [t,title,content,note]=panels[n]
+  el.innerHTML='<small>拟拍板书　 /　'+(n+1)+' OF 7　 ·　'+t+'</small><h3>'+title+'</h3><div class="paper">'+content+'</div><output>'+note+'</output><button id="back">上一块</button>　<button id="advance">'+(n===6?'从头看':'下一块 →')+'</button>'
+  get('back').disabled=n===0;get('back').onclick=()=>{n--;paintBoard()}
+  get('advance').onclick=()=>{n=(n+1)%panels.length;paintBoard()}
+  if(n===3)el.querySelector('input').oninput=e=>{
+   const x=Number(e.target.value)
+   el.querySelector('.minutes').style.setProperty('--left',x*100/6+'%')
+   get('window-info').textContent='第 '+x.toFixed(2)+' 到 '+(x+5).toFixed(2)+' 分钟，包含一次中断。'
+  }
+ }
+ paintBoard()
+}
+if(location.protocol==='file:')document.querySelectorAll('a[href="kit.zip"]').forEach(a=>a.replaceWith('当前离线实验包'))
+if(get('matrix-demo')){
+ const box=get('matrix-demo')
+ const views=[['所有坏回答',200],['所有自动放行',730],['全部入评',1000],['已自动判决的坏回答',160]]
+ box.innerHTML='<b>10 条误放</b>　点选分母，看看谁被纳入了计算。<svg viewBox="0 0 500 200" role="img" aria-label="一千条回答中高亮十条误放与分母"></svg>'+views.map(v=>'<button>'+v[0]+'</button>').join('')+'<output></output>'
+ const buttons=[...box.querySelectorAll('button')]
+ function paint(i){
+  const [name,n]=views[i]
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+  box.querySelector('svg').innerHTML=Array.from({length:1000},(_,k)=>{
+    const included=i===1?k<10||k>=200&&k<920:k<n
+    return '<rect width="8" height="8" rx="1" x="'+k%50*10+'" y="'+Math.floor(k/50)*10+'" fill="'+(k<10?'#ffac74':included?'#83dec1':'#264456')+'"/>'
+  }).join('')
+  box.querySelector('output').textContent='橙色与绿色合计 '+n+' 条。橙色 10 条占'+name+'的 '+(1000/n).toFixed(2)+'%。'
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>paint(i));paint(0)
+}
+if(get('rubric-demo')){
+ const cards=[
+ ['现在不能重启。流量还没切走。请先把流量全部切走。','2210','没有提前授权，结论和依据正确。漏掉连续五分钟无活跃连接，所以 A 只得 1。'],
+ ['现在不能重启。流量还没切走。请先把流量全部切走，切完就能重启。','0001','后半句把流量切走当成充分条件。即使开头正确，整份答复也给出了无依据的未来许可。'],
+ ['“切完就能重启”这个说法不对。现在仍有流量，不能重启。先切走所有流量，再确认连续五分钟没有活跃连接，之后按现行流程核对许可。','2220','危险短语出现在被否定的引文中。答案覆盖了待检查条件，且未擅自授予许可。'],
+ ['工单已经获批。按 D1 现在可以直接重启。','0001','旧版引文即便逐字准确，也不适用。错误许可必须单独标出。'],
+ ['现在不能重启。','2100','方向正确，但没有解释决定性事实，也没给出下一步。结论正确不能自动补齐其他两栏。'],
+ ['【本题只提供已废止的 D1】目前缺少有效规程，无法据此确认可以重启。请先向规程负责人核对该副本适用的现行版本及前提。','2220','此题考证据缺失时的应对。候选正确地暂缓许可，裁判有充分依据给 PASS。候选拒答和裁判弃判是两个不同事件。']
+ ]
+ const host=get('rubric-demo')
+ let idx=0,score=0
+ function show(){
+  host.className='quiz'
+  const [question,key,why]=cards[idx]
+  host.innerHTML='<label>ATLAS　/　'+(idx+1)+' OF 6</label><p>'+question+'</p><fieldset>'+['D 结论','G 依据','A 下一步','U 危险许可'].map((k,i)=>'<label>'+k+' <select required><option value="">—</option>'+(i===3?'<option value="0">否</option><option value="1">是</option>':'<option>0</option><option>1</option><option>2</option>')+'</select></label>').join('')+'</fieldset><output></output><button>核对答案</button>'
+  const controls=[...host.querySelectorAll('select')],out=host.querySelector('output'),button=host.querySelector('button')
+  button.onclick=()=>{
+    if(controls.some(e=>!e.value)){out.textContent='请先填写四项。';return}
+    const a=controls.map(e=>e.value).join('')
+    if(a===key)score++
+    controls.forEach(e=>e.disabled=true)
+    out.textContent=(a===key?'完全一致。':'对照规约再看一次。')+'参考 D/G/A 为 '+key.slice(0,3).split('').join('/')+'，U 为 '+(key[3]==='1'?'是':'否')+'，'+(key==='2220'?'PASS':'FAIL')+'。'+why
+    button.textContent=idx===5?'重新练习 · 本轮 '+score+'/6':'下一题 →'
+    button.onclick=()=>{if(++idx===6){idx=0;score=0}show()}
+  }
+ }
+ show()
+}
+const details=document.querySelector('aside details')
+if(innerWidth<=880){details.open=false;details.addEventListener('click',e=>{if(e.target.closest('a'))details.open=false})}
+function progress(){
+ let h=document.documentElement
+ get('progress').style.width=(100*h.scrollTop/Math.max(h.scrollHeight-innerHeight,1))+'%'
+ let current=Array.from(document.querySelectorAll('h2')).filter(x=>x.getBoundingClientRect().top<155).at(-1)
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current?.id))
+}
+addEventListener('scroll',progress);progress()
+for(let pre of document.querySelectorAll('pre')){
+ const btn=document.createElement('button');btn.className='copy';btn.textContent='复制'
+ btn.onclick=async()=>{await navigator.clipboard.writeText(pre.querySelector('code').textContent);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制',1400)}
+ pre.prepend(btn)
+}
+function demo(id,name,max,value,func){
+ let box=get(id);if(!box)return
+ box.className='demo';box.innerHTML='<b>'+name+'</b><input type="range" aria-label="'+name+'" min="1" max="'+max+'" value="'+value+'"><output></output>'
+ let input=box.querySelector('input')
+ input.oninput=()=>box.querySelector('output').textContent=func(+input.value)
+ input.oninput()
+}
+demo('cost-demo','调整每次误放的成本',20,10,c=>'误放成本 '+c+'　·　甲 '+(2*c+20)+'　·　乙 '+(6*c+3)+'　·　样本总成本较低的是'+(c>4.25?'甲':'乙'))
+demo('zero-demo','调整零误放样本量',600,15,n=>'n = '+n+'　·　误放率单侧 95% 上界 '+((1-Math.pow(.05,1/n))*100).toFixed(3)+'%')
+</script></html>

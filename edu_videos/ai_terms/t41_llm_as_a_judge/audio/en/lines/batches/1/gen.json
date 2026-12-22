@@ -1,0 +1,62 @@
+{
+  "voice": {
+    "voice_id": "7200262470802346557"
+  },
+  "items": [
+    {
+      "id": "l02",
+      "text": "A coding assistant writes, “Count each user ID once.” The fix works. But does that comment explain the bug? Let’s ask a model to grade it.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l05",
+      "text": "Let’s build a judge in four steps. We’ll start with that ticket. It asks, “How many people logged in today?” Without that question, counting logins would make sense too.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l08",
+      "text": "Keep each ticket with its code and comments. Set some tickets aside for testing. Don’t use those to tune the judge’s instructions. Have engineers grade the rest independently and compare notes.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l11",
+      "text": "“Lin logged in twice and got counted as two people. That puts the total one too high.” The judge passed this comment. It explains both cause and effect without suggesting a fix.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l14",
+      "text": "Check the format. Accept only pass, fail or abstain. A pass or fail requires an exact quote from the comment. Suppose it quotes “Actual three, expected two.” That’s from the test, so the response is invalid.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l17",
+      "text": "Of the comments engineers rejected, what fraction slipped through? Of the ones they approved, what fraction did the judge block? Suppose engineers passed ninety and failed ten. Approve everything and you get ninety percent agreement while missing all ten failures.",
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "id": "l20",
+      "text": "Once both error rates and the review workload are acceptable, keep the judge model and prompt fixed. Run the old and new assistants on the same code. Grade each comment separately and spot-check cases where the verdict changed.",
+      "seeds": [
+        1
+      ]
+    }
+  ],
+  "retry_by_line": {
+    "l14": {
+      "retry_of": "b641e62c-6a9b-5fdf-ade4-eb27d47b529c",
+      "retry_reason": "原任务复查终态 failed，无产物。保留原台词和音色，同一默认服务重试。"
+    }
+  }
+}

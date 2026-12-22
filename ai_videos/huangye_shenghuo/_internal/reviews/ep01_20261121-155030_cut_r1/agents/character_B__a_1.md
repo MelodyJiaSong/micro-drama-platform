@@ -1,0 +1,1 @@
+独立Codex人物逻辑审稿，仅character_B项。仓库 C:/workspace/micro-drama-platform。先读AGENTS/CONVENTIONS以及 ai_videos/huangye_shenghuo/reviews/ep01_20261121-155030_cut_r1/BRIEF.md 和 items/character_B__a.md。当前场s5v2 s6v3 s7v2 s8v5，实际查看materials/scenes当前剪辑拼图与接口，按任务书写reports/character_B__a.md，本人review_run.py tick。不要看其他审稿报告或改制作文件；不得生成或请求收费服务。不能听音频就注明未听，不编造声音结论。材料仍生成中，等主代理发冻结确认后正式审查，现在可读任务书。

@@ -1,0 +1,803 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "production080_r2",
+ "chain": "t11_inside_an_artery/lines",
+ "loop": 2,
+ "max_loops": 3,
+ "parent": "edu_videos/tansuo/t11_inside_an_artery/reviews/production080_r1",
+ "title": "t11_inside_an_artery · 台词审（口播＋屏幕文字）第 2 轮",
+ "target": "edu_videos/tansuo/t11_inside_an_artery",
+ "episode": "t11_inside_an_artery",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-11-21T18:22:27",
+ "author": "codex",
+ "known": "",
+ "changes": "# 台词审汇总：production080_r1\n\n处理状态：待处理 12 · 已改 10 · 不改 0 · 驳回 0（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）\n\n## 各项结论（最终分：双审时裁决过的维度用裁决分，其余取两人较低分；单审即 a 位评分）\n\n| 项 | 最终分 | 未处理的必改 | 结论 |\n|---|---|---|---|\n| voice_zh | V1=1 V2=1 V3=1 V4=2 V5=1 V6=3 | 0 | 不通过 |\n| voice_en | V1=1 V2=1 V3=1 V4=2 V5=1 V6=3 | 1 | 不通过 |\n| screen_zh | P1=0 P2=0 P3=0 P4=0 P5=0 P6=0 | 3 | 不通过 |\n| screen_en | P1=0 P2=0 P3=0 P4=0 P5=0 P6=0 | 3 | 不通过 |\n\n## 问题（来源 a；旧双审时 b、judge = 裁决补充）\n\n| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 裁决人意见 | 处理 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| I1 | screen_en | All screens / screen/en | P3, P5 | 必改 | a | No screenshot files available | Layout, visual hierarchy, subtitle collisions, and final-frame readability remain unreviewed. | N/A — supply screenshots of the current English render, including representative subtitle-bearing frames. |  | 待处理 |\n| I2 | screen_en | l01–l73 / screen_en.md | P1, P2, P4, P6 | 必改 | a | “no screenshot”; narration entries only | Missing the actual English screen-text inventory, including all labels, charts, titles, and word/block counts. No screen-content approval is possible. | N/A — supply the current rendered screen text; no defensible drop-in rewrite exists yet. |  | 待处理 |\n| I3 | screen_en | l71, l72, l73 | P5 | 必改 | a | “0.0s” | Exposure timing is incomplete. Narration durations alone would also not establish how long each screen block remains visible. | N/A — supply actual screen exposure intervals and correct these missing timing entries. |  | 待处理 |\n| I4 | screen_zh | 全部73条对应画面 | P3、P5 | 必改 | a | materials/screen/zh/ 文件数为0 | 无法核验排版、视觉层级及与字幕同时观看的负担 | 无可替换屏字；补齐当前版本逐屏截图 |  | 待处理 |\n| I5 | screen_zh | l01—l73 | P1、P2、P4、P6 | 必改 | a | 每条均为“（无截图）”，其前仅有口播 | 缺少实际逐屏文字块、层级、字数，无法完成屏字审查；属于材料缺失阻断，不代表屏字本身已被判错 | 无可替换屏字；补齐实际屏字清单及对应画面后重审 |  | 待处理 |\n| I6 | screen_zh | l71、l72、l73 | P5 | 必改 | a | 0.0s | 三条时长为零，不能作为成片阅读时间证据 | 无可替换屏字；补齐当前版本实际停留时间 |  | 待处理 |\n| I7 | voice_en | l26 | V1/V3 | 建议 | a | lower this part of the risk | “This part” is vague: plaque rupture, clotting or the LDL contribution? | But we can act before it gets to that point. Keeping high LDL down over time can reduce the risk that comes from LDL. |  | 待处理 |\n| I8 | voice_en | l30 | V1/V2 | 必改 | a | We will also see which part of the process they change. | A separate definition interrupts two promises about the lesson ahead. The link sounds like an agenda. Strict transition rule applies. | Let's go to the liver and follow how it makes and removes these particles. Then we'll see how statins—medicines that lower LDL—change that process. |  | 已改：Function-first wording, motivated transitions, and fresh estimated timings. |\n| I9 | voice_en | l32 | V1/V3/V5 | 必改 | a | This protein taking shape is ApoB one hundred. | VLDL origin, triglycerides, ER, ApoB one hundred and MTP crowd one answer. ApoB one hundred is not explicitly connected to the earlier ApoB. | The LDL we followed started as VLDL in the liver. Watch it being built here, in a part of the cell called the endoplasmic reticulum—the ER. That protein is ApoB one hundred, the form of ApoB on these particles. As it takes shape, another protein, called MTP, helps load it with fats. The particle forms and picks up its cargo at the same time; it does not start as an empty boat. |  | 已改：Function-first wording, motivated transitions, and fresh estimated timings. |\n| I10 | voice_en | l33 | V3/V5 | 建议 | a | a single surface layer of phospholipids, free cholesterol and proteins | The core and surface composition lists arrive too tightly for an unfamiliar listener. Separate the beats and give phospholipids a role. | Let's look inside. The core mainly carries triglycerides and cholesteryl esters—a form of cholesterol packed into the particle. Around it is one surface layer. That layer contains phospholipids, which help form the surface, along with free cholesterol and proteins. We've opened it up just so you can see inside. |  | 待处理 |\n| I11 | voice_en | l34 | V3 | 必改 | a | from the ER to the",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l51“肝细胞收进胆固醇的同时，里面也还在制造胆固醇”自然带出下一步；l41“一种帮助被认出来的蛋白”还有轻微绕口。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l30“要弄清它们怎么少下来，得去那里看”有行动缘由；l64“你和爸爸，就不能直接套进刚才那两组人”自然回到人物处境。"
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l55“负责运送的叫 SCAP，被它带着的叫 SREBP 二”先交代关系再命名，主线能跟上；l32与l55仍较密，需要听者持续注意，但已无未解释词链阻断。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l53“对，我们现在看到的是他汀起作用的地方”仍重复上一问，可删减；l45结尾重述拆包则有总结作用。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l32“不是先把一艘空船造完，再装货”收住长段；l55已拆成短句，仍有连续讲解较久的小瑕疵，实际语气停顿待音频审。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "l41唯一判“有点怪”的句子提供顺口替换，l53赘句也给删改；整体观察列出五处相对最费听力的位置，不把相对排名伪造为五处必改。"
+      },
+      "R": {
+       "score": 2,
+       "evidence": "l41残粒、l51转场、l55术语链、l64收束四项必改已解决；l32建议已落实；l53建议未解决；l71至l73估算不再0秒或超长停，但未证实真实音频，不能写成全部音频问题解决。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-11-21T18:24:12",
+     "report_sha": "c83669f7ad80aebe3f04c67546df214366a81fd551d204d046a592e8dae9a402",
+     "rows": 3
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 2,
+     "a_ev": "l51“肝细胞收进胆固醇的同时，里面也还在制造胆固醇”自然带出下一步；l41“一种帮助被认出来的蛋白”还有轻微绕口。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l30“要弄清它们怎么少下来，得去那里看”有行动缘由；l64“你和爸爸，就不能直接套进刚才那两组人”自然回到人物处境。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 2,
+     "a_ev": "l55“负责运送的叫 SCAP，被它带着的叫 SREBP 二”先交代关系再命名，主线能跟上；l32与l55仍较密，需要听者持续注意，但已无未解释词链阻断。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 2,
+     "a_ev": "l53“对，我们现在看到的是他汀起作用的地方”仍重复上一问，可删减；l45结尾重述拆包则有总结作用。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l32“不是先把一艘空船造完，再装货”收住长段；l55已拆成短句，仍有连续讲解较久的小瑕疵，实际语气停顿待音频审。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "l41唯一判“有点怪”的句子提供顺口替换，l53赘句也给删改；整体观察列出五处相对最费听力的位置，不把相对排名伪造为五处必改。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 2,
+     "a_ev": "l41残粒、l51转场、l55术语链、l64收束四项必改已解决；l32建议已落实；l53建议未解决；l71至l73估算不再0秒或超长停，但未证实真实音频，不能写成全部音频问题解决。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3,
+    "R": 2
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "codex/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l30 “Come with me” now links a reason to a destination; l51 “The cargo has changed boats” is spoken English. l26 “this part of the risk” remains slightly vague."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l30 moves from particle balance to the liver, l51 moves from cholesterol uptake to production, and l72 “Keep your eye on its cargo” motivates the next observation. The opening and l69–l70 outro remain natural."
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l34 explains the Golgi's job before naming it; l55 separates carrier, carried protein, processing and nuclear action. l32 could still explicitly connect ApoB one hundred with l11's ApoB; l33 retains a dense composition list."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l55 states more receptors at both the start and end, a useful recap with some redundancy; l62 repeats expected events to keep the arithmetic explicit. l34's final two sentences could be shorter."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l62 now has 27.6s instead of 10.8s, and l71/l72/l73 have 10.4s/24.0s/5.2s rather than zero. l32 and l55 have short grammatical sentences despite long turns; real internal pauses and audio timing are still unverified."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "All three a-bit-off turns have complete replacement wording below. Ranked remaining awkward turns: l33, l26, l32; the next two most demanding but acceptable turns are l55 and l34. Five defects are not invented to fill a ranking."
+      },
+      "R": {
+       "score": 2,
+       "evidence": "I8/l30, I11/l34, I12/l51, I13/l55 and I15/l72 are resolved in the current text. I9/l32's overload is resolved; its ApoB naming bridge remains a minor suggestion. I7/l26 and I10/l33 remain suggestions. I14's impossible/zero draft slots are corrected at estimate level; actual-audio validation is outstanding, outside this text verdict. No author rejection rationale was supplied."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-11-21T18:25:32",
+     "report_sha": "b2dba7ade725ffb113a4810f5b978b39c0cba45cf9d2fc6f8d444a271566ccff",
+     "rows": 3
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "l30 “Come with me” now links a reason to a destination; l51 “The cargo has changed boats” is spoken English. l26 “this part of the risk” remains slightly vague.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "l30 moves from particle balance to the liver, l51 moves from cholesterol uptake to production, and l72 “Keep your eye on its cargo” motivates the next observation. The opening and l69–l70 outro remain natural.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 2,
+     "a_ev": "l34 explains the Golgi's job before naming it; l55 separates carrier, carried protein, processing and nuclear action. l32 could still explicitly connect ApoB one hundred with l11's ApoB; l33 retains a dense composition list.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "l55 states more receptors at both the start and end, a useful recap with some redundancy; l62 repeats expected events to keep the arithmetic explicit. l34's final two sentences could be shorter.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 2,
+     "a_ev": "l62 now has 27.6s instead of 10.8s, and l71/l72/l73 have 10.4s/24.0s/5.2s rather than zero. l32 and l55 have short grammatical sentences despite long turns; real internal pauses and audio timing are still unverified.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "All three a-bit-off turns have complete replacement wording below. Ranked remaining awkward turns: l33, l26, l32; the next two most demanding but acceptable turns are l55 and l34. Five defects are not invented to fill a ranking.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": 2,
+     "a_ev": "I8/l30, I11/l34, I12/l51, I13/l55 and I15/l72 are resolved in the current text. I9/l32's overload is resolved; its ApoB naming bridge remains a minor suggestion. I7/l26 and I10/l33 remain suggestions. I14's impossible/zero draft slots are corrected at estimate level; actual-audio validation is outstanding, outside this text verdict. No author rejection rationale was supplied.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3,
+    "R": 2
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "codex/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "pending",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {}
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": null,
+    "P2": null,
+    "P3": null,
+    "P4": null,
+    "P5": null,
+    "P6": null,
+    "R": null
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": []
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "pending",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    },
+    {
+     "id": "R",
+     "name": "复核上一轮",
+     "question": "上一轮本项的问题逐条复核"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {}
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "R": {
+     "name": "复核上一轮",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": null,
+    "P2": null,
+    "P3": null,
+    "P4": null,
+    "P5": null,
+    "P6": null,
+    "R": null
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": []
+  }
+ ],
+ "state": "进行中",
+ "concluded_at": "",
+ "result": "",
+ "verdict": {
+  "result": "",
+  "text": ""
+ },
+ "log": [
+  {
+   "at": "2026-11-21T18:24:12",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-11-21T18:25:32",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/tansuo/t11_inside_an_artery/reviews/production080_r2/materials/screen_en.md": "1f92f6e032e3742b79ef343a5259f9dd4641d0ab9bc7d174d4e23e86626d90ef",
+  "edu_videos/tansuo/t11_inside_an_artery/reviews/production080_r2/materials/screen_zh.md": "480c614f5d656b4a7ea89200a233ffb9ed3dea808a5c2746370a609f22b43538",
+  "edu_videos/tansuo/t11_inside_an_artery/reviews/production080_r2/materials/voice_en.md": "e41a629f1580446b0a64e1301ad5f62dc2008e509db8b0feff82bd712d12ca01",
+  "edu_videos/tansuo/t11_inside_an_artery/reviews/production080_r2/materials/voice_zh.md": "0bec5118edee6ba7fd2b7c1723c2e2a49b6335a9c93cc91b010a4cd05e8c8052",
+  "edu_videos/tansuo/t11_inside_an_artery/script.en.md": "79f98716cc64c454a32e0d9c9ed70bf71bb6b5de776104022cae50a18009f8dd",
+  "edu_videos/tansuo/t11_inside_an_artery/script.md": "2fc7a715ef7b1294d593f6c75c82ef0a844ab57c7b1000aa7a13b624a0626682",
+  "edu_videos/tansuo/t11_inside_an_artery/script_claims.json": "184410723322efd60ef2aea3a2aef9faa8ad4f5d87280ff5a1f8e4c55ea4b46c",
+  "edu_videos/tansuo/t11_inside_an_artery/script_shots.json": "b934b2c7b9d3a5e97a6a4f4e673f937f48b2661562a4c94930e243781b67583a",
+  "edu_videos/tansuo/t11_inside_an_artery/learning.json": "d35ba1e03afa8efbd76599b4bb76cdb9dcdee1313d02cd8ef1dcaa22100cbec3"
+ }
+}

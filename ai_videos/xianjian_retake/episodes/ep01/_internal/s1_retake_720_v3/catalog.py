@@ -1,0 +1,15 @@
+from common_s import *
+client=MediaClient()
+m=invoke('models',dict(method='GET',endpoint='/v1/models',scope='EP01/S1',target=rel(work/'models.json')),lambda:client.request('GET','/v1/models',timeout=30))
+save(work/'models.json',m)
+for item in m.get('models',[]):
+    if 'seedance' in item['id'].lower():print(str(item)[:930])
+print([(k,v['by']) for k,v in read(drama/'production_checklist.json')['items'].items()])
+print(list(read(old/'confirmation.json')))
+print(len(groups),len(s1list['shots']))
+print('guard',read(prev/'audio_preview.json')['audio'])
+print('last request scan')
+log=(ep/'_internal/request_log.md').read_text('utf8')
+i=log.find('50eeabb6-17e3-5de8-bebb-ddce0fe922c1')
+print(log[i-270:i+350])
+print('options',log[i:i+2800].split('options')[-1][:415])

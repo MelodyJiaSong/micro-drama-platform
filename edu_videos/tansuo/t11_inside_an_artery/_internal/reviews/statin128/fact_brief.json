@@ -1,0 +1,144 @@
+{
+  "worker_id": "facts122",
+  "runtime": "codex",
+  "independent": true,
+  "stage": "followup",
+  "followup": 128,
+  "role": "reviewer",
+  "status": "complete",
+  "artifact_type": "independent_fact_brief_before_new_script",
+  "reviewed_at": "2026-11-28",
+  "confidence": "high",
+  "blockers": [],
+  "scope": "先查他汀机制及重点不良影响的概率与应对。未读角色即兴、未修改canonical；新稿冻结复核尚未开始。完整药物类别、全部作用及全部副作用均未穷举。",
+  "main_answer": {
+    "verdict": "不能把增加清除与减少产生硬分成二选一",
+    "established_chain": "他汀抑制HMG-CoA还原酶，先减少肝细胞胆固醇合成；细胞胆固醇减少引起反馈调节，LDL受体表达增加，促进血中LDL结合、内吞和清除。这是解释降LDL的主要链条。",
+    "production_boundary": "也不能说完全不影响产生：指定阿托伐他汀说明书§12.1在动物模型段落同时记载减少LDL产生及颗粒数；Endotext只说有些研究观察到肝脏VLDL产生与分泌减少。不能外推所有他汀、所有剂量及每个人的产生作用大小，也不能说产生与清除各占固定比例。",
+    "object_boundary": "胆固醇是脂质分子，LDL是携带脂质的颗粒，LDL-C是所携胆固醇的浓度。减少胆固醇合成不等于直接、同比例减少制造LDL颗粒；肝脏分泌VLDL及其后续代谢也不能画成同一物体改名。",
+    "source_ids": ["A", "B", "C"]
+  },
+  "mechanism_claims": [
+    {
+      "id": "M01",
+      "finding": "主链可保留少合成胆固醇—受体增加—多清除LDL；不是药物本身抓走颗粒。",
+      "sources": ["A §12.1", "B §12.1–12.2", "C Mechanism of Action"],
+      "visual_contract": "肝细胞内酶作用在先，反馈及膜表面受体增多在后，最后显示受体结合、内吞；受体不是跨膜输送管，血中和细胞内脂质均不清零。"
+    },
+    {
+      "id": "M02",
+      "finding": "产生作用可以作为补充事实，须限定证据。",
+      "sources": ["A §12.1", "C Mechanism of Action"],
+      "source_limits": "A相关整句明确以In animal models开头；C为权威教材综述且使用some studies，不是所有人的定量证明。本轮未沿C参考文献重新完成全部原始动力学研究核验。",
+      "reject": ["他汀完全不会影响LDL产生", "他汀就是让肝脏少造LDL，所以降下来", "胆固醇就是LDL", "清除和产生各占一半", "肝脏停止制造脂质"]
+    }
+  ],
+  "adverse_effects_and_response": [
+    {
+      "id": "S01_muscle_symptoms",
+      "finding": "肌肉疼痛、触痛或无力是临床会遇到的报告，但服药期间出现不等于都是药造成；真实归药超额较小。症状不是想象出来的，也不能只用多数非归药来否定一个人的不适。",
+      "probability_context": "CTT2022的19项双盲他汀对安慰剂试验，中位随访加权平均4.3年，肌痛或无力报告为27.1%与26.6%；第一年平均归药超额11/1000人年（95%CI 6–16）。这是试验群体数据，不是个人固定概率；不能把报告率27.1%说成药物致病率，也不能把11/1000说成11%。",
+      "response": "出现不明原因肌痛或无力应告诉医生；医生核对起病时间、运动或其他原因、全部合用药及必要检查，按情况讨论调整或换药。不要强忍，也不要自行认定一定由他汀引起。",
+      "sources": ["D", "F §1.5.3–1.5.4、1.9.2、1.11.3–1.11.5"]
+    },
+    {
+      "id": "S02_serious_muscle_warning",
+      "finding": "严重肌损伤、横纹肌溶解极少见，但可伴肾损伤，不能靠一般肌痛统计将其排除。",
+      "probability_context": "NICE称归药严重肌肉不良事件风险极低；本简报不将不同定义、药物或随访的稀有事件估计拼成统一发生率。",
+      "response": "明显或加重的不明原因肌肉疼痛、无力，尤其伴发热或全身不适，应尽快求医；症状严重时立即就医，不等例行复查、不强行继续忍受。医生会判断是否需立即停用及进一步检查。",
+      "sources": ["B §5.1、17", "F §1.5.3", "G"],
+      "guardrail": "不把不要自行长期停药写成任何情况下都必须继续服药；也不向观众提供自行暂停、重新服用的具体方案。"
+    },
+    {
+      "id": "S03_liver_tests",
+      "finding": "肝酶异常不等于已经发生肝损伤或肝衰竭。说明书中多数转氨酶变化短暂、无症状，可改善；但严重肝损伤有罕见报告，不能说绝不会伤肝。",
+      "probability_context": "FDA2026瑞舒伐他汀说明书汇总安慰剂对照试验中，特定转氨酶实验室异常为1.1%与0.5%；这是产品与检测定义特定的资料，不是严重肝损伤率，也不是统一年度发生率。为避免在片中变成自行判药标准，不向台词移入检测阈值。",
+      "response": "医生根据既往病史、症状和治疗阶段安排肝酶等必要检查并评估原因；出现黄疸、深色尿、明显乏力或上腹不适等须及时联系医生，严重症状及时就医。不能凭一项异常自行长期停药，亦不能承诺无需检查。",
+      "sources": ["B §5.3、17及患者说明", "F §1.5.5、1.11.1–1.11.2"]
+    },
+    {
+      "id": "S04_glycaemia_diabetes",
+      "finding": "他汀可使血糖小幅上移，并使部分人达到新发糖尿病诊断标准；风险与治疗强度和原本的糖代谢风险有关，不能称没有风险或服药必得糖尿病。",
+      "probability_context": "CTT2024低/中强度对安慰剂试验的平均绝对超额为每年0.12个百分点（95%CI 0.04–0.20），约每1000人每年多1.2例；高强度及其他人群不能套这个固定值。多数归药新增诊断出现在原本血糖接近诊断界值的人。不同试验检测频率不同，不以跨试验粗发生率直接比较个人风险。",
+      "response": "告诉医生已有的血糖问题，按临床指南监测和管理糖代谢及生活方式。轻度血糖或HbA1c上升本身不构成自行停药理由；医生结合心血管获益和糖代谢风险处理。试验观察到的心血管净获益已经包含当时的血糖影响，但不能据此宣布每个人都必须用药。",
+      "sources": ["E", "B §5.5", "F §1.11.6"]
+    },
+    {
+      "id": "S05_other_effects_not_exhaustive",
+      "finding": "还可能报告胃肠不适、头痛等，不同药物资料与个体情况不同；不能只列三个重点后称副作用已全部讲完。瑞舒伐他汀另有蛋白尿/血尿及极罕见免疫相关肌病等警示，阿托伐他汀也有其他产品特定警示。",
+      "probability_context": "说明书报告、随机试验归药超额与上市后自发报告的证据层级不同；不能把清单内每项都画成常见且确定由药造成。未对所有项目逐一给概率或穷举。",
+      "response": "持续、明显或新出现的不适告诉医生；就诊时说明处方药、非处方药、保健品及新开始使用的药物，核对相互作用。是否需要检查、调整或换药由医生判断。",
+      "sources": ["A §5–7", "B §5–7、17", "F §1.5.4、1.9.2", "G"]
+    }
+  ],
+  "editorial_guardrails": [
+    "每个副作用至少同时给概率层级、适用范围和应对，不能只列危险名称制造停药暗示。",
+    "药物说明书的不良事件报告率不是全部归药概率；实验室异常率不是器官衰竭率。",
+    "常规不适联系医生与严重警号及时就医分开，不用一句别停药覆盖两种情形。",
+    "医生可考虑必要检查、调整方案或换药；短暂停药后重新尝试也须医生指导，不给观众自行操作步骤。",
+    "不提供剂量、换药组合、具体检测或停药阈值，不为凯或观众决定是否用药。",
+    "不把提高回收和减少产生二选一；不把胆固醇分子、LDL颗粒及LDL-C混写。",
+    "风险收益不能简单比不同分母和随访的数字，也不把群体试验净获益说成所有人的个人结论。"
+  ],
+  "sources": [
+    {
+      "id": "A",
+      "title": "DailyMed ATORVASTATIN CALCIUM，指定setid，更新2026-10-26",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604a011e-6c64-4895-8f6e-d28f119c4c22",
+      "kind": "官方药品标签",
+      "read_scope": "实际打开并核读§12.1–12.2、相关警示及不良事件表；是repackaged label，未把它说成新的独立临床试验。产生作用所在句明确限定动物模型。"
+    },
+    {
+      "id": "B",
+      "title": "FDA CRESTOR prescribing information，修订2026-04，Reference ID5789376",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s047lbl.pdf",
+      "kind": "FDA官方说明书",
+      "read_scope": "实际核读PDF文本§5.1–5.5、§12.1–12.2、§17及患者说明；未复制剂量或临床阈值为操作建议。某产品观察不外推为全类恒定发生率。"
+    },
+    {
+      "id": "C",
+      "title": "Endotext: Cholesterol Lowering Drugs",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK395573/",
+      "kind": "NCBI Bookshelf托管权威教材原文，非原始试验",
+      "read_scope": "实际打开并核读statin机制段，包括LDLR反馈、清除和部分研究的VLDL产生/分泌作用；不冒充已重新核验其全部引文。"
+    },
+    {
+      "id": "D",
+      "title": "CTT2022: Effect of statin therapy on muscle symptoms，Lancet，doi10.1016/S0140-6736(22)01545-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7613583/",
+      "kind": "随机双盲试验个体数据荟萃原论文",
+      "read_scope": "实际打开核读摘要、试验范围及解读；后续定位一度遇验证码。不把多数非归药等同否认症状或否定个体因果。"
+    },
+    {
+      "id": "E",
+      "title": "CTT2024: Effects of statin therapy on diagnoses of new-onset diabetes and worsening glycaemia，doi10.1016/S2213-8587(24)00040-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615958/",
+      "kind": "随机双盲试验个体数据荟萃原论文",
+      "read_scope": "实际核读摘要、强度分组、绝对超额及血糖分布相关结果与局限；大多纳入试验并非专为糖尿病结局设计，检测频率有差异。"
+    },
+    {
+      "id": "F",
+      "title": "NICE NG238 recommendations",
+      "url": "https://www.nice.org.uk/guidance/ng238/chapter/Recommendations",
+      "kind": "官方指南",
+      "read_scope": "直接打开主页/推荐页403；实际通过官方域名search核读§1.5、1.9、1.11检索原文。官方完整PDF及证据PDF也403，未声明已下载或通读。",
+      "official_pdf_attempt": "https://www.nice.org.uk/guidance/ng238/resources/cardiovascular-disease-risk-assessment-and-reduction-including-lipid-modification-pdf-66143902851781",
+      "limits": "英国指南用于一般沟通和复查原则，不向中文版移植英国具体用药、风险切点或检查阈值。"
+    },
+    {
+      "id": "G",
+      "title": "MedlinePlus: Atorvastatin Drug Information",
+      "url": "https://medlineplus.gov/druginfo/meds/a600045.html",
+      "kind": "美国国家医学图书馆官方患者信息",
+      "read_scope": "官方搜索原文核读严重症状应立即联系医生或急诊的提示；不据症状自行确诊药物损伤。"
+    }
+  ],
+  "limitations": [
+    "这是一份新稿前事实简报，没有输入讲稿SHA，也没有签新稿、画面、音频或整片通过；收到主代理指定的新稿后另做冻结事实复核。",
+    "未读取角色即兴材料，未修改canonical、其他审稿人文件或此前冻结报告。",
+    "完整药物类别、全部治疗作用、全部副作用及全部相互作用未穷举；重点类别不能代替个体问诊。",
+    "没有调用收费服务、外部Agent文字接口或本地模型，没有启动其他代理。",
+    "本次为独立Codex事实审核，不是持证医生署名；只提供科普事实及沟通边界，不作个人处方。"
+  ],
+  "next_step": "等待主代理提供新稿位置与冻结范围，复核受影响台词、概率及应对是否同时成立，再绑定实际输入SHA256。"
+}

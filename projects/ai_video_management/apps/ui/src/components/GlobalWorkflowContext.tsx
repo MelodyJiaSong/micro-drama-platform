@@ -2,15 +2,18 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import type { ReactNode } from "react";
 import { loadGlobal, type GlobalCatalog } from "../lib/globalWorkflow";
 
-const Context = createContext<{ catalog: GlobalCatalog | null; error: string; refresh: () => void }>({ catalog: null, error: "", refresh: () => {} });
+const Context = createContext<{ catalog: GlobalCatalog | null; error: string; refresh: () => void; ensure: () => void }>(
+  { catalog: null, error: "", refresh: () => {}, ensure: () => {} });
 export const useGlobalWorkflow = () => useContext(Context);
 
 export function GlobalWorkflowProvider({ children }: { children: ReactNode }): JSX.Element {
   const [catalog, setCatalog] = useState<GlobalCatalog | null>(null);
   const [error, setError] = useState("");
   const [version, setVersion] = useState(0);
+  const ensure = useCallback(() => setVersion(value => value || 1), []);
   const refresh = useCallback(() => setVersion(value => value + 1), []);
   useEffect(() => {
+    if (!version) return;
     const controller = new AbortController();
     setError("");
     loadGlobal<GlobalCatalog>("/api/global-workflow", controller.signal).then(value => {
@@ -20,5 +23,5 @@ export function GlobalWorkflowProvider({ children }: { children: ReactNode }): J
     });
     return () => controller.abort();
   }, [version]);
-  return <Context.Provider value={{ catalog, error, refresh }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ catalog, error, refresh, ensure }}>{children}</Context.Provider>;
 }

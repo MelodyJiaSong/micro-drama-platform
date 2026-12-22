@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """教学视频（edu_videos）的配音、时间轴、字幕与合成。约定见 edu_videos/README.md。
 
-    python tools/edu_video.py tts <知识点目录> [lNN ...]   讲稿 → 逐句克隆配音（本地 VoxCPM2，系列或频道 _shared/voice.json 定音色）
+    python tools/edu_video.py tts <知识点目录> [lNN ...]   讲稿 → 媒体服务远程配音（系列或频道 _shared/voice.json 定 voice_id）
     python tools/edu_video.py qa <知识点目录> [lNN ...]     faster-whisper 回听：逐句错率（中文拼音音节 / 英文单词）、语速，存字级时间戳
     python tools/edu_video.py timeline <知识点目录>         去头尾静音、按段拼接 → audio/sN.wav 与 timeline.json（含包装卡）
                                        [--estimate]      配音没出时按语速估算时间轴，供画面草稿（不写音频）
@@ -12,8 +12,7 @@
     python tools/edu_video.py mux <知识点目录> [--bgm x]    拼各段画面 + 配音（+配乐）+ 烧录字幕 → final/
 每条命令都可加 `--lang en` 做英文版（缺省 zh）。
 
-依赖：faster-whisper、pypinyin、soundfile、Pillow（系统 Python）；配音走 .cache/venvs/voxcpm（tools/edu_voxcpm.py），
-voice.json 写 "engine": "moss" 的旧系列仍走 .cache/venvs/moss-voice（tools/local_voice_clone.py）。
+依赖：faster-whisper、pypinyin、soundfile、Pillow（系统 Python）；所有配音经 tools/media_audio.py 调用独立 media_generation_service。
 
 讲稿格式：`## sN 标题` 为画面段，`- lNN: 文本` 为一句，句末可加 `[停N]`（英文稿 `[pause N]`）留 N 秒停顿。
 字幕与念法不同时写 `{显示|念法}`，如 `{2011|二零一一}`、`{108|one hundred and eight}`：字幕显示前者，配音念后者。
@@ -37,10 +36,6 @@ import numpy as np
 import soundfile as sf
 
 REPO = Path(__file__).resolve().parents[1]
-ENGINES = {   # voice.json 的 engine → (环境里的 python, 生成脚本, 清单文件名)
-    "voxcpm2": (REPO / ".cache" / "venvs" / "voxcpm" / "Scripts" / "python.exe", "edu_voxcpm.py", "gen_v2.json"),
-    "moss": (REPO / ".cache" / "venvs" / "moss-voice" / "Scripts" / "python.exe", "local_voice_clone.py", "gen_v1.json"),
-}
 FPS = 30
 SR = 48000
 LEAD_IN = 0.6          # 每段开头留白（秒）
@@ -48,12 +43,11 @@ LINE_GAP = 0.35        # 句间停顿
 TAIL = 0.9             # 每段结尾留白
 SILENCE_DB = -42.0
 CER_LIMIT = 0.12
-WHISPER = "medium"     # 本机已缓存；large-v3 未下全
 SUB_MAX = 20           # 字幕每屏最多字数（中文）
 SUB_MAX_EN = 42        # 英文每屏最多字符
 WER_LIMIT = 0.10
 RATE = {"zh": (2.2, 7.0), "en": (1.4, 4.2)}   # 去头尾静音后的语速：中文字/秒，英文词/秒
-EST_RATE = {"zh": 4.6, "en": 2.6}             # 估算时间轴用的典型语速（VoxCPM2 频道音色实测中文约 4.6 字/秒）
+EST_RATE = {"zh": 4.6, "en": 2.6}             # 估算时间轴用的典型语速；正式时间轴以实际远程配音为准
 MANIM = REPO / ".cache" / "venvs" / "manim" / "Scripts" / "manim.exe"
 SUB_FONT = "MiSans"                                    # 频道设计规范 v1（design_system.md §8）
 SUB_FONTS_DIR = REPO / ".cache" / "fonts" / "misans"
@@ -162,32 +156,31 @@ class Topic:
 
 def voice_config(topic: Topic) -> dict[str, str]:
     """系列 _shared/voice.json 优先，其次频道 edu_videos/_shared/voice.json。"""
-    p = next((q for q in (topic.series / "_shared" / "voice.json", topic.series.parent / "_shared" / "voice.json")
+    p = next((q for q in (topic.dir / "voice.json", topic.series / "_shared" / "voice.json", topic.series.parent / "_shared" / "voice.json")
               if q.exists()), None)
     if p is None:
-        raise SystemExit("缺 voice.json：写 {\"engine\": \"voxcpm2\", \"reference\": \"<参考 wav，相对仓库根>\", "
-                         "\"reference_text\": \"<参考音原文>\"}")
-    return json.loads(p.read_text(encoding="utf-8"))
+        raise SystemExit("缺 voice.json：写 {\"voice_id\": \"<media_generation_service 目录中的远程音色 ID>\"}")
+    voice = json.loads(p.read_text(encoding="utf-8"))
+    if not str(voice.get("voice_id", "")).strip():
+        raise SystemExit("voice.json 缺远程音色 voice_id；旧本地参考音克隆配置已停用")
+    return voice
 
 
 def cmd_tts(topic: Topic, only: list[str]) -> None:
+    from tools.hotspot_review_gate import HotspotReviewGate
+    HotspotReviewGate().check(topic.dir, 'pre_audio')
+    from character_dialogue import CharacterDialogueReview
+    CharacterDialogueReview(topic.dir).require_pass()
     voice, takes = voice_config(topic), topic.takes()
-    engine = voice.get("engine", "moss")
-    if engine not in ENGINES:
-        raise SystemExit(f"voice.json engine 未知：{engine}（可选 {', '.join(ENGINES)}）")
-    py, script, name = ENGINES[engine]
     lines = [ln for s in topic.segments() for ln in s.lines]
-    if engine == "moss":
-        spec = {"items": [{"id": ln.id, "text": ln.say, "reference": [voice["reference"]],
-                           "language": voice.get("language", "Chinese"), "seeds": [takes.get(ln.id, 1)]}
-                          for ln in lines]}
-    else:
-        spec = {"voice": {"reference": voice["reference"], "reference_text": voice["reference_text"]},
-                "items": [{"id": ln.id, "text": ln.say, "seeds": [takes.get(ln.id, 1)]} for ln in lines]}
+    spec = {"voice": {"voice_id": voice["voice_id"]},
+            "items": [{"id": ln.id, "text": ln.say, "seeds": [takes.get(ln.id, 1)]} for ln in lines]}
+    if voice.get("generation"):
+        spec["generation"] = voice["generation"]
     topic.lines_dir.mkdir(parents=True, exist_ok=True)
-    manifest = topic.lines_dir / name
+    manifest = topic.lines_dir / "gen.json"
     manifest.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
-    subprocess.run([str(py), str(REPO / "tools" / script), str(manifest), *only], check=True)
+    subprocess.run([sys.executable, str(REPO / "tools/media_audio.py"), str(manifest), *only], check=True)
 
 
 HANZI_DIGITS = str.maketrans("零〇一二两三四五六七八九", "001223456789")
@@ -364,31 +357,7 @@ def units(text: str, lang: str) -> int:
 
 
 def cmd_qa(topic: Topic, only: list[str]) -> None:
-    from faster_whisper import WhisperModel
-    model = WhisperModel(WHISPER, device="cpu", compute_type="int8")
-    zh = topic.lang == "zh"
-    prompt = "以下是普通话的科普讲解，使用简体中文。" if zh else None
-    lo, hi = RATE[topic.lang]
-    bad = 0
-    for s in topic.segments():
-        for ln in s.lines:
-            if only and ln.id not in only:
-                continue
-            wav = topic.wav(ln.id)
-            if not wav.exists():
-                print(f"{ln.id} 缺配音 {wav.name}"); bad += 1; continue
-            segs, _ = model.transcribe(str(wav), language=topic.lang, word_timestamps=True, initial_prompt=prompt)
-            words = [{"w": w.word, "start": round(w.start, 3), "end": round(w.end, 3)} for sg in segs for w in sg.words]
-            hyp = "".join(w["w"] for w in words)
-            rate = units(ln.say, topic.lang) / max(len(trimmed(wav)) / SR, 0.1)     # 去头尾静音后的语速
-            e = cer(ln.say, hyp) if zh else wer(ln.say, hyp)
-            flag = "  <-- 重出" if e > (CER_LIMIT if zh else WER_LIMIT) or not lo <= rate <= hi else ""
-            bad += bool(flag)
-            print(f"{ln.id} {'音节' if zh else '单词'}错率 {e:.2f} 语速 {rate:.1f} {'字' if zh else '词'}/秒 | {hyp.strip()}{flag}")
-            wav.with_suffix(".words.json").write_text(json.dumps({"text": ln.say, "hyp": hyp, "err": round(e, 3),
-                                                                  "words": words}, ensure_ascii=False, indent=1),
-                                                      encoding="utf-8")
-    print(f"共 {bad} 句需重出" if bad else "全部通过")
+    raise SystemExit("media_generation_service 尚未提供远程 ASR；本机 QA 未做，不使用本地模型代替")
 
 
 def trimmed(path: Path) -> np.ndarray:
@@ -467,6 +436,8 @@ def cmd_render(topic: Topic, scenes: list[str], draft: bool) -> None:
     有 scenes/web/（网页场景，设计规范 v1 起的默认做法）就交给 tools/edu_web.py 渲。"""
     import os
     import shutil
+    from tools.production_checklist import ProductionChecklist
+    ProductionChecklist().gate(topic.dir)
     if (topic.dir / "scenes" / "web").is_dir():
         import edu_web
         edu_web.cmd_render(topic, [x.lower() for x in scenes])
@@ -627,6 +598,7 @@ def cmd_mux(topic: Topic, bgm: Path | None, bgm_db: float) -> None:
     final.mkdir(exist_ok=True)
     work = topic.render_dir
     work.mkdir(parents=True, exist_ok=True)
+    portrait = False
     lst, alst = work / "concat.txt", work / "concat_audio.txt"
     lst.write_text("".join(f"file '{(work / f'{s}_fit.mp4').as_posix()}'\n" for s in tl["segments"]), encoding="utf-8")
     alst.write_text("".join(f"file '{(topic.audio_dir / f'{s}.wav').as_posix()}'\n" for s in tl["segments"]),
@@ -635,20 +607,28 @@ def cmd_mux(topic: Topic, bgm: Path | None, bgm_db: float) -> None:
         v = (topic.package_dir if "card" in seg else work) / f"{s}.mp4"     # 包装卡由 package 命令渲
         if not v.exists():
             raise SystemExit(f"缺 {v}" + ("（先跑 package）" if "card" in seg else ""))
-        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                    str(v)], capture_output=True, text=True).stdout)
+        probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                           "-show_entries", "stream=width,height:format=duration", "-of", "json", str(v)],
+                                          capture_output=True, text=True, check=True).stdout)
+        dur = float(probe["format"]["duration"])
+        width, height = probe["streams"][0]["width"], probe["streams"][0]["height"]
+        portrait |= height > width
+        size = f"{width}:{height}"
         if abs(dur - seg["duration"]) > 1.5 / FPS:
             raise SystemExit(f"{s}.mp4 时长 {dur:.3f} 与配音 {seg['duration']:.3f} 不符，重渲该段")
         pad = max(seg["duration"] - dur, 0)        # Manim 常少末帧；补齐到配音时长，拼接不累积漂移
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(v), "-vf",
-                        f"scale=1920:1080,tpad=stop_mode=clone:stop_duration={pad:.4f},fps={FPS}", "-t", f"{seg['duration']:.4f}",
+                        f"scale={size},tpad=stop_mode=clone:stop_duration={pad:.4f},fps={FPS}", "-t", f"{seg['duration']:.4f}",
                         "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-pix_fmt", "yuv420p",
                         str(work / f"{s}_fit.mp4")], check=True)
     srt = final / f"{topic.stem}.srt"
     write_srt(topic, srt)
-    # 浅色舞台：墨色字、不加底框、细白描边防压到深色画面；字高约 50px，落在底部 150px 字幕带内
-    style = (f"FontName={SUB_FONT},FontSize=20,Bold=0,PrimaryColour=&H001F1D1D,OutlineColour=&H00FDFBFB,"
-             "BorderStyle=1,Outline=1.2,Shadow=0,MarginV=22")
+    # 浅色舞台：墨色字、不加底框、细白描边防压到深色画面；竖屏长字幕与正文/来源分区
+    from tools.subtitle_style import SubtitleStyle
+    font_size = SubtitleStyle().srt_font_size(topic.lang, width, height)
+    margin_v = SubtitleStyle().srt_margin_v(width, height)
+    style = (f"FontName={SUB_FONT},FontSize={font_size},Bold=0,PrimaryColour=&H001F1D1D,OutlineColour=&H00FDFBFB,"
+             f"BorderStyle=1,Outline=1.2,Shadow=0,MarginV={margin_v}")
     sub = srt.as_posix().replace(":", r"\:")
     fonts = SUB_FONTS_DIR.as_posix().replace(":", r"\:")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
@@ -731,7 +711,7 @@ def cmd_preview(topic: Topic) -> None:
             a, b = (seg["offset"] + v for v in seg["lines"][ln.id])
             thumb = thumbs / f"{ln.id}.jpg"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(b - 0.15, 0):.2f}", "-i", str(video),
-                            "-frames:v", "1", "-vf", "scale=480:-1", "-q:v", "5", str(thumb)], check=True)
+                            "-frames:v", "1", "-vf", "scale=480:-1,format=yuvj420p", "-q:v", "5", str(thumb)], check=True)
             items.append({"t": round(a, 2), "end": round(b, 2), "title": chunks(ln.text, topic.lang)[0], "subtitle": ln.text,
                           "badge": ln.id, "chapter": s.id, "image": rel(thumb)})
     links = [{"label": "讲稿", "path": rel(topic.script_path)}, {"label": "时间轴", "path": rel(topic.timeline_path)}]

@@ -1,0 +1,55 @@
+{
+  "vision": "能分清自动测试和模型裁判各自评什么，能用可执行的 SQL 反例给评审意见定标准并验证裁判。",
+  "audience": "工程师与开发者，无需 AI 背景",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "区分人工掌握的需求、模型可见的材料和批量评审成本",
+      "en": "Compare context, judgment and review at scale."
+    },
+    {
+      "id": "g2",
+      "zh": "给出证据、评分标准及可复核的判定",
+      "en": "Provide evidence, a rubric and an auditable verdict."
+    },
+    {
+      "id": "g3",
+      "zh": "用独立人工样例检验漏放和误拦",
+      "en": "Check missed errors and false alarms against human labels."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "需求从下载人数改成下载次数，评审意见还能照判吗？",
+      "en": "What if we want downloads instead of downloaders?",
+      "answer": "不能，重复下载现在应当分别计数。"
+    },
+    {
+      "id": "q2",
+      "zh": "助手说平均耗时没问题，测试却发现漏掉超时请求。如何评这条意见？",
+      "en": "A review misses excluded timeouts. What would your rubric require?",
+      "answer": "要求说明遗漏超时请求及其影响。该意见没有指出，判不通过。"
+    },
+    {
+      "id": "q3",
+      "zh": "实际返回行数是否正确，应该交给谁验证？",
+      "en": "Who checks the actual row count?",
+      "answer": "固定输入与预期，写断言。模型可辅助评自然语言解释。"
+    },
+    {
+      "id": "q4",
+      "zh": "拿改过提示词的样例验收有何风险？",
+      "en": "Why hold out test cases?",
+      "answer": "成绩虚高。另留样本，分别查误放与误拦。"
+    }
+  ],
+  "teach_back": "用同一个人数统计例子，解释代码跑出了什么、AI 漏了什么、裁判凭什么给这个判定。",
+  "misconceptions": [
+    "模型裁判要重新算查询",
+    "提到去重就能通过",
+    "分数高就发现了缺陷",
+    "用原题调提示词又验收"
+  ],
+  "human_test": "待真人听审与迁移测验"
+}

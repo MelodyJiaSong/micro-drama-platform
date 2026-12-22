@@ -1,0 +1,70 @@
+{
+  "worker_id": "native183_preflight",
+  "stage": "r2局部出片前变更检查",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "followup": 183,
+  "shot": "V01 / S1st1",
+  "decision": "design_pass",
+  "blockers": [],
+  "scope": "同一独立审稿职责，仅复核 native183r2 冻结输入、两处术语发音设计及第二次重出的停止边界。",
+  "input_sha256": {
+    "renders/native183r2/V01/pack/manifest.json": "30b6e1b768d9a5a58214486f8d4077fe39bfb46c6406654af6b25dd5d18953f4",
+    "renders/native183r2/V01/pack/prompt.txt": "a80154adecf5d7ed359cdd279be8792eb0102722255f6a68caa5a25ec3df7d2c",
+    "reviews/native183r2/reference_and_cause_review.json": "3e3ac8f1cd28670ac1d96d214f3ad21f0d54e294c083455a62b8e49ee391ca44",
+    "renders/native183r2/V01/pack/01_composition.png": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b",
+    "renders/native183r2/V01/pack/02_lin_identity.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "renders/native183r2/V01/pack/03_kai_identity.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "renders/native183r2/V01/pack/voice_1_kai.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313",
+    "renders/native183r2/V01/pack/voice_2_lin.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "renders/native183r2/V01/pack/motion_reference_silent.mp4": "dc8026cdcdbbeb2304a270ebd7b5b1f7ecceb09ee7ca3decf3c09fc42d1f8d14",
+    "reviews/opening178/revision_plan.r3.json": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888",
+    "renders/native183/V01/video.mp4": "0e196c2fb245715ec9f18d7bc439d8fd220fa740a934e23ca5ae9ae18149965a"
+  },
+  "checks": [
+    {
+      "id": "reference_hash_and_mapping",
+      "result": "pass",
+      "evidence": "三张图、两份原始声样、无声动作视频的实际 SHA 均匹配 r2 manifest，且分别与 native183 对应文件逐字节相同。林、凯身份图及各自声样也分别匹配共享源文件。音频1仍为凯，音频2仍为林，两份声样 SHA 不同，prompt 与清单映射一致。沿用此前对相同 SHA 三张图片的逐图目检及同一静音视频的无音轨和视频载荷核证，不把静态参考签成新片质量通过。"
+    },
+    {
+      "id": "dialogue_exact_match",
+      "result": "pass",
+      "evidence": "prompt 最后两句对白与 native183 对应整行逐字相同；剥除角色标签后，与 r178 revision_plan.r3.json 的 opening.dialogue 两项逐字相同。该对白源实际 SHA 匹配清单；未改台词。"
+    },
+    {
+      "id": "pronunciation_change_only",
+      "result": "pass_design_only",
+      "evidence": "与 native183 的 prompt 差异仅在发音说明：两人各自完整六字术语 dī mì dù zhī dàn bái；凯项目名另完整覆盖胆固醇；脂与知同音第一声；两处均在低密度与脂蛋白之间自然轻停顿。说明明确只用于幕后控制、不说出来、不显示拼音，且全局仍只说两句目标对白。实际 prompt 不包含误读词。",
+      "risk": "这些约束旨在减少误读与拼音串读，无法保证生成模型执行。实际两处发音仍必须听原生音轨验收，不能因提示写得明确就认证正确。"
+    },
+    {
+      "id": "native_speed_duration",
+      "result": "pass_design_only",
+      "evidence": "24秒、720p、16:9、模型、后处理 policy 与 native183 相同。两句仍为66个汉字及LDL三个字母读音；轻停顿没有硬切分句秒点。原生同步生成、原始声样、原速、不得替配音、不得分段变速及开头自然说话的要求均保留；没有新增替声或变速入口。",
+      "risk": "新增轻停顿仍需在实际24秒原速输出中检查是否自然、完整，不能通过加速或替声掩盖错误。"
+    },
+    {
+      "id": "retry_boundary",
+      "result": "pass_boundary_only",
+      "evidence": "manifest 标明这是 r178 被拒后的第二次原生重出，retry_limit 要求仍有缺陷则停止并交用户；cause review 的 last_allowed_retry 为 true。旧片 retry_of 的实际 SHA 匹配清单，它仅标识被纠正对象，未列入生成参考。",
+      "automatic_additional_retry_approved": false,
+      "required_if_failed": "本次实际结果仍错误就停止，保留候选及证据交用户；本结论不授权自动继续重试。"
+    }
+  ],
+  "limits": [
+    "decision 仅为 design_pass，不认证 r2 新片任何实际声音、发音、动作、口型或人物连续性。",
+    "未回听本次新片；旧片术语错误按用户实际回听反馈及已冻结归因材料记录，本审查不冒充独立听审结论。",
+    "不同声样 SHA 与正确映射仅证明输入文件身份关系，不证明生成后音色正确、无混声或无播音腔。",
+    "没有重新审全片角色、科学内容、其他镜头或生产清单；不替代付费授权、审计或实际出片后QC。",
+    "任何所绑定输入变化，需先判受影响项，不能沿用本结论认证新输入或新成片。"
+  ],
+  "execution": {
+    "external_service_calls": 0,
+    "generation_calls": 0,
+    "media_modified": false,
+    "dialogue_modified": false,
+    "supplemental_reads": "仅为确定性核证，比较 native183 对应输入文件、共享角色源文件及 r3 开场两句；仅计算旧片 SHA，不进行新听审。"
+  }
+}

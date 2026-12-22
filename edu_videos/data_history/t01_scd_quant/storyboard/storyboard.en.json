@@ -1,0 +1,872 @@
+{
+  "title": "Event Tables, SCD and Bitemporal History",
+  "eyebrow": "Data Engineering · 故事板",
+  "lang": "en",
+  "version": "append_case_v2",
+  "updated": "2026-11-29",
+  "input_sha256": {
+    "script.en.md": "e2f40b8f35680e74e3c5a22f98d25ac6a83c59fbb96a7dc26590bc7e9ced494c"
+  },
+  "notes": [
+    "8场24镜，48条单句字幕；镜长在配音完成前为估算。",
+    "先讲append-only定义、不可变历史与可重现用途，再递进介绍SCD1、SCD2、双时态。",
+    "同一公司三员工、五事件、三工时贯穿；业务日期与系统时间戳并列展示。",
+    "当前为故事板/配音准备，动态影片与实际听审仍未完成。"
+  ],
+  "links": [
+    {
+      "label": "讲稿",
+      "path": "edu_videos/data_history/t01_scd_quant/script.en.md"
+    },
+    {
+      "label": "事实拍点",
+      "path": "edu_videos/data_history/t01_scd_quant/beats.md"
+    },
+    {
+      "label": "完整数据",
+      "path": "edu_videos/data_history/t01_scd_quant/scenes/data.json"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "location": "Start with append-only",
+      "time": "2026",
+      "purpose": "Start with append-only",
+      "total": 42.48,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s1_st1",
+          "title": "Append-only: add, never overwrite",
+          "duration": 13.73,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "An append-only table adds every new change as a new row instead of updating or deleting the rows already there."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The old rows never change, so you can see every change as it came in, not just the latest result."
+            }
+          ],
+          "action": "Append-only: add, never overwrite",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s1_l02.png",
+            "mtime": 1795916738.9159482
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s1.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s1_st2",
+          "title": "Why preserve history?",
+          "duration": 14.68,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "To reproduce an audit or report exactly, keep the inputs, rules, and event order the same so replay gives you the same result."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "You can trace why a report changed and replay the original events instead of guessing from an overwritten current row."
+            }
+          ],
+          "action": "Why preserve history?",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s1_l04.png",
+            "mtime": 1795916739.2476559
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s1.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s1_st3",
+          "title": "One employee table, three people",
+          "duration": 14.07,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Let's look at a company's employee table on January first, when its snapshot has one row each for Lin, Chen, and Wang."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Each event identifies the employee and carries the fields supplied for that change, plus the business effective time and our recording time."
+            }
+          ],
+          "action": "One employee table, three people",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s1_l06.png",
+            "mtime": 1795916739.575418
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s1.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "location": "Two changes hit the same table",
+      "time": "2026",
+      "purpose": "Two changes hit the same table",
+      "total": 42.75,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s2_st1",
+          "title": "Two changes, two timelines",
+          "duration": 14.12,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "On January twentieth, Chen moves from Beijing to Shenzhen, and the event table records that change at nine that morning."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Lin moves from Sales in Beijing to Engineering in Shanghai, and the move takes effect on February first but isn't recorded until ten on February fifth."
+            }
+          ],
+          "action": "Two changes, two timelines",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s2_l08.png",
+            "mtime": 1795916740.2418358
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s2.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s2_st2",
+          "title": "Lin's PATCH",
+          "duration": 14.42,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Lin's PATCH is a partial update containing only department and city, so our update rule leaves the omitted name and status unchanged."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The table now holds three initial snapshots and two changes, with the employee and both timestamps visible on every row."
+            }
+          ],
+          "action": "Lin's PATCH",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s2_l10.png",
+            "mtime": 1795916740.5726614
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s2.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s2_st3",
+          "title": "Keep history, query efficiently",
+          "duration": 14.21,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "But events keep piling up, so replaying everything gets slower and we need rules for handling duplicates, ordering, and late arrivals."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "So we use that same history to build views for three jobs, checking current values, checking what was effective on a past date, and recreating earlier reports."
+            }
+          ],
+          "action": "Keep history, query efficiently",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s2_l12.png",
+            "mtime": 1795916740.957981
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s2.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "location": "SCD1 keeps only current state",
+      "time": "2026",
+      "purpose": "SCD1 keeps only current state",
+      "total": 39.32,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s3_st1",
+          "title": "SCD1: one current row each",
+          "duration": 13.44,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "SCD1 overwrites old descriptive values and keeps just one current row per employee."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The current table has three rows, so a directory can read everyone's latest department, city, and status directly."
+            }
+          ],
+          "action": "SCD1: one current row each",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s3_l14.png",
+            "mtime": 1795916742.0678287
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s3.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s3_st2",
+          "title": "Three work records, same example",
+          "duration": 11.95,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Current lookups are easy, but when we look at past work hours, which department should get them?"
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Now take three eight-hour work records that stay unchanged, Lin's on January tenth and February third, and Chen's on February third."
+            }
+          ],
+          "action": "Three work records, same example",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s3_l16.png",
+            "mtime": 1795916742.5368423
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s3.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s3_st3",
+          "title": "Current values overwrite the past",
+          "duration": 13.93,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "If we match those records to SCD1, even Lin's January tenth hours get labeled Engineering in Shanghai because the old values were overwritten."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "So the current row isn't enough to assign hours by work date, but the saved events let us rebuild which values were effective on each date."
+            }
+          ],
+          "action": "Current values overwrite the past",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s3_l18.png",
+            "mtime": 1795916743.0056882
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s3.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "location": "SCD2 keeps effective history",
+      "time": "2026",
+      "purpose": "SCD2 keeps effective history",
+      "total": 45.2,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s4_st1",
+          "title": "SCD2: complete effective versions",
+          "duration": 14.02,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "SCD2 keeps a full row for every effective version, with valid-from and valid-to dates, instead of overwriting the previous row."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Lin has two versions, Sales in Beijing and then Engineering in Shanghai starting February first, and each range includes its start date but excludes its end date."
+            }
+          ],
+          "action": "SCD2: complete effective versions",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s4_l20.png",
+            "mtime": 1795916744.0658562
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s4.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s4_st2",
+          "title": "Effective versions for everyone",
+          "duration": 16.08,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Chen also has versions before and after the move, while Wang has only the initial version."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Going by work date, Lin's January tenth hours belong to Sales in Beijing, and his February third hours belong to Engineering in Shanghai."
+            }
+          ],
+          "action": "Effective versions for everyone",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s4_l22.png",
+            "mtime": 1795916744.5545137
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s4.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s4_st3",
+          "title": "Attribute hours by work date",
+          "duration": 15.1,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "After matching all three work records by date, Chen's hours land in Sales in Shenzhen and every entry uses the department and city effective on its work date."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The downside is more rows and joins across date ranges, and a late change may also require fixing the effective-date ranges."
+            }
+          ],
+          "action": "Attribute hours by work date",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s4_l24.png",
+            "mtime": 1795916745.0234373
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s4.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "location": "Bitemporal history keeps earlier records",
+      "time": "2026",
+      "purpose": "Bitemporal history keeps earlier records",
+      "total": 45.43,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s5_st1",
+          "title": "What SCD2 still misses",
+          "duration": 15.21,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "SCD2 now describes effective history correctly, but it cannot show what the table said when the February third report ran."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Lin's transfer was not yet recorded, so those hours went to Sales in Beijing before the fifth and Engineering in Shanghai afterward."
+            }
+          ],
+          "action": "What SCD2 still misses",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s5_l26.png",
+            "mtime": 1795916746.009656
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s5.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s5_st2",
+          "title": "Bitemporal: four time fields",
+          "duration": 15.4,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Bitemporal history stores two times, when something applied in the business and when the table recorded that view."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "That takes four fields, valid-from and valid-to for the business interval, and system-from and system-to for the recording interval."
+            }
+          ],
+          "action": "Bitemporal: four time fields",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s5_l28.png",
+            "mtime": 1795916746.4372811
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s5.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s5_st3",
+          "title": "Keep the earlier answer intact",
+          "duration": 14.82,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Lin's original row still says Sales in Beijing and its valid interval remains open, but its system interval ends at ten on February fifth."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "In one transaction, we close that system interval and insert corrected Sales and Engineering versions while keeping the earlier answer."
+            }
+          ],
+          "action": "Keep the earlier answer intact",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s5_l30.png",
+            "mtime": 1795916746.8869545
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s5.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "location": "Reproduce reports using two timelines",
+      "time": "2026",
+      "purpose": "Reproduce reports using two timelines",
+      "total": 42.47,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s6_st1",
+          "title": "Same work date, two system cutoffs",
+          "duration": 13.71,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "To recreate the February third report, look up Lin's February third work as the system stood at eleven that night and you get Sales in Beijing."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Keep the work date fixed and move the system cutoff to nine on February sixth, and the same eight hours move to Engineering in Shanghai."
+            }
+          ],
+          "action": "Same work date, two system cutoffs",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s6_l32.png",
+            "mtime": 1795916747.782088
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s6.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s6_st2",
+          "title": "Two reports, unchanged hours",
+          "duration": 13.22,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Chen has no late correction, so both reports keep those hours in Sales in Shenzhen, and only Lin's attribution changes."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The three work records never changed, but the information recorded in the employee table did, and preserving that history lets us recreate the earlier report."
+            }
+          ],
+          "action": "Two reports, unchanged hours",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s6_l34.png",
+            "mtime": 1795916748.2256575
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s6.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s6_st3",
+          "title": "Reproducible, with added complexity",
+          "duration": 15.54,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "You need extra rows, two sets of intervals, and two query cutoffs, so reads and writes are more complex than with a single timeline."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "The bitemporal view changes a system end time, but the append-only events underneath stay untouched."
+            }
+          ],
+          "action": "Reproducible, with added complexity",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s6_l36.png",
+            "mtime": 1795916748.672853
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s6.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "location": "Three questions, three read views",
+      "time": "2026",
+      "purpose": "Three questions, three read views",
+      "total": 46.4,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s7_st1",
+          "title": "Choose the view for the question",
+          "duration": 16.08,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Use SCD1 when you need the latest directory, and SCD2 when you need to assign work by its work date."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "To recreate an earlier report, use bitemporal history and filter by both the work date and the system cutoff."
+            }
+          ],
+          "action": "Choose the view for the question",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s7_l38.png",
+            "mtime": 1795916749.6341188
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s7.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s7_st2",
+          "title": "Fixed inputs, exact replay",
+          "duration": 15.59,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "All three views are built from the same events, and you can't get them by upgrading an SCD1 row whose old values are already gone."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "With the same events, business rules, ordering, and code version, replay reproduces the same three read views exactly."
+            }
+          ],
+          "action": "Fixed inputs, exact replay",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s7_l40.png",
+            "mtime": 1795916750.0924816
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s7.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s7_st3",
+          "title": "Missing source history stays missing",
+          "duration": 14.73,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Exact replay covers only what the source recorded, so any change missing from that input stays missing."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "If all you get are periodic snapshots, the source needs to tell you when each change took effect because the time you received a snapshot isn't necessarily when it happened."
+            }
+          ],
+          "action": "Missing source history stays missing",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s7_l42.png",
+            "mtime": 1795916750.5344224
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s7.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "location": "Choose the right view for each question",
+      "time": "2026",
+      "purpose": "Choose the right view for each question",
+      "total": 47.1,
+      "shots": [
+        {
+          "id": "st1",
+          "key": "s8_st1",
+          "title": "Back to the company report",
+          "duration": 15.24,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Back to the company report, a February third cutoff puts Lin's hours in Sales in Beijing, a February sixth cutoff puts them in Engineering in Shanghai, and Chen's stay unchanged."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "We've used one example to walk through four tools: immutable events, current state, effective history, and bitemporal history."
+            }
+          ],
+          "action": "Back to the company report",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s8_l44.png",
+            "mtime": 1795916751.5953257
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s8.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st2",
+          "key": "s8_st2",
+          "title": "Can snapshots reveal the effective date?",
+          "duration": 17.3,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "If the source gives only January first and February fifth snapshots without an effective date, can we claim Lin transferred on February first?"
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "No, the same snapshots fit a transfer on February first or February fourth, and neither append-only storage nor bitemporal history can invent the missing record."
+            }
+          ],
+          "action": "Can snapshots reveal the effective date?",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s8_l46.png",
+            "mtime": 1795916752.0558603
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s8.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        },
+        {
+          "id": "st3",
+          "key": "s8_st3",
+          "title": "Ask which answer you need",
+          "duration": 14.56,
+          "cast": [],
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Before choosing, ask whether you need current values, values effective on a past date, or what the table recorded back then."
+            },
+            {
+              "speaker": "Narrator",
+              "direction": "",
+              "text": "Store every change in an append-only log and build the view each question needs, so you can trace the history and reproduce the answers."
+            }
+          ],
+          "action": "Ask which answer you need",
+          "camera": "程序数据图 / Programmed data graphic",
+          "blocking": "",
+          "beats": "",
+          "packPrompt": "",
+          "shotDir": "",
+          "image": {
+            "path": "edu_videos/data_history/t01_scd_quant/storyboard/current_frames/en/s8_l48.png",
+            "mtime": 1795916752.5144303
+          },
+          "framePrompt": "edu_videos/data_history/t01_scd_quant/scenes/web/s8.html",
+          "note": "一个画面含两条单句字幕；静帧不是动态验收。",
+          "timing_status": "estimated"
+        }
+      ]
+    }
+  ]
+}

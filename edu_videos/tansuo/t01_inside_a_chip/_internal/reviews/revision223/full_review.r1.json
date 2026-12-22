@@ -1,0 +1,24 @@
+{
+  "worker_id": "agent-30",
+  "runtime": "kimi",
+  "independent": true,
+  "overall": "fail_two_blockers",
+  "covered_shots": 34,
+  "passed_shots": 32,
+  "blockers": [
+    {
+      "shot": "v7_18",
+      "issue": "八单元为1101 0010，而180应为1011 0100。正确亮位是1、3、4、6。",
+      "fix": "只修八单元亮灭顺序，输出v7_18_v2.png，其余构图不变。",
+      "status": "fix_pending"
+    },
+    {
+      "shot": "v7_24",
+      "issue": "缺少同一暗照片，不能成立从照片转到两盏测试灯的动作。",
+      "fix": "加入同一手机暗书房照片，林移开照片露出计算装置，输出v7_24_v2.png。",
+      "status": "fixed_candidate_v7_24_v2_pending_independent_review"
+    }
+  ],
+  "non_blocking_suggestions": ["v7_19后续视频优先连续改接线而非两套板并排", "v7_31局部放大链保持贴近手机选区"],
+  "scope": "34镜实际静帧独立视觉与科学审查；后期标签不判缺失，静帧不冒充动态成片"
+}

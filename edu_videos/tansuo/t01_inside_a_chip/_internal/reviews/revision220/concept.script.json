@@ -1,0 +1,70 @@
+{
+  "reviewer": "kimi",
+  "runtime": "kimi",
+  "independent": true,
+  "perspective": "独立零背景普通观众，非作者；复审完整中文讲稿与storyboard概念链",
+  "scope": "script_zh_and_plan_v7_concept",
+  "inputs": {
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "037d6fd54907b023bd95ef8a745bfaac7eff31f19c2bb6d0ef60720b964a4d2e",
+      "lines": "l01-l69"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "c8cfa4d6a94963766eb950e7e66e36648fb7ec8236c446b95b53d04eaadc8e44",
+      "scenes": 8,
+      "shots": 37
+    }
+  },
+  "scores": {
+    "clarity": 3,
+    "coherence": 3,
+    "context_sufficiency": 3,
+    "conciseness": 3
+  },
+  "rechecks": [
+    {
+      "id": "B1",
+      "lines": "l47-l50",
+      "shots": "v7_25-v7_26",
+      "status": "retained_closed",
+      "evidence": "l47定义个位灯=1、进位灯=2及亮灭含义，l48用0+0、1+0和0+1试读，l50按同一读法由进位亮、个位灭得到2+0=2；plan保留对应小标签和实际灯态。",
+      "reason": "输出权重和统一读法没有因69句剪辑丢失，01+01=10不是凭空背诵。"
+    },
+    {
+      "id": "B2",
+      "lines": "l51-l56",
+      "shots": "v7_27-v7_29",
+      "status": "retained_closed",
+      "evidence": "l53先讲相反接点和甲一乙零、甲零乙一两路，l54再由凯推出输入不同一路通、两个1时两路各断；l55组合个位与进位完整复走1+1，plan明确要求拍实际光路通断。",
+      "reason": "个位路径和1+1组合因果完整，l53先教机制、l54后推导，不构成未学先知；分步解释与组合复走也不属于重复。"
+    },
+    {
+      "id": "B3",
+      "lines": "l24-l29",
+      "shots": "v7_13-v7_15",
+      "status": "retained_closed",
+      "evidence": "l26明确聚集电子退去、硅和两端仍在但导电电子通道不再连续，仅少量漏电；l27复述关不是材料消失或绝对零电流，plan v7_14要求同器件连续开关对比。",
+      "reason": "开关的电子分布模型保持一致，材料与导电通道没有混淆。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "status": "passed",
+  "summary": "69句完整中文讲稿及plan_v7保留B1-B3全部修复。手机铺垫自然，开关含义完整，l47-l56同时保留两灯数值读法、个位路径、进位规则和1+1组合因果；未发现新的概念性重复、未学先知或剩余blocker。",
+  "checks": {
+    "script_line_count": 69,
+    "storyboard_line_reference_count": 69,
+    "line_sequence_complete_and_ordered": true,
+    "duplicate_line_references": false,
+    "new_repetition_blocker": false,
+    "prior_knowledge_blocker": false
+  },
+  "nonblocking_notes": [
+    "后续实际画面需稳定对应甲、乙输入与相反接点，区分输入0/1和接点开/合。",
+    "1+1时必须拍到两条个位路径各自断在哪里，不能只显示最终灭灯。",
+    "以上是生成画面的验收条件，不是当前script/plan概念blocker。"
+  ],
+  "report": "concept.script.md"
+}

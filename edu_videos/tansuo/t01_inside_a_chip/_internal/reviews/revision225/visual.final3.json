@@ -1,0 +1,92 @@
+{
+  "worker_id": "agent-38",
+  "reviewer": "kimi-independent-visual-images",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision225_v8_1_current_photo_reference_visual_final3",
+  "scope": "复核当前plan、script、v7_18 image/video prompt、v7_18实际图片与两张开场图；确认‘开场同一像素’改为‘当前照片同一像素’后的图文回指并刷新SHA",
+  "verdict": "passed",
+  "status": "passed",
+  "passed": true,
+  "total_blockers": 0,
+  "blockers": [],
+  "supersedes": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision225/visual.final2.json",
+    "sha256": "869923d928d503bffc8827f6ad6a1ceceac44e0d23cfac3de5ac9befa61faea3",
+    "previous_review_preserved": true
+  },
+  "inputs": {
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "bbc92c413e3494821824f992e61a4f0423e01884cec73f3c786d20c8a4d8ee78"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "549beed2d87ee0349811398b8c50361fae9f57d6e21f520e6b8ceae5581393b8",
+      "unchanged_from_final2": true
+    },
+    "v7_18_image": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_18_v2.png",
+      "sha256": "dab89d6b9336c0d56911cc205e217a372a9037c3750d0722a067fa02d4099967",
+      "unchanged_from_revision224": true,
+      "actually_read": true
+    },
+    "v7_18_image_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/image_prompts/v7/v7_18.txt",
+      "sha256": "e988a3b90aec581706e542b2ae245844d92cd4493d6648f6baaf369044281e04"
+    },
+    "v7_18_video_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_18.txt",
+      "sha256": "3695c7ea0d737dcab9df06c79a3d6a5708e0f3172bd95cfca9bb7884ef7e7fea"
+    },
+    "v7_01_opening_image": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png",
+      "sha256": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+      "unchanged_from_final2": true,
+      "actually_read": true
+    },
+    "v7_02_opening_image": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_02_intro225_v2.png",
+      "sha256": "2e22b5970ce535e863e8ef5cdee13b21b6aa4ee1a4ab97cb6826a17b0f4d9c53",
+      "unchanged_from_final2": true,
+      "actually_read": true
+    }
+  },
+  "checks": {
+    "reference_cleanup": {
+      "result": "passed",
+      "evidence": "plan的v7_18 action现为‘当前照片同一像素的绿色分量变为180和1011 0100’；image prompt与video prompt的动作及科学连续性约束也都使用‘当前照片同一像素’。三个指定文本中‘开场同一像素’均为0处，plan/image prompt/video prompt分别包含1/2/2处‘当前照片同一像素’。"
+    },
+    "script_photo_introduction_chain": {
+      "result": "passed",
+      "evidence": "l31先问‘可照片怎么变成这些1和0？’，l32接着说‘照片里的颜色，也可以先换成数’，l33明确一排灯亮灭共同表示颜色；随后v7_18的l34以‘这块绿色的深浅是180’给当前照片中的具体颜色示例，l35再总结一排灯共同表示颜色深浅。因此‘当前照片同一像素’有明确的近邻台词回指，不需要也不应该回指新开场。"
+    },
+    "opening_images_no_false_photo_reference": {
+      "result": "passed",
+      "evidence": "实际重读两张开场图：v7_01手机显示无品牌游戏画面，服务App能力提问；v7_02_v2显示同一手机屏幕连续延展为平整硅片表面。两图均没有作为后续绿色数值示例来源的照片像素，因此旧‘开场同一像素’确实不成立，新措辞消除了错误回指。两张图SHA与final2完全一致。"
+    },
+    "v7_18_image_text_match": {
+      "result": "passed",
+      "evidence": "实际重读v7_18_v2：画面从当前风景照片的一块绿色像素放大到颜色分量，再连接到一列有序实体单元；林指向该列，凯观察，支撑l34/l35。图片仍是revision224已通过的同一文件，SHA保持dab89d6b…9967，本次仅修正文本回指，不需要换图。"
+    },
+    "plan_script_structure": {
+      "result": "passed",
+      "evidence": "当前仍为27镜、51个唯一讲句ID，plan.line_count=51；27张计划图片全部存在，plan与script逐镜讲句分配零错误。v7_18继续指向frames/v7_18_v2.png并绑定l34/l35。"
+    },
+    "unchanged_visual_review_scope": {
+      "result": "passed",
+      "evidence": "final2通过的v7_01/v7_02开场静帧和其余镜头未因本次文字清理发生变化；v7_18实际图片也未变。本次没有新增人物、手部、品牌、文字、空间连续性或台词匹配问题，沿用final2静帧结论。"
+    }
+  },
+  "non_blocking_sync_note": {
+    "severity": "note",
+    "not_part_of_requested_verdict_inputs": true,
+    "evidence": "额外对整个storyboard目录检索时，发现storyboard.json第537/539/546/551行及storyboard.en.json对应行仍含‘开场同一像素’。本次用户指定复核和清理范围是plan_v7.json与v7_18 image/video prompt，故不列为本轮图文blocker，也不据此推翻指定范围内passed。",
+    "follow_up": "若storyboard.json/storyboard.en.json仍作为管理界面或下游同步产物使用，建议由作者另行同步为‘当前照片同一像素’；本轮未修改任何制作源。"
+  },
+  "actual_dynamic_video_review": {
+    "status": "not_reviewed",
+    "note": "本轮是当前静帧、script、plan和prompt的回指复核，不等于Seedance动态或口型验收。v7_18实际照片中像素的选择、180及1011 0100的后期叠加时机、器件逐位对应和返回同一像素，仍须在动态生成后验收。"
+  },
+  "summary": "指定的plan与v7_18 image/video prompt已全部从‘开场同一像素’改为‘当前照片同一像素’，与l31–l35的照片引入链和未改变的v7_18原图一致。两张开场图SHA及内容均未漂移，当前plan/script结构完整，指定范围内无图文错配。0 blocker，passed。"
+}

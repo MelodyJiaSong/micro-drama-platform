@@ -28,11 +28,11 @@ STUDIO=studio_background()
 
 
 class Board:
-    def __init__(self, sid, title, sub='功能分镜示意 · 非分子真实外形 · 不按比例'):
+    def __init__(self, sid, title, sub='功能分镜示意 · 非分子真实外形 · 不按比例', lang='zh'):
         self.sid = sid
         self.im = STUDIO.copy()
         self.draw = ImageDraw.Draw(self.im)
-        self.text(65, 25, '探索  /  血管里的小船', 18, MUTED)
+        self.text(65, 25, '探索  /  血管里的小船' if lang == 'zh' else 'EXPLORING  /  INSIDE AN ARTERY', 18, MUTED)
         self.text(1440,25,sid,22,AMBER)
         self.text(65, 61, title, 43)
         self.text(65, 120, sub, 21, MUTED)
@@ -81,6 +81,25 @@ class Board:
         self.im.resize((1600,900),Image.Resampling.LANCZOS).save(OUT/f'{self.sid}.png')
 
 
+def retention(sid):
+    b=Board(sid,'为什么这颗留下了？','接触关系示意 · 不按比例 · 非磁力吸附')
+    b.text(90,215,'ApoB100 的部分区域带正电',32,AMBER)
+    b.text(90,745,'蛋白聚糖的糖链带负电',32,CYAN)
+    b.dot(980,470,115,'#C59B45')
+    b.draw.arc((845*SCALE,350*SCALE,1115*SCALE,590*SCALE),35,325,fill='#B58BD8',width=12*SCALE)
+    for x,y,sign in [(800,345,'+'),(800,565,'+')]:b.text(x,y,sign,34,'#B58BD8')
+    for i in range(5):
+        x=360+i*75
+        b.line([(x,690),(x+65,430),(x+140,330)],CYAN,5)
+        b.line([(x+65,430),(x+20,330)],CYAN,4)
+    b.line([(725,430),(845,470)],CYAN,5)
+    b.line([(725,470),(845,470)],'#FFFFFF',8)
+    b.text(695,425,'接触点',30,'#FFFFFF')
+    b.text(660,565,'正负相吸，可能滞留',34)
+    b.text(90,805,'只强调真实接触关系，不把全部颗粒吸走。',26,MUTED)
+    b.save()
+
+
 def chain(sid, title, nodes, focus, footer):
     b=Board(sid,title)
     n=len(nodes); width=(1400-(n-1)*55)/n
@@ -121,27 +140,29 @@ def wall(sid, stage):
 
 
 def risk(sid, stage):
-    b=Board(sid,'同一风险层内：对照与干预','假设算例 · 非试验数据 · 非个人预测')
-    b.text(75,185,'设定：5 年｜每组 100 人｜假设相对风险减少 20%',30,AMBER)
-    b.text(75,232,'事件口径相同：5年内至少发生一次所定义的心血管事件',24,MUTED)
-    b.text(390,287,'对照',30); b.text(800,287,'干预',30); b.text(1190,287,'绝对差',30)
-    counts=[]
-    for row,(label,left,right) in enumerate([('较低基线风险',10,8),('较高基线风险',20,16)]):
-        y=355+row*230
-        active=stage>=row+1
-        b.text(70,y+50,label,28,FG if active else MUTED)
-        for col,count in enumerate([left,right]):
-            x=365+col*410
-            for i in range(100):
-                c='#E57B75' if active and i<count else '#43566C'
-                b.dot(x+(i%10)*18,y+(i//10)*18,6,c)
-            b.text(x+200,y+60,f'{count} 人' if active else '待揭示',32,AMBER if active else MUTED)
-            counts.append({'row':row,'column':col,'denominator':100,'events':count,'revealed':active})
-        b.text(1190,y+50,f'少 {left-right} 人' if active else '待揭示',34,CYAN if active else MUTED)
-        if active: b.text(1190,y+103,f'{left-right} 个百分点',24,MUTED)
-    b.text(75,835,'红点：发生事件的人；每行先比较组内差，随后比较两行的绝对获益。',24,MUTED)
+    titles=['两队人，同一场雨','100 人里，少 2 个','100 人里，少 4 个']
+    b=Board(sid,titles[stage],'雨伞只是类比｜数字为假设｜不是疗效预测')
+    wet_counts=[0,10,20] if stage<2 else [20,16]
+    if stage==1:wet_counts=[10,8]
+    if stage==0:wet_counts=[0,0]
+    for group,(x,label) in enumerate([(100,'没伞'),(850,'有伞')]):
+        b.text(x,195,label,36,AMBER if group else FG)
+        if group:
+            b.draw.pieslice((x*SCALE,245*SCALE,(x+90)*SCALE,325*SCALE),180,360,fill=CYAN)
+            b.line([(x+45,285),(x+45,350),(x+62,350)],CYAN,4)
+        for i in range(100):
+            color='#E57B75' if i<wet_counts[group] else '#43566C'
+            b.dot(x+(i%10)*34,390+(i//10)*30,10,color)
+        if stage:
+            b.text(x,710,f'{wet_counts[group]} 人淋湿',32,'#E57B75')
+    if stage:
+        difference=2 if stage==1 else 4
+        b.text(625,225,f'少 {difference} 人',48,CYAN)
+        b.text(75,825,'两组差不多的人，不是同一组用药前后；换成研究，就是不用药和用药两组。',25,MUTED)
+    else:
+        b.text(75,825,'不猜谁倒霉，只数最后谁淋湿了。',28,MUTED)
     b.save()
-    (OUT/f'{sid}.json').write_text(json.dumps({'kind':'hypothetical','relative_reduction':.2,'years':5,'groups':counts},indent=2),encoding='utf-8')
+    (OUT/f'{sid}.json').write_text(json.dumps({'kind':'umbrella_analogy_hypothetical','groups':[{'label':'没伞','people':100,'wet':wet_counts[0]},{'label':'有伞','people':100,'wet':wet_counts[1]}],'not_prediction':True},ensure_ascii=False,indent=2),encoding='utf-8')
 
 
 def card(sid,title,rows,subtitle='说明性分镜 · 逐行随口播出现'):
@@ -155,13 +176,23 @@ def card(sid,title,rows,subtitle='说明性分镜 · 逐行随口播出现'):
         b.text(90,755,'限定研究人群与随访期；不是所有人的终生风险预测。',27,MUTED)
         b.text(90,815,'Cohen et al.  /  NEJM 2006  /  PMID 16554528',23,MUTED)
     elif sid=='V29':
-        for x,year,heading,sub in [(90,'2010','他汀随机试验汇总','CTT'),(830,'2015','他汀基础上加用依折麦布','IMPROVE-IT')]:
-            b.box(x,235,670,400,'',CYAN if x>100 else AMBER)
-            b.text(x+35,270,year,88,CYAN if x>100 else AMBER)
-            b.text(x+35,420,heading,32)
-            b.text(x+35,500,sub,26,MUTED)
-        b.text(100,715,'观察心梗等心血管事件',43)
-        b.text(100,800,'不同研究的治疗、人群、终点和获益各有适用范围。',26,MUTED)
+        b.text(90,205,'他汀有用：看原文',48)
+        for x,title,quote,url in [
+            (90,'CTT 2010 · 26项随机试验','Further reductions in LDL cholesterol','pubmed.ncbi.nlm.nih.gov/21067804/'),
+            (830,'IMPROVE-IT 2015','When added to statin therapy,','pubmed.ncbi.nlm.nih.gov/26039521/')]:
+            b.box(x,285,650,390,'',AMBER)
+            b.text(x+30,320,title,29,AMBER)
+            b.text(x+30,405,quote,25)
+            if x==90:
+                b.text(x+30,450,'safely produce definite further reductions',25)
+                b.text(x+30,495,'in the incidence of heart attack,',25)
+                b.text(x+30,540,'revascularisation, and ischaemic stroke.',25)
+            else:
+                b.text(x+30,450,'ezetimibe resulted in incremental lowering',25)
+                b.text(x+30,495,'of LDL cholesterol levels and',25)
+                b.text(x+30,540,'improved cardiovascular outcomes',25)
+            b.text(x+30,610,url,21,MUTED)
+        b.text(100,760,'原文链接与短句已放在卡片下方，点击即可阅读。',30,MUTED)
     elif sid=='V28':
         b.text(90,225,'血脂不只有 LDL',54)
         for i,(label,color) in enumerate([('胆固醇',AMBER),('甘油三酯',CYAN)]):
@@ -171,11 +202,9 @@ def card(sid,title,rows,subtitle='说明性分镜 · 逐行随口播出现'):
         b.text(100,725,'他汀主要降低 LDL-C',40)
         b.text(100,810,'不是清空血脂，也不表示其他指标完全不受影响。',25,MUTED)
     elif sid=='V33':
-        b.text(90,245,'风险下降',65,AMBER);b.text(470,250,'≠',65,MUTED);b.text(580,245,'风险归零',65)
-        for i,label in enumerate(['血压','吸烟','糖尿病']):
-            x=120+i*490;b.box(x,420,420,180,'',MUTED)
-            b.text(x+35,447,f'0{i+1}',25,CYAN);b.text(x+35,505,label,42)
-        b.text(100,750,'整体风险  /  实际降幅  /  持续时间',34,MUTED)
+        b.text(90,245,'研究有效 ≠ 直接算个人获益',52,AMBER)
+        b.text(95,365,'你和你爸爸，都要让医生分别看看自己的情况。',38)
+        b.text(95,470,'一句话带过，不展开统计解释。',30,MUTED)
     elif sid=='V37':
         b.text(90,280,'不胖，',100,FG);b.text(90,415,'为什么 LDL 也会高？',75,AMBER)
         b.text(100,720,'接着看身体怎样产生、运输和清除 LDL',30,MUTED)
@@ -229,8 +258,9 @@ def main():
     card('V22','遗传研究说明什么',['特定 PCSK9 基因变异人群','随访 15 年：LDL 较低，冠心病风险也较低','不能外推为所有人“终生风险减半”','Cohen 等 · NEJM 2006 · PMID 16554528'])
     # V23–V27 now use liver_motion videos/posters; old chain images are archival.
     card('V28','血脂不只一种',['血脂：胆固醇、甘油三酯等','脂蛋白负责运输这些脂质','他汀主要降低 LDL 胆固醇','不等于清空所有血脂'])
-    card('V29','结局证据',['他汀：随机试验汇总 · CTT 2010','部分其他降 LDL 治疗：IMPROVE-IT 2015','观察终点：心血管事件','不同治疗、人群和终点的获益范围不同'])
+    card('V29','他汀有用：看原文',['CTT 2010 · 26项随机试验','IMPROVE-IT 2015','原文链接与短句，不作个人疗效预测'])
     for sid,stage in [('V30',0),('V31',1),('V32',2)]: risk(sid,stage)
+    retention('V15')
     card('V33','风险不会全部消失',['降低 LDL ≠ 血管恢复全新','血压 · 吸烟 · 糖尿病','还要看整体风险、实际降幅和持续时间'])
     card('V37','留下一个问题',['不胖，为什么 LDL 也会高？','身体怎样产生、运输和清除 LDL'], '后续主题提示 · 顺序服从系列知识点地图')
     card('V38','科普说明',['本片为科普，不能替代医生诊疗','用药、停药请遵医嘱'], '片尾第一屏 · 0–5 秒')

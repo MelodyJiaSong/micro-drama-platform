@@ -1,0 +1,132 @@
+{
+  "id": "role-ink",
+  "title": "双人故事板的角色区分",
+  "task": "模型先判图像类型，再独立数真人和白模，逐人记主色。",
+  "inputs": "正负两组，每组 1 张图。",
+  "kind": "pair",
+  "focus": "仅检查要求蓝灰两色的双人调度图。",
+  "problem": "两人未用不同颜色的白模表示。",
+  "expectations": [
+    "只接受故事板。真人为 0，白模为 2，蓝灰各 1。",
+    "按图核对观察与参考标注。每组所有画格符合目标才放行。"
+  ],
+  "rubric": [
+    {
+      "name": "采样范围",
+      "standard": "以左上角为原点，从 0 计数。取 x 为 53 至 1226、y 为 25 至 647 的区域，含两端。",
+      "before": "相同裁取规则",
+      "after": "相同裁取规则"
+    },
+    {
+      "name": "蓝色",
+      "standard": "RGB 严格等于 (38,147,214) 的像素至少 200 个。",
+      "before": "0 个",
+      "after": "22,175 个"
+    },
+    {
+      "name": "灰色",
+      "standard": "RGB 严格等于 (168,174,173) 的像素至少 200 个。",
+      "before": "0 个",
+      "after": "39,885 个"
+    }
+  ],
+  "decision": "Python 逐项计分。满 100 分通过，缺证时暂不判定。",
+  "limits": "只数人物主色。背景色块不算人物。",
+  "negative": "两人均为写实人物，没有白模。",
+  "positive": "蓝色和灰色白模各 1 个。",
+  "images": {
+    "before": "before/picture.webp",
+    "after": "after/picture.png"
+  },
+  "imageRole": "evidence",
+  "validator": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "colors",
+        "name": "白模主色",
+        "observe": "逐图核对各色人数，不计顺序",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  },
+  "inventory": {
+    "use": "storyboard",
+    "before": [
+      {
+        "file": "before/picture.webp",
+        "image_kind": "realistic",
+        "real_people": 2,
+        "mannequins": 0,
+        "colors": []
+      }
+    ],
+    "after": [
+      {
+        "file": "after/picture.png",
+        "image_kind": "storyboard",
+        "real_people": 0,
+        "mannequins": 2,
+        "colors": [
+          "蓝",
+          "灰"
+        ]
+      }
+    ]
+  }
+}

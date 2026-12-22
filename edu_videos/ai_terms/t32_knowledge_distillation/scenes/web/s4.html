@@ -1,0 +1,33 @@
+<style>
+ .eb{position:absolute;left:var(--mx);top:var(--mt)} #art{position:absolute;left:60px;top:110px}
+ .title{position:absolute;left:800px;top:175px;width:1000px}.title .h1{margin-bottom:15px}
+ .temp{position:absolute;left:150px;top:720px;width:540px;text-align:center}.temp .display{font-size:100px;margin-top:15px}
+ .note{position:absolute;left:760px;top:830px;width:1050px;text-align:center}
+ #combine,#error,#limits{position:absolute;left:760px;top:210px;width:1020px;text-align:center}
+ #combine .h1{margin-top:90px} #combine .h2{margin-top:35px}
+ #error .h1{margin-top:160px} #limits .h1{margin-bottom:45px} #limits .h2{margin-top:30px}
+</style>
+<div class="eb eyebrow" data-zh="04 · 蒸馏怎么起作用" data-en="04 · WHY IT WORKS"></div>
+<svg id="art" width="1800" height="800"></svg>
+<div class="title" id="relation"><div class="eyebrow" data-zh="软答案" data-en="SOFT TARGETS"></div><div class="h1" data-zh="哪些答案更像？" data-en="Which answers look alike?"></div></div>
+<div class="temp" id="temperature"><div class="eyebrow" data-zh="温度" data-en="TEMPERATURE"></div><div class="display accent" id="tempValue">T = 1</div></div>
+<div class="note h2" id="flat" data-zh="最高项与其他项差距缩小" data-en="Smaller gap from the top"></div>
+<div id="combine"><div class="eyebrow" data-zh="训练目标" data-en="TRAINING TARGET"></div><div class="h1" data-zh="标准答案 + 软答案" data-en="Hard labels + soft answers"></div><div class="h2 sub" data-zh="两种信号一起学" data-en="Learn from both signals"></div></div>
+<div id="error"><div class="eyebrow" data-zh="边界" data-en="THE LIMIT"></div><div class="h1 c-bad" data-zh="老师错误 → 学生可能学错" data-en="Teacher errors → possible student errors"></div></div>
+<div id="limits"><div class="h1" data-zh="蒸馏不是万能" data-en="Distillation is not magic"></div><div class="h2" data-zh="学生太小 · 老师太差" data-en="Tiny student · weak teacher"></div><div class="h2" data-zh="设置不当：可能更差" data-en="Poor settings can hurt"></div></div>
+<script>
+const svg=d3.select("#art"),dg=digit(svg,"digit",D.example.image,150,130,55);
+const bars=probabilityBars(svg,"bars",800,350,650,85,[...D.example.classes,EDU.tr("其他","Other")],[...D.example.distributions["1"],D.example.other_probabilities["1"]]);
+const merge=arrow(svg,"merge","M690,360 C760,360 780,360 840,360","--bad");
+gsap.set(["#relation","#temperature","#flat","#combine","#error","#limits",merge.g.node()],{opacity:0});
+EDU.in(dg.node(),EDU.t("l32",.05),{y:0});EDU.in(bars.root.node(),EDU.t("l32",.1),{y:0});EDU.in("#relation",EDU.t("l32",.15));
+EDU.in("#temperature",EDU.t("l33",.1));
+setBars(bars,[...D.example.distributions["2"],D.example.other_probabilities["2"]],EDU.t("l33",.35));
+EDU.tl.to("#tempValue",{duration:.1,onStart:()=>document.querySelector("#tempValue").textContent="T = 2"},EDU.t("l33",.35));
+setBars(bars,[...D.example.distributions["4"],D.example.other_probabilities["4"]],EDU.t("l34",.1));
+EDU.tl.to("#tempValue",{duration:.1,onStart:()=>document.querySelector("#tempValue").textContent="T = 4"},EDU.t("l34",.1));
+EDU.in("#flat",EDU.t("l34",.25));
+EDU.out(["#relation","#temperature","#flat",bars.root.node()],EDU.t("l35"));EDU.in("#combine",EDU.t("l35",.1));
+EDU.out("#combine",EDU.t("l36"));EDU.in("#error",EDU.t("l36",.1));EDU.in(merge.g.node(),EDU.t("l36",.2),{y:0});EDU.draw(merge.p.node(),EDU.t("l36",.2));
+EDU.out(["#error",dg.node(),merge.g.node()],EDU.t("l37"));EDU.in("#limits",EDU.t("l37",.08));
+</script>

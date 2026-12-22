@@ -1,0 +1,33 @@
+# 台词审汇总：lines_r3
+
+处理状态：待处理 0 · 已改 16 · 不改 0 · 驳回 0（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）
+
+## 各项结论（最终分：双审时裁决过的维度用裁决分，其余取两人较低分；单审即 a 位评分）
+
+| 项 | 最终分 | 未处理的必改 | 结论 |
+|---|---|---|---|
+| voice_zh | V1=1 V2=3 V3=2 V4=3 V5=1 V6=3 R=2 | 0 | 不通过 |
+| voice_en | V1=2 V2=2 V3=2 V4=2 V5=2 V6=3 R=2 | 0 | 通过 |
+| screen_zh | P1=3 P2=2 P3=3 P4=2 P5=3 P6=3 R=3 | 0 | 通过 |
+| screen_en | P1=2 P2=3 P3=3 P4=2 P5=3 P6=3 R=3 | 0 | 通过 |
+
+## 问题（来源 a；旧双审时 b、judge = 裁决补充）
+
+| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 裁决人意见 | 处理 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| I1 | screen_en | l26 / s5 | P1 | 建议 | a | Antibodies can't confirm current infection or eradication | This is consistent with the narration, but it remains a full explanatory clause where the surrounding deck favors compact labels. | Antibodies: current infection / eradication unclear |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I2 | screen_en | l28 / s6 | P4 | 建议 | a | Includes bismuth; regimens vary by region | The semicolon awkwardly joins a verbless fragment to a complete clause; parallel labels would be cleaner and shorter. | Bismuth / region-specific regimens |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I3 | screen_zh | l25–l26 | P4 | 建议 | a | 呼气≠抗体 | “呼气”是动作或样本，“抗体”是检测对象，两个比较项不同类；作为检测方法对照标题，宜补齐两端。 | 呼气试验≠抗体检测 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I4 | screen_zh | l35 | P4 | 建议 | a | 既往抗菌药 / 药物过敏史 | “既往抗菌药”像在开列药物本身，未明确要告知的是既往使用情况，与后半块“过敏史”也不够齐整。 | 抗菌药使用史 / 药物过敏史 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I5 | screen_zh | l39 | P2 | 建议 | a | 短期改变 / 通常无长期问题 | 口播留有限定“太大的长期问题”，屏幕改成无任何“长期问题”，语气稍满；保留程度限定更一致。 | 短期改变 / 一般不留明显长期问题 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I6 | voice_en | l10 | V1, V3 | 建议 | a | Exactly. Their spiral shape and flagella help them move through the mucus. Then they attach near the surface cells, making them harder to wash away. | “Flagella” still has no physical anchor for an ear-only lay listener. Also, after “surface cells,” “making them harder to wash away” briefly allows the wrong referent. | Exactly. Their spiral shape and thread-like flagella help them move through the mucus. Then they attach near the surface cells, so the bacteria are harder to wash away. |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I7 | voice_en | l21 | V3, V1 | 建议 | a | No. H. pylori is a common cause of ulcers, but so are NSAIDs like ibuprofen. And there are other, less common causes too. | The unexplained acronym “NSAIDs” is harder to process aloud than a plain description, especially inside an otherwise accessible comparison. | No. H. pylori is a common cause of ulcers, but so are anti-inflammatory painkillers like ibuprofen. And there are other, less common causes too. |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I8 | voice_en | l22 | V4, V5 | 建议 | a | Then how did this breath test tell that the bacteria are still there now? | “Still there now” stacks two time markers, and “did this … tell” has a heavier stress pattern than the simple present-tense question. | Then how can this breath test show that the bacteria are still there? |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I9 | voice_en | l34 | V4, V1 | 建议 | a | Using just one is more likely to fail. Some bacteria no longer respond to a particular antibiotic, which also makes treatment less effective. Combining medicines gives us a better chance of clearing the infection. | “More likely to fail” and “also makes treatment less effective” repeat one idea; “a particular antibiotic” is vague, and “combining medicines” is less precise than naming the two antibiotics. | One antibiotic alone is more likely to fail because some bacteria no longer respond to it. Using two antibiotics gives us a better chance of clearing the infection. |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I10 | voice_en | l36 | V1, V3 | 建议 | a | Yes. They'll also consider local resistance patterns. The exact drugs and doses have to be chosen for you. You can't simply copy someone else's prescription. | “Local resistance patterns” is an abstract clinical label; a first-time listener has to translate it into which antibiotics work locally. | Yes. They'll also consider which antibiotics tend to work where you live. The exact drugs and doses have to be chosen for you, so you can't simply copy someone else's prescription. |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I11 | voice_en | l37–l44 / final chapter title | V1, V2 | 必改 | a | What side effects can occur, and how do I retest? | This is understandable, but “can occur” and “how do I retest?” sound like adjacent form headings, and “how” does not match the mainly timing-and-preparation answer. Because chapter titles are a strict item, even this mild awkwardness must be fixed. | What side effects might I get, and when should I get retested? |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I12 | voice_zh | l10 | V3 | 建议 | a | 它螺旋形的身体和鞭毛能帮它穿过黏液。 | “鞭毛”首次出现没有形态锚点；只靠耳朵时，陌生名词容易盖过后面的穿过黏液机制。上一轮未解决，屏幕字不能替代听觉解释。 | 对。它的身体呈螺旋形，细长的鞭毛能推动它穿过黏液。贴近胃壁细胞后再牢牢粘住，就不容易被冲走了。 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I13 | voice_zh | l12 | V1 | 建议 | a | 它靠尿素酶分解尿素，产生氨这类碱性物质，只把身边这一小片变得没那么酸，不会让整个胃变碱。 | “把身边这一小片变得没那么酸”不如“让这一小片地方没那么酸”顺口，书面句式挤在一句口语解释里。 | 它靠尿素酶分解尿素，产生氨这类碱性物质，让身边这一小片地方没那么酸，但不会让整个胃变碱。 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I14 | voice_zh | l34 | V3 | 建议 | a | 有些细菌已经对某种抗菌药耐药，治疗效果就会下降。 | 先用“耐药”，后句只说明后果，没有直接解释细菌与药物的关系；不必使用拟人化说法也能讲清楚。上一轮未解决。 | 只用一种更容易失败。有些细菌已经不会轻易被某种抗菌药杀死，这就叫耐药，治疗效果就会下降。联合用药是为了提高清除细菌的成功率。 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I15 | voice_zh | l39 | V1、V5 | 建议 | a | 肠道里的菌群也可能暂时受影响，不过一般不会留下太大的长期问题。 | “留下太大的长期问题”搭配生硬，像把“留下问题”和“长期影响”拼在一起。 | 肠道里的菌群也可能暂时受影响，不过一般不会造成太大的长期影响。 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |
+| I16 | voice_zh | l44 | V1、V5 | 必改 | a | 通常治疗结束至少四周后，按医嘱复查呼气试验。复查前哪些药要暂停、停多久，也由医生安排。 | 片尾由医生本人对患者说，却转成“按医嘱、由医生安排”的第三人称医嘱腔；“哪些药要暂停、停多久”又压成书面问句结构，观众会略出戏。 | 通常治疗结束至少四周后，要再查一次呼气试验。复查前需要停哪些药、停多久，我也会提前告诉你。 |  | 已改：已落实全部终审意见：中英l44改为对话中的直接医嘱，英文末章标题改为自然问句；鞭毛以细长形态和推动作用解释，耐药以不易被药物杀死解释；同步屏幕限定、检测名称和简洁标签。 |

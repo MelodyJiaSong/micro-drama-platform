@@ -1,5 +1,8 @@
 # t13 反向传播 Backpropagation（第 1 季第 6 期，播放 1-6）
 
+[出片检查清单](production_checklist.md)
+
+
 > 一句话：反向传播，就是把错误从输出往回传，一层层分责任；倒着走一趟，每个旋钮该往哪拧、拧多少就全算出来了。
 
 **状态**：v1.3 成片（2026-11-09，五期并行）。中文 4 分 59.5 秒 / 英文 4 分 51 秒（`final/t13_backprop.mp4`、`final/t13_backprop.en.mp4`，响度 −16.1 / −16.0 LUFS）。先说后写（`drafts/v1_brief.md` → 中英讲解员各自口述 `drafts/v1_zh.md`、`drafts/v1_en.md` → 作者剪短对齐）；台词审 3 轮（`reviews/lines_r1–r3`，第 3 轮裁决人维持的必改已按定稿写法原样改）；程序检验 `reviews/validate.md` 必改 0 条。第 3 轮之后只做了两类不改意思的改动：中文 l11、l27、l29、l37 剪短（把中文版压到 5 分钟内），英文 l19「a six and a four」、l39「a single line」（回听把 six and four 并成 10、把 one line 听成 OneLine）；中文 l35 字幕用中文译名（原名字幕一屏超长），画面论文卡仍印原名。前置 1-5「神经网络与深度学习」（t12），下一期 1-7「过拟合」（t01）。

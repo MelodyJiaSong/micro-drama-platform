@@ -1,0 +1,152 @@
+{
+  "id": "board-size",
+  "title": "故事板逐格人数",
+  "task": "模型先判图像类型，再独立数真人和白模。",
+  "inputs": "正负两组，每组 3 张图。",
+  "kind": "pair",
+  "focus": "仅检查指定了每格人数的人物故事板。",
+  "problem": "写实画面或空镜被当作人物故事板。",
+  "expectations": [
+    "三格都应是故事板。真人均为 0，白模依次为 2、1、1。",
+    "按图核对观察与参考标注。每组所有画格符合目标才放行。"
+  ],
+  "rubric": [
+    {
+      "name": "非空且不重复",
+      "standard": "至少一条图片记录，所有文件的 SHA-256 去重后数量必须与记录数相同。",
+      "before": "3 张，3 种指纹",
+      "after": "3 张，3 种指纹"
+    },
+    {
+      "name": "横屏画幅",
+      "standard": "打开每张图片读取尺寸，宽 × 9 必须等于高 × 16。",
+      "before": "3 张均符合",
+      "after": "3 张均符合"
+    },
+    {
+      "name": "最低宽度",
+      "standard": "每一张的宽度都须至少 1280 像素。",
+      "before": "3 张均只有 480 像素宽",
+      "after": "3 张宽度均达到下限"
+    }
+  ],
+  "decision": "Python 逐项计分。满 100 分通过，缺证时暂不判定。",
+  "limits": "人数来自本组分镜要求。空镜可用于其他分镜。",
+  "negative": "前两格有真人，第三格为空镜。",
+  "positive": "三格白模人数与各自目标一致。",
+  "images": {
+    "before": "before/frame_00.webp",
+    "after": "after/frame_00.png"
+  },
+  "imageRole": "evidence",
+  "validator": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  },
+  "inventory": {
+    "use": "storyboard",
+    "before": [
+      {
+        "file": "before/frame_00.webp",
+        "image_kind": "realistic",
+        "real_people": 2,
+        "mannequins": 0,
+        "colors": []
+      },
+      {
+        "file": "before/frame_01.webp",
+        "image_kind": "realistic",
+        "real_people": 1,
+        "mannequins": 0,
+        "colors": []
+      },
+      {
+        "file": "before/frame_02.webp",
+        "image_kind": "environment",
+        "real_people": 0,
+        "mannequins": 0,
+        "colors": []
+      }
+    ],
+    "after": [
+      {
+        "file": "after/frame_00.png",
+        "image_kind": "storyboard",
+        "real_people": 0,
+        "mannequins": 2,
+        "colors": [
+          "蓝",
+          "紫"
+        ]
+      },
+      {
+        "file": "after/frame_01.png",
+        "image_kind": "storyboard",
+        "real_people": 0,
+        "mannequins": 1,
+        "colors": [
+          "蓝"
+        ]
+      },
+      {
+        "file": "after/frame_02.png",
+        "image_kind": "storyboard",
+        "real_people": 0,
+        "mannequins": 1,
+        "colors": [
+          "蓝"
+        ]
+      }
+    ]
+  }
+}

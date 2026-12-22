@@ -1,0 +1,142 @@
+{
+  "worker_id": "agent-28",
+  "reviewer": "kimi-independent-visual-images",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision224_v8_0_final_natural_wording_recheck",
+  "scope": "current_27_shot_plan_bilingual_script_beats_overlay_and_selected_images",
+  "verdict": "failed",
+  "status": "blocked",
+  "passed": false,
+  "total_blockers": 1,
+  "supersedes": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision224/visual.final4.json",
+    "sha256": "d6180d486f804fb6ac92d2310a5bb26585456ade38d53ab3f7ec1d5415cb813d",
+    "previous_reviews_preserved": true
+  },
+  "previous_blockers_remain_resolved": {
+    "B1": "英文overlay仍为日常话并与中文对应。",
+    "B2": "l52仍锚到代表1的灯下方固定安全区。",
+    "B3": "v7_26仍只保留2＋0＝2，无01＋01＝10。",
+    "B4": "l47仍在l52结束，代表2的灯在左、代表1的灯在右，不引用l56。"
+  },
+  "blockers": [
+    {
+      "id": "B5",
+      "severity": "blocker",
+      "title": "英文l18–l20把上方扁平控制部件称为knob，当前图片没有可见旋钮",
+      "evidence": "script.en.md的l18写“There’s also a knob up here. I'll turn it”，l19写“turn the knob”，l20写“turned the knob”，共三次knob。当前v7_10b_v2图片上方是扁平的金属控制部件及蓝色控制光迹，没有可辨认的旋钮或旋转把手。中文l18“能调的部件”与图片兼容，但英文具体化为knob后产生视觉指代错误。",
+      "paths": [
+        "edu_videos/tansuo/t01_inside_a_chip/script.en.md#/l18",
+        "edu_videos/tansuo/t01_inside_a_chip/script.en.md#/l19",
+        "edu_videos/tansuo/t01_inside_a_chip/script.en.md#/l20",
+        "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_10b_v2.png"
+      ],
+      "required_resolution": "在图片不变的前提下，把英文knob及turn the knob改成与扁平控制部件相符的日常表达，例如control/control part与adjust/set；同步l18–l20，避免只修l18而留下后续旋钮回指。"
+    }
+  ],
+  "summary": "当前27镜49句、27张图片和overlay结构均保持稳定，science已绑定最新中文讲稿SHA。l18中文及l33/l36/l43的中英文自然化都与现有图片一致，两灯读法和B1–B4修复保持有效。但英文l18–l20三次使用knob，把图中扁平控制部件说成可见旋钮，形成1个新的图文 blocker，不通过。",
+  "checks": {
+    "current_27_shot_49_line_plan": {
+      "result": "passed",
+      "evidence": "确定性解析确认27镜、49个唯一讲句ID，plan.line_count=49；27张计划图片全部存在，v7_29及l55/l56无残留。"
+    },
+    "science_script_fingerprint": {
+      "result": "passed",
+      "evidence": "science_overlays.script_sha256为b36146bf…c8ce，与当前script.md SHA完全一致。"
+    },
+    "l18_chinese_image_match": {
+      "result": "passed",
+      "evidence": "中文l18“上面还有个能调的部件。我调它”不假定特定机械外形，v7_10b_v2的上方扁平控制部件可以支撑该说法；英文knob问题另列B5。"
+    },
+    "l33_l36_l43_bilingual_image_match": {
+      "result": "passed",
+      "evidence": "l33一排灯共同表示颜色与v7_17/v7_18有序排灯相符；l36按要求让灯亮灭与后续实体接法演示相符；l43不同接法得到不同结果与v7_20/v7_21对照图相符，overlay仍明确桌面模型不是芯片内部实物。对应英文保留相同意思。"
+    },
+    "english_control_part_matches_image": {
+      "result": "failed",
+      "blocker_id": "B5",
+      "evidence": "英文l18–l20使用knob/turn the knob三次，当前控制部件图片没有旋钮。"
+    },
+    "overlay_structure_unchanged": {
+      "result": "passed",
+      "evidence": "overlay_plan SHA与final4相同，八条中文仍与science逐字一致；l47在l52结束，代表2的灯在左、代表1的灯在右，l52锚代表1的灯下方，v7_26仅保留2＋0＝2。"
+    },
+    "selected_images_and_frame_inventory": {
+      "result": "passed",
+      "evidence": "v7_10b/v7_18/v7_24继续选择v2图，27个计划图片全部存在，联系表和关键原图SHA未变，27图清单指纹保持f67c7798…e60b。"
+    }
+  },
+  "inputs": {
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "e4b62caae823b60c81067d82e5d97acc7d65606dbe58e40c7b4a0afcac6cd655"
+    },
+    "beats_v7": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "cc7bd6efa2bbadf00b0c1deb01db3cd022f38c752ad91255c2aaabe9e326cd61"
+    },
+    "overlay_plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/overlay_plan_v7.json",
+      "sha256": "9abb512e7fecb798d265ab93ab89218d31e741adb486050104c3b1e71cd913dd"
+    },
+    "science_overlays": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "20e482bb8039c962e8e9837aaecd0075c4c4f344aa70cb8ffef87b823b725ffc"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "b36146bf02362e54e295fca3d0bf397011a35e638229319835547c125432c8ce",
+      "matches_science_registered_sha": true
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "90584e9c1346adb2879a20d68e41f85bf64b4792a0b0bec1a904e47d4e8bf891"
+    },
+    "contact_sheet_1": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/revision223/contact_sheet_1.jpg",
+      "sha256": "3bcd9cfc34ff6c7c225fcd38da2620a1d39cd1621cdabdf5bef5850a6ab8a927"
+    },
+    "contact_sheet_2": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/revision223/contact_sheet_2.jpg",
+      "sha256": "e4f9e9dcb7a0097f4fa3d0f4b33f2ad2f9bfb153e71a606819752571c364e850"
+    }
+  },
+  "current_frame_inventory": {
+    "planned_shot_count": 27,
+    "existing_frame_count": 27,
+    "missing": [],
+    "bundle_algorithm": "按plan场景与镜头顺序，每项连接shot+NUL+plan内image路径+NUL+文件SHA256+LF，再对UTF-8字节取SHA256",
+    "bundle_sha256": "f67c7798071a48aacbe196c0e8ae8ee32bd7c82fa6bac392b8e194509b78e60b",
+    "selected_and_key_frames": {
+      "v7_10b": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_10b_v2.png",
+        "sha256": "37ca9cc9de87d1108161ec435353ed18e8d6d26da3a4fb49508f706add0e93e3"
+      },
+      "v7_18": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_18_v2.png",
+        "sha256": "dab89d6b9336c0d56911cc205e217a372a9037c3750d0722a067fa02d4099967"
+      },
+      "v7_24": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_24_v2.png",
+        "sha256": "bc16f1e368608f042002432f1b3c87f893a5fd5a36f36ae8b093fdde76b30189"
+      },
+      "v7_25": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_25.png",
+        "sha256": "91d058a036d3de3a3ceab53cb561f8a6f7823f5c76a4ad8e21a38dde745a4d28"
+      },
+      "v7_26": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_26.png",
+        "sha256": "b3efb8a18ad0afbebefb0ef2b07fe07015c94f6503446cb6fe346d5d2fae0f86"
+      },
+      "v7_27": {
+        "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_27.png",
+        "sha256": "b9e14b7adf2ac2e35b12bebff06e20fb4f69deb7ae18fe9e811c4566a63f104b"
+      }
+    }
+  },
+  "actual_dynamic_video_review": {
+    "status": "not_reviewed",
+    "note": "实际图片审不等于动态视频审。本轮复核当前中英文讲稿、plan、overlay、联系表和关键原图，未观看动态视频。英文控制部件的实际读音、人物动作、运镜、标签时机与遮挡、原生表演和口型仍须生成后逐镜及连续播放验收。"
+  }
+}

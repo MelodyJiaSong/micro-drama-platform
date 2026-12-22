@@ -1,0 +1,180 @@
+{
+  "worker_id": "chip274-visual",
+  "runtime": "codex",
+  "identity": "实际独立 Codex 子代理 /root/chip265_visual_first，接续同一视觉审稿人；本轮任务审计位于 chip274/spawns/visual。",
+  "stage": "design-review",
+  "role": "validator",
+  "status": "complete",
+  "verdict": "layout_pass",
+  "blockers": [],
+  "scope": "仅follow-up274当前13张设计样张、当前plan/science/annotations和script的c04至c07相关文字；本人实际全开13张，未读其他审稿人报告。不是最终视频验收。",
+  "checks": [
+    {
+      "item": "同一块硅内分工",
+      "result": "pass",
+      "evidence": "v7_18整体框与‘同一块硅上的电路（示意）’指向同一张固定芯片图；其他镜头沿用同一视角和区位。底部‘位置不代表真实版图’完整可读，未增加其他芯片实体。"
+    },
+    {
+      "item": "缓存不是标称运行内存",
+      "result": "pass",
+      "evidence": "v7_24写‘片内缓存（示意）’、‘暂存一些信息’，已无先记新位置的必经含义。v7_21_0明确标的运行内存通常是另外的芯片，片内缓存容量小得多；未把十二G画到片内缓存上。"
+    },
+    {
+      "item": "取消固定硬件路线",
+      "result": "pass",
+      "evidence": "v7_27与v7_32只一个cooperation状态，同时框出计算、缓存与画面区域，没有编号、模块间行进箭头或串行光点。箭头起点均是对应文字标签、终点均在同一目标框内，不连接两个模块。"
+    },
+    {
+      "item": "程序只举游戏规则",
+      "result": "pass",
+      "evidence": "v7_25只列遇墙不能穿过、前面空着能前进等游戏规则，没有三步硬件流程。规则卡虽覆盖右上部分芯片，但本镜头没有要求同时读该处标注，人物和正文清楚，未形成遮挡缺陷。"
+    },
+    {
+      "item": "缓存对比后再讲画面",
+      "result": "layout_pass_timing_pending",
+      "evidence": "v7_21两张设计图分别突出片内缓存／运行内存对比、图形计算及游戏人物新格。两状态无互相串接的数据路线。当前计划有annotation_switch_ratio；实际切换时点需最终时间轴与渲染抽帧另审。"
+    },
+    {
+      "item": "一颗芯片与外部部件边界",
+      "result": "pass",
+      "evidence": "v7_30仍只展示当前处理芯片，未画其他芯片或PCB。script仅以文字承认片外运行内存与屏幕；布局没有把整部手机任务都圈为片内完成。"
+    },
+    {
+      "item": "字可读及箭头遮挡",
+      "result": "pass",
+      "evidence": "13张1280×720样张中标题、短签和底注未裁切；三块同时标注时彼此分离，箭头没有跨成模块间路径，也未遮住人物面部。"
+    }
+  ],
+  "required_changes": [],
+  "final_video_checks_required": [
+    "实看最终视频抽帧，确认使用当前原生标注层，v7_27/v7_32始终为三块同时展示，未恢复旧三步状态。",
+    "按最终时间轴核对v7_21的缓存／RAM对比阶段持续覆盖相应解释，再切换到人物位置与画面计算；不凭切换比例认定语音同步。",
+    "确认底注及用途标签在实际编码和播放器尺寸下仍可读；当前未验收未来新增的逐句字幕遮挡。"
+  ],
+  "limits": "本次未看最终视频、未连续播放、未听音、非锁片；未改源、未生成媒体、未调用收费服务、未跑仓库收尾。",
+  "frozen": true,
+  "bound_sources": [
+    {
+      "path": "script.md",
+      "sha256": "eea6b234d209fd7e86ebd9ad84a78dc344be02d464868980b3efc14cd3daa4a6"
+    },
+    {
+      "path": "storyboard/plan_v7.json",
+      "sha256": "e61ef2da8d12befd40d833dba447ae444bf6c7fa4cde86f75e09655d95c0eb44"
+    },
+    {
+      "path": "storyboard/science_overlays.json",
+      "sha256": "68d13f2b57de9649f639f620d7b2e2589d58298d22f4c3613c15c5abe1408042"
+    },
+    {
+      "path": "_internal/reviews/revision274/annotations.py",
+      "sha256": "7d8cd2612353152ac09bbd3f49677476c7de9cd2e08d555f7ec4b67f152775a0"
+    }
+  ],
+  "viewed_samples": [
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_18_0.jpg",
+      "sha256": "94f2d7165c8c4f8165502f59f6e928360aa2233b28a49b2319cba62be3679cb0",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_19_0.jpg",
+      "sha256": "b37e5d1cf726bad0eab25c95be0b365062ad810260133a9d58af941080ec113a",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_20_0.jpg",
+      "sha256": "bb5aca5110805d5ba63b020e8f6367648dfc6ae313d6b76e1d3517aef8653c1a",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_21_0.jpg",
+      "sha256": "03810e898d366e2682eb53275fc3c9d36ce6c44f6590e0dc3f1a898c71362b4e",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_21_1.jpg",
+      "sha256": "6f70c89e434485ffe58b1e400248c9240dcf488c5468f4261fa889a868e7fc3d",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_24_0.jpg",
+      "sha256": "0daa9a1be169a1ad3e8054df243bc5019c12c2a9df9a2b3a2e183e7ae38666e0",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_25_0.jpg",
+      "sha256": "483baadc9fd7301336d28e22e7de1c6b48f66ca5975e7107a7e85aba538354f1",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_26_0.jpg",
+      "sha256": "33ca35577a3dd2ab94d47936cd6f6b575faed8d0b496e239ab54c0d8244acde0",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_26_1.jpg",
+      "sha256": "fbcc5788e9bbdc3f5d067211f47db51ed701d7fcf9c6110fc2cfe0ca6283be47",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_27_0.jpg",
+      "sha256": "f68f195d7fea4c0dd26e076ce2e339cf2d74176abf11899ebfafff906e8cf47d",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_30_0.jpg",
+      "sha256": "1e07dad7b70ac5a55446a130d7b10d5136c071981a4654a01c7cf183b63eabca",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_31_0.jpg",
+      "sha256": "c9a58b22f3bb6f4b3b2d1cec344893a57f3304ea1deeaf1ffe8165f03b53dbe6",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "_internal/reviews/revision274/design_samples/v7_32_0.jpg",
+      "sha256": "464e14899c18f4371260128c4c56e56b65ead2af50c7e6fc0e255bf8b7d52f58",
+      "dimensions": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

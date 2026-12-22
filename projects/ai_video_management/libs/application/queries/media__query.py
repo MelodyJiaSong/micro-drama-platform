@@ -12,6 +12,7 @@ from libs.domain.errors.file__error import (
 )
 
 _MEDIA_MIME_MAP: dict[str, str] = {
+    ".zip": "application/zip",
     ".png": "image/png",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",

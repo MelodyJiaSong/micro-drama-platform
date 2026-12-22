@@ -103,9 +103,12 @@ def verdicts(path: Path) -> dict[str, str]:
     return {k: v["verdict"] for k, v in json.loads(path.read_text(encoding="utf-8"))["checks"].items()}
 
 
-def test_single_kimi_reviewer_by_default():
-    assert qc_review.pick("auto") == ["kimi"]
+def test_single_reviewer_follows_current_session(monkeypatch):
+    monkeypatch.delenv("KIMI_CODE_SESSION_ID", raising=False)
+    monkeypatch.setenv("CODEX_THREAD_ID", "test-session")
+    assert qc_review.pick("auto") == ["codex"]
     assert qc_review.pick("kimi") == ["kimi"]
+    assert qc_review.pick("codex") == ["codex"]
 
 
 def test_parse_tolerates_prose_and_drops_unknown_or_bad_rows():

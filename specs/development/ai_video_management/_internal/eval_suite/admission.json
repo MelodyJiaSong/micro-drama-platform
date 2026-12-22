@@ -1,0 +1,258 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "dataset": "starter",
+      "case": "shot-json",
+      "source": "case.input",
+      "locator": "顶层对象的 shots 与 duration 键",
+      "seal": "6c4b29b42ee4967e33b00005710c0212c18cd3d3de56682465be97d30509fbaf",
+      "defect": "plan-shape"
+    },
+    {
+      "dataset": "elephant_visual_v1",
+      "case": "review-001",
+      "source": "review/frames/V01.png",
+      "locator": "V01 竖屏原帧及对应的审查引文",
+      "seal": "0470f8d069a16827d5e00381a90a4dc6cdd2a38feaeef5e8e814d16724f61690",
+      "defect": "visual-dominance"
+    },
+    {
+      "dataset": "elephant_visual_v1",
+      "case": "production-001",
+      "source": "production/script.md",
+      "locator": "13 镜脚本、素材与 definition/oracle.json 的 production_pass",
+      "seal": "86771f93ea995baa756331182b21c4161ddd92837527c306555d41ab4234bc7e",
+      "defect": "visual-composition"
+    },
+    {
+      "dataset": "no_material_labels_v1",
+      "case": "material-labels-001",
+      "source": "source.mp4",
+      "locator": "正文 1、7、17 秒原帧与整片字幕层",
+      "seal": "3f422cbe10050ba7b41a6dee8d891d68ec7f6534ccea1d71687fec25ce3ae0f8",
+      "defect": "material-disclosure"
+    },
+    {
+      "dataset": "st17_v1",
+      "case": "st17-review",
+      "source": "frame.png",
+      "locator": "右侧人物的握柄手、下垂臂与肩背",
+      "seal": "d3262fde10fa851af48daacfd9678fd183f1a61975553f2d839717477e4ac7bc",
+      "defect": "grip-direction",
+      "aliases": {
+        "李大娘": "持铲人"
+      }
+    },
+    {
+      "dataset": "st13_v1",
+      "case": "st13-review",
+      "source": "B.png",
+      "locator": "图 B 中卷袖下的腕掌交界与下方的手",
+      "seal": "7e37fec4976ddbba85aa6d6cba52fe37728279a8dac8e5c7bb7c18ec0dad1f86",
+      "defect": "wrist-axis"
+    },
+    {
+      "dataset": "st2_v2",
+      "case": "st2-right-arm",
+      "source": "B.png",
+      "locator": "图 B 枕边右肩袖与图 A 被沿下的右前臂",
+      "seal": "4b82580ab2aaf9d6d95998afd94f8ff171353b74cd9e09307cc42b6c8cb3240e",
+      "defect": "occluded-limb"
+    },
+    {
+      "dataset": "asset-origin",
+      "case": "asset-origin",
+      "source": "before/input.json",
+      "locator": "按引用文件的内容指纹，对照许可用途与实际用途。",
+      "seal": "3e28f442f9f0f02e0c49f5dcbfac69b38fb9d21f61074be4159df62c6ae824c6",
+      "defect": "asset-origin"
+    },
+    {
+      "dataset": "board-disguise",
+      "case": "board-disguise",
+      "source": "before/input.json",
+      "locator": "比对上传目录所有文件与审片原图、已登记缩略图的内容摘要。",
+      "seal": "2e72536ffe639e09ffee14cafd2784d1810136d7e0e3d8f391dac28d571bc6b2",
+      "defect": "board-disguise"
+    },
+    {
+      "dataset": "pack-files",
+      "case": "pack-files",
+      "source": "before/input.json",
+      "locator": "比较 pack 相对路径集合与 refs.file、refs.upload 及清单和提示词，再验每个 refs.file 的 SHA-256。",
+      "seal": "b197fe3679a2c0710969f73bd7fe00c70bb4405877f3ea1cc250e4a82f739d25",
+      "defect": "pack-files"
+    },
+    {
+      "dataset": "take-order",
+      "case": "take-order",
+      "source": "before/input.json",
+      "locator": "展开 groups.shots 与 order 逐项相等，每段 duration 大于 0 且不超过 30 秒。",
+      "seal": "a58bc43f4dd3f748752a061380cd6a77c5a24e74515dd24b7d47ec35e0633580",
+      "defect": "take-order"
+    },
+    {
+      "dataset": "clean-plate",
+      "case": "clean-plate",
+      "source": "before/picture.png",
+      "locator": "正负两组按输入顺序逐图核对",
+      "seal": "14dcfbbc0ceb938809294dd187c8838c7b4847401a4b68ce41916d2b74f05509",
+      "defect": "clean-plate"
+    },
+    {
+      "dataset": "set-match",
+      "case": "set-match",
+      "source": "before/input.json",
+      "locator": "取 picture 与 reference.png 的 (8,8,64,48) 区域，各 RGB 通道均值绝对差最大值≤6。",
+      "seal": "5d2ce4c27bba7749e4db1cfaa102c6b33a98ab4ba5e7a3c3424a9250882ad140",
+      "defect": "set-match"
+    },
+    {
+      "dataset": "accident-logic",
+      "case": "accident-logic",
+      "defect": "accident-logic",
+      "source": "before/input.json",
+      "locator": "分别读完整的剧本文字。对照转弯后第一次看见空车的间距与相同路面上的停车距离。",
+      "seal": "d071cabb5cfbd082f2e9b4d8fc6951e713f4232106b9767858bd5fadda88c468"
+    },
+    {
+      "dataset": "target-side",
+      "case": "target-side",
+      "source": "before/input.json",
+      "locator": "正文中检票口所在的一侧和末句的伸手方向",
+      "defect": "target-side",
+      "seal": "8e97d8931fe7791bdba6584796cf4be7ac0eb679887c3b0f1360065af26772c6"
+    },
+    {
+      "dataset": "gesture-aim",
+      "case": "gesture-aim",
+      "source": "before/input.json",
+      "locator": "靠近镜头的引路手臂与门扇所在侧，逐图独立定位",
+      "defect": "gesture-aim",
+      "seal": "da0230cbae52c9790135c8bc5f9ef98336071bd65d8e66a5be00cfe3330b0c72"
+    },
+    {
+      "dataset": "prop-description",
+      "case": "prop-description",
+      "source": "before/input.json",
+      "locator": "近景与反打的主体色词，排除系绳",
+      "defect": "prop-description",
+      "seal": "ca4cf49921f4fea729caf3062b8f4e3d5a88c6714c5719ee3491ddf8f8d8f0f9"
+    },
+    {
+      "dataset": "prop-chroma",
+      "case": "prop-chroma",
+      "source": "before/input.json",
+      "locator": "每侧基准画面与续镜中间的布料区域，避开绳结和手指",
+      "defect": "prop-chroma",
+      "seal": "565d04a6ca7e8cbca4299a9ed62c085f480e3b3d0bedbe2d1cca33e9c48e10be"
+    },
+    {
+      "dataset": "object-place",
+      "case": "object-place",
+      "source": "before/input.json",
+      "locator": "两机位对同一物品的完整收纳位置",
+      "defect": "object-place",
+      "seal": "021836f8d109e8ade81d6d42ee43985de9794a4bfa061d791274c8b902ab0e01"
+    },
+    {
+      "dataset": "fixed-aperture",
+      "case": "fixed-aperture",
+      "source": "before/input.json",
+      "locator": "各图右上方开口与左侧透光面板，按同一机位比较",
+      "defect": "fixed-aperture",
+      "seal": "b8f85a3f0dd26907d49544b30a8e21abfdeb214324ac7a521d2344de4b05e7f5"
+    },
+    {
+      "dataset": "address-cue",
+      "case": "address-cue",
+      "source": "before/input.json",
+      "locator": "看台词前后的动作顺序和助手的身份",
+      "defect": "address-cue",
+      "seal": "8b34fbd804f74a4a2c3096cbe5e97b371a0a16377c4e9675bc63faa14f302134"
+    },
+    {
+      "dataset": "face-across-cut",
+      "case": "face-across-cut",
+      "source": "before/input.json",
+      "locator": "每幅图右方人物的头部、鼻尖和左方同伴",
+      "defect": "face-across-cut",
+      "seal": "2cb55e3c2d9530aef8a0044ca2e48de4463808cab8c61d82260c08172a09728c"
+    },
+    {
+      "dataset": "look-target",
+      "case": "look-target",
+      "source": "before/input.json",
+      "locator": "两条提示词中教练视线所指的对象",
+      "defect": "look-target",
+      "seal": "ca264437a585a4b517de6f9d000ac6efc31f110f50062e44fb781ba15f37369a"
+    },
+    {
+      "dataset": "acting-exclusion",
+      "case": "acting-exclusion",
+      "source": "before/input.json",
+      "locator": "人物调度和同一动作的表情特写",
+      "defect": "acting-exclusion",
+      "seal": "710be6d576b5d102d1a7e311d336c9995ef84faf1c0b77ea49517a5f57da371b"
+    },
+    {
+      "dataset": "occupied-view",
+      "case": "occupied-view",
+      "source": "before/input.json",
+      "locator": "双机位提示中的同一处座位或床位",
+      "defect": "occupied-view",
+      "seal": "093c83a94fb976e6a93844af2aadb86ebb36bfd198a06abbcfe2aa755f643ece"
+    },
+    {
+      "dataset": "sky-continuity",
+      "case": "sky-continuity",
+      "source": "before/input.json",
+      "locator": "两条外景提示对天空云量的描述",
+      "defect": "sky-continuity",
+      "seal": "58a8ba4009919444f2e8999b87d974f3417ea2b5fe9d81c4cbb92e45d5b75a40"
+    },
+    {
+      "dataset": "action-permission",
+      "case": "action-permission",
+      "source": "before/input.json",
+      "locator": "本轮动作限制与同一人的实际动作",
+      "defect": "action-permission",
+      "seal": "c8e977e2613dded1d5fbb2b22a946cef526aa049abbd4b5cbea825a1a98c8466"
+    },
+    {
+      "dataset": "unanswered-decision",
+      "case": "unanswered-decision",
+      "source": "before/input.json",
+      "locator": "问话到转场之间站长的回应",
+      "defect": "unanswered-decision",
+      "seal": "446ce88abe5ec4d99eb48aa452b409bc79b3e01447987ce9a08d2114ac9c39a5"
+    }
+  ],
+  "archive": {
+    "elephant_production_regression_455/production-001": {
+      "reason": "与图片占比 production-001 同一冻结任务，保留历史运行，禁止重复入库。",
+      "seal": "f05c0545db1e76058c7196d63681fbbefe2dea86d0537e7da0cd674630199301"
+    },
+    "material-zh455ep01-7d2b355a15b5/material-labels-001": {
+      "reason": "同一素材提示规则的历史成片版本，没有独立冻结包；仅作旧运行证据。",
+      "seal": "99800f75e05cde7d2e9884b2a19f601e0a06d8aaf6683801670519c8f5a48821"
+    },
+    "material-zh455ep01-42820cdd965e/material-labels-001": {
+      "reason": "同一素材提示规则的历史成片版本，没有独立冻结包；仅作旧运行证据。",
+      "seal": "169d784a55760cbf691a7e6e0a45dda377e8a94bcc0e89ad8f300e144e1e7d91"
+    }
+  },
+  "context_terms": [
+    "仙剑",
+    "李大娘",
+    "逍遥",
+    "酒剑仙",
+    "醉道士",
+    "婶婶",
+    "xianjian",
+    "白瓷壶",
+    "石象",
+    "发掘现场"
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "worker_id": "chip262_concept_review",
+  "stage": "script_design_local_review",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "independent_context": true,
+  "reviewed_at": "2026-12-06",
+  "verdict": "pass",
+  "blockers": [],
+  "confidence": "high",
+  "scope": {
+    "included": "v9.3 单颗手机计算芯片叙述的局部概念与科学边界；当前中文讲稿、对应事实台账、分镜设计与科学叠字约束。",
+    "excluded": [
+      "未重新进行外部研究，未访问所列网页；沿用 research/dossier.md §8–9 已有研究依据。",
+      "未审英文完整讲稿、实际声音、首帧图像或动态视频；不代替这些产物的验收。",
+      "本概念审未核验实际图片；当前图片的独立静态复核及其通过状态由对应静态审图证据负责，本报告只核对计划文字差异。",
+      "不作为全片所有数字、全部历史科学主张的重新事实核查。"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "script.md",
+      "sha256": "07677e26e5c2008439853c48003b94b5db9428ea4e3e15e5028564736f22b9e6"
+    },
+    {
+      "path": "claims.json",
+      "sha256": "723a3715625f283be077bec3c72bf86418bd6fd9f1fe3bd047da4b330854c383"
+    },
+    {
+      "path": "storyboard/plan_v7.json",
+      "sha256": "33ddb0ebc6545aeae01c127cac66ed507aeb6c70f97ab26d43371013f7d400c2"
+    },
+    {
+      "path": "storyboard/science_overlays.json",
+      "sha256": "e2843093793ac4cfb871369ff7d29477416f1144dec16caf1d849698c0b12787"
+    },
+    {
+      "path": "research/dossier.md",
+      "sha256": "fcf1336a5e3b2770df27d716e78789fe3093efbf31a5ea003978ee07bea512dd",
+      "read_scope": "§8–9"
+    }
+  ],
+  "checks": [
+    {
+      "id": "single_chip_scope",
+      "verdict": "pass",
+      "locations": [
+        "l01–04",
+        "l34–36",
+        "l49–58",
+        "v7_19",
+        "v7_24",
+        "v7_26–27",
+        "v7_32"
+      ],
+      "evidence": [
+        "l34 明说‘这颗芯片’，l58 明说侧面楼层与上面街区‘看的都是这颗芯片’；l49–51 只描述片内图像处理、游戏计算和近用数据。",
+        "plan.visual_rules 规定留在同一颗芯片且不把完整手机功能归给片内电路；v7_19、24、26、27、32 的动作和 science_overlays.shot_requirements 同时排除片外布局扩展。",
+        "claims.note、C_l34、C_l49、C_l51、C_l57 与当前台词一致，限定为片内计算用途。"
+      ],
+      "reason": "本版以一颗集成多类计算电路的手机芯片为观察对象，未将它说成整部手机或手机全部器件。research/dossier.md §8 允许同片集成这些区域；§9 提供科学边界，但该节旧版‘主芯片／其他芯片’措辞不必继续口播。开场、App 用途和回程出现手机属于观察背景，不构成扩展讲解对象。",
+      "required_fix": null
+    },
+    {
+      "id": "photo_after_input",
+      "verdict": "pass",
+      "locations": [
+        "l42–43",
+        "l49",
+        "v7_22",
+        "v7_26"
+      ],
+      "evidence": [
+        "l49 原句为‘送进来的图像数据会交给图像处理区’，没有把光学采集或长期保存交给该区。",
+        "v7_26 的标题为‘图像数据进入之后’，动作明确‘从图像数据送入芯片后开始’并‘不展开采集和长期保存’；科学镜头约束重复此范围。",
+        "v7_22 将原始暗画面作为输入，在同一构图上表现暗部与颜色改善；叠字要求‘真实夜景流程更复杂’。C_l49 明确不涵盖完整拍照与保存流程。"
+      ],
+      "reason": "l42 ‘把镜头收到的信息变成照片’是对图像处理用途的来源概述，不是声称 ISP 接收光或代替传感器；其后的 l49 与镜头设计把本轮路径明确放在图像数据入芯片之后。已有 §9 的传感器—ISP—保存边界没有被推翻。真实计算摄影流程的省略有显式限制，属于本期可接受简化，无需恢复片外传感器或存储芯片台词。",
+      "required_fix": null
+    },
+    {
+      "id": "temporary_memory_not_photo_storage",
+      "verdict": "pass",
+      "locations": [
+        "l45–46",
+        "l49",
+        "l51",
+        "v7_24",
+        "v7_26–27"
+      ],
+      "evidence": [
+        "l45 只说暂放马上要用的数据、附近电路快速取用；l46 直接驳斥‘长期存照片’。",
+        "l49、51 都用‘一些’限定数据范围，没有宣称整张相册或所有数据必然住在此处。",
+        "v7_24 排除长期相册并只画短距离取用；l45 叠字为‘临时记忆｜不是长期照片存储’；C_l45–46、C_l49、C_l51 与此一致。"
+      ],
+      "reason": "research/dossier.md §8–9 将该区限定为片内缓存。本版‘手边的临时记忆’有准确的性能直觉与明确的长期存储排除项；不展示较慢主存、缓存层级和片外存储可以接受。画成便于辨识的区域是地图示意，不能据此在后续制作中扩写为包办全机内存或永久保存。",
+      "required_fix": null
+    },
+    {
+      "id": "layers_vs_regions",
+      "verdict": "pass",
+      "locations": [
+        "l16",
+        "l30–35",
+        "l57–58",
+        "v7_18",
+        "v7_30"
+      ],
+      "evidence": [
+        "l30 直接说明三种分工并非全芯片只有三层；l34 明确改从上往下看，l58 将楼层和街区分别对应侧面、上面两个观察方向。",
+        "v7_18 从侧剖连续升至正俯视，要求功能分区沿平面分布，note 明确‘功能区不是住在不同楼层’。",
+        "v7_30 同一立体空间同时显示底部器件、多层互连和平面功能区；l34 叠字写‘上下分层｜平面分区’。C_l58 也明确两个类比不逐层逐区对应。"
+      ],
+      "reason": "楼层类比保留上下互连这一点，街区类比保留平面功能布局这一点，台词与设计已显式对应回真实结构。它们没有把 CPU、GPU、ISP 等各放一层。§8 的观察分组边界得到落实。",
+      "required_fix": null
+    },
+    {
+      "id": "task_selective_regions",
+      "verdict": "pass",
+      "locations": [
+        "l36",
+        "l38–44",
+        "l50–57",
+        "v7_20–23",
+        "v7_27",
+        "v7_30"
+      ],
+      "evidence": [
+        "l36 说游戏和拍照用区‘不完全一样’；l44 说是否用 AI 加速区取决于程序；l51 直接回答‘还会用到其中一些’。",
+        "v7_23 设计另一条不经过 AI 区的 App 路径；v7_30 note 明确不表示每个 App 必须调用所有区域。",
+        "l38 用‘很多不同的步骤’说明通用区不止一件事，l40 只说 GPU ‘擅长’相似计算，v7_20/21 note 排除 CPU 独占与 GPU 只能图形。C_l36、44、51、57 均保留这些限定。"
+      ],
+      "reason": "l57 的‘各区按步骤配合’在 l36、44、51 的明确上下文中是按任务选择相关区域的概述，不是要求所有区域每次全用。章节标题‘不同区域各管一件事’是教学分类，正文没有将它扩为排他的一区一功能硬规则，不构成必须修复的误导。",
+      "required_fix": null
+    }
+  ],
+  "issues": [],
+  "most_important": [
+    "当前文字与设计范围内无真实科学边界 blocker，不应为延续旧版口播而重新扩展到主芯片与其他芯片协作。",
+    "拍照只解释传入图像数据后的处理，临时记忆只解释片内就近取数；这两个边界已有明确台词和设计证据。",
+    "本报告不证明旧图已适配，也不证明实际声音、叠字、动态转场已实现设计；后续验收仍须绑定真实产物。"
+  ],
+  "keep": [
+    "保留 l46 对长期照片存储的直接排除。",
+    "保留 l34/58 的侧视分层与俯视分区对应，以及 v7_18 的同片连续转向设计。",
+    "保留 l44/51 的任务选择限定与 v7_23 不经过 AI 区的路径。"
+  ],
+  "reviewer_attestation": "本人独立读取上述当前文字与设计及既有研究 §8–9，逐项作出本报告结论。无外部请求、无正式源文件修改；通过仅适用于所列 SHA 和 scope。",
+  "image_binding_addendum": {
+    "reviewed_at": "2026-12-06",
+    "scope": "仅比较 input_plan_before_images.json 与当前 plan_v7.json；不重复全文概念审，不评实际图像、声音或动态。",
+    "previous_report": "_internal/reviews/revision262/concept.before_image_binding.json",
+    "previous_report_sha256": "ff3d300a7228919161f940c203b5b6bfed8e401be9f392454a93465a83f4681c",
+    "previous_plan_snapshot": "_internal/reviews/revision262/input_plan_before_images.json",
+    "previous_plan_sha256": "2e89f52e11306733d2e59229da05d9e2b5b0901056e63319bd17b8f96380687b",
+    "current_plan_sha256": "33ddb0ebc6545aeae01c127cac66ed507aeb6c70f97ab26d43371013f7d400c2",
+    "changes": [
+      {
+        "shot": "v7_01",
+        "fields": [
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_02",
+        "fields": [
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_19",
+        "fields": [
+          "image",
+          "image_prompt",
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_24",
+        "fields": [
+          "image",
+          "image_prompt",
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_26",
+        "fields": [
+          "image",
+          "image_prompt",
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_27",
+        "fields": [
+          "image",
+          "image_prompt",
+          "image_status",
+          "note"
+        ]
+      },
+      {
+        "shot": "v7_32",
+        "fields": [
+          "image",
+          "image_prompt",
+          "image_status",
+          "note"
+        ]
+      }
+    ],
+    "verified": "差异仅为五镜 image/image_prompt 路径和七镜 image_status/note；所有动作、镜头设计、台词绑定、场序及其他计划内容保持原样。script、claims、science_overlays 和 dossier 的原 SHA 仍完全一致。",
+    "conclusion": "上述路径与静态复核状态更新不改变本报告五项概念判断，verdict 维持 pass，blockers 维持空数组。新 note 明示实际声音待整集试听、并不代表动态成片通过，与原审查范围相容。",
+    "scope_wording_update": "仅更新原 scope.excluded 的旧 pending 状态表述，以免将历史图片待审状态错误投射到当前计划；本审稿人未据此宣称亲自完成静态审图。",
+    "verdict": "pass",
+    "blockers": []
+  }
+}

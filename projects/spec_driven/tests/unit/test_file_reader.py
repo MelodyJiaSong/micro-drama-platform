@@ -18,7 +18,7 @@ def test_get_kimi_md_happy_path(client):
     assert r.status_code == 200
     body = r.json()
     assert body["path"] == "AGENTS.md"
-    assert "# Kimi Code 工作入口" in body["content"]
+    assert "# Kimi / Codex 共用工作入口" in body["content"]
     assert body["bytes"] > 0
     assert "mtime" in body
 
@@ -162,7 +162,7 @@ def test_404_does_not_leak_realpath(client):
 
 
 @pytest.mark.parametrize("rel", [
-    ".agents/skills/agent-team/SKILL.md",
+    ".agents/skills/ai-videos-pipeline/SKILL.md",
     ".agents/references/project/ai_video_workflow.md",
     ".agents/skills/ai-videos-pipeline/modules/filming.md",
     ".agents/agents/qc-reviewer.md",

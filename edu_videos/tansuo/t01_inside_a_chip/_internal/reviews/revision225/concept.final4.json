@@ -1,0 +1,93 @@
+{
+  "worker_id": "kimi-concept-reviewer-revision225-final4",
+  "reviewer": "kimi",
+  "runtime": "kimi",
+  "independent": true,
+  "perspective": "独立概念与科学审稿人，非作者；旧开场夜景引用清理后的照片对象连续性定向复核",
+  "scope": "当前四份概念输入；确认l31/l34先建立照片对象、l59回指成立，并核对plan v7_18已改用当前照片同一像素",
+  "previous_report": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision225/concept.final3.json",
+  "unchanged_sections_reopened": false,
+  "inputs": {
+    "script_zh": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "549beed2d87ee0349811398b8c50361fae9f57d6e21f520e6b8ceae5581393b8"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "b6492f02c408dd71bbacebbdb165fa1334527dd8be19ee955a376c73fbae39bf"
+    },
+    "beats": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "56d29752da6686b1e0a12ad1e3e0a69feb71dbf5c5e490eeee2c61b7825f2b4b"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "bbc92c413e3494821824f992e61a4f0423e01884cec73f3c786d20c8a4d8ee78"
+    }
+  },
+  "checks": {
+    "script_zh_sha_unchanged_from_final3": true,
+    "script_en_sha_unchanged_from_final3": true,
+    "beats_sha_unchanged_from_final3": true,
+    "plan_sha_refreshed": true,
+    "zh_l31_introduces_photo_before_l34": true,
+    "zh_l32_photo_colors_become_numbers": true,
+    "zh_l34_current_photo_green_example": true,
+    "zh_l44_l45_continue_photo_processing": true,
+    "zh_l59_back_to_established_photo": true,
+    "english_photo_reference_chain_matches": true,
+    "plan_v7_18_uses_current_photo_same_pixel": true,
+    "plan_old_opening_same_pixel_absent": true,
+    "c01_introduces_no_night_photo": true,
+    "scenes": 8,
+    "shots": 27,
+    "lines_per_language": 51,
+    "plan_line_references_match_scripts_in_order": true,
+    "plan_line_count": 51,
+    "images_dialogue_and_shot_order_changed": false
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "range": "c01 / l01-l04与plan v7_01-v7_02",
+      "status": "pass",
+      "evidence": "新开场只从游戏、视频、地图等App切到芯片运行程序、芯片定义和入芯；c01没有夜景或照片对象。plan v7_18已改为‘当前照片同一像素的绿色分量变为180和1011 0100’，plan中不再有‘开场同一像素’。",
+      "reason": "旧措辞会错误指向新开场并未建立的照片；当前plan改为当前照片后，与实际概念顺序一致。"
+    },
+    {
+      "id": "R2",
+      "range": "c04 / 中英l30-l35，重点l31→l32→l34",
+      "status": "pass",
+      "evidence": "中文l31先问‘可照片怎么变成这些1和0？’，首次把照片引入开关状态讨论；l32回答‘照片里的颜色，也可以先换成数’，l34随即以‘比如这块绿色的深浅是180’给出当前照片中的具体像素示例。英文依次为a photo、Colors in a photo和this shade of green。",
+      "reason": "照片先作为问题对象出现，颜色变数作为机制回答，再由这块绿色承接为可见示例；l34的指示词有明确上文，不依赖旧开场夜景。"
+    },
+    {
+      "id": "R3",
+      "range": "c05-c07 / 中英l44-l45、l57-l62，重点l59",
+      "status": "pass",
+      "evidence": "l44继续讲处理照片，l45以照片步骤过多转入一加一，l57把更多接法组合连回照片处理；l59说‘回到这张照片’并改变颜色数值，plan v7_31使用‘同一暗照片’逐步提亮。英文l59同样为Back to this photo。",
+      "reason": "l59回指的是l31-l34已经建立、l44-l45持续使用的照片，而不是新开场不存在的夜景；对象引入、示例、计算迁移和最终回扣形成闭环。"
+    },
+    {
+      "id": "R4",
+      "range": "四份当前概念输入与指定辅助引用",
+      "status": "pass",
+      "evidence": "双稿和beats指纹与final3相同，plan指纹已刷新；当前仍为8场27镜、中英各51句，plan逐句引用顺序一致。指定science_overlays、overlay_plan及v7_18图像／视频prompts的对应文本也已出现‘当前照片同一像素’。",
+      "reason": "本轮仅清理空间指代，没有改变台词、图片或镜头顺序；final3沿用的概念与科学结论继续成立，且本次消除了旧开场参照造成的潜在断点。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "passed",
+  "summary": "当前四份概念输入中，l31先引入照片，l32说明照片颜色可换成数，l34以当前照片这块绿色给出180示例，l44-l45继续处理照片，因此l59‘回到这张照片’有明确对象。plan v7_18已从‘开场同一像素’改为‘当前照片同一像素’，与新开场不讲夜景的事实一致。图片、台词和镜头顺序未变，全部输入SHA256已刷新。沿用已通过概念与科学结论，当前范围blockers=[]，verdict=pass，status=passed。",
+  "out_of_scope_observations": [
+    "额外全目录字符串检查发现，非本轮四份概念输入的storyboard/storyboard.json、storyboard.en.json及audio/preview_manifest.json、preview_manifest.en.json仍含‘开场同一像素’旧短语；它们不在用户指定的plan/science/overlay及v7_18 prompts清理范围内，故未据此设置本轮概念blocker。若这些投影或预览清单继续用于制作，后续应同步更新。",
+    "revision220历史审稿材料也保留旧短语，属于历史记录，不应为清理当前引用而改写。"
+  ],
+  "limits": [
+    "本轮是照片对象连续性与当前概念输入指纹的定向复核，不重开final3已通过的未变化概念段落。",
+    "四份概念输入之外的字符串检查只作交接提醒，不构成那些文件的事实、视觉或制作同步验收。",
+    "文字与静态计划的概念通过不等于实际成片、动态画面、配音听审、口型、音画同步或用户实际听审通过。"
+  ]
+}

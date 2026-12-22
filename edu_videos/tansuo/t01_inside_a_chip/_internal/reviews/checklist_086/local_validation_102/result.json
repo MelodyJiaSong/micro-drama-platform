@@ -1,0 +1,44 @@
+{
+  "followup": "102",
+  "validation_mode": "partial",
+  "user_choice": "1 — 局部 validation，通过后直接 ready",
+  "full_validation_run": false,
+  "scope": [
+    "l03 and adjacent turns l02/l04, with opening conversation l01-l07",
+    "v6_04b science contract, media and opening-to-next-scene comprehension",
+    "bilingual l03 remote voice regeneration and full timeline relayout",
+    "audio-master video play, pause, seek and endpoint behavior"
+  ],
+  "unchanged_scope": "l08-l35 and all unaffected shots retain earlier evidence only where source text and artifact fingerprints still match; no new full review claimed.",
+  "reviewers": {
+    "kai": "agent-15 / chip102_kai_spoken / pass",
+    "lin": "agent-16 / chip102_lin_spoken / pass",
+    "conversation": "agent-17 / chip102_conversation_spoken / pass",
+    "science": "agent-18 / chip102_science / pass with four sampled times",
+    "cold_audience": "agent-19 / chip102_cold / pass plus endpoint recheck"
+  },
+  "artifacts": {
+    "zh": {"seconds":256.0,"media_seconds":256.1,"shots":29,"preview_sha256":"4ba390551520662cfc388a925fc359c2e3402cede9aa71d02ad9625554ffe704"},
+    "en": {"seconds":282.0,"media_seconds":282.1,"shots":29,"preview_sha256":"b4f55c8cc35534895b583142a8fbe9b0ac77731c14e3500a184efb56108e46bd"}
+  },
+  "voice_generation": {
+    "service": "media_generation_service only",
+    "local_gpu_or_model_used": false,
+    "zh_l03": "one new line generated; all other lines reused",
+    "en_l03_request_id": "95194089-3cf9-5069-852f-512b6ca132c7",
+    "en_recovery": "Service restart initially returned unknown; original ID later completed with artifact and was downloaded without a new request ID",
+    "remote_asr": "not_run_no_remote_asr"
+  },
+  "checks": {
+    "python": "40 passed",
+    "frontend": "5 passed",
+    "frontend_build": "passed",
+    "browser": "bilingual HTTP 200, 29 shots, audio durations match, play/pause/seek sync pass, no page errors",
+    "endpoint": "loop=false; video stops at 8 seconds and cuts to v6_05 without rewind",
+    "shot_pack_check": "not applicable to this educational topic: no prompts.json or six-module filming pack; storyboard/build_preview.py and its current-fingerprint checks used instead"
+  },
+  "blockers": [],
+  "ready": true,
+  "ready_scope": "Current bilingual audio/storyboard preview and local v6_04b animation are locally validated and ready for user preview.",
+  "not_authorized_or_complete": ["user audio listening", "release", "Seedance generation", "final dynamic episode acceptance", "production_hold removal"]
+}

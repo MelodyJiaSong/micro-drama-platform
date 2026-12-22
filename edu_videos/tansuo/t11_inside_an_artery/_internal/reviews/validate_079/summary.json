@@ -1,0 +1,79 @@
+{
+  "followup": 79,
+  "scope": "血脂t11当前双语讲稿、角色反应、医学事实文字与制作状态",
+  "input_sha256": {
+    "script.md": "4298511c9d08b1feef9b6b06d01032927c515c4fc3d519fcd245f1a373bfb454",
+    "script.en.md": "24ffb47c8163cda0d30d18f289a1dfc8e800982408e97902bf58dd24d66fdb50"
+  },
+  "changes": "19个原句号修订，新增3个问答句号；双语各73句，12场51镜。",
+  "passed": [
+    "林48句、凯25句双语独立逐角色复核",
+    "独立冷眼文字观众复核无必改",
+    "当前讲稿医学事实文字核查",
+    "双语候选音频清单与讲稿逐句一致、角色报告指纹有效"
+  ],
+  "limits": [
+    "不是成片验收；新版音频尚未生成或由用户听审",
+    "中文及英文正式口播评分、屏幕文字、科学画面仍未全部放行",
+    "L03旧动作预演不能作为换囊泡过程已验收证据",
+    "通用validate默认音频目录不识别ElevenLabs历史试听；当前稿确实没有对应新音频，不能借此误报豁免"
+  ],
+  "checks": [
+    {
+      "command": [
+        "tools/character_dialogue.py",
+        "C:\\workspace\\micro-drama-platform\\edu_videos\\tansuo\\t11_inside_an_artery"
+      ],
+      "exit_code": 0,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_0.txt"
+    },
+    {
+      "command": [
+        "tools/edu_review.py",
+        "validate",
+        "C:\\workspace\\micro-drama-platform\\edu_videos\\tansuo\\t11_inside_an_artery"
+      ],
+      "exit_code": 1,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_1.txt"
+    },
+    {
+      "command": [
+        "tools/edu_review.py",
+        "lint",
+        "C:\\workspace\\micro-drama-platform\\edu_videos\\tansuo\\t11_inside_an_artery"
+      ],
+      "exit_code": 0,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_2.txt"
+    },
+    {
+      "command": [
+        "tools/sync_agent_config.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_3.txt"
+    },
+    {
+      "command": [
+        "tools/check_agent_skills.py"
+      ],
+      "exit_code": 0,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_4.txt"
+    },
+    {
+      "command": [
+        "tools/workflow_catalog.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ".audit/adhoc_agents/2026-11-21/artery-validate-079/check_5.txt"
+    }
+  ],
+  "evidence": [
+    "dialogue_review.json",
+    "reviews/validate_079/science.json",
+    "reviews/validate_079/audience.json",
+    "reviews/validate_079/changes.json"
+  ],
+  "paid_services_called": false
+}

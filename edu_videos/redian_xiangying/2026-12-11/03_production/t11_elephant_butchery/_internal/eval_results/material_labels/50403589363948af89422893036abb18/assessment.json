@@ -1,0 +1,35 @@
+{
+  "id": "98a6812e85df47b8a6d0ad8f43df3198",
+  "run_id": "50403589363948af89422893036abb18",
+  "evidence_id": "f6902b281b384c2892a04559553052a4",
+  "created_at": "2026-12-12T09:14:14.325531+00:00",
+  "kind": "reviewed_run",
+  "target_rerun": false,
+  "definition": {
+    "id": "material-label-acceptance",
+    "version": "1",
+    "name": "素材性质提示｜独立产物验收",
+    "focus_shot": "正文全部镜头（首尾独立提醒页例外）",
+    "defect_code": "material_identity_overlay",
+    "measurement_id": "confirmed_body_overlay_shots",
+    "description": "独立验收按冻结规则判断正常视频内容是否含素材性质提示；单处明确正文违规即失败，无命中但覆盖不完整为待审。聚合器只验证来源并呈现已导入的真实独立评分，不做关键词猜测或伪造语义评分。"
+  },
+  "definition_sha256": "66aec6edbf1a4b8323f490851bf87f285efc74f31f6173af7470eadbf296db79",
+  "implementation_sha256": "8fac7f6a4ac1328a65d36a5bbc3ba39dfa982e76600f490915af3330adaa1aae",
+  "implementation_path": ".audit/eval_suite/implementations/8fac7f6a4ac1328a65d36a5bbc3ba39dfa982e76600f490915af3330adaa1aae.py",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "sources",
+      "name": "来源与原始观察一致",
+      "status": "pass",
+      "evidence": "输入、原帧与独立验收输出SHA可核对，观察与原文逐项一致。"
+    },
+    {
+      "id": "material-label-compliance-v1",
+      "name": "正文素材性质提示合规",
+      "status": "fail",
+      "evidence": "原尺寸帧01.png、07.png、13.png、17.png、20.png、24.png逐项确认6个正文镜头含明确素材身份声明，且均非片头/片尾独立提醒页。抽样范围不足以证明全片无提示，但确定正文违规已满足FAIL条件。（独立验收人：/root/material_label_acceptance_459 · Codex fresh context）"
+    }
+  ]
+}

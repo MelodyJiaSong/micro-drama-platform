@@ -1,0 +1,32 @@
+<style>
+#stage { background: #101820; overflow: hidden; font-family: MiSans, Inter, sans-serif; }
+.shot { position: absolute; inset: 0; opacity: 0; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,15,22,.72) 0%, rgba(8,15,22,.06) 36%, rgba(8,15,22,.08) 58%, rgba(8,15,22,.88) 100%); }
+.scale { position: absolute; right: 84px; top: 44px; max-width: 650px; color: #f4f0e8; font-size: 26px; line-height: 1.35; text-align: right; text-shadow: 0 2px 12px #000; }
+.headline { position: absolute; left: 88px; top: 68px; width: 1230px; margin: 0; opacity: 0; color: #fffaf0; font-size: 56px; line-height: 1.15; letter-spacing: -1px; text-shadow: 0 3px 18px #000; }
+.chips { position: absolute; left: 88px; right: 88px; bottom: 190px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.chip { opacity: 0; max-width: 1420px; padding: 18px 26px; border-radius: 18px; background: rgba(13,24,32,.90); border: 2px solid rgba(244,183,94,.78); color: #fff; font-size: 36px; line-height: 1.28; box-shadow: 0 8px 28px rgba(0,0,0,.32); }
+.truth { position: absolute; right: 84px; top: 112px; max-width: 520px; text-align: right; color: rgba(255,255,255,.82); font-size: 24px; line-height: 1.35; text-shadow: 0 2px 8px #000; }
+html[lang="en"] .headline { font-size: 52px; width: 1320px; }
+html[lang="en"] .chip { font-size: 34px; }
+</style>
+<section class="shot" id="V06"><img class="frame" src="img/keyframes/V06_v2_1672.png"><div class="shade"></div><div class="scale" data-zh="3 µm菌体；放大" data-en="3 µm bacterium · enlarged"></div><h1 class="headline" id="V06_headline_l10" data-zh="穿过黏液，再黏附" data-en="Cross mucus → attach"></h1><div class="chips"><div class="chip" id="V06_beat_0" data-zh="鞭毛→穿过黏液；随后黏附" data-en="Flagella → movement through mucus"></div></div></section><section class="shot" id="V07"><img class="frame" src="img/keyframes/V07_v1.png"><div class="shade"></div><div class="scale" data-zh="局部" data-en="Local area"></div><h1 class="headline" id="V07_headline_l11" data-zh="局部酸度改变" data-en="A local change in acidity"></h1><div class="chips"><div class="chip" id="V07_beat_0" data-zh="周围酸度较低" data-en="Less acidic around the bacterium"></div><div class="chip" id="V07_beat_1" data-zh="尿素酶：局部降酸" data-en="Urease: local, not stomach-wide"></div></div></section><section class="shot" id="V08"><img class="frame" src="img/keyframes/V08_v2.png"><div class="shade"></div><div class="scale" data-zh="微米级 → 时间压缩" data-en="Micrometer scale · time compressed"></div><h1 class="headline" id="V08_headline_l13" data-zh="长期感染，可能无症状" data-en="Long-term infection can be silent"></h1><div class="chips"><div class="chip" id="V08_beat_0" data-zh="长期留在胃里" data-en="Long-term colonization"></div><div class="chip" id="V08_beat_1" data-zh="无症状≠无炎症" data-en="No symptoms ≠ no inflammation"></div></div></section>
+<div class="truth" data-zh="画面为示意" data-en="Illustrative"></div>
+<script>
+EDU.in("#V06_beat_0", EDU.t("l10", 0), {d: 0.25});
+EDU.in("#V06_headline_l10", 0, {d: 0.3});
+EDU.in("#V06", 0, {d: 0.3});
+EDU.out("#V06", EDU.t("l11", 0) - 0.25, {d: 0.2});
+EDU.in("#V07_beat_0", EDU.t("l11", 0), {d: 0.25});
+EDU.out("#V07_beat_0", EDU.t("l12", 0), {d: 0.2});
+EDU.in("#V07_beat_1", EDU.t("l12", 0), {d: 0.25});
+EDU.in("#V07_headline_l11", EDU.t("l11", 0), {d: 0.3});
+EDU.in("#V07", EDU.t("l11", 0), {d: 0.3});
+EDU.out("#V07", EDU.t("l13", 0) - 0.25, {d: 0.2});
+EDU.in("#V08_beat_0", EDU.t("l13", 0), {d: 0.25});
+EDU.out("#V08_beat_0", EDU.t("l14", 0), {d: 0.2});
+EDU.in("#V08_beat_1", EDU.t("l14", 0), {d: 0.25});
+EDU.in("#V08_headline_l13", EDU.t("l13", 0), {d: 0.3});
+EDU.in("#V08", EDU.t("l13", 0), {d: 0.3});
+</script>

@@ -1,0 +1,1964 @@
+{
+  "worker_id": "concise153_conversation",
+  "stage": "文字候选审查",
+  "role": "validator",
+  "status": "partial",
+  "confidence": "medium",
+  "reviewer_runtime": "Codex",
+  "input_path": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/dialogue_input.json",
+  "input_sha256": "3377f507eac70a2f4e3300ae695211ece7010f59bf8822809d9c9de4c5bf6e7a",
+  "scope": {
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "shots_per_language": 31,
+    "spoken_lines_per_language": 47,
+    "playback_range": "V01→V02→V03→V04→V06→V08→V10→V11→V12→V13→V14→V15→V16→V18→V19→V20→V23→L16→L25→L15→L26→L19→L20→L21→L22→L24→V29→V33→V35→V36→V38",
+    "method": "按当前顺序检查双语文字、逐镜内话轮和相邻镜头；未打开或试听 wav，未看画面，未检索科学资料。",
+    "excluded_claims": [
+      "实际声音听审",
+      "视觉冷看",
+      "医学事实核验",
+      "完全盲审",
+      "story/audience/audio 闸门 complete"
+    ],
+    "input_unchanged": true,
+    "independence_disclosure": "未读目标期 plan、Vision、beats、源脚本、旧审稿或其他角色报告。但提取系列 README 闸门时查找词漏了‘的’，查找失败导致整份系列 README 出现在工具输出，意外暴露了季级 Vision 和知识地图。本报告透明保留为独立会话文字候选检查，不充当完全盲审或冷看闸门通过证据。"
+  },
+  "verdict": {
+    "conversation_text": "当前双语对白未发现必改接话 blocker；已有整镜删选没有造成必须依赖被删内容才能理解的前提缺口。",
+    "release_gate": "未审：此次仅文字候选检查，且严格盲审条件受意外曝光影响。",
+    "content_blockers": [],
+    "required_whole_shot_changes": [],
+    "minimum_repair": "本次对白内容无需强制删镜或补句；保留当前顺序即可。若完整盲审或冷看闸门需要通过，须使用满足材料隔离的相应证据，不能以本报告替代。"
+  },
+  "blockers": [
+    {
+      "id": "scope_blindness",
+      "kind": "evidence_scope",
+      "severity": "blocks_full_blind_review_claim_only",
+      "detail": "系列 Vision 意外曝光，且未实际看听预览；不阻止本报告作为文字补充证据，但阻止把它记为完整盲审、观众冷看或听审通过。"
+    }
+  ],
+  "opening": {
+    "actual_question": "自己的 LDL 被标高，年轻、不胖的阿凯想知道 LDL 怎样让血管壁长斑块。",
+    "object_and_origin": "V01 明说来自自己的报告，V02 明说担心的是 LDL 与斑块的关系，V03 才提出跟一颗 LDL 查看进入与留下的过程。",
+    "assessment": "文字主问题清楚；年龄和体型是他的疑惑背景，没有被改写成已确定的病因。V02 提到斑块是提问所需的已有常识，不构成角色未学先知。",
+    "fifteen_second_limit": "不能签实际前15秒听看闸门。输入名义时长下，中文 V03 从13秒后开始，英文 V03 从16秒后开始；英文‘跟一颗颗粒进去’尚未在前15秒完整交代。V01/V02 已给报告来源和探索动机，但是否靠画面及实际语速在15秒内满足闸门，须冷看确认，不能由此文字报告判定通过或必改。"
+  },
+  "scene_recap": [
+    {
+      "scene": "s1",
+      "one_sentence": "阿凯因自己的 LDL 报告标高而问它怎样造成斑块，林提出跟一颗颗粒追踪进入和留下，于是进入血中找 LDL。",
+      "unresolved": "LDL 到底是什么、怎样进入血管壁。"
+    },
+    {
+      "scene": "s2",
+      "one_sentence": "两人在血中找到负责运送脂质的 LDL，区分颗粒、胆固醇和报告数值，并知道风险来自长期偏多，于是要看它怎样越过血管内壁。",
+      "unresolved": "完整内皮为何仍能让 LDL 进去。"
+    },
+    {
+      "scene": "s3",
+      "one_sentence": "LDL 可通过内皮细胞进入壁内，但进入不等于留下，部分会出去，于是追问停下的颗粒究竟结合了什么。",
+      "unresolved": "ApoB100 与壁内物质如何让颗粒滞留。"
+    },
+    {
+      "scene": "s4",
+      "one_sentence": "ApoB100 与壁内糖链结合使部分 LDL 滞留，细胞摄取仍可能积脂，多年后形成斑块并可能破裂生栓，因此阿凯转问怎样减少血中 LDL。",
+      "unresolved": "如何改变血中 LDL 的来源与清除。"
+    },
+    {
+      "scene": "s6",
+      "one_sentence": "肝脏提供 VLDL 来源并靠受体回收 LDL，他汀通过减少合成促进回收；了解到可能影响和医生处理后，阿凯追问这些改变是否真的减少心梗。",
+      "unresolved": "机制是否对应临床获益。"
+    },
+    {
+      "scene": "s7",
+      "one_sentence": "降低 LDL 的治疗在试验群体中减少心血管事件，但群体平均不能直接等同阿凯个人的获益，于是转向医生需要了解哪些个人情况。",
+      "unresolved": "个人风险需要哪些资料。"
+    },
+    {
+      "scene": "s8",
+      "one_sentence": "既往病史、早发家族史与历年报告可帮助讨论个人风险，阿凯决定带旧报告问医生；此处形成行动落点并结束。",
+      "unresolved": "个人用药决定保留给就诊，没有在对白中替他下结论；V38 无对白，不能核验该镜提示内容。"
+    }
+  ],
+  "shot_coverage": [
+    {
+      "id": "V01",
+      "scene": "s1",
+      "intent": "阿凯把异常报告交给正在身边的林，请她帮忙理解。",
+      "oral_evidence": "中文‘你帮我看看’与英文‘can you have a look’都有明确对象；以前没在意解释为何现在问。",
+      "finding": "natural"
+    },
+    {
+      "id": "V02",
+      "scene": "s1",
+      "intent": "他用年轻、不胖的直觉提出真正担心的斑块问题。",
+      "oral_evidence": "‘可我才’／‘But I'm only’接报告异常的反差；不是突然替作者点题。两个短事实后只追一个机制问题。",
+      "finding": "natural"
+    },
+    {
+      "id": "V03",
+      "scene": "s1",
+      "intent": "林回应怎么长斑块，提出追踪一颗颗粒的观察方法。",
+      "oral_evidence": "中文‘那我们跟着’回应提问；英文一句完成邀请与要看的问题。‘进去’的具体空间要由下一场兑现。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V04",
+      "scene": "s2",
+      "intent": "阿凯在血中找不到 LDL，林说明尺度限制后继续放大。",
+      "oral_evidence": "先‘红细胞我看见了’再问 LDL；英文‘at this scale’指当前可见范围。放大和慢放是在解决眼前看不见，不是无缘由播报动作。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V06",
+      "scene": "s2",
+      "intent": "新出现的小点及内含物引出运脂质颗粒的解释。",
+      "oral_evidence": "两个具体所见问题共用同一回答；甘油三酯只用于解释里面运什么，没有当场再讲其机制。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V08",
+      "scene": "s2",
+      "intent": "林从脂蛋白中认出目标 LDL，指出稍后解释滞留所需的表面蛋白。",
+      "oral_evidence": "‘其中一种’／‘one type’接上句的脂蛋白；预告蛋白作用在 V15 得到回收。ApoB100 是新名词，但绑定眼前一条表面蛋白，不是无对象名词列表。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V10",
+      "scene": "s2",
+      "intent": "回接开头报告，把眼前颗粒和 LDL-C 数值区分。",
+      "oral_evidence": "中文‘报告上这个’回指 V01；英文直接说 LDL-C，在刚认出 LDL 后仍能跟上。三句均围绕量什么、怎样比较和不量什么。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V11",
+      "scene": "s2",
+      "intent": "阿凯因胆固醇有生理用途而追问‘坏’的称呼，林把价值判断换成长期过多的风险。",
+      "oral_evidence": "‘可身体不也需要’／‘But doesn't the body need’是可有的日常常识，不要求他此前在片中学过才可发问；答句由用途到长期风险，未列器官百科。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V12",
+      "scene": "s3",
+      "intent": "看见 LDL 越过看似完整的内衬，阿凯问它怎样穿过。",
+      "oral_evidence": "‘看着没破’／‘doesn't look damaged’明确是观察而非预知；回答先认出内皮再纠正必须先破损的直觉。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V13",
+      "scene": "s3",
+      "intent": "林接着展示上一问所需的跨细胞运送。",
+      "oral_evidence": "‘包进去，送到另一侧再放出来’／‘encloses…carries…releases’有可跟随的顺序；最后才给转胞吞名字。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V14",
+      "scene": "s3",
+      "intent": "同样进去的几颗走向不同，阿凯问为何这一颗停住。",
+      "oral_evidence": "中文‘有的又出去了……这颗’和英文‘Some…this one’保留观察中的差别；不是直接宣布所有 LDL 都会滞留。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V15",
+      "scene": "s4",
+      "intent": "阿凯沿停留问题追问结合对象，联系此前看过的表面蛋白。",
+      "oral_evidence": "中文‘刚才那条蛋白’接 V08，英文‘that protein on the outside’同样有前提；回答按表面蛋白→糖链→电荷吸引，名词多但说明一个结合机制。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V16",
+      "scene": "s4",
+      "intent": "林指出细胞吞入后的新状态，并防止阿凯把吞入等同清除。",
+      "oral_evidence": "两句同属林但‘但／But’接刚发生的吞入；‘进来的…比…多’把积累说成收支差，不是为了省镜突然跳到结论。",
+      "finding": "natural_keep_visual_dependent"
+    },
+    {
+      "id": "V18",
+      "scene": "s4",
+      "intent": "把眼前积脂推进到多年斑块形成。",
+      "oral_evidence": "‘很多年下来’／‘Over many years’明确时间跳跃，‘脂质、细胞和纤维组织’服务当前形成结果，不再重复颗粒进入机制。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V19",
+      "scene": "s4",
+      "intent": "阿凯看到表层便问破裂后果，林解释血栓阻流。",
+      "oral_evidence": "阿凯只说‘上面这层’／‘that layer on top’，没有未经学习先叫出纤维帽；是基于可见层的假设问题。",
+      "finding": "natural_visual_dependent"
+    },
+    {
+      "id": "V20",
+      "scene": "s4",
+      "intent": "阿凯把刚看到的因果链用于自己的降低 LDL 问题。",
+      "oral_evidence": "答句确实复用问题中的‘进入…留下’，但补出减少以后积累的结论，属于确认推断；单处‘对／Yes’不构成连续填空。",
+      "finding": "natural_confirmation"
+    },
+    {
+      "id": "V23",
+      "scene": "s6",
+      "intent": "由‘降下来有用’转到‘怎样降’，林提出先看来源和清除。",
+      "oral_evidence": "‘得从哪儿下手’／‘where do I start’是上一轮结论自然留下的操作疑问；没有直接要求开药。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "L16",
+      "scene": "s6",
+      "intent": "兑现 V23 的第一个问题：血中 LDL 从何而来。",
+      "oral_evidence": "中文先讲‘装进一种颗粒’再命名 VLDL；英文同样先说明肝脏释放。全句稍密，但围绕由 VLDL 到 LDL 的一条路线，不能因没有插问就判信息倾倒。",
+      "finding": "dense_but_coherent_keep"
+    },
+    {
+      "id": "L25",
+      "scene": "s6",
+      "intent": "阿凯转问 V23 已承诺的另一半：现有 LDL 怎样回收。",
+      "oral_evidence": "问‘已经在血里的’／‘already in the blood’与刚讲来源形成区别；林补肝细胞自己合成和摄取两种胆固醇来源，为下一段药物机制提供必需前提。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "L15",
+      "scene": "s6",
+      "intent": "阿凯在知道正常回收后问能否增加，林以药物举例。",
+      "oral_evidence": "‘多收一点’／‘take up more’只推一步；回答先‘有些药／Some medicines’后‘比如／one example’，没有把他汀当阿凯已经必须服用的方案。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "L26",
+      "scene": "s6",
+      "intent": "补完抑制合成为何能促进 LDL 清除。",
+      "oral_evidence": "‘细胞里的胆固醇少了’／‘With less cholesterol inside’直接承接上句结果，再到受体增多和摄取增加；不是同义重复。",
+      "finding": "natural_core_mechanism_keep"
+    },
+    {
+      "id": "L19",
+      "scene": "s6",
+      "intent": "知道药物作用后，阿凯问身体还可能受什么影响。",
+      "oral_evidence": "‘这个药／it’可回指 L15 的他汀；回答先给多数人的情况再解释肌肉痛的归因，回应的是担忧而不是无缘由报副作用。",
+      "finding": "natural"
+    },
+    {
+      "id": "L20",
+      "scene": "s6",
+      "intent": "林补充同一副作用问题的其他重要项目。",
+      "oral_evidence": "‘还有／too’接 L19；每项分别有不等于肝损伤、小幅风险的限定。两条信息较密但仍属于原问题，不要求硬插阿凯一问来显得活泼。",
+      "finding": "dense_but_coherent"
+    },
+    {
+      "id": "L21",
+      "scene": "s6",
+      "intent": "阿凯把药物担心变成将来若被医生建议时应准备什么。",
+      "oral_evidence": "‘以后要是／If…someday’是明确条件，未先接受用药；林答正在吃的药、补充剂和复查安排，均对应就诊准备。",
+      "finding": "natural"
+    },
+    {
+      "id": "L22",
+      "scene": "s6",
+      "intent": "阿凯进一步问出现刚听过的肌肉症状时怎么办。",
+      "oral_evidence": "提到肌肉痛是再次出现，但新问句‘要是吃了…呢／What if…after starting’把主题从是否由药造成转成如何处理，林也给出联系医生评估这一新信息。",
+      "finding": "natural_not_duplicate"
+    },
+    {
+      "id": "L24",
+      "scene": "s6",
+      "intent": "林在一般肌痛处理之后区分需要尽快就医的严重警号。",
+      "oral_evidence": "‘严重…很少见。但如果’／‘rare. But’区分常见担忧和紧急情形；末句与长期随访相关，虽属连续解释，仍是在给上一问补必要程度差别。",
+      "finding": "natural_not_duplicate"
+    },
+    {
+      "id": "V29",
+      "scene": "s7",
+      "intent": "阿凯要求知道改变 LDL 是否真的改善结局，而不止理解机制和副作用。",
+      "oral_evidence": "‘真的／actually’与‘有试验／Have trials’提出证据层的新问题；前面没有讲过临床试验，回答没有空转重复。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V33",
+      "scene": "s7",
+      "intent": "林限制群体结果适用于阿凯个人的程度。",
+      "oral_evidence": "‘不过／But’具体限定上一句研究结果；‘你身上／you’把谈话回到面前的人。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V35",
+      "scene": "s8",
+      "intent": "林把‘具体情况’落到医生会问的病史和家族史。",
+      "oral_evidence": "‘还会问／will also ask’可接前面的个人判断和 L21 的就诊准备，不需要被删镜头先列另一套项目；答案列两类资料后说明用途。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V36",
+      "scene": "s8",
+      "intent": "阿凯决定带旧报告，把长期 LDL 暴露和个人风险带进真实就诊。",
+      "oral_evidence": "‘以前的报告也带上／older reports too’回收 V01 报告与 V11 的年复一年；他提出问医生而非自行判定风险，未学先知问题不成立。",
+      "finding": "natural_keep"
+    },
+    {
+      "id": "V38",
+      "scene": "s8",
+      "intent": "无对白。",
+      "oral_evidence": "输入没有该镜提示文字，不能用标题推定提示已经有效展示。",
+      "finding": "no_dialogue_not_assessed"
+    }
+  ],
+  "adjacent_shot_coverage": [
+    {
+      "from": "V01",
+      "to": "V02",
+      "finding": "报告异常→年轻不胖仍为何有斑块风险，动机连续。"
+    },
+    {
+      "from": "V02",
+      "to": "V03",
+      "finding": "怎样造成斑块→跟一颗颗粒看进入和留下，回应成立。"
+    },
+    {
+      "from": "V03",
+      "to": "V04",
+      "finding": "跟踪目标→进入血中找不到目标，文字连续，空间落实待画面。"
+    },
+    {
+      "from": "V04",
+      "to": "V06",
+      "finding": "放大慢放→看见小点及内含物，观察结果兑现动作。"
+    },
+    {
+      "from": "V06",
+      "to": "V08",
+      "finding": "脂蛋白颗粒→其中一种 LDL 与表面蛋白，分类关系清楚。"
+    },
+    {
+      "from": "V08",
+      "to": "V10",
+      "finding": "认出 LDL→回看 LDL-C 报告含义，短暂回接开头而非知识断口。"
+    },
+    {
+      "from": "V10",
+      "to": "V11",
+      "finding": "带着胆固醇的量→胆固醇有用途为何叫坏，疑问有前提。"
+    },
+    {
+      "from": "V11",
+      "to": "V12",
+      "finding": "长期偏多提高壁内斑块风险→看颗粒跨过内衬，接主问题。"
+    },
+    {
+      "from": "V12",
+      "to": "V13",
+      "finding": "完整内皮仍可穿过→囊泡跨细胞过程，直接解释。"
+    },
+    {
+      "from": "V13",
+      "to": "V14",
+      "finding": "进入壁内→进来后有的离开有的停下，观察引出滞留。"
+    },
+    {
+      "from": "V14",
+      "to": "V15",
+      "finding": "结合而留下→问结合什么并回认表面蛋白，删选没有丢失 ApoB100 前提。"
+    },
+    {
+      "from": "V15",
+      "to": "V16",
+      "finding": "颗粒结合滞留→细胞摄取及处理不足，没有要求观众已认识该细胞名称。"
+    },
+    {
+      "from": "V16",
+      "to": "V18",
+      "finding": "细胞积脂→多年后脂质、细胞和纤维组织形成斑块，时间跳跃由口头明确交代。"
+    },
+    {
+      "from": "V18",
+      "to": "V19",
+      "finding": "斑块形成→表层裂开会怎样；表层指认仍待画面，文字没有先知名词。"
+    },
+    {
+      "from": "V19",
+      "to": "V20",
+      "finding": "血栓阻流的后果→能否减少颗粒进入留下，返回可改变的上游机制。"
+    },
+    {
+      "from": "V20",
+      "to": "V23",
+      "finding": "减少 LDL 可少积累→问从哪里着手，目的连续。"
+    },
+    {
+      "from": "V23",
+      "to": "L16",
+      "finding": "承诺来源与清除→先说明 VLDL 来源，非突然插入肝脏百科。"
+    },
+    {
+      "from": "L16",
+      "to": "L25",
+      "finding": "来源→已经在血中的颗粒如何清除，兑现先前成对问题。"
+    },
+    {
+      "from": "L25",
+      "to": "L15",
+      "finding": "正常受体摄取且肝细胞有自身合成→能否多回收→他汀少合成，药物前提齐全。"
+    },
+    {
+      "from": "L15",
+      "to": "L26",
+      "finding": "药物抑制合成→受体增加和回收增加，必须保留的机制后半。"
+    },
+    {
+      "from": "L26",
+      "to": "L19",
+      "finding": "有何作用→有无其他身体影响，是合理担心。"
+    },
+    {
+      "from": "L19",
+      "to": "L20",
+      "finding": "肌肉症状与归因→其他身体影响，连续回答原问题。"
+    },
+    {
+      "from": "L20",
+      "to": "L21",
+      "finding": "知道风险→若医生建议该准备什么，条件性发问不等于已决定用药。"
+    },
+    {
+      "from": "L21",
+      "to": "L22",
+      "finding": "常规就诊准备→开始后若出现肌痛怎么办，范围递进。"
+    },
+    {
+      "from": "L22",
+      "to": "L24",
+      "finding": "一般肌痛联系医生→严重症状尽快就医，给程度差异，非重复同一处理。"
+    },
+    {
+      "from": "L24",
+      "to": "V29",
+      "finding": "副作用处置结束→追问总体上是否真有心梗获益，转证据层清楚但间隔偏长；非必改。"
+    },
+    {
+      "from": "V29",
+      "to": "V33",
+      "finding": "试验群体获益→群体平均不能保证个人获益，限定所指清楚。"
+    },
+    {
+      "from": "V33",
+      "to": "V35",
+      "finding": "个人情况→病史和家族史例子，实质续接，无须被删镜头补前提。"
+    },
+    {
+      "from": "V35",
+      "to": "V36",
+      "finding": "医生要收集个人信息→阿凯带旧报告问长期风险，回收开场动机。"
+    },
+    {
+      "from": "V36",
+      "to": "V38",
+      "finding": "行动落点→无对白尾镜，未核验提示。"
+    }
+  ],
+  "cross_language_findings": [
+    "中文和英文在关键因果及提问动机上一致，没有出现一版需要被删镜补前提而另一版不需要的情况。",
+    "中文的‘那’和英文的‘So/But’多数分别承担推断、承接或反差，不是连续空转问答；不能仅数连接词判机械。",
+    "林在 V12→V13、V15→V16→V18、L15→L26、L19→L20 等处连续解释，但每组在推进同一机制或回答一个尚未回答完的问题，现阶段不应为增加闲聊强插阿凯台词。",
+    "V10、L16、V15 是较密的解释镜；名字都有对象和功能，建议靠原定观察停顿与画面落实，文字层不判必改。实际语速、停顿、发音和观众能否跟上均未听审。"
+  ],
+  "selection_changes_assessment": {
+    "knowledge_gaps": [],
+    "unearned_character_knowledge": [],
+    "drug_transition": "V20→V23→L16→L25→L15→L26 的动机与机制链完整；药物是增加肝脏回收的例子，没有直接从血管斑块跳到吃药。",
+    "retain_to_avoid_breaks": [
+      {
+        "shots": [
+          "V08",
+          "V15"
+        ],
+        "reason": "前者让阿凯有理由认出后者的表面蛋白；留其首次指认，后文就不是未学先知。"
+      },
+      {
+        "shots": [
+          "V10"
+        ],
+        "reason": "保住报告 LDL-C 与颗粒数量的区别，不为缩短时长删掉报告主线的信息。"
+      },
+      {
+        "shots": [
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V18"
+        ],
+        "reason": "保住进入、部分滞留、结合、摄取仍可积累、多年成块的因果顺序；不能把这些都算作斑块的重复解释。"
+      },
+      {
+        "shots": [
+          "V23",
+          "L16",
+          "L25",
+          "L15",
+          "L26"
+        ],
+        "reason": "来源、正常回收、自身合成与药物作用组成前提链。尤其 L25 的最后一句和 L26 不能因林连续说话而删掉。"
+      },
+      {
+        "shots": [
+          "V29",
+          "V33",
+          "V35",
+          "V36"
+        ],
+        "reason": "机制证据、群体与个人差别、就诊资料和行动落点各做一件事，彼此不能替代。"
+      }
+    ],
+    "optional_cuts": [
+      {
+        "shots": [
+          "L22",
+          "L24"
+        ],
+        "priority": "optional_only_not_recommended_for_duration_alone",
+        "nominal_saved_seconds": {
+          "zh": 29,
+          "en": 35
+        },
+        "new_join": "L21→V29",
+        "reason": "若后续实际观看证明副作用处置段抢走主问题，可整对删去普通肌痛处理及严重警号，保留 L19/L20 的影响与 L21 的医生评估准备，再转临床证据。新接话前提成立。",
+        "tradeoff": "会丢失具体症状分级和就医警号，属于实质信息损失。当前没有必须删它们的文字证据；用户效果优先、不限时长时倾向保留。",
+        "do_not_cut_singly": "只删 L22 保留 L24 虽可理解，但一般症状到严重警号的层次变弱；只删 L24 则保留处置但丢紧急警号。两种都不能当作无损去重复。"
+      }
+    ]
+  },
+  "unresolved_checks": [
+    "必须在当前实际中英文预览中核验开场15秒的画面、语速和进入动机；本报告不授予该闸门通过。",
+    "V03/V04/V06/V12/V14/V15/V16/V19 的‘里面、这个、那条、上面这层’依赖当镜画面指认，本报告只确认文字前提，未确认镜头兑现。",
+    "V38 输入无对白或提示文本，片尾文字未核验。",
+    "副作用段是否在实际观看中压住主问题，需要完整预览冷看；仅文字不能证明过长就必须删。"
+  ],
+  "reviewer_confirmation": "以上为本人对当前输入双语逐镜及相邻话轮的文字候选检查；未借用旧审稿结论，未改写任何输入句子或推荐重新生成对白。",
+  "turn_coverage": {
+    "zh": [
+      {
+        "turn_id": "zh/V01/1",
+        "shot_id": "V01",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "林，你帮我看看。这项LDL标高了，我以前都没怎么在意。",
+        "intent_and_oral_assessment_ref": "V01",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/V02/1",
+        "shot_id": "V02",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "可我才二十八，也不胖。LDL偏高，怎么会让血管里长斑块？",
+        "intent_and_oral_assessment_ref": "V02",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/V03/1",
+        "shot_id": "V03",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "那我们跟着一颗 LDL 看看。它怎么进去，又为什么会留在里面？",
+        "intent_and_oral_assessment_ref": "V03",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V04/1",
+        "shot_id": "V04",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "红细胞我看见了，LDL在哪儿呢？",
+        "intent_and_oral_assessment_ref": "V04",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V04/2",
+        "shot_id": "V04",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "LDL比红细胞小得多，现在还看不见。我们再放大一点，把画面放慢。",
+        "intent_and_oral_assessment_ref": "V04",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V06/1",
+        "shot_id": "V06",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "这些小点都是什么？怎么里面还装着东西？",
+        "intent_and_oral_assessment_ref": "V06",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V06/2",
+        "shot_id": "V06",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "这是脂蛋白颗粒。胆固醇、甘油三酯不容易溶在血浆里，就靠这样的颗粒运送。",
+        "intent_and_oral_assessment_ref": "V06",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V08/1",
+        "shot_id": "V08",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "LDL就是其中一种。看它表面这条蛋白，叫ApoB100。等它进了血管壁，我们还会看到这条蛋白起作用。",
+        "intent_and_oral_assessment_ref": "V08",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V10/1",
+        "shot_id": "V10",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "报告上这个 LDL-C，量的是血里 LDL 带着的胆固醇。拿同样多的血来比，带的胆固醇越多，这个数就越高。它不是在数 LDL 有几颗。",
+        "intent_and_oral_assessment_ref": "V10",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V11/1",
+        "shot_id": "V11",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "可身体不也需要胆固醇吗？那为什么把LDL叫“坏胆固醇”？",
+        "intent_and_oral_assessment_ref": "V11",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V11/2",
+        "shot_id": "V11",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "身体拿胆固醇来搭细胞膜，也拿它做一些别的东西，所以它本身不是坏东西。可如果LDL一直偏多，年复一年，血管壁里长斑块的风险就会往上走。",
+        "intent_and_oral_assessment_ref": "V11",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V12/1",
+        "shot_id": "V12",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "这层看着没破啊，LDL怎么进去的？",
+        "intent_and_oral_assessment_ref": "V12",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V12/2",
+        "shot_id": "V12",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "这层就是内皮。就算没有破口，LDL 也能穿过去。",
+        "intent_and_oral_assessment_ref": "V12",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V13/1",
+        "shot_id": "V13",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "看这个内皮细胞。它用一个小囊泡把 LDL 包进去，送到另一侧再放出来。这个过程叫转胞吞。",
+        "intent_and_oral_assessment_ref": "V13",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V14/1",
+        "shot_id": "V14",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "哎，这几颗不是都进来了吗？怎么有的又出去了……这颗怎么不走了？",
+        "intent_and_oral_assessment_ref": "V14",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V14/2",
+        "shot_id": "V14",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "有的LDL会跟血管壁里的物质结合，留在这里。没被留住、或者结合不牢的，仍然可能离开。",
+        "intent_and_oral_assessment_ref": "V14",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V15/1",
+        "shot_id": "V15",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "它粘在什么上了？是刚才那条蛋白在起作用？",
+        "intent_and_oral_assessment_ref": "V15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V15/2",
+        "shot_id": "V15",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "看，它表面的 ApoB100 跟这条糖链结合了。糖链是血管壁里蛋白聚糖的一部分。两边的电荷相互吸引，颗粒就可能留在这里。",
+        "intent_and_oral_assessment_ref": "V15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V16/1",
+        "shot_id": "V16",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "看，这个细胞把刚才留下的 LDL 吞进去了。",
+        "intent_and_oral_assessment_ref": "V16",
+        "finding": "natural_keep_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V16/2",
+        "shot_id": "V16",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "但吞进去，不等于就把脂质清走了。进来的脂质要是比它能处理、运走的多，就会积在细胞里。",
+        "intent_and_oral_assessment_ref": "V16",
+        "finding": "natural_keep_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V18/1",
+        "shot_id": "V18",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "很多年下来，积在这里的脂质，加上细胞和纤维组织，慢慢就形成了这样的斑块。",
+        "intent_and_oral_assessment_ref": "V18",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V19/1",
+        "shot_id": "V19",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "上面这层要是裂了，会怎么样？",
+        "intent_and_oral_assessment_ref": "V19",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V19/2",
+        "shot_id": "V19",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "有些斑块破裂后，会让这里形成血栓。血栓可能挡住血流。",
+        "intent_and_oral_assessment_ref": "V19",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "zh/V20/1",
+        "shot_id": "V20",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那我把血里的 LDL 降下来，以后进到血管壁里、留在里面的也会少吗？",
+        "intent_and_oral_assessment_ref": "V20",
+        "finding": "natural_confirmation"
+      },
+      {
+        "turn_id": "zh/V20/2",
+        "shot_id": "V20",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "对。血里的 LDL 少了，能进入血管壁、留在里面的颗粒也就少了。这样可以减少以后的积累。",
+        "intent_and_oral_assessment_ref": "V20",
+        "finding": "natural_confirmation"
+      },
+      {
+        "turn_id": "zh/V23/1",
+        "shot_id": "V23",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那我想让血里的 LDL 少一点，得从哪儿下手？",
+        "intent_and_oral_assessment_ref": "V23",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V23/2",
+        "shot_id": "V23",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "我们去肝脏看看，先弄清血里的 LDL 从哪儿来，又是怎么被收走的。",
+        "intent_and_oral_assessment_ref": "V23",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L16/1",
+        "shot_id": "L16",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "肝脏会把脂质装进一种颗粒，放到血里。它叫 VLDL，也就是极低密度脂蛋白，主要运送甘油三酯，也带着胆固醇。甘油三酯逐步被分解后，其中一部分 VLDL 会继续变化，成为 LDL。",
+        "intent_and_oral_assessment_ref": "L16",
+        "finding": "dense_but_coherent_keep"
+      },
+      {
+        "turn_id": "zh/L25/1",
+        "shot_id": "L25",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那已经在血里的 LDL，肝脏怎么把它收回去？",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L25/2",
+        "shot_id": "L25",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "LDL 会先和肝细胞表面的 LDL 受体结合，再被收进细胞里。",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L25/3",
+        "shot_id": "L25",
+        "local_line": 3,
+        "speaker": "林",
+        "text": "肝细胞也需要胆固醇。一部分自己合成，一部分就这样从血里的 LDL 中获得。",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L15/1",
+        "shot_id": "L15",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "有办法让肝细胞多收一点 LDL 吗？",
+        "intent_and_oral_assessment_ref": "L15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L15/2",
+        "shot_id": "L15",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "可以，有些药就能影响这个过程，比如他汀。它先抑制肝细胞合成胆固醇时需要的一个关键酶，让细胞少合成一些胆固醇。",
+        "intent_and_oral_assessment_ref": "L15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/L26/1",
+        "shot_id": "L26",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "细胞里的胆固醇少了，就会增加表面的 LDL 受体。受体多了，就能从血里收走更多 LDL。",
+        "intent_and_oral_assessment_ref": "L26",
+        "finding": "natural_core_mechanism_keep"
+      },
+      {
+        "turn_id": "zh/L19/1",
+        "shot_id": "L19",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那吃这个药，身体会不会有别的影响？",
+        "intent_and_oral_assessment_ref": "L19",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/L19/2",
+        "shot_id": "L19",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "大多数人吃着不会有明显不适。有的人会肌肉疼，但也可能有运动等别的原因，不能一疼就认定是药造成的。",
+        "intent_and_oral_assessment_ref": "L19",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/L20/1",
+        "shot_id": "L20",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "还有人会出现肝酶升高，但这不等于已经有了肝损伤。血糖也可能上升，患上糖尿病的风险会小幅增加。",
+        "intent_and_oral_assessment_ref": "L20",
+        "finding": "dense_but_coherent"
+      },
+      {
+        "turn_id": "zh/L21/1",
+        "shot_id": "L21",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那医生以后要是建议我吃，我需要做些什么？",
+        "intent_and_oral_assessment_ref": "L21",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/L21/2",
+        "shot_id": "L21",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "先把正在吃的药和补充剂告诉医生，查查有没有相互影响。血脂、肝酶和血糖该怎么复查，也要按你的情况安排。",
+        "intent_and_oral_assessment_ref": "L21",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "zh/L22/1",
+        "shot_id": "L22",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "要是吃了肌肉疼呢？",
+        "intent_and_oral_assessment_ref": "L22",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "zh/L22/2",
+        "shot_id": "L22",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "有说不清原因的肌肉疼或无力，就联系医生评估，必要时做检查。医生可以调整剂量、换药，或者考虑其他降脂药。",
+        "intent_and_oral_assessment_ref": "L22",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "zh/L24/1",
+        "shot_id": "L24",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "严重的肌肉损伤很少见。但如果疼得很厉害、明显没力气，或者尿变成茶色，要尽快就医，别硬撑。后续用药要和医生商量，别自己长期停药不管。",
+        "intent_and_oral_assessment_ref": "L24",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "zh/V29/1",
+        "shot_id": "V29",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那把LDL降下来，真的能少一些心梗吗？有试验看过吗？",
+        "intent_and_oral_assessment_ref": "V29",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V29/2",
+        "shot_id": "V29",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "有。临床试验看过，降低 LDL 的那组人，心梗这类问题确实少了。",
+        "intent_and_oral_assessment_ref": "V29",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V33/1",
+        "shot_id": "V33",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "不过，这是研究里一群人的平均结果。放到你身上能有多大获益，还得看你的具体情况。",
+        "intent_and_oral_assessment_ref": "V33",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V35/1",
+        "shot_id": "V35",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "医生还会问，你有没有得过心血管病，家里有没有人年纪很轻就发病。结合这些情况，才好判断降低 LDL 对你能有多大帮助。",
+        "intent_and_oral_assessment_ref": "V35",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "zh/V36/1",
+        "shot_id": "V36",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "那我下次把以前的报告也带上，问问医生：这个数高多久了，对我的风险有什么影响。",
+        "intent_and_oral_assessment_ref": "V36",
+        "finding": "natural_keep"
+      }
+    ],
+    "en": [
+      {
+        "turn_id": "en/V01/1",
+        "shot_id": "V01",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "Lin, can you have a look? My LDL's flagged as high. I never really paid much attention to it.",
+        "intent_and_oral_assessment_ref": "V01",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/V02/1",
+        "shot_id": "V02",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "But I'm only twenty-eight, and I'm not overweight. How does high LDL lead to plaque in an artery?",
+        "intent_and_oral_assessment_ref": "V02",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/V03/1",
+        "shot_id": "V03",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Let's follow one LDL particle and see how it gets in, and why it might stay there.",
+        "intent_and_oral_assessment_ref": "V03",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V04/1",
+        "shot_id": "V04",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "I can see the red blood cells. Where's the LDL?",
+        "intent_and_oral_assessment_ref": "V04",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V04/2",
+        "shot_id": "V04",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "LDL particles are much smaller than red blood cells. We can't see them at this scale. Let's zoom in more and slow things down.",
+        "intent_and_oral_assessment_ref": "V04",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V06/1",
+        "shot_id": "V06",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "What are all these little dots? And what's that stuff inside them?",
+        "intent_and_oral_assessment_ref": "V06",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V06/2",
+        "shot_id": "V06",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Those are lipoprotein particles. Cholesterol and triglycerides don't dissolve easily in blood plasma, so they travel in these particles.",
+        "intent_and_oral_assessment_ref": "V06",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V08/1",
+        "shot_id": "V08",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "LDL is one type. See this protein on its surface? It's called ApoB100. We'll see what it does when the particle enters the artery wall.",
+        "intent_and_oral_assessment_ref": "V08",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V10/1",
+        "shot_id": "V10",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "LDL-C measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDL-C. It isn't a count of LDL particles.",
+        "intent_and_oral_assessment_ref": "V10",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V11/1",
+        "shot_id": "V11",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "But doesn't the body need cholesterol? Why do people call LDL ‘bad cholesterol,’ then?",
+        "intent_and_oral_assessment_ref": "V11",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V11/2",
+        "shot_id": "V11",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Your body uses cholesterol to build cell membranes and do other useful jobs. It isn't harmful just because it's there. The concern is having too much LDL year after year—that raises the chance of plaque building up in artery walls.",
+        "intent_and_oral_assessment_ref": "V11",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V12/1",
+        "shot_id": "V12",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "That lining doesn't look damaged. How did the LDL get through?",
+        "intent_and_oral_assessment_ref": "V12",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V12/2",
+        "shot_id": "V12",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "This layer is the endothelium. LDL can cross it even when there's no damage.",
+        "intent_and_oral_assessment_ref": "V12",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V13/1",
+        "shot_id": "V13",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell and releases it on the other side. That's called transcytosis.",
+        "intent_and_oral_assessment_ref": "V13",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V14/1",
+        "shot_id": "V14",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "Wait, they all got in. Some are heading back out… but this one's just stopped. Why?",
+        "intent_and_oral_assessment_ref": "V14",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V14/2",
+        "shot_id": "V14",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Some LDL binds to material in the artery wall and stays here. Particles that aren't retained, or don't bind as strongly, may still leave.",
+        "intent_and_oral_assessment_ref": "V14",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V15/1",
+        "shot_id": "V15",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "What's it stuck to? Is that protein on the outside involved?",
+        "intent_and_oral_assessment_ref": "V15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V15/2",
+        "shot_id": "V15",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "See how the ApoB100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+        "intent_and_oral_assessment_ref": "V15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V16/1",
+        "shot_id": "V16",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Look, this cell has taken up the LDL that stayed behind.",
+        "intent_and_oral_assessment_ref": "V16",
+        "finding": "natural_keep_visual_dependent"
+      },
+      {
+        "turn_id": "en/V16/2",
+        "shot_id": "V16",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it.",
+        "intent_and_oral_assessment_ref": "V16",
+        "finding": "natural_keep_visual_dependent"
+      },
+      {
+        "turn_id": "en/V18/1",
+        "shot_id": "V18",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Over many years, lipids build up here. Together with cells and fibrous tissue, they can form a plaque like this.",
+        "intent_and_oral_assessment_ref": "V18",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V19/1",
+        "shot_id": "V19",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "What happens if that layer on top tears?",
+        "intent_and_oral_assessment_ref": "V19",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V19/2",
+        "shot_id": "V19",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "When some plaques rupture, a blood clot can form here. That clot can block blood flow.",
+        "intent_and_oral_assessment_ref": "V19",
+        "finding": "natural_visual_dependent"
+      },
+      {
+        "turn_id": "en/V20/1",
+        "shot_id": "V20",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "So if I lower my LDL, will fewer of those particles get into the artery wall and stay there?",
+        "intent_and_oral_assessment_ref": "V20",
+        "finding": "natural_confirmation"
+      },
+      {
+        "turn_id": "en/V20/2",
+        "shot_id": "V20",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time.",
+        "intent_and_oral_assessment_ref": "V20",
+        "finding": "natural_confirmation"
+      },
+      {
+        "turn_id": "en/V23/1",
+        "shot_id": "V23",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "So if I want less LDL in my blood, where do I start?",
+        "intent_and_oral_assessment_ref": "V23",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V23/2",
+        "shot_id": "V23",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Let's go to the liver and see where LDL in the blood comes from, and how it gets taken out.",
+        "intent_and_oral_assessment_ref": "V23",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L16/1",
+        "shot_id": "L16",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "The liver releases particles called VLDL, or very-low-density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+        "intent_and_oral_assessment_ref": "L16",
+        "finding": "dense_but_coherent_keep"
+      },
+      {
+        "turn_id": "en/L25/1",
+        "shot_id": "L25",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "How does the liver take back LDL that's already in the blood?",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L25/2",
+        "shot_id": "L25",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "LDL binds to LDL receptors on the surface of liver cells and is taken into the cells.",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L25/3",
+        "shot_id": "L25",
+        "local_line": 3,
+        "speaker": "林",
+        "text": "Liver cells need cholesterol too. They make some themselves and get some from LDL in the blood this way.",
+        "intent_and_oral_assessment_ref": "L25",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L15/1",
+        "shot_id": "L15",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "Is there a way to make the liver cells take up more LDL?",
+        "intent_and_oral_assessment_ref": "L15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L15/2",
+        "shot_id": "L15",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it.",
+        "intent_and_oral_assessment_ref": "L15",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/L26/1",
+        "shot_id": "L26",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "With less cholesterol inside, the cells put more LDL receptors on their surface. More receptors let them take more LDL out of the blood.",
+        "intent_and_oral_assessment_ref": "L26",
+        "finding": "natural_core_mechanism_keep"
+      },
+      {
+        "turn_id": "en/L19/1",
+        "shot_id": "L19",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "Could taking it affect my body in other ways?",
+        "intent_and_oral_assessment_ref": "L19",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/L19/2",
+        "shot_id": "L19",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Most people tolerate statins well. Some have muscle pain, but things like exercise can cause it too. Pain while you're taking a statin doesn't automatically mean the drug caused it.",
+        "intent_and_oral_assessment_ref": "L19",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/L20/1",
+        "shot_id": "L20",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Liver enzymes can rise too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise, with a small increase in the risk of developing diabetes.",
+        "intent_and_oral_assessment_ref": "L20",
+        "finding": "dense_but_coherent"
+      },
+      {
+        "turn_id": "en/L21/1",
+        "shot_id": "L21",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "If my doctor recommends it someday, what would I need to do?",
+        "intent_and_oral_assessment_ref": "L21",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/L21/2",
+        "shot_id": "L21",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "First, tell your doctor about your medicines and supplements so they can check for interactions. Follow-up checks on your cholesterol, liver enzymes and blood sugar should be planned around your situation.",
+        "intent_and_oral_assessment_ref": "L21",
+        "finding": "natural"
+      },
+      {
+        "turn_id": "en/L22/1",
+        "shot_id": "L22",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "What if I get muscle pain after starting it?",
+        "intent_and_oral_assessment_ref": "L22",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "en/L22/2",
+        "shot_id": "L22",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Contact your doctor about unexplained muscle pain or weakness. They can assess it and order tests if needed. They may adjust the dose, change the statin or consider another cholesterol-lowering medicine.",
+        "intent_and_oral_assessment_ref": "L22",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "en/L24/1",
+        "shot_id": "L24",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "Serious muscle injury is rare. But get medical help promptly for severe muscle pain, marked weakness or tea-colored urine. Don't try to push through it. Discuss your treatment with your doctor rather than stopping it long-term without follow-up.",
+        "intent_and_oral_assessment_ref": "L24",
+        "finding": "natural_not_duplicate"
+      },
+      {
+        "turn_id": "en/V29/1",
+        "shot_id": "V29",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "Does lowering LDL actually mean fewer heart attacks? Have trials looked at that?",
+        "intent_and_oral_assessment_ref": "V29",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V29/2",
+        "shot_id": "V29",
+        "local_line": 2,
+        "speaker": "林",
+        "text": "Yes. Clinical trials have measured that. Groups receiving treatment that lowered LDL had fewer heart attacks and other cardiovascular problems.",
+        "intent_and_oral_assessment_ref": "V29",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V33/1",
+        "shot_id": "V33",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "But that's the average result across people in those studies. How much benefit you might get depends on your own situation.",
+        "intent_and_oral_assessment_ref": "V33",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V35/1",
+        "shot_id": "V35",
+        "local_line": 1,
+        "speaker": "林",
+        "text": "A doctor will also ask whether you've had cardiovascular disease, and whether anyone in your family developed it at a young age. Those details help them judge how much lowering LDL might benefit you.",
+        "intent_and_oral_assessment_ref": "V35",
+        "finding": "natural_keep"
+      },
+      {
+        "turn_id": "en/V36/1",
+        "shot_id": "V36",
+        "local_line": 1,
+        "speaker": "阿凯",
+        "text": "I'll take my older reports too, and ask how long my LDL's been high and what that means for my risk.",
+        "intent_and_oral_assessment_ref": "V36",
+        "finding": "natural_keep"
+      }
+    ]
+  },
+  "adjacent_turn_coverage": {
+    "zh": [
+      {
+        "from_turn": "zh/V01/1",
+        "to_turn": "zh/V02/1",
+        "finding": "报告异常→年轻不胖仍为何有斑块风险，动机连续。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V02/1",
+        "to_turn": "zh/V03/1",
+        "finding": "怎样造成斑块→跟一颗颗粒看进入和留下，回应成立。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V03/1",
+        "to_turn": "zh/V04/1",
+        "finding": "跟踪目标→进入血中找不到目标，文字连续，空间落实待画面。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V04/1",
+        "to_turn": "zh/V04/2",
+        "finding": "先‘红细胞我看见了’再问 LDL；英文‘at this scale’指当前可见范围。放大和慢放是在解决眼前看不见，不是无缘由播报动作。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V04/2",
+        "to_turn": "zh/V06/1",
+        "finding": "放大慢放→看见小点及内含物，观察结果兑现动作。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V06/1",
+        "to_turn": "zh/V06/2",
+        "finding": "两个具体所见问题共用同一回答；甘油三酯只用于解释里面运什么，没有当场再讲其机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V06/2",
+        "to_turn": "zh/V08/1",
+        "finding": "脂蛋白颗粒→其中一种 LDL 与表面蛋白，分类关系清楚。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V08/1",
+        "to_turn": "zh/V10/1",
+        "finding": "认出 LDL→回看 LDL-C 报告含义，短暂回接开头而非知识断口。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V10/1",
+        "to_turn": "zh/V11/1",
+        "finding": "带着胆固醇的量→胆固醇有用途为何叫坏，疑问有前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V11/1",
+        "to_turn": "zh/V11/2",
+        "finding": "‘可身体不也需要’／‘But doesn't the body need’是可有的日常常识，不要求他此前在片中学过才可发问；答句由用途到长期风险，未列器官百科。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V11/2",
+        "to_turn": "zh/V12/1",
+        "finding": "长期偏多提高壁内斑块风险→看颗粒跨过内衬，接主问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V12/1",
+        "to_turn": "zh/V12/2",
+        "finding": "‘看着没破’／‘doesn't look damaged’明确是观察而非预知；回答先认出内皮再纠正必须先破损的直觉。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V12/2",
+        "to_turn": "zh/V13/1",
+        "finding": "完整内皮仍可穿过→囊泡跨细胞过程，直接解释。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V13/1",
+        "to_turn": "zh/V14/1",
+        "finding": "进入壁内→进来后有的离开有的停下，观察引出滞留。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V14/1",
+        "to_turn": "zh/V14/2",
+        "finding": "中文‘有的又出去了……这颗’和英文‘Some…this one’保留观察中的差别；不是直接宣布所有 LDL 都会滞留。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V14/2",
+        "to_turn": "zh/V15/1",
+        "finding": "结合而留下→问结合什么并回认表面蛋白，删选没有丢失 ApoB100 前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V15/1",
+        "to_turn": "zh/V15/2",
+        "finding": "中文‘刚才那条蛋白’接 V08，英文‘that protein on the outside’同样有前提；回答按表面蛋白→糖链→电荷吸引，名词多但说明一个结合机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V15/2",
+        "to_turn": "zh/V16/1",
+        "finding": "颗粒结合滞留→细胞摄取及处理不足，没有要求观众已认识该细胞名称。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V16/1",
+        "to_turn": "zh/V16/2",
+        "finding": "两句同属林但‘但／But’接刚发生的吞入；‘进来的…比…多’把积累说成收支差，不是为了省镜突然跳到结论。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V16/2",
+        "to_turn": "zh/V18/1",
+        "finding": "细胞积脂→多年后脂质、细胞和纤维组织形成斑块，时间跳跃由口头明确交代。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V18/1",
+        "to_turn": "zh/V19/1",
+        "finding": "斑块形成→表层裂开会怎样；表层指认仍待画面，文字没有先知名词。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V19/1",
+        "to_turn": "zh/V19/2",
+        "finding": "阿凯只说‘上面这层’／‘that layer on top’，没有未经学习先叫出纤维帽；是基于可见层的假设问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V19/2",
+        "to_turn": "zh/V20/1",
+        "finding": "血栓阻流的后果→能否减少颗粒进入留下，返回可改变的上游机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V20/1",
+        "to_turn": "zh/V20/2",
+        "finding": "答句确实复用问题中的‘进入…留下’，但补出减少以后积累的结论，属于确认推断；单处‘对／Yes’不构成连续填空。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V20/2",
+        "to_turn": "zh/V23/1",
+        "finding": "减少 LDL 可少积累→问从哪里着手，目的连续。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V23/1",
+        "to_turn": "zh/V23/2",
+        "finding": "‘得从哪儿下手’／‘where do I start’是上一轮结论自然留下的操作疑问；没有直接要求开药。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V23/2",
+        "to_turn": "zh/L16/1",
+        "finding": "承诺来源与清除→先说明 VLDL 来源，非突然插入肝脏百科。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L16/1",
+        "to_turn": "zh/L25/1",
+        "finding": "来源→已经在血中的颗粒如何清除，兑现先前成对问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L25/1",
+        "to_turn": "zh/L25/2",
+        "finding": "问‘已经在血里的’／‘already in the blood’与刚讲来源形成区别；林补肝细胞自己合成和摄取两种胆固醇来源，为下一段药物机制提供必需前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L25/2",
+        "to_turn": "zh/L25/3",
+        "finding": "问‘已经在血里的’／‘already in the blood’与刚讲来源形成区别；林补肝细胞自己合成和摄取两种胆固醇来源，为下一段药物机制提供必需前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L25/3",
+        "to_turn": "zh/L15/1",
+        "finding": "正常受体摄取且肝细胞有自身合成→能否多回收→他汀少合成，药物前提齐全。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L15/1",
+        "to_turn": "zh/L15/2",
+        "finding": "‘多收一点’／‘take up more’只推一步；回答先‘有些药／Some medicines’后‘比如／one example’，没有把他汀当阿凯已经必须服用的方案。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L15/2",
+        "to_turn": "zh/L26/1",
+        "finding": "药物抑制合成→受体增加和回收增加，必须保留的机制后半。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L26/1",
+        "to_turn": "zh/L19/1",
+        "finding": "有何作用→有无其他身体影响，是合理担心。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L19/1",
+        "to_turn": "zh/L19/2",
+        "finding": "‘这个药／it’可回指 L15 的他汀；回答先给多数人的情况再解释肌肉痛的归因，回应的是担忧而不是无缘由报副作用。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L19/2",
+        "to_turn": "zh/L20/1",
+        "finding": "肌肉症状与归因→其他身体影响，连续回答原问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L20/1",
+        "to_turn": "zh/L21/1",
+        "finding": "知道风险→若医生建议该准备什么，条件性发问不等于已决定用药。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L21/1",
+        "to_turn": "zh/L21/2",
+        "finding": "‘以后要是／If…someday’是明确条件，未先接受用药；林答正在吃的药、补充剂和复查安排，均对应就诊准备。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L21/2",
+        "to_turn": "zh/L22/1",
+        "finding": "常规就诊准备→开始后若出现肌痛怎么办，范围递进。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L22/1",
+        "to_turn": "zh/L22/2",
+        "finding": "提到肌肉痛是再次出现，但新问句‘要是吃了…呢／What if…after starting’把主题从是否由药造成转成如何处理，林也给出联系医生评估这一新信息。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L22/2",
+        "to_turn": "zh/L24/1",
+        "finding": "一般肌痛联系医生→严重症状尽快就医，给程度差异，非重复同一处理。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/L24/1",
+        "to_turn": "zh/V29/1",
+        "finding": "副作用处置结束→追问总体上是否真有心梗获益，转证据层清楚但间隔偏长；非必改。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V29/1",
+        "to_turn": "zh/V29/2",
+        "finding": "‘真的／actually’与‘有试验／Have trials’提出证据层的新问题；前面没有讲过临床试验，回答没有空转重复。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V29/2",
+        "to_turn": "zh/V33/1",
+        "finding": "试验群体获益→群体平均不能保证个人获益，限定所指清楚。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V33/1",
+        "to_turn": "zh/V35/1",
+        "finding": "个人情况→病史和家族史例子，实质续接，无须被删镜头补前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "zh/V35/1",
+        "to_turn": "zh/V36/1",
+        "finding": "医生要收集个人信息→阿凯带旧报告问长期风险，回收开场动机。",
+        "verdict": "no_text_blocker"
+      }
+    ],
+    "en": [
+      {
+        "from_turn": "en/V01/1",
+        "to_turn": "en/V02/1",
+        "finding": "报告异常→年轻不胖仍为何有斑块风险，动机连续。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V02/1",
+        "to_turn": "en/V03/1",
+        "finding": "怎样造成斑块→跟一颗颗粒看进入和留下，回应成立。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V03/1",
+        "to_turn": "en/V04/1",
+        "finding": "跟踪目标→进入血中找不到目标，文字连续，空间落实待画面。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V04/1",
+        "to_turn": "en/V04/2",
+        "finding": "先‘红细胞我看见了’再问 LDL；英文‘at this scale’指当前可见范围。放大和慢放是在解决眼前看不见，不是无缘由播报动作。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V04/2",
+        "to_turn": "en/V06/1",
+        "finding": "放大慢放→看见小点及内含物，观察结果兑现动作。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V06/1",
+        "to_turn": "en/V06/2",
+        "finding": "两个具体所见问题共用同一回答；甘油三酯只用于解释里面运什么，没有当场再讲其机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V06/2",
+        "to_turn": "en/V08/1",
+        "finding": "脂蛋白颗粒→其中一种 LDL 与表面蛋白，分类关系清楚。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V08/1",
+        "to_turn": "en/V10/1",
+        "finding": "认出 LDL→回看 LDL-C 报告含义，短暂回接开头而非知识断口。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V10/1",
+        "to_turn": "en/V11/1",
+        "finding": "带着胆固醇的量→胆固醇有用途为何叫坏，疑问有前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V11/1",
+        "to_turn": "en/V11/2",
+        "finding": "‘可身体不也需要’／‘But doesn't the body need’是可有的日常常识，不要求他此前在片中学过才可发问；答句由用途到长期风险，未列器官百科。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V11/2",
+        "to_turn": "en/V12/1",
+        "finding": "长期偏多提高壁内斑块风险→看颗粒跨过内衬，接主问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V12/1",
+        "to_turn": "en/V12/2",
+        "finding": "‘看着没破’／‘doesn't look damaged’明确是观察而非预知；回答先认出内皮再纠正必须先破损的直觉。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V12/2",
+        "to_turn": "en/V13/1",
+        "finding": "完整内皮仍可穿过→囊泡跨细胞过程，直接解释。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V13/1",
+        "to_turn": "en/V14/1",
+        "finding": "进入壁内→进来后有的离开有的停下，观察引出滞留。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V14/1",
+        "to_turn": "en/V14/2",
+        "finding": "中文‘有的又出去了……这颗’和英文‘Some…this one’保留观察中的差别；不是直接宣布所有 LDL 都会滞留。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V14/2",
+        "to_turn": "en/V15/1",
+        "finding": "结合而留下→问结合什么并回认表面蛋白，删选没有丢失 ApoB100 前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V15/1",
+        "to_turn": "en/V15/2",
+        "finding": "中文‘刚才那条蛋白’接 V08，英文‘that protein on the outside’同样有前提；回答按表面蛋白→糖链→电荷吸引，名词多但说明一个结合机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V15/2",
+        "to_turn": "en/V16/1",
+        "finding": "颗粒结合滞留→细胞摄取及处理不足，没有要求观众已认识该细胞名称。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V16/1",
+        "to_turn": "en/V16/2",
+        "finding": "两句同属林但‘但／But’接刚发生的吞入；‘进来的…比…多’把积累说成收支差，不是为了省镜突然跳到结论。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V16/2",
+        "to_turn": "en/V18/1",
+        "finding": "细胞积脂→多年后脂质、细胞和纤维组织形成斑块，时间跳跃由口头明确交代。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V18/1",
+        "to_turn": "en/V19/1",
+        "finding": "斑块形成→表层裂开会怎样；表层指认仍待画面，文字没有先知名词。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V19/1",
+        "to_turn": "en/V19/2",
+        "finding": "阿凯只说‘上面这层’／‘that layer on top’，没有未经学习先叫出纤维帽；是基于可见层的假设问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V19/2",
+        "to_turn": "en/V20/1",
+        "finding": "血栓阻流的后果→能否减少颗粒进入留下，返回可改变的上游机制。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V20/1",
+        "to_turn": "en/V20/2",
+        "finding": "答句确实复用问题中的‘进入…留下’，但补出减少以后积累的结论，属于确认推断；单处‘对／Yes’不构成连续填空。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V20/2",
+        "to_turn": "en/V23/1",
+        "finding": "减少 LDL 可少积累→问从哪里着手，目的连续。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V23/1",
+        "to_turn": "en/V23/2",
+        "finding": "‘得从哪儿下手’／‘where do I start’是上一轮结论自然留下的操作疑问；没有直接要求开药。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V23/2",
+        "to_turn": "en/L16/1",
+        "finding": "承诺来源与清除→先说明 VLDL 来源，非突然插入肝脏百科。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L16/1",
+        "to_turn": "en/L25/1",
+        "finding": "来源→已经在血中的颗粒如何清除，兑现先前成对问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L25/1",
+        "to_turn": "en/L25/2",
+        "finding": "问‘已经在血里的’／‘already in the blood’与刚讲来源形成区别；林补肝细胞自己合成和摄取两种胆固醇来源，为下一段药物机制提供必需前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L25/2",
+        "to_turn": "en/L25/3",
+        "finding": "问‘已经在血里的’／‘already in the blood’与刚讲来源形成区别；林补肝细胞自己合成和摄取两种胆固醇来源，为下一段药物机制提供必需前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L25/3",
+        "to_turn": "en/L15/1",
+        "finding": "正常受体摄取且肝细胞有自身合成→能否多回收→他汀少合成，药物前提齐全。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L15/1",
+        "to_turn": "en/L15/2",
+        "finding": "‘多收一点’／‘take up more’只推一步；回答先‘有些药／Some medicines’后‘比如／one example’，没有把他汀当阿凯已经必须服用的方案。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L15/2",
+        "to_turn": "en/L26/1",
+        "finding": "药物抑制合成→受体增加和回收增加，必须保留的机制后半。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L26/1",
+        "to_turn": "en/L19/1",
+        "finding": "有何作用→有无其他身体影响，是合理担心。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L19/1",
+        "to_turn": "en/L19/2",
+        "finding": "‘这个药／it’可回指 L15 的他汀；回答先给多数人的情况再解释肌肉痛的归因，回应的是担忧而不是无缘由报副作用。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L19/2",
+        "to_turn": "en/L20/1",
+        "finding": "肌肉症状与归因→其他身体影响，连续回答原问题。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L20/1",
+        "to_turn": "en/L21/1",
+        "finding": "知道风险→若医生建议该准备什么，条件性发问不等于已决定用药。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L21/1",
+        "to_turn": "en/L21/2",
+        "finding": "‘以后要是／If…someday’是明确条件，未先接受用药；林答正在吃的药、补充剂和复查安排，均对应就诊准备。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L21/2",
+        "to_turn": "en/L22/1",
+        "finding": "常规就诊准备→开始后若出现肌痛怎么办，范围递进。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L22/1",
+        "to_turn": "en/L22/2",
+        "finding": "提到肌肉痛是再次出现，但新问句‘要是吃了…呢／What if…after starting’把主题从是否由药造成转成如何处理，林也给出联系医生评估这一新信息。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L22/2",
+        "to_turn": "en/L24/1",
+        "finding": "一般肌痛联系医生→严重症状尽快就医，给程度差异，非重复同一处理。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/L24/1",
+        "to_turn": "en/V29/1",
+        "finding": "副作用处置结束→追问总体上是否真有心梗获益，转证据层清楚但间隔偏长；非必改。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V29/1",
+        "to_turn": "en/V29/2",
+        "finding": "‘真的／actually’与‘有试验／Have trials’提出证据层的新问题；前面没有讲过临床试验，回答没有空转重复。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V29/2",
+        "to_turn": "en/V33/1",
+        "finding": "试验群体获益→群体平均不能保证个人获益，限定所指清楚。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V33/1",
+        "to_turn": "en/V35/1",
+        "finding": "个人情况→病史和家族史例子，实质续接，无须被删镜头补前提。",
+        "verdict": "no_text_blocker"
+      },
+      {
+        "from_turn": "en/V35/1",
+        "to_turn": "en/V36/1",
+        "finding": "医生要收集个人信息→阿凯带旧报告问长期风险，回收开场动机。",
+        "verdict": "no_text_blocker"
+      }
+    ]
+  },
+  "coverage_validation": {
+    "shots_per_language": {
+      "zh": 31,
+      "en": 31
+    },
+    "spoken_turns_per_language": {
+      "zh": 47,
+      "en": 47
+    },
+    "adjacent_spoken_pairs_per_language": {
+      "zh": 46,
+      "en": 46
+    },
+    "all_shots_accounted_for": true,
+    "silent_shot": "V38",
+    "all_spoken_pairs_accounted_for": true
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "worker_id": "kimi-spoken-revision257-r1",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "completed",
+  "review_basis": {
+    "scope": "按播放顺序审查当前中文双人51句及相邻话轮；script.en.md仅作语义对照。",
+    "video": "已用ReadMediaFile读取当前MP4，容器时长355.917667秒；结合时间轴核对四句短开场和9.333秒入芯。",
+    "actual_audio_listening": false,
+    "capability_boundary": "当前ReadMediaFile没有可验证的真实听音通道，因此本轮只做文本、ASR与时间轴审查，不评价或冒充评价真实音色、声调、发音自然度、口型和修词接缝。",
+    "asr": "核对actual_transcription.text及逐词start/end/speaker_id；ASR的speaker_0对应阿凯、speaker_1对应林。提供转写的source_sha256对应audio/reference254/preview.m4a，不是对当前MP4直接转写。",
+    "timing": "按production_timeline.review254.json的绝对起止时间计算每句时长和去标点、去字母后的字数/秒，并检查ASR逐词与原句的对应。",
+    "talkstyle": "中文逐句按D1字面直达、D2拒绝装饰、D3避免晦涩、D4避免歧义、D5简明、D6有序检查，并检查相邻话轮是否机械复述或替作者总结。明确的科学类比保留，但不豁免无信息增量的拟人化总结。",
+    "dictionary": "当前未连接zh-dict-mcp，未声称完成D1字典验证；疑似修辞按语义保守判断。"
+  },
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/renders/exports/review254/t01_inside_a_chip.zh.teamwork254.mp4",
+      "sha256": "cec29b20944d452636563751aab3da13715d32eba89c710e4c60034043b9328c"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "00e3d8b37c317668f87941c4f3bfc3e75d0a1cf4ab7e738f5f701dfca76a9b85"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "7c89ca915e3c178f016d743d7b8cf1325ca94a21ab3965362015339b422377c5"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/production_timeline.review254.json",
+      "sha256": "4898fc20d9426300116ace44eaec1f8ff7debf29fb20df28ce6797ee5bf7ed07"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/audio/reference254/asr/transcript.json",
+      "sha256": "d3e5814d879701f2910558248396f0326940aecfbeb90ed85237d0ba41d52dde",
+      "asr_source_sha256": "1eb7819b52c0dbaa5160b96c36f1cfc25abe2d6df1746476b3b9fd4d74463f4a"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/revision254/audio_verification.json",
+      "sha256": "a28b4a20567ea19896b9ff98e1178b46a3612094b85e9472c55dc9873990a128",
+      "note": "任务书所写的_internal/reviews/revision254/audio_verification.json不存在；实际读取此现有文件。其asr_flags为空，但本轮独立发现F3。"
+    }
+  ],
+  "lines": [
+    {"id": "l01", "shot": "v7_01", "start": 0.100, "end": 2.171, "verdict": "pass"},
+    {"id": "l02", "shot": "v7_01", "start": 2.221, "end": 4.737, "verdict": "pass"},
+    {"id": "l03", "shot": "v7_02", "start": 4.937, "end": 6.017, "verdict": "pass"},
+    {"id": "l04", "shot": "v7_02", "start": 6.067, "end": 9.233, "verdict": "pass"},
+    {"id": "l10", "shot": "v7_07", "start": 13.933, "end": 18.198, "verdict": "pass"},
+    {"id": "l11", "shot": "v7_07", "start": 18.548, "end": 23.149, "verdict": "pass"},
+    {"id": "l14", "shot": "v7_09", "start": 24.549, "end": 32.947, "verdict": "pass"},
+    {"id": "l15", "shot": "v7_09", "start": 33.297, "end": 35.593, "verdict": "pass"},
+    {"id": "l16", "shot": "v7_10", "start": 36.993, "end": 44.610, "verdict": "pass"},
+    {"id": "l17", "shot": "v7_10", "start": 44.960, "end": 50.537, "verdict": "pass"},
+    {"id": "l18", "shot": "v7_10b", "start": 51.937, "end": 56.705, "verdict": "fail", "finding_ids": ["F1"]},
+    {"id": "l19", "shot": "v7_10b", "start": 57.055, "end": 60.487, "verdict": "pass"},
+    {"id": "l20", "shot": "v7_11", "start": 61.887, "end": 67.288, "verdict": "pass"},
+    {"id": "l21", "shot": "v7_11", "start": 67.638, "end": 70.316, "verdict": "pass"},
+    {"id": "l26", "shot": "v7_14", "start": 71.716, "end": 79.794, "verdict": "pass"},
+    {"id": "l27", "shot": "v7_14", "start": 80.144, "end": 84.644, "verdict": "pass"},
+    {"id": "l28", "shot": "v7_15", "start": 86.044, "end": 92.066, "verdict": "pass"},
+    {"id": "l29", "shot": "v7_15", "start": 92.416, "end": 94.709, "verdict": "pass"},
+    {"id": "l30", "shot": "v7_16", "start": 96.109, "end": 106.277, "verdict": "pass"},
+    {"id": "l31", "shot": "v7_16", "start": 106.627, "end": 109.710, "verdict": "pass"},
+    {"id": "l32", "shot": "v7_17", "start": 111.110, "end": 117.706, "verdict": "pass"},
+    {"id": "l33", "shot": "v7_17", "start": 118.056, "end": 124.911, "verdict": "pass"},
+    {"id": "l34", "shot": "v7_18", "start": 126.311, "end": 134.304, "verdict": "pass"},
+    {"id": "l35", "shot": "v7_18", "start": 134.654, "end": 138.559, "verdict": "pass"},
+    {"id": "l36", "shot": "v7_19", "start": 139.959, "end": 147.833, "verdict": "pass"},
+    {"id": "l37", "shot": "v7_19", "start": 148.183, "end": 153.074, "verdict": "pass"},
+    {"id": "l38", "shot": "v7_20", "start": 154.474, "end": 161.774, "verdict": "pass"},
+    {"id": "l39", "shot": "v7_20", "start": 162.124, "end": 166.210, "verdict": "pass"},
+    {"id": "l40", "shot": "v7_21", "start": 167.610, "end": 173.726, "verdict": "pass"},
+    {"id": "l41", "shot": "v7_21", "start": 174.076, "end": 179.285, "verdict": "pass"},
+    {"id": "l42", "shot": "v7_22", "start": 180.685, "end": 190.703, "verdict": "pass"},
+    {"id": "l43", "shot": "v7_22", "start": 191.053, "end": 195.890, "verdict": "pass"},
+    {"id": "l44", "shot": "v7_23", "start": 197.290, "end": 205.912, "verdict": "pass"},
+    {"id": "l45", "shot": "v7_24", "start": 207.312, "end": 214.309, "verdict": "pass"},
+    {"id": "l46", "shot": "v7_24", "start": 214.659, "end": 219.427, "verdict": "pass"},
+    {"id": "l47", "shot": "v7_25", "start": 220.827, "end": 229.988, "verdict": "pass"},
+    {"id": "l48", "shot": "v7_25", "start": 230.338, "end": 234.608, "verdict": "pass"},
+    {"id": "l49", "shot": "v7_26", "start": 236.008, "end": 250.373, "verdict": "fail", "finding_ids": ["F2"]},
+    {"id": "l50", "shot": "v7_26", "start": 250.723, "end": 254.320, "verdict": "pass"},
+    {"id": "l51", "shot": "v7_27", "start": 255.720, "end": 270.148, "verdict": "fail", "finding_ids": ["F3"]},
+    {"id": "l52", "shot": "v7_27", "start": 270.498, "end": 274.258, "verdict": "pass"},
+    {"id": "l57", "shot": "v7_30", "start": 275.658, "end": 283.623, "verdict": "fail", "finding_ids": ["F4"]},
+    {"id": "l58", "shot": "v7_30", "start": 283.973, "end": 291.343, "verdict": "pass"},
+    {"id": "l59", "shot": "v7_31", "start": 292.743, "end": 301.503, "verdict": "pass"},
+    {"id": "l60", "shot": "v7_31", "start": 301.853, "end": 308.420, "verdict": "pass"},
+    {"id": "l61", "shot": "v7_32", "start": 309.820, "end": 317.088, "verdict": "fail", "finding_ids": ["F5"]},
+    {"id": "l62", "shot": "v7_32", "start": 317.438, "end": 322.974, "verdict": "fail", "finding_ids": ["F5"]},
+    {"id": "l66", "shot": "v7_35", "start": 324.374, "end": 332.955, "verdict": "pass"},
+    {"id": "l67", "shot": "v7_35", "start": 333.305, "end": 337.975, "verdict": "pass"},
+    {"id": "l68", "shot": "v7_36", "start": 339.375, "end": 344.155, "verdict": "pass"},
+    {"id": "l69", "shot": "v7_36", "start": 344.505, "end": 347.101, "verdict": "pass"}
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "lines": ["l18"],
+      "shot": "v7_10b",
+      "time": "51.937-56.705",
+      "dimensions": ["D5", "相邻话轮"],
+      "current": "对。主芯片执行的程序步骤，最后都要靠这里的电路完成。",
+      "reason": "承接l17“最下面这层就是干活的开关？”时，“主芯片执行的程序步骤”是书面化名词串，回答没有先顺着对方说的“干活”落地；整句意思正确，但不像当下接话。",
+      "replacement": "对。主芯片跑程序时，每一步最后都得靠这里的电路完成。"
+    },
+    {
+      "id": "F2",
+      "severity": "blocker",
+      "lines": ["l49"],
+      "shot": "v7_26",
+      "time": "236.008-250.373",
+      "dimensions": ["D5", "D6", "信息倾倒"],
+      "current": "对。你点一下拍照键，镜头后面的感光芯片先把光变成电信号。主芯片按程序把数据送去图像处理区，手头马上要用的数据，先放进临时记忆区。",
+      "reason": "一个话轮连续交代感光芯片、主芯片、图像处理区和临时记忆区四个对象及三次数据去向；58字、14.365秒，语速本身不快，但信息仍集中倾倒。l42已经讲过图像处理区，这里不必再展开一次完整链路。",
+      "replacement": "对。你点一下拍照键，感光芯片先把光变成电信号。主芯片再按程序处理，马上要用的数据先放进临时记忆区。"
+    },
+    {
+      "id": "F3",
+      "severity": "blocker",
+      "lines": ["l51"],
+      "shot": "v7_27",
+      "time": "255.720-270.148；异常ASR为255.780-261.540",
+      "dimensions": ["ASR", "时间轴", "异常语速"],
+      "current": "对。玩游戏也一样，主芯片里有的区域管规则，有的区域管画面，数据还会在另一颗内存芯片里进出。",
+      "reason": "时间轴给这句14.428秒，去标点后40字，仅2.77字/秒；其余50句为3.82-5.38字/秒。ASR在本句开始后先输出“回密语，仔细学一下某一个所有专陈片绿章，成定仓面的，英眉，别人和产出的旧人。”，这段在255.780-261.540且被标为speaker_1，与原稿完全无关；直到262.120才识别出原句“对”。这可能是原音异常，也可能是ASR对非语音段的错误识别，当前无真实听音能力不能二选一，但不能按asr_flags为空放行。",
+      "replacement": "对。玩游戏也一样：主芯片里，有的区域管规则，有的管画面，数据还会进出另一颗内存芯片。",
+      "required_resolution": "先由具备真实听音能力的人核对255.720-262.240的原音。若有异常，重录或替换l51音频并重新做当前成片ASR；若原音正常，也须记录该ASR误识别证据并复核时间轴，不能把改句本身当作音频修复。"
+    },
+    {
+      "id": "F4",
+      "severity": "blocker",
+      "lines": ["l57"],
+      "shot": "v7_30",
+      "time": "275.658-283.623",
+      "dimensions": ["D1", "D5", "作者式总结"],
+      "current": "拉回来看整块主芯片：刚才那些开关和导线，都在给这些功能区打底，得按任务配合才行。",
+      "reason": "“给这些功能区打底”用建筑修辞替代实际关系，“按任务配合”又没有说清楚按什么协调；这句主要替作者收束主题，没有增加超出l58的具体理解。",
+      "replacement": "拉回来看整块主芯片：刚才那些开关和导线组成这些功能区，它们得按程序一起工作。"
+    },
+    {
+      "id": "F5",
+      "severity": "blocker",
+      "lines": ["l61", "l62"],
+      "shot": "v7_32",
+      "time": "309.820-322.974",
+      "dimensions": ["D1", "D5", "相邻话轮", "作者式总结"],
+      "current": "l61：所以，单靠一个小开关可跑不了手机。得有程序指挥主芯片，也得有其他芯片搭把手。l62：原来不是哪一个零件特别聪明，是它们搭在一起，手机才跑得起来。",
+      "reason": "两个相邻话轮连续用“程序指挥”“芯片搭把手”“零件聪明”“搭在一起”作拟人化总结，重复同一个“合作”结论。l61已经完整收束，l62只换一种修辞复述，属于整段会话层面的机械复述。",
+      "replacement": {
+        "l61": "所以，一个小开关跑不了手机。主芯片得按程序运行，其他芯片也得配合。",
+        "l62": "明白了，这些电路和芯片一起工作，手机才能跑起来。"
+      }
+    }
+  ],
+  "blockers": ["F1", "F2", "F3", "F4", "F5"],
+  "blocker_count": 5,
+  "verdict": "fail",
+  "summary": {
+    "coverage": "51/51句及相邻话轮；45句pass，6句因5项finding未过。",
+    "opening": "l01-l04四句合计至9.233秒，问答短、接话自然；v7_06在9.333秒开始缩小落盘，10秒入芯成立。",
+    "targeted_lines": "l14和l30可自然出口；l18书面化。l49信息倾倒，l51另有明确ASR/时序异常。l57、l61-l62仍有修辞化总结和相邻复述；l58-l60可保留。",
+    "asr_and_timing": "除l51外，50句均能在ASR中找到对应内容，未发现整句漏句或角色错配。l29的“一共得有”识别为“一共有”不影响语义；相邻句边界偶有首字落入前一窗口，不构成角色错配。l51原句本身也能被识别，但前面多出5.76秒无对应原稿的speaker_1内容。",
+    "conclusion": "当前版本不能pass。F3必须优先核查真实原音；F1、F2、F4、F5需改口语并复核相关相邻话轮。"
+  },
+  "limits": [
+    "没有真实听音能力，未完成听审；尤其不能判断l51的异常ASR究竟来自原音、背景音乐、静音段还是识别错误。",
+    "提供的ASR输入是preview.m4a，不是当前MP4的直接转写。当前MP4音轨可解码为48kHz单声道AAC，但preview.m4a本地解码报moov atom not found，无法用PCM哈希证明两者音频一致；因此F3是必须在当前成片上复核的阻断疑点，而不是对原音缺陷的断言。",
+    "audio_verification.json记录technical_pass_asr_only和actual_listening=not_reviewed_by_user；本审查不把ASR相似度或空asr_flags当成真实听感通过。",
+    "英文稿只作对照，未做英文母语整集听感或逐句审查。",
+    "未连接zh-dict-mcp，D1字典验证未做；未修改制作源文件，未调用收费服务，未启动子代理。"
+  ]
+}

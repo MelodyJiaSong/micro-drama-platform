@@ -1,0 +1,253 @@
+{
+  "worker_id": "concept-r1",
+  "runtime": "kimi",
+  "independent": true,
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "cb118a6289d058823522dccc51f2c0a86a3fac55a90d8c29198a06ec481d618b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "199e114a1c64ecb9b0efb52618448a6b09808f2202af2437a34647c5fe77e8cf"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "17b854396dc13f69e9a7d941c8fc6e84c7a7613a3b9d886be0fd51362b525348"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "bc1dc627b6616c7e2ab7cb19277600978997d7380f26d289ad2ccd6b847e2744"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/dossier.md",
+      "sha256": "cd7ee4dc8e4554c553b55a01af30ae4ed376721e615920a7e411caf9b790c3e4"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/factcheck_r1.md",
+      "sha256": "2c4b3b4427eb68714a512210e92a2fdc47556bf4c14f67afe15c116fbec1899c"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/factcheck_r2.md",
+      "sha256": "d0d08835e9104e5915f996b473b0681b7c1f455e16b8d317fe65c8a19e72a1de"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C01",
+      "range": "script.md:s1/v7_01-v7_02/l01-l04; script.en.md:s1/l01-l04",
+      "status": "pass",
+      "evidence": [
+        "中文由“什么App都能跑”追问到“靠芯片运行这些程序”，再用“硅片上装满小开关”进入芯片。",
+        "英文保留同一链路：“The chip runs those programs”及“silicon packed with tiny switches”。"
+      ],
+      "reason": "开场先建立手机、App、程序与芯片的关系，没有提前展开开关原理。“什么App都能跑／every app”是人物的情境化夸张提问，不构成本片对任意App兼容性的技术承诺。"
+    },
+    {
+      "id": "C02",
+      "range": "script.md:s2/v7_06-v7_09/l10-l15; script.en.md:s2/l10-l15",
+      "status": "pass",
+      "evidence": [
+        "开关原理只由l14一句解释：“靠电控制电，让电容易或者很难通过，里面没有会动的接点”。",
+        "英文同句为“use electricity to control electricity…No little contacts move inside”，随后中英都以各层用途的问题转向分层。"
+      ],
+      "reason": "符合“开关只一句”的要求；电控电、改变导通难易和无机械接点是适合普通观众的稳妥直觉说明，没有恢复电压、电子分布、继电器或逻辑门细节。l04只是芯片定义，l15是转场，不构成第二次原理讲解。"
+    },
+    {
+      "id": "C03",
+      "range": "script.md:s3/v7_10-v7_15/l16-l29; script.en.md:s3/l16-l29; research/dossier.md:§8; research/factcheck_r1.md:F06/F07",
+      "status": "pass",
+      "evidence": [
+        "l16-l18把底部开关、中部细线、上部较粗线称为按用途观察的三部分，并把App步骤落到器件电路；英文使用“three jobs／three groups”，没有说固定三层。",
+        "l20-l27说明近处细线、上下连接柱、绝缘和设计好的连接位置；英文对应为fine wires、vertical links、insulation及crossing不等于connected。",
+        "l28限定“有些线”越往上越粗，“常”送得更远并承担“一部分”供电；英文同样使用some、often及help deliver power。"
+      ],
+      "reason": "器件在互连下方、低层局部连接、连接柱跨层连接和绝缘隔离的概念链正确。高层线只作较长距离与部分供电的用途限定，没有宣称所有线单调变粗、所有高层线都供电或所有供电都在正面，符合dossier §8及F06/F07的边界。"
+    },
+    {
+      "id": "C04",
+      "range": "script.md:s4/v7_16-v7_19/l30-l37; script.en.md:s4/l30-l37; research/dossier.md:§8; research/factcheck_r1.md:F06",
+      "status": "pass",
+      "evidence": [
+        "l30明确“不同芯片不一样，先进芯片的金属导线可以有十几层”，并直接否定“全芯片只有三层”；英文为“It varies”“more than a dozen”“not a fixed total of three layers”。",
+        "l34把上下分层与平面区域并列，l35-l37转入同一芯片地图上的不同工作区；英文同样使用vertical layers与regions。"
+      ],
+      "reason": "“十几层”用于先进芯片的示例范围，没有绑定某款手机芯片或宣称固定层数，符合F06限定。物理分层与平面分区由侧视到俯视的方向转换清楚区分，三部分只承担认路功能。"
+    },
+    {
+      "id": "C05",
+      "range": "script.md:s5/v7_20-v7_24/l38-l46; script.en.md:s5/l38-l46; research/dossier.md:§8",
+      "status": "pass",
+      "evidence": [
+        "通用计算区被说成承担程序中的许多不同步骤，尤其连续判断；图形区擅长大量相似计算并用于游戏光影，没有说CPU只能串行或GPU只能做图形。",
+        "图像处理区把镜头信息变成照片，暗部与颜色只是例子；AI加速区是否使用明确“要看程序怎么安排／depends on the program”。",
+        "临时记忆区只保存当前要用的数据、减少远处取数，并明确不是长期存照片；英文还使用了small temporary memory areas。"
+      ],
+      "reason": "CPU、GPU、ISP、NPU与缓存均以用途而非术语堆叠呈现，功能边界不过度。缓存描述的是任务执行时的数据局部性，没有宣称长期存储或要求每个App调用全部区域；英文新增small仍符合近处理器缓存的通常语义。"
+    },
+    {
+      "id": "C06A",
+      "range": "script.md:s6/v7_25-v7_27/l47-l52; script.en.md:s6/v7_25-v7_27/l47-l52; beats_v7.md:c06",
+      "status": "pass",
+      "evidence": [
+        "App被解释为“人写好的一整套具体步骤”，芯片照步骤执行而不是猜用户意图；英文补充程序会针对不同情况作选择。",
+        "拍照路径包含镜头信息、图像处理区、临时记忆和屏幕；游戏路径包含规则、画面和临时记忆。l52总结为程序给步骤、不同区域一起动手。"
+      ],
+      "reason": "App与程序协作的主线成立，拍照和游戏只给出简化的不同任务路径，没有要求所有App走同一路径或用遍所有区域。临时记忆在镜头中应理解为运行过程自动形成的数据缓存，不应额外演成程序员手工逐块摆放；现有文字尚未作此过度断言。"
+    },
+    {
+      "id": "C06B",
+      "range": "script.md:s6/v7_30/l57; script.en.md:s6/v7_30/l57; beats_v7.md:c06",
+      "status": "needs_changes",
+      "evidence": [
+        "中文l57：“底下的小开关、上面的导线、各个功能区，少哪一样都不行。”",
+        "英文l57：“The switches below, the wiring above, and all the different regions—none of them can do this alone.”",
+        "beats_v7.md:c06明确“不要求每个App用遍所有区域”，dossier §8也说明AI加速是否调用由程序与任务决定。"
+      ],
+      "reason": "中文“少哪一样都不行”容易被理解为每个功能区对每次任务都不可缺少，绝对化了功能区的作用；英文实际说的是任何一类都不能单独完成，而非每一种区域都不可缺席。中英语义强度不一致，中文也与本片按任务调用区域的限定产生张力。这是唯一阻断项。"
+    },
+    {
+      "id": "C07",
+      "range": "script.md:s7/v7_31-v7_32/l59-l62; script.en.md:s7/l59-l62; research/factcheck_r2.md:§6",
+      "status": "pass",
+      "evidence": [
+        "l59把时钟定义为给计算打拍子，有些手机芯片一秒几十亿拍，同时明确“不是每个开关每拍都要变”。",
+        "英文使用billions of clock cycles a second及“doesn't mean every switch changes on every beat”；l60只说已经按程序跑了很多步。"
+      ],
+      "reason": "符合factcheck_r2 §6给出的GHz到每秒几十亿时钟周期换算及必要限定，没有把时钟频率误当成每个晶体管的保证翻转频率，也没有恢复全屏开关齐闪的旧解释。"
+    },
+    {
+      "id": "C08",
+      "range": "script.md:s8/v7_35-v7_36/l66-l69; script.en.md:s8/l66-l69",
+      "status": "pass",
+      "evidence": [
+        "中英都否定用镊子逐颗装配，改为开关和导线在硅片上整体制造，并以尺寸小、层数多和层间对准收束难点。",
+        "结尾只提出下次看这些开关和一层层导线怎样制造，没有展开未论证的工艺步骤。"
+      ],
+      "reason": "制造收束与本期分层主线一致。“所有区域一起工作”在这里指完整芯片集成后的共同工作能力，不是宣称每个App必须同时调用所有区域；制造细节留到后续，范围合适。"
+    },
+    {
+      "id": "P00",
+      "range": "storyboard/plan_v7.json:全文结构与lines引用",
+      "status": "pass",
+      "evidence": [
+        "JSON可解析，共8场、27个唯一镜头；plan声明line_count为51。",
+        "中文、英文和plan均各有51个台词编号，顺序完全一致；plan中的台词引用无遗漏、无重复，镜头ID无重复。"
+      ],
+      "reason": "分镜对当前双语讲稿的结构映射完整，不存在因删场或改稿造成的台词悬空、错序或旧镜号混入。"
+    },
+    {
+      "id": "P01",
+      "range": "storyboard/plan_v7.json:c01/v7_01-v7_02",
+      "status": "pass",
+      "evidence": [
+        "v7_01用游戏、视频、地图切换支撑手机运行不同程序；v7_02由双人短问答连续推进到主芯片空间。",
+        "两镜分别引用l01-l02与l03-l04，没有额外原理字幕或加法演示。"
+      ],
+      "reason": "画面动作、镜头运动和当前四句开场相互支持，并保留快速入芯节奏。"
+    },
+    {
+      "id": "P02",
+      "range": "storyboard/plan_v7.json:c02/v7_06-v7_09",
+      "status": "pass",
+      "evidence": [
+        "无台词的v7_06只承担缩小落盘和穿过封装剖层；v7_07抬头 reveal 多层金属线、层间连接和绝缘空间。",
+        "v7_09只用一次电流通断变化支撑l14，随后重新抬向层叠结构承接l15，note明确不做亮灭或加法实验。"
+      ],
+      "reason": "三镜把注意从单器件转到多层空间，符合一句开关的要求。v7_09 action末尾“回答凯关于各层用途的问题”应理解为引出下一场回答，本镜实际只提出该问题，不影响事实或镜头支持关系。"
+    },
+    {
+      "id": "P03",
+      "range": "storyboard/plan_v7.json:c03/v7_10-v7_15",
+      "status": "pass",
+      "evidence": [
+        "v7_10与v7_10b在同一剖面中保持底部器件、中部细互连、上部较粗互连的上下关系，并注明三部分只是观察分组。",
+        "v7_11沿细线和真实连接柱连续上升；v7_14以不同高度的交叉线、绝缘材料与指定连接柱对照；v7_15展示较长信号路径和部分供电路径。",
+        "v7_15 note明确“不暗示所有芯片供电都在正面高层”。"
+      ],
+      "reason": "五镜完整支持器件位置、局部与跨层连接、交叉不必然导通及高层线限定用途，空间特效直接服务于概念而非装饰。"
+    },
+    {
+      "id": "P04",
+      "range": "storyboard/plan_v7.json:c04/v7_16-v7_19",
+      "status": "pass",
+      "evidence": [
+        "v7_16展开十几层金属互连并散去三部分分组光圈，note说明层数只是示例范围。",
+        "v7_17用同机位单平面拥堵与多层舒展对照解释向上扩展；v7_18从侧剖面连续升到正俯视，v7_19进入首个工作区。",
+        "v7_18 note明确“功能区不是住在不同楼层”，且不以真实die地图冒充通用布局。"
+      ],
+      "reason": "四镜同时讲清层数不固定、为何需要多层和物理分层与平面分区的区别，升降与环绕镜头适合空间表达。"
+    },
+    {
+      "id": "P05",
+      "range": "storyboard/plan_v7.json:c05/v7_20-v7_24",
+      "status": "pass",
+      "evidence": [
+        "v7_20用不同程序步骤支持通用计算，note说明通用不等于独占；v7_21以大量相似单元并行支持图形区，note避免GPU只能做图形的误读。",
+        "v7_22用同构图夜景前后变化支持图像处理，note承认真实处理更复杂；v7_23增加不经过AI加速区的App路径。",
+        "v7_24以近处快速取数和远处主存往返对照支持临时记忆，并明确不是长期相册。"
+      ],
+      "reason": "五镜分别支撑五类区域的用途和限制，没有把所有工作归给单一区域，也没有把每次拍照或每个App都画成调用AI加速。"
+    },
+    {
+      "id": "P06",
+      "range": "storyboard/plan_v7.json:c06/v7_25-v7_30",
+      "status": "needs_changes",
+      "evidence": [
+        "v7_25把App展开为动作与选择链，v7_26和v7_27分别沿同一芯片地图展示拍照与游戏路径；这些镜头支持l47-l52。",
+        "v7_30 action让底部器件、上方互连和俯视区域共同显现，这一画面本身可支持分层与分区共存。",
+        "但v7_30标题沿用“分层和分区缺一不可”，其引用l57的中文又有“各个功能区，少哪一样都不行”。"
+      ],
+      "reason": "前三镜无需概念修改；v7_30需要随中文l57把标题和表达改成“单靠开关、导线或任一区域都不够，要按任务协作”一类较弱且准确的意思，避免画面总结被理解为每个任务必须调用所有功能区。现有共同存在的整体画面可保留。"
+    },
+    {
+      "id": "P07",
+      "range": "storyboard/plan_v7.json:c07/v7_31-v7_32",
+      "status": "pass",
+      "evidence": [
+        "v7_31只让部分电路随当前信号改变、其他保持不动，camera明确“不用每个开关全屏齐闪”，note重申几十亿拍不等于每个晶体管每拍翻转。",
+        "v7_32在同一芯片空间回顾底部器件、多层连线、不同区域、程序步骤和数据路径。"
+      ],
+      "reason": "两镜分别支撑时钟限定和全片讲回，没有新增术语或旧式全屏亮灭演示。"
+    },
+    {
+      "id": "P08",
+      "range": "storyboard/plan_v7.json:c08/v7_35-v7_36",
+      "status": "pass",
+      "evidence": [
+        "v7_35以器件和互连在硅上逐层形成、相邻层对准和完整芯片收束，引用l66-l67。",
+        "v7_36连续回到书桌托盘与手机，以制造提问结束，并注明声音须与当前讲稿匹配。"
+      ],
+      "reason": "两镜支持整体制造与下期钩子，没有插入未经讲稿支持的工艺细节；本地回程只复用画面，不以外部素材事实证明当前配音已匹配。"
+    },
+    {
+      "id": "P09",
+      "range": "script.md; script.en.md; beats_v7.md; storyboard/plan_v7.json:旧1+1、二进制、亮灭与接法实验残留检查",
+      "status": "pass",
+      "evidence": [
+        "“1+1”只在plan的visual_rules禁用说明出现；“一加一”“二进制”“接法实验”只在script导言或beats的删减目标中出现。",
+        "“亮灭”只在script导言、beats删减说明、v7_09禁止加法与亮灭的note中出现；v7_31使用的是禁止“每个开关全屏齐闪”的反向约束。",
+        "27镜的action和camera没有一排开关亮灭编码、二进制、接法实验或1+1运算步骤；区域点亮、微亮白边和信号光迹用于空间指认，不是旧亮灭编码。"
+      ],
+      "reason": "未发现旧教学内容作为实际台词或镜头动作残留；禁用说明本身不构成恢复旧内容。"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B01",
+      "range": "script.md:s6/v7_30/l57; script.en.md:s6/v7_30/l57; storyboard/plan_v7.json:c06/v7_30",
+      "evidence": "中文说“各个功能区，少哪一样都不行”；英文只说“none of them can do this alone”；beats_v7.md又明确不要求每个App用遍所有区域。",
+      "reason": "中文把按任务协作绝对化为每种功能区对每次任务都不可缺少，超过现有研究限定，并与英文及本集协作设定不完全一致。",
+      "required_change": "将中文l57及plan的v7_30标题／相关表述统一为“开关、导线和不同区域要按任务配合，单靠哪一样都不够”一类含义；明确不是每个App必须调用所有区域。现有展示三类结构共同存在的整体镜头可以保留。"
+    }
+  ],
+  "blocker_count": 1,
+  "verdict": "needs_changes",
+  "status": "complete",
+  "summary": "v9.0的八场概念链、51句中英结构和27镜引用总体成立。开关已压缩为一句原理说明；三部分未冒充固定三层；器件与互连位置、连接柱与绝缘、高层线部分供电及远距离用途、物理分层与平面分区、CPU/GPU/ISP/NPU/缓存限定、App程序协作、时钟节拍和制造收束均基本符合指定研究依据。未发现实际台词或镜头恢复旧1+1、二进制、接法实验或亮灭编码。唯一blocker是l57中文“各个功能区，少哪一样都不行”过强，且与英文及“不要求每个App用遍所有区域”的设定不一致；修正该句及v7_30对应标题／表述后可复核关闭。",
+  "limits": [
+    "本报告是对指定讲稿、beats、plan及指定研究段落的静态概念与科学一致性审查；未调用外部服务，也未重新检索或重做原始来源事实核查。",
+    "未检查frames中的实际图片、生成视频、配音、口型或最终剪辑，因此“每镜支持讲稿”的结论仅针对plan_v7.json的文字设计，不代表实际生成素材已通过视觉或声音验收。",
+    "未修改任何制作源文件；本次仅写入concept.r1.json。"
+  ]
+}

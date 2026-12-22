@@ -1,0 +1,96 @@
+{
+  "worker_id": "concept-final4",
+  "runtime": "kimi",
+  "independent": true,
+  "review_scope": "targeted:english_l31",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "7de4d0b26afa94ba45619f7319e98bb88adc28a3c7497b99c1ecd52ffdc3e45b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "d208a08adb641314af867dffe1b3c8b850f2a214d3f93483af5ffc03db58aec6"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "17b854396dc13f69e9a7d941c8fc6e84c7a7613a3b9d886be0fd51362b525348"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "95158b2529db46850dc84db7f690f9744495a590df765c600f791dc4eee3cfb7"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "8f39f8c602fee8b44de8d73c845fda570f7bfd68ec750416c7c1d053008f50db"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision250/concept.final3.json",
+      "sha256": "a22ff497d399477ec2732971f22697f69959ccbdc853a2bd46c452e35267c7ce"
+    }
+  ],
+  "previous_blocker_review": {
+    "blocker_id": "B01",
+    "status": "closed",
+    "range": "script.md:s6/v7_30/l57; script.en.md:s6/v7_30/l57; storyboard/plan_v7.json:c06/v7_30; claims.json:C_l57",
+    "evidence": [
+      "中文l57已改为“开关、导线和这些功能区，得按任务配合，单靠哪一样都不够”，不再说“各个功能区，少哪一样都不行”。",
+      "英文同步为“have to work together as the task requires. None of them can do it alone”，与中文一样表达按任务协作和单靠不够，而非每种区域对每次任务都不可缺席。",
+      "plan的v7_30标题已改为“分层和分区一起配合”，note新增“强调按任务协作，不表示每个App必须调用所有区域”。",
+      "claims的C_l57明确登记“按任务协作，不要求每个App调用所有区域”。"
+    ],
+    "reason": "一审要求的语义收敛已在中文稿、英文稿、plan和claims四处落实。本轮只定向复核英文l31，不重开B01；B01维持关闭。"
+  },
+  "carried_forward_pass_evidence": [
+    {
+      "range": "script.md/script.en.md:l20-l27",
+      "status": "pass",
+      "evidence": "l21以两条线交叉是否算连接提问，l26/l27以绝缘和设计的垂直连接作答；中英文问答及科学限定一致。"
+    },
+    {
+      "range": "script.md/script.en.md:l40-l43; storyboard/plan_v7.json:v7_22",
+      "status": "pass",
+      "evidence": "l42先确认图形区并行计算，英文再以For a different job明确转向ISP；plan先停留图形区再平移到图像处理区，区域指代已经消除歧义。"
+    },
+    {
+      "range": "全部51句双稿、plan与claims",
+      "status": "pass",
+      "evidence": "此前通过的结构顺序、claims中文文本和双稿指纹检查在本轮重新执行，仍全部一致。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T01",
+      "range": "script.en.md:s4/v7_16/l30-l31; script.md:s4/v7_16/l30-l31; claims.json:C_l30-C_l31",
+      "status": "pass",
+      "evidence": [
+        "英文l30先说明“Those three groups describe jobs, not a fixed total of three layers”。",
+        "新英文l31为“Ah, I thought those three jobs meant the chip only had three layers.”；I thought明确这是说话者此前的理解，those three jobs直接承接l30的分组用途。",
+        "中文l31为“我刚才把三种分工错当成实际只有三层了”，claims登记为“三组用途而非固定三层”。"
+      ],
+      "reason": "新英文自然且科学含义不变：凯曾把三种功能分组误认成固定三个物理层，随后由l30纠正。句子没有反过来宣称芯片实际只有三层，也没有改变先进芯片可有十几层金属互连的限定；中英事实、认识状态和问答衔接一致。"
+    },
+    {
+      "id": "T02",
+      "range": "当前双稿、plan_v7.json与claims.json的结构和指纹",
+      "status": "pass",
+      "evidence": [
+        "中文、英文与plan仍引用同一组51个台词编号，顺序完全一致，l31位置未变。",
+        "全部51条claims text与当前中文逐句一致。",
+        "claims内script_sha256和script_en_sha256分别匹配当前双稿，英文指纹已随本轮l31修订刷新。"
+      ],
+      "reason": "本轮纯英文措辞修订没有造成镜头引用、台词顺序、claims文本或双稿指纹错位。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "status": "complete",
+  "summary": "定向复核通过。英文l31以I thought自然表达凯此前把三种分工误当成固定三层，紧接l30的纠正，与中文和科学含义完全一致，未引入新概念问题。51句双稿与plan顺序保持一致，claims中文文本及双稿指纹匹配。此前l21、l42/v7_22和B01关闭证据均保留，相关通过结论不变。",
+  "limits": [
+    "本轮仅定向复核英文l31及其与l30、中文和claims的衔接，不重开其他已通过范围。",
+    "未调用外部服务或重新检索科学来源；科学判断沿用既有已核研究边界。",
+    "未检查实际图片、视频、配音或剪辑；通过结论针对当前文字及结构一致性。",
+    "未修改任何制作源文件；本次仅写入concept.final4.json。"
+  ]
+}

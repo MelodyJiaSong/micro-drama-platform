@@ -156,3 +156,5 @@ F01、F02 的颗粒尺寸、F09、F16、F22、F24、F25 的霉菌描述、F28、
 - 网信办等四部门通知：https://www.cac.gov.cn/2025-08/01/c_1755764425442686.htm
 - YouTube 医疗错误信息政策：https://support.google.com/youtube/answer/13813322
 - 只经 WebSearch 检索摘要读到的（线索级）：STAREE HR 与 CI（ESC 新闻稿 https://www.escardio.org/news/press/press-releases/cholesterol-lowering-medication-reduces-major-cardiovascular-events-by-30-per-cent-in-older-people-without-known-cardiovascular-disease/ ）；Bogalusa 50% / 85%（AAFP 1998 https://www.aafp.org/pubs/afp/issues/1998/1101/p1657.html ）；VERVE-101 暂停（https://hcplive.com/view/verve-therapeutics-halts-enrollment-of-heart-1-pcsk9-gene-therapy-trial ）；小林制药 puberulic acid（https://japantimes.co.jp/news/2024/09/18/japan/science-health/beni-koji-puberulic-acid-to-blame ）；ORION-4 状态（https://clinicaltrials.gov/study/NCT03705234 ）；Merck 公告日（https://www.pharmacytimes.com/view/fda-approves-enlicitide-the-first-oral-pcsk9-inhibitor-for-high-cholesterol ）。
+
+> follow-up079后续更正（2026-11-21，Codex独立文献核查，非医生审稿）：保留r1原始意见。F15建议句“靠药把它升上去，也没减少心脏病”过宽，现改为“升HDL-C本身不保证获益，不能仅凭指标升高判断疗效”。[REVEAL原始RCT摘要](https://pubmed.ncbi.nlm.nih.gov/28847206/)报告anacetrapib减少主要冠脉事件，同时降低non-HDL-C，不证明获益来自升HDL-C本身。

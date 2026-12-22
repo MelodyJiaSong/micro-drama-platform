@@ -1,0 +1,63 @@
+<style>
+ .eb{position:absolute;left:var(--mx);top:var(--mt)}
+ #dataset,#params,#protocol,#results{position:absolute;inset:160px 120px 130px}
+ #opening{position:absolute;left:120px;top:350px;width:1680px;text-align:center}
+ .bigdata{position:absolute;left:0;top:100px;width:630px}.bigdata .display{font-size:150px}.bigdata .h2{margin-top:25px}
+ .split{position:absolute;left:750px;top:30px;width:850px}.row{display:flex;align-items:center;justify-content:space-between;padding:28px 34px;margin-bottom:22px}.row .h1{font-size:64px}
+ .pcard{position:absolute;top:80px;width:720px;text-align:center;padding:55px}.pcard.left{left:0}.pcard.right{left:800px}.pcard .display{font-size:110px;margin:24px 0}.pcard .h2{font-size:48px}
+ .minus{position:absolute;left:580px;top:570px;width:640px;text-align:center}
+ .lanes{position:absolute;left:100px;top:100px;width:1480px}.lane{padding:45px;margin:25px 0;display:flex;justify-content:space-between;align-items:center}.lane .h1{font-size:62px}
+ .valid{position:absolute;left:0;top:500px;width:1680px;text-align:center}
+ #validation{top:600px}
+ .rcard{position:absolute;top:80px;width:500px;text-align:center}.rcard.r1{left:0}.rcard.r2{left:590px}.rcard.r3{left:1180px}
+ .rcard .display{font-size:132px;margin-top:45px}.rcard .h2{margin-top:18px}.rcard .body{margin-top:20px}
+ .result-note{position:absolute;left:0;top:600px;width:1680px;text-align:center}.source{position:absolute;left:120px;top:850px}
+ html[lang=en] .rcard .h2{font-size:44px} html[lang=en] .pcard .h2{font-size:40px} html[lang=en] .result-note{font-size:64px}
+</style>
+<div class="eb eyebrow" data-zh="03 · 动手做一次蒸馏" data-en="03 · A REAL EXPERIMENT"></div>
+<div class="display" id="opening" data-zh="动手做一次蒸馏" data-en="A real experiment"></div>
+<div id="dataset">
+ <div class="bigdata"><div class="eyebrow" data-zh="手写数字数据" data-en="HANDWRITTEN DIGITS"></div><div class="display">1,797</div><div class="h2" data-zh="每张 8 × 8 像素" data-en="Each image: 8 × 8 pixels"></div></div>
+ <div class="split">
+  <div class="row soft"><div class="h2" data-zh="训练" data-en="Train"></div><div class="h1">1,078</div></div>
+  <div class="row soft"><div class="h2 c-valid" data-zh="验证 · 挑设置" data-en="Validate · choose settings"></div><div class="h1">360</div></div>
+  <div class="row soft"><div class="h2 c-test" data-zh="测试 · 最后考试" data-en="Test · final exam"></div><div class="h1">359</div></div>
+ </div>
+</div>
+<div id="params">
+ <div class="pcard card left"><div class="h2" data-zh="老师 · 参数" data-en="Teacher · parameters"></div><div class="display">17,226</div></div>
+ <div class="pcard card right"><div class="h2" data-zh="学生 · 参数" data-en="Student · parameters"></div><div class="display accent">1,210</div></div>
+ <div class="minus h1" data-zh="参数少 93%" data-en="93% fewer parameters"></div>
+</div>
+<div id="protocol">
+ <div class="lanes">
+  <div class="lane soft"><div class="h2" data-zh="学生 A" data-en="Student A"></div><div class="h1" data-zh="只看标准答案" data-en="Hard labels only"></div></div>
+  <div class="lane soft"><div class="h2" data-zh="学生 B" data-en="Student B"></div><div class="h1 accent" data-zh="标准答案 + 软答案" data-en="Hard + soft targets"></div></div>
+ </div>
+ <div class="valid h2" data-zh="条件相同" data-en="Same setup"></div>
+ <div class="valid h2 c-valid" id="validation" data-zh="前360张挑设置 · 测试不调参" data-en="Tune on validation only"></div>
+</div>
+<div id="results">
+ <div class="rcard r1"><div class="h2" data-zh="老师" data-en="Teacher"></div><div class="display" id="teacherCount">—</div><div class="body sub">/ 359</div><div class="h2" id="p1">97.5%</div></div>
+ <div class="rcard r2"><div class="h2" data-zh="标准答案学生" data-en="Hard-label student"></div><div class="display c-neutral" id="hardCount">—</div><div class="body sub">/ 359</div><div class="h2" id="p2">96.4%</div></div>
+ <div class="rcard r3"><div class="h2" data-zh="蒸馏学生" data-en="Distilled student"></div><div class="display c-good" id="softCount">—</div><div class="body sub">/ 359</div><div class="h2" id="p3">96.9%</div></div>
+ <div class="result-note h1" id="honest" data-zh="+2 题 · 不保证普遍提升" data-en="+2 correct · no guarantee"></div>
+ <div class="result-note h1" id="takeaway" data-zh="少 93% 参数 · 接近老师" data-en="93% fewer parameters · near-teacher performance"></div>
+</div>
+<script>
+gsap.set(["#opening","#dataset","#params","#protocol","#results",".rcard.r2",".rcard.r3","#validation","#honest","#takeaway","#p1","#p2","#p3"],{opacity:0});
+EDU.in("#opening",EDU.t("l19",.05),{y:0});EDU.out("#opening",EDU.t("l20"));
+EDU.in("#dataset",EDU.t("l20",.05),{y:0});
+EDU.out("#dataset",EDU.t("l22"));EDU.in("#params",EDU.t("l22",.08),{y:0});
+EDU.out("#params",EDU.t("l23"));EDU.in("#protocol",EDU.t("l23",.08),{y:0});
+EDU.in("#validation",EDU.t("l25",.1));
+EDU.out("#protocol",EDU.t("l26"));EDU.in("#results",EDU.t("l26",.05),{y:0});
+EDU.count("#teacherCount",EDU.t("l26",.15),350,1,v=>Math.round(v));
+EDU.in(".rcard.r2",EDU.t("l27",.02),{y:0});
+EDU.count("#hardCount",EDU.t("l27",.15),346,1,v=>Math.round(v));
+EDU.in(".rcard.r3",EDU.t("l28",.02),{y:0});
+EDU.count("#softCount",EDU.t("l28",.15),348,1,v=>Math.round(v));
+EDU.in(["#p1","#p2","#p3"],EDU.t("l29",.1),{stagger:.18});
+EDU.in("#honest",EDU.t("l30",.12));
+EDU.out("#honest",EDU.t("l31"));EDU.in("#takeaway",EDU.t("l31",.1));
+</script>

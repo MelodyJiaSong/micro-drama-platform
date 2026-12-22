@@ -1,0 +1,1133 @@
+{
+  "worker_id": "science_review",
+  "stage": 5,
+  "role": "validator",
+  "level": "medical_facts",
+  "work_unit_id": "t11_bilingual_script",
+  "status": "complete",
+  "confidence": "high",
+  "reviewer_identity": "独立Codex文献核查；非持证医生审稿",
+  "runtime": "codex",
+  "independent": true,
+  "as_of": "2026-11-21",
+  "input_sha256": {
+    "script.md": "4298511c9d08b1feef9b6b06d01032927c515c4fc3d519fcd245f1a373bfb454",
+    "script.en.md": "24ffb47c8163cda0d30d18f289a1dfc8e800982408e97902bf58dd24d66fdb50",
+    "claims.json": "46637fff30d6358535b9d59b2acaba6e4ed28a19636ad71063e26cdcd4997779",
+    "research/dossier.md": "c5f74beeabd175f39bb0751d1fae45289a11e180b9007703f9e906cc2125bbc8",
+    "research/angles/causality_good_bad.md": "e9e222b782c2c2e4a7755420ae8ade82104d6afc417f50c30770d6a7f01b2ccf",
+    "research/factcheck_r1.md": "e75692cbdfe0deda059054c81358936c7236790b5bd13c5f50990f8fbe17248e"
+  },
+  "initial_input_sha256": {
+    "script.md": "540a9e633c421168a5dd668269e73350063870db3e9d206a0b985e0b7b7d91ca",
+    "script.en.md": "ff68a2d1eb0a87b91bff54e6cb5edec59e0d6ee9b1a9939b90d6961934ff905e",
+    "claims.json": "51c66e743cedfbc60fd42b605626ade14b1f3ea4964c2125c749b5ef042d63a3",
+    "research/dossier.md": "4ce0c6d1d233a3a4d7a84297316f8f3fab64447041ddb808c249843429a0ac8b"
+  },
+  "verdict": "当前73句中英讲稿医学事实文字检查通过；不代表画面、音频、临床医生或发布审批通过",
+  "blockers": [],
+  "issues": [
+    {
+      "id": "SCI079-01",
+      "severity": "必改",
+      "location": "旧稿中英l34",
+      "problem": "同一运输小泡从ER到Golgi再到细胞表面的表述易形成跨细胞器不交货的错误模型。",
+      "minimal_fix": "明确ER小泡与Golgi融合交货，再由分泌小泡运到表面。",
+      "status": "主代理已修，当前双稿复核通过",
+      "source_ids": [
+        "Siddiqi2008"
+      ]
+    },
+    {
+      "id": "SCI079-02",
+      "severity": "建议",
+      "location": "旧稿中英l62–l63",
+      "problem": "假设期望数说成必然发生人数；算术本身正确。",
+      "minimal_fix": "用预计/expect，保留每100人、5年、同一终点。",
+      "status": "主代理已修，当前双稿复核通过",
+      "source_ids": []
+    },
+    {
+      "id": "SCI079-03",
+      "severity": "必改",
+      "location": "research/dossier.md F15及causality_good_bad.md 3.2/3.5/禁用说法；factcheck_r1 F15历史意见",
+      "problem": "将CETP抑制剂或所有升HDL药物概括为未减事件，漏掉REVEAL阳性结果。",
+      "minimal_fix": "限制为部分试验阴性；REVEAL阳性但同时降低non-HDL-C，不能归因于升HDL-C本身。",
+      "status": "本审稿人已局部修复当前源；历史报告保留并追加更正，不改旧审核来源",
+      "source_ids": [
+        "REVEAL2017"
+      ]
+    },
+    {
+      "id": "SCI079-04",
+      "severity": "必改",
+      "location": "claims.json 全表/C00/C05",
+      "problem": "检查器认source和quote，原台账仅sources造成格式误报；但l70医学判断归虚构、C05错绑l13/14是实际覆盖错误。",
+      "minimal_fix": "保留sources并补实际核读source/短摘录；C00移出l70，新增C11；C05绑l53/55/58。",
+      "status": "已修；没有伪造长引文或把字段通过冒充全文证据",
+      "source_ids": [
+        "Goldstein2015",
+        "China2023"
+      ]
+    },
+    {
+      "id": "SCI079-05",
+      "severity": "建议",
+      "location": "修订候选l32",
+      "problem": "有些LDL/Some LDL可能把肝源VLDL主途径说得过弱。",
+      "minimal_fix": "主要由肝脏VLDL变来；并保留l37非所有VLDL成为LDL。",
+      "status": "主代理已修，当前双稿复核通过",
+      "source_ids": [
+        "Endotext2024"
+      ]
+    },
+    {
+      "id": "SCI079-06",
+      "severity": "必改",
+      "location": "第二轮claims C00 l30",
+      "problem": "新l30加入他汀降低LDL真实医学事实，不能继续按虚构归类。",
+      "minimal_fix": "从C00移到C05，保留药物机制来源并补本轮Endotext交叉核读。",
+      "status": "已修，当前73句复核通过",
+      "source_ids": [
+        "Goldstein2015",
+        "Endotext2024"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "EAS2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/7308544/",
+      "evidence_type": "共识作者原文检索段",
+      "read_scope": "转胞吞、滞留、泡沫细胞、炎症、LDL亚类；原PMC链接遇验证码，改用可读取原文检索结果。"
+    },
+    {
+      "id": "Endotext2024",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=printable",
+      "evidence_type": "医学作者教材原站（非原始试验）",
+      "read_scope": "读结构、载脂蛋白、受体、LPL、VLDL、HDL形成/交换/清除章节；支持代谢框架，不把教材当实验。"
+    },
+    {
+      "id": "Cohen2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16554528/",
+      "evidence_type": "原始队列完整摘要",
+      "read_scope": "15年ARIC、两组不同PCSK9变异，LDL与冠心病风险较低；不直接换算药物个体获益。"
+    },
+    {
+      "id": "Goldstein2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25815993/",
+      "evidence_type": "原研究团队综述摘要及Figure1–4图注",
+      "read_scope": "SCAP/SREBP、HMGCR、LDLR反馈；不采用Figure1的220nm疑似单位错误。"
+    },
+    {
+      "id": "Siddiqi2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18397176/",
+      "evidence_type": "原始实验完整摘要",
+      "read_scope": "原代大鼠肝细胞ER囊泡与cis-Golgi融合，不是人类在体全程录像。"
+    },
+    {
+      "id": "Acton1996",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8560269/",
+      "evidence_type": "原始实验摘要（检索返回）",
+      "read_scope": "SR-BI选择性脂质摄取；不外推为人类唯一或定量主导通路。"
+    },
+    {
+      "id": "Zhang2008",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2526098/",
+      "evidence_type": "原始实验摘要及Results/Discussion检索段",
+      "read_scope": "PCSK9使LDLR去溶酶体；不能画成直接剪断受体或说仅结合就无条件降解。"
+    },
+    {
+      "id": "Careskey2008",
+      "url": "https://www.jlr.org/article/S0022-2275%2820%2942860-3/fulltext",
+      "evidence_type": "原始人体试验原文检索段",
+      "read_scope": "阿托伐他汀提高PCSK9同时降低LDL-C，支持反馈不完全抵消。"
+    },
+    {
+      "id": "CTT2010",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2988224/",
+      "evidence_type": "原始个体数据荟萃全文检索段",
+      "read_scope": "随机试验重大血管事件减少；脚本20%仅假设，不标成该试验数字。"
+    },
+    {
+      "id": "IMPROVEIT2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26039521/",
+      "evidence_type": "原始RCT摘要及NEJM原文结论检索",
+      "read_scope": "急性冠脉综合征后加依折麦布改善结局，支持“部分其他治疗”。"
+    },
+    {
+      "id": "REVEAL2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28847206/",
+      "evidence_type": "原始RCT完整摘要检索",
+      "read_scope": "anacetrapib降低主要冠脉复合事件，HDL-C升、non-HDL-C降同时出现，不能单独归因。"
+    },
+    {
+      "id": "China2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10498001",
+      "evidence_type": "指南原文检索段（9节）",
+      "read_scope": "治疗目标依整体风险；本片不引用时效性具体目标或个体处方。"
+    },
+    {
+      "id": "Nobel1985",
+      "url": "https://www.nobelprize.org/uploads/2018/06/brown-goldstein-lecture-1.pdf",
+      "evidence_type": "发现者原始演讲论文检索段",
+      "read_scope": "apoB/apoE配体、内体酸化与受体回收。"
+    },
+    {
+      "id": "Endocytosis1985",
+      "url": "https://cmgm-new.stanford.edu/biochem/biosci214/papers/Goldstein.pdf",
+      "evidence_type": "原研究团队论文检索段",
+      "read_scope": "膜内陷形成囊泡。"
+    },
+    {
+      "id": "OUHSC",
+      "url": "https://ouhsc.edu/histology/Text%20Sections/Blood.html",
+      "evidence_type": "大学教学原站检索摘录",
+      "read_scope": "红细胞典型直径7–8μm；与LDL18–25nm比较为几百倍。"
+    },
+    {
+      "id": "Berndsen2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39662503/",
+      "evidence_type": "原始结构论文摘要检索",
+      "read_scope": "apoB100作为LDL结构与功能组分；不外推所有颗粒固定形状。"
+    }
+  ],
+  "line_coverage": [
+    {
+      "line": "l01",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C00"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l02",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C00"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l03",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C00"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l04",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C02"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l05",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C02"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l06",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C02"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l07",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C01"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l08",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C01"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l09",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C01"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l10",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C03"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l11",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C03"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l12",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C03"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l13",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l14",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l15",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l16",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l17",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l18",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l19",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l20",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l21",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l22",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l23",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l24",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l25",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l26",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l27",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l28",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l29",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C07"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l30",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C05"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l31",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV01"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l32",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV01"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l33",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV02"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l34",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV03"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l35",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV04"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l36",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV05"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l37",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV05"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l38",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l39",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV06"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l40",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV07"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l41",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV07"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l42",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV08"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l43",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV09"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l44",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV09"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l45",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV10"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l46",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV11"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l47",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV11"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l48",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV12"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l71",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV12"
+      ],
+      "note": "第二轮新增问句，无肯定医学断言"
+    },
+    {
+      "line": "l72",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV12"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l49",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV13"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l50",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV13"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l73",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV14"
+      ],
+      "note": "第二轮新增问句，无肯定医学断言"
+    },
+    {
+      "line": "l51",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV14"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l52",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV15"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l53",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C05",
+        "LV15"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l54",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV16"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l55",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C05",
+        "LV16"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l56",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV17"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l57",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "LV17"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l58",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C05",
+        "LV18"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l59",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C08"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l60",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C08"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l61",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C09"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l62",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C09"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l63",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C09"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l64",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04",
+        "C08"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l65",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C10"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l66",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C10"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l67",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C10"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l68",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C04",
+        "C10"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l69",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C00"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    },
+    {
+      "line": "l70",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "verdict": "pass_text",
+      "claims": [
+        "C11"
+      ],
+      "note": "按条目范围核对；未见实质双语医学偏差"
+    }
+  ],
+  "key_checks": {
+    "VLDL_IDL_LDL": "装配同时加脂、LPL卸TG、不把TG变胆固醇、IDL两种去向、apoB身份保留均可；肝脂酶未点名属于允许简化。",
+    "HDL": "l48仅讲apoA-I/ABCA1形成；l72解释LCAT酯化与CE移入核心，保留异质性；l73提问后l51以CETP间接回肝作答。中英对应，未把HDL变成LDL。",
+    "statin_feedback": "l53/55/57/58机制正确，细胞发现/senses为可接受拟人表达；已紧跟ER/SCAP机制，没有改写DNA。",
+    "genetic_cohort": "l29十五年是随访非终身观测，英文lifelong来自基因暴露解释与原文结论，未冒充终生随访或个人用药获益。",
+    "absolute_risk": "10→8与20→16，均相对降20%，绝对降2或4个百分点；是假设期望人数，不是试验结果。",
+    "bilingual": "当前73对稳定ID对应；第二轮逐句复核l30/l48/l71/l72/l49/l50/l73/l51及相邻语义，医学结论无实质偏差。"
+  },
+  "evidence_limits": [
+    "Endotext为作者教材，不是每项机制的原始实验；报告如实标明层级，关键实验与队列另列。",
+    "本次未穷尽研究dossier全季58条、新闻性2026结果和法律平台规则；只核当前讲稿所用机制与发现的明确同类错误。",
+    "quote为受版权长度限制的短原文定位摘录；不可仅凭字段非空认定证据完整。原有sources与scope保留。",
+    "未审最终动画：囊泡膜融合、内体/溶酶体路线、颗粒比例、SR-BI选择性摄取、CETP交换必须另对当前画面检查。",
+    "讲稿不提供个体治疗方案；此核查不冒充持证医生审稿。"
+  ],
+  "changed_files": [
+    "claims.json",
+    "research/dossier.md",
+    "research/angles/causality_good_bad.md",
+    "research/factcheck_r1.md"
+  ],
+  "paid_services_used": false,
+  "checks": {
+    "claims_schema": [],
+    "sync_agent_config": "pass",
+    "check_agent_skills": "8 pass",
+    "workflow_catalog": "11组292源，编号连续",
+    "followup_check": "exit0；本worker无收尾项，079由主代理收尾；另有历史/他会话待补提示，不能宣称全仓无未完成",
+    "line_ids": "中英73个唯一ID顺序一致，新增ID穿插保留旧ID"
+  },
+  "revision": 2,
+  "previous_report": {
+    "path": "reviews/validate_079/science_r1.json",
+    "sha256": "d931c5c9b4358d035c35f9d6f4ad5a93a115b2278f1acbff410df4d413e01a47"
+  },
+  "second_round": {
+    "reviewed_lines": [
+      "l30",
+      "l48",
+      "l71",
+      "l72",
+      "l49",
+      "l50",
+      "l73",
+      "l51"
+    ],
+    "verdict": "pass_text",
+    "notes": [
+      "l30明确他汀为降LDL药物，属于医学事实，已移出虚构条目。",
+      "l71名称是否记住是学习引导，不作医学事实；l72的成熟机制已有LV12证据。",
+      "l73问句并未断言只能HDL亲自回肝，l51的否定回答与CETP机制一致。",
+      "l51转入细胞合成胆固醇，和l52/l53他汀作用位置一致。"
+    ],
+    "source_recheck": "本轮重读Endotext HDL/LDL原文。Goldstein PubMed重开仅返回页面壳，不伪称本轮重新获取图注；沿用上一轮真实已读结果。"
+  }
+}

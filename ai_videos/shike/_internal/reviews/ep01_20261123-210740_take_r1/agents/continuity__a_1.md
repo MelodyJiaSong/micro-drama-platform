@@ -1,0 +1,3 @@
+独立Codex实际视频专项复审，仓库C:/workspace/micro-drama-platform。用户指出几个镜头手方向可能有问题，允许超过30秒。只负责审查单 ai_videos/shike/reviews/ep01_20261123-210740_take_r1 的continuity项；先看真实七镜sheet4及s1_bounds，逐镜记录袖口/手腕从哪侧入画、操作者位于岩片近侧/远侧/侧面、工具由哪只解剖手握（无法确定则不猜），然后再读提交时spec及overhead。不要把“不同入画侧”自动判错，必须比较镜头机位、岩片朝向、前后场景锚点，看是合理换角度、未交代换操作侧，还是手掌拇指/手背的实际反向穿帮。逐点时间戳与实际720×1280原帧证据。
+读本仓AGENTS、CONVENTIONS有关审稿/用户反馈规范、该单BRIEF/items/continuity__a.md。不要读旧审稿结论后重复它；先独立看片得出判断。所有媒体仅本地ffmpeg抽帧查看，不用本地ASR/模型，不调用外部服务。只需本次局部复查，不完整重跑；其他七项未审，不可声称整轮通过。
+正式reports/continuity__a.md按任务评分/JSON/必查项，本人review_run tick。确有轴线/手反向问题应明确写主要缺陷，不因上一轮通过而降级；同时区分裁切能救与必须重出，优先最小必要代价。不改源/Prompt/视频或替人勾选。回执及逐镜操作侧矩阵写 .audit/adhoc_agents/2026-11-23/shike-hands-review/continuity_reply.md。无需再委派。PYTHONIOENCODING=utf-8。

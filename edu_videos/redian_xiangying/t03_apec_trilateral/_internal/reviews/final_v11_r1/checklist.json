@@ -1,0 +1,806 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "final_v11_r1",
+ "chain": "t03_apec_trilateral/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "t03_apec_trilateral · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/redian_xiangying/t03_apec_trilateral",
+ "episode": "t03_apec_trilateral",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-11-21T13:37:02",
+ "author": "kimi",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l04、l46 的「同桌不等于同边」不像自然口语，l48「这些信息，都截至」搭配别扭；开场和片尾从严判为必改。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l25 用「很多人最想问的」接入成果质疑，l33 以「这些护栏」承接上段，l41—l43 顺着后续观察展开，衔接连贯。"
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l20 把第三条转成「一个国家要是不同意……还能不能管」，l34 用刹车解释护栏，术语和抽象判断都有清楚落点，一遍能懂。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l27 用三个短句交代未明确的事项，l46 回扣开场而非重复论据；未发现删掉后完全不影响理解的整句。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l01—l07 长短句与设问开场亲切，但 l19、l28、l39、l47 分别长达 11.1、12.0、12.8、13.9 秒，一口气念完略吃力，是小瑕疵。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "问题表已对 l48、l04、l46、l24、l39 五句全部给出可直接替换的自然口播，并在整体观察中按别扭程度排序。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:37:02",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我已逐句完成盲听式复述，正在整理评分、必改项与可直接替换的口播改写。\n\n• 最低分：**V1（1分）**。最严重三条：\n  1. l48「信息都截至」搭配生硬。\n  2. l04「同桌不等于同边」不自然。\n  3. l46 重复该生硬口号，片尾从严必改。\n\n  报告：`reviews/final_v11_r1/reports/voice_zh__a.md`  \n  Tick：**已打勾**，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v11_r1\\\\voice_zh_20261121-133702-690104\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:40:19"
+      }
+     ],
+     "by": "kimi/voice_zh__a",
+     "ticked_at": "2026-11-21T13:40:11",
+     "report_sha": "2bc5232f94dc84862a19d9450b17911f7d6493010cd21142d3c3702b1e283266",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 1,
+     "a_ev": "l04、l46 的「同桌不等于同边」不像自然口语，l48「这些信息，都截至」搭配别扭；开场和片尾从严判为必改。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l25 用「很多人最想问的」接入成果质疑，l33 以「这些护栏」承接上段，l41—l43 顺着后续观察展开，衔接连贯。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 3,
+     "a_ev": "l20 把第三条转成「一个国家要是不同意……还能不能管」，l34 用刹车解释护栏，术语和抽象判断都有清楚落点，一遍能懂。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 3,
+     "a_ev": "l27 用三个短句交代未明确的事项，l46 回扣开场而非重复论据；未发现删掉后完全不影响理解的整句。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l01—l07 长短句与设问开场亲切，但 l19、l28、l39、l47 分别长达 11.1、12.0、12.8、13.9 秒，一口气念完略吃力，是小瑕疵。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "问题表已对 l48、l04、l46、l24、l39 五句全部给出可直接替换的自然口播，并在整体观察中按别扭程度排序。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 1,
+    "V2": 3,
+    "V3": 3,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "kimi/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "Most lines sound conversational, but l26's “ceasefire arrangements,” l27's “verify compliance,” and l35's stacked official phrasing are noticeably more written than spoken."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "The cold open and chapter links flow well, but l50 has 0.0s of speech followed by a 26.6s pause, breaking the declaration sequence before l49."
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "In l20, “the country's consent” has no identifiable antecedent on one hearing; l50 also cannot communicate its point with a stated spoken duration of 0.0s."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l35 redundantly pairs “stay in regular contact” with “keep communication channels open”; elsewhere, l41–l43 each add a distinct thing to watch without recap filler."
+      },
+      "V5": {
+       "score": 1,
+       "evidence": "The warm analogy in l34 and varied rhythms in l46–l48 work, but l50's 0.0s line and ensuing 26.6s dead air are impossible as natural narration."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every marked line—l50, l20, l35, l27, and l26—has a drop-in rewrite below, and all five are explicitly ranked under V6."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:37:02",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• I’ve finished the independent listen-through assessment and am writing the required report now.\n\n• 最低分：V2/V3/V5＝1。最严重三项：\n  1. l50 语音时长 0 秒，随后停顿 26.6 秒。\n  2. l20 “the country's” 指代不明。\n  3. l35 官方腔且语义重复。\n\n  报告：`reviews/final_v11_r1/reports/voice_en__a.md`  \n  Tick：**已打勾，原评分规则校验通过。**\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v11_r1\\\\voice_en_20261121-133702-691856\", \"resume_id\": \"\", \"error\": \"审查后材料或报告指纹不符，不能宣称完成\"}",
+       "replied_at": "2026-11-21T13:41:45"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-11-21T13:41:33",
+     "report_sha": "efaac1a599ccd5bc2671f104d116fdffe09160db1290f27a32740287f56777b9",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "Most lines sound conversational, but l26's “ceasefire arrangements,” l27's “verify compliance,” and l35's stacked official phrasing are noticeably more written than spoken.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 1,
+     "a_ev": "The cold open and chapter links flow well, but l50 has 0.0s of speech followed by a 26.6s pause, breaking the declaration sequence before l49.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 1,
+     "a_ev": "In l20, “the country's consent” has no identifiable antecedent on one hearing; l50 also cannot communicate its point with a stated spoken duration of 0.0s.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "l35 redundantly pairs “stay in regular contact” with “keep communication channels open”; elsewhere, l41–l43 each add a distinct thing to watch without recap filler.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 1,
+     "a_ev": "The warm analogy in l34 and varied rhythms in l46–l48 work, but l50's 0.0s line and ensuing 26.6s dead air are impossible as natural narration.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "Every marked line—l50, l20, l35, l27, and l26—has a drop-in rewrite below, and all five are explicitly ranked under V6.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 1,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "kimi/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "failed",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "failed",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {},
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:40:19",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_zh__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• 我会先读取指定任务书，仅按其中允许的材料与流程完成本次独立审查。\n\n• 任务材料显示各句号均标为“无截图”；我会继续核对允许的截图目录，避免把材料缺失误判成通过。\n\n• 截图目录为空，正文句号也没有逐屏文字记录。除五张章节卡的措辞外，无法据现有材料核验超限、分工、层级和阅读时间；我将按任务书对无法审查项记 0，不以规格推断通过。\n\n• 首次 tick 被工具拒绝，回执为“审查材料已经变化”。我会重新读取允许的材料并按当前版本复核，之后再执行本人 tick；不会将失败回执报成已打勾。\n\n• 报告已写入：`reviews/final_v11_r1/reports/screen_zh__a.md`。\n\n  最低分：P1–P6 均 0。三项阻断：正文逐屏文字缺失；截图目录为空；分工、层级、可读性及改写无法核验。\n\n  本人 tick 已执行但**未完成**，回执：`打勾被拒：审查材料已经变化`。\n\n\n\n执行核验：{\"item\": \"screen_zh\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v11_r1\\\\screen_zh_20261121-134019-782670\", \"resume_id\": \"\", \"error\": \"kimi 未完成本人 tick；不由协调者补勾\"}",
+       "replied_at": "2026-11-21T13:42:24"
+      }
+     ],
+     "note": "kimi 未完成本人 tick；不由协调者补勾",
+     "failed_at": "2026-11-21T13:42:24"
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": null,
+    "P2": null,
+    "P3": null,
+    "P4": null,
+    "P5": null,
+    "P6": null
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": []
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "pending",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "pending",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {}
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": -1,
+     "a_ev": "",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": null,
+     "final": null,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": null,
+    "P2": null,
+    "P3": null,
+    "P4": null,
+    "P5": null,
+    "P6": null
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": []
+  }
+ ],
+ "state": "进行中",
+ "concluded_at": "",
+ "result": "",
+ "verdict": {
+  "result": "",
+  "text": ""
+ },
+ "log": [
+  {
+   "at": "2026-11-21T13:37:02",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:37:02",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:40:11",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "kimi/voice_zh__a"
+  },
+  {
+   "at": "2026-11-21T13:40:19",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:41:33",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-11-21T13:42:24",
+   "item": "screen_zh",
+   "event": "fail",
+   "note": "kimi 未完成本人 tick；不由协调者补勾",
+   "slot": "a"
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v11_r1/materials/screen_en.md": "80969504357b0aadb9a07fea00fd39c9ca21a1c87be1dd2a3606136be684a20e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v11_r1/materials/screen_zh.md": "cb7f87224f01fc314b49b5cd7487b0c4781d3cd66af62e383ccc1530df72d1b5",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v11_r1/materials/voice_en.md": "f789af4d5b219ce31714bc049d751ae3a6dcdde71066923035283cf8f259adeb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v11_r1/materials/voice_zh.md": "dddd8c9270199df7ad615a2bdf5c9c1f25cd2d4fa295e4a7cbcecd0a61610ce4",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "927565b771913ffa46158ccad1eac0531498a52da98760d651207e28a5260596",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "d3b9cc292112769ff9db60e2ed5a8e260decad0af1474efa389c5a91e28ff53e",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ }
+}

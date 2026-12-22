@@ -1,0 +1,33 @@
+from pathlib import Path
+rd=Path(__file__).resolve().parent
+def doc(n):return (rd/(n+'11.py')).read_text('utf8')
+def put(n,s):(rd/(n+'12.py')).write_text(s,'utf8')
+def splice(s,a,b,v):return s[:s.index(a)]+v+s[s.index(b):]
+s=doc('route').replace("out=rd/'finish'","out=rd/'mix12'")
+s=splice(s," chapter(16,", " shot(7,'替父求药'", """ chapter(16,'你看看人家小虎子')
+ shot(6,'摊主接话','小虎还等着明天的约定。逍遥含糊应了一句，听见的摊主转脸就夸小虎。')
+ sound(17,12,504,[59,60,61,62]);seg(17,12,121,crop(864,197,0))
+""").replace('crop(864,197,0)','crop(864,196,0)').replace('小虎追到','小虎追到')
+s=s.replace("声响过才提走。","声响过才提走。").replace("s16_st5","s16_st6")
+s=s.replace("板上","板上").replace("井边听说了一个孩子","井边听说了一个孩子")
+put('route',s)
+s=doc('sound').replace('from route11','from route12')
+s=splice(s," fx(16,5.77", " for a,off", """ fx(7,.17,1.12,t(16)-.66,-40,.22,.3)
+ fx(17,.04,1.29,t(16)-.44,-40.5,.45,.48)
+""")
+s=s.replace(" fx(13,.01,1.7,t(22)+1.46,-42,.46,.52)", """ # Keep a soft street bed as she catches her breath.
+ town=dec(have(11)['path'],.04,1.35)
+ put(foley,t(22)+.48,smooth(gain(filt(town,120,4900),-42),.31,.46))
+ fx(13,.08,1.73,t(22)+1.29,-42,.58,.42)
+ fx(2,2.06,3.12,t(22)+2.44,-45,.42,.29)
+ fx(10,.11,2.21,t(22)+2.86,-44,.51,.65)
+ fx(7,.05,1.28,t(22)+4.43,-46,.35,.47)
+ fx(17,.05,1.29,t(22)+5.03,-46,.56,.47)
+""")
+s=s.replace("t(22)+7.58,n/48000,185,-40.6,2.29,1.01,1140","t(22)+3.57,n/48000,181.85,-41.7,3.64,1.32,880")
+s=s.replace("at('s16_st6')-.87,207,-38.1,3.46,4.4","at('s16_st6')+1.25,207,-38.9,3.46,4.4").replace("at('s16_st6')+.1,t(14)+2.22,6.15,-37.1","at('s16_st6')-.45,t(14)+2.22,6.15,-38.4")
+put('sound',s)
+put('deliver',doc('deliver').replace('from route11','from route12').replace("'s16_st5'","'s16_st6'").replace(" assert not any('回想'", " assert not any(z['id'] in (57,58) for z in lines)\n assert not any(z['ix']==16 for z in v)\n assert not any('回想'"))
+put('listen',doc('listen').replace("parent/'finish'","parent/'mix12'"))
+put('review',doc('review').replace('from route11','from route12').replace('screen11_','screen12_'))
+

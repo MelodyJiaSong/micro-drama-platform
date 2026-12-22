@@ -84,14 +84,18 @@ def test_categories_slots_loadouts_and_tool_files_keep_their_names(tmp_path: Pat
     _seed(tmp_path, slot)
     equipment = _equipment_node(tmp_path)
     assert "display_name" not in equipment
-    for name in ("loadouts", "equipment.toml", "registry.toml", "equipment_index.md"):
+    for name in ("loadouts", "equipment_index.md"):
         assert "display_name" not in _child(equipment, name), name
+    internal = _child(equipment, "_internal")
+    for name in ("equipment.toml", "registry.toml"):
+        assert "display_name" not in _child(internal, name), name
     for path in (slot("主手"), slot("胸")):
         for depth in range(1, len(path) + 1):
             assert "display_name" not in _at(equipment, *path[:depth]), path[:depth]
     loadouts = _child(equipment, "loadouts")
-    assert all("display_name" not in c for c in loadouts["children"])
-    item_toml = _at(equipment, *slot("主手"), FIST, "item.toml")
+    assert all("display_name" not in c for c in loadouts["children"] if c["name"] != "_internal")
+    assert "display_name" not in _at(loadouts, "_internal", "c1_林问.toml")
+    item_toml = _at(equipment, *slot("主手"), FIST, "_internal", "item.toml")
     assert item_toml["type"] == "file" and "display_name" not in item_toml
 
 

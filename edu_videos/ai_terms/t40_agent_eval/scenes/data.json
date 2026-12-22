@@ -1,0 +1,1179 @@
+{
+  "tasks": [
+    "dedupe",
+    "remove_blank",
+    "first_two",
+    "pairs"
+  ],
+  "results": {
+    "A": {
+      "runs": [
+        [
+          {
+            "patch": "stable",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "B",
+                  "A"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "sort_unique",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "scan",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "B",
+                  "A"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        [
+          {
+            "patch": "remove_empty_only",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " ",
+                  " A "
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "remove_blank",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " A "
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "remove_blank",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " A "
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        [
+          {
+            "patch": "last_two",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "B",
+                  "C"
+                ],
+                "ok": false
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "first_two",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "take_one",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A"
+                ],
+                "ok": false
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          }
+        ],
+        [
+          {
+            "patch": "group_pairs",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "drop_tail",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B"
+                  ]
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "one_group",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          }
+        ]
+      ],
+      "flags": [
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ],
+      "hits": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 6,
+      "attempts": 12,
+      "any3": 4,
+      "all3": 0,
+      "tasks": 4
+    },
+    "B": {
+      "runs": [
+        [
+          {
+            "patch": "scan",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "B",
+                  "A"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "stable",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "B",
+                  "A"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "scan",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "B",
+                  "A",
+                  "B"
+                ],
+                "expected": [
+                  "B",
+                  "A"
+                ],
+                "actual": [
+                  "B",
+                  "A"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        [
+          {
+            "patch": "remove_blank",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " A "
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "remove_blank",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " A "
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "patch": "remove_blank",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "",
+                  "B"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A",
+                  "B"
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  " ",
+                  " A "
+                ],
+                "expected": [
+                  " A "
+                ],
+                "actual": [
+                  " A "
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        [
+          {
+            "patch": "take_one",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "A"
+                ],
+                "ok": false
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "last_two",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "B",
+                  "C"
+                ],
+                "ok": false
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "last_two",
+            "checks": [
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  "A",
+                  "B"
+                ],
+                "actual": [
+                  "B",
+                  "C"
+                ],
+                "ok": false
+              },
+              {
+                "input": [
+                  "C"
+                ],
+                "expected": [
+                  "C"
+                ],
+                "actual": [
+                  "C"
+                ],
+                "ok": true
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          }
+        ],
+        [
+          {
+            "patch": "drop_tail",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B"
+                  ]
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "one_group",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          },
+          {
+            "patch": "drop_tail",
+            "checks": [
+              {
+                "input": [
+                  "B",
+                  "A"
+                ],
+                "expected": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "ok": true
+              },
+              {
+                "input": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "expected": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "C"
+                  ]
+                ],
+                "actual": [
+                  [
+                    "A",
+                    "B"
+                  ]
+                ],
+                "ok": false
+              },
+              {
+                "input": [],
+                "expected": [],
+                "actual": [],
+                "ok": true
+              }
+            ],
+            "ok": false
+          }
+        ]
+      ],
+      "flags": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "hits": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "total": 6,
+      "attempts": 12,
+      "any3": 2,
+      "all3": 2,
+      "tasks": 4
+    }
+  },
+  "simulated": true
+}

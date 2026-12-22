@@ -3,8 +3,8 @@ import { test, expect } from "@playwright/test";
 test.use({ channel: process.env.PLAYWRIGHT_CHANNEL });
 
 test("请求日志页按范围审查完整请求，不提交生成", async ({ page }) => {
-  const episode = "ai_videos/test-fixture/episodes/ep01/request_log.md";
-  const characters = "ai_videos/test-fixture/characters/request_log.md";
+  const episode = "ai_videos/test-fixture/episodes/ep01/_internal/request_log.md";
+  const characters = "ai_videos/test-fixture/characters/_internal/request_log.md";
   const calls: string[] = [];
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));

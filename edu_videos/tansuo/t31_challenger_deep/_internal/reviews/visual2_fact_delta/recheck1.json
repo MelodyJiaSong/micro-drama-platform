@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker_id": "v2_fact_delta",
+  "stage": "research",
+  "role": "validator",
+  "status": "complete",
+  "reviewed_at_utc": "2026-12-06T16:06:49.668047+00:00",
+  "review_type": "local_recheck",
+  "scope": "Only B1 in VIS02 and l14 in both scripts. No other dialogue, full-script or dynamic acceptance.",
+  "original_report": {
+    "path": "report.md",
+    "sha256": "b11fd9ffbf463e4435e9a352f57c134eb264e69b63de357fef066e067bb366f2",
+    "preserved": true
+  },
+  "original_receipt": {
+    "path": "receipt.json",
+    "sha256": "0e9e76d13706cc01b34e5e5071a1affd76c804d56228b172b1283770b08b0bd3",
+    "preserved": true
+  },
+  "current_inputs": [
+    {
+      "path": "claims.json",
+      "sha256": "c35a1eae41eda0873bee3538c1d8c96d207f25ccac5f1b856e39cc6fbf9c2fb0"
+    },
+    {
+      "path": "script.md",
+      "sha256": "296ce930a2f91242dfd6cafe47be7a000286d521b2da119c1906463a9c483d29",
+      "reviewed_line": "l14",
+      "text": "- l14: [林] 可能是。触手这样伸开，经过的小动物就可能碰上来。"
+    },
+    {
+      "path": "script.en.md",
+      "sha256": "bc87172c1b2fc820a97560f5a57492391a6f8519a0edd502ebd4acd39cdd26f3",
+      "reviewed_line": "l14",
+      "text": "- l14: [Lin] It could be. With its tentacles spread out like that, a passing animal might swim into them."
+    }
+  ],
+  "VIS02": {
+    "status": "supported_with_original_scope_limits",
+    "claim_text": "2016年NOAA在Enigma海山约3700米拍到Crossota水母。触手伸展和停悬姿态提示可能伏击捕食，不能仅据姿态确认捕食成功；这是马里亚纳区域另次调查，不是挑战者深渊底部。",
+    "claim_object_sha256": "a60b5284b380567ec77f5d2bb5a48c07214e2d16d4397d8d40b7d3fc05f16ac2",
+    "diff_checked": "Claim text differs only by replacing the clip-wide absence assertion with the limit that posture alone cannot confirm successful predation. Other semantic fields unchanged; status changed as expected.",
+    "basis": "Prior official source supports possible ambush inferred from posture. The revised statement expresses that inference limit and no longer claims complete negative video observation. Both current l14 lines retain possibility and tentacle posture, without asserting absence of capture in the original clip."
+  },
+  "B1": {
+    "status": "resolved",
+    "resolution": "The unsupported universal-negative assertion was removed. The reviewed replacement is supported as an inference boundary.",
+    "requires_full_video_negative_review": false
+  },
+  "remaining_blockers_in_this_local_scope": [],
+  "unreviewed": [
+    "Other script lines and final dialogue mapping",
+    "Continuous/every-frame original Crossota video review",
+    "Dynamic terrain/video acceptance and label readability"
+  ],
+  "prior_evidence_limits_preserved": true,
+  "paid_service_calls": 0,
+  "media_generated": false,
+  "delegation": false
+}

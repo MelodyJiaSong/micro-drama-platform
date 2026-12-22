@@ -1,0 +1,1 @@
+你是独立中文母语审稿人。只读 `reviews/final_spot/input_sha256.json`、当前 `script.md`、`reviews/lines_r3/reports/voice_zh__a.md`。核对哈希后，逐项复核第三轮所有必改，并检查最终稿被改句子是否仍有会误导或让母语观众出戏的必改问题。不要因个人风格偏好新开建议，不改文件。把报告写到 `reviews/final_spot/reports/voice_zh.md`：首行 `结论：PASS` 或 `结论：FAIL`；然后逐项列证据。PASS 仅当旧必改全部解决且没有新必改。所有路径基于知识点目录。

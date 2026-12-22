@@ -1,0 +1,372 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-11-21T13:25:00",
+ "state": "进行中",
+ "models": {
+  "a": "kimi"
+ },
+ "author": "kimi",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 29,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l02「面对面坐下来开三方会谈」搭配别扭；l20 把两个间接问句压进一句，很怪；l11、l14、l30 也有罗列或书面腔。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l25 用「说到这场会，很多人最想问的可能是」自然引出外交秀之问，l33 从成果判断顺到「怎么给竞争装上护栏」，上下句接得上。"
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l20「让国际刑事法院来管」没说清管什么，一句又同时抛出院管辖和官员追责两个新概念；l11「人工智能和就业」听不出两者关系。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l21「核战争打不赢，也打不得」短而完整，l46「同桌不等于同边，宣言不等于停战」回扣开场且没有可整句删掉的废话。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "多数句子长短有变化，但 l20 单句标示 16.1 秒、句后停 0.0 秒，两个法律问题挤在一口气里，节奏明显吃力。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "l02、l11、l14、l20、l30 五句非「自然」的台词均在问题表给出可直接替换的口播，并按别扭程度另列前五名。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:25:01",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定审查任务书，再严格按其中的材料范围、评分规则和打勾流程独立完成审查。\n\n• 已逐句完成盲听式复述。主要问题集中在开场搭配不当、第三条宣言的指代与句长，以及少数书面化表达；接下来写入本人报告并执行指定 tick。\n\n• 最低分：V1、V3 均 1 分。最严重三项：① l20 指代不清，16.1 秒长句一遍难懂；② l02「开三方会谈」搭配生硬；③ l14 长定语堆叠，念稿感明显。\n\n  报告：`reviews/final_v10_r1/reports/voice_zh__a.md`\n\n  Tick：本人已打勾，原评分规则校验通过。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v10_r1\\\\voice_zh_20261121-132500-978516\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:29:16"
+      }
+     ],
+     "by": "kimi/voice_zh__a",
+     "ticked_at": "2026-11-21T13:29:07",
+     "report_sha": "29f82ec061524cc0f288c6ea7e569d7b47f636659e9739ea3c9b068100e90109",
+     "rows": 5
+    }
+   }
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 29,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "Most lines sound like a confident explainer, but l10's “an economic platform,” l19's “produce and supply more refined fuels,” and l43's “refined-fuel promise” retain a written policy-register flavor."
+      },
+      "V2": {
+       "score": 2,
+       "evidence": "The cold open and chapter changes generally follow one argument, especially l34's guardrail analogy and l46–l48's conclusion. However, linking line l33 repeats both l07 and the chapter card instead of advancing the thought."
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l49 has 33 words but a stated spoken duration of 0.0s, followed by a 36.6s pause, so its crucial ICC clarification cannot be followed on one hearing as delivered. “Refined fuels” at l19 is also used without an everyday explanation."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "The script is generally economical, but l33 repeats the guardrails thesis already stated at l07 and displayed in the chapter card; l43 unnecessarily pairs “real” with “actual” in one sentence."
+      },
+      "V5": {
+       "score": 1,
+       "evidence": "l49's 0.0s spoken duration makes the line impossible to deliver naturally. l20 takes 18.1s and l28 takes 13.5s, undermining the one-breath requirement even though their wording is mostly conversational."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every line marked off below has a drop-in rewrite in the issue table. The five most awkward lines, in order, are l49, l33, l10, l19, and l28."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:25:01",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 最低分：**V3、V5 均 1 分**。最严重三项：\n  1. **l49**：标称发声 0.0 秒，关键 ICC 澄清无法听见，且随后停顿 36.6 秒。\n  2. **l33**：重复 l07 与章节卡，转场未推进内容。\n  3. **l20**：持续 18.1 秒，不符合一口气自然表达要求。\n\n  报告：`reviews/final_v10_r1/reports/voice_en__a.md`\n\n  本人 tick 成功：**已打勾 voice_en__a，原评分规则校验通过**。\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v10_r1\\\\voice_en_20261121-132500-979515\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:29:07"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-11-21T13:28:52",
+     "report_sha": "2d9e1eadca2f814143ac686ae86673041a57a42175fe0fd4730a990da7c8804f",
+     "rows": 7
+    }
+   }
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "材料仅列五张章节卡，章名为5–8字短语；l01–l48其余各屏均未列屏幕文字，未见整句复述、单块超16字或同屏超36字。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "c_c1“两桌别串台”承接l15的两桌比喻，c_c2至c_c5分别概括宣言、成效、护栏与后续观察，未另造口播没有的术语。"
+      },
+      "P3": {
+       "score": 0,
+       "evidence": "五张章节卡的截图字段均为空，截图目录也为空，无法核查视觉层级、字号、对齐及章节卡与实际页面的体例一致性。"
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "五张章名均为自然的中文口语短题，无句末句号、夹英或生造词；但无截图，字体、换行、间距等排版只能列为存疑。"
+      },
+      "P5": {
+       "score": 0,
+       "evidence": "截图目录为空，且五张章节卡没有各自停留时长，无法按约6字/秒并兼顾字幕、图表的条件核验实际阅读体验。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "现有五张章名均未超字数且措辞可直接保留，问题表没有文字层面的必改项，因此无需为超限或不顺文字另给替换稿。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:29:07",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我先读取指定审查任务书，随后仅按其允许的材料与命令完成独立盲审和 tick。\n\n• 材料中仅列出五张章节卡文字，其余屏未列屏幕文字；截图目录为空，因此我会区分“文字本身可审”与“排版、层级、阅读时长无法核验”，不凭规格推断通过。\n\n• 已完成并打勾：`screen_zh__a`（kimi，原评分规则校验通过）。\n\n  最低分：P3、P5 均 0 分。最严重三项：\n  1. 五张章节卡无截图，层级与体例无法核验。\n  2. 字体、换行、间距等排版无法核验。\n  3. 章节卡无停留时长，阅读体验无法核验。\n\n  现有章名未发现文字必改项。\n\n  报告：`reviews/final_v10_r1/reports/screen_zh__a.md`\n\n\n\n执行核验：{\"item\": \"screen_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v10_r1\\\\screen_zh_20261121-132907-706034\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:30:35"
+      }
+     ],
+     "by": "kimi/screen_zh__a",
+     "ticked_at": "2026-11-21T13:30:23",
+     "report_sha": "c766347804ce93f7c03ca4f3678cee4438fac0be2b8e288bc24e111d4c356ffc",
+     "rows": 3
+    }
+   }
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 0,
+       "evidence": "Only five chapter-card titles are supplied; l01–l07 and l09–l48 all say “（no screenshot）,” so slide blocks, prose, and per-screen word counts cannot be checked."
+      },
+      "P2": {
+       "score": 0,
+       "evidence": "Narration is present, but without the corresponding slide text for l01–l48 there is no basis to test verbatim repetition, unsupported claims, or terminology matching."
+      },
+      "P3": {
+       "score": 0,
+       "evidence": "c_c1–c_c5 have empty `screenshot` fields and `materials/screen/en/` is empty; visual hierarchy, levels, numbering, and agenda consistency are not auditable."
+      },
+      "P4": {
+       "score": 0,
+       "evidence": "The five chapter titles read naturally, but they are the only supplied screen strings; native phrasing and punctuation across l01–l48 cannot be reviewed."
+      },
+      "P5": {
+       "score": 0,
+       "evidence": "Durations are listed, but actual slide density and layout are absent for l01–l48, so readability at roughly 3 words/s alongside subtitles cannot be evaluated."
+      },
+      "P6": {
+       "score": 0,
+       "evidence": "No actual slide wording is available to diagnose or rewrite; inventing replacements from narration would violate the screen-only review scope."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T13:29:16",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English on-screen text (slides)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 逐屏材料未提供实际画面：l01–l48 均标注无截图，章节卡截图字段为空，截图目录也为空。我会按任务书将无法核验的维度记 0，而不从口播推断通过。\n\n• 最低分：P1–P6 均 0。三项最严重存疑：① l01–l48 无实际屏文或截图，硬限制及口播分工无法核验；②章节卡截图全空，层级与可读性未审；③冷开场、结尾等严格项无法放行。\n\n  报告：`C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\t03_apec_trilateral\\reviews\\final_v10_r1\\reports\\screen_en__a.md`\n\n  Tick：**已打勾**，回执为“screen_en__a（kimi，教学原评分规则校验通过）”。\n\n\n\n执行核验：{\"item\": \"screen_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v10_r1\\\\screen_en_20261121-132916-406985\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T13:31:29"
+      }
+     ],
+     "by": "kimi/screen_en__a",
+     "ticked_at": "2026-11-21T13:31:10",
+     "report_sha": "1b3ee1b9795fc21bdaf512d8d916b46614d7bf0ec29ac8c456cfa5ae196482db",
+     "rows": 3
+    }
+   }
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v10_r1/materials/screen_en.md": "f3ab9107f909f6c8ea5c17ed1cddc174b79edcc805f4006b89847b83541d22dc",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v10_r1/materials/screen_zh.md": "634cd2b5f92cc2fa3588fd5743e3b63ea10a8274b6a1a73ab61ebc078fcba1d3",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v10_r1/materials/voice_en.md": "a7b35c38a1fb0ef4ff274e03134332d22bb6f14d351337f0a2e0a3fcbd528bf6",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v10_r1/materials/voice_zh.md": "b582f815992db6f6e0c3477675711d06ae647605793ba3b9771c417cd5a63fdb",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "3c7943e4c5c8abf8bc42d0d0c11b1466302b9e3e22f2fa13dcf8f096583e2ad6",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "f75c47374e1e06b4e9866eb5f2fd5a86d3c89178460515526a35fe7069d67204",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ },
+ "log": [
+  {
+   "at": "2026-11-21T13:25:01",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:25:01",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:28:52",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-11-21T13:29:07",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "kimi/voice_zh__a"
+  },
+  {
+   "at": "2026-11-21T13:29:07",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:29:16",
+   "item": "screen_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T13:30:23",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "kimi/screen_zh__a"
+  },
+  {
+   "at": "2026-11-21T13:31:10",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "kimi/screen_en__a"
+  }
+ ]
+}

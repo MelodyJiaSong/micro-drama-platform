@@ -1,0 +1,115 @@
+{
+  "review": "Local static closure of native213r3 NV01 and NV02 only",
+  "worker_id": "/root/en211_visual",
+  "runtime": "Codex",
+  "reviewed_at": "2026-11-29T07:43:06.061128+00:00",
+  "status": "PASS_NV01_NV02_WITHIN_SIX_FRAME_STATIC_SCOPE",
+  "prior_review": {
+    "path": "reviews/native213r3/independent_visual.json",
+    "sha256": "302f85db5dc62f70cd588d69e6c48c5ac48d6de35ab9a4813a35122cece6c07a",
+    "prior_report_preserved": true
+  },
+  "inputs": {
+    "video": "renders/exports/native213r3/t11_inside_an_artery.en.native213r3.pilot.polished.mp4",
+    "actual_video_sha256": "fdbe9ab392b0ea6622d1ba1854cd1ad7806d075632254db27cf12acd3d62e674",
+    "reported_video_sha256": "fdbe9ab392b0ea6622d1ba1854cd1ad7806d075632254db27cf12acd3d62e674",
+    "video_sha_matches": true,
+    "verification_json": "reviews/native213r3/polish_verification.json",
+    "verification_sha256": "c57fe60e8d06ac9d1766e89a8e820b056f46129e80382c3179a5fe9b90fbf821",
+    "ASS": "renders/native213r3/pilot.polished.ass",
+    "ASS_sha256": "22951d8ac4c3796d360acb71c1deab3581a0dce23cf10d339b36dd65676edba4",
+    "layout": "reviews/native213r3/subtitle_layout.polished.json",
+    "layout_sha256": "70b17b6e7157b175e1f5d9e528278b109e030197bf6bc84c67abf83ae0beba78",
+    "viewed_frames": [
+      {
+        "path": "reviews/native213r3/polished_2.5.jpg",
+        "sha256": "515a85cad1a0f49f76fe3531af3d63c34c7b96002b4494d13b7b8764d1b82d5a",
+        "time_seconds": 2.5,
+        "viewed": true
+      },
+      {
+        "path": "reviews/native213r3/polished_7.5.jpg",
+        "sha256": "5a51bc0bb0203aebca964893fcf1fb509bc4136c9e2024dd800319b3b6df0636",
+        "time_seconds": 7.5,
+        "viewed": true
+      },
+      {
+        "path": "reviews/native213r3/polished_12.jpg",
+        "sha256": "7e3f12d976ff745b13a313e60c5c8857f231a028c28e5583930b7d901a27dbed",
+        "time_seconds": 12,
+        "viewed": true
+      },
+      {
+        "path": "reviews/native213r3/polished_14.5.jpg",
+        "sha256": "b4519c20e0723377a1f63c656576510532a560c15ba2eaa121eeb8b2c15a6945",
+        "time_seconds": 14.5,
+        "viewed": true
+      },
+      {
+        "path": "reviews/native213r3/polished_18.jpg",
+        "sha256": "de67bd500dbb90df8fb7b439717f77ae2895ada94322d5db48823fa3cf351761",
+        "time_seconds": 18,
+        "viewed": true
+      },
+      {
+        "path": "reviews/native213r3/polished_21.jpg",
+        "sha256": "443079e191f8d64af161853b47dd0958b857a24cc305812c98aa494644cae5a9",
+        "time_seconds": 21,
+        "viewed": true
+      }
+    ]
+  },
+  "closure_findings": [
+    {
+      "id": "NV01",
+      "result": "previously_seen_overlap_removed_in_reviewed_samples",
+      "evidence_times_seconds": [
+        2.5,
+        7.5,
+        12,
+        14.5,
+        18,
+        21
+      ],
+      "finding": "The captions now use sequential single-line phrases rather than the previous two-line blocks. At 2.5 s, Kai hands gripping the report and the lower paper remain visible above the caption. At 7.5 s there is no lingering previous full-sentence block. In the Lin samples, the pointing fingertip, LDL-C/HIGH row, supporting grip, faces and meaningful hand action remain readable; the caption is beneath the key action. No prior top-line hand occlusion remains in these six reviewed frames.",
+      "settings_evidence": "The actual polished ASS retains 1280x720, Arial size 52, bold, bottom-center alignment, MarginV 72. All seven events are single line without explicit line breaks. Layout JSON agrees: 52 px / 72 px / max one line.",
+      "limit": "This closes the observed overlap within the supplied samples, not every frame or the exact audio-caption timing. No pixel-by-pixel visible-ink margin measurement was performed."
+    },
+    {
+      "id": "NV02",
+      "result": "previously_seen_report_pseudotext_and_values_removed_in_reviewed_samples",
+      "evidence_times_seconds": [
+        12,
+        14.5,
+        18,
+        21
+      ],
+      "finding": "The repaired paper displays controlled readable English LIPID PANEL, Low-density lipoprotein cholesterol, LDL-C and HIGH, with neutral rules. The former malformed labels and decimal-looking values are absent in these samples. The paper remains in the held-sheet perspective, with skin/supporting fingers and the pointing fingertip visible in front of the insert. No black cover patch, readable Chinese, or new numeric clinical result is present.",
+      "limit": "Static samples support the intended paper replacement. Full motion tracking, temporal stability and mask-edge quality between these times were not continuously reviewed."
+    }
+  ],
+  "remaining_NV01_NV02_findings_in_reviewed_samples": [],
+  "audio_preservation_evidence": {
+    "source_video_reported": "renders/exports/native213r3/native_english_opening.raw2.mp4",
+    "source_AAC_payload_hash_reported": "SHA256=9a965275b4fd24c75606118890c4c6343c623dee3d968bf769e59b6f8bb59e72",
+    "source_audio_payload_hash_equal_reported": true,
+    "canonical_spoken_text_unchanged_reported": true,
+    "AAC_equality_recomputed_by_this_reviewer": false,
+    "audio_listened": false,
+    "interpretation": "Audio identity is root machine-verification evidence, not this reviewer listening or pronunciation acceptance."
+  },
+  "scope_limits": [
+    "Exactly the six supplied polished JPG frames were visually inspected in this revision; no other shots or the 32-take design set were reopened.",
+    "No new 2 fps sheet or continuous motion playback was needed or performed for this local closure.",
+    "Phrase-boundary subtitle timings are documented in the ASS/layout files but were not accepted by listening.",
+    "No ASR re-review, pronunciation review or continuous lip-sync judgement was performed.",
+    "Final full-film acceptance and all defects outside NV01/NV02 remain outside this report.",
+    "No paid calls, source regeneration or repository checks were performed."
+  ],
+  "uninterrupted_motion_viewed": false,
+  "audio_listened": false,
+  "lip_sync_accepted": false,
+  "full_english_movie_accepted": false,
+  "new_generation_requested": false,
+  "report_frozen": true
+}

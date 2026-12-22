@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>这位裁判能上岗吗？ · LLM as a Judge</title>
+<style>
+*{box-sizing:border-box}body{background:#090e16;color:#eef4fc;margin:0;font:15px "Microsoft YaHei",sans-serif;--g:#82f5ce;--o:#ffba84;--b:#9dbafa;--f:#aebfd1}main{width:min(1280px,96vw,calc((100vh - 200px)*1.77778));min-width:min(96vw,700px);margin:auto}header,.row,footer,nav,#controls,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:60px}header strong{font:600 21px "Segoe UI"}header span,footer{color:var(--f);font-size:13px}button,select{background:#192637;color:#eef5fc;font:inherit;border-radius:6px;border:1px solid transparent;padding:6px 12px;cursor:pointer}button:hover,button.active{background:#153f3b;color:var(--g)}button:focus-visible{outline:2px solid var(--g)}
+#stage{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:black;cursor:pointer;position:relative;overflow:hidden}
+#film{width:min(100%,177.7777vh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 12%,#142c3f,#091523 54%,#050c15);user-select:none}
+#film:before{content:"";position:absolute;inset:0;opacity:.24;background:linear-gradient(#82a0d922 1px,transparent 1px),linear-gradient(90deg,#82a0d922 1px,transparent 1px);background-size:3.6cqw 3.6cqw}
+#inner{position:absolute;inset:0;padding:2.9cqw 5.2cqw;overflow:hidden}
+#mast{color:var(--g);font:600 1.45cqw Consolas,"Microsoft YaHei";letter-spacing:.09em}
+#mast:before{content:'';width:1.15cqw;height:1.15cqw;background:var(--g);transform:rotate(45deg)}#mast span:last-child{margin-left:auto;color:var(--f);font-weight:400}
+h1{font-size:3.95cqw;letter-spacing:.025em;line-height:1.25;margin:1.65cqw 0 1.1cqw}
+#plot{height:24.7cqw;position:relative;display:flex;flex-direction:column;justify-content:center;gap:.85cqw}
+#note{color:#ccd9ea;line-height:1.45;font-size:1.95cqw;border-top:1px solid #57728b66;padding-top:1cqw;display:flex;justify-content:space-between;align-items:center;margin-top:1cqw}
+#note:before{content:"";display:block;height:1.65cqw;width:.35cqw;background:var(--g);margin-right:1cqw}#note span{margin-right:auto}
+#sub{position:absolute;bottom:0;left:0;right:0;height:10.8cqw;display:grid;align-items:center;text-align:center;justify-content:center;white-space:pre-line;font-size:3.23cqw;line-height:1.36;font-weight:500;background:linear-gradient(transparent,#030911e6 28%);text-shadow:0 2px 3px #000;padding:0 3cqw .55cqw}
+#cover{position:absolute;inset:0;background:radial-gradient(ellipse at 90% 25%,#16403c55,transparent 65%),#07101c;display:grid;grid-template-columns:55fr 45fr;padding:5cqw;align-items:center}
+#cover h2{font-size:5.3cqw;margin:2cqw 0 .8cqw;line-height:1.22;letter-spacing:.015em}#cover p{font-size:2.15cqw;color:#b3c9df;margin:0 0 4cqw}
+#cover label{font:1.65cqw Consolas;letter-spacing:.15em;color:var(--g)}
+#cover button{background:var(--g);border-radius:5cqw;padding:1.2cqw 2.7cqw;color:#072322;font-size:2cqw;font-weight:bold}
+#cover svg{width:100%}#cover[hidden]{display:none}#stage:fullscreen{width:100vw;height:100vh}
+b{color:var(--g)}em{color:var(--o);font-style:normal}code{font-family:Consolas,"Microsoft YaHei";color:var(--b)}small{font-size:1.7cqw;color:var(--f)}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:2.23cqw}td{padding:.79cqw .7cqw;border-bottom:1px solid #59768f59}tr:first-child{color:var(--f);font-size:1.84cqw}td:first-child{text-align:left}td.hit{background:#123b40;color:var(--g);font-weight:bold}td.warn{background:#402f2b;color:var(--o);font-weight:bold}
+.strand{display:flex;gap:1.2cqw;align-items:stretch;justify-content:space-between}
+.panel,.eq,.strip{background:#16283bc9;border:1px solid #779ec040;border-radius:.83cqw;padding:1.4cqw 1.8cqw}
+.panel{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.85cqw;min-height:16cqw}
+.panel .big{font-size:3.4cqw;font-weight:bold;line-height:1.2}
+.panel small{color:#b5cbdd;line-height:1.4}.panel .tail{font-size:1.98cqw;color:#dcebf7;line-height:1.48}
+.strip{display:flex;align-items:center;min-height:5.75cqw;gap:2.1cqw;padding:1.1cqw 1.75cqw;font-size:2.23cqw;line-height:1.25}
+.strip i{font:1.9cqw Consolas;color:var(--b);min-width:3cqw} .strip span:last-child{margin-left:auto}
+.eq{font:2.28cqw Consolas,"Microsoft YaHei";text-align:center;padding:1.2cqw}.strip.live,.panel.live{background:#14323e;border-color:#61dabe99}
+.ink{transition:opacity .36s,transform .5s,background .5s,border-color .3s}.future{opacity:0;transform:translateY(.75cqw)}
+.plotrow{font-size:2.05cqw;display:grid;align-items:center;gap:1.35cqw;grid-template-columns:20cqw auto 13cqw;padding:.64cqw 0}.plotrow strong{text-align:right;font:600 2.55cqw Consolas}.track{height:2.5cqw;border-radius:.35cqw;background:#21364d;overflow:hidden}.fill{height:100%;border-radius:.35cqw;background:var(--g);transform-origin:left;will-change:transform}
+#plot svg{width:100%;height:auto;max-height:100%;display:block}svg text{font-family:"Segoe UI","Microsoft YaHei";fill:#eaf4ff}
+#dashes{display:flex;gap:2px;height:8px}#dashes button{padding:0;border:0;border-radius:0}#dashes button.active{background:var(--g)}#dashes button:hover{background:white}
+#controls{justify-content:flex-start;flex-wrap:wrap;margin:6px 0 13px;font-size:14px}#clock{margin-right:auto;font:15px Consolas}
+#seek{width:100%;display:block;margin:12px 0 6px;accent-color:var(--g);cursor:pointer}
+nav{gap:4px}nav button{flex:1;font-size:14px;padding:8px 2px;white-space:nowrap}footer{margin:12px 0 0}#fsbar{display:none}
+#stage:fullscreen #fsbar{display:flex;align-items:center;position:absolute;bottom:0;left:3%;width:94%;opacity:0;gap:10px;transition:opacity .15s;background:#0b1b2f;padding:.6em;border-radius:10px}
+#stage:fullscreen:hover{cursor:none}#stage:fullscreen.awake #fsbar,#stage:fullscreen #fsbar:hover{opacity:1;cursor:auto}#fsbar input{flex:1;accent-color:var(--g)}
+@media(max-width:820px){nav{display:grid;grid-template-columns:repeat(3,1fr)}header strong{font-size:16px}header span{font-size:11px}header{height:44px}button,select{font-size:13px;padding:6px}#controls{gap:5px}#clock{font-size:12px}footer{font-size:11px;flex-wrap:wrap}#help{display:none}#mast{gap:4px}}
+</style>
+<style>
+#plot:has(.strip:nth-child(4)){gap:.55cqw}#plot:has(.strip:nth-child(4)) .strip{padding:.6cqw 1.25cqw;min-height:5.35cqw;font-size:2.08cqw}
+#plot svg{overflow:visible}#sub{font-variant-numeric:tabular-nums}
+</style>
+<main><header><strong>LLM as a Judge　·　41</strong><span>中文整集预览　/　AI 讲解</span></header>
+<div id="stage"><div id="film"><div id="inner"><div class="row" id="mast"><span id="chapter"></span><span id="slug"></span></div><h1 id="title"></h1><div id="plot"></div><div id="note"></div></div><div id="sub"></div>
+<div id="cover"><div><label>AI TERMS　/　41</label><h2>这位裁判<br>能上岗吗？</h2><p>LLM as a Judge　·　工程评测课</p><button id="start">▶　开始观看</button></div>
+<svg viewBox="0 0 420 440"><defs><pattern id="lines" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#8bedcc" opacity=".38"/></pattern></defs><rect width="420" height="440" fill="url(#lines)"/><circle cx="216" cy="220" r="180" stroke="#4c8194" fill="#0a1929"/><circle cx="216" cy="220" r="180" stroke="#82f5ce" stroke-width="11" stroke-dasharray="1046 1132" fill="none" transform="rotate(-90 216 220)"/><path d="M54 220H379M216 57V383" stroke="#314862"/><text x="216" y="155" font-size="20" text-anchor="middle" style="fill:#9bb3c8;letter-spacing:6px">自动判决覆盖率</text><text x="216" y="248" font-size="92" font-weight="600" text-anchor="middle">92.5<tspan font-size="42">%</tspan></text><text x="216" y="298" font-size="24" text-anchor="middle" style="fill:#ffba84">准 确 率　？</text></svg></div></div>
+<div id="fsbar"><button id="fp">播放</button><input aria-label="全屏进度" type="range" min="0" step=".05" id="fseek"><span id="fc"></span><button id="exit">退出</button></div></div>
+<div id="dashes"></div><input id="seek" aria-label="整集进度" type="range" min="0" step=".01" value="0">
+<div id="controls"><button id="play">播放</button><span id="clock"></span><button id="prev">上镜</button><button id="next">下镜</button><button id="cc">字幕</button><select id="rate" aria-label="速度"><option>.8×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option><option>2×</option></select><button id="full">全屏</button></div><nav></nav>
+<footer><span id="where"></span><span id="help">空格 暂停　·　← → 5 秒　·　F 全屏</span></footer>
+<audio id="sound" preload="auto" src="lecture.m4a"></audio></main>
+<script>
+const S=/*LESSON*/,D=S.at(-1).end,$=id=>document.getElementById(id),audio=$('sound')
+const chapters=['放行决策','评分规约','人工标注','评测流程','读懂误差','统计验收','偏差实验','系统防护','上线评审']
+const pad=n=>('0'+n).slice(-2),clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))
+/*ART*/
+let last=-1,caption=true
+function draw(t){
+ let idx=Math.max(0,S.findLastIndex(x=>x.start<=t)),s=S[idx],u=Math.max(0,Math.min(1,(t-s.start)/(s.end-s.start)))
+ if(idx!==last){
+  last=idx
+  $('chapter').textContent=pad(s.i)+'　/　'+chapters[s.i-1]
+  $('slug').textContent='ATLAS　·　'+pad(s.k)+' / 72'
+  $('title').textContent=s.title
+  render(s.k)
+  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===s.i-1))
+  Array.from($('dashes').children).forEach((b,i)=>b.classList.toggle('active',i===idx))
+  $('where').textContent='S'+s.i+' · '+pad(s.j)+'　'+s.title
+ }
+ tick(u)
+ $('sub').textContent=caption?s.cues.filter(c=>c[0]<=t).at(-1)?.[1]||'':''
+ $('seek').value=$('fseek').value=t
+ $('clock').textContent=$('fc').textContent=clock(t)+' / '+clock(D)
+ $('play').textContent=$('fp').textContent=audio.ended?'重播':audio.paused?'播放':'暂停'
+}
+const jump=t=>{$('cover').hidden=true;t=Math.max(0,Math.min(D,t));audio.currentTime=t;draw(t)}
+function toggle(){$('cover').hidden=true;if(audio.ended)jump(0);if(audio.paused)audio.play().catch(()=>{$('where').textContent='音频尚未加载，请刷新再试'});else audio.pause()}
+$('seek').max=$('fseek').max=D
+$('seek').oninput=$('fseek').oninput=e=>jump(+e.target.value)
+$('play').onclick=$('fp').onclick=$('film').onclick=toggle
+$('prev').onclick=()=>jump(S[Math.max(0,last-1)].start)
+$('next').onclick=()=>jump(S[Math.min(71,last+1)].start)
+$('rate').onchange=e=>audio.playbackRate=parseFloat(e.target.value)
+$('cc').onclick=()=>{caption=!caption;$('cc').textContent=caption?'字幕':'无字';draw(audio.currentTime)}
+$('full').onclick=$('exit').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()
+let idle
+$('stage').onpointermove=()=>{$('stage').classList.add('awake');clearTimeout(idle);idle=setTimeout(()=>$('stage').classList.remove('awake'),1500)}
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['Space','ArrowLeft','ArrowRight','KeyF'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else if(e.code==='KeyF')$('full').click();else jump(audio.currentTime+(e.code==='ArrowLeft'?-5:5))}}
+S.forEach((s,i)=>{
+ let b=document.createElement('button');b.title=s.title;b.setAttribute('aria-label',s.title);b.style.flex=s.end-s.start;b.onclick=()=>jump(s.start);$('dashes').append(b)
+ if(s.j===1){let n=document.createElement('button');n.textContent=pad(s.i)+' '+chapters[s.i-1];n.onclick=()=>jump(s.start);document.querySelector('nav').append(n)}
+})
+audio.ontimeupdate=audio.onseeking=audio.onpause=audio.onplay=audio.onended=()=>draw(audio.currentTime)
+setInterval(()=>{if(!audio.paused)draw(audio.currentTime)},90)
+draw(0)
+</script></html>

@@ -1,0 +1,282 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-11-21T12:16:43",
+ "state": "进行中",
+ "models": {
+  "a": "kimi"
+ },
+ "author": "kimi",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 38,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "开场 l01「坐上了同一张桌子」像真的坐上桌面，l03「给这场会起个网名，我想叫」搭配和主语都别扭；l25「最让人质疑的是」、l32「这张合影有多历史」也不是顺口的母语表达。"
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "l08「分清两场会，拆一拆宣言」是好的承接，但 l03 开场玩笑说得拗口，l25 章节开头仍有模板式提问腔，l32 的章节收束被「有多历史」卡住；章节卡「四条宣言说人话」还容易听成四份宣言。"
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l19 未先解释就连续使用「精炼石油产品」「能源流动」，普通观众一遍难以形成具体画面；l16 从「两桌混在一起」跳到「把经济新闻看成世界已经和平」，因果关系不够清楚。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l17—l24 按宣言条目推进，l41—l45 给出后续观察清单，重复处承担小结作用；未发现删掉仍完全不影响理解的空句。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l04、l34、l46 都保持亲切而有画面的同一口吻，但 l19（9.1 秒）书面成分密集，l20（10.2 秒）、l28（10.0 秒）、l39（11.3 秒）信息偏长，一口气听下来略有负担。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "问题表已给每句「有点怪／很怪」可直接替换的口播改写；最别扭五句依次为 l01、l03、l32、l25、l19，均已在下面给出完整替换文本。"
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T12:16:56",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文口播（母语听感，盲审））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_zh__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 最低分：V1/V2/V3，均 1 分。最严重：l01「坐上了同一张桌子」有坐上桌面的歧义；l03 会、网名、群名搭配混乱；l32「有多历史」生硬出戏。\n\n  报告：`reviews/final_v4_r1/reports/voice_zh__a.md`\n\n  tick 实际结果：**已打勾，原评分规则校验通过**。\n\n\n\n执行核验：{\"item\": \"voice_zh\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v4_r1\\\\voice_zh_20261121-121656-455300\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T12:27:49"
+      }
+     ],
+     "by": "kimi/voice_zh__a",
+     "ticked_at": "2026-11-21T12:21:58",
+     "report_sha": "5524b732581d723bf0c9f07b63f7a0e10838e76063980b99fd54414bcfc7ba85",
+     "rows": 17
+    }
+   }
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 38,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "Most lines are speakable, but 14 lines need rewriting; l19's “produce and supply more refined oil products and stabilize energy flows” and l45's “officials below the top leaders” sound written rather than conversational."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "The chapter cards are clean and l16/l46 form a strong callback, but strict linking line l08 reads out a three-part agenda, and strict chapter opener l33 pads the transition with “Our take” plus “the key point here is that.”"
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l20 does not explain what courts need consent to do or what officials have immunity from, making its legal point hard to reconstruct on one hearing; l15's “economics”/“risk management” and l38's “oil or consumer prices to fall” add further parsing friction."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "The argument is generally economical, but “Our take” recurs at l24, l33, l37, and l39; “disarmament figures” is repeated at l22/l27, and the missing energy numbers/dates are restated at l19, l38, and l43 without much new wording."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "Sentence lengths vary and long entries such as l20 and l28 are broken into breath-sized sentences, but the abstract noun clusters in l19, l20, l38, and l43 flatten the otherwise warm, direct rhythm."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "Every one of the 14 lines marked “a bit off” or “clearly off” has a drop-in rewrite in the issue table, and the five most awkward lines are ranked below."
+      }
+     },
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T12:27:49",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/voice_en__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（English narration (native ear, blind)）",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/voice_en__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: voice_en__a\nstage: 6\nrole: validator\nstatus: complete\n---\n\n• 我会先读取指定任务书，随后仅按其中允许的材料与流程独立完成审查。\n\n• 已完成 48 句的逐句听感复述与对照，正在整理问题分级、逐条替换改写及评分；冷开场、章节衔接和结尾会按严格项处理。\n\n• 已完成审查并打勾，回执确认原评分规则校验通过。\n\n  - 最低分：V1、V2、V3，均为 **1 分**。\n  - 最严重：l20 法律表述一次听不清；l19 承诺白话却仍充斥公文术语；l08 三段式议程像朗读目录。\n  - 报告：`reviews/final_v4_r1/reports/voice_en__a.md`\n\n\n\n执行核验：{\"item\": \"voice_en\", \"runner\": \"kimi\", \"status\": \"done\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v4_r1\\\\voice_en_20261121-122749-814819\", \"resume_id\": \"\"}",
+       "replied_at": "2026-11-21T12:32:43"
+      }
+     ],
+     "by": "kimi/voice_en__a",
+     "ticked_at": "2026-11-21T12:32:34",
+     "report_sha": "a29c0122dfc9ca27517318c776cd7b963ea9748293e4743941370676d074b8d6",
+     "rows": 16
+    }
+   }
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "failed",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {},
+     "agents": [
+      {
+       "n": 1,
+       "at": "2026-11-21T12:32:43",
+       "runner": "kimi",
+       "model": "kimi",
+       "context": "qc_review.py 全新 kimi 进程；独立空 cwd；不继承作者会话",
+       "prompt": "agents/screen_zh__a_1.md",
+       "skills": [
+        "审稿人名册 .agents/references/project/review_roster.json · 法则 lines（中文屏幕文字（PPT 式画面））",
+        "审稿说明 BRIEF.md（材料、规则、报告格式）",
+        "任务书 items/screen_zh__a.md（范围、要查什么、怎么查、评分维度 / 必查项、打勾命令）"
+       ],
+       "slot": "a",
+       "note": "按任务书权限审查；报告和 tick 均由独立 kimi 完成，协调者不代勾",
+       "reply": "---\nworker_id: screen_zh__a\nstage: 6\nrole: validator\nstatus: partial\n---\n\n• 最低分：P3、P5 均 0。最严重三项：① c_c2「四条宣言说人话」误称一份宣言的四条，必改为「宣言四条说人话」；②截图全缺，无法核验层级体例；③章节卡无停留时长，无法核验可读性。\n\n  报告：`C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\t03_apec_trilateral\\reviews\\final_v4_r1\\reports\\screen_zh__a.md`\n\n  tick **未完成**：`打勾被拒：审查材料已经变化`。\n\n\n\n执行核验：{\"item\": \"screen_zh\", \"runner\": \"kimi\", \"status\": \"failed\", \"audit\": \"C:\\\\workspace\\\\micro-drama-platform\\\\.audit\\\\adhoc_agents\\\\2026-11-21\\\\qc_review\\\\final_v4_r1\\\\screen_zh_20261121-123243-702200\", \"resume_id\": \"\", \"error\": \"kimi 未完成本人 tick；不由协调者补勾\"}",
+       "replied_at": "2026-11-21T12:35:01"
+      }
+     ],
+     "note": "kimi 未完成本人 tick；不由协调者补勾",
+     "failed_at": "2026-11-21T12:35:01"
+    }
+   }
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "kimi",
+     "model": "kimi",
+     "status": "pending",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {}
+    }
+   }
+  }
+ ],
+ "materials": {
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v4_r1/materials/screen_en.md": "44c4d745aa3cd82b704ea34a6ff9593000363e0b4f756758fc849d30b2c1190f",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v4_r1/materials/screen_zh.md": "0cb9afc93c0e47e043210f9ebf62eb31a95548b37d8f0c247bce95f76918fc70",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v4_r1/materials/voice_en.md": "006701dc0dc7e0be061e0b1ac9cf816042127a0aa0c44a9beab4fff007f0d731",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/reviews/final_v4_r1/materials/voice_zh.md": "6196cd877175d96f758fb149e267db564136bff273bac5d33908abef765a5959",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.en.md": "07d2a1366c99f312342dd7719461f33c7fac50720dcb73c37d971e3ad8fd1888",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/script.md": "c783d920a10673855184067caeaefb80bf743cc3858a8a5862b44e863183a7dc",
+  "edu_videos/redian_xiangying/t03_apec_trilateral/learning.json": "8513ba585bc25e00229325ebb1fb75c7fd33a75b49ae11699844ba3a436a62be"
+ },
+ "log": [
+  {
+   "at": "2026-11-21T12:16:56",
+   "item": "voice_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T12:21:58",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "kimi/voice_zh__a"
+  },
+  {
+   "at": "2026-11-21T12:27:49",
+   "item": "voice_en",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T12:32:34",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "kimi/voice_en__a"
+  },
+  {
+   "at": "2026-11-21T12:32:43",
+   "item": "screen_zh",
+   "event": "dispatch",
+   "by": "kimi",
+   "note": "kimi · 第 1 次派单",
+   "slot": "a"
+  },
+  {
+   "at": "2026-11-21T12:35:01",
+   "item": "screen_zh",
+   "event": "fail",
+   "note": "kimi 未完成本人 tick；不由协调者补勾",
+   "slot": "a"
+  }
+ ]
+}

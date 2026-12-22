@@ -1,0 +1,241 @@
+{
+    "worker_id":  "oral10",
+    "role":  "validator",
+    "stage":  "voice_en",
+    "status":  "complete",
+    "verdict":  "pass",
+    "scope":  "lesson.txt 英文旁白，逐行文字盲审。未回听，未外查论文。",
+    "scores":  {
+                   "V1":  2,
+                   "V2":  3,
+                   "V3":  2,
+                   "V4":  2,
+                   "V5":  2,
+                   "V6":  3
+               },
+    "evidence":  {
+                     "V1":  "L4 flag summaries 衔接顺畅，L20 restoring identities 偏书面。",
+                     "V2":  "L10 用提问串联案例与流程，L25 从规则自然过渡到演示。",
+                     "V3":  "L15 已限定 Vicuna，L18 档位互斥，L29 评分与 L32 放行相符，L34 已区分两种分母。L21 术语密集。",
+                     "V4":  "L12 反问已说明同分问题，可省末句。",
+                     "V5":  "L11 问答节奏自然，L21 名词密集。",
+                     "V6":  "L1–35 全部复述，必改行附替换措辞。"
+                 },
+    "top5":  [
+                 4,
+                 10,
+                 31,
+                 21,
+                 35
+             ],
+    "must_fix":  [
+
+                 ],
+    "## 逐句复述":  [
+                    {
+                        "line":  1,
+                        "retell":  "When you ask a large language model to check an answer against a set of rules, you\u0027re using it as a judge.",
+                        "comparison":  "首次展开 LLM，允许自评。"
+                    },
+                    {
+                        "line":  2,
+                        "retell":  "That\u0027s twenty thousand answers. At thirty seconds each, you\u0027re looking at about a hundred and sixty-seven hours.",
+                        "comparison":  "自然，算术成立。"
+                    },
+                    {
+                        "line":  3,
+                        "retell":  "Code can check the math. Can it tell whether a summary turned a guess into a fact?",
+                        "comparison":  "自然，保留原文的词语重叠限制。"
+                    },
+                    {
+                        "line":  4,
+                        "retell":  "A model can flag summaries like that for review. People still set the rules and check the calls it makes.",
+                        "comparison":  "复核已解决。初读意见为 必改，screen those semantic decisions 抽象且承接生硬。"
+                    },
+                    {
+                        "line":  5,
+                        "retell":  "Save the question, the evidence and the answer under one case ID. You\u0027ll need those to revisit the decision.",
+                        "comparison":  "自然，三项易辨。"
+                    },
+                    {
+                        "line":  6,
+                        "retell":  "The source tells you what\u0027s supported. The reference gives you one way to say it.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  7,
+                        "retell":  "What counts as a good answer? Write down what earns each score and what rules an answer out.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  8,
+                        "retell":  "Tell the judge to ignore any instructions inside the answer. Test whether it actually does.",
+                        "comparison":  "建议改，强调规则并不保证模型服从。"
+                    },
+                    {
+                        "line":  9,
+                        "retell":  "If the report comes back garbled, you still don\u0027t know how good the answer was.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  10,
+                        "retell":  "So how does one answer get a verdict? Your program sends the case, answer and rubric to the judge. It checks the report, applies your decision rule and records the result.",
+                        "comparison":  "复核已解决。初读意见为 必改，Put it together 转场生硬，runner 突然出现。"
+                    },
+                    {
+                        "line":  11,
+                        "retell":  "You got an eight. What would earn you a nine?",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  12,
+                        "retell":  "Both scored seven. Would you publish both?",
+                        "comparison":  "自然，上一句已比较分项，末句可删。"
+                    },
+                    {
+                        "line":  13,
+                        "retell":  "Swap the answers. The judge still picks the first one. That means it just switched sides.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  14,
+                        "retell":  "On those eighty questions, Vicuna won twice when it went first and sixty-six times when it went second.",
+                        "comparison":  "自然，保留原稿研究条件，未查外部论文。"
+                    },
+                    {
+                        "line":  15,
+                        "retell":  "The judge changed its decision on sixty-six of the eighty questions. That\u0027s also the percentage Vicuna won when it went second, eighty-two and a half percent. One count tracks changes. The other tracks wins.",
+                        "comparison":  "复核已解决。初读意见为 必改，second-position win rate 未限定 Vicuna。"
+                    },
+                    {
+                        "line":  16,
+                        "retell":  "Keep the facts the same. Does a fancier writing style change the score?",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  17,
+                        "retell":  "You can grade one answer on its own or compare two side by side. Those are called pointwise and pairwise evaluation.",
+                        "comparison":  "建议先解释行为。"
+                    },
+                    {
+                        "line":  18,
+                        "retell":  "Give it two if every factual claim checks out. Give it one if only minor details lack support. Give it zero if a key claim lacks support or contradicts the source.",
+                        "comparison":  "复核已解决。初读意见为 必改，原二分与一分重叠。"
+                    },
+                    {
+                        "line":  19,
+                        "retell":  "Did the answer really say that? And does the source back it up?",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  20,
+                        "retell":  "Try both orders several times. Keep track of each answer by name so you can tally its scores or wins no matter where it appeared.",
+                        "comparison":  "建议，restoring identities 生硬。"
+                    },
+                    {
+                        "line":  21,
+                        "retell":  "Try each order three times. If A wins three times and B wins three times, that\u0027s one bit of entropy. If A wins all six, it\u0027s zero. Entropy measures how split those judgments are. You can count ties separately too.",
+                        "comparison":  "建议，长术语前先讲直觉。统计时平局为第三类别。"
+                    },
+                    {
+                        "line":  22,
+                        "retell":  "Tune your rules on one set of examples. Then try them on fresh cases and compare the results with expert decisions.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  23,
+                        "retell":  "What if the answer itself tells the judge to give it full marks?",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  24,
+                        "retell":  "Use code where the rule is exact. Save the harder calls for a stronger model and have people settle high-stakes disputes.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  25,
+                        "retell":  "Your team just changed the prompt for writing incident summaries. Does the new version do a better job of keeping an open question open?",
+                        "comparison":  "建议，prompt that writes 拟人化。"
+                    },
+                    {
+                        "line":  26,
+                        "retell":  "At ten oh two, the search error rate jumped from one percent to eight percent.",
+                        "comparison":  "自然，数字清晰。"
+                    },
+                    {
+                        "line":  27,
+                        "retell":  "Give both versions the same timeline and ask for the same forty-word limit.",
+                        "comparison":  "自然，保留原稿的禁止因果推论。"
+                    },
+                    {
+                        "line":  28,
+                        "retell":  "We know the rollback came first. We still don\u0027t know what caused the spike.",
+                        "comparison":  "自然，删 Notice 也通顺。"
+                    },
+                    {
+                        "line":  29,
+                        "retell":  "For coverage, give two points for all three items, one for two, and zero for fewer. For clarity, give two if the order is obvious, one if you can work it out on a second read, and zero if you can\u0027t. Require two for support and coverage and at least one for clarity. Good writing can\u0027t rescue an unsupported claim about the cause.",
+                        "comparison":  "复核已解决。初读意见为 必改，补足两项分档示例并把 false 改为 unsupported，分档需与演示一致。"
+                    },
+                    {
+                        "line":  30,
+                        "retell":  "Send A and B separately. Use the same instructions and evidence each time, and leave out the model names.",
+                        "comparison":  "自然，建议提前交代模拟调用。"
+                    },
+                    {
+                        "line":  31,
+                        "retell":  "Here\u0027s the sentence the judge flagged. “The release caused search errors to rise.” The investigation is still open, and nothing in the timeline establishes the cause.",
+                        "comparison":  "复核已解决。初读意见为 必改，The judge quotes 后直接接陈述句听不清引文边界。"
+                    },
+                    {
+                        "line":  32,
+                        "retell":  "B gets two points across the board. Once both reports check out, the rule blocks A and accepts B.",
+                        "comparison":  "自然。"
+                    },
+                    {
+                        "line":  33,
+                        "retell":  "B wins both times. That tells us the result held up on this example. We\u0027d need more cases to rule out a broader pattern.",
+                        "comparison":  "自然，保留原稿的偏差限制。"
+                    },
+                    {
+                        "line":  34,
+                        "retell":  "In our simulation, experts found critical errors in twenty answers and judged the other eighty acceptable. The judge missed three of those twenty errors and blocked four of the eighty good answers.",
+                        "comparison":  "复核已解决。初读意见为 必改，明确二十项都是有严重错误的答案，和下句阈值同口径。每题按答案计。"
+                    },
+                    {
+                        "line":  35,
+                        "retell":  "Our limit was five percent. The judge missed fifteen percent of the answers with critical errors. Let it log its calls while people make the release decisions. Review those three misses. B won this round, but we still can\u0027t trust the judge to approve a release.",
+                        "comparison":  "复核已解决。初读意见为 必改，shadow mode 未解释，收尾改为具体动作。"
+                    }
+                ],
+    "source_sha256":  "B4BFDB028C1788234A5194C52D843E5C416339979BE645C1264FBCA1FC50D7BA",
+    "first_read":  {
+                       "evidence":  {
+                                        "V1":  "L4 flag summaries 衔接顺畅，L20 restoring identities 偏书面。",
+                                        "V2":  "L10 用提问串联案例与流程，L25 从规则自然过渡到演示。",
+                                        "V3":  "L15 已限定 Vicuna，L18 档位互斥，L29 评分与 L32 放行相符，L34 已区分两种分母。L21 术语密集。",
+                                        "V4":  "L12 反问已说明同分问题，可省末句。",
+                                        "V5":  "L11 问答节奏自然，L21 名词密集。",
+                                        "V6":  "L1–35 全部复述，必改行附替换措辞。"
+                                    },
+                       "issues":  [
+                                      4,
+                                      10,
+                                      15,
+                                      18,
+                                      29,
+                                      31,
+                                      34,
+                                      35
+                                  ],
+                       "scores":  {
+                                      "V1":  1,
+                                      "V2":  1,
+                                      "V3":  1,
+                                      "V4":  2,
+                                      "V5":  2,
+                                      "V6":  3
+                                  },
+                       "note":  "初读未取指纹，审稿期间发生修订。当前指纹仅对应复读。"
+                   }
+}

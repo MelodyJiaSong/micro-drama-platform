@@ -1,0 +1,133 @@
+{
+  "worker_id": "kimi-spoken-revision257-final",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "completed",
+  "review_basis": {
+    "scope": "按播放顺序终审当前中文双人51句及相邻话轮，逐项复核首轮F1-F5；其余45句逐字核对后承接首轮pass。script.en.md只作语义对照。",
+    "video": "已用ReadMediaFile读取当前MP4，并用ffprobe核对：容器时长343.833333秒，1280x720 H.264，AAC 48kHz单声道音轨。",
+    "actual_audio_listening": false,
+    "capability_boundary": "当前工具没有可验证的真实听音通道。本轮是文本、远程ASR、解码音频一致性与时间轴审查，不评价或冒充评价真实音色、声调、发音自然度、口型和修词接缝。",
+    "asr": "独立核对actual_transcription.text及逐词start/end/speaker_id，不以空asr_flags作为通过依据。speaker_0对应阿凯，speaker_1对应林。去标点、空白和大小写后，稿件1328字、ASR 1327字，全局相似度0.9988700564971752；全片仅有l04“进”识别为“近”和l35“儿”未识别两处差异，无旧轮那种无关插入段。",
+    "current_video_asr_link": "ASR源为audio/reference257/preview.m4a，源SHA256为141df83de3f847593a43f13436159dc13e1441fdf16adb8cd304ce0f1dc64e98。将源文件与当前MP4分别解码为48kHz单声道s16le PCM：当前MP4共16495616个样本，其全部样本与源文件前16495616个样本逐样本相等；源文件仅多8128个全零尾部样本（0.169333秒静音）。当前MP4解码PCM SHA256为5ec8031723bcc8a6666e431c491f21365610b1eb13b15d57027fbb4b47df882e。因此这份ASR内容核对适用于当前MP4音轨。",
+    "timing": "按production_timeline.review257.json的绝对起止时间核对51句；各句约3.82-5.38个汉字/秒，未见首轮l51那种异常长前段或异常低速。",
+    "talkstyle": "中文逐句按D1字面直达、D2拒绝装饰、D3避免晦涩、D4避免歧义、D5简明、D6有序检查，并检查相邻话轮是否机械复述、信息倾倒或出现新的接话问题。明确且有对象的教学类比保留，但不豁免无信息增量的修辞化总结。",
+    "dictionary": "当前未连接zh-dict-mcp，未声称完成D1字典验证；疑似修辞按字面语义和上下文保守判断。"
+  },
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/renders/exports/review257/t01_inside_a_chip.zh.episode257.mp4",
+      "sha256": "0390654b9cb325f9f762d1504c59d6ab78d90496d4b3e4527c0f8ed8bda3b4bb",
+      "decoded_pcm_sha256": "5ec8031723bcc8a6666e431c491f21365610b1eb13b15d57027fbb4b47df882e"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "f28381e7e4f83b1196ee09189a54c65188af72c20aa04b10cefb97fcee82486f"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "85a30656b50c07d8bf4a7f1de14dfff5f4e67da538f02785f0de24c1ee3a65d2"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/production_timeline.review257.json",
+      "sha256": "471b204c6faefe4ccd3cc54944d8232812eeda16dbc270f1b6d2a6c105c87660"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/audio/reference257/asr/transcript.json",
+      "sha256": "df2407f99e700e0c3350ed83265771a9a12df9a6987288ec77cb839bbcb4bddb",
+      "asr_source_sha256": "141df83de3f847593a43f13436159dc13e1441fdf16adb8cd304ce0f1dc64e98"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/reviews/revision257/audio_verification.json",
+      "sha256": "af68950c6c3f9951ef99701a0eed0f15435853fc9332d7c6cabc66b6eca2b933",
+      "note": "记录为technical_pass_asr_only、actual_listening=not_reviewed_by_user；本轮未把空asr_flags当作充分通过证据。"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision257/spoken.r1.json",
+      "sha256": "c93c1d338f187b0c0fd2cd1600ce66ab08c9e3dd4a69fff845ede3a2810e29f8"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "resolved",
+      "lines": ["l18"],
+      "shot": "v7_10b",
+      "time": "51.937-57.313",
+      "current": "对。主芯片跑程序时，每一步最后都得靠这里的电路完成。",
+      "evidence": "当前改句与首轮建议一致；ASR逐字对应“对，主芯片跑程序时，每一步最后都得靠这里的电路完成。”，speaker_1正确。改句用“跑程序时”替代书面化名词串“执行的程序步骤”，并直接回答l17关于底层开关干活的问题。",
+      "timing": "5.376秒，23个汉字，约4.28字/秒。",
+      "adjacent_turns": "l17提问、l18回答、l19继续追问连接方式，话轮成立，无新增书面化或复述问题。",
+      "english_crosscheck": "When the main chip runs a program, these circuits carry out every step. 与中文语义一致。"
+    },
+    {
+      "id": "F2",
+      "status": "resolved",
+      "lines": ["l49"],
+      "shot": "v7_26",
+      "time": "236.616-245.974",
+      "current": "对。你点一下拍照键，感光芯片先把光变成电信号。主芯片再按程序处理，马上要用的数据先放进临时记忆区。",
+      "evidence": "当前改句与首轮建议一致；ASR完整对应，speaker_1正确。删去重复的“镜头后面”和再次展开图像处理区的数据路由，保留感光芯片转换、主芯片处理、临时记忆区暂存三个连续步骤，不再一次倾倒四个对象及三次去向。",
+      "timing": "由首轮14.365秒、58字降为9.358秒、44个汉字，约4.70字/秒。",
+      "adjacent_turns": "l50顺势追问保存照片是否需要别的芯片，未新增信息堆积；l51先以“对”回答，再转入游戏例子，接话明确。",
+      "english_crosscheck": "英文同样保留sensor、main chip、temporary memory的先后顺序，无语义冲突。"
+    },
+    {
+      "id": "F3",
+      "status": "resolved",
+      "lines": ["l51"],
+      "shot": "v7_27",
+      "time": "251.321-259.427",
+      "current": "对。玩游戏也一样：主芯片里，有的区域管规则，有的管画面，数据还会进出另一颗内存芯片。",
+      "evidence": "没有仅凭asr_flags为空放行。当前actual_transcription.words显示，l51首个词是251.500秒的speaker_1“对”，随后252.060秒直接开始“玩游戏也一样”；旧轮255.780-261.540的无关speaker_1内容已不存在。全片全局比对也无任何额外插入段。当前MP4全部解码PCM与ASR源逐样本一致，所以该结论不只适用于孤立改稿或另一份音轨。",
+      "timing": "由首轮14.428秒、约2.77字/秒改为8.106秒、36个汉字、约4.44字/秒；长前段和异常低速均消失。ASR末字“片”在259.320-259.399秒，随后l52由speaker_0接话。",
+      "adjacent_turns": "l50-l52形成“保存照片需别的芯片—确认并类推到游戏—总结多芯片协作”的连续话轮，没有新增无关内容、角色错配或机械复述。",
+      "english_crosscheck": "Right. It's the same with games... 与中文改句语义一致。",
+      "boundary": "此resolved指改句、当前音轨的ASR内容和时序问题已解决；没有真实听音能力，不据此声称非语音杂音、音色或接缝已经真人听审通过。"
+    },
+    {
+      "id": "F4",
+      "status": "resolved",
+      "lines": ["l57"],
+      "shot": "v7_30",
+      "time": "264.937-272.511",
+      "current": "拉回来看整块主芯片：刚才那些开关和导线组成这些功能区，它们得按程序一起工作。",
+      "evidence": "当前改句与首轮建议一致；ASR完整对应，speaker_1正确。“开关和导线组成这些功能区”直接说明结构关系，“按程序一起工作”明确协调依据，已删除“给功能区打底”和“按任务配合”等修辞化、含糊表述。",
+      "timing": "7.574秒，35个汉字，约4.62字/秒。",
+      "adjacent_turns": "l58把先前“楼层和街区”的观察明确映射为同一主芯片的不同部分，增加空间关系理解，不是仅换修辞复述l57；l59随后转入时钟，衔接有序。",
+      "english_crosscheck": "those switches and wires make up the regions 与“组成这些功能区”一致。"
+    },
+    {
+      "id": "F5",
+      "status": "resolved",
+      "lines": ["l61", "l62"],
+      "shot": "v7_32",
+      "time": "298.708-310.801",
+      "current": {
+        "l61": "所以，一个小开关跑不了手机。主芯片得按程序运行，其他芯片也得配合。",
+        "l62": "明白了，这些电路和芯片一起工作，手机才能跑起来。"
+      },
+      "evidence": "两句均与首轮建议一致，ASR逐字对应，speaker_1与speaker_0角色顺序正确。旧句“程序指挥”“芯片搭把手”“零件特别聪明”“搭在一起”均已删除。l61给出收束结论，l62以“明白了”作简短确认并落到手机运行条件，不再连续使用拟人化修辞。",
+      "timing": "l61为7.452秒、29个汉字、约3.89字/秒；l62为4.291秒、21个汉字、约4.89字/秒。",
+      "adjacent_turns": "l57-l62连续复核未见新的相邻复述：l57-l58解释主芯片内部结构，l59-l60解释时钟，l61-l62收束主芯片与其他芯片的配合，各话轮有明确推进。",
+      "english_crosscheck": "英文两句同样删除拟人化表达，语义与中文一致。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "summary": {
+    "coverage": "51/51句及相邻话轮完成终审。首轮五项F1-F5全部resolved；其余45句逐字核对当前中文稿、时间轴和ASR后承接首轮pass。中英文各51句，句号ID与顺序一致。",
+    "targeted_lines": "l18已去书面化；l49已精简信息链；l51新音轨的ASR从“对，玩游戏也一样”直接开始且无旧轮无关前段；l57已改为直接结构说明；l61-l62已去除拟人化总结和机械复述。",
+    "adjacent_turns": "重点复核l50-l52、l57-l62，未发现改句引入的新接话、信息倾倒、角色错配或相邻复述问题。",
+    "asr_and_timing": "全片归一化逐字比对只有l04“进→近”和l35“儿”未识别两处差异，均位于首轮已pass句，未改变句意或角色归属，真实发音仍留实际听审确认。其余49句归一化文本完全一致。51句语速均落在约3.82-5.38字/秒。",
+    "conclusion": "首轮五项在当前文本、ASR和时序证据层面全部解决，且当前MP4与ASR源音轨的全部解码样本一致，无新增口语blocker，终审pass。本结论不替代用户实际听感验收。"
+  },
+  "limits": [
+    "没有真实听音能力，未完成真人听审；不能判断真实音色、声调、发音自然度、口型、修词接缝或未被ASR记录的非语音异常。",
+    "ASR直接源文件是preview.m4a而非对MP4重新转写；但当前MP4的全部解码PCM与源文件对应前缀逐样本一致，源文件仅多全零尾部静音，因此内容核对可承接，听感结论仍不可承接。",
+    "audio_verification.json仍记录technical_pass_asr_only和actual_listening=not_reviewed_by_user；本pass不把这些状态改写为真人听审通过。",
+    "英文稿只作语义对照，未做英文母语整集听感或英文ASR审查。",
+    "未连接zh-dict-mcp，D1字典验证未做；未修改制作源文件，未新建follow-up，未调用收费服务，未启动子代理。"
+  ]
+}

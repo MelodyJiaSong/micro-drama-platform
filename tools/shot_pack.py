@@ -37,6 +37,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from tools import episode_shots as es  # noqa: E402
 from tools import props_lib  # noqa: E402
+from tools import reference_use  # noqa: E402
 from tools.previz.seedance_ref import MODEL_ALIASES, MODEL_LIMITS  # noqa: E402
 
 PACK = "资料包"
@@ -190,7 +191,7 @@ def wanted(shot: dict) -> dict:
 
 
 def state(pack: Path, shot: dict) -> str:
-    """ok / missing / stale（要更新）。"""
+    """ok / missing / stale / blocked（用途冲突时保留原包以便检查）。"""
     m = pack / MANIFEST
     if not m.is_file():
         return "missing"
@@ -210,6 +211,9 @@ def state(pack: Path, shot: dict) -> str:
         if st.st_size != r.get("size") or int(st.st_mtime) != r.get("mtime"):      # 快路径：大小与修改时间都没变就不算哈希
             if sha256(src) != r.get("sha256"):
                 return "stale"
+    episode = next((parent for parent in pack.parents if parent.name == "scenes"), None)
+    if episode and reference_use.inspect_pack(REPO, episode.parent, pack, have):
+        return "blocked"
     return "ok"
 
 
@@ -325,8 +329,18 @@ def run(ep_dir: Path, key: str | None, fix: bool, quiet: bool) -> int:
         if st == "ok":
             counts["ok"] += 1
             continue
+        if st == "blocked":
+            counts["invalid"] += 1
+            details = reference_use.inspect_pack(REPO, ep_dir, pack, json.loads((pack / MANIFEST).read_text(encoding="utf-8")))
+            print("  ✗ %s 参考用途冲突，保留原包：%s" % (shot["id"], "；".join(details)))
+            continue
         if fix:
             build(pack, shot)
+            problems = reference_use.inspect_pack(REPO, ep_dir, pack, json.loads((pack / MANIFEST).read_text(encoding="utf-8")))
+            if problems:
+                counts["invalid"] += 1
+                print("  ✗ %s 不可提交：%s" % (shot["id"], "；".join(problems)))
+                continue
             counts["updated"] += 1
             if not quiet:
                 print("  → %s 资料包%s（%d 个参考）" % (shot["id"], "已建" if st == "missing" else "已更新", len(shot.get("refs", []))))

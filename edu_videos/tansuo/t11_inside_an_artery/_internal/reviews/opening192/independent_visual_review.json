@@ -1,0 +1,408 @@
+{
+  "worker_id": "restore192_visual",
+  "runtime": "Codex",
+  "role": "独立静态画面审稿人",
+  "status": "pass_static_scope_only",
+  "followup": 192,
+  "review_type": "静态样帧与时间线范围核对",
+  "video": "edu_videos/tansuo/t11_inside_an_artery/renders/exports/opening192/t11_inside_an_artery.zh.opening192.full.music.mp4",
+  "video_sha256": "cfbaeaa10ca548c1c61ccfd4edcfc8014d9ac5b4ae797e15c38554cb1268245a",
+  "sha256_obtained_by": "本审稿上下文读取实际MP4并计算SHA256，与当前时间线及技术报告一致。",
+  "base_video": "edu_videos/tansuo/t11_inside_an_artery/renders/exports/revision178/t11_inside_an_artery.zh.r178.music.mp4",
+  "base_video_sha256": "c0d1b8409c104b90da4ed38806f612ea8098a4b15d1c0b7dea74c72ade081213",
+  "scope": "仅检查原V01内V01A/V01B原生开场替换的静态画面、开场接回V02的样帧，以及恢复r178后续30段的编号、时长、顺序与来源区间。未扩展为后续内容精简或重写。",
+  "materials": [
+    "AGENTS.md",
+    "CONVENTIONS.md：State surfaces、外部服务请求审计、Prompt triage gate、Tool scoping and team coordination、General coding rules",
+    "edu_videos/README.md：三层审查、原生声音试片与修补交接、审片清单",
+    "edu_videos/tansuo/README.md：系列画面、身份标记与审稿边界",
+    "production_timeline.opening192.json",
+    "production_timeline.revision178.json",
+    "reviews/opening192/scope.json",
+    "reviews/native186r2/user_pronunciation_acceptance.json",
+    "reviews/opening192/frames/：全部12张JPG，逐张通过view_image查看",
+    "reviews/opening192/technical_verification.json：作为主代理技术报告读取，未将其机检冒充本人的视听体验"
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "pass",
+      "conclusion": "当前时间线共31个逻辑段；仅V01由21.000秒改为19.416667秒，含native186r2的V01A与V01B，均speed=1。后续30段全部保留。"
+    },
+    {
+      "id": "body_timeline",
+      "status": "pass",
+      "conclusion": "逐项比较r178与opening192：后续30段id、顺序、各段duration完全相同；offset统一前移1.583333333秒。每段source_in/source_out对应r178原offset至offset+duration，来源SHA均绑定实际r178整片。"
+    },
+    {
+      "id": "opening_static",
+      "status": "pass",
+      "evidence": [
+        "00_1.000.jpg",
+        "01_4.500.jpg",
+        "02_7.000.jpg",
+        "03_13.000.jpg",
+        "04_18.800.jpg"
+      ],
+      "conclusion": "两人外观、深色卫衣/灰外套、报告与候诊区环境一致；所见样帧无黑屏、破帧、文字出框或压住面部。顶端报告项目与LDL解释文字分时呈现，底部字幕可读。13秒样帧无字幕，本静态检查不推断该时刻是否存在应配字幕的声音。"
+    },
+    {
+      "id": "opening_to_body_static",
+      "status": "pass",
+      "evidence": [
+        "04_18.800.jpg",
+        "05_19.500.jpg",
+        "06_26.450.jpg"
+      ],
+      "conclusion": "18.8秒开场末段、19.5秒恢复V02及26.45秒后续样帧均有完整正常画面；前后人物、服装与医院环境能对应。只确认所见静态状态，切点动作、声画同步和切换流畅度未审。"
+    },
+    {
+      "id": "restored_static_samples",
+      "status": "pass",
+      "evidence": [
+        "07_60.477.jpg",
+        "08_85.799.jpg",
+        "09_142.135.jpg",
+        "10_377.405.jpg"
+      ],
+      "conclusion": "分别可见恢复的V08、V11、V15、V35样帧；有颗粒剖面/ApoB100、受体场景、糖链结合场景及个人情况判断卡。未见本次替换造成的空画面或新叠框；这些段落的完整保留以时间线逐项比较及主代理逐帧技术结果为证据，抽帧本身不证明整段连续内容。"
+    },
+    {
+      "id": "notice_card",
+      "status": "pass",
+      "evidence": [
+        "11_399.517.jpg"
+      ],
+      "conclusion": "深色纯背景上清楚显示“本视频仅供科普 / 不构成医疗建议 / 个人诊疗请咨询医生”；无底层人物视频，未见裁切。V38时长8.084秒与r178一致。"
+    },
+    {
+      "id": "technical_context",
+      "status": "reported_pass_by_parent",
+      "conclusion": "已读取绑定同一SHA的technical_verification.json：9112帧尾部逐帧一致，首段body重编码SSIM 0.993554、body混音PCM相同、HTTP range及12点seek解码通过。此为技术报告证据，不声称本审稿人重跑上述检查。"
+    },
+    {
+      "id": "tail_behavior",
+      "status": "no_new_change",
+      "conclusion": "当前时间线记录视频流406.041667秒、音频/容器406.600667秒；主代理核对r178同有约0.559秒尾端差，末7秒音频静音，属于保留既有静态尾卡封装尾部行为。静态尾卡样帧正常，本轮不提出新改动。"
+    }
+  ],
+  "blockers": [],
+  "conclusion": "本次限定的静态画面与恢复范围核对通过，未发现新增静态阻断；后续30段完整恢复且各段时长不变。本结论只覆盖静态审稿，不构成整片视听、连续动态观看、口型或最终交付放行。",
+  "limitations": [
+    "未听音频，未审读音、音色、节奏、音乐、音频接缝与响度听感；用户已确认native186r2读音仅作为既有授权记录引用。",
+    "未连续播放，未审动作连贯、闪帧、短暂叠字、切点动态、口型和音画同步。",
+    "12张样帧不能覆盖每一帧；未将抽帧审稿标为独立冷看、观众理解、全片动态或人物会话审通过。",
+    "本期目录没有README.md；使用edu总入口及tansuo系列README适用规范。",
+    "本任务无付费服务调用，无媒体修改。"
+  ],
+  "reviewer_confirmed": true,
+  "frozen": true,
+  "body_shot_comparison": [
+    {
+      "shot": "V02",
+      "base_duration": 7.072,
+      "current_duration": 7.072,
+      "base_offset": 21.0,
+      "current_offset": 19.416666666666664,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V03",
+      "base_duration": 7.666666666666667,
+      "current_duration": 7.666666666666667,
+      "base_offset": 28.072,
+      "current_offset": 26.488666666666663,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V04",
+      "base_duration": 11.072,
+      "current_duration": 11.072,
+      "base_offset": 35.73866666666667,
+      "current_offset": 34.15533333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V06",
+      "base_duration": 14.25,
+      "current_duration": 14.25,
+      "base_offset": 46.81066666666666,
+      "current_offset": 45.22733333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V08",
+      "base_duration": 11.072,
+      "current_duration": 11.072,
+      "base_offset": 61.06066666666666,
+      "current_offset": 59.47733333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V10",
+      "base_duration": 14.25,
+      "current_duration": 14.25,
+      "base_offset": 72.13266666666667,
+      "current_offset": 70.54933333333332,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V11",
+      "base_duration": 20.084,
+      "current_duration": 20.084,
+      "base_offset": 86.38266666666667,
+      "current_offset": 84.79933333333332,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V12",
+      "base_duration": 10.084,
+      "current_duration": 10.084,
+      "base_offset": 106.46666666666667,
+      "current_offset": 104.88333333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V13",
+      "base_duration": 10.084,
+      "current_duration": 10.084,
+      "base_offset": 116.55066666666667,
+      "current_offset": 114.96733333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V14",
+      "base_duration": 16.084,
+      "current_duration": 16.084,
+      "base_offset": 126.63466666666667,
+      "current_offset": 125.05133333333333,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V15",
+      "base_duration": 19.072,
+      "current_duration": 19.072,
+      "base_offset": 142.71866666666668,
+      "current_offset": 141.13533333333334,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V16",
+      "base_duration": 15.084,
+      "current_duration": 15.084,
+      "base_offset": 161.79066666666668,
+      "current_offset": 160.20733333333334,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V18",
+      "base_duration": 8.333333333333334,
+      "current_duration": 8.333333333333334,
+      "base_offset": 176.87466666666668,
+      "current_offset": 175.29133333333334,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V19",
+      "base_duration": 10.083333333333334,
+      "current_duration": 10.083333333333334,
+      "base_offset": 185.20800000000003,
+      "current_offset": 183.62466666666668,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V20",
+      "base_duration": 17.056,
+      "current_duration": 17.056,
+      "base_offset": 195.29133333333337,
+      "current_offset": 193.70800000000003,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V23",
+      "base_duration": 11.072,
+      "current_duration": 11.072,
+      "base_offset": 212.34733333333338,
+      "current_offset": 210.76400000000004,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L16",
+      "base_duration": 17.916666666666668,
+      "current_duration": 17.916666666666668,
+      "base_offset": 223.41933333333338,
+      "current_offset": 221.83600000000004,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L25",
+      "base_duration": 18.048,
+      "current_duration": 18.048,
+      "base_offset": 241.33600000000004,
+      "current_offset": 239.7526666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L15",
+      "base_duration": 14.048,
+      "current_duration": 14.048,
+      "base_offset": 259.384,
+      "current_offset": 257.8006666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L26",
+      "base_duration": 10.048,
+      "current_duration": 10.048,
+      "base_offset": 273.432,
+      "current_offset": 271.8486666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L19",
+      "base_duration": 15.072,
+      "current_duration": 15.072,
+      "base_offset": 283.48,
+      "current_offset": 281.8966666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L20",
+      "base_duration": 11.072,
+      "current_duration": 11.072,
+      "base_offset": 298.552,
+      "current_offset": 296.9686666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L21",
+      "base_duration": 15.072,
+      "current_duration": 15.072,
+      "base_offset": 309.624,
+      "current_offset": 308.0406666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L22",
+      "base_duration": 14.08,
+      "current_duration": 14.08,
+      "base_offset": 324.696,
+      "current_offset": 323.1126666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "L24",
+      "base_duration": 15.084,
+      "current_duration": 15.084,
+      "base_offset": 338.776,
+      "current_offset": 337.1926666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V29",
+      "base_duration": 15.072,
+      "current_duration": 15.072,
+      "base_offset": 353.86,
+      "current_offset": 352.2766666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V33",
+      "base_duration": 9.056,
+      "current_duration": 9.056,
+      "base_offset": 368.932,
+      "current_offset": 367.3486666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V35",
+      "base_duration": 13.056,
+      "current_duration": 13.056,
+      "base_offset": 377.988,
+      "current_offset": 376.4046666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V36",
+      "base_duration": 9.056,
+      "current_duration": 9.056,
+      "base_offset": 391.044,
+      "current_offset": 389.46066666666667,
+      "order_duration_and_source_range_match": true
+    },
+    {
+      "shot": "V38",
+      "base_duration": 8.084,
+      "current_duration": 8.084,
+      "base_offset": 400.09999999999997,
+      "current_offset": 398.51666666666665,
+      "order_duration_and_source_range_match": true
+    }
+  ],
+  "input_fingerprints": [
+    {
+      "path": "production_timeline.opening192.json",
+      "sha256": "e38b069317fd49627ecf02ea044888f04f6186fe47fd69769d4c802525519c36"
+    },
+    {
+      "path": "production_timeline.revision178.json",
+      "sha256": "e96b68ea6efa8d2e26891e587d581b941497dd27ddb552ff0e7bee12ceb4b8e6"
+    },
+    {
+      "path": "reviews/opening192/scope.json",
+      "sha256": "baf59c1e8f01f5390e7a9c05fed1675aa977cdbc726e0e75e7c0feee361e2012"
+    },
+    {
+      "path": "reviews/opening192/technical_verification.json",
+      "sha256": "041936a15b8105fde18f0f72e99d52eca19911f1f7a3626fa036b88e1c07474c"
+    },
+    {
+      "path": "reviews/opening192/frames/00_1.000.jpg",
+      "sha256": "c67773140fe04e42493b9243eea7d3cf39215ab02ff1f49ff645d55c4aa785ee"
+    },
+    {
+      "path": "reviews/opening192/frames/01_4.500.jpg",
+      "sha256": "fca307056b6f807e6ed2daf804f78895f42a3bf9df21a6b848dd73fc348319a3"
+    },
+    {
+      "path": "reviews/opening192/frames/02_7.000.jpg",
+      "sha256": "eac0ad60fa39f190b7e10cb0cc55753370eeaf2e345c89ee1627e1505dee4ce2"
+    },
+    {
+      "path": "reviews/opening192/frames/03_13.000.jpg",
+      "sha256": "986bc9807f29d33964af4841570223c5127737d0023ceac6cad6ba1416f89b3e"
+    },
+    {
+      "path": "reviews/opening192/frames/04_18.800.jpg",
+      "sha256": "6fead6c45f8d7d84564c69328b3a9837c2dcfee388fef99ee6a0648ae6c215ca"
+    },
+    {
+      "path": "reviews/opening192/frames/05_19.500.jpg",
+      "sha256": "826b703ff928a11137bec7e2d5508bf0edb64d26c2e66f5149cbd0a106cb674a"
+    },
+    {
+      "path": "reviews/opening192/frames/06_26.450.jpg",
+      "sha256": "60d14b06ec10108284795152b3e133b835893fed1de246dfa004af39754196fc"
+    },
+    {
+      "path": "reviews/opening192/frames/07_60.477.jpg",
+      "sha256": "5af6703feb8bd38ad1591e995dd09357749b61a9a236b45a1db46c8ae94761e3"
+    },
+    {
+      "path": "reviews/opening192/frames/08_85.799.jpg",
+      "sha256": "ef7fc6b13cf6bd4b96d2f58bd7b523f84ca93a15560586a1ac603c79de7e94b0"
+    },
+    {
+      "path": "reviews/opening192/frames/09_142.135.jpg",
+      "sha256": "fe92d3fdbd7e5fd7829bc3c972aefa1617bcb3032a1bb1991c31915c3d34be34"
+    },
+    {
+      "path": "reviews/opening192/frames/10_377.405.jpg",
+      "sha256": "20cb5e0a0823c56d51db27de4bb3c3a5c327b7664d567169a5f584fe69424d7b"
+    },
+    {
+      "path": "reviews/opening192/frames/11_399.517.jpg",
+      "sha256": "4ade7b36d412acf48bc5481096ef72d54ad58934c36628642c8496b8651e2247"
+    }
+  ]
+}

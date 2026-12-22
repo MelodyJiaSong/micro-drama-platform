@@ -1,0 +1,160 @@
+{
+  "reviewer": "production-independent-kimi",
+  "runtime": "kimi",
+  "independent": true,
+  "version": "v9",
+  "verdict": "pass",
+  "scope": "当前v9制作输入、双语对白、镜头Prompt、静态视觉资产与出片前技术就绪；不授予动态成片、冷眼观众、用户听审或release通过。",
+  "blockers": [],
+  "materials_read": [
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/shot_plan.json",
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/native_audio_manifest.json",
+    "edu_videos/tansuo/t11_inside_an_artery/audio/preview/timeline.json",
+    "edu_videos/tansuo/t11_inside_an_artery/audio/preview/en/timeline.json",
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/evidence_v9/source_check.json",
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/readiness_v9/browser_playback.json",
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/readiness_v9/facts.json",
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/readiness_v9/visuals.json",
+    "edu_videos/tansuo/t11_inside_an_artery/reviews/readiness_v9/conversation_style.json",
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/diagrams/V29.png",
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/storyboard.json",
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/video_prompts/*.txt",
+    "edu_videos/tansuo/t11_inside_an_artery/storyboard/video_prompts/en/*.txt"
+  ],
+  "input_sha256": {
+    "storyboard/shot_plan.json": "2c7a73ba91f9b2629ed93412b263d11672fbfa7dd6484e677e542d21b9043eec",
+    "storyboard/native_audio_manifest.json": "032007e6b3ba3cede4216b83662e38d3acce69df7e295fc57a857f6781691eb3",
+    "audio/preview/timeline.json": "c0e1ad9611af0af800bcd0345bc89a615f6ac6cf7f094627c1cc00a0e1b359cd",
+    "audio/preview/en/timeline.json": "9b2c2cab8a07a9d0fe474d3780e5f2a68610e3bc3e58fdb9fa94ff9ca193d543",
+    "reviews/evidence_v9/source_check.json": "87d5c2e75c47a23f99e7db30672c3e959c01c342444147598c33125c41bad4a2",
+    "reviews/readiness_v9/browser_playback.json": "621049a4a01534e8c54ef12329af52e0d9366dc49da3dcef997cc939dc46bc29",
+    "reviews/readiness_v9/facts.json": "07cae9a67e850a0f11583b92630dcbe4ba2100f313216bbb0d227ab23b95dc9f",
+    "reviews/readiness_v9/visuals.json": "90877c0e2479454b1520692404efbff484cc1458003aecb9b1a511ff84bc6346",
+    "reviews/readiness_v9/conversation_style.json": "7fef566a09a3c667cd4d61023d3c346d5d5d077c279aa7108d1377f069c6a2ce",
+    "storyboard/diagrams/V29.png": "aa4a2ad6234e4dd9971bd34d776c7accb289ff6ccafcfb54663df6f67decf7c9"
+  },
+  "checks": {
+    "structure_and_duration": {
+      "conclusion": "pass",
+      "details": "8场27个唯一镜号，双语各40句；22个Seedance视频镜头＋5个网页配音载体。shot_plan中文合计425秒、英文465秒，与双语timeline逐镜及总计一致；storyboard中文合计425秒。browser_playback实测中文425.1秒、英文465.1秒，播放、seek、结束与页面错误检查均通过。",
+      "evidence": [
+        "storyboard/shot_plan.json",
+        "storyboard/native_audio_manifest.json",
+        "audio/preview/timeline.json",
+        "audio/preview/en/timeline.json",
+        "reviews/readiness_v9/browser_playback.json"
+      ]
+    },
+    "pause_segments_and_coverage": {
+      "conclusion": "pass",
+      "details": "独立遍历native_audio_manifest.segment_timings：中文49段、56个自然句/分句片段，最长13.17秒（V21第2段）；英文49段、68个片段，最长13.27秒（V20第2段）。所有段均大于0且不超过15秒，首段从0开始、相邻段首尾相接、末段终点等于镜头时长，无缺口或重叠。每个片段均落在所属段及原始台词行范围内；同一原始台词行内的分句按真实停顿首尾连续，说话人不变。",
+      "evidence": [
+        "storyboard/native_audio_manifest.json",
+        "audio/preview/timeline.json",
+        "audio/preview/en/timeline.json"
+      ]
+    },
+    "dialogue_order_and_prompt_consistency": {
+      "conclusion": "pass",
+      "details": "按原始40句逐句重建分句文本，中文直接连接、英文按词间空白规范化后均与timeline原句完全一致；原句首次出现顺序、说话人、起点和终点全部一致，无缺句、重复、倒序或跨镜错位。逐份核对27个中文及27个英文镜头Prompt：镜头时长、建议段数、每段边界、每段自然句/分句文本、整镜双语台词及声音reference均与shot_plan、timeline和segment_timings一致，未发现不一致项。",
+      "evidence": [
+        "storyboard/shot_plan.json",
+        "storyboard/native_audio_manifest.json",
+        "audio/preview/timeline.json",
+        "audio/preview/en/timeline.json",
+        "storyboard/video_prompts/*.txt",
+        "storyboard/video_prompts/en/*.txt",
+        "reviews/evidence_v9/source_check.json"
+      ]
+    },
+    "v38": {
+      "conclusion": "pass",
+      "details": "V38在shot_plan、storyboard和双语timeline均为13秒；segment_timings中英文均为单段0–13秒且lines为空，Prompt无对白，满足5秒医疗说明＋8秒AI说明与出处。",
+      "evidence": [
+        "storyboard/shot_plan.json",
+        "storyboard/native_audio_manifest.json",
+        "audio/preview/timeline.json",
+        "audio/preview/en/timeline.json"
+      ]
+    },
+    "voice_references": {
+      "conclusion": "pass",
+      "details": "78个声音reference全部且仅指向lin/kai各自voice_zh.wav或voice_en.wav，四个文件均存在；manifest的source_videos分别为edu_videos/tansuo/_shared/cast/lin/turntable.mp4与kai/turntable.mp4。27镜external_tts_in_final均为false，Prompt中的reference与manifest逐镜一致，未检出preview音色名或voice_id；preview音频只用于听审，不作为正片reference。",
+      "evidence": [
+        "storyboard/native_audio_manifest.json",
+        "storyboard/video_prompts/*.txt",
+        "storyboard/video_prompts/en/*.txt",
+        "edu_videos/tansuo/_shared/cast/lin/turntable.mp4",
+        "edu_videos/tansuo/_shared/cast/kai/turntable.mp4",
+        "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav",
+        "edu_videos/tansuo/_shared/cast/lin/voice_en.wav",
+        "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav",
+        "edu_videos/tansuo/_shared/cast/kai/voice_en.wav"
+      ]
+    },
+    "evidence_currency": {
+      "conclusion": "pass",
+      "details": "source_check的11项输入SHA全部与当前文件一致；browser_playback的双语timeline SHA均与当前文件一致；facts.json的5项输入SHA（双语script、shot_plan、script_shots、V29.png）全部匹配；conversation_style.json的双语script SHA均匹配，40个turns全部pass；visuals.json为pass。",
+      "evidence": [
+        "reviews/evidence_v9/source_check.json",
+        "reviews/readiness_v9/browser_playback.json",
+        "reviews/readiness_v9/facts.json",
+        "reviews/readiness_v9/visuals.json",
+        "reviews/readiness_v9/conversation_style.json"
+      ]
+    },
+    "v29_visual": {
+      "conclusion": "pass",
+      "details": "已实际查看V29.png：CTT卡含‘safely produce’及事件结局语境；IMPROVE-IT卡明确显示‘When added to statin therapy,’，再接ezetimibe降低LDL并改善心血管结局，两个PubMed链接均在图中。图片SHA与facts.json绑定一致。",
+      "evidence": [
+        "storyboard/diagrams/V29.png",
+        "reviews/readiness_v9/facts.json"
+      ]
+    }
+  },
+  "notes": {
+    "vision": {
+      "conclusion": "pass",
+      "details": "跟随LDL沿进入、去留、累积和干预推进，以选择性滞留为中心；V29使用权威原文证据，结尾回到整体风险与医生讨论，不作个人用药、停药或剂量建议。",
+      "evidence": [
+        "storyboard/shot_plan.json",
+        "reviews/readiness_v9/facts.json"
+      ]
+    },
+    "story": {
+      "conclusion": "pass（静态故事、因果与双语会话）",
+      "details": "8场因果和转场成立，当前10句口语修订未破坏镜头映射；facts.json映射检查通过，conversation_style.json当前40轮全部通过。此结论不替代冷眼观众完整播放审查。",
+      "evidence": [
+        "storyboard/shot_plan.json",
+        "reviews/readiness_v9/facts.json",
+        "reviews/readiness_v9/conversation_style.json"
+      ]
+    },
+    "filming": {
+      "conclusion": "pass（制作输入与分段可执行性）",
+      "details": "总时长、49段/语言、≤15秒硬限制、真实停顿边界、句序、54份Prompt、V38和声音reference均通过。该结论只表示当前输入可进入用户人工出片环节，不表示生成后的动态动作、结构连续性或原生配音已经验收。",
+      "evidence": [
+        "storyboard/native_audio_manifest.json",
+        "audio/preview/timeline.json",
+        "audio/preview/en/timeline.json",
+        "reviews/readiness_v9/browser_playback.json",
+        "reviews/evidence_v9/source_check.json"
+      ]
+    },
+    "assets": {
+      "conclusion": "pass（当前静态资产与正片声音reference）",
+      "details": "visuals.json通过，V29实图与当前事实审查一致，主角自身建立视频及四个提取声轨引用链完整，无preview音色进入正片reference。静态视觉pass不等于动态成片pass。",
+      "evidence": [
+        "reviews/readiness_v9/visuals.json",
+        "storyboard/diagrams/V29.png",
+        "storyboard/native_audio_manifest.json"
+      ]
+    }
+  },
+  "separate_gates": {
+    "audience": "unverified；不并入assets或本报告pass范围",
+    "user_listening": "unverified；Chrome技术播放pass不代替用户听审",
+    "dynamic_final_video_review": "unverified；静态视觉通过不代表动态成片通过",
+    "release": "not reviewed or approved；本报告不勾release，收费Seedance视频仍只能由用户人工提交"
+  }
+}

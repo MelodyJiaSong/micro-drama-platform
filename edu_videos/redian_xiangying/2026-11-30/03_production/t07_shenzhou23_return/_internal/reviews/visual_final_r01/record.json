@@ -1,0 +1,94 @@
+{
+  "mechanism_version": 2,
+  "reviewer": "kimi-visual-design-r01",
+  "attested_by": "kimi-visual-design-r01",
+  "runtime": "kimi",
+  "frozen_at": "2026-11-30T14:46:00+08:00",
+  "status": "failed",
+  "production_approved": false,
+  "blockers": [
+    {
+      "id": "B1",
+      "ranges": {"zh": [[11, 89]], "en": [[11, 89]]},
+      "issue": "两版只有0—11秒为真实动态素材；11—89秒主体持续为静态照片或卡片，主要变化只有字幕和段落硬切，形成连续78秒静态主体段。",
+      "required_fix": "按信息节点加入有目的的视觉变化：s2分层时间信息、s3手部/协同切换、s4/s5对照与时间节点推进、s6双层卡递进、s7回收—比较—数据逐项出现；修后重新播放受影响全段。"
+    },
+    {
+      "id": "B2",
+      "shots": ["zh/s2—s7", "en/s2—s7"],
+      "issue": "双语图形页右上仍显示78s，与实际成片和当前时间轴89秒不一致。",
+      "required_fix": "统一改为89s或移除时长标识，重新导出两版并核对全部图形段。"
+    }
+  ],
+  "scores": {
+    "information": 2,
+    "appeal": 1,
+    "continuity": 2,
+    "effects_rhythm": 1,
+    "readability": 2
+  },
+  "inputs": {
+    "video": {
+      "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/final/t07_shenzhou23_return.mp4",
+      "sha256": "1c6305369ae47f3c53ea804c93b5d836ac585e75b94af2af1be3b5b5a29d0376"
+    },
+    "video_en": {
+      "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/final/t07_shenzhou23_return.en.mp4",
+      "sha256": "b6cb3c4d28d593ae2b575bb068a9e014c230e3e3053e0bb1893eeb322e6d2798"
+    },
+    "edit_timeline": {
+      "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/timeline.json",
+      "sha256": "f92ec024b4cf063589899e22d6d4bf030b1e4dd480eb5ee9a9e25f17865b4e47"
+    },
+    "edit_timeline_en": {
+      "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/timeline.en.json",
+      "sha256": "30eee233660d554a33656de081b548d5edc66e9ba14ca62be226c3516b1078e3"
+    },
+    "subtitles": {
+      "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/production/subtitles.json",
+      "sha256": "7df6f02f7b445980e702b01d51d95e409c9d22b3893c96712cd2fdb3df757be3"
+    }
+  },
+  "report": {
+    "path": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/_internal/reviews/visual_final_r01/report.md",
+    "sha256": "a1c838809786d00cc122b9e98035807832de9627cb094bfddedc4366785e51f1"
+  },
+  "coverage": {
+    "scope": "actual_video",
+    "method": "Google Chrome HTML5 video via loopback HTTP + Playwright，两版分别1x连续播放currentTime 0至89秒ended，无seek；每版呈现1779帧，检查7段节点及全部SRT字幕中点截图和前后帧变化。",
+    "duration_seconds": 89,
+    "ranges": [[0, 89]],
+    "unverified": [],
+    "motion_reviewed": true,
+    "languages": ["zh", "en"]
+  },
+  "motion_reviewed": true,
+  "media_seconds": {
+    "zh": {
+      "real_source_video": 11,
+      "ai_video": 0,
+      "images_text_and_explanatory_graphics": 78,
+      "longest_continuous_static_visual": 78,
+      "static_explanatory_s4_s5": 27
+    },
+    "en": {
+      "real_source_video": 11,
+      "ai_video": 0,
+      "images_text_and_explanatory_graphics": 78,
+      "longest_continuous_static_visual": 78,
+      "static_explanatory_s4_s5": 31
+    }
+  },
+  "playback_evidence": {
+    "zh_summary": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/_internal/reviews/visual_final_r01/zh_playback_summary.json",
+    "zh_log": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/_internal/reviews/visual_final_r01/zh_playback.jsonl",
+    "en_summary": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/_internal/reviews/visual_final_r01/en_playback_summary.json",
+    "en_log": "edu_videos/redian_xiangying/2026-11-30/03_production/t07_shenzhou23_return/_internal/reviews/visual_final_r01/en_playback.jsonl",
+    "node_screenshots": "每版7张，位于zh/nodes与en/nodes",
+    "cue_screenshots": "中文32张、英文45张，位于zh/cues与en/cues",
+    "subtitle_sheets": "zh/subtitle_sheet_*.jpg与en/subtitle_sheet_*.jpg",
+    "motion_sheets": "motion_s1.jpg—motion_s7.jpg"
+  },
+  "remote_asr": "not_performed",
+  "self_attestation": "本人以独立Kimi视觉观众身份实际1x连续播放两版标准成片各0—89秒，未只读接触表或静帧；核对两版时间轴、字幕清单及全部32条中文、45条英文字幕中点画面。未读概念审稿报告，未由作者代写评分。未做远程ASR，不冒称转写。当前两项必改未解，故status=failed且不登记passed，production_approved=false。"
+}

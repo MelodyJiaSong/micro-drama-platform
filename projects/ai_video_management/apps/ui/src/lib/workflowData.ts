@@ -17,8 +17,8 @@ export const WORKFLOW_MODULES: { id: StageId; title: string; purpose: string; in
   { id: "story", title: "故事创作", purpose: "先写好故事，再考虑怎么拍。", input: "故事方向", output: "小说式故事稿" },
   { id: "filming", title: "影视改编", purpose: "设计观众能看见和听见的内容。", input: "已确定的故事", output: "可拍的分镜" },
   { id: "prompts", title: "Prompt 编译与出片", purpose: "按固定规则准确表达分镜，再生成各镜头的条。", input: "已确定的分镜", output: "每镜 Prompt 与生成的条" },
-  { id: "edit", title: "剪辑", purpose: "选条、粗剪、精剪到锁片。", input: "各镜头的条", output: "锁片版本", placeholder: true },
-  { id: "sound", title: "声音与音乐", purpose: "对白、环境声与音效、音乐与混音。", input: "锁片版本", output: "混音与分轨", placeholder: true },
+  { id: "edit", title: "剪辑", purpose: "选条、粗剪、精剪到锁片。", input: "各镜头的条", output: "锁片版本" },
+  { id: "sound", title: "声音与音乐", purpose: "对白、环境声与音效、音乐与混音。", input: "锁片版本", output: "混音与分轨" },
   { id: "delivery", title: "成片交付", purpose: "调色、字幕、AI 标识、质检与母版。", input: "锁片版本与终混", output: "平台母版", placeholder: true },
 ];
 

@@ -1,0 +1,150 @@
+{
+  "worker_id": "kimi-independent-concept-257-final",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "f28381e7e4f83b1196ee09189a54c65188af72c20aa04b10cefb97fcee82486f"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "85a30656b50c07d8bf4a7f1de14dfff5f4e67da538f02785f0de24c1ee3a65d2"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "dcdf0dc7bc351e42e5613eeb829a230dd92b70e38c8de2e09fff6eab4fdea851"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "23a44e5bf7f9eec09c21b3f761f4337f237e9419993eecca8feaa6bf8d5942dd"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "42dffe9e04e7b10fe68d34c4b37a218688754d97a954978288dfee06cd8654a5"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_25_program257.png",
+      "sha256": "d68f1030253eee3167ff4be026a44ea81c7a9bc4f665ee1fcd0c76b61c66887c"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/dossier.md",
+      "sha256": "fcf1336a5e3b2770df27d716e78789fe3093efbf31a5ea003978ee07bea512dd"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision257/concept.r1.json",
+      "sha256": "1fe04c3621e584ae0026519f0b6b71fe960b200354bf5f4d5daec5f149b2a83a"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision254/lin_role.final6.json",
+      "sha256": "70f7888046c56de8e511385a229657c2491d2676668a47462b8a9f23593e7177"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision254/kai_role.final6.json",
+      "sha256": "31bc837b80348542bd76bff612dc9d7a35823a54f1e0d4805f854bab77765b83"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F_unchanged_45",
+      "range": "除l18、l49、l51、l57、l61、l62外的其余45句，中英文逐字比对",
+      "status": "pass",
+      "evidence": [
+        "首轮concept.r1.json绑定的双稿SHA分别为00e3d8b37c317668f87941c4f3bfc3e75d0a1cf4ab7e738f5f701dfca76a9b85和7c89ca915e3c178f016d743d7b8cf1325ca94a21ab3965362015339b422377c5，与revision254角色终审快照的input_sha256一致。",
+        "以林、凯角色快照的spoken_zh/spoken_en逐句比对当前双稿，51句中仅指定的l18、l49、l51、l57、l61、l62有差异；其余45句中英文均逐字一致。"
+      ],
+      "reason": "其余45句的当前文本与首轮科学审查实际绑定文本完全相同，按本轮限定范围承接首轮pass；没有把未审的新措辞混入继承范围。"
+    },
+    {
+      "id": "F_l18",
+      "range": "l18 / v7_10b / C_l18",
+      "status": "pass",
+      "evidence": [
+        "中文为“主芯片跑程序时，每一步最后都得靠这里的电路完成”，英文为“When the main chip runs a program, these circuits carry out every step”。",
+        "C_l18明确主芯片执行的程序步骤由其器件层电路实现，其他芯片执行的步骤不归到这里；plan v7_10b也把说明对象限定为主芯片执行的程序步骤。"
+      ],
+      "reason": "中英文都把每一步限定在主芯片自身运行程序的范围内，没有把传感器、内存、存储或其他芯片的工作归给主芯片底部电路。"
+    },
+    {
+      "id": "F_l49",
+      "range": "l49-l50 / v7_26 / C_l49-C_l50",
+      "status": "pass",
+      "evidence": [
+        "中文和英文均先说感光芯片把光变成电信号，再由主芯片按程序处理并把近用数据放进临时记忆区；l50继续明确保存照片还需别的芯片。",
+        "plan v7_26分别画出独立感光芯片、主芯片图像处理区与临时记忆区、通用计算区协调以及独立存储芯片路径；C_l49保留同一多芯片边界。"
+      ],
+      "reason": "拍照感光、主芯片处理与临时存取、长期保存没有归给一颗芯片；作为简化路径准确，且未固定所有手机的步骤、数量或封装布局。"
+    },
+    {
+      "id": "F_l51",
+      "range": "l51 / v7_27 / C_l51",
+      "status": "pass",
+      "evidence": [
+        "中英文均说主芯片内有的区域管规则、有的管画面，数据还会进出另一颗内存芯片。",
+        "plan v7_27把通用计算区、图形区和主芯片外内存画成三条路径；C_l51明确片外内存参与协同。"
+      ],
+      "reason": "游戏的主芯片内部区域分工与片外内存边界清楚，没有把另一颗内存芯片误成片内缓存，也没有说游戏由主芯片独立完成。"
+    },
+    {
+      "id": "F_l57",
+      "range": "l57-l58 / v7_30 / C_l57",
+      "status": "pass",
+      "evidence": [
+        "中英文均说主芯片的开关和导线组成功能区，这些区域按程序一起工作。",
+        "C_l57明确不要求每个App调用所有区域，并保留主芯片之外还有其他芯片配合；plan v7_30 note同样禁止每个App必须调用所有区域的解读。"
+      ],
+      "reason": "器件、互连与功能区的组成关系及按程序协作表达准确，没有把区域协作扩大成主芯片包办整部手机。"
+    },
+    {
+      "id": "F_l61",
+      "range": "l61 / v7_32 / C_l61",
+      "status": "pass",
+      "evidence": [
+        "中文为“主芯片得按程序运行，其他芯片也得配合”，英文为“The main chip has to run the program, and other chips have to help”。",
+        "plan v7_32回顾主芯片分层、分区和程序路径后拉到周边内存、存储、供电和连接芯片；C_l61保留相同总结。"
+      ],
+      "reason": "总结同时保留程序、主芯片和其他芯片三类要素，明确单个小开关或一颗主芯片都不能独立完成手机全部工作。"
+    },
+    {
+      "id": "F_l62",
+      "range": "l62 / v7_32 / C_l62",
+      "status": "pass",
+      "evidence": [
+        "中文“这些电路和芯片一起工作，手机才能跑起来”与英文“These circuits and chips work together to make the phone run”含义一致。",
+        "C_l62与plan v7_32的多芯片回顾一致，没有新增单一芯片独占能力的表述。"
+      ],
+      "reason": "以电路和芯片共同工作收束全片，保持多芯片协作边界，没有与前文矛盾或把多芯片工作归给一颗芯片。"
+    },
+    {
+      "id": "F_v7_25",
+      "range": "v7_25 / l47-l48 / frames/v7_25_program257.png",
+      "status": "pass",
+      "evidence": [
+        "当前静帧显示手机、镜头与连续空间动作节点，路径由连续动作和选择通向主芯片不同区域，没有用代码墙或芯片自行猜测意图的画面代替程序步骤。",
+        "plan v7_25 action要求App展开为一串连续动作与选择，并由林向凯指出具体步骤后进入不同区域；note明确芯片不是猜用户意图或预存每张照片。"
+      ],
+      "reason": "新画面与l47-l48的程序步骤概念一致，没有引入科学矛盾；本轮仅确认当前静帧和计划的概念表达，不冒充动态成片验收。"
+    },
+    {
+      "id": "F_plan_claims_structure",
+      "range": "双稿51句 / claims.json / beats_v7.md / plan_v7.json",
+      "status": "pass",
+      "evidence": [
+        "程序核对当前中文、英文各51句且行号集合一致；claims为51条、顺序与中文稿一致，所有text逐字等于当前中文台词，内嵌双稿SHA等于本轮实测值；plan的51个行号顺序与双稿一致。",
+        "对六句旧中英文原文进行精确检索，plan和claims均无残留；beats仍要求主芯片区域、感光芯片、片外内存、存储与其他芯片按程序协作。"
+      ],
+      "reason": "当前双稿、事实台账、节拍和故事板在科学含义与结构映射上保持一致，没有旧文本重新引入单芯片包办或片内外存储混淆。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "summary": "当前全部51句科学含义通过。其余45句经中英文逐字比对后承接首轮pass；l18仅让主芯片承担自身程序步骤，l49-l50保持感光、主芯片处理与临时存取、独立存储保存的多芯片链路，l51明确游戏使用片外内存，l57明确区域按程序协作，l61-l62保持其他芯片配合且不把多芯片工作归给一颗芯片。六句中英含义一致，v7_25新静帧符合程序步骤概念，plan/claims无六句旧原文残留，claims绑定当前双稿。未发现概念或科学blocker。",
+  "limits": [
+    "本轮是指定六句与v7_25画面的针对性科学终审，未重新观看整集动态成片或重新审查音轨；其余45句的通过以当前文本与首轮绑定快照逐字一致为依据。",
+    "英文只核对当前文本科学语义，未审英文配音或英文成片；v7_25只审当前静帧与plan，不代表其未来动态画面已经通过。",
+    "首轮报告的v7_27 ASR异常及听感限制仍由原音轨／口语专项处理，本轮不把它冒充为已通过真人听审。",
+    "未调用外部或收费服务，事实核对范围限于指定claims、dossier §8-9及当前制作材料，未扩展新教学内容。"
+  ]
+}

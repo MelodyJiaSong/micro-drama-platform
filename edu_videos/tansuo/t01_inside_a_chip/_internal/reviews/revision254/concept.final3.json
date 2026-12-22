@@ -1,0 +1,543 @@
+{
+  "worker_id": "kimi-independent-concept-254-final3",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "e29f1bd9f83fe406aff928b4f382c27c80b22870f77deb4dac6a7e687c2b8ec6"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "65ef08f37ef80b19933584ddaa8ff9a3927039d7b62cc5b9f2951bbca96cc8d8"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "23a44e5bf7f9eec09c21b3f761f4337f237e9419993eecca8feaa6bf8d5942dd"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "73364fccda9e4d20e639f06b8c8baada17c2800da79e2bc935fb59c4d295bc3b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "a7adc91475d40d1d89057ff312ab9dbaf363c2d0d2eb2f8a81c9d3dfb5356317"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/dossier.md",
+      "sha256": "fcf1336a5e3b2770df27d716e78789fe3093efbf31a5ea003978ee07bea512dd"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/research/factcheck_r2.md",
+      "sha256": "d0d08835e9104e5915f996b473b0681b7c1f455e16b8d317fe65c8a19e72a1de"
+    }
+  ],
+  "scope": "当前双语51句、plan、beats、claims与主芯片/多芯片边界",
+  "findings": [
+    {
+      "id": "F_l01",
+      "range": "script.md:l01；script.en.md:l01",
+      "status": "pass",
+      "evidence": [
+        "中文以手机为什么能跑各种App发问，英文询问同一日常现象。"
+      ],
+      "reason": "双语含义一致，只是引出主问题，没有把手机能力归给某个单一器件。"
+    },
+    {
+      "id": "F_l02",
+      "range": "script.md:l02；script.en.md:l02；claims.json:C_l02",
+      "status": "pass",
+      "evidence": [
+        "中英文均说主芯片运行这些程序、其他芯片协助。"
+      ],
+      "reason": "明确主芯片承担自身程序执行，同时保留手机内多芯片协作，没有把整部手机的工作归给一颗芯片。"
+    },
+    {
+      "id": "F_l03",
+      "range": "script.md:l03；script.en.md:l03",
+      "status": "pass",
+      "evidence": [
+        "中英文均追问主芯片是什么。"
+      ],
+      "reason": "承接l02且语义一致，没有引入固定芯片数量或布局。"
+    },
+    {
+      "id": "F_l04",
+      "range": "script.md:l04；script.en.md:l04；plan_v7.json:v7_02",
+      "status": "pass",
+      "evidence": [
+        "中文为“硅片上装满小开关。咱们走进去瞧瞧”，英文为“silicon packed with tiny switches”及“go inside and take a look”。"
+      ],
+      "reason": "晶体管通俗称为小开关符合研究档案；中文邀请自然，英文不是生硬的“go”，双语均直接进入观察，plan也在说话时开始入芯。"
+    },
+    {
+      "id": "F_l10",
+      "range": "script.md:l10；script.en.md:l10",
+      "status": "pass",
+      "evidence": [
+        "中英文均从单个开关转向抬头看上方多层。"
+      ],
+      "reason": "多层表述有档案F06-F07支持，未把上方金属线误称为晶体管。"
+    },
+    {
+      "id": "F_l11",
+      "range": "script.md:l11；script.en.md:l11",
+      "status": "pass",
+      "evidence": [
+        "中英文都把多层导线直观比作建筑的楼层。"
+      ],
+      "reason": "这是明确的空间类比，没有把互连层数说死，也没有混淆器件与导线。"
+    },
+    {
+      "id": "F_l14",
+      "range": "script.md:l14；script.en.md:l14；plan_v7.json:v7_09；claims.json:C_l14",
+      "status": "pass",
+      "evidence": [
+        "中英文只讲无机械接点、由一处电信号控制另一处是否导通；英文当前句为“Don't overthink… A signal in one place controls whether current flows in another”，与中文逐义对应。"
+      ],
+      "reason": "符合factcheck_r2 §8的电控原理与无机械运动边界；l14已删除层叠复述，plan仅在解释后转向下一问题，不要求恢复旧复述。"
+    },
+    {
+      "id": "F_l15",
+      "range": "script.md:l15；script.en.md:l15",
+      "status": "pass",
+      "evidence": [
+        "中英文均问这些层分别做什么。"
+      ],
+      "reason": "自然把单开关直觉交给物理分层，语义无偏移。"
+    },
+    {
+      "id": "F_l16",
+      "range": "script.md:l16；script.en.md:l16；plan_v7.json:v7_10",
+      "status": "pass",
+      "evidence": [
+        "双语均指认底部开关、中部细线和更高处粗线；plan在同一侧剖面连续展示。"
+      ],
+      "reason": "三组观察分工与档案§8一致，l30还会明确它们不是固定三层。"
+    },
+    {
+      "id": "F_l17",
+      "range": "script.md:l17；script.en.md:l17",
+      "status": "pass",
+      "evidence": [
+        "中英文均确认芯片有立体深度，并询问底部是否是工作的开关。"
+      ],
+      "reason": "是对剖面结构的合理复述，没有声称底部包含整部手机全部电路。"
+    },
+    {
+      "id": "F_l18",
+      "range": "script.md:l18；script.en.md:l18；plan_v7.json:v7_10b；claims.json:C_l18",
+      "status": "pass",
+      "evidence": [
+        "中英文都限定为“主芯片执行的程序步骤”最终依靠这里的电路。"
+      ],
+      "reason": "限定语准确落在主芯片自身执行步骤，没有把图像传感器、内存或其他芯片执行的步骤归到主芯片器件层。"
+    },
+    {
+      "id": "F_l19",
+      "range": "script.md:l19；script.en.md:l19",
+      "status": "pass",
+      "evidence": [
+        "中英文均问开关怎样连接芯片内其他地方。"
+      ],
+      "reason": "问题边界是芯片内部连接，承接下句近处互连与垂直连接。"
+    },
+    {
+      "id": "F_l20",
+      "range": "script.md:l20；script.en.md:l20；plan_v7.json:v7_11",
+      "status": "pass",
+      "evidence": [
+        "中英文均区分近处细线和上下连接柱；plan沿同一路径展示。"
+      ],
+      "reason": "符合BEOL互连与层间连接结构，没有把连接柱画成或说成装饰性光柱。"
+    },
+    {
+      "id": "F_l21",
+      "range": "script.md:l21；script.en.md:l21",
+      "status": "pass",
+      "evidence": [
+        "中英文均问两条线交叉是否等于接通。"
+      ],
+      "reason": "这是合理的新手疑问，双语一致，为绝缘与有设计的连接作铺垫。"
+    },
+    {
+      "id": "F_l26",
+      "range": "script.md:l26；script.en.md:l26；plan_v7.json:v7_14",
+      "status": "pass",
+      "evidence": [
+        "中英文均说线间有绝缘材料，空间交叉不必然电连接；plan明确中央无金属接触。"
+      ],
+      "reason": "准确区分空间交叉与电气连接，未把所有交叉都说成导通。"
+    },
+    {
+      "id": "F_l27",
+      "range": "script.md:l27；script.en.md:l27",
+      "status": "pass",
+      "evidence": [
+        "中英文均把上下两层的导通归于专门设置的垂直连接。"
+      ],
+      "reason": "在“上下两层”的限定下表述成立，没有否定同层导线可以直接相连。"
+    },
+    {
+      "id": "F_l28",
+      "range": "script.md:l28；script.en.md:l28；claims.json:C_l28",
+      "status": "pass",
+      "evidence": [
+        "中英文均用“有些”限定较高层粗线可远距离传输，部分线承担供电。"
+      ],
+      "reason": "符合档案§8，不暗示所有芯片供电都在正面高层，也不排除其他芯片采用背面供电。"
+    },
+    {
+      "id": "F_l29",
+      "range": "script.md:l29；script.en.md:l29",
+      "status": "pass",
+      "evidence": [
+        "中英文均询问导线共有多少层。"
+      ],
+      "reason": "明确问的是互连层数，给下句区分三组分工与实际金属层数留下空间。"
+    },
+    {
+      "id": "F_l30",
+      "range": "script.md:l30；script.en.md:l30；plan_v7.json:v7_16",
+      "status": "pass",
+      "evidence": [
+        "中英文均说不同芯片层数不同、先进芯片可有十几层以上金属互连，三组用途不等于总共三层。"
+      ],
+      "reason": "数量有适当弹性，未绑定所有手机或某款芯片；plan也把十几层作为示例而非固定布局。"
+    },
+    {
+      "id": "F_l31",
+      "range": "script.md:l31；script.en.md:l31",
+      "status": "pass",
+      "evidence": [
+        "中英文均承认自己刚才误以为总共只有三层。"
+      ],
+      "reason": "直接纠正可能的观众误解，与l16、l30构成完整澄清。"
+    },
+    {
+      "id": "F_l32",
+      "range": "script.md:l32；script.en.md:l32；plan_v7.json:v7_17",
+      "status": "pass",
+      "evidence": [
+        "中英文均以大量开关和单平面布线空间不足解释多层互连。"
+      ],
+      "reason": "作为空间组织的直观说明符合档案§8；plan注明是演示而非芯片现场变形。"
+    },
+    {
+      "id": "F_l33",
+      "range": "script.md:l33；script.en.md:l33",
+      "status": "pass",
+      "evidence": [
+        "中英文均由道路向上扩展的类比转到不同App是否依靠这些开关和线。"
+      ],
+      "reason": "类比与问题衔接一致，没有说不同App必须使用全部功能区域。"
+    },
+    {
+      "id": "F_l34",
+      "range": "script.md:l34；script.en.md:l34；plan_v7.json:v7_18；claims.json:C_l34",
+      "status": "pass",
+      "evidence": [
+        "中英文均从俯视看到主芯片表面的不同区域，并把它与上下分层并列；plan从侧剖面连续升到俯视。"
+      ],
+      "reason": "正确区分物理分层与平面功能分区；Qualcomm官方页支持SoC集成CPU、GPU、NPU和ISP，plan没有把功能区画成不同楼层。"
+    },
+    {
+      "id": "F_l35",
+      "range": "script.md:l35；script.en.md:l35",
+      "status": "pass",
+      "evidence": [
+        "中英文都把功能分区比作城市地图中各有工作的街区。"
+      ],
+      "reason": "类比对象明确，没有据此推出各区域完全独立或每个任务都调用所有区域。"
+    },
+    {
+      "id": "F_l36",
+      "range": "script.md:l36；script.en.md:l36；plan_v7.json:v7_19；claims.json:C_l36",
+      "status": "pass",
+      "evidence": [
+        "中英文均说手机除主芯片外，还会在照片存储、供电、联网等方面用到其他芯片；plan注明仅作用途举例。"
+      ],
+      "reason": "建立了主芯片与手机内其他芯片的边界，但没有说所有通信能力都必在主芯片外，也没有规定所有手机芯片数量或布局相同。"
+    },
+    {
+      "id": "F_l37",
+      "range": "script.md:l37；script.en.md:l37",
+      "status": "pass",
+      "evidence": [
+        "中英文均提出挑选几个重要区域观察打开App时的分工。"
+      ],
+      "reason": "“挑几个”避免穷举和固定die地图的误导，并自然进入功能区段。"
+    },
+    {
+      "id": "F_l38",
+      "range": "script.md:l38；script.en.md:l38；claims.json:C_l38",
+      "status": "pass",
+      "evidence": [
+        "中英文均把通用计算区描述为处理多种程序步骤，尤其是按顺序作出的判断。"
+      ],
+      "reason": "符合CPU偏通用与控制任务的简化说明，没有说CPU只能串行或独占所有程序步骤。"
+    },
+    {
+      "id": "F_l39",
+      "range": "script.md:l39；script.en.md:l39",
+      "status": "pass",
+      "evidence": [
+        "中英文均问游戏画面是否全由通用计算区处理。"
+      ],
+      "reason": "疑问中的“全由”会在后续由图形区分工得到纠正，不构成成片结论。"
+    },
+    {
+      "id": "F_l40",
+      "range": "script.md:l40；script.en.md:l40；claims.json:C_l40",
+      "status": "pass",
+      "evidence": [
+        "中英文均说图形区擅长同时处理许多相似计算，游戏光影需要这种能力。"
+      ],
+      "reason": "与IBM GPU说明及档案§8一致，没有把GPU限定为只能做图形。"
+    },
+    {
+      "id": "F_l41",
+      "range": "script.md:l41；script.en.md:l41；plan_v7.json:v7_21",
+      "status": "pass",
+      "evidence": [
+        "中英文均把游戏画面多处同时变化与图形区并行处理相似工作联系起来。"
+      ],
+      "reason": "作为对GPU并行能力的复述成立，plan也明确不把所有图形工作归给CPU。"
+    },
+    {
+      "id": "F_l42",
+      "range": "script.md:l42；script.en.md:l42；plan_v7.json:v7_22；claims.json:C_l42",
+      "status": "pass",
+      "evidence": [
+        "中英文均说图像处理区把摄像头信息处理成照片，并改善暗部和颜色。"
+      ],
+      "reason": "Qualcomm ISP资料支持自动曝光、白平衡、色调与低照度处理；此句没有声称ISP完成感光或长期保存，l49另行明确独立图像传感器。"
+    },
+    {
+      "id": "F_l43",
+      "range": "script.md:l43；script.en.md:l43",
+      "status": "pass",
+      "evidence": [
+        "中英文均说夜景照片不只靠镜头，图像处理区也做大量处理。"
+      ],
+      "reason": "没有把处理功劳归给镜头，也没有把感光、处理和保存压成一个步骤。"
+    },
+    {
+      "id": "F_l44",
+      "range": "script.md:l44；script.en.md:l44；plan_v7.json:v7_23；claims.json:C_l44",
+      "status": "pass",
+      "evidence": [
+        "中英文均说部分区域加速识别人和物等AI任务，是否使用由程序安排。"
+      ],
+      "reason": "NPU用途与调用限定一致，plan另用不经过该区的路径避免“每个App都用NPU”的误解。"
+    },
+    {
+      "id": "F_l45",
+      "range": "script.md:l45；script.en.md:l45；plan_v7.json:v7_24；claims.json:C_l45",
+      "status": "pass",
+      "evidence": [
+        "中英文均把主芯片内临时记忆与另一颗独立内存芯片对照，近用数据放在片内以减少反复外取。"
+      ],
+      "reason": "明确区分片内缓存与片外主存；plan将独立内存画在主芯片外，没有与缓存合并成同一个区，叠封也未被当作同一硅片。"
+    },
+    {
+      "id": "F_l46",
+      "range": "script.md:l46；script.en.md:l46",
+      "status": "pass",
+      "evidence": [
+        "中英文均否定该临时记忆用于长期存照片，并说明它让当前工作少等数据。"
+      ],
+      "reason": "缓存、片外内存与长期存储三者没有混淆，双语语义一致。"
+    },
+    {
+      "id": "F_l47",
+      "range": "script.md:l47；script.en.md:l47；plan_v7.json:v7_25",
+      "status": "pass",
+      "evidence": [
+        "中英文均说区域和数据还需程序指导，App是人写好的一整套步骤。"
+      ],
+      "reason": "作为程序的浅显定义成立，没有把程序说成芯片自行猜测用户意图。"
+    },
+    {
+      "id": "F_l48",
+      "range": "script.md:l48；script.en.md:l48",
+      "status": "pass",
+      "evidence": [
+        "中英文均说芯片照程序步骤执行，而不是自己猜用户要什么。"
+      ],
+      "reason": "准确承接程序概念，也没有否定AI任务本身仍由程序与硬件共同实现。"
+    },
+    {
+      "id": "F_l49",
+      "range": "script.md:l49；script.en.md:l49；plan_v7.json:v7_26；claims.json:C_l49",
+      "status": "pass",
+      "evidence": [
+        "中英文均先说镜头后的图像传感器把光变电信号，再说主芯片按程序把数据送入图像处理区并使用临时记忆。",
+        "Sony官方页明确图像传感器把穿过镜头的光转换为电信号；plan另列通用计算区协调、处理后显示和通向独立存储芯片的保存路径。"
+      ],
+      "reason": "感光、主芯片处理、近用数据和后续保存的责任边界清楚；没有把整条拍照链路归给一颗主芯片，plan也声明只是简化路径。"
+    },
+    {
+      "id": "F_l50",
+      "range": "script.md:l50；script.en.md:l50；plan_v7.json:v7_26；claims.json:C_l50",
+      "status": "pass",
+      "evidence": [
+        "中英文只问保存照片是否还需要别的芯片，plan的保存路径通向独立存储芯片。"
+      ],
+      "reason": "当前句只保留长期存储问题，没有重新加入已删除的复述；它补足从感光、处理到保存的多芯片链路。"
+    },
+    {
+      "id": "F_l51",
+      "range": "script.md:l51；script.en.md:l51；plan_v7.json:v7_27；claims.json:C_l51",
+      "status": "pass",
+      "evidence": [
+        "中英文均把游戏规则和画面分给主芯片内不同区域，并明确数据还会进出另一颗内存芯片。"
+      ],
+      "reason": "主芯片内部CPU/GPU等区域协作与片外DRAM协作同时成立，没有把游戏说成主芯片独立完成。"
+    },
+    {
+      "id": "F_l52",
+      "range": "script.md:l52；script.en.md:l52",
+      "status": "pass",
+      "evidence": [
+        "中英文均把一次触屏操作归纳为多颗芯片共同工作。"
+      ],
+      "reason": "与拍照和游戏示例一致，是协作总结而非固定芯片数量声明。"
+    },
+    {
+      "id": "F_l57",
+      "range": "script.md:l57；script.en.md:l57；plan_v7.json:v7_30；claims.json:C_l57",
+      "status": "pass",
+      "evidence": [
+        "中英文均把开关、导线视为功能区的底层支撑，并要求按任务配合。"
+      ],
+      "reason": "物理分层与功能分区关系准确；“按任务”避免每个App必须调用所有区域，plan也保留主芯片外协作边界。"
+    },
+    {
+      "id": "F_l58",
+      "range": "script.md:l58；script.en.md:l58",
+      "status": "pass",
+      "evidence": [
+        "中英文均把先前楼层与街区类比收回为同一颗主芯片的不同部分。"
+      ],
+      "reason": "总结没有把手机内其他芯片误并入主芯片硅片，双语均限定为same main chip。"
+    },
+    {
+      "id": "F_l59",
+      "range": "script.md:l59；script.en.md:l59；plan_v7.json:v7_31；claims.json:C_l59",
+      "status": "pass",
+      "evidence": [
+        "中英文均说不同区域可以各走各的时钟拍子，有些手机芯片时钟每秒几十亿拍；英文当前句为“Clocks set the pace… Different areas can follow different clocks”，plan使用多组局部节拍。"
+      ],
+      "reason": "符合factcheck_r2 §6及独立时钟域边界，没有说全芯片只用一个时钟，也没有说每个晶体管每拍都翻转。"
+    },
+    {
+      "id": "F_l60",
+      "range": "script.md:l60；script.en.md:l60",
+      "status": "pass",
+      "evidence": [
+        "中英文均把每秒几十亿拍与触屏后按程序快速执行许多步骤联系起来。"
+      ],
+      "reason": "是对高时钟节拍的合理直观复述，没有把拍数直接等同于App指令数或单晶体管开关次数。"
+    },
+    {
+      "id": "F_l61",
+      "range": "script.md:l61；script.en.md:l61；plan_v7.json:v7_32；claims.json:C_l61",
+      "status": "pass",
+      "evidence": [
+        "中英文均否定一个小开关能运行手机，并同时保留程序指挥主芯片和其他芯片协助。"
+      ],
+      "reason": "准确回答开场主问题，没有滑回一颗主芯片包办整部手机。"
+    },
+    {
+      "id": "F_l62",
+      "range": "script.md:l62；script.en.md:l62",
+      "status": "pass",
+      "evidence": [
+        "中英文均把手机能运行归结为许多部分共同协作，而非某一个聪明零件。"
+      ],
+      "reason": "与全片主芯片区域协作和多芯片协作一致，未引入新的科学主张。"
+    },
+    {
+      "id": "F_l66",
+      "range": "script.md:l66；script.en.md:l66；plan_v7.json:v7_35",
+      "status": "pass",
+      "evidence": [
+        "中英文均说开关和导线在硅上整体制造、逐层对准，而不是事后逐颗逐根装配。"
+      ],
+      "reason": "“一起做出来”由后句明确为整体工艺而非逐件组装，符合FEOL/BEOL制造说明。"
+    },
+    {
+      "id": "F_l67",
+      "range": "script.md:l67；script.en.md:l67",
+      "status": "pass",
+      "evidence": [
+        "中英文均把小尺寸、多层和逐层对准归结为制造困难。"
+      ],
+      "reason": "英文明确on one piece of silicon，与中文硅片语境一致，没有改变事实或扩大到整部手机制造。"
+    },
+    {
+      "id": "F_l68",
+      "range": "script.md:l68；script.en.md:l68",
+      "status": "pass",
+      "evidence": [
+        "中英文均提出下次观察开关与多层导线如何制造。"
+      ],
+      "reason": "收束到制造问题，双语一致且没有提前展开未讲工艺。"
+    },
+    {
+      "id": "F_l69",
+      "range": "script.md:l69；script.en.md:l69",
+      "status": "pass",
+      "evidence": [
+        "中英文均约定下次去看制造。"
+      ],
+      "reason": "自然结束并承接下期，没有新增事实或中英偏移。"
+    },
+    {
+      "id": "F_beats",
+      "range": "beats_v7.md:全文",
+      "status": "pass",
+      "evidence": [
+        "八场理解目标依次覆盖短开场、单句开关、物理分层、层数与平面分区、五类区域、程序与多芯片协作、独立时钟及制造钩子。"
+      ],
+      "reason": "beats与当前51句同向；c05明确缓存不等于片外内存或长期存储，c06明确感光、处理、内存与存储协作，c07明确不同区域可用各自时钟。"
+    },
+    {
+      "id": "F_plan",
+      "range": "storyboard/plan_v7.json:全文",
+      "status": "pass",
+      "evidence": [
+        "机检确认27镜中的line引用按播放顺序完整覆盖51句且每句恰好一次；v7_09、v7_10b、v7_18、v7_19、v7_24、v7_26、v7_27、v7_31均与当前台词边界一致。"
+      ],
+      "reason": "plan没有把功能分区画成楼层，没有把缓存与片外内存合并，没有让一道时钟波统一全片，也没有把拍照全链路归给主芯片；具体芯片布局均标为示意或举例。"
+    },
+    {
+      "id": "F_claims",
+      "range": "claims.json:全文",
+      "status": "pass",
+      "evidence": [
+        "机检确认51条claims按顺序一一覆盖51句；文件内双稿SHA256与本次磁盘实算值完全一致。"
+      ],
+      "reason": "事实、对白和简化路径均有相应来源或故事标记；l18、l36、l45、l49-l52、l57-l62的claim明确维护主芯片内部与手机多芯片边界，没有新增无来源的固定数量或布局结论。"
+    },
+    {
+      "id": "F_official_sources",
+      "range": "dossier.md:§8-9；factcheck_r2.md:§2；Sony与Qualcomm官方页",
+      "status": "pass",
+      "evidence": [
+        "本次成功读取Sony图像传感器官方页和Qualcomm Snapdragon 8 Gen 5官方页；前者支持光到电信号，后者支持SoC内CPU/GPU/NPU/ISP及连接系统的能力划分。",
+        "factcheck_r2 §2明确独立DRAM封装及叠封结构，支持叠封不等于同一硅片。"
+      ],
+      "reason": "当前讲稿、plan和claims的核心科学边界有官方材料与既有核查支撑；官方资料未被扩大解释为所有手机都采用固定芯片数或布局。"
+    }
+  ],
+  "blockers": [],
+  "blocker_count": 0,
+  "verdict": "pass",
+  "summary": "按磁盘当前版本重新逐句复审双语51句，并核对beats、27镜plan、51条claims及研究依据。中英文编号、顺序和含义一致；l02-l04开场自然且建立多芯片边界，l14无层叠复述，l18只归责主芯片自身执行步骤，l34-l36分清平面分区与手机内其他芯片，l45-l52分清独立感光芯片、主芯片处理、片内缓存、片外内存与长期存储，l57-l62保持整体协作和独立时钟表述。未发现会造成科学误解或中英含义偏移的blocker。",
+  "limits": [
+    "未审实际图片/视频/配音等真实边界"
+  ]
+}

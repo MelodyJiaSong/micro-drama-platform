@@ -1,0 +1,465 @@
+{
+ "version": 1,
+ "lang": "zh",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.json",
+ "total": 308.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "盈亏没变，行业变了？",
+   "start": 0.0,
+   "duration": 12,
+   "speech_need": 11.6,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "同样这几笔交易，赚的钱没变。可原来算在科技行业里的盈利，怎么又算到金融行业去了？先看这两个标签。",
+     "start": 0.6,
+     "end": 10.8,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "回测后的行业归因",
+   "start": 12.0,
+   "duration": 12,
+   "speech_need": 11.37,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "做完量化回测，我们常按交易发生时的行业拆开盈亏，看看策略在哪类股票上赚钱、在哪类股票上亏钱。这是在做历史归因。",
+     "start": 0.6,
+     "end": 10.57,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "一只股票，行业会变",
+   "start": 24.0,
+   "duration": 12,
+   "speech_need": 11.85,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "拿一只虚构的股票来说，叫星河。它的股票编号一直不变。二零二六年二月一日，它从科技行业改到了金融行业，我们当天就知道了。",
+     "start": 0.6,
+     "end": 11.05,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st4",
+   "src": "s1_st4",
+   "title": "交易记录不变",
+   "start": 36.0,
+   "duration": 10,
+   "speech_need": 9.58,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "两笔交易的净盈亏分别是正1000元和负400元，合计正600元。这些都是模拟记录，下面只换行业标签的存法。",
+     "start": 0.6,
+     "end": 8.78,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "行业变了，怎么存？",
+   "start": 46.0,
+   "duration": 19,
+   "speech_need": 18.02,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "一只股票属于哪个行业，是可能变的。数据库里怎么记下这种变化呢？有一类办法，叫缓慢变化维度，英文缩写是 S、C、D。这里看两种：直接改掉原来的记录，或者把旧记录也留着。",
+     "start": 0.6,
+     "end": 17.22,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "SCD1：直接覆盖",
+   "start": 65.0,
+   "duration": 10,
+   "speech_need": 9.93,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "先看SCD1。星河原来那行写着科技，现在直接改成金融，还是同一行。旧的科技标签，在这张表里就没有了。",
+     "start": 0.6,
+     "end": 9.13,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "都归到当前行业",
+   "start": 75.0,
+   "duration": 12,
+   "speech_need": 11.35,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果两笔交易都按这张表里的行业来分，就都算进金融。金融赚六百元，科技是零。交易赚了多少、亏了多少，一分钱都没变。",
+     "start": 0.6,
+     "end": 10.55,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st4",
+   "src": "s2_st4",
+   "title": "你在问哪个时间？",
+   "start": 87.0,
+   "duration": 11,
+   "speech_need": 10.34,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "想按今天的行业分类看以前的交易，这样没问题。但要问交易发生那天属于哪个行业，光看现在这一行就不知道了。",
+     "start": 0.6,
+     "end": 9.54,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "SCD2：保留版本",
+   "start": 98.0,
+   "duration": 10,
+   "speech_need": 9.32,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "再看SCD2。它把科技的旧版本留下来，再添一行金融的新版本，并给每个版本标上有效的起止时间。",
+     "start": 0.6,
+     "end": 8.52,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "旧版结束，新版开始",
+   "start": 108.0,
+   "duration": 8,
+   "speech_need": 7.09,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "从一月一日开始，到二月一日之前，都算科技。从二月一日开始，就算金融。",
+     "start": 0.6,
+     "end": 6.29,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "同一股票，不同版本",
+   "start": 116.0,
+   "duration": 13,
+   "speech_need": 12.38,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "股票编号告诉我们，这是哪只股票。版本号101和102，用来区分它在不同时间的行业记录。表里虽然有两行，记的都是星河这只股票。",
+     "start": 0.6,
+     "end": 11.58,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st4",
+   "src": "s3_st4",
+   "title": "行业再变，再加版本",
+   "start": 129.0,
+   "duration": 12,
+   "speech_need": 11.98,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "我们追踪的是行业这个属性，行业再变，还能继续加版本。所以类型二不是最多留两版，也不是把股票每天的价格都复制进来。",
+     "start": 0.6,
+     "end": 11.18,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "一月交易归科技",
+   "start": 141.0,
+   "duration": 10,
+   "speech_need": 9.24,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "现在按交易日期来找。一月二十日那天，星河还属于科技行业，所以赚的一千元算到科技里。",
+     "start": 0.6,
+     "end": 8.44,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "二月交易归金融",
+   "start": 151.0,
+   "duration": 12,
+   "speech_need": 11.09,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "到二月十日，星河已经属于金融行业，所以亏的四百元算到金融里。我们看的是交易那天它属于哪个行业，不是看今天的行业。",
+     "start": 0.6,
+     "end": 10.29,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "总额相同，分组不同",
+   "start": 163.0,
+   "duration": 14,
+   "speech_need": 13.78,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "两种办法算出来，都赚了六百元。但分到各个行业的盈亏不一样。把旧版本留着，就能查出每笔交易那天的行业，再按那个行业分别统计。",
+     "start": 0.6,
+     "end": 12.98,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st4",
+   "src": "s4_st4",
+   "title": "包含起点，不含终点",
+   "start": 177.0,
+   "duration": 11,
+   "speech_need": 10.3,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "找对应记录时，开始那天算在这一段里，结束那天不算。所以二月一日的交易只算金融，不会在两边都算一次。",
+     "start": 0.6,
+     "end": 9.5,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st1",
+   "src": "s5_st1",
+   "title": "别把一笔交易算两遍",
+   "start": 188.0,
+   "duration": 21,
+   "speech_need": 20.2,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "这里容易犯一个错：只看股票编号，把每笔交易和两行记录都配上了。这就把每笔交易算了两次，总额会错成一千二百元。要么再按交易日期找对那一行，要么在保存交易时，就记下它对应的版本号。",
+     "start": 0.6,
+     "end": 19.4,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st2",
+   "src": "s5_st2",
+   "title": "版本需要历史数据",
+   "start": 209.0,
+   "duration": 15,
+   "speech_need": 14.62,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "还有一个误会：换成这种存法，以前丢掉的记录就能找回来。以前没存、别处也找不到，那就回不来了。刚才我们还默认了一件事：行业一变，我们当天就知道了。",
+     "start": 0.6,
+     "end": 13.82,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st3",
+   "src": "s5_st3",
+   "title": "当时适用，当时知道？",
+   "start": 224.0,
+   "duration": 20,
+   "speech_need": 19.31,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "如果回测还要按当时的行业来挑股票，就得再问一句：当时，我们真的知道它换行业了吗？如果过了几天才收到通知，就不能把后来才知道的结果，当成那天已经知道了。除了行业从哪天生效，还得记下我们是哪天才知道的。",
+     "start": 0.6,
+     "end": 18.51,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st4",
+   "src": "s5_st4",
+   "title": "留历史，也能查当前",
+   "start": 244.0,
+   "duration": 7,
+   "speech_need": 6.81,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "留着旧记录，也照样能查现在的行业，找现在有效的那一行就行。",
+     "start": 0.6,
+     "end": 6.01,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st1",
+   "src": "s6_st1",
+   "title": "三月变工业，一月呢？",
+   "start": 251.0,
+   "duration": 15,
+   "speech_need": 14.19,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "再想一个情况：到了3月，星河又变成了工业行业。1月赚的那笔钱，按现在的行业算，该归哪里？按交易那天的行业算呢？",
+     "start": 0.6,
+     "end": 10.39,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st2",
+   "src": "s6_st2",
+   "title": "当前工业，当时科技",
+   "start": 266.0,
+   "duration": 12,
+   "speech_need": 11.56,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "按现在的行业，算工业。按交易那天的行业，还是科技。股票没换，赚的钱也没变，区别只在于你按哪个时候的行业来算。",
+     "start": 0.6,
+     "end": 10.76,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st3",
+   "src": "s6_st3",
+   "title": "先问问题，再选存法",
+   "start": 278.0,
+   "duration": 16,
+   "speech_need": 15.77,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "要点就这么一个：第一种办法直接改掉原来的行业，第二种把原来的记录留着，再写清每一段时间属于哪个行业。先想好要查现在，还是要查交易那天，再决定怎么存。",
+     "start": 0.6,
+     "end": 14.97,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st4",
+   "src": "s6_st4",
+   "title": "当前行业，还是当时行业？",
+   "start": 294.0,
+   "duration": 14,
+   "speech_need": 13.72,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "以后看到按行业统计的盈亏，就先问：这里按的是现在的行业，还是交易那天的行业？问清楚了，才知道每个行业的盈亏是怎么算出来的。",
+     "start": 0.6,
+     "end": 12.92,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

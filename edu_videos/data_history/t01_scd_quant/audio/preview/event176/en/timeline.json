@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "lang": "en",
+ "manifest": "edu_videos/data_history/t01_scd_quant/audio_manifest.en.json",
+ "total": 352.0,
+ "note": "每镜 duration 是出视频的目标时长（整秒）；lines 的 start/end 是台词相对本镜开头的秒数，写进视频 prompt 的时间轴。",
+ "shots": [
+  {
+   "scene": "s1",
+   "id": "s1_st1",
+   "src": "s1_st1",
+   "title": "SCD1 and SCD2",
+   "start": 0.0,
+   "duration": 17,
+   "speech_need": 16.71,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "A dimension table stores descriptive details, such as an employee's department. When a detail changes, SCD1 overwrites the old value. SCD2 keeps earlier versions, each with the dates when it applied. SCD stands for Slowly Changing Dimension.",
+     "start": 0.6,
+     "end": 15.91,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st2",
+   "src": "s1_st2",
+   "title": "Two more questions",
+   "start": 17.0,
+   "duration": 20,
+   "speech_need": 19.64,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Do we want to keep the change messages themselves? An append-only event table does that. Do we also need to know when a change took effect, and when our table learned about it? That's what bitemporal history separates. We can use these approaches together. Here's one example.",
+     "start": 0.6,
+     "end": 18.84,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s1",
+   "id": "s1_st3",
+   "src": "s1_st3",
+   "title": "One late transfer notice",
+   "start": 37.0,
+   "duration": 21,
+   "speech_need": 21.0,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Meet Lin, employee E001. Lin joins Sales on January first, twenty twenty-six, and our table records that on the same day. The transfer to Engineering takes effect on February first. But our table doesn't record the notice until February fifth. Effective on the first. Recorded on the fifth.",
+     "start": 0.6,
+     "end": 20.2,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st1",
+   "src": "s2_st1",
+   "title": "SCD1: overwrite one row",
+   "start": 58.0,
+   "duration": 14,
+   "speech_need": 13.11,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD1, the February fifth update replaces Sales with Engineering in Lin's row. That row gives us the latest department. By itself, it can no longer tell us Lin's department in January.",
+     "start": 0.6,
+     "end": 12.31,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st2",
+   "src": "s2_st2",
+   "title": "SCD2: effective versions",
+   "start": 72.0,
+   "duration": 22,
+   "speech_need": 21.64,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With SCD2, we end the Sales version and add an Engineering version. Sales ends where Engineering begins: February first, when the transfer took effect. Using February fifth, when the notice arrived, would give us the wrong business history. We make both changes in one transaction, so they succeed together.",
+     "start": 0.6,
+     "end": 20.84,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s2",
+   "id": "s2_st3",
+   "src": "s2_st3",
+   "title": "Query by effective date",
+   "start": 94.0,
+   "duration": 21,
+   "speech_need": 20.03,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "With the history we know now, ask about January twentieth and we get Sales. Ask about February third and we get Engineering. Each version includes its start date but stops before its end date. So February first belongs only to Engineering. And type two can keep more than two versions.",
+     "start": 0.6,
+     "end": 19.23,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st1",
+   "src": "s3_st1",
+   "title": "Append-only event table",
+   "start": 115.0,
+   "duration": 25,
+   "speech_need": 24.7,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Now let's keep the change messages themselves. The first event sets Lin's department to Sales. It takes effect on January first, and we record it that day. On February fifth, we add a second event: set the department to Engineering, effective February first. The first message stays. Both messages describe changes for the same employee.",
+     "start": 0.6,
+     "end": 23.9,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st2",
+   "src": "s3_st2",
+   "title": "If the notice is wrong",
+   "start": 140.0,
+   "duration": 10,
+   "speech_need": 9.36,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "If a notice is wrong, add a correction that points back to the original event. The original message stays in the log.",
+     "start": 0.6,
+     "end": 8.56,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s3",
+   "id": "s3_st3",
+   "src": "s3_st3",
+   "title": "Events and query views",
+   "start": 150.0,
+   "duration": 18,
+   "speech_need": 17.64,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "We can use these messages to build an SCD1 table for the current department, or an SCD2 table for its effective history. We need every change, a way to catch duplicates, and rules for applying the messages in order. The log and the tables can stay side by side.",
+     "start": 0.6,
+     "end": 16.84,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st1",
+   "src": "s4_st1",
+   "title": "Same day, different knowledge",
+   "start": 168.0,
+   "duration": 20,
+   "speech_need": 19.24,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Fix the business date at February third. Using what our table had recorded by February third, which department do we get? Sales. Ask about the same business day using records available by February sixth, and we get Engineering. The business date stayed fixed. Our knowledge changed.",
+     "start": 0.6,
+     "end": 18.44,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st2",
+   "src": "s4_st2",
+   "title": "Bitemporal: two time dimensions",
+   "start": 188.0,
+   "duration": 23,
+   "speech_need": 22.32,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "We track two different things. Valid time tells us when a fact applies in the business: the transfer starts on the first. System time tells us when our table records that information: the notice arrives on the fifth. These are two time dimensions. A start date and an end date only mark the ends of one interval.",
+     "start": 0.6,
+     "end": 21.52,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s4",
+   "id": "s4_st3",
+   "src": "s4_st3",
+   "title": "Preserve earlier knowledge",
+   "start": 211.0,
+   "duration": 20,
+   "speech_need": 19.82,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Our ordinary SCD2 table now shows Sales ending when Engineering begins. Before the notice arrived, it showed Sales with no end date. That earlier view has been lost from this table. To recover it, we need to record when our table used each version of the history.",
+     "start": 0.6,
+     "end": 19.02,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st1",
+   "src": "s5_st1",
+   "title": "Store bitemporal history",
+   "start": 231.0,
+   "duration": 22,
+   "speech_need": 21.68,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "On February fifth, we mark the old row as no longer our current record. We end its system-time interval, but leave its valid-time dates unchanged. It still shows what we knew before the notice. In the same transaction, we add the corrected Sales and Engineering rows. Both new rows start their system-time intervals on the fifth.",
+     "start": 0.6,
+     "end": 20.88,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st2",
+   "src": "s5_st2",
+   "title": "Match both time intervals",
+   "start": 253.0,
+   "duration": 25,
+   "speech_need": 24.79,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "We check two dates for each row. The business date must fall inside its valid-time interval. Our chosen record date must fall inside its system-time interval. Keep asking about February third. Using records as of February third gives Sales. Using records as of February sixth gives Engineering. Only the record date changes. Both intervals include their start and exclude their end.",
+     "start": 0.6,
+     "end": 23.99,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s5",
+   "id": "s5_st3",
+   "src": "s5_st3",
+   "title": "Events can support bitemporal views",
+   "start": 278.0,
+   "duration": 23,
+   "speech_need": 22.42,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "We changed an old row when we added its system end date. So this table itself isn't append-only. But we can keep an append-only event log and use it to rebuild the same bitemporal table. Keep every change and both kinds of dates, then apply the rules for duplicates, ordering and corrections. Two date columns alone aren't enough.",
+     "start": 0.6,
+     "end": 21.62,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st1",
+   "src": "s6_st1",
+   "title": "Which department would you find?",
+   "start": 301.0,
+   "duration": 15,
+   "speech_need": 14.04,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Your turn. For the business date February third, which department do we get using this table's records as of February third? And which do we get as of February sixth?",
+     "start": 0.6,
+     "end": 11.24,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st2",
+   "src": "s6_st2",
+   "title": "What changed is our knowledge",
+   "start": 316.0,
+   "duration": 14,
+   "speech_need": 13.84,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Sales, then Engineering. There was one transfer, with a late notice. Bitemporal history preserves both the corrected business history and what our table knew at an earlier point. The different answers don't imply a second transfer.",
+     "start": 0.6,
+     "end": 13.04,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "scene": "s6",
+   "id": "s6_st3",
+   "src": "s6_st3",
+   "title": "Combine them to fit the question",
+   "start": 330.0,
+   "duration": 22,
+   "speech_need": 21.26,
+   "over_max": false,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Ask what you need to know. Where does Lin work now? Where did Lin work on a past date? Or what did our table say about that date before the notice arrived? Keep the history those answers need. You can also keep the change messages and use them to build these tables. The approaches can work together.",
+     "start": 0.6,
+     "end": 20.46,
+     "cer": null
+    }
+   ]
+  }
+ ]
+}

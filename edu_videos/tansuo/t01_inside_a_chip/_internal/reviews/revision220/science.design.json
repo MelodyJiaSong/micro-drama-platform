@@ -1,0 +1,189 @@
+{
+  "review": "science.design",
+  "revision": "revision220",
+  "reviewer": "independent science and cognitive-design reviewer",
+  "scope": "static script, beats, storyboard plan and claims only",
+  "overall": "failed",
+  "science": "passed",
+  "cognitive_design": "passed",
+  "claims_integrity": "failed",
+  "blocker_count": 1,
+  "science_blockers": [
+    {
+      "id": "B01",
+      "category": "claims_integrity",
+      "status": "failed",
+      "location": "claims.json C_l48",
+      "evidence": "C_l48 的 text 和 claim 均为‘凯’，但 script.md l48 是完整加法例句。",
+      "impact": "事实台账没有记录当前 l48 的科学内容，四份输入未形成一致审查包；这不是加法规则本身的错误。",
+      "minimum_fix": "把 C_l48 的 text 与 claim 都恢复为当前 script.md l48 全文：我先试 0＋0，两盏都灭，0＋0＝0。再试 1＋0 和 0＋1，都是个位亮、进位灭，结果都是 1。两盏灯我会读了。",
+      "affected_shot": "v7_25"
+    }
+  ],
+  "actual_inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "037d6fd54907b023bd95ef8a745bfaac7eff31f19c2bb6d0ef60720b964a4d2e"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/beats_v7.md",
+      "sha256": "81233c6df0c26dd55f9ad253f71040563fe4c4db8910a640fc5dd7272147848b"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "33e25f5c4310729b6f97ab39163c3f01cb05d26bf0daf2739e724c4dfe177940"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "5b0ccfb4e6a6af5fbb1f5166ec2f6bc0faf678f5863e07700d03d30a52c7ff96"
+    }
+  ],
+  "coverage": {
+    "script_lines_read": 69,
+    "beats_scenes_read": 8,
+    "storyboard_shots_read": 37,
+    "claims_read": 69,
+    "plan_line_coverage": "l01-l69 complete; no missing or extra lines",
+    "claims_line_coverage": "l01-l69 complete; no missing or extra lines",
+    "claims_text_mismatches": 1,
+    "claims_mismatch_ids": ["C_l48"],
+    "claims_script_sha_matches_actual": true,
+    "actual_new_seedance_shots": 35,
+    "declared_new_seedance_shots": 35
+  },
+  "focus_checks": [
+    {
+      "id": "transistor_not_mechanical_contacts",
+      "status": "passed",
+      "evidence": ["script.md l16-l29", "beats_v7.md c03", "plan_v7.json v7_10-v7_15"],
+      "finding": "开态被解释为电子更容易通过，固体不做机械接点运动。"
+    },
+    {
+      "id": "off_channel_and_leakage",
+      "status": "passed",
+      "evidence": ["script.md l26-l27", "plan_v7.json v7_14"],
+      "finding": "关态易导通电子通道不再连续，电子通过大幅减少但保留少量漏电，未宣称绝对零电流。"
+    },
+    {
+      "id": "gate_does_not_cross_insulator",
+      "status": "passed",
+      "evidence": ["script.md l23-l25", "plan_v7.json v7_12-v7_13"],
+      "finding": "气球类比只支持非接触电作用；晶体管机制是电压改变沟道电子分布，不是电子从控制端穿过绝缘层。"
+    },
+    {
+      "id": "switch_state_vs_number",
+      "status": "passed",
+      "evidence": ["script.md l30-l35", "plan_v7.json v7_16-v7_18"],
+      "finding": "0/1 是人为约定，一组状态共同表示数；否定单开关装一个数或直接管一个像素。"
+    },
+    {
+      "id": "mechanical_models_rule_isomorphism_only",
+      "status": "passed",
+      "evidence": ["script.md l38-l44", "script.md l52", "beats_v7.md 不做"],
+      "finding": "机械串并联只演示接法对应的规则，明确不是实际晶体管电路；串联进位也不是完整加法器。"
+    },
+    {
+      "id": "ones_two_candidate_paths",
+      "status": "passed",
+      "evidence": ["script.md l53-l56", "plan_v7.json v7_28-v7_29"],
+      "finding": "两路径分别为 A AND NOT B、NOT A AND B，并联构成 XOR，四种输入均正确。"
+    },
+    {
+      "id": "carry_weights_and_binary_addition",
+      "status": "passed",
+      "evidence": ["script.md l47-l50", "plan_v7.json v7_25-v7_26"],
+      "finding": "个位权重1、进位权重2；1+1时进位亮个位灭，所以2+0=2，两位二进制为01+01=10。"
+    },
+    {
+      "id": "photo_processing_simplification",
+      "status": "passed",
+      "evidence": ["script.md l59-l62", "beats_v7.md c07", "plan_v7.json v7_31-v7_32"],
+      "finding": "明确只演示数字如何被规则改变，并声明真实夜景处理还有更多步骤，未冒充具体夜景算法；渲染不得新增全像素统一增益暗示。"
+    }
+  ],
+  "numeric_checks": {
+    "green_180_binary": "10110100",
+    "script_display": "1011 0100",
+    "status": "passed"
+  },
+  "xor_verification": {
+    "path_1": "A AND NOT B",
+    "path_2": "NOT A AND B",
+    "sum": "(A AND NOT B) OR (NOT A AND B)",
+    "carry": "A AND B",
+    "truth_table": [
+      {"A": 0, "B": 0, "path_1": "open", "path_2": "open", "sum": 0, "carry": 0, "decimal_result": 0},
+      {"A": 0, "B": 1, "path_1": "open", "path_2": "closed", "sum": 1, "carry": 0, "decimal_result": 1},
+      {"A": 1, "B": 0, "path_1": "closed", "path_2": "open", "sum": 1, "carry": 0, "decimal_result": 1},
+      {"A": 1, "B": 1, "path_1": "open", "path_2": "open", "sum": 0, "carry": 1, "decimal_result": 2}
+    ],
+    "status": "passed"
+  },
+  "cognitive_design_findings": [
+    "概念按日常输入输出、单开关、状态编码、接法规则、一位加法、照片应用的顺序渐进展开。",
+    "观众先操作串并联并归纳规则，再看到个位的实体路径，不需要先掌握门电路术语。",
+    "0+0、1+0和0+1先教读灯，1+1用已知答案校验装置，降低工作记忆负担。",
+    "v7_28-v7_29先补个位再组合进位，拆分足以控制全片最高负荷段，无需增加完整位值课。",
+    "照片简化已有明确边界，属于概念示例而非算法复原。"
+  ],
+  "non_blocking_production_guards": [
+    {
+      "shots": ["v7_20", "v7_21", "v7_22", "v7_27", "v7_28", "v7_29"],
+      "guard": "实际画面须维持机械规则模型与晶体管实现的区别，个位互补接点不得接反。"
+    },
+    {
+      "shots": ["v7_13", "v7_14"],
+      "guard": "电子特效不得穿栅或用固体桥生长消失代替电子分布；关态不得画成绝对零电子。"
+    },
+    {
+      "shots": ["v7_31"],
+      "guard": "保留简化说明；若所有像素被画成同步同幅度增加，应修画面，避免重新引入夜景只是整体提亮的误解。"
+    }
+  ],
+  "per_shot": [
+    {"shot": "v7_01", "status": "passed", "minimum_fix": "无", "note": "保持同一构图，不把单一样例泛化为所有夜景照片。"},
+    {"shot": "v7_02", "status": "passed", "minimum_fix": "无", "note": "只承担输入、处理、输出的共同结构。"},
+    {"shot": "v7_03", "status": "passed", "minimum_fix": "无", "note": "保持按规则处理信息，不拟人化为理解意图。"},
+    {"shot": "v7_04", "status": "passed", "minimum_fix": "无", "note": "保持多类芯片配合。"},
+    {"shot": "v7_05", "status": "passed", "minimum_fix": "无", "note": "只提出探索问题，不用协同口号代替机制。"},
+    {"shot": "v7_06", "status": "passed", "minimum_fix": "无", "note": "纯尺度转场，无新增科学断言。"},
+    {"shot": "v7_07", "status": "passed", "minimum_fix": "无", "note": "器件与金属互连关系正确。"},
+    {"shot": "v7_08", "status": "passed", "minimum_fix": "无", "note": "交叉保留绝缘，指定通孔才导通。"},
+    {"shot": "v7_09", "status": "passed", "minimum_fix": "无", "note": "保留光学限制与放大示意声明。"},
+    {"shot": "v7_10", "status": "passed", "minimum_fix": "无", "note": "机械接点仅作对照，晶体管不画可动接点。"},
+    {"shot": "v7_10b", "status": "passed", "minimum_fix": "无", "note": "路、控制端、通过难易三个对象清楚。"},
+    {"shot": "v7_11", "status": "passed", "minimum_fix": "无", "note": "电子由路两端补入和收到，固体不做机械运动。"},
+    {"shot": "v7_12", "status": "passed", "minimum_fix": "无", "note": "气球类比不延伸为完整晶体管机理。"},
+    {"shot": "v7_13", "status": "passed", "minimum_fix": "无", "note": "电压改变电子分布，不画电子从G穿绝缘层。"},
+    {"shot": "v7_14", "status": "passed", "minimum_fix": "无", "note": "通道不再连续且仍有少量漏电。"},
+    {"shot": "v7_15", "status": "passed", "minimum_fix": "无", "note": "用电改变导电状态，不是按动机械门。"},
+    {"shot": "v7_16", "status": "passed", "minimum_fix": "无", "note": "0/1是人为约定。"},
+    {"shot": "v7_17", "status": "passed", "minimum_fix": "无", "note": "一组状态共同表示数，不是单开关对应像素。"},
+    {"shot": "v7_18", "status": "passed", "minimum_fix": "无", "note": "180到10110100正确。"},
+    {"shot": "v7_19", "status": "passed", "minimum_fix": "无", "note": "规则改变状态，不是预存答案。"},
+    {"shot": "v7_20", "status": "passed", "minimum_fix": "无", "note": "机械串联只演示两个都开才通。"},
+    {"shot": "v7_21", "status": "passed", "minimum_fix": "无", "note": "机械并联只演示任一开就通。"},
+    {"shot": "v7_22", "status": "passed", "minimum_fix": "无", "note": "保留机械模型边界与晶体管实现提示。"},
+    {"shot": "v7_23", "status": "passed", "minimum_fix": "无", "note": "输入、确定接法、输出关系完整。"},
+    {"shot": "v7_24", "status": "passed", "minimum_fix": "无", "note": "已知答案用于校验，不扩展位值课。"},
+    {"shot": "v7_25", "status": "failed", "minimum_fix": "将 claims.json C_l48.text 和 C_l48.claim 从‘凯’恢复为当前 script.md l48 全文；讲稿与故事板科学内容无需改。", "note": "个位权重1、进位权重2及0+0、1+0、0+1示例正确；失败仅因台账文本损坏。"},
+    {"shot": "v7_26", "status": "passed", "minimum_fix": "无", "note": "进位亮个位灭，01+01=10正确。"},
+    {"shot": "v7_27", "status": "passed", "minimum_fix": "无", "note": "串联只解释进位，不是完整加法器。"},
+    {"shot": "v7_28", "status": "passed", "minimum_fix": "无", "note": "两路径须分别实现A AND NOT B与NOT A AND B。"},
+    {"shot": "v7_29", "status": "passed", "minimum_fix": "无", "note": "1+1时个位两路均断、进位通，四种输入逻辑闭合。"},
+    {"shot": "v7_30", "status": "passed", "minimum_fix": "无", "note": "计算属于整个连接系统。"},
+    {"shot": "v7_31", "status": "passed", "minimum_fix": "无", "note": "保留简化边界，不新增统一增益算法暗示。"},
+    {"shot": "v7_32", "status": "passed", "minimum_fix": "无", "note": "保持抽象链路，不冒充夜景算法流程。"},
+    {"shot": "v7_33", "status": "passed", "minimum_fix": "无", "note": "只迁移输入、规则、输出结构。"},
+    {"shot": "v7_34", "status": "passed", "minimum_fix": "无", "note": "六纳米只指模型硅厚，原子球不代表真实比例。"},
+    {"shot": "v7_35", "status": "passed", "minimum_fix": "无", "note": "成批逐层制造，不是逐颗装配。"},
+    {"shot": "v7_36", "status": "passed", "minimum_fix": "无", "note": "收束并引出制造，无新增科学断言。"}
+  ],
+  "not_reviewed": [
+    "音频、配音自然度、口型及实际音画同步",
+    "动态画面中的实际电子运动、接点连线和照片变化",
+    "英文版",
+    "claims所列外部出处的逐条原文复核",
+    "最终成片与发布闸门"
+  ]
+}

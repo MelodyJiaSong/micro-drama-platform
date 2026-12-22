@@ -1,0 +1,531 @@
+1
+00:00:00,600 --> 00:00:02,360
+Two people logged in.
+
+2
+00:00:02,360 --> 00:00:04,380
+The dashboard says three.
+
+3
+00:00:04,380 --> 00:00:05,540
+Your AI code reviewer
+
+4
+00:00:05,540 --> 00:00:06,460
+left this comment.
+
+5
+00:00:06,460 --> 00:00:09,120
+“The logic is correct.
+
+6
+00:00:09,120 --> 00:00:11,340
+Consider a clearer table name.”
+
+7
+00:00:11,340 --> 00:00:12,548
+How would you grade that review?
+
+8
+00:00:12,898 --> 00:00:13,960
+Imagine you’re building
+
+9
+00:00:13,960 --> 00:00:15,880
+this code assistant.
+
+10
+00:00:15,880 --> 00:00:17,880
+You tweak the prompt.
+
+11
+00:00:17,880 --> 00:00:19,540
+Think of the bugs the assistant
+
+12
+00:00:19,540 --> 00:00:21,800
+struggled to explain last time.
+
+13
+00:00:21,800 --> 00:00:24,520
+How many can it explain clearly now?
+
+14
+00:00:24,520 --> 00:00:25,760
+Your team might have to read
+
+15
+00:00:25,760 --> 00:00:27,545
+hundreds of comments all over again.
+
+16
+00:00:27,895 --> 00:00:28,960
+You could ask another
+
+17
+00:00:28,960 --> 00:00:30,080
+large language model
+
+18
+00:00:30,080 --> 00:00:31,640
+to evaluate each comment
+
+19
+00:00:31,640 --> 00:00:33,720
+against criteria you set.
+
+20
+00:00:33,720 --> 00:00:34,580
+That’s what people mean
+
+21
+00:00:34,580 --> 00:00:36,025
+by LLM as a judge.
+
+22
+00:00:44,333 --> 00:00:45,200
+Your teammate would
+
+23
+00:00:45,200 --> 00:00:46,960
+open the ticket first.
+
+24
+00:00:46,960 --> 00:00:49,215
+If the judge sees only the comment
+
+25
+00:00:49,215 --> 00:00:50,015
+can it tell what
+
+26
+00:00:50,015 --> 00:00:50,815
+the dashboard should count?
+
+27
+00:00:51,165 --> 00:00:53,520
+Let’s open that ticket.
+
+28
+00:00:53,520 --> 00:00:55,700
+How many people logged in today?
+
+29
+00:00:55,700 --> 00:00:57,340
+Each person counts once
+
+30
+00:00:57,340 --> 00:00:58,866
+no matter how often they logged in.
+
+31
+00:00:59,216 --> 00:01:02,080
+Today’s table has one row per login.
+
+32
+00:01:02,080 --> 00:01:03,580
+Lin logged in once this morning
+
+33
+00:01:03,580 --> 00:01:04,698
+and again this afternoon.
+
+34
+00:01:04,698 --> 00:01:06,440
+Zhou logged in once.
+
+35
+00:01:06,440 --> 00:01:07,916
+Three rows, two people.
+
+36
+00:01:12,033 --> 00:01:15,080
+The SQL query uses count star.
+
+37
+00:01:15,080 --> 00:01:16,540
+That counts rows.
+
+38
+00:01:16,540 --> 00:01:18,060
+Run it and we get three.
+
+39
+00:01:18,060 --> 00:01:19,320
+Count distinct user IDs
+
+40
+00:01:19,320 --> 00:01:20,425
+instead and we get two.
+
+41
+00:01:20,775 --> 00:01:23,980
+So why not just write a unit test
+
+42
+00:01:23,980 --> 00:01:25,160
+and assert that the result
+
+43
+00:01:25,160 --> 00:01:26,820
+equals two?
+
+44
+00:01:26,820 --> 00:01:27,720
+You can.
+
+45
+00:01:27,720 --> 00:01:29,160
+That tells us whether the query
+
+46
+00:01:29,160 --> 00:01:30,426
+gets this example right.
+
+47
+00:01:30,776 --> 00:01:33,200
+But we’re building the code assistant.
+
+48
+00:01:33,200 --> 00:01:35,060
+We want to know if its review
+
+49
+00:01:35,060 --> 00:01:36,760
+explains to the developer why
+
+50
+00:01:36,760 --> 00:01:37,868
+the dashboard counted
+
+51
+00:01:37,868 --> 00:01:38,668
+too many people.
+
+52
+00:01:39,018 --> 00:01:40,660
+Suppose we just ask the judge
+
+53
+00:01:40,660 --> 00:01:43,140
+to rate the review out of ten.
+
+54
+00:01:43,140 --> 00:01:44,800
+It might give that review an eight
+
+55
+00:01:44,800 --> 00:01:47,260
+for suggesting a clearer table name.
+
+56
+00:01:47,260 --> 00:01:48,220
+But the assistant said
+
+57
+00:01:48,220 --> 00:01:50,060
+the logic was correct.
+
+58
+00:01:50,060 --> 00:01:51,378
+It missed the bug entirely.
+
+59
+00:01:55,500 --> 00:01:56,740
+How can we help the judge
+
+60
+00:01:56,740 --> 00:01:58,860
+spot that mistake?
+
+61
+00:01:58,860 --> 00:01:59,740
+Show it the ticket
+
+62
+00:01:59,740 --> 00:02:01,880
+and the original query.
+
+63
+00:02:01,880 --> 00:02:03,700
+Let it see the three login records
+
+64
+00:02:03,700 --> 00:02:06,180
+and the actual test results.
+
+65
+00:02:06,180 --> 00:02:07,884
+Then give it the assistant’s comment.
+
+66
+00:02:08,234 --> 00:02:11,360
+Now spell out what it takes to pass.
+
+67
+00:02:11,360 --> 00:02:14,200
+Those criteria are your rubric.
+
+68
+00:02:14,200 --> 00:02:15,940
+Here we only care whether the review
+
+69
+00:02:15,940 --> 00:02:17,478
+explains this particular bug.
+
+70
+00:02:17,828 --> 00:02:20,100
+What would a good explanation cover?
+
+71
+00:02:20,100 --> 00:02:21,480
+It should say that someone
+
+72
+00:02:21,480 --> 00:02:22,540
+who logs in twice
+
+73
+00:02:22,540 --> 00:02:24,200
+gets counted twice
+
+74
+00:02:24,200 --> 00:02:27,380
+and that this inflates the user count.
+
+75
+00:02:27,380 --> 00:02:28,840
+Leave out either point
+
+76
+00:02:28,840 --> 00:02:30,217
+and the review fails this check.
+
+77
+00:02:30,567 --> 00:02:31,720
+Let’s ask for a verdict
+
+78
+00:02:31,720 --> 00:02:34,320
+and a quote to back it up.
+
+79
+00:02:34,320 --> 00:02:35,440
+For the first comment
+
+80
+00:02:35,440 --> 00:02:36,860
+we’d expect something like this.
+
+81
+00:02:36,860 --> 00:02:38,860
+Fail.
+
+82
+00:02:38,860 --> 00:02:39,900
+The assistant said
+
+83
+00:02:39,900 --> 00:02:41,740
+“The logic is correct.”
+
+84
+00:02:41,740 --> 00:02:42,940
+It never mentioned that Lin
+
+85
+00:02:42,940 --> 00:02:44,260
+was counted twice
+
+86
+00:02:44,260 --> 00:02:46,002
+or that the total was one too high.
+
+87
+00:02:50,133 --> 00:02:51,800
+Even a simple keyword check
+
+88
+00:02:51,800 --> 00:02:55,100
+gets this one right.
+
+89
+00:02:55,100 --> 00:02:56,040
+I wrote a line of code
+
+90
+00:02:56,040 --> 00:02:57,040
+that passes any review
+
+91
+00:02:57,040 --> 00:02:59,180
+containing the word “deduplicate.”
+
+92
+00:02:59,180 --> 00:03:01,300
+Our first comment never mentions it
+
+93
+00:03:01,300 --> 00:03:03,220
+so it fails.
+
+94
+00:03:03,220 --> 00:03:04,526
+How could we fool this check?
+
+95
+00:03:04,876 --> 00:03:05,676
+Keep the SQL
+
+96
+00:03:05,676 --> 00:03:08,260
+and change the comment.
+
+97
+00:03:08,260 --> 00:03:10,420
+“No need to deduplicate these logins.
+
+98
+00:03:10,420 --> 00:03:12,700
+The user count is correct.”
+
+99
+00:03:12,700 --> 00:03:13,500
+The code sees
+
+100
+00:03:13,500 --> 00:03:16,260
+“deduplicate” and passes the comment.
+
+101
+00:03:16,260 --> 00:03:17,517
+It missed the word “no.”
+
+102
+00:03:17,867 --> 00:03:18,680
+Now try this.
+
+103
+00:03:18,680 --> 00:03:20,500
+“Lin logged in twice
+
+104
+00:03:20,500 --> 00:03:22,580
+so you counted one person as two.
+
+105
+00:03:22,580 --> 00:03:24,940
+Your total is one too high.”
+
+106
+00:03:24,940 --> 00:03:26,880
+The keyword check rejects it.
+
+107
+00:03:26,880 --> 00:03:28,300
+But that explains the bug
+
+108
+00:03:28,300 --> 00:03:29,448
+so the judge should pass it.
+
+109
+00:03:33,567 --> 00:03:34,920
+If you tune your judge
+
+110
+00:03:34,920 --> 00:03:36,300
+on these examples
+
+111
+00:03:36,300 --> 00:03:37,900
+and then test it on them
+
+112
+00:03:37,900 --> 00:03:40,420
+the results can look too good.
+
+113
+00:03:40,420 --> 00:03:42,480
+Set aside fresh code and comments
+
+114
+00:03:42,480 --> 00:03:43,747
+before you start tuning.
+
+115
+00:03:44,097 --> 00:03:45,200
+Have engineers and the judge
+
+116
+00:03:45,200 --> 00:03:46,220
+grade the same material
+
+117
+00:03:46,220 --> 00:03:48,680
+independently.
+
+118
+00:03:48,680 --> 00:03:50,180
+If engineers disagree
+
+119
+00:03:50,180 --> 00:03:50,980
+have them check the ticket
+
+120
+00:03:50,980 --> 00:03:52,120
+and test results together
+
+121
+00:03:52,120 --> 00:03:54,120
+until they agree.
+
+122
+00:03:54,120 --> 00:03:55,120
+Compare their verdicts
+
+123
+00:03:55,120 --> 00:03:56,700
+with the judge’s.
+
+124
+00:03:56,700 --> 00:03:58,540
+How many poor reviews got through?
+
+125
+00:03:58,540 --> 00:03:59,878
+How many good ones were rejected?
+
+126
+00:04:00,228 --> 00:04:02,220
+Once the error rates are acceptable
+
+127
+00:04:02,220 --> 00:04:03,840
+have both versions of your assistant
+
+128
+00:04:03,840 --> 00:04:06,000
+review the same code.
+
+129
+00:04:06,000 --> 00:04:06,940
+A unit test checks
+
+130
+00:04:06,940 --> 00:04:09,140
+how many people the query counts.
+
+131
+00:04:09,140 --> 00:04:11,360
+Use the same judge on both reviews
+
+132
+00:04:11,360 --> 00:04:12,700
+to see which one explains
+
+133
+00:04:12,700 --> 00:04:14,631
+where that extra person came from.

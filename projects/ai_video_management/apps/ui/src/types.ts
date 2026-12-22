@@ -48,6 +48,10 @@ export interface TreeNode {
   /** A folder whose contents are not loaded yet (follow-up 280): `children` is
    *  empty until the sidebar opens it and `/api/tree/subtree` fills it. */
   lazy?: boolean;
+  /** A projected project/series, as opposed to a physical folder. */
+  branch?: boolean;
+  /** Shared physical folder behind a virtual workflow shot. */
+  lazy_path?: string;
 }
 
 export interface FileResult {

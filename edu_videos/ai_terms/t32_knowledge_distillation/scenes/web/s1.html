@@ -1,0 +1,31 @@
+<style>
+  .eb {position:absolute;left:var(--mx);top:var(--mt)}
+  #art{position:absolute;left:70px;top:120px}
+  .role{position:absolute;top:690px;width:480px;text-align:center}.r1{left:230px}.r2{left:1180px}
+  .claim{position:absolute;left:730px;top:590px;width:440px;text-align:center}.claim .h1{margin-top:20px;font-size:54px}.claim .h2{font-size:38px}
+  #train{top:590px} #wrong{top:590px} #why{top:590px}
+  .digit-note{position:absolute;left:180px;top:700px;width:520px;text-align:center}
+  .mini{position:absolute;left:1150px;top:670px;width:560px;text-align:center}
+</style>
+<div class="eb eyebrow" data-zh="01 · 大老师，小学生" data-en="01 · BIG TEACHER, SMALL STUDENT"></div>
+<svg id="art" width="1780" height="760"></svg>
+<div class="role r1" id="teacherLabel"><div class="h1" data-zh="老师" data-en="Teacher"></div><div class="caption" data-zh="已经训练好" data-en="Already trained"></div></div>
+<div class="role r2" id="studentLabel"><div class="h1" data-zh="学生" data-en="Student"></div><div class="caption" data-zh="重新训练" data-en="Trained from scratch"></div></div>
+<div class="claim" id="train"><div class="h1" data-zh="独立工作" data-en="After training"></div><div class="h2 sub" data-zh="无需老师" data-en="Works alone"></div></div>
+<div class="claim" id="wrong"><div class="h1 c-bad" data-zh="≠ 切权重 · 压文件" data-en="Not pruning or compression"></div><div class="h2" data-zh="重新训练 · 判断接近老师" data-en="Match the teacher's judgments"></div></div>
+<div class="claim" id="why"><div class="h1" data-zh="标准答案信息少" data-en="Hard labels lack detail"></div><div class="h2 accent" data-zh="看一张手写数字" data-en="One handwritten digit"></div></div>
+<script>
+const svg=d3.select("#art"), teacher=network(svg,"teacher",180,80,450,450,[6,9,9,4]);
+const student=network(svg,"student",1180,190,260,270,[6,6,4],"--accent");
+const link=arrow(svg,"material","M720,300 C900,190 1040,210 1140,320");
+const dg=digit(svg,"digit",D.example.image,240,100,55); gsap.set(dg.node(),{opacity:0});
+const phone=svg.append("rect").attr("id","phone").attr("x",1120).attr("y",105).attr("width",390).attr("height",490).attr("rx",55)
+ .attr("fill","none").attr("stroke",css("--hair")).attr("stroke-width",5); gsap.set(phone.node(),{opacity:0});
+gsap.set([student.node(),"#studentLabel","#train","#wrong","#why",link.g.node()],{opacity:0});
+EDU.in(teacher.node(),EDU.t("l06",.05),{y:0});EDU.in("#teacherLabel",EDU.t("l06",.1));EDU.in(student.node(),EDU.t("l06",.45),{y:0});EDU.in("#studentLabel",EDU.t("l06",.5));
+EDU.in(link.g.node(),EDU.t("l07",.05),{y:0});EDU.draw(link.p.node(),EDU.t("l07",.05));EDU.in("#train",EDU.t("l07",.15));
+EDU.dim(teacher.node(),EDU.t("l07",.65),.12);EDU.dim("#teacherLabel",EDU.t("l07",.65),.12);EDU.in(phone.node(),EDU.t("l07",.55),{y:0});
+EDU.out(["#train",link.g.node()],EDU.t("l08"));EDU.in("#wrong",EDU.t("l08",.08));
+EDU.out("#wrong",EDU.t("l10"));EDU.in("#why",EDU.t("l10",.1));
+EDU.in(dg.node(),EDU.t("l11",.1),{y:0});EDU.out(["#why",teacher.node(),student.node(),phone.node(),link.g.node(),"#teacherLabel","#studentLabel"],EDU.t("l11",.05));
+</script>

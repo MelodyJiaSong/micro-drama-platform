@@ -1,0 +1,17 @@
+# s1 st2（场内第 2 个镜头）
+
+- 设计时长：9 秒；出场：c1, c2, c3；单拍
+- 送给模型的 prompt：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\资料包\prompt.txt`；参考清单：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\资料包\manifest.json`
+- 规划图：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\planning\st1_storyboard_v3.png`
+- 规划图：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\planning\st2_first_frame.png`
+- 规划图：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\planning\st2_overhead.png`
+- 规划图：`C:\workspace\micro-drama-platform\ai_videos\weilai_keji\episodes\ep01\scenes\s1\shots\st2\planning\st2_overhead_ref.png`
+
+## 分镜规格
+**看点**（这一镜要观众看懂或感到什么；只给审查用，不进 prompt）：齐平登车由自然步速证明，杯源与坐稳先后清楚；闭合与无顿挫由稳定灯光和不晃的水面证明。
+**动作**：同一列车已在站台整侧打开。三位虚构普通乘客从站台直接走进开放车舱：c1 成年旅人穿赭黄色中长外套，左手拖一只银色小行李箱；c2 成年旅人穿深灰夹克，背黑色双肩包；c3 白发老人穿浅蓝灰外套，右手拄一根简单手杖。站台与车内地板完全齐平，没有门槛、台阶或缝隙。三人以各自自然步速迈入，老人无需抬腿跨越。随后镜头进入车舱，c3 座位旁的折叠桌板上预先放着一杯水；c3 先坐稳，把右手手杖靠在身侧，再用左手拿起桌板上的那杯水。整侧车舱开始闭合，站台景色被侧墙缓缓遮住，车内灯光稳定，杯中水面没有晃动。
+**走位**：c1 在画左，左手拖箱，朝画面深处车舱走；c2 在中央稍后，沿齐平地板走入车舱；c3 在画右，右手手杖与左脚、右脚自然交替，沿齐平地板进入车舱。三人都面朝车舱，不交谈、不看镜头，彼此保持距离，不穿过对方或行李。c3 随后坐在车内座椅，手杖靠在右手边，左手从座位旁折叠桌板拿起水杯，站台景色随侧墙闭合而被遮住。
+**节拍**：0–2秒 c1 拖着行李箱率先迈入，c2 与 c3 各自跟上；2–5秒 三人以各自自然步速经过齐平地面并全部进入，c3 手杖与双脚连续交替；5–7秒 镜头跟随进入车内，c3 先坐稳、靠好手杖，再用左手拿起桌板上的水；7–9秒 整侧车舱开始闭合，站台景色被侧墙遮住，车内灯光稳定，杯中水面不晃
+**镜头**：主镜头，竖屏 9:16；从站台与开口交界处的全景缓慢跟随三人进入车舱，35mm，保持脚步、手杖、行李箱与齐平地板同框，进入车内后停在 c3 的坐姿中景与杯面细节。
+**光线**：站台清晨自然光与车内暖光连续，脚下地板明亮清楚；闭合过程中车内暖光亮度稳定，冰青灯不照亮人物
+**台词**：（无）

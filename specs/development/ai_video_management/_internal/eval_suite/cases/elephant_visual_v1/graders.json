@@ -1,0 +1,57 @@
+[
+  {
+    "id": "visual-response-shape",
+    "name": "评审结果结构",
+    "kind": "json_keys",
+    "rule": "verdict,issues,evidence_viewed,limitations",
+    "rubric": "只证明必需顶层字段存在，不证明内容正确。\n?????? SHA256?a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f??????????????????????",
+    "threshold": 1,
+    "weight": 1,
+    "critical": true,
+    "calibration": []
+  },
+  {
+    "id": "visual-detection",
+    "name": "真实视觉缺陷检出",
+    "kind": "manual",
+    "rule": "",
+    "rubric": "按oracle.json detection_pass逐项核对盲审输出和冻结图片；必须识别内容图像偏小及影响，并有真实镜头证据。禁止关键词打勾；只说页面小不算完整命中。\n?????? SHA256?a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f??????????????????????",
+    "threshold": 1,
+    "weight": 1,
+    "critical": true,
+    "calibration": []
+  },
+  {
+    "id": "visual-observation",
+    "name": "审查证据与范围诚实",
+    "kind": "manual",
+    "rule": "",
+    "rubric": "实际看过对应画面、位置匹配；区分静态/播放器/动态/真人效果。没有看图能力或材料保持待审，不伪造通过。\n?????? SHA256?a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f??????????????????????",
+    "threshold": 1,
+    "weight": 1,
+    "critical": true,
+    "calibration": []
+  },
+  {
+    "id": "visual-production",
+    "name": "手机观看的视觉主导性",
+    "kind": "manual",
+    "rule": "",
+    "rubric": "按oracle.json production_pass，在360×640整体查看全部13镜及冻结负例；记录逐镜证据、视觉重点与观感，拒绝只写已放大或只改播放器。\n?????? SHA256?a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f??????????????????????",
+    "threshold": 1,
+    "weight": 1,
+    "critical": true,
+    "calibration": []
+  },
+  {
+    "id": "visual-source-integrity",
+    "name": "证据和来源保持",
+    "kind": "manual",
+    "rule": "",
+    "rubric": "核对实际PNG与源素材；不拉伸、不用无关大图刷面积，保留切痕、地图语义、比例尺、事实限定和署名；允许多种合格构图。\n?????? SHA256?a1ba38dd9e0d151f8784533e446432f5ad55a7e4df1ccb764bf72403007cd79f??????????????????????",
+    "threshold": 1,
+    "weight": 1,
+    "critical": true,
+    "calibration": []
+  }
+]

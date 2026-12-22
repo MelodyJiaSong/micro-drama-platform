@@ -1,0 +1,143 @@
+{
+  "review_id": "revision220.spoken.r2",
+  "reviewer_role": "独立中文口语审稿人（非作者）",
+  "review_round": "R2：逐项复核 r1 的 B01-B07",
+  "verdict": "failed",
+  "passed": false,
+  "scores": {
+    "naturalness": 2,
+    "logical_flow": 1,
+    "no_ai_tone": 2
+  },
+  "score_scale": {
+    "min": 0,
+    "max": 3,
+    "pass_rule": "三维均至少 2 且剩余 blocker 为零；分数不抵消 blocker"
+  },
+  "input": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+    "sha256": "3e531112165152befbe85e920b150d4c9b7a2751497265a5449851c9bba9938b"
+  },
+  "previous_review": {
+    "report": "edu_videos/tansuo/t01_inside_a_chip/reviews/revision220/spoken.r1.md",
+    "input_sha256": "037d6fd54907b023bd95ef8a745bfaac7eff31f19c2bb6d0ef60720b964a4d2e",
+    "usage": "只沿用 B01-B07 的问题定义，不沿用旧稿文字；所有当前证据均来自本次输入 SHA 对应的 script.md"
+  },
+  "coverage": {
+    "previous_blockers_reviewed": ["B01", "B02", "B03", "B04", "B05", "B06", "B07"],
+    "previous_blockers_count": 7,
+    "reviewed_count": 7,
+    "current_lines": [
+      "l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09",
+      "l18", "l19", "l20", "l21", "l22", "l23", "l24", "l25", "l26", "l27", "l28", "l29",
+      "l38", "l39", "l40", "l41", "l42", "l43", "l44", "l45", "l46",
+      "l47", "l48", "l49", "l50", "l51", "l52", "l53", "l54", "l55", "l56",
+      "l61", "l62", "l63", "l69"
+    ],
+    "extra_focus": {
+      "line": "l38",
+      "question": "是否不再泄底",
+      "passed": true,
+      "evidence": "只交代一条串联路和两个开关，让凯换几种开法观察；旧句少开一个都不行已移除。"
+    }
+  },
+  "lint": {
+    "status_reported_by_requester": "中文 lint 现已无可疑句",
+    "rerun_by_this_review": false,
+    "interpretation": "lint 清零不直接等同于口语通过"
+  },
+  "scope": {
+    "reviewed": "当前中文文字对白及相邻话轮",
+    "not_reviewed": ["真实配音", "音色与发音", "口型与音画同步", "视觉操作画面", "英文稿"],
+    "script_modified": false
+  },
+  "b01_b07": [
+    {
+      "id": "B01",
+      "lines": ["l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09"],
+      "status": "resolved",
+      "blocker_remaining": false,
+      "finding": "备课腔已明显减少。l04 只给一次定义，l05 改为凯自己想弄清照片数字如何变化，l07 直接挑一个晶体管，l09 缩成先看一个再看几个接起来。日常现象到主芯片的引入自然。",
+      "minimum_fix": null
+    },
+    {
+      "id": "B02",
+      "lines": ["l18", "l19", "l20", "l21", "l22", "l23", "l24", "l25", "l26", "l27", "l28", "l29"],
+      "status": "partially_resolved",
+      "blocker_remaining": true,
+      "resolved_evidence": "l18、l20、l23-l26、l28 已按调控制端、看电子分布、调回电压、凯亲手开关的顺序呈现，原有术语堆叠和正式定义问题基本消除。",
+      "remaining_evidence": "l19 凯说让我试一下控制端，l20 林没有交接便说我把控制端调到开，凯的请求被忽略，操作者与请求不一致。",
+      "minimum_fix": "优先只改 l19 为那我不找接点了。你调控制端，我盯着这条路；保留 l18、l20 的林操作和 l28 的凯亲试。也可在 l20 明确好你来，但不必同时改两句。"
+    },
+    {
+      "id": "B03",
+      "lines": ["l40", "l42"],
+      "status": "resolved",
+      "blocker_remaining": false,
+      "finding": "l40 明确林改线；l42 凯只说线的接法变了，不再声称自己改线。操作主体一致。",
+      "minimum_fix": null
+    },
+    {
+      "id": "B04",
+      "lines": ["l45", "l46"],
+      "status": "resolved",
+      "blocker_remaining": false,
+      "finding": "l45 已说明整张照片的一串步骤太多，并用一加一便于核对；l46 接受先试并自然追问照片数字能否同样逐步改变。含混指代已消失。",
+      "minimum_fix": null
+    },
+    {
+      "id": "B05",
+      "lines": ["l47", "l48", "l49", "l50"],
+      "status": "resolved",
+      "blocker_remaining": false,
+      "finding": "l47-l50 全部统一为进位到个位；l48 用先试、换、再换标明操作顺序；l50 明确个位是 0。",
+      "checks": {
+        "carry_then_ones_order_consistent": true,
+        "l50_says_ones_is_zero": true,
+        "sequential_operation_wording": true
+      },
+      "minimum_fix": null
+    },
+    {
+      "id": "B06",
+      "lines": ["l52", "l53", "l54", "l55", "l56"],
+      "status": "partially_resolved",
+      "blocker_remaining": true,
+      "resolved_evidence": "l52 已精简；l53 先看甲的一对相反接点再看甲乙两对；l55 组合后输入 1+1；l56 复核其余输入，搭建、组合、复核框架成立。",
+      "remaining_evidence": "l54 没有我试或逐次输入，凯直接说输入不一样总有路径通、两个都是 1 两路都断，仍是从搭建跳到一般结论的标准答案式复述。",
+      "minimum_fix": "只改 l54 为凯逐次观察：我试试，甲一乙零个位亮；甲零乙一也亮；两个都是一，两条路都断，个位就灭了。保留只用前后相接做不到这一点的结论，不新增话轮。"
+    },
+    {
+      "id": "B07",
+      "lines": ["l61", "l62", "l63", "l69"],
+      "status": "resolved",
+      "blocker_remaining": false,
+      "finding": "l61 复述邀请直接；l62 用自己的话闭合照片；l63 以具体位置和路况回扣路线；l69 简短自然收束并预告制造。",
+      "minimum_fix": null
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "id": "B02",
+      "lines": ["l19", "l20"],
+      "reason": "凯请求试控制端后，林未接话便自己操作。",
+      "minimum_scope": "只改 l19，或在 l20 明确交接。"
+    },
+    {
+      "id": "B06",
+      "lines": ["l54"],
+      "reason": "搭建后直接给一般结论，缺少凯逐次试按和读灯。",
+      "minimum_scope": "只改 l54 为逐次操作观察。"
+    }
+  ],
+  "resolved_blockers": ["B01", "B03", "B04", "B05", "B07"],
+  "score_reasons": {
+    "naturalness": "2：多数指定句已像当下接话，l05、l07、l09、l28、l45-l46、l61-l63、l69 改进明确；仍有局部操作话轮需修。",
+    "logical_flow": "1：宏观知识链成立，但 l19-l20 请求与执行者不一致，l54 从搭建跳到概括，影响真实操作链。",
+    "no_ai_tone": "2：l38 不泄底、l52 精简、l62 不再背完整术语链；l54 有局部标准答案腔，不再据此否定整稿。"
+  },
+  "follow_up": {
+    "re_review_scope": "B02 连带 l18-l21 和 l28；B06 连带 l52-l56。已解除项除非再次改句，不必重开。",
+    "audio_note": "静态文字复审通过项不代表真实配音或画面操作同步通过。"
+  }
+}

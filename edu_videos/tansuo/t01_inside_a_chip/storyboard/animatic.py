@@ -1,74 +1,128 @@
-"""动态故事板（animatic）：故事板图按节拍时长串成小样片，叠台词草稿字幕、比例尺读数与真实性角标，出片前给用户预览节奏。
-不配音、不动画，只看「顺序、时长、画面配台词」是否对。输出 storyboard/animatic.mp4（媒体不进 git）。
-
-    python edu_videos/tansuo/t01_inside_a_chip/storyboard/animatic.py
-"""
+﻿"""按当前双语音频时间轴合成有声静帧故事板；逐镜缓存，可中断续跑。"""
+import argparse
+import hashlib
 import json
-import re
 import subprocess
-import tempfile
+import textwrap
+import sys
 from pathlib import Path
-
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageFont
 
 HERE = Path(__file__).resolve().parent
-spec = json.loads((HERE / "panels.json").read_text(encoding="utf-8"))
-FONT = "C:/Windows/Fonts/NotoSansSC-VF.ttf"          # edu 约定：中文用 Noto Sans SC
-W, H = 1920, 1080
-# 每格秒数（合计约 4 分 45 秒，按节拍表的信息量分配；讲稿定稿后按配音时间轴重排）
-DUR = {"P01": 12, "P02": 8, "P03": 16, "P04": 20, "P05": 22, "P06": 16, "P07": 30,
-       "P08": 34, "P09": 20, "P10": 26, "P11": 14, "P12": 18, "P13": 8, "P14": 21}
+TOPIC = HERE.parent
+ROOT = TOPIC.parents[2]
 
 
-def badge(source: str) -> str:
-    if source.startswith("Seedance"):
-        return "AI 画面 · 非结构"
-    if "比例准确" in source:
-        return "3D 示意 · 尺寸取自先进芯片"
-    return "3D 示意"
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def clean(line: str) -> str:
-    return re.sub(r"（[^）]*）", "", line).strip()
+def probe(path):
+    return json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(path)
+    ]))
 
 
-def frame(img: Path, sub: str, scale: str, tag: str, pid: str) -> Image.Image:
-    im = Image.open(img).convert("RGB").resize((W, H))
-    d = ImageDraw.Draw(im, "RGBA")
-    f_sub, f_small = ImageFont.truetype(FONT, 44), ImageFont.truetype(FONT, 28)
-    d.rounded_rectangle((40, 36, 60 + d.textlength(tag, font=f_small), 84), 12, fill=(0, 0, 0, 120))
-    d.text((50, 40), tag, font=f_small, fill=(255, 255, 255, 230))
-    d.text((W - 110, 40), pid, font=f_small, fill=(255, 255, 255, 160))
-    bar = 220
-    d.rectangle((W - 60 - bar, H - 64, W - 60, H - 58), fill=(255, 255, 255, 220))
-    tw = d.textlength(scale, font=f_small)
-    d.text((W - 60 - bar / 2 - tw / 2, H - 108), scale, font=f_small, fill=(255, 255, 255, 230))
-    if sub:
-        tw = d.textlength(sub, font=f_sub)
-        x = (W - tw) / 2
-        d.rounded_rectangle((x - 24, H - 190, x + tw + 24, H - 118), 14, fill=(0, 0, 0, 140))
-        d.text((x, H - 184), sub, font=f_sub, fill=(255, 255, 255))
-    return im
+def stamp(seconds):
+    cs = round(seconds * 100)
+    return f'{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}'
 
 
-def main() -> None:
-    tmp = Path(tempfile.mkdtemp(prefix="animatic_"))
-    lst = []
-    for p in spec["panels"]:
-        img = HERE / f"{p['id']}.png"
-        lines = [clean(l) for l in p["lines"] if clean(l) and not clean(l).startswith("（")] or [""]
-        per = DUR[p["id"]] / len(lines)
-        for i, line in enumerate(lines):
-            out = tmp / f"{p['id']}_{i}.png"
-            frame(img, line, p["scale"], badge(p["source"]), p["id"]).save(out)
-            lst.append(f"file '{out.as_posix()}'\nduration {per:.2f}")
-    lst.append(f"file '{out.as_posix()}'")
-    (tmp / "list.txt").write_text("\n".join(lst), encoding="utf-8")
-    dst = HERE / "animatic.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
-                    "-vf", "fps=24,format=yuv420p", "-c:v", "libx264", "-crf", "20", str(dst)], check=True)
-    print(dst, sum(DUR.values()), "s")
+def build(lang):
+    font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf' if lang == 'en' else 'C:/Windows/Fonts/NotoSansSC-VF.ttf', 26)
+    source = TOPIC / ('audio_preview.json' if lang == 'zh' else 'audio_preview.en.json')
+    preview = json.loads(source.read_text(encoding='utf-8'))
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from character_dialogue import CharacterDialogueReview
+    from audio_preview import display
+    manifest = json.loads((TOPIC / ('audio/preview_manifest.json' if lang == 'zh' else 'audio/preview_manifest.en.json')).read_text(encoding='utf-8'))
+    CharacterDialogueReview(TOPIC).require_pass(manifest)
+    planned_lines = [line for scene in manifest['scenes'] for shot in scene['shots'] for line in shot['lines']]
+    assert [cue['text'] for cue in preview['cues']] == [display(line['text']) for line in planned_lines], '音频预览仍是旧台词，先重建音频'
+    approvals = json.loads((HERE / 'frame_approvals.json').read_text(encoding='utf-8'))
+    approved = {r['path']: r for r in approvals.values()}
+    cache = TOPIC / 'renders' / 'animatic' / lang
+    cache.mkdir(parents=True, exist_ok=True)
+    parts, sources = [], []
+    for index, item in enumerate(preview['items']):
+        image = ROOT / item['image']
+        image_sha = sha(image)
+        assert approved[item['image']]['status'] == 'pass'
+        assert image_sha == approved[item['image']]['sha256']
+        duration = item['end'] - item['t']
+        label = '有声故事板 · 静帧示意 · 待听审' if lang == 'zh' else 'Storyboard / still illustrations / listening review pending'
+        ass = '''[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Noto Sans SC,26,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,2,40,40,18,1
+Style: Label,Noto Sans SC,18,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,7,20,20,8,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+'''
+        if lang == 'en':
+            ass = ass.replace('Noto Sans SC', 'Arial')
+        ass += f"Dialogue: 0,0:00:00.00,{stamp(duration)},Label,,0,0,0,,{label} | {index + 1}/{len(preview['items'])}\n"
+        for cue in preview['cues']:
+            start, end = max(cue['t'], item['t']), min(cue['end'], item['end'])
+            if end <= start:
+                continue
+            who = {'林工': 'Lin', '阿凯': 'Kai'}.get(cue['who'], cue['who']) if lang == 'en' else cue['who']
+            text = f"{who}: {cue['text']}".replace('{', '(').replace('}', ')').replace('\\', '/')
+            lines = textwrap.wrap(text, width=39)
+            if lang == 'en':
+                lines = ['']
+                for word in text.split():
+                    candidate = (lines[-1] + ' ' + word).strip()
+                    if font.getlength(candidate) > 1120:
+                        lines.append(word)
+                    else:
+                        lines[-1] = candidate
+            assert len(lines) <= 4, (index, lines)
+            caption = r'\N'.join(lines)
+            ass += f"Dialogue: 1,{stamp(start-item['t'])},{stamp(end-item['t'])},Caption,,0,0,0,,{caption}\n"
+        fingerprint = hashlib.sha256((image_sha + ass + str(duration) + sha(Path(__file__))).encode()).hexdigest()
+        segment = cache / f'{index:03}.mp4'
+        receipt = cache / f'{index:03}.json'
+        if not (segment.exists() and receipt.exists() and json.loads(receipt.read_text())['fingerprint'] == fingerprint
+                and abs(float(probe(segment)['format']['duration']) - duration) < .1):
+            subtitle = cache / f'{index:03}.ass'
+            subtitle.write_text(ass, encoding='utf-8-sig')
+            temporary = cache / f'{index:03}.partial.mp4'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', '12', '-i', str(image),
+                 '-t', str(duration), '-vf', f'scale=1280:550:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:36,setsar=1,ass={subtitle.name}',
+                 '-c:v', 'libx264', '-threads', '2', '-preset', 'ultrafast', '-crf', '20', '-pix_fmt', 'yuv420p', str(temporary)], cwd=cache, check=True)
+            assert abs(float(probe(temporary)['format']['duration']) - duration) < .1
+            temporary.replace(segment)
+            receipt.write_text(json.dumps({'fingerprint': fingerprint}), encoding='utf-8')
+        parts.append(segment)
+        sources.append({'image': item['image'], 'sha256': image_sha, 'start': item['t'], 'end': item['end']})
+        print(f"{lang} {index+1}/{len(preview['items'])}", flush=True)
+    concat = cache / 'concat.txt'
+    concat.write_text('\n'.join(f"file '{p.name}'" for p in parts), encoding='utf-8')
+    audio = ROOT / preview['audio']
+    temporary = HERE / f'animatic.{lang}.partial.mp4'
+    output = HERE / f'animatic.{lang}.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(concat),
+         '-i', str(audio), '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-t', str(preview['duration']),
+         '-movflags', '+faststart', str(temporary)], check=True)
+    info = probe(temporary)
+    assert abs(float(info['format']['duration']) - preview['duration']) < .15
+    assert {s['codec_type'] for s in info['streams']} == {'video', 'audio'}
+    temporary.replace(output)
+    result = {'language': lang, 'status': 'ready_for_listening_review', 'kind': '静帧有声故事板，非动态成片',
+              'output': str(output.relative_to(ROOT)), 'sha256': sha(output), 'duration': float(info['format']['duration']),
+              'shots': len(parts), 'preview_sha256': sha(source), 'audio_sha256': sha(audio), 'sources': sources}
+    (HERE / f'animatic.{lang}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print(f"完成 {output}: {result['duration']}s", flush=True)
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--lang', choices=['zh', 'en', 'both'], default='both')
+    args = parser.parse_args()
+    for language in (['zh', 'en'] if args.lang == 'both' else [args.lang]):
+        build(language)

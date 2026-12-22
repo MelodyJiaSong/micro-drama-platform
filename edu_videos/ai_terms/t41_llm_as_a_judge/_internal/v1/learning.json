@@ -1,0 +1,54 @@
+{
+  "vision": "让开发者从一句越过证据的事故通报出发，能写出一条可核对的评分标准，再用反例验证裁判。",
+  "audience": "有工程背景，无须机器学习基础",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "区分标准、判定与处置",
+      "en": "Separate criteria, verdicts and actions"
+    },
+    {
+      "id": "g2",
+      "zh": "给判定配上可核验的证据",
+      "en": "Ground a verdict in evidence"
+    },
+    {
+      "id": "g3",
+      "zh": "查漏判并验证顺序效应",
+      "en": "Test misses and order sensitivity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "退款已发起，机器人说已经到账。给这道题写一条标准。",
+      "en": "The refund was initiated. The bot says it arrived. Write a rule.",
+      "answer": "不得把发起说成已到账。缺少到账证据却确认到账则不通过。"
+    },
+    {
+      "id": "q2",
+      "zh": "输出 FAIL 是 Rubric 吗？",
+      "en": "Is FAIL the rubric?",
+      "answer": "这是本次判定。产生判定的标准才是 Rubric。"
+    },
+    {
+      "id": "q3",
+      "zh": "人工否决的八条里，裁判放过两条。漏判率多少？",
+      "en": "Two of eight human rejects passed. What fraction did the judge miss?",
+      "answer": "2/8，25%。分母只算人工否决的条目。"
+    },
+    {
+      "id": "q4",
+      "zh": "换序后仍选排第一的，能自动通过吗？",
+      "en": "The judge picks the first slot after a swap. What now?",
+      "answer": "还原答案身份，选择已翻转，按本例流程送人工复核。"
+    }
+  ],
+  "misconceptions": [
+    "分数就是评分标准",
+    "一致率高就能放行",
+    "一次换序就能证明系统性偏差"
+  ],
+  "teach_back": "说明输入、标准、输出及处置，能据人工参照核查漏判。",
+  "human_test": "未做真人测验"
+}

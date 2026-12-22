@@ -1,0 +1,30 @@
+<style>
+#stage { background: #101820; overflow: hidden; font-family: MiSans, Inter, sans-serif; }
+.shot { position: absolute; inset: 0; opacity: 0; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,15,22,.72) 0%, rgba(8,15,22,.06) 36%, rgba(8,15,22,.08) 58%, rgba(8,15,22,.88) 100%); }
+.scale { position: absolute; right: 84px; top: 44px; max-width: 650px; color: #f4f0e8; font-size: 26px; line-height: 1.35; text-align: right; text-shadow: 0 2px 12px #000; }
+.headline { position: absolute; left: 88px; top: 68px; width: 1230px; margin: 0; opacity: 0; color: #fffaf0; font-size: 56px; line-height: 1.15; letter-spacing: -1px; text-shadow: 0 3px 18px #000; }
+.chips { position: absolute; left: 88px; right: 88px; bottom: 190px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.chip { opacity: 0; max-width: 1420px; padding: 18px 26px; border-radius: 18px; background: rgba(13,24,32,.90); border: 2px solid rgba(244,183,94,.78); color: #fff; font-size: 36px; line-height: 1.28; box-shadow: 0 8px 28px rgba(0,0,0,.32); }
+.truth { position: absolute; right: 84px; top: 112px; max-width: 520px; text-align: right; color: rgba(255,255,255,.82); font-size: 24px; line-height: 1.35; text-shadow: 0 2px 8px #000; }
+html[lang="en"] .headline { font-size: 52px; width: 1320px; }
+html[lang="en"] .chip { font-size: 34px; }
+</style>
+<section class="shot" id="V03"><img class="frame" src="img/keyframes/V03_v1.png"><div class="shade"></div><div class="scale" data-zh="1 cm → 100 µm" data-en="1 cm → 100 µm"></div><h1 class="headline" id="V03_headline_l05" data-zh="胃腔≠胃壁表面" data-en="Lumen ≠ stomach-wall surface"></h1><div class="chips"><div class="chip" id="V03_beat_0" data-zh="胃酸 / 消化酶：帮助消化" data-en="Acid / digestive enzymes: digestion"></div></div></section><section class="shot" id="V04"><img class="frame" src="img/keyframes/V04_v1.png"><div class="shade"></div><div class="scale" data-zh="100 µm（剖面）" data-en="100 µm · cutaway"></div><h1 class="headline" id="V04_headline_l07" data-zh="黏液里的酸度变化" data-en="Acidity changes in mucus"></h1><div class="chips"><div class="chip" id="V04_beat_0" data-zh="碳酸氢盐：中和部分胃酸" data-en="Bicarbonate → partial acid neutralization"></div></div></section><section class="shot" id="V05"><img class="frame" src="img/keyframes/V05_v2.png"><div class="shade"></div><div class="scale" data-zh="100 µm" data-en="100 µm"></div><h1 class="headline" id="V05_headline_l08" data-zh="胃的多层保护" data-en="The stomach has several defenses"></h1><div class="chips"><div class="chip" id="V05_beat_0" data-zh="黏液 / 细胞修复 / 血流" data-en="Mucus / cell repair / blood flow"></div><div class="chip" id="V05_beat_1" data-zh="黏液层没那么酸" data-en="Mucus is less acidic"></div></div></section>
+<div class="truth" data-zh="画面为示意" data-en="Illustrative"></div>
+<script>
+EDU.in("#V03_beat_0", EDU.t("l06", 0), {d: 0.25});
+EDU.in("#V03_headline_l05", 0, {d: 0.3});
+EDU.in("#V03", 0, {d: 0.3});
+EDU.out("#V03", EDU.t("l07", 0) - 0.25, {d: 0.2});
+EDU.in("#V04_beat_0", EDU.t("l07", 0), {d: 0.25});
+EDU.in("#V04_headline_l07", EDU.t("l07", 0), {d: 0.3});
+EDU.in("#V04", EDU.t("l07", 0), {d: 0.3});
+EDU.out("#V04", EDU.t("l08", 0) - 0.25, {d: 0.2});
+EDU.in("#V05_beat_0", EDU.t("l08", 0), {d: 0.25});
+EDU.out("#V05_beat_0", EDU.t("l09", 0), {d: 0.2});
+EDU.in("#V05_beat_1", EDU.t("l09", 0), {d: 0.25});
+EDU.in("#V05_headline_l08", EDU.t("l08", 0), {d: 0.3});
+EDU.in("#V05", EDU.t("l08", 0), {d: 0.3});
+</script>

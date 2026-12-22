@@ -1,0 +1,323 @@
+{
+  "business_fields": [
+    "employee_id",
+    "name",
+    "dept",
+    "city",
+    "status"
+  ],
+  "events": [
+    {
+      "event_id": "e1",
+      "employee_id": "E001",
+      "op": "SNAPSHOT",
+      "source_seq": 1,
+      "effective_at": "2026-01-01",
+      "recorded_at": "2026-01-01 09:00",
+      "payload": {
+        "employee_id": "E001",
+        "name": "Lin",
+        "dept": "Sales",
+        "city": "Beijing",
+        "status": "Active"
+      }
+    },
+    {
+      "event_id": "e2",
+      "employee_id": "E002",
+      "op": "SNAPSHOT",
+      "source_seq": 2,
+      "effective_at": "2026-01-01",
+      "recorded_at": "2026-01-01 09:00",
+      "payload": {
+        "employee_id": "E002",
+        "name": "Chen",
+        "dept": "Sales",
+        "city": "Beijing",
+        "status": "Active"
+      }
+    },
+    {
+      "event_id": "e3",
+      "employee_id": "E003",
+      "op": "SNAPSHOT",
+      "source_seq": 3,
+      "effective_at": "2026-01-01",
+      "recorded_at": "2026-01-01 09:00",
+      "payload": {
+        "employee_id": "E003",
+        "name": "Wang",
+        "dept": "Finance",
+        "city": "Shanghai",
+        "status": "Active"
+      }
+    },
+    {
+      "event_id": "e4",
+      "employee_id": "E002",
+      "op": "PATCH",
+      "source_seq": 4,
+      "effective_at": "2026-01-20",
+      "recorded_at": "2026-01-20 09:00",
+      "payload": {
+        "city": "Shenzhen"
+      }
+    },
+    {
+      "event_id": "e5",
+      "employee_id": "E001",
+      "op": "PATCH",
+      "source_seq": 5,
+      "effective_at": "2026-02-01",
+      "recorded_at": "2026-02-05 10:00",
+      "payload": {
+        "dept": "Engineering",
+        "city": "Shanghai"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "employee_id": "E001",
+      "work_date": "2026-01-10",
+      "recorded_at": "2026-01-10 18:00",
+      "hours": 8
+    },
+    {
+      "employee_id": "E001",
+      "work_date": "2026-02-03",
+      "recorded_at": "2026-02-03 18:00",
+      "hours": 8
+    },
+    {
+      "employee_id": "E002",
+      "work_date": "2026-02-03",
+      "recorded_at": "2026-02-03 18:00",
+      "hours": 8
+    }
+  ],
+  "scd1": [
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Engineering",
+      "city": "Shanghai",
+      "status": "Active"
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Shenzhen",
+      "status": "Active"
+    },
+    {
+      "employee_id": "E003",
+      "name": "Wang",
+      "dept": "Finance",
+      "city": "Shanghai",
+      "status": "Active"
+    }
+  ],
+  "scd2": [
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 101,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-02-01"
+    },
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Engineering",
+      "city": "Shanghai",
+      "status": "Active",
+      "version_key": 102,
+      "valid_from": "2026-02-01",
+      "valid_to": null
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 201,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-01-20"
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Shenzhen",
+      "status": "Active",
+      "version_key": 202,
+      "valid_from": "2026-01-20",
+      "valid_to": null
+    },
+    {
+      "employee_id": "E003",
+      "name": "Wang",
+      "dept": "Finance",
+      "city": "Shanghai",
+      "status": "Active",
+      "version_key": 301,
+      "valid_from": "2026-01-01",
+      "valid_to": null
+    }
+  ],
+  "bitemporal": [
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 101,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "record_key": "L1",
+      "system_from": "2026-01-01 09:00",
+      "system_to": "2026-02-05 10:00"
+    },
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 101,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-02-01",
+      "record_key": "L2",
+      "system_from": "2026-02-05 10:00",
+      "system_to": null
+    },
+    {
+      "employee_id": "E001",
+      "name": "Lin",
+      "dept": "Engineering",
+      "city": "Shanghai",
+      "status": "Active",
+      "version_key": 102,
+      "valid_from": "2026-02-01",
+      "valid_to": null,
+      "record_key": "L3",
+      "system_from": "2026-02-05 10:00",
+      "system_to": null
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 201,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "record_key": "C1",
+      "system_from": "2026-01-01 09:00",
+      "system_to": "2026-01-20 09:00"
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Beijing",
+      "status": "Active",
+      "version_key": 201,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-01-20",
+      "record_key": "C2",
+      "system_from": "2026-01-20 09:00",
+      "system_to": null
+    },
+    {
+      "employee_id": "E002",
+      "name": "Chen",
+      "dept": "Sales",
+      "city": "Shenzhen",
+      "status": "Active",
+      "version_key": 202,
+      "valid_from": "2026-01-20",
+      "valid_to": null,
+      "record_key": "C3",
+      "system_from": "2026-01-20 09:00",
+      "system_to": null
+    },
+    {
+      "employee_id": "E003",
+      "name": "Wang",
+      "dept": "Finance",
+      "city": "Shanghai",
+      "status": "Active",
+      "version_key": 301,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "record_key": "W1",
+      "system_from": "2026-01-01 09:00",
+      "system_to": null
+    }
+  ],
+  "source_variants": {
+    "business_patch": {
+      "event_id": "e5",
+      "employee_id": "E001",
+      "op": "PATCH",
+      "source_seq": 5,
+      "effective_at": "2026-02-01",
+      "recorded_at": "2026-02-05 10:00",
+      "payload": {
+        "dept": "Engineering",
+        "city": "Shanghai"
+      }
+    },
+    "cdc_example": {
+      "op": "u",
+      "source_position": 5,
+      "committed_at": "2026-02-05 10:00",
+      "before": {
+        "employee_id": "E001",
+        "name": "Lin",
+        "dept": "Sales",
+        "city": "Beijing",
+        "status": "Active"
+      },
+      "after": {
+        "employee_id": "E001",
+        "name": "Lin",
+        "dept": "Engineering",
+        "city": "Shanghai",
+        "status": "Active"
+      },
+      "business_effective_at_from_source": "2026-02-01"
+    },
+    "snapshots_without_effective_date": [
+      {
+        "observed_at": "2026-01-01",
+        "state": {
+          "employee_id": "E001",
+          "name": "Lin",
+          "dept": "Sales",
+          "city": "Beijing",
+          "status": "Active"
+        }
+      },
+      {
+        "observed_at": "2026-02-05",
+        "state": {
+          "employee_id": "E001",
+          "name": "Lin",
+          "dept": "Engineering",
+          "city": "Shanghai",
+          "status": "Active"
+        }
+      }
+    ]
+  }
+}

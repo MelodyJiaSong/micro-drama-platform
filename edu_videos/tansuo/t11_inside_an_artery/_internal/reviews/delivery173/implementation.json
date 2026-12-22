@@ -1,0 +1,39 @@
+{
+  "followup": 173,
+  "scope": "用户授权落实复盘前三项，并整理确认版交付目录",
+  "workflow_sources": [
+    "edu_videos/README.md#原生声音试片与修补交接",
+    ".agents/skills/ai-videos-pipeline/modules/edit-ai-footage.md",
+    ".agents/skills/ai-videos-pipeline/modules/sound.md"
+  ],
+  "implemented": [
+    "pronunciation.json：本期10个中文术语、说话者、镜头、发音提示及代表原生试片配置",
+    "原生出片：只先允许配置试片；同语言试片实际音轨ASR、回听和当前资料指纹通过后再批量提交",
+    "原生试片可单独合成、独立预览，不依赖整期批量完成",
+    "实际编码音轨经HTTP媒体服务远程转写；对白差异和术语定位；实际回听状态及证据单独记录",
+    "修补检查自动包含前后相邻镜头，登记片源SHA256和入出点，重叠复用逐项说明",
+    "原生合成和声音修补自动产生待审包；候选不覆盖确认版，未完成检查不自动勾选",
+    "final仅保留final/zh_v8_20261128确认版交付包；其余16个历史导出移出final",
+    "17个移动文件哈希一致，当前中英文预览与当前时间线引用已更新，原始审查及用户确认记录未修改"
+  ],
+  "verification": {
+    "related_tool_tests": "24 passed",
+    "global_workflow_tests": "12 passed, 1 skipped, 1 failed",
+    "global_workflow_failure": "非本次修改的edu_videos/data_history/README.md尚未登记，导致reference_closure断言失败；未将该系列局部课程事实批量扩入全局目录",
+    "catalog": "11组260源，编号检查通过；新增四个工具源已登记",
+    "config_and_skill_checks": "配置一致；9个共用技能检查通过",
+    "real_v8_package": "reviews/native_media/rollout173_v8/package.json",
+    "real_package_scope": ["V10", "V11", "V12", "L22", "L24", "V29", "V33", "V35", "V36"],
+    "real_package_frames": 27,
+    "real_package_status": "新机制演练包未调用ASR、未回听或连续观看，gate正确拒绝；不据此撤销或重写既有用户确认",
+    "relocation_and_http_evidence": "reviews/delivery173/verification.json"
+  },
+  "limits": [
+    "未新生成视频或重新制作已确认v8",
+    "没有自动补造试片的历史听审",
+    "ASR不能证明声调、音色、自然度或口型",
+    "抽帧不能替代连续观看，源片登记不能可靠发现已烘焙进不同文件的相同画面",
+    "浏览器播放及分段点击未自动化验证；已核对页面JSON和媒体三段206字节",
+    "旧渲染工具仍可能写入final根目录，已在教学交付流程明确须整理，不能凭输出位置视为确认版"
+  ]
+}

@@ -1,4 +1,4 @@
-// 审查单（tools/review_run.py 写的 checklist.json，存在 ai_videos/<剧>/reviews/）：每位独立审稿人一个勾，全部打勾才算审完；
+// 审查单（tools/review_run.py 写的 checklist.json，存在 ai_videos/<剧>/_internal/reviews/）：每位独立审稿人一个勾，全部打勾才算审完；
 // 出片前最多循环 3 轮（chuanyue_yiri follow-up 034 / 035）；每轮收轮只记结论（已收轮），不等用户 review——用户只在出片时确认，
 // shot_take 出片前查（用户 2026-11-08）。本站只读：打勾只能由审稿人运行 `review_run.py tick`。
 
@@ -67,11 +67,11 @@ export interface ReviewRun {
 export const CHECKLIST = "checklist.json";
 export const isRunDir = (path: string): boolean => /\/reviews\/[^/]+\/?$/.test(path);
 
-/** 列表页：给剧目录或集目录，审查单都在剧目录的 reviews/ 下；集目录时只列这一集的。 */
+/** 列表页：给剧目录或集目录，审查单都在剧目录的 _internal/reviews/ 下；集目录时只列这一集的。 */
 export function listScope(path: string): { reviews: string; episode: string | null } {
   const i = path.indexOf("/episodes/");
-  if (i < 0) return { reviews: `${path}/reviews`, episode: null };
-  return { reviews: `${path.slice(0, i)}/reviews`, episode: path.slice(i + "/episodes/".length).split("/")[0] };
+  if (i < 0) return { reviews: `${path}/_internal/reviews`, episode: null };
+  return { reviews: `${path.slice(0, i)}/_internal/reviews`, episode: path.slice(i + "/episodes/".length).split("/")[0] };
 }
 
 export function progress(run: ReviewRun): { done: number; failed: number; total: number } {

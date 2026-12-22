@@ -1,0 +1,55 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-retry1-preflight",
+  "role": "validator",
+  "work_unit_id": "v7_01_retry1",
+  "status": "complete",
+  "decision": "pass_repair_prompt_only",
+  "blockers": [],
+  "confidence": "high",
+  "reviewed_at": "2026-12-06T09:43:02.669827+00:00",
+  "scope": "仅v7_01这份尚未提交的修复Prompt独立预检；原候选审与原预检报告不改，其他镜不在范围。",
+  "checks": [
+    {
+      "item": "对白与参数保持",
+      "result": "两句文字、说话人及顺序与当前同镜完全一致；原声样及顺序、首图/身份图、7秒、Seedance2.5、720p、16:9均不变，逐文件SHA有效。retry1是独立任务名并指回原镜，不覆盖原条。"
+    },
+    {
+      "item": "针对实际缺陷",
+      "result": "固定参考图1双人中近景，从首到尾手机在凯左手保持实体；明确不拍芯片内部、不出现芯片图案、新物体、悬浮投影/光路/发光图/示意界面与文字。删除原芯片指向和无关内部结构段落，直接针对P01/P02的可复现问题。"
+    },
+    {
+      "item": "构图及动作一致",
+      "result": "凯左林右、现实房间、沙发双人腰部以上和手机同屏，符合本人前轮实际看过的当前首图；两位小幅问答/指手机与现有台词动机相容。不要求缩小、手表发光或芯片投影。"
+    },
+    {
+      "item": "时长",
+      "result": "凯约0.3–3.3秒，林约3.7–6.5秒；间隔约0.4秒，尾部约0.5秒。与既有实际ASR前句2.68秒、后句2.44秒相较均有可行空间，没有必须截句的硬矛盾；最终仍以新原生对白实际完成时间剪辑。"
+    },
+    {
+      "item": "新冲突",
+      "result": "未发现会直接导致生成错误的新硬冲突。手机屏幕内游戏角色轻微移动与手机本体保持稳定可以同时成立；禁新增界面图不要求删除既有无字游戏场景。"
+    }
+  ],
+  "notes": [
+    "manifest保留原参考音频的局部start/end（l01 0.1–3.38，l02 3.43–6.298），Prompt给的是重试表演约时；这是参考时间与新生成调度，不作为精确同步承诺。提交后应按重试实际远程ASR重新生成字幕/剪辑时间，不能直接拿旧时间判口型或裁掉句尾。",
+    "本报告只批准提示一致性，不保证模型必然服从；新条仍须重新核手机完整性、禁字、角色口型和实际结构。"
+  ],
+  "not_reviewed": [
+    "未生成、查询或提交任何收费请求；未操作CUA。",
+    "本轮只读文本及SHA；沿用本人上一轮已实际看过的首图/原候选抽帧作为对照，没有声称重新看图、听音或连续实播。",
+    "未审未来重试画面、真实声线、听感、逐音节口型或其他镜头。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/manifest.retry1.json": "aae12a34d1bfff973e35960240bcbe857efa51d3e49c8efb761a1aa652b43793",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/retry_v7_01.txt": "399581c83bea2e4e916e7cd3b533a61ac73428162e9aa0ea1851c17172145124",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/manifest.json": "89bd32b26bc2b3aede31b0f1bb94b2d4687416fa6d38e4839333b0b3d3ad3d1a",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/pilot_v7_01.json": "ce3c5a0c16368e99c3232259fa17e638aa1b7920e2bcfc8d5e1d90eb341d731c",
+    "edu_videos/tansuo/t01_inside_a_chip/script.md": "b1015f396869a10cd5113acaee1e4ac58b8ec7adf14ac4cc689c7c54b549fc8c",
+    "edu_videos/tansuo/t01_inside_a_chip/storyboard/frames/v7_01_intro225.png": "da480cc9daf5af82491696cfc31318c484114e3984f4f3ed4104421ecc67d1b3",
+    "edu_videos/tansuo/_shared/cast/lin/turnaround.png": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b",
+    "edu_videos/tansuo/_shared/cast/kai/turnaround.png": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1",
+    "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9",
+    "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313"
+  }
+}

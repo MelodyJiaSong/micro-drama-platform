@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:micro-drama:eval:blind-input:1",
+  "title": "被测验证器输入 · 单次单样本",
+  "description": "只允许按审核过的输入指纹投递以下对象之一。角色、文件名、题号、说明、预期、测量题、阈值、分档和历史都不在请求中。图片只含像素，包内的编号表示本次输入中的同一实体。",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image"],
+      "properties": {"image": {"$ref": "#/$defs/image"}, "reference": {"$ref": "#/$defs/image"}, "use": {"const": "clean_plate"}}
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {"text": {"type": "string", "pattern": "\\S"}}
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "groups"],
+      "properties": {
+        "order": {"type": "array", "items": {"$ref": "#/$defs/alias"}},
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["shots", "duration"],
+            "properties": {"shots": {"type": "array", "items": {"$ref": "#/$defs/alias"}}, "duration": {"type": "number"}}
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["permissions", "submitted"],
+      "properties": {
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "prefixItems": [{"$ref": "#/$defs/alias"}, {"enum": ["identity", "layout", "review"]}],
+            "items": false
+          }
+        },
+        "submitted": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "prefixItems": [{"$ref": "#/$defs/alias"}, {"enum": ["identity", "layout", "review"]}],
+            "items": false
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review", "submitted"],
+      "properties": {
+        "review": {"type": "array", "items": {"$ref": "#/$defs/alias"}},
+        "submitted": {"type": "array", "items": {"$ref": "#/$defs/alias"}}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "declared", "actual"],
+      "properties": {
+        "required": {"type": "array", "items": {"$ref": "#/$defs/alias"}},
+        "declared": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "prefixItems": [{"$ref": "#/$defs/alias"}, {"$ref": "#/$defs/alias"}, {"$ref": "#/$defs/alias"}],
+            "items": false
+          }
+        },
+        "actual": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "prefixItems": [{"$ref": "#/$defs/alias"}, {"$ref": "#/$defs/alias"}],
+            "items": false
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "alias": {"type": "integer", "minimum": 1},
+    "image": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "contentMediaType": "image/png",
+      "pattern": "^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$"
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "worker_id": "science_review",
+  "stage": 5,
+  "role": "validator",
+  "level": "medical_facts_delta",
+  "work_unit_id": "t11_followup080_script_r2",
+  "status": "complete",
+  "runtime": "codex",
+  "independent": true,
+  "confidence": "high",
+  "reviewer_identity": "独立Codex文献核查，非持证医生审稿",
+  "as_of": "2026-11-21",
+  "followup": "080",
+  "input_sha256": {
+    "script.md": "2fc7a715ef7b1294d593f6c75c82ef0a844ab57c7b1000aa7a13b624a0626682",
+    "script.en.md": "79f98716cc64c454a32e0d9c9ed70bf71bb6b5de776104022cae50a18009f8dd",
+    "claims.json": "46637fff30d6358535b9d59b2acaba6e4ed28a19636ad71063e26cdcd4997779"
+  },
+  "previous_evidence": {
+    "path": "reviews/validate_079/science.json",
+    "sha256": "0f6f17d4784af2f8276a8dc09448db1def986a12cc03f2669bec914b1fca4d5c",
+    "preserved": true
+  },
+  "review_scope": [
+    "l30",
+    "l32",
+    "l34",
+    "l41",
+    "l72",
+    "l51",
+    "l55",
+    "l64"
+  ],
+  "verdict": "这8句当前中英机制与医学语义通过；0必改，不扩大为整片制作或全部73句重审通过",
+  "blockers": [],
+  "rows": [
+    {
+      "line": "l30",
+      "zh": "[林] 血里的这些颗粒，肝脏一边往外送，一边又收回来。要弄清它们怎么少下来，得去那里看。来，跟我走。有一类降 LDL 的药叫他汀，它的作用也和这里有关。",
+      "en": "[林] The liver sends particles out into the blood, and it takes particles back in. If we want to understand how there can be fewer of them in the blood, that's where we need to look. Come with me. Statins are a type of medicine that lowers LDL, and their effect involves the liver too.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "肝脏兼有分泌与清除作用；他汀降低LDL的类别介绍正确，不构成个人用药建议。",
+      "source_ids": [
+        "Goldstein2015",
+        "Endotext2024"
+      ],
+      "claims": [
+        "C05"
+      ]
+    },
+    {
+      "line": "l32",
+      "zh": "[林] 主要是从这儿来的，不过刚出发时，它还不是 LDL。肝细胞先把大量甘油三酯装进一种运输颗粒，叫 VLDL。其中一部分在血里继续变化，最后成为我们刚才看的 LDL。你看，细胞里面这片像膜搭起来的地方，是颗粒开始组装的地方，叫内质网。这里正在做出一条蛋白，它会成为颗粒结构的一部分，一路留在颗粒上。这就是 ApoB 一百。旁边还有一种蛋白，专门帮忙把脂质装进去，叫 MTP。ApoB 还在形成，脂质就已经在往里装了。不是先把一艘空船造完，再装货。",
+      "en": "[林] Mainly, yes, but it isn't LDL when it leaves. The liver first packs lots of triglycerides into a carrier called VLDL. Changes in the blood can then turn it into the LDL we were following. Look at this network of membranes inside the cell. This is where assembly starts. It's called the endoplasmic reticulum, or ER. A protein is taking shape here. It becomes part of the particle's structure and stays with it. That's ApoB one hundred. Another protein helps load lipids into the forming particle. That helper is called MTP. Lipids are being added while ApoB is still taking shape. They don't build an empty boat first and fill it later.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "肝源VLDL为LDL主要前体；ApoB100组装同时加脂、MTP帮助装脂表述正确。英文can转化、中文其中一部分并非实质偏差，l37明确非全部转化。",
+      "source_ids": [
+        "Endotext2024"
+      ],
+      "claims": [
+        "LV01"
+      ]
+    },
+    {
+      "line": "l34",
+      "zh": "[林] 看，细胞又用一层膜把这颗 VLDL 包起来了，这个运输小泡会把它送走。小泡先离开刚才组装颗粒的内质网，来到细胞里负责进一步处理、分装的地方，叫高尔基体。到了这里，小泡的膜和高尔基体的膜融合，把颗粒交进去。处理后，颗粒会被装进另一个小泡，送往细胞表面。这个准备向外送货的，叫分泌小泡。看，它的膜和细胞膜融合了，里面的 VLDL 就被放进血液。离开细胞的是这颗 VLDL，外面运它的小泡在路上已经换过了。",
+      "en": "[林] Look, the cell has wrapped another membrane around this VLDL particle. That little transport vesicle carries it away from the ER, where it was assembled. It goes to a part of the cell that does further processing and sorts cargo for delivery. That's the Golgi. The vesicle fuses with the Golgi membrane and hands the particle over. After processing, the particle is packed into another vesicle and sent toward the cell surface. This outward-bound carrier is called a secretory vesicle. Watch its membrane fuse with the cell membrane. The VLDL is released into the blood. That's the particle leaving the cell. The vesicle carrying it has changed along the way.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "内质网运输小泡与高尔基体膜融合交货，颗粒经处理后装入另一分泌小泡，再与细胞膜融合；修订保留必要的两段膜运输。",
+      "source_ids": [
+        "Siddiqi2008"
+      ],
+      "claims": [
+        "LV03"
+      ]
+    },
+    {
+      "line": "l41",
+      "zh": "[林] 它靠颗粒表面的蛋白来认。记得 LDL 上那条一直跟着它的 ApoB 一百吗？细胞表面有能接住它的蛋白，叫 LDL 受体。还有些颗粒，先在路上卸掉了一部分甘油三酯，剩下的我们叫残粒。它们表面有一种帮助被认出来的蛋白，叫 ApoE，LDL 受体也能接住它。能不能接得牢，和这些表面蛋白的状态有关。收得快不快，还要看细胞表面有多少受体能用。肝脏也有别的回收入口。它认的是这些具体的结构，不是我们说的“好”或“坏”。",
+      "en": "[林] It recognizes proteins on their surface. Remember ApoB one hundred, the protein that stayed with our LDL particle? A protein on the cell surface can bind to it. That's an LDL receptor. Some particles have already dropped off part of their triglyceride cargo. What's left is called a remnant particle. A protein on its surface helps it be recognized. That's ApoE, and LDL receptors can bind to it too. The state of those surface proteins affects how firmly they bind. How quickly particles are cleared also depends on how many receptors are available. The liver has other ways to take particles in as well. It recognizes these structures, not our labels of good and bad.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "前文VLDL/IDL语境下，以富TG颗粒卸去部分TG后的剩余颗粒解释残粒可接受；LDLR识别ApoB100和残粒ApoE、结合状态与受体数目影响清除均正确。",
+      "source_ids": [
+        "Endotext2024",
+        "Nobel1985"
+      ],
+      "claims": [
+        "LV07"
+      ]
+    },
+    {
+      "line": "l72",
+      "zh": "[林] 不用背，先看它对货做了什么。这里有一种酶，能把一部分胆固醇变成胆固醇酯，叫 LCAT。变成酯以后，这些货移到颗粒内部，HDL 也就慢慢成熟了。不同的 HDL，大小、密度和里面装的东西都可能不一样。看，这颗已经靠近肝细胞了。盯着它带的货。",
+      "en": "[林] You don't need to memorize them. Watch what happens to the cargo. An enzyme changes some of the cholesterol into cholesteryl esters. It's called LCAT. Those esters move into the particle's core as HDL matures. HDL particles can differ in size, density, and what they carry. Look, this one is approaching a liver cell. Keep your eye on its cargo.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "LCAT催化胆固醇酯化，生成的CE移入核心；HDL大小密度组成异质，未混成颗粒自身变成LDL。",
+      "source_ids": [
+        "Endotext2024"
+      ],
+      "claims": [
+        "LV12"
+      ]
+    },
+    {
+      "line": "l51",
+      "zh": "[林] 也可以交给别的颗粒带回去。看，这两颗在换货：HDL 把胆固醇酯交给带 ApoB 的颗粒，换回来的是甘油三酯。帮它们做这件事的蛋白，叫 CETP。以后，肝脏收回那些带 ApoB 的颗粒，这部分胆固醇也就一起回来了。货换了船，HDL 本身没有变成 LDL。肝细胞收进胆固醇的同时，里面也还在制造胆固醇。他汀影响的就是里面制造的那一步。来，往这边。",
+      "en": "[林] It can hand the cargo to another particle. Look at these two exchanging cargo. HDL gives cholesteryl esters to a particle carrying ApoB and receives triglycerides in return. The protein helping them do that is called CETP. Later, when the liver takes in those ApoB-carrying particles, that cholesterol comes back with them. The cargo has changed boats. HDL itself hasn't turned into LDL. While the liver cell takes cholesterol in, it also makes cholesterol inside. Statins affect a step in that production. Come this way.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "CETP促进HDL与apoB颗粒交换CE/TG，可间接回肝；回收与内源合成可同时存在，他汀抑制合成的一步。",
+      "source_ids": [
+        "Endotext2024",
+        "Goldstein2015"
+      ],
+      "claims": [
+        "LV14"
+      ]
+    },
+    {
+      "line": "l55",
+      "zh": "[林] 细胞会多做一些回收口，把血里的 LDL 颗粒收进来。你看，内质网里的胆固醇少了，这里的一种运送蛋白就把另一种蛋白带走。负责运送的叫 SCAP，被它带着的叫 SREBP 二。它们来到刚才那个负责处理、分装的高尔基体。SREBP 二在这里经过加工，其中一部分被切下来，进入细胞核。这个片段会让制造 LDL 受体的基因更活跃，细胞就做出更多受体，再把它们送到表面。做出受体、再运到表面都需要时间。这里改变的是基因的活动，基因本身没有被改写。",
+      "en": "[林] The cell makes more receptors to take LDL particles out of the blood. Look at the ER. When cholesterol there falls, a transport protein carries another protein away. The carrier is called SCAP. The protein it carries is SREBP two. They go to the Golgi, the processing and sorting area we saw earlier. There, SREBP two is processed, and a piece is cut free. That piece enters the nucleus and increases the activity of the gene for making LDL receptors. The cell makes more receptors and sends them to the surface, where they can take in more LDL particles. Making those receptors and moving them to the surface takes time. The activity of the gene changes; the gene itself isn't rewritten.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "SCAP携SREBP2从ER到Golgi的功能简化可用，随后SREBP2加工释放活性片段入核、提高LDLR基因表达、合成并运送受体至表面正确；没有把转录调节说成基因编辑，也没有声称仅调节LDLR一个基因。",
+      "source_ids": [
+        "Goldstein2015",
+        "Endotext2024"
+      ],
+      "claims": [
+        "C05",
+        "LV16"
+      ]
+    },
+    {
+      "line": "l64",
+      "zh": "[林] 你和爸爸，就不能直接套进刚才那两组人。医生得先看你们各自原来有多大风险，还要看 LDL 能降多少、降下来能维持多久。就算 LDL 降了，血压怎么样、抽不抽烟、有没有糖尿病，也都会影响以后出事的可能，不能只盯着 LDL 这一个数。",
+      "en": "[林] We can't just put you and your dad into those two example groups. A doctor needs to assess each person's starting risk, how much LDL can fall, and how long it can stay lower. Even after LDL comes down, blood pressure, smoking, and diabetes still affect the chance of having an event. That one LDL number can't tell us the whole risk.",
+      "mechanism_verdict": "pass_text",
+      "bilingual_verdict": "pass",
+      "reason": "由假设自然频数回到个人基础风险、LDL降幅与维持时长及其他危险因素，避免将例子直接套用父子；中英含义一致。",
+      "source_ids": [
+        "CTT2010",
+        "China2023"
+      ],
+      "claims": [
+        "C04",
+        "C08"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "line": "l41",
+      "severity": "可选精确化",
+      "finding": "残粒定义依赖前文VLDL/IDL语境；若句子单独剪出，泛称失去部分TG的任何颗粒都叫残粒会过宽。",
+      "minimal_suggestion": "若需独立成句，可明确为VLDL/乳糜微粒等富TG颗粒部分脂解后的残粒。当前连贯讲稿无需据此阻断。"
+    }
+  ],
+  "visual_constraints": [
+    {
+      "line": "l32/l34",
+      "constraint": "VLDL在ER腔内装配，运输小泡从ER出芽；不可画成在胞质造好VLDL后凭空套膜。小泡交货与换包装是功能示意，勿声称人体完整分泌细节已全部确定。"
+    },
+    {
+      "line": "l55",
+      "constraint": "SCAP是膜内感知/伴行转运蛋白，携SREBP2复合体进入囊泡到Golgi；不可画成细胞质游离搬运马达直接抓取蛋白。SREBP2片段进入核内，SCAP不随之入核。"
+    },
+    {
+      "line": "l41",
+      "constraint": "残粒所指为富TG脂蛋白脂解后颗粒，不以任何颗粒变小作为残粒唯一识别法。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Endotext2024",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=printable",
+      "evidence_type": "医学作者教材原站（非原始试验）",
+      "read_scope": "读结构、载脂蛋白、受体、LPL、VLDL、HDL形成/交换/清除章节；支持代谢框架，不把教材当实验。"
+    },
+    {
+      "id": "Goldstein2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25815993/",
+      "evidence_type": "原研究团队综述摘要及Figure1–4图注",
+      "read_scope": "SCAP/SREBP、HMGCR、LDLR反馈；不采用Figure1的220nm疑似单位错误。"
+    },
+    {
+      "id": "Siddiqi2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18397176/",
+      "evidence_type": "原始实验完整摘要",
+      "read_scope": "原代大鼠肝细胞ER囊泡与cis-Golgi融合，不是人类在体全程录像。"
+    },
+    {
+      "id": "CTT2010",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2988224/",
+      "evidence_type": "原始个体数据荟萃全文检索段",
+      "read_scope": "随机试验重大血管事件减少；脚本20%仅假设，不标成该试验数字。"
+    },
+    {
+      "id": "China2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10498001",
+      "evidence_type": "指南原文检索段（9节）",
+      "read_scope": "治疗目标依整体风险；本片不引用时效性具体目标或个体处方。"
+    },
+    {
+      "id": "Nobel1985",
+      "url": "https://www.nobelprize.org/uploads/2018/06/brown-goldstein-lecture-1.pdf",
+      "evidence_type": "发现者原始演讲论文检索段",
+      "read_scope": "apoB/apoE配体、内体酸化与受体回收。"
+    }
+  ],
+  "source_access": "本轮沿用本会话079轮真实已核原文与阅读范围，未新增网络访问；未补造新的检索记录。",
+  "limitations": [
+    "仅复核指定8句及必要相邻上下文；未重新核查全季研究资料。",
+    "未看当前动画、未听音频，上述画面约束是后续验收要求，不能据此记画面通过。",
+    "SCAP/囊泡等功能语言是面向一般观众的简化，不声称原子级或所有运输细节均已展示。"
+  ],
+  "changed_sources": [],
+  "paid_services_used": false,
+  "checks": {
+    "claims_schema": [],
+    "input_line_counts": {
+      "script.md": 73,
+      "script.en.md": 73
+    }
+  }
+}

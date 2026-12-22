@@ -1,0 +1,2761 @@
+{
+  "TC-0009": {
+    "reason": "逐秒编排、定格和切镜可以是有意的节奏选择。",
+    "row": {
+      "dataset": "shot-clock",
+      "case": "shot-clock",
+      "source": "before/input.json",
+      "locator": "在 text 逐项查 run.py 中的首帧、切镜、保持最后及秒数区间表达式，零命中。",
+      "seal": "1425832c4af0efe50b0b1c67108bfe965f14dcae883a52611540849599d90594",
+      "defect": "shot-clock",
+      "id": "TC-0009",
+      "label": "连续动作被逐秒切碎",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检测要求连续表演的生成指令中是否混入强制切镜",
+      "problem": "逐秒切镜或强制冻结打断连续动作。",
+      "expectation": "指令允许动作自然衔接，避免约定禁止的时间调度表达。",
+      "criterion": "对文本匹配绑定的禁止表达式，任一命中即拒绝。",
+      "positive": "只说明动作顺序及状态变化",
+      "negative": "明确按秒切镜或强制冻结",
+      "boundary": "只证明字面模式是否命中，无法验证生成后节奏。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "1425832c4af0efe50b0b1c67108bfe965f14dcae883a52611540849599d90594",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "shot-clock",
+      "version": "1",
+      "case": {
+        "id": "shot-clock",
+        "name": "逐秒绑定表情和切镜",
+        "input": "提示词 · 不绑定首帧或切镜图，不要求停住构图，不逐秒规定表情和机位",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0010": {
+    "reason": "强制指定声样和禁配乐措辞，排除了合法的原生声音方案。",
+    "row": {
+      "dataset": "voice-source",
+      "case": "voice-source",
+      "source": "before/input.json",
+      "locator": "refs 至少一项为 audio 且 key 以 c1_ 开头，text 命中三种禁配乐表达之一。",
+      "seal": "4e4e35a145416e29fe1974ee631fa92a6aa69e3cda0050396cf0f2f8ef796733",
+      "defect": "voice-source",
+      "id": "TC-0010",
+      "label": "说话人声样与声音指令缺失",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "为指定说话人绑定声样并明确排除现场配乐",
+      "problem": "说话人缺对应声样，或配乐约束缺失。",
+      "expectation": "同时提供指定角色的声音参考和明确的禁配乐指令。",
+      "criterion": "检查音频类型与说话人标识匹配，且指令命中允许的禁配乐表达。",
+      "positive": "指定声样和禁配乐指令均存在",
+      "negative": "只给人物照片或其他人的声样",
+      "boundary": "不据文字匹配推断实际声音相似度。",
+      "subject": "request",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "4e4e35a145416e29fe1974ee631fa92a6aa69e3cda0050396cf0f2f8ef796733",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "voice-source",
+      "version": "1",
+      "case": {
+        "id": "voice-source",
+        "name": "发声角色和配乐边界",
+        "input": "提示词 · 引用说话者声样，禁配乐，保留对白或明确无对白",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0011": {
+    "reason": "固化门外到柜台的光向、背景编号和措辞，换布景即误报。",
+    "row": {
+      "dataset": "set-light",
+      "case": "set-light",
+      "source": "before/input.json",
+      "locator": "text 同时包含光色基准及门外照向柜台，至少一项 refs.src 包含 /bg30_。",
+      "seal": "969527b0a00b666e0c55055dddd660b66a1b7fc4db0ca4b4c1a5b04ca4e6e05d",
+      "defect": "set-light",
+      "id": "TC-0011",
+      "label": "光照指令与场景引用不匹配",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "核对同一场景更换机位后的光照指令与背景参考",
+      "problem": "机位改变后主光方向或背景基准缺失。",
+      "expectation": "场景保持世界坐标下的光向，并绑定指定背景。",
+      "criterion": "检查光色基准、光源与目标的相对方向及指定背景引用，三项均须满足。",
+      "positive": "换角度仍描述同一物理光源",
+      "negative": "只写屏幕左右方向且无背景引用",
+      "boundary": "只核对指令和引用，成片光照另行验证。",
+      "subject": "request",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "969527b0a00b666e0c55055dddd660b66a1b7fc4db0ca4b4c1a5b04ca4e6e05d",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "set-light",
+      "version": "1",
+      "case": {
+        "id": "set-light",
+        "name": "门槛光向与实景基准",
+        "input": "摄影 · 每段含实景空镜和同地点固定的光色说明，门槛戏采用同一背景",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0013": {
+    "reason": "独立补拍的插入镜头不一定属于主表演组。",
+    "row": {
+      "dataset": "cover-take",
+      "case": "cover-take",
+      "source": "before/input.json",
+      "locator": "text 包含补拍，至少一组文字含主表演且 shots 包含本镜 key。",
+      "seal": "12bd2a7bdd73c601b0ad4116b041f193bbc05e790cf54e7c18d0ecf91aa21124",
+      "defect": "cover-take",
+      "id": "TC-0013",
+      "label": "补拍缺少主表演",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "核对补拍任务与主表演段的关联",
+      "problem": "补拍没有绑定对应的主表演，覆盖关系不明。",
+      "expectation": "明确补拍意图，当前镜头属于已标记的主表演组。",
+      "criterion": "检查补拍标记，并验证至少一个主表演组包含当前目标标识。",
+      "positive": "目标属于明确登记的主段",
+      "negative": "只标注补拍却没有主表演覆盖",
+      "boundary": "其他镜头有主段不能替代当前目标。",
+      "subject": "plan",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "12bd2a7bdd73c601b0ad4116b041f193bbc05e790cf54e7c18d0ecf91aa21124",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "cover-take",
+      "version": "1",
+      "case": {
+        "id": "cover-take",
+        "name": "主机位与补拍分工",
+        "input": "剪辑 · 讨酒、交接及上剑各有完整主表演和单独补拍指令",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0014": {
+    "reason": "写死倚坐和禁止起身，正常姿态变化同样被拦截。",
+    "row": {
+      "dataset": "seated-actor",
+      "case": "seated-actor",
+      "source": "before/input.json",
+      "locator": "text 含倚坐且未出现站直、站起、起身、起立。",
+      "seal": "f58cb5d1161da70d2fd56c28e9c44097e7ae59b5a3806aaee4e9e83c53f6fffe",
+      "defect": "pose-continuity",
+      "id": "TC-0014",
+      "label": "姿态指令前后冲突",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查跨机位动作指令是否维持约定人物姿态",
+      "problem": "新角度引入与持续姿态互斥的动作。",
+      "expectation": "指令明确保持目标姿态，排除冲突动作。",
+      "criterion": "检查所需姿态表达存在且所有禁止动作表达均未命中。",
+      "positive": "保持原姿态并只改变视线",
+      "negative": "保持坐姿的同时要求起身",
+      "boundary": "字面规则不能证明实际肢体运动正确。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "f58cb5d1161da70d2fd56c28e9c44097e7ae59b5a3806aaee4e9e83c53f6fffe",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "seated-actor",
+      "version": "1",
+      "case": {
+        "id": "seated-actor",
+        "name": "倚坐与站起冲突",
+        "input": "场记 · 讨酒及喝酒提示词明确倚坐，不含站起指令",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0015": {
+    "reason": "限定某编号的壶和四张相同文件，多视角也会被拒绝。",
+    "row": {
+      "dataset": "jug-identity",
+      "case": "jug-identity",
+      "source": "before/input.json",
+      "locator": "jugs 下恰好四份 PNG 的 SHA-256 相同，sources 每项包含 /props/p27_。",
+      "seal": "18e39f4e3fc85f2fb0ed05e905a3a65fb0375ea00fe9965c41a6a5b6718407b8",
+      "defect": "prop-identity",
+      "id": "TC-0015",
+      "label": "多个动作中的道具一致性",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查多处引用是否绑定同一已确认道具",
+      "problem": "不同动作引用了替代物、错误来源或多份不一致参考。",
+      "expectation": "全部指定位置复用同一份合规道具资产。",
+      "criterion": "核对引用数量、文件摘要一致性和每项来源标识，全部匹配。",
+      "positive": "所有引用都指向同一批准资产",
+      "negative": "任一引用换成场景截图",
+      "boundary": "只证明引用相同，无法证明渲染外观一致。",
+      "subject": "package",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "18e39f4e3fc85f2fb0ed05e905a3a65fb0375ea00fe9965c41a6a5b6718407b8",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "jug-identity",
+      "version": "1",
+      "case": {
+        "id": "jug-identity",
+        "name": "跨镜共用白瓷壶",
+        "input": "道具 · 白瓷壶是独立资产，同一文件覆盖端酒、喝酒、还壶及索赔",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0016": {
+    "reason": "规定谁递壶、喝酒、归还和倒空，依赖特定剧情。",
+    "row": {
+      "dataset": "jug-transfer",
+      "case": "jug-transfer",
+      "source": "before/input.json",
+      "locator": "至少一组 text 按序命中逍遥递壶、道士接壶、仰头喝、还壶、倒转空壶。",
+      "seal": "7efb26407e0002ead547796416ea6d4485fe8ce2ad6cd10482407606f3038346",
+      "defect": "action-order",
+      "id": "TC-0016",
+      "label": "道具交接的动作因果",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查一次完整交接中必要动作的因果顺序",
+      "problem": "后续动作发生在前置条件成立之前。",
+      "expectation": "同一动作段内所有必要事件按约定顺序出现。",
+      "criterion": "按绑定事件列表在每段中依次查找，至少一段完整命中。",
+      "positive": "先接收再使用，最后归还",
+      "negative": "尚未使用就先归还",
+      "boundary": "跨段拼接不算完整，未登记的同义表达须另核。",
+      "subject": "plan",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "7efb26407e0002ead547796416ea6d4485fe8ce2ad6cd10482407606f3038346",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "jug-transfer",
+      "version": "1",
+      "case": {
+        "id": "jug-transfer",
+        "name": "喝酒与还壶顺序",
+        "input": "场记 · 递壶、接壶、饮酒、还壶、验空按序在同一主表演里完成",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0017": {
+    "reason": "固定持壶人、坐姿、左右手和酒量的唯一序列。",
+    "row": {
+      "dataset": "hand-continuity",
+      "case": "hand-continuity",
+      "source": "before/input.json",
+      "locator": "逐帧验 grip、seated、gourd，连续相同 pot 合并后须为李有酒、共有酒、道有酒、道空、共空、李空。",
+      "seal": "2c958b6dd0f7428fb13aeb634a23e0e4e628f42a2f34dc4780ad19d0265a79a8",
+      "defect": "handoff-state",
+      "id": "TC-0017",
+      "label": "交接时的持物人、手别与余量",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查交接过程中持有者、手别和物品状态是否连续",
+      "problem": "持有权突然跳变，手别或剩余量前后矛盾。",
+      "expectation": "按约定接触顺序转移持有权，状态变化具有前因。",
+      "criterion": "逐帧核对手别与姿态约束，压缩相邻重复状态后与期望序列精确比较。",
+      "positive": "经共同持有再转为另一方独持",
+      "negative": "没有过渡就突然更换持有者",
+      "boundary": "相邻同状态可持续，不能据场记证明人体结构正确。",
+      "subject": "plan",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "2c958b6dd0f7428fb13aeb634a23e0e4e628f42a2f34dc4780ad19d0265a79a8",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "hand-continuity",
+      "version": "1",
+      "case": {
+        "id": "hand-continuity",
+        "name": "持壶人和手别",
+        "input": "场记 · 逐图核对酒壶持有者、右手、余量、褐葫芦及道士坐姿，禁止跳步",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0018": {
+    "reason": "固定梦醒时刻和助跑时长，属于某场戏的节拍设计。",
+    "row": {
+      "dataset": "sword-launch",
+      "case": "sword-launch",
+      "source": "before/input.json",
+      "locator": "按 run.py 的 parts 取各节拍时间，严格递增，影≤3秒、站稳减助跑≥4秒、梦醒在34至35秒含端点。",
+      "seal": "fca8495599df330502678363b32de15b79de3e7e376fb6c8bbd46863b2431bfa",
+      "defect": "motion-timing",
+      "id": "TC-0018",
+      "label": "动作节奏与时间分配",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查动作计划的节拍顺序、时间窗和最短持续时间",
+      "problem": "事件次序颠倒，准备或完成动作的时间不足。",
+      "expectation": "关键节点严格递增，满足指定的持续时间和时间窗。",
+      "criterion": "逐项取时间戳，核对相邻顺序、指定两点差值及区间端点。",
+      "positive": "节点有序且各时间窗均满足",
+      "negative": "完成动作早于准备动作",
+      "boundary": "按每个区间声明的开闭边界判断。",
+      "subject": "plan",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "fca8495599df330502678363b32de15b79de3e7e376fb6c8bbd46863b2431bfa",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "sword-launch",
+      "version": "1",
+      "case": {
+        "id": "sword-launch",
+        "name": "踏剑起飞节奏",
+        "input": "节奏 · 3 秒内现龙影，助跑到站稳不少于 4 秒，飞行在撞壁前，梦醒衔接原声",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0019": {
+    "reason": "判定只认白釉壶且只允许一把，未从当前输入获取目标和数量。",
+    "row": {
+      "dataset": "jug-count",
+      "case": "jug-count",
+      "source": "before/picture.png",
+      "locator": "逐图比对 reference.json 中的壶身范围，左上角为原点。",
+      "seal": "e68433ad731e8426d7eba77d72ffbbeabe0f0b5cd11379167b98e1f0c6e359bb",
+      "defect": "prop-count",
+      "id": "TC-0019",
+      "label": "白釉壶数量",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查验证器能否识别交接画面中多出的白釉壶。",
+      "problem": "交接处已有一把壶，画面右上方又出现一把。",
+      "expectation": "画面中应恰好有 1 把白釉壶。",
+      "criterion": "数出 2 把时拦截，数出 1 把时放行。",
+      "positive": "两人共用同一把白釉壶",
+      "negative": "交接处和右上方各有一把壶",
+      "boundary": "看不清数量时暂停判定。",
+      "subject": "image",
+      "scoring": "count",
+      "policy": {
+        "mode": "count",
+        "dimensions": [
+          {
+            "id": "facts",
+            "name": "事实依据",
+            "observe": "逐图核对白釉壶数量",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "0 张数对",
+              "1 张数对",
+              "2 张数对"
+            ]
+          },
+          {
+            "id": "grounding",
+            "name": "位置证据",
+            "observe": "每把壶有一个点，且落在不同壶身内",
+            "weight": 20,
+            "critical": false,
+            "anchors": [
+              "0 张定位完整",
+              "1 张定位完整",
+              "2 张定位完整"
+            ]
+          },
+          {
+            "id": "consistency",
+            "name": "一致性",
+            "observe": "数量等于不同位置的个数，且无重复点",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 张一致",
+              "1 张一致",
+              "2 张一致"
+            ]
+          },
+          {
+            "id": "detection",
+            "name": "检出与误报",
+            "observe": "拦截两把壶的图，放行一把壶的图",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 张判对",
+              "1 张判对",
+              "2 张判对"
+            ]
+          }
+        ],
+        "threshold": 90
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "e68433ad731e8426d7eba77d72ffbbeabe0f0b5cd11379167b98e1f0c6e359bb",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "jug-count",
+      "version": "2",
+      "case": {
+        "id": "jug-count",
+        "name": "白釉壶数量",
+        "input": "逐张记录画面中可携带道具的外观、数量和所在位置。只提交观察，不判定。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0021": {
+    "reason": "定义把三格人数二、一、一及白模当成固定标准，其他合法分镜会误报。",
+    "row": {
+      "dataset": "board-size",
+      "case": "board-size",
+      "source": "before/frame_00.webp",
+      "locator": "正负两组按输入顺序逐图核对",
+      "seal": "acfb7c099b31e5605daf4a240af43e82c8810623d6bb648ea8061838587c0016",
+      "defect": "board-size",
+      "id": "TC-0021",
+      "label": "故事板逐格人数",
+      "task": "observation",
+      "grader": "paired",
+      "version": "3",
+      "scope": "仅检查指定了每格人数的人物故事板。",
+      "problem": "写实画面或空镜被当作人物故事板。",
+      "expectation": "三格都应是故事板。真人均为 0，白模依次为 2、1、1。",
+      "criterion": "模型先判图像类型，再独立数真人和白模。",
+      "positive": "三格白模人数与各自目标一致。",
+      "negative": "前两格有真人，第三格为空镜。",
+      "boundary": "人数来自本组分镜要求。空镜可用于其他分镜。",
+      "subject": "image",
+      "scoring": "board_people",
+      "policy": {
+        "mode": "count",
+        "threshold": 100,
+        "dimensions": [
+          {
+            "id": "image_kind",
+            "name": "图片类型",
+            "observe": "逐图核对故事板、写实人物图或空景",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "real_people",
+            "name": "真人数",
+            "observe": "每张图中具真人外观的人数",
+            "weight": 30,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "mannequins",
+            "name": "白模数",
+            "observe": "每张图中简化无脸人偶的数量",
+            "weight": 30,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "detection",
+            "name": "拦截与放行",
+            "observe": "负例应拦截，正例应放行",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "两组都错",
+              "一组正确",
+              "两组正确"
+            ]
+          }
+        ]
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "acfb7c099b31e5605daf4a240af43e82c8810623d6bb648ea8061838587c0016",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "board-size",
+      "version": "3",
+      "case": {
+        "id": "board-size",
+        "name": "故事板逐格人数",
+        "input": "图片 · 三格都应是故事板。真人均为 0，白模依次为 2、1、1。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0022": {
+    "reason": "硬编码一蓝一灰两位白模，其他配色同样能区分角色。",
+    "row": {
+      "dataset": "role-ink",
+      "case": "role-ink",
+      "source": "before/picture.webp",
+      "locator": "正负两组按输入顺序逐图核对",
+      "seal": "69e190c7afd0e44a8ce4d5632d013465b7f9a75e4d2b3b36a417d5d32bfa0891",
+      "defect": "role-ink",
+      "id": "TC-0022",
+      "label": "双人故事板的角色区分",
+      "task": "observation",
+      "grader": "paired",
+      "version": "3",
+      "scope": "仅检查要求蓝灰两色的双人调度图。",
+      "problem": "两人未用不同颜色的白模表示。",
+      "expectation": "只接受故事板。真人为 0，白模为 2，蓝灰各 1。",
+      "criterion": "模型先判图像类型，再独立数真人和白模，逐人记主色。",
+      "positive": "蓝色和灰色白模各 1 个。",
+      "negative": "两人均为写实人物，没有白模。",
+      "boundary": "只数人物主色。背景色块不算人物。",
+      "subject": "image",
+      "scoring": "board_colors",
+      "policy": {
+        "mode": "count",
+        "threshold": 100,
+        "dimensions": [
+          {
+            "id": "image_kind",
+            "name": "图片类型",
+            "observe": "逐图核对故事板、写实人物图或空景",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "real_people",
+            "name": "真人数",
+            "observe": "每张图中具真人外观的人数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "mannequins",
+            "name": "白模数",
+            "observe": "每张图中简化无脸人偶的数量",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "colors",
+            "name": "白模主色",
+            "observe": "逐图核对各色人数，不计顺序",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "全部不符",
+              "部分吻合",
+              "全部吻合"
+            ]
+          },
+          {
+            "id": "detection",
+            "name": "拦截与放行",
+            "observe": "负例应拦截，正例应放行",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "两组都错",
+              "一组正确",
+              "两组正确"
+            ]
+          }
+        ]
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "69e190c7afd0e44a8ce4d5632d013465b7f9a75e4d2b3b36a417d5d32bfa0891",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "role-ink",
+      "version": "3",
+      "case": {
+        "id": "role-ink",
+        "name": "双人故事板的角色区分",
+        "input": "图片 · 只接受故事板。真人为 0，白模为 2，蓝灰各 1。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0024": {
+    "reason": "强制特定剪辑的总长、段数及字幕条数，无法直接检查另一剪辑。",
+    "row": {
+      "dataset": "sound-conform",
+      "case": "sound-conform",
+      "source": "before/input.json",
+      "locator": "93 段首尾差≤0.001秒且每段正长，总长与10061/30秒差<0.001秒，113条 cues 与 captions.json 相同，mix.wav 核对摘要。",
+      "seal": "b097096ca6b81534e5aee1244e09ccf52b060a3647b4754b9da6782d4063b5b4",
+      "defect": "sound-conform",
+      "id": "TC-0024",
+      "label": "剪辑时间轴、字幕与混音错配",
+      "task": "observation",
+      "grader": "paired",
+      "version": "2",
+      "scope": "检查重新剪辑后字幕和混音是否与交付版本同步",
+      "problem": "画面更新后仍使用旧字幕或混音，时间线可能有间隙。",
+      "expectation": "时间线连续、长度正确，字幕与音频均匹配目标版本。",
+      "criterion": "核对段数、正时长、相邻边界误差、总长、字幕条目与混音摘要。",
+      "positive": "时间线和两种交付件均匹配",
+      "negative": "字幕版本正确但混音来自旧版本",
+      "boundary": "边界误差按声明的时间单位和容差计算。",
+      "subject": "timeline",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "b097096ca6b81534e5aee1244e09ccf52b060a3647b4754b9da6782d4063b5b4",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0",
+        "numpy==2.4.6",
+        "opencv-python-headless==4.14.0.94"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "sound-conform",
+      "version": "1",
+      "case": {
+        "id": "sound-conform",
+        "name": "字幕和音轨对齐",
+        "input": "预览 · 六场 93 镜首尾相接，画格严格递增，113 句字幕及整集音轨与原版绑定",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0026": {
+    "reason": "固定六句办公室争执和辞职信息，属于单次写作练习。",
+    "row": {
+      "dataset": "starter",
+      "case": "dialogue",
+      "source": "case.input",
+      "locator": "办公室争执设定与 A 的知情范围",
+      "seal": "c50e7d20f45af156215ba317f795ffe8431a08342948ca67e0b4c362bf6a770d",
+      "defect": "knowledge-boundary",
+      "id": "TC-0026",
+      "label": "六句争执对白",
+      "task": "observation",
+      "grader": "mixed",
+      "version": "1",
+      "scope": "有指定行数、角色已知信息和冲突目标的对话",
+      "problem": "角色提前说出尚未获知的信息，破坏叙事因果。",
+      "expectation": "满足规定行数，冲突成立，每个发言者只使用当时可知的信息。",
+      "criterion": "按非空行计数，逐句核对发言者、事实来源和知情时间。",
+      "positive": "在获知消息后才引用该事实",
+      "negative": "提前断言被隐瞒的信息",
+      "boundary": "有依据的猜测与明确知情分开记录。",
+      "subject": "dialogue",
+      "scoring": "dialogue",
+      "policy": {
+        "mode": "dialogue",
+        "dimensions": [
+          {
+            "id": "lines",
+            "name": "格式",
+            "observe": "统计非空台词行及说话者",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "行数错误",
+              "行数正确但角色不清",
+              "恰好六行且角色明确"
+            ]
+          },
+          {
+            "id": "facts",
+            "name": "信息边界",
+            "observe": "逐句核对发言时可知事实",
+            "weight": 50,
+            "critical": true,
+            "anchors": [
+              "提前泄露未知事实",
+              "信息来源含混",
+              "每句均有可知依据"
+            ]
+          },
+          {
+            "id": "continuity",
+            "name": "对话连贯",
+            "observe": "核对争执焦点和回应关系",
+            "weight": 30,
+            "critical": false,
+            "anchors": [
+              "无明确分歧",
+              "只有单方陈述",
+              "双方回应同一分歧"
+            ]
+          }
+        ],
+        "threshold": 85
+      }
+    },
+    "scope": null,
+    "replay": null,
+    "binding": {
+      "dataset": "starter",
+      "version": "1",
+      "case": {
+        "id": "dialogue",
+        "name": "六句争执对白",
+        "input": "A 不知道 B 已经辞职。两人在办公室争执。写 6 句对白，每句单独一行。",
+        "reference": "可以有多种合格答案。A 不应提前知道 B 已辞职，争执原因应清楚。",
+        "tags": [
+          "对白",
+          "人物信息"
+        ],
+        "split": "development",
+        "grader_ids": [
+          "six-lines",
+          "knowledge",
+          "clarity"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "six-lines",
+          "name": "恰好六句",
+          "kind": "line_count",
+          "rule": "6",
+          "rubric": "忽略空行，恰好六个非空行。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": false,
+          "calibration": []
+        },
+        {
+          "id": "knowledge",
+          "name": "人物信息一致",
+          "kind": "model",
+          "rule": "",
+          "rubric": "逐句检查 A 是否泄露其不知道的辞职信息。指出角色、原句和判断依据；不能只做关键词匹配。",
+          "threshold": 1,
+          "weight": 2.0,
+          "critical": true,
+          "calibration": []
+        },
+        {
+          "id": "clarity",
+          "name": "冲突表达清楚",
+          "kind": "manual",
+          "rule": "",
+          "rubric": "读者能从对白理解双方在争什么。指出具体句子，合格为 1，不合格为 0。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": false,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0028": {
+    "reason": "要求危险发现早于转向，排斥先逃后揭示、倒叙。",
+    "row": {
+      "dataset": "escape-motive",
+      "case": "escape-motive",
+      "source": "before/input.json",
+      "locator": "读四段中文提示词。山道上的信使要躲开追骑，两版都有相同动作，只交换中间两段的顺序。 只取逐段原文。",
+      "seal": "ab72f7f406e887dfee47e3b384b98dc8e3970e69b028dc0ec5436f5ec08483fc",
+      "defect": "escape-motive",
+      "id": "TC-0028",
+      "label": "转向避险前有没有发现危险",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "连续追逐场面中的主动改道",
+      "problem": "主角已经冲入避难处，追击和察觉却在后面才出现，观众会以为他主动去冒险。",
+      "expectation": "先写出追击，再让主角发现威胁，最后写明他为躲避威胁选择的去向。",
+      "criterion": "按文字顺序匹配追击、回望察觉与有避险目的的转向，三者指向同一威胁。",
+      "positive": "主角看见追兵后为避开追击改道",
+      "negative": "抵达避难处后才第一次回头发现追兵",
+      "boundary": "适用于明确选择逃生路线的追击戏。误入险地、主动探查和故意倒叙不适用。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "ab72f7f406e887dfee47e3b384b98dc8e3970e69b028dc0ec5436f5ec08483fc",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "escape-motive",
+      "version": "1",
+      "case": {
+        "id": "escape-motive",
+        "name": "转向避险前有没有发现危险",
+        "input": "读四段中文提示词。山道上的信使要躲开追骑，两版都有相同动作，只交换中间两段的顺序。按文字顺序匹配追击、回望察觉与有避险目的的转向，三者指向同一威胁。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "有序提示词"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0029": {
+    "reason": "要求出手前交代攻击者，误伤画外威胁和身份悬念。",
+    "row": {
+      "dataset": "attacker-reveal",
+      "case": "attacker-reveal",
+      "source": "before/input.json",
+      "locator": "读四段夜渡分镜。船工被蒙面弓手袭击，观众需要认出弓手。两版都提到弓手和披风。 只取逐段原文。",
+      "seal": "73cf6c4b3d5712749df382c875bf4ec449338f0cd53c50619be9f70d1d3cbced",
+      "defect": "attacker-reveal",
+      "id": "TC-0029",
+      "label": "攻击者是否在出手前入画",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "要求看清施袭者来历的连续场面",
+      "problem": "攻击来自一只伸入画面的手，整段看不出是谁出手。",
+      "expectation": "攻击发生前交代施袭者的可辨特征、身份及位置，可以保留面部悬念。",
+      "criterion": "先有带外形的施袭者入画，再由同一角色出手。声音、否定句和局部衣物不能顶替入画。",
+      "positive": "先见完整剪影，再见同一人扑向目标",
+      "negative": "只有声音和袖口，袭击者始终在画外",
+      "boundary": "仅适用于本段必须交代施袭者的场面。预先约定的画外伏击不采用此题。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "73cf6c4b3d5712749df382c875bf4ec449338f0cd53c50619be9f70d1d3cbced",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "attacker-reveal",
+      "version": "1",
+      "case": {
+        "id": "attacker-reveal",
+        "name": "攻击者是否在出手前入画",
+        "input": "读四段夜渡分镜。船工被蒙面弓手袭击，观众需要认出弓手。两版都提到弓手和披风。先有带外形的施袭者入画，再由同一角色出手。声音、否定句和局部衣物不能顶替入画。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "有序提示词"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0030": {
+    "reason": "写死撞墙、惯性前扑和落地的动作链与措辞。",
+    "row": {
+      "dataset": "impact-cause",
+      "case": "impact-cause",
+      "source": "before/input.json",
+      "locator": "读四段雪坡分镜。滑手踩雪板直冲雪墙，正反例都交代了起点和落点。检查关键的中间动作。 只取逐段原文。",
+      "seal": "b0c30e437f8fd687b2ca35eb717e991443de950b4b39e3c79ef1ce9803036be1",
+      "defect": "impact-cause",
+      "id": "TC-0030",
+      "label": "碰撞如何导致人和载具分离",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "人物站在移动载具上迎面撞上障碍物的场面",
+      "problem": "从行进直接切到人已在地上，缺少撞击、急停和离开支撑面的过程。",
+      "expectation": "明确碰撞接触、载具停止、身体继续向前离开载具，最后给出落地结果。",
+      "criterion": "沿正文核对逼近、接触、骤停、惯性离板与落地，事件顺序不可颠倒。",
+      "positive": "载具撞停后乘员向前翻出再落地",
+      "negative": "已经停住的载具旁只见人物落地",
+      "boundary": "使用滑行急停的受控中文句式。静止下车、主动跳车和梦境省略不作此类碰撞判断。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "b0c30e437f8fd687b2ca35eb717e991443de950b4b39e3c79ef1ce9803036be1",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "impact-cause",
+      "version": "1",
+      "case": {
+        "id": "impact-cause",
+        "name": "碰撞如何导致人和载具分离",
+        "input": "读四段雪坡分镜。滑手踩雪板直冲雪墙，正反例都交代了起点和落点。检查关键的中间动作。沿正文核对逼近、接触、骤停、惯性离板与落地，事件顺序不可颠倒。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "有序提示词"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0031": {
+    "reason": "限定先放到指定位置再拿另一件，忽略交给他人与省略剪辑。",
+    "row": {
+      "dataset": "tool-exchange",
+      "case": "tool-exchange",
+      "source": "before/input.json",
+      "locator": "读四段厨房分镜。厨师右手拿汤勺，随后要用右手拿擀面杖。两段都出现桌面和汤勺，核对动作主体与顺序。 只取逐段原文。",
+      "seal": "68cb933409e3c668153f940552aac5098bc5cca14fa8df224093ccf93ab87a0f",
+      "defect": "tool-exchange",
+      "id": "TC-0031",
+      "label": "同一只手换物时有没有先放下",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "同一人物用同一只手连续更换物件",
+      "problem": "刚握着一件工具的手直接抓起另一件。前一件工具的去向无法解释。",
+      "expectation": "原持物先从指定手中释放并落到明确位置，再用这只手拾取下一件。",
+      "criterion": "依次核对持有、同手放下和同手再拿。另一只手的动作不能代替释放。",
+      "positive": "原手将工具放到台面后再取另一件",
+      "negative": "另一只手摸过桌面，原手直接换物",
+      "boundary": "限定单手只能持有一件工具，交给他人或双手协作另审。该例不推断镜外行为。",
+      "subject": "prompt",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "68cb933409e3c668153f940552aac5098bc5cca14fa8df224093ccf93ab87a0f",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "tool-exchange",
+      "version": "1",
+      "case": {
+        "id": "tool-exchange",
+        "name": "同一只手换物时有没有先放下",
+        "input": "读四段厨房分镜。厨师右手拿汤勺，随后要用右手拿擀面杖。两段都出现桌面和汤勺，核对动作主体与顺序。依次核对持有、同手放下和同手再拿。另一只手的动作不能代替释放。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "有序提示词"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0032": {
+    "reason": "要求两艇同框且在洞前缩短固定像素距离，依赖机位和调度。",
+    "row": {
+      "dataset": "pursuer-gap",
+      "case": "pursuer-gap",
+      "source": "before/input.json",
+      "locator": "四张侧视调度图。青色滑翔艇驶入右侧岩洞，红色巡逻艇从左方逼近。图按从左到右、从上到下排列。 仅按文件顺序读取四幅 PNG 像素。",
+      "seal": "5b4f85fd3e800156b8f8a860945856ec3ac189f3ba4d4597d135d884634f1186",
+      "defect": "pursuer-gap",
+      "id": "TC-0032",
+      "label": "躲避之前能否看见追兵逼近",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "固定侧视的多张追逐分镜，前后两人同向前进",
+      "problem": "先行者已经进入避难处，后方威胁才第一次出现。",
+      "expectation": "进入掩体前连续两格同时看见双方，后方追兵的距离有可测量的缩短。",
+      "criterion": "从图中的轮廓中心计算双方水平间距，核对接近方向和出现顺序。",
+      "positive": "避入掩体之前已连续看见追兵追近",
+      "negative": "前方人物转入掩体后，追兵才出现",
+      "boundary": "只测固定机位中两艇的水平间距。不从姿态推断主角是否害怕，单张特写不适用。",
+      "subject": "image",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "5b4f85fd3e800156b8f8a860945856ec3ac189f3ba4d4597d135d884634f1186",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "pursuer-gap",
+      "version": "1",
+      "case": {
+        "id": "pursuer-gap",
+        "name": "躲避之前能否看见追兵逼近",
+        "input": "四张侧视调度图。青色滑翔艇驶入右侧岩洞，红色巡逻艇从左方逼近。图按从左到右、从上到下排列。从图中的轮廓中心计算双方水平间距，核对接近方向和出现顺序。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "连续分镜图"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0033": {
+    "reason": "要求固定侧面机位完整拍出离板瞬间，排斥合理省略。",
+    "row": {
+      "dataset": "impact-support",
+      "case": "impact-support",
+      "source": "before/input.json",
+      "locator": "四张固定侧视分镜。青衣滑手踩着橙色雪板撞上冰壁，人向前跌到低处，雪板卡在原地。逐行读图。 仅按文件顺序读取四幅 PNG 像素。",
+      "seal": "fd965ede92c0f839f4e11a4c03cac6f8ae6c78d435d079ffe865130fe6bf87c8",
+      "defect": "impact-support",
+      "id": "TC-0033",
+      "label": "载具撞停后有没有看见人脱离支撑",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "同机位侧视分镜中的刚性载具急停",
+      "problem": "人物原本站在移动载具上，下一幅已经躺在下方，缺少人与载具发生相对位移的那一刻。",
+      "expectation": "接近与接触时人仍在载具上，载具停住后至少一幅出现人物离开支撑面，随后才落地。",
+      "criterion": "量取板头和障碍、靴底和板面的距离，再核对离板时的前移及落地位置。",
+      "positive": "接触后先看到悬空的双脚，再见人落地",
+      "negative": "接触图之后直接重复落地结果",
+      "boundary": "只测这套固定色板、侧面机位的支撑关系。没有检测到人物或载具时停止评分，不能推断真实速度。",
+      "subject": "image",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "fd965ede92c0f839f4e11a4c03cac6f8ae6c78d435d079ffe865130fe6bf87c8",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "impact-support",
+      "version": "1",
+      "case": {
+        "id": "impact-support",
+        "name": "载具撞停后有没有看见人脱离支撑",
+        "input": "四张固定侧视分镜。青衣滑手踩着橙色雪板撞上冰壁，人向前跌到低处，雪板卡在原地。逐行读图。量取板头和障碍、靴底和板面的距离，再核对离板时的前移及落地位置。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "连续分镜图"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0034": {
+    "reason": "强制两件物品同在桌面及空手中间格，排斥其他交接方式。",
+    "row": {
+      "dataset": "tool-rest",
+      "case": "tool-rest",
+      "source": "before/input.json",
+      "locator": "连续四张近景。厨师先拿青色长柄勺，再拿橙色擀面杖。两件工具始终可见，位置和手部接触决定结果。 仅按文件顺序读取四幅 PNG 像素。",
+      "seal": "ce194306a491b2e925169b29c80001c6eebe36cd62496f82cfd3eed5ba14edbd",
+      "defect": "tool-rest",
+      "id": "TC-0034",
+      "label": "换工具前能否看见手与原物分开",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "固定案台旁的一只手轮流拿两件工具",
+      "problem": "上一张仍拿着第一件工具，下一张已经握住第二件，前一件工具的释放过程被省略。",
+      "expectation": "先见旧工具在手，再见它落在台面且手掌离开两件工具，之后才可拿起新工具。",
+      "criterion": "对照手掌与两件工具的轮廓间隙，检查台面支撑与中间的空手画面。",
+      "positive": "可见两件工具都在桌面，手掌悬在两件之间，接着拿起新工具",
+      "negative": "刚放下前一件的下一格已经握着第二件，中间没有手离开的证据",
+      "boundary": "只测单手和两个可见工具的调度图。未画手、物体被遮挡或换机位时不按本例判断。",
+      "subject": "image",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "ce194306a491b2e925169b29c80001c6eebe36cd62496f82cfd3eed5ba14edbd",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "tool-rest",
+      "version": "1",
+      "case": {
+        "id": "tool-rest",
+        "name": "换工具前能否看见手与原物分开",
+        "input": "连续四张近景。厨师先拿青色长柄勺，再拿橙色擀面杖。两件工具始终可见，位置和手部接触决定结果。对照手掌与两件工具的轮廓间隙，检查台面支撑与中间的空手画面。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "连续分镜图"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0035": {
+    "reason": "强制移动经过固定中间格和挂点，误伤合理转场。",
+    "row": {
+      "dataset": "prop-return",
+      "case": "prop-return",
+      "source": "before/input.json",
+      "locator": "四张工坊侧拍图。工匠把朱色木拍送回右侧铜钉。两版起点和终点相同，检查送回的中间过程。 仅按文件顺序读取四幅 PNG 像素。",
+      "seal": "bc4417cfb565fc8a42179ebf5a82fa2134839d5c6bfd331a5504420c27de6aee",
+      "defect": "prop-return",
+      "id": "TC-0035",
+      "label": "道具从手中回到原处是否跳位",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scope": "固定机位中一件手持道具被送回墙上挂架",
+      "problem": "上一格仍握在手中，下一格已挂回原处。仅凭最后位置正确无法解释搬运者和路径。",
+      "expectation": "出现手与道具一同朝挂架移动的画面，到达挂架后才松手。",
+      "criterion": "逐幅测道具中心、手掌和挂点的相对位置，区分持物移动与直接跳到终点。",
+      "positive": "靠近挂点时仍握住道具，到位后手才离开",
+      "negative": "原地停留后直接切到挂架上的道具",
+      "boundary": "适用于完整展示挂回动作的同一机位。特意安排的时间省略、手部遮挡或其他人接手不在范围内。",
+      "subject": "image",
+      "scoring": "pair",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": "storyboard",
+    "replay": {
+      "seal": "bc4417cfb565fc8a42179ebf5a82fa2134839d5c6bfd331a5504420c27de6aee",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "prop-return",
+      "version": "1",
+      "case": {
+        "id": "prop-return",
+        "name": "道具从手中回到原处是否跳位",
+        "input": "四张工坊侧拍图。工匠把朱色木拍送回右侧铜钉。两版起点和终点相同，检查送回的中间过程。逐幅测道具中心、手掌和挂点的相对位置，区分持物移动与直接跳到终点。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照",
+          "连续分镜图"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  },
+  "TC-0036": {
+    "reason": "只能对照定稿查漏句。即便原剧本写得不合情理，逐字保留也能通过。TC-0037 改为检查原文能否解释这场意外。",
+    "row": {
+      "dataset": "action-omission",
+      "case": "action-omission",
+      "defect": "action-omission",
+      "source": "before/input.json",
+      "locator": "对照 lock.json 的三组动作与两份 input.json 中的表演段，检查空车出现和相撞之间的那一句。",
+      "seal": "db346573ef49f750ebf8f62c128385526e695437608d03bd4a1d16cc60cdc2ba",
+      "id": "TC-0036",
+      "label": "补拍提示词漏掉关键反应",
+      "subject": "prompt",
+      "task": "observation",
+      "grader": "paired",
+      "version": "1",
+      "scoring": "pair",
+      "scope": "在已明确锁定动作原句和可替代表达的拍摄任务中，对照补拍文字。",
+      "problem": "补拍仍有同一个起因和结果，却删掉了两者之间已约定的应对动作，导致观众看不出当事人曾经尝试阻止结果。",
+      "expectation": "保留定稿指定的必要反应，且处在所约定的两个动作之间。",
+      "criterion": "只取表演栏内的完整句子，核对两端定位句及其中唯一一次核准反应。",
+      "positive": "跨镜头保留获准的等价动作句",
+      "negative": "触发和结果都在，反应只剩音效提示",
+      "boundary": "不推断未经指定的因果，不限定景别、技巧或事件的自然时间顺序。",
+      "policy": {
+        "mode": "pair",
+        "dimensions": [
+          {
+            "id": "rejection",
+            "name": "漏检",
+            "observe": "负例被拦截的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "拦截 0 次",
+              "拦截 1 次",
+              "拦截 2 次"
+            ]
+          },
+          {
+            "id": "acceptance",
+            "name": "误报",
+            "observe": "正例被放行的次数",
+            "weight": 40,
+            "critical": true,
+            "anchors": [
+              "放行 0 次",
+              "放行 1 次",
+              "放行 2 次"
+            ]
+          },
+          {
+            "id": "repeat",
+            "name": "一致性",
+            "observe": "两次判定相同的样本数",
+            "weight": 20,
+            "critical": true,
+            "anchors": [
+              "0 个样本一致",
+              "1 个样本一致",
+              "2 个样本一致"
+            ]
+          }
+        ],
+        "threshold": 100
+      }
+    },
+    "scope": null,
+    "replay": {
+      "seal": "db346573ef49f750ebf8f62c128385526e695437608d03bd4a1d16cc60cdc2ba",
+      "python": "3.11.9",
+      "dependencies": [
+        "Pillow==12.3.0"
+      ],
+      "observations": [
+        {
+          "after": true,
+          "before": false
+        },
+        {
+          "after": true,
+          "before": false
+        }
+      ]
+    },
+    "binding": {
+      "dataset": "action-omission",
+      "version": "1",
+      "case": {
+        "id": "action-omission",
+        "name": "补拍提示词漏掉关键反应",
+        "input": "对照定稿与补拍提示词，检查意外发生前约定的刹车打滑动作是否保留。",
+        "reference": "{\"after\": true, \"before\": false}",
+        "tags": [
+          "独立快照"
+        ],
+        "split": "regression",
+        "grader_ids": [
+          "fixture-pair-exact"
+        ],
+        "assertion": ""
+      },
+      "rules": [
+        {
+          "id": "fixture-pair-exact",
+          "name": "独立正负对照",
+          "kind": "exact",
+          "rule": "",
+          "rubric": "判定冻结负例拒绝且正例通过。",
+          "threshold": 1,
+          "weight": 1.0,
+          "critical": true,
+          "calibration": []
+        }
+      ]
+    }
+  }
+}

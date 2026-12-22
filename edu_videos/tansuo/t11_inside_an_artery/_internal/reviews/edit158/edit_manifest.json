@@ -1,0 +1,31 @@
+{
+  "version": "concise158-v4",
+  "lang": "zh",
+  "new_generation_calls": 0,
+  "edits": {
+    "V11": {
+      "source": "renders/release146_720p/V11/zh/video.mp4",
+      "source_sha256": "2c9b74a69262bf27accd0d13d4a49e29e68680360633108d9c4aa54af8f57f65",
+      "video": "renders/release158_edit_zh/V11.mp4",
+      "sha256": "d3166b0829af92b949500f15bfb97793b0db532c1160805fa1b97554df2fb6b0",
+      "audio_packets_unchanged": true,
+      "filter": "[0:v]split[a][b];[a]trim=duration=12.5,setpts=PTS-STARTPTS[a0];[b]trim=start=12.5,setpts=PTS-STARTPTS,crop=700:394:0:65,scale=1280:720,setsar=1[b0];[a0][b0]concat=n=2:v=1:a=0,setsar=1[v]"
+    },
+    "L24": {
+      "source": "renders/release146_720p/L24/zh/video.mp4",
+      "source_sha256": "637ce8c9a05f612a5e5dab8d50ceb2ecb6f6e55719645008b78a17072425b425",
+      "video": "renders/release158_edit_zh/L24.mp4",
+      "sha256": "675ff13452c3c8e023be64769d91ec4c516a25af810e99439358131c82b11177",
+      "audio_packets_unchanged": true,
+      "filter": "[0:v][1:v]overlay=505:255:enable='gte(t,5.7)'[a];[a][2:v]overlay=445:385:enable='gte(t,2.7)'[v]"
+    },
+    "V35": {
+      "source": "renders/release146_720p/V35/zh/video.mp4",
+      "source_sha256": "d861b3dedf9c7c6c8df82a014b98616e5532ebf1015ca44155048311506d0f80",
+      "video": "renders/release158_edit_zh/V35.mp4",
+      "sha256": "b963d7d9d47c0de3d717216bc650c7b13922318779a531be50f50eb530d4761f",
+      "audio_packets_unchanged": true,
+      "filter": "[0:v][1:v]overlay=x='350':y='210+15*t':enable='gte(t,0.25)'[v]"
+    }
+  }
+}

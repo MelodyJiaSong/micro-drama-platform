@@ -1,0 +1,13 @@
+{
+  "followup": 259,
+  "finding": "RequestLog.resolve 在目标恰为教学期目录时错误归到系列层；生成前日志实际已写入，但期级管理页缺少该组入口。",
+  "original_log_preserved": "edu_videos/tansuo/_internal/request_log.md",
+  "affected_this_revision": [
+    "V01/zh/segment_01 · e93ea173-5f97-4b35-8741-f305a7069f39 · 300积分",
+    "V04/zh/segment_01 · 20449cab-f0ed-4ea1-8ad1-404e887c94e9 · 160积分",
+    "本次媒体服务未启动时的两次上传连接失败，以及随后生成查询和下载"
+  ],
+  "fix": "tools/service_request.py 识别教学tNN期目录及_shared根目标；不改历史日志，不补造过去的期级调用前记录。之后的请求写入本期_internal/request_log.md。",
+  "verification": "tools/tests/test_service_request.py新增期根目录及共享目录回归，23项通过。",
+  "history_policy": "原始系列层请求、结果、错误保持原样，本文件仅记录本次发现及定位信息。"
+}

@@ -1,0 +1,333 @@
+{
+  "character": "凯",
+  "worker_id": "chip102_kai_spoken",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "improv_worker_id": "chip086_kai_improv",
+  "review_materials": [
+    "script.md",
+    "script.en.md"
+  ],
+  "rewrite_first": true,
+  "partial_validation": {
+    "followup": "102",
+    "user_choice": "局部 validation 通过后直接 ready",
+    "scope": "agent-15 独立复核 l03 与相邻话轮；其他凯台词沿用文本未变的既有证据"
+  },
+  "input_sha256": {
+    "script.md": "c42a75ee190cb4af757b232df4a0547ee680e60637d747738dbfcfdb0725aac6",
+    "script.en.md": "71b5b854938d8d987f7740d72d2930cf4f30285f78e72d438943baebfb4b9dcb"
+  },
+  "blind_improv": {
+    "worker_id": "chip086_kai_improv",
+    "runtime": "kimi",
+    "independent": true,
+    "character": "凯",
+    "source_materials": [
+      "story_v2.md",
+      "beats.md",
+      "../README.md"
+    ],
+    "excluded": [
+      "script.md",
+      "script.en.md",
+      "reviews/checklist_081",
+      "drafts"
+    ],
+    "raw_output": ".audit/adhoc_agents/2026-11-21/t01-chip-narrative-086/spawns/chip086_kai_improv/output.md"
+  },
+  "rows": [
+    {
+      "id": "l01",
+      "heard_or_seen": "按下快门后照片立刻出现，注意力落到这片小芯片上。",
+      "intent": "把刚发生的拍照结果与芯片联系起来，问这片小东西是否参与其中。",
+      "natural_zh": [
+        "我按一下快门，照片就出来了。手机里就靠这片小东西？"
+      ],
+      "natural_en": [
+        "I press the shutter, and there's my photo. And this little thing helps make that happen?"
+      ],
+      "current_zh": "我按一下快门，照片就出来了。手机里就靠这片小东西？",
+      "current_en": "I press the shutter, and there's my photo. And this little thing helps make that happen?",
+      "reason": "意图成立：从刚看到的拍照结果自然追到芯片；中文“就靠”是疑问而非断言，英文 helps 也为林随后说明其他芯片配合留下空间。",
+      "spoken_reason": "中文先用短句说出照片出现，再用“就靠”和“小东西”追问，符合拿着实物时的口气。英文 there's my photo 是对眼前结果的即时反应，And 接第二个短问句，两个话轮之间没有多余的背景复述。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l03",
+      "heard_or_seen": "听到林说这种芯片里有上百亿个开关，凯立刻追问简单的通断为什么能让手机计算；林随后接话，带他进去找答案。",
+      "intent": "成立。凯先说出自己对开关的朴素理解，再提出“通断怎样产生计算”的核心疑问，既符合外行视角，也自然推动下一步探索。",
+      "natural_zh": [
+        "可开关不就是开和关吗？手机拿这些开关，怎么算出东西来？"
+      ],
+      "natural_en": [
+        "But a switch is just on or off. How can a phone do calculations with that?"
+      ],
+      "current_zh": "可开关不就是开一下、关一下吗？手机怎么靠这个算东西？",
+      "current_en": "But a switch just turns on or off. How does a phone use that to work things out?",
+      "reason": "意图表达清楚，没有提前替林解释原理；“算东西”和“work things out”都比较宽泛，但正符合凯此刻尚未理解计算机制的状态，不构成障碍。",
+      "spoken_reason": "中文用“可”直接接住林的“上百亿个开关”，先用“开一下、关一下”复述常识，再用“怎么靠这个”紧接追问；两句都短，像当场冒出的疑问，接话自然。英文的“But”承担同样的转折，“turns on or off”简洁，下一句用“that”回指通断，衔接紧密；“work things out”是自然的口语表达，句长也适合直接说出口。",
+      "verdict": "pass",
+      "review_agent_id": "agent-15",
+      "review_evidence": "reviews/checklist_086/local_validation_102/kai.json"
+    },
+    {
+      "id": "l05",
+      "heard_or_seen": "进入芯片后看到薄硅片和上面的金属线，正在找开关所在的位置。",
+      "intent": "确认数量巨大的开关确实制造在这片薄硅材料上，把尺度震撼落到眼前实物。",
+      "natural_zh": [
+        "这么多开关，全都做在这片薄薄的硅片上？"
+      ],
+      "natural_en": [
+        "All those switches are built on this thin piece of silicon?"
+      ],
+      "current_zh": "这么多开关，全都做在这片薄薄的硅片上？",
+      "current_en": "All those switches are built on this thin piece of silicon?",
+      "reason": "意图成立：只确认开关所在的位置和材料，没有提前解释内部结构；此前“薄硅”的生硬压缩已经消除，中英文意图与表达都成立。",
+      "spoken_reason": "中文“全都”承接上百亿个开关带来的数量冲击，“这片薄薄的硅片”有清楚的量词、叠词和中心名词，读起来不再卡在“薄硅”。英文 All those switches 与 this thin piece of silicon 形成数量和尺寸对照，一个问句即可自然说完。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l07",
+      "heard_or_seen": "听林说金属线把开关彼此连接并接到芯片外面，但还没有看到一个具体开关。",
+      "intent": "要求从整体连线转到一个具体开关，亲眼观察它怎样通断。",
+      "natural_zh": [
+        "那带我找一个吧，我想看它怎么通、怎么断。"
+      ],
+      "natural_en": [
+        "Show me one. I want to see how it actually switches."
+      ],
+      "current_zh": "那带我找一个，我想看它怎么通断。",
+      "current_en": "Show me one. I want to see how it actually switches.",
+      "reason": "意图成立：把林的总体说明转成可执行的下一步，符合凯靠观察来理解的方式，也顺势进入寻找开关的场景。",
+      "spoken_reason": "中文“那”顺着林的说明提出请求，“带我找一个”和“我想看”连续两个短分句，目标明确；“通断”承接开头的“通和断”，此处能听懂。英文 Show me one 简短直接，actually 强调要亲眼看真实切换，而不是继续听概念。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l08",
+      "heard_or_seen": "看到两条金属线交叉，但交叉处中间仍有隔开它们的材料。",
+      "intent": "说出眼前可见的矛盾：线看似交叉，实际可能没有接上。",
+      "natural_zh": [
+        "这两条线交叉了，可中间还隔着东西。"
+      ],
+      "natural_en": [
+        "These two lines cross, but there's something between them."
+      ],
+      "current_zh": "这两条线交叉了，可中间还隔着东西。",
+      "current_en": "These two lines cross, but there's something between them.",
+      "reason": "意图成立：只报告观察，不替林提前给出“交叉不等于连接”的结论，为下一话轮留下解释空间。",
+      "spoken_reason": "中文“可”把两个亲眼看到的事实连在一起，“隔着东西”符合尚未辨认材料时的说法，没有贸然使用专业名称。英文 cross 和 between them 都指向具体画面，but 放在同一句内形成即时反差，读起来自然。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l11",
+      "heard_or_seen": "林找到开关并展示放大模型，凯看到模型中间始终连着。",
+      "intent": "用日常开关需要接上和断开的经验，质疑这个一直连着的结构为什么也算开关。",
+      "natural_zh": [
+        "等等，中间不是一直连着吗？这也叫开关？"
+      ],
+      "natural_en": [
+        "Hang on—the middle stays connected. How is that a switch?"
+      ],
+      "current_zh": "等等，中间不是一直连着吗？这也叫开关？",
+      "current_en": "Hang on—the middle stays connected. How is that a switch?",
+      "reason": "意图成立：质疑正来自当下模型，而不是凭空调出一个知识点，能促使林让凯改为观察电子。",
+      "spoken_reason": "中文“等等”能及时打断演示，随后用“不是……吗”和“这也叫……”连续表达惊讶，像真实接话。英文 Hang on 起话自然，破折号后先给观察再给 How is that 的问句，长度适合脱口而出。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l13",
+      "heard_or_seen": "按林的提示盯着电子，看到电子开始通过，而开关结构没有发生可见移动。",
+      "intent": "确认电子已经能通过，同时指出自己预期中的机械动作并没有发生。",
+      "natural_zh": [
+        "电子能过了！可它真的一点都没动。"
+      ],
+      "natural_en": [
+        "The electrons are getting through! But nothing actually moved."
+      ],
+      "current_zh": "电子能过了！可它真的一点都没动。",
+      "current_en": "The electrons are getting through! But nothing actually moved.",
+      "reason": "意图成立：先说新观察到的“能过”，再保留“没有动”的惊讶，准确接住林从关调到开的演示。",
+      "spoken_reason": "中文感叹句先报变化，“可”随即转到反常之处，“真的一点都没动”是当场观察的口语强调；“它”承接正在看的开关模型。英文 getting through 描述正在发生的电子运动，But nothing actually moved 简短有力，没有插入额外解释。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l15",
+      "heard_or_seen": "开关状态已经改变，但林没有触碰中间结构。",
+      "intent": "追问没有接触中间结构时，是什么让它的通行状态发生变化。",
+      "natural_zh": [
+        "可你都没碰到中间，怎么让它变的？"
+      ],
+      "natural_en": [
+        "But you never touched the middle. How did you change it?"
+      ],
+      "current_zh": "可你都没碰到中间，怎么让它变的？",
+      "current_en": "But you never touched the middle. How did you change it?",
+      "reason": "意图成立：问题紧跟上一次演示，聚焦“没有碰到却能改变”的因果关系，为林用气球队纸屑的静电类比提供明确入口。",
+      "spoken_reason": "中文“可你都没碰到”先复述刚刚看见的动作缺失，再用“怎么让它变的”直接追问，句尾口语助词“的”自然。英文两个短句由观察到原因，How did you change it 与林的操作相连，不像书面定义。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l17",
+      "heard_or_seen": "听林说气球靠静电不用接触就能吸起小纸屑，正在把这一现象移回芯片中的电子。",
+      "intent": "确认芯片中是否也能不直接接触就影响电子，把静电类比与当前现象连起来。",
+      "natural_zh": [
+        "所以这里也是不用碰到，就能影响那些电子？"
+      ],
+      "natural_en": [
+        "So here, too, the electrons are affected without anything touching them?"
+      ],
+      "current_zh": "所以这里也是不用碰到，就能影响那些电子？",
+      "current_en": "So here, too, the electrons are affected without anything touching them?",
+      "reason": "意图成立：这是听完类比后的迁移确认，没有提前说出电压机制；此前“隔空影响”的抽象标签已展开为具体条件和对象，问题得到解决。",
+      "spoken_reason": "中文“所以这里也是”直接承接气球例子，“不用碰到”重复类比中的关键条件，“那些电子”点明在芯片里要确认的对象，一句问完，不像作者贴标签。英文 So here, too 完成同样的类比迁移，without anything touching them 放在句尾突出条件；全句虽含 affected，但仍是清楚的单句确认，不是展开讲授。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l19",
+      "heard_or_seen": "听林说改变外面的电压会让电子聚到中间，使路径更容易通过。",
+      "intent": "反向推测电压恢复后路径会再次难走，以确认开关过程可逆。",
+      "natural_zh": [
+        "那把电压调回去，就又难走了？"
+      ],
+      "natural_en": [
+        "And if you put the voltage back, it gets harder again?"
+      ],
+      "current_zh": "那把电压调回去，就又难走了？",
+      "current_en": "And if you put the voltage back, it gets harder again?",
+      "reason": "意图成立：只根据刚听到的机制做一步可逆推测，让林确认“关”，没有越级总结整个芯片。",
+      "spoken_reason": "中文“那”顺着林的解释接着推，前半句给出“调回去”的条件，后半句用问句验证，“难走”沿用刚才的直观说法。英文 put the voltage back 符合操作语境，gets harder again 简洁，与前句电子通过难易的语义衔接清楚。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l21",
+      "heard_or_seen": "已经看懂一个开关的通断，接下来要从单个开关转向手机整体的复杂功能。",
+      "intent": "承认已经理解单个开关，同时质疑它们怎样承担手机里的复杂任务。",
+      "natural_zh": [
+        "我现在知道一个开关是怎么回事了。可手机能做的那些事那么复杂，真都靠它们？"
+      ],
+      "natural_en": [
+        "Okay, I get one switch now. But can switches like this really do everything a phone does?"
+      ],
+      "current_zh": "我现在知道一个开关是怎么回事了。可手机能做的那些事那么复杂，真都靠它们？",
+      "current_en": "Okay, I get one switch now. But can switches like this really do everything a phone does?",
+      "reason": "意图成立：先确认阶段性理解，再提出从单个到整体的疑问，自然引出两个开关的实验；此前中文句法含混和压缩的问题已消除。",
+      "spoken_reason": "中文现在把已懂的内容单独说成一句，再用“可”转折；“手机能做的那些事”明确了事与手机的关系，句尾“真都靠它们”直接问手段，不再纠缠“做的事／复杂的事”。英文 Okay 承接前面的理解，But 转入新疑问，switches like this 明确它们指这类开关，两个句子都能自然脱口而出。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l23",
+      "heard_or_seen": "林让凯只看两个开关并操作开灯，当前接法要求两个开关都打开。",
+      "intent": "通过观察灯的状态，确认两个开关必须同时打开这一规则。",
+      "natural_zh": [
+        "这两个都开，灯才亮？"
+      ],
+      "natural_en": [
+        "Both switches have to be on for the light to come on?"
+      ],
+      "current_zh": "这两个都开，灯才亮？",
+      "current_en": "Both switches have to be on for the light to come on?",
+      "reason": "意图成立：把实验结果说成一个待确认条件，没有提前使用逻辑门名称，也给林改变接法留下对照起点。",
+      "spoken_reason": "中文用“都”和“才”突出必要条件，整句只有一个短问句，适合操作时随口确认。英文 Both switches have to be on 直接说条件，for the light to come on 说结果，语序符合口语，与林下一话轮的 either one 形成清楚对照。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l25",
+      "heard_or_seen": "林保留原来的两个开关，只改变接法，现在任意一个打开都能让灯亮。",
+      "intent": "对比前后两次实验，确认规则的改变来自接法，而不是开关本身。",
+      "natural_zh": [
+        "开关还是那两个，规矩却变了。是接法决定的？"
+      ],
+      "natural_en": [
+        "Same two switches, different rule. So the wiring makes the difference?"
+      ],
+      "current_zh": "开关还是那两个，规矩却变了。是接法决定的？",
+      "current_en": "Same two switches, different rule. So the wiring makes the difference?",
+      "reason": "意图成立：准确抓住控制变量后的差异，并把接法作为待林确认的判断；林修订后的“只改接法／just change the wiring”让这一接话依据更直接。",
+      "spoken_reason": "中文“还是那两个”直接回指实验器材，“规矩却变了”是对比后的口语反应；第二句只问“是接法决定的”，短而明确。英文 Same two switches, different rule 用对偶概括刚看到的变化，So 引出确认；makes the difference 避免重复 rule，比再次解释规则更像人物接话。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l28",
+      "heard_or_seen": "先听林说通断可以表示数字、许多开关要按规则接起来，再看到“照片太暗”和“夜景模式开着”两个条件共同使照片提亮。",
+      "intent": "从接法实验和照片提亮示例中确认：产生结果的关键不在单个开关本身，而在多个开关怎样连接；只收束本段已经演示的关系，不扩展成全部计算原理。",
+      "natural_zh": [
+        "哦，我明白了。关键不在开关本身，在它们怎么接。"
+      ],
+      "natural_en": [
+        "Oh, I see. It's not about the switch itself—it's how they're connected."
+      ],
+      "current_zh": "哦，我明白了。关键不在开关本身，在它们怎么接。",
+      "current_en": "Oh, I see. It's not about the switch itself—it's how they're connected.",
+      "reason": "意图成立：“开关本身”与“它们怎么接”直接回应 l25 对接法规则的确认，也把 l26–l27 的数字处理和提亮示例收束到连接关系。新版不再把“聪明”赋给开关或接法，消除了拟人化作者总结；随后 l29 用“可”转向尺寸，是接受这一关键点后的新疑问，前后意图没有冲突。",
+      "spoken_reason": "中文“哦，我明白了”比直接宣布结论多了一层刚想通的反应；“关键不在……，在……”用两个短分句完成对照，“它们”回指多个开关，接着林的两个条件示例说出来很自然。英文 Oh, I see 是自然的领悟接话，破折号把 It's not about 与 it's how 连成一组口语强调；the switch itself 以单数指单个开关，they're 转到眼前多个开关，区别正是本句要确认的内容，句长适中，不像授课总结。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l29",
+      "heard_or_seen": "已经知道开关要按规则接起来才能处理数字，视线重新回到这片实际芯片及其尺寸。",
+      "intent": "从数量与芯片大小出发，追问单个开关必须小到什么程度，进入制造尺度问题。",
+      "natural_zh": [
+        "可这样的开关得做多小，才能塞进这片芯片？"
+      ],
+      "natural_en": [
+        "But how tiny would these switches have to be to fit inside this chip?"
+      ],
+      "current_zh": "可这样的开关得做多小，才能塞进这片芯片？",
+      "current_en": "But how tiny would these switches have to be to fit inside this chip?",
+      "reason": "意图成立：承接前面大量开关按规则组合的说明，以能否装下为理由问尺寸，自然转向林拿硅片作尺度参照。",
+      "spoken_reason": "中文“得做多小”带出不寻常的尺度，“才能塞进”把问题落到这片实物上，条件关系一口气能说完。英文 how tiny 比正式测量用语更贴近惊讶，would have to be 表达所需条件，问句没有额外术语负担。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l31",
+      "heard_or_seen": "林先指出单看开关缺少尺度感，再拿硅片比较并给出六纳米厚度，但这个数值仍不直观。",
+      "intent": "坦率说明仅听数值仍无法想象大小，推动林换成原子层数的参照。",
+      "natural_zh": [
+        "六纳米……还是没概念。"
+      ],
+      "natural_en": [
+        "Six nanometers… I still can't picture that."
+      ],
+      "current_zh": "六纳米……还是没概念。",
+      "current_en": "Six nanometers… I still can't picture that.",
+      "reason": "意图成立：不是假装听懂，而是明确指出新的硅片参照和数值仍没有解决尺度感，给下一话轮留下必要空间。",
+      "spoken_reason": "中文重复数字后用省略号留出消化停顿，“还是没概念”中的“还”准确回应林刚刚补充的比较，短句不拖慢节奏。英文 Six nanometers 后同样停顿，can't picture that 直接说无法想象，与林随后 Zoom in again 的视觉办法衔接自然。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l33",
+      "heard_or_seen": "进一步放大后得知整片硅只有几十层原子厚，同时还看到其中需要制造的结构和连线。",
+      "intent": "把极薄尺度与大量结构都要正确制造的难度放在一起，追问实际制造方法。",
+      "natural_zh": [
+        "这么薄，还得把那么多结构和线都做对。它们到底是怎么造出来的？"
+      ],
+      "natural_en": [
+        "It's that thin, and you still have to make all those structures and connections correctly. How do you even build that?"
+      ],
+      "current_zh": "这么薄，还得把那么多结构和线都做对。它们到底是怎么造出来的？",
+      "current_en": "It's that thin, and you still have to make all those structures and connections correctly. How do you even build that?",
+      "reason": "意图成立：问题从“很小”推进到“这么小还要全部做对”，与林随后说明成批制造、一起工作而不是逐个装零件相接。",
+      "spoken_reason": "中文“这么薄”直接接住几十层原子的信息，“还得”表达难度加码，最后用“到底”追问，分两句后呼吸长度合适；“结构和线”指着眼前模型可说。英文先说薄和正确制造两个条件，再用 How do you even 表达难以想象，没有变成制造知识讲解。",
+      "verdict": "pass"
+    },
+    {
+      "id": "l35",
+      "heard_or_seen": "听林说这些微小开关要在硅上成批做出并一起工作，不能把现成零件逐个塞进去。",
+      "intent": "把尚未理解的制造过程转成下一次实地观察的愿望，结束当前探索并留下后续方向。",
+      "natural_zh": [
+        "下次去造芯片的地方吧，这我得亲眼看看。"
+      ],
+      "natural_en": [
+        "Next time, let's visit the place where these chips are made. I want to see how it's done."
+      ],
+      "current_zh": "下次去造芯片的地方吧，这我得亲眼看看。",
+      "current_en": "Next time, let's visit the place where these chips are made. I want to see how it's done.",
+      "reason": "意图成立：没有假装听完一句解释就掌握制造，而是承认需要亲眼看，并以明确行动收尾；与林修订后的具体难度说明衔接成立。",
+      "spoken_reason": "中文“下次……吧”自然发出共同行动的建议，“这我得亲眼看看”用“得”表达强烈兴趣，短句有收尾力度。英文 Next time 明确转到以后，let's visit 与 I want to see 连接顺畅；第二句说明想去的原因，不像作者预告课程大纲。",
+      "verdict": "pass"
+    }
+  ],
+  "blockers": []
+}

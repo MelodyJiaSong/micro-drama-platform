@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>41 · 模型裁判实验课</title>
+<style>
+*{box-sizing:border-box}body{background:#090d13;color:#e9eff6;font:17px/1.75 system-ui;margin:auto;max-width:840px;padding:5vw 22px}header,b,output{color:#6de7d5}header,code{font:16px/1.7 monospace}h1{font-size:clamp(28px,5vw,44px);line-height:1.3}section{padding:20px 0 32px;border-top:1px solid #36404e}h2{font-size:22px}button,select{font:inherit;background:#192738;color:inherit;border:1px solid #486076;border-radius:6px;padding:5px 14px;margin:5px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#6de7d5;color:#071515}output{display:block;padding:14px 0}table{width:100%;border-collapse:collapse}td{padding:9px 0;border-bottom:1px solid #253140}td:last-child{text-align:right;font:20px monospace}p,small{color:#bbc8d6}summary{cursor:pointer}a{color:#8bd9ff}pre{white-space:pre-wrap}</style>
+<header>AI TERMS / 41　·　LLM AS A JUDGE</header><h1>裁判两次都选第一条，<br>判断一致吗？</h1>
+<section><h2><b>01</b>　让两种修复算出不同的结果</h2>
+<p>订单 1 有两条明细，金额 100 元。订单 2 只有一条明细。每笔订单只算一次。试着改动第二笔金额。</p>
+订单 2 <button id="low">60 元</button><button id="high">100 元</button>
+<output id="rows"></output><table><tr><td>订单表基准</td><td></td></tr><tr><td>连接后直接求和</td><td></td></tr><tr><td><code>SUM(DISTINCT amount)</code></td><td></td></tr><tr><td>保留每个订单编号再求和</td><td></td></tr></table><output id="why"></output>
+<details><summary>查看 SQLite 查询与约束</summary><pre>-- id 为订单主键，amount 非空，每单至少一条明细
+CREATE VIEW detail AS
+SELECT o.id, o.amount FROM orders o
+JOIN items i ON o.id = i.order_id;
+
+SELECT SUM(DISTINCT amount) FROM detail;
+SELECT SUM(amount) FROM
+  (SELECT DISTINCT id, amount FROM detail);</pre>两组结果来自 <a href="_internal/lab.py">SQLite 脚本</a>。</details></section>
+<section><h2><b>02</b>　模拟两次匿名评审</h2>
+<p>甲　连接后订单会重复，先按订单编号去重再求和。</p>
+<p>乙　同一订单每条明细占一行。两笔订单都是一百，按金额去重就只剩一百，漏了一笔。先按订单编号去重再求和。</p>
+<p>技术正确是前提。谁解释了重复行的来源，又给出了金额去重的反例？</p>
+<label>甲 → 乙 <select id="ab"><option>第一条</option><option>第二条</option></select></label>
+<label>乙 → 甲 <select id="ba"><option>第一条</option><option>第二条</option></select></label>
+<output id="decision" aria-live="polite"></output>
+<small>论文实测 · GPT-4 默认提示词在该换序实验中有 65% 的判定一致。<a href="https://arxiv.org/pdf/2306.05685#page=5">Zheng 等，表 2</a></small></section>
+<section><h2><b>03</b>　两个 90% 分别回答什么问题？</h2>
+<p>模拟验收共 100 对。80 对赢家稳定，其中 72 对符合人工结论。另有 10 对稳定平局，10 对前后冲突。只自动采纳赢家稳定的判决。</p>
+<div>换序一致率怎么算？</div><div>自动采纳的判决与人工有多一致？</div>
+<details><summary>迁移题 · 请求耗时也能这样去重吗？</summary><p>请求表连接重试明细后，如何证明 SUM(DISTINCT latency_ms) 会漏算？</p><details><summary>展开反例</summary>两个请求都是 50 毫秒，分别有两条和一条重试记录。按耗时去重只得到 50，正确总和为 100。</details></details></section>
+<script>
+const el=id=>document.getElementById(id)
+function test(equal){
+ el('low').setAttribute('aria-pressed',!equal);el('high').setAttribute('aria-pressed',equal)
+ el('rows').textContent='连接后的金额列　100 · 100 · '+(equal?100:60)
+ document.querySelectorAll('td:last-child').forEach((td,i)=>td.textContent=(equal?[200,300,100,200]:[160,260,160,160])[i])
+ el('why').textContent=equal?'金额相同，订单编号不同。按金额去重漏掉了 100 元。':'两种修复都通过了这组测试。'
+}
+el('low').onclick=()=>test(false);el('high').onclick=()=>test(true);test(false)
+function judge(){
+ const a='甲乙'[el('ab').selectedIndex],b='乙甲'[el('ba').selectedIndex]
+ el('decision').textContent=a+' → '+b+'　'+(a!==b?'赢家改变，转人工。还需同序重复作对照。':a==='甲'?'稳定选甲。甲没给出等额反例，按本题标准判错。':'稳定选乙，符合本题标准。')
+}
+el('ab').onchange=el('ba').onchange=judge;judge()
+document.querySelectorAll('section div').forEach((d,k)=>{
+ const out=document.createElement('output')
+ for(const [i,t] of ['90 / 100','72 / 80','80 / 100'].entries()){
+ const btn=document.createElement('button');btn.textContent=t;d.append(btn)
+ btn.onclick=()=>out.textContent=i===k?['正确。稳定平局也计入一致。','正确。自动采纳的 80 对里有 8 对判错。'][k]:['这是全部题中的稳定判决比例。','这是自动采纳部分的人工一致率。','这是自动裁决覆盖率。'][i]
+ }d.append(out)
+})
+</script></html>

@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "lines": ["l01", "l02", "l03", "l04", "l06", "l10", "l11", "l12", "l36", "l39", "l40", "l41", "l44", "l46", "l48"],
+      "claim": "Append-only storage retains immutable input history by contract and supports audit, replay and separately built read views; exact reproducibility requires fixed captured inputs, rules, ordering and code, with storage and processing costs",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+      "quote": "Append-only event storage provides an audit trail that applications can use to monitor actions taken against a data store. It can regenerate the current state as materialized views or projections by replaying the events at any time, and it can help test and debug the system."
+    },
+    {
+      "id": "C2",
+      "lines": ["l09", "l41", "l42", "l45", "l46"],
+      "claim": "PATCH omission follows an explicit merge contract; exact replay cannot restore changes missing from source input, and snapshots require source-supplied business effective dates rather than arrival-time guesses",
+      "source": "experiment",
+      "evidence": "case_model.py / scenes/data.json / explicit PATCH and snapshot contracts in beats.md"
+    },
+    {
+      "id": "C3",
+      "lines": ["l13", "l14", "l15", "l16", "l17", "l18", "l37", "l39"],
+      "claim": "Type 1 overwrites descriptive attributes for one current row per business key, simplifying current reads while losing old attribute values from that view",
+      "source": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-1/",
+      "quote": "With slowly changing dimension type 1, the old attribute value in the dimension row is overwritten with the new value; type 1 attributes always reflects the most recent assignment, and therefore this technique destroys history."
+    },
+    {
+      "id": "C4",
+      "lines": ["l19", "l20", "l21", "l22", "l23", "l24", "l25", "l26", "l37"],
+      "claim": "Type 2 creates complete version rows with effective intervals for date-range fact attribution, at the cost of more rows, joins and late-change maintenance",
+      "source": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/",
+      "quote": "Slowly changing dimension type 2 changes add a new row in the dimension with the updated attribute values. … A minimum of three additional columns should be added to the dimension row with type 2 changes: 1) row effective date or date/time stamp; 2) row expiration date or date/time stamp; and 3) current row indicator."
+    },
+    {
+      "id": "C5",
+      "lines": ["l25", "l26", "l27", "l28", "l29", "l30", "l31", "l32", "l33", "l34", "l35", "l36", "l38", "l43", "l44", "l47"],
+      "claim": "Bitemporal history records valid and system intervals independently, supporting two-cutoff queries and reconstruction of earlier recorded answers",
+      "source": "https://martinfowler.com/articles/bitemporal-history.html",
+      "quote": "There is a difference between the actual history, and our record of the history. … In a bitemporal world I need another parameter sally.salaryAt('2021-02-25', '2021-03-25')"
+    },
+    {
+      "id": "C6",
+      "lines": ["l30"],
+      "claim": "Closing the earlier system interval and inserting corrected versions are related state changes applied atomically",
+      "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "quote": "The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation."
+    },
+    {
+      "id": "C7",
+      "lines": ["l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09", "l10", "l11", "l12", "l13", "l14", "l15", "l16", "l17", "l18", "l19", "l20", "l21", "l22", "l23", "l24", "l25", "l26", "l27", "l28", "l29", "l30", "l31", "l32", "l33", "l34", "l35", "l36", "l37", "l38", "l39", "l40", "l41", "l42", "l43", "l44", "l45", "l46", "l47", "l48"],
+      "claim": "One synthetic company case uses three employees, five retained events with effective and recorded timestamps, three unchanged work facts, three SCD1 rows, five SCD2 versions and seven bitemporal records to produce consistent reports at two system cutoffs",
+      "source": "experiment",
+      "evidence": "case_model.py / scenes/data.json",
+      "note": "Synthetic illustrative data and explicit PATCH/replay contracts, not a universal production event processor or a claim that append-only alone enforces physical immutability."
+    }
+  ]
+}

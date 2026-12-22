@@ -1,0 +1,135 @@
+{
+  "worker_id": "/root/chip265_concept_first",
+  "audit_worker_key": "concept",
+  "runtime": "codex",
+  "stage": "revision274-final-local",
+  "role": "validator",
+  "status": "complete",
+  "angle": "15句及相邻接话、反固定缓存路线设计的最终局部概念复核",
+  "verdict": "pass_local_concept_text_and_design",
+  "blockers": [],
+  "confidence": "high",
+  "reviewed_at": "2026-12-06T15:52:33+08:00",
+  "design_review": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision274/concept.design.json",
+    "sha256": "08843699c40f8ceefd7bbf3d170f82ff2731f16d6e0fa53a7c6810d66d89ab27",
+    "preserved": true
+  },
+  "scope": {
+    "execution_mode": "independent-reviewer-targeted-followup",
+    "authoring_participation": false,
+    "reviewed_line_ids": ["l01", "l34", "l35", "l36", "l38", "l39", "l45", "l46", "l40", "l41", "l47", "l48", "l51", "l52", "l57"],
+    "adjacent_context_line_ids": ["l02", "l33", "l37", "l42", "l43", "l49", "l50", "l58"],
+    "design_inputs": "plan/science相关镜头要求、claims相关15项、learning当前局部学习边界、annotations.py的功能标签与状态逻辑。",
+    "outside_scope": "未变36句不重做概念审；仅机检其中文台词与meaning上下文中保留的原句逐字相同。未读其他审稿人报告。",
+    "not_performed": [
+      "没有看design_samples或其他实际图像",
+      "没有执行或验收实际动画、叠字可读性及原生视频",
+      "没有听音频、审声音或执行真人理解测验",
+      "没有重查制造等范围外知识",
+      "按父代理要求未跑仓库四项检查"
+    ]
+  },
+  "summary": "本次局部文字和图文设计可通过。对象限定为本期看的手机处理芯片同一块硅；一般计算不是人物行走专用判断区；缓存与标称运行内存已直接区分，未限定片外内存芯片数量。游戏新位置供画面使用的逻辑关系保留，但缓存不再是强制中转。规则来源问答和错误理解纠正均能在相邻话轮中完成。",
+  "design_constraint_rechecks": [
+    {
+      "id": "D1",
+      "verdict": "resolved",
+      "evidence": [
+        "中英l01从手机处理器问起；l34明确‘我们看的这颗，是手机里的处理芯片’，再说眼前不同部分在同一块硅上。不是对所有芯片作普遍断言。",
+        "l35提出同一颗还是几颗，l36以‘都是这一颗里面的分工’直接消除歧义，再用‘能做很多种计算，比如’限定行走判断只是例子。英文对应为many kinds of calculations及within this one chip。",
+        "plan.visual_rules限定同一颗手机处理芯片、同一块硅及示意布局；v7_19/v7_20的action和science对应要求明确不是专用判断区。",
+        "annotations的one_die只给同硅边界；rules标签是‘按程序做计算’，不是独立判断专用区。"
+      ],
+      "remaining_required_change": null
+    },
+    {
+      "id": "D2",
+      "verdict": "resolved_for_current_scope",
+      "evidence": [
+        "l45说芯片里面有些小存储空间叫缓存，部分接下来要用的信息‘可以’留在那里；没有把全部临时存储定义成缓存。",
+        "l46明确提出十二G运行内存误解，l40开头直接说不是，区分通常在另外存储芯片里的运行内存与处理芯片内部容量小得多的缓存。英文使用usually in separate memory chips，没有限定只一颗片外芯片。",
+        "v7_24标题已改为‘芯片里面还有缓存’，去掉‘先记住新位置’的阶段性标题；中英标题一致。",
+        "science要求及annotations的cache_vs_ram先显示标称运行内存与片内缓存的容量/归属区别，再切换到画面计算。"
+      ],
+      "design_note_disposition": "设计审建议过加一条封装叠放不等于同硅的旁注。当前局部文字已用同一块硅限定对象，并把运行内存明确放在另外存储芯片；本次设计代码没有用封装堆叠证明同硅的说法，因此不再强制增加封装知识点。若实际图像出现封装结构或把堆叠当成同硅证据，需在视觉审中拦截；本报告未看图，不能判该视觉项已过。",
+      "remaining_required_change": null
+    },
+    {
+      "id": "D3",
+      "verdict": "resolved",
+      "evidence": [
+        "l39问画面是否用新位置，l45先肯定使用，再以‘有些信息，可以先留在那里’介绍缓存；没有宣称新位置每次必须进入该缓存。",
+        "l41明确问游戏中哪里能走、人物怎么走的规则由谁定，l47回答做游戏的人把规则和计算写成程序。指代是游戏规则及计算，没有把缓存线路当成程序的定义。英文l41/l47保持相同指代。",
+        "l48由凯提出‘每次都得先算位置、存缓存、再算画面’的错误理解；紧邻l51直接回答‘不是每次都要先存进缓存’，并解释前面分开看是为了理解每部分用途，实际存取和配合依程序与芯片设计。英文同样明确否定always/cache first。",
+        "l52顺接换拍照要算什么，再由未变l42回答，未停留在缓存路线争论或扩大到整机流程。",
+        "l57承认手机完成任务还需片外运行内存、屏幕，但明确不展开；既不把整机工作全归给同一块硅，也不离开本集探索范围。"
+      ],
+      "interpretation_boundary": "这里否定的是固定必经缓存阶段，不是声称位置绝不经过缓存，也不是声称同一程序每次运行都必须走不同路线。",
+      "remaining_required_change": null
+    },
+    {
+      "id": "D4",
+      "verdict": "resolved_at_design_code_level",
+      "evidence": [
+        "plan.visual_rules取消模块编号和串行行进光点；v7_27/v7_32要求无编号合作示意，不显示缓存必经路线。science相应字段一致。",
+        "annotations.cooperation在同一个state中同时调用rules、remember、picture三处highlight；没有三阶段轮流行进状态。",
+        "annotations.highlight的arrow从文字标签指向该区域，是区域指示线；并无一般计算→缓存→图形模块之间的数据行进箭头。游戏小图中的前进箭头表示玩家动作，不是模块间数据路线。",
+        "annotations.program_rules只列遇墙不能穿过、空路可前进及人写规则，没有以缓存或CPU-GPU模块次序定义程序。",
+        "annotations.cache_vs_ram前一状态显示缓存与标称RAM区别，后一状态才显示picture及位置画面；command使用该说明句内部的annotation_switch_ratio切换。这里只确认设计逻辑，不确认成片时点或声音是否对齐。",
+        "最终局部同步后的c04-c07持续footer写‘同一块硅内分工示意 · 位置不代表真实版图’，准确限定标注位置，不暗示实体版图在运行时改变。存取路线非必经则由‘配合方式不是固定路线’镜头标题、无串行路线的三处同时标注和l51直接说明，共同建立，而非强行塞入布局短注。"
+      ],
+      "remaining_required_change": null
+    }
+  ],
+  "supporting_source_alignment": {
+    "claims": "本次15句的claims.text与当前中文逐字匹配；事实转述限定到指定手机处理芯片的功能示意，不规定产品实际布局或缓存必经路线。",
+    "learning": "O2/Q2直接核缓存与标称RAM区别；O3/Q3核画面使用位置不代表缓存必经。讲回不要求固定路径，note/pass_rule明确真人理解测验未做。未把学习文件中的预期答案当真人通过证据。",
+    "official_evidence": "沿用本轮design审已经实际查阅的Qualcomm SoC集成、Arm可选系统级缓存及Samsung AP/DRAM封装区分原文；未用这些资料背书某游戏的固定物理路径。来源URL及各自证据边界保留在concept.design.json，本次未新增事实范围。"
+  },
+  "deterministic_checks": {
+    "current_zh_matches_parent_supplied_sha": true,
+    "current_en_matches_parent_supplied_sha": true,
+    "reviewed_15_claim_texts_match_script": true,
+    "outside_scope_36_zh_dialogue_lines_unchanged_from_meaning_context": true,
+    "outside_scope_36_re_reviewed": false
+  },
+  "inputs": [
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "eea6b234d209fd7e86ebd9ad84a78dc344be02d464868980b3efc14cd3daa4a6"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "660789d196e507a8106a3a815e4ae5aca7c6f0f3f9dec1b169ecbf74e8c5b5d1"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "e61ef2da8d12befd40d833dba447ae444bf6c7fa4cde86f75e09655d95c0eb44"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/science_overlays.json",
+      "sha256": "68d13f2b57de9649f639f620d7b2e2589d58298d22f4c3613c15c5abe1408042"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/claims.json",
+      "sha256": "020141bbbbae818ea34043327aea46b3ace349c186ff5453a2a2e9065a207161"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/learning.json",
+      "sha256": "f4ffc68ee84141395a74701b33e37eb6abf4e201b26f7311d895fbc61e8a1a1e"
+    },
+    {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision274/annotations.py",
+      "sha256": "7d8cd2612353152ac09bbd3f49677476c7de9cd2e08d555f7ec4b67f152775a0"
+    }
+  ],
+  "release_boundary": "仅本次局部概念文字和标注设计通过。不能替实际图像/动态成片的视觉审、声音审或真人理解测验放行。",
+  "reviewer_attestation": {
+    "read_current_15_lines_and_adjacent_turns": true,
+    "checked_current_design_code_and_requirements": true,
+    "read_other_reviewers_reports": false,
+    "modified_formal_sources": false,
+    "report_frozen": true
+  }
+}

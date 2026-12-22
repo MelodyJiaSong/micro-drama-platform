@@ -1,0 +1,336 @@
+{
+ "kind": "lines",
+ "round": 3,
+ "after": "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r2",
+ "created_at": "2026-12-18T19:09:29",
+ "state": "已收轮",
+ "models": {
+  "a": "codex"
+ },
+ "author": "codex",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "R"
+   ],
+   "retell_min": 16,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 3,
+       "evidence": "l02「改法对，就算把问题讲清楚了吗」像同事拿着评论来问人，l03 两个工程师的回答正好能接上。l13「它引的是……说这句话只给了改法」现在能顺着说完，听不出逐项读表的口气。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l05「这段代码本来该算什么」带出需求单，l09「有了样本」接上分组，l12「把开头那条评论发给模型」回到实例，l16「引文对了，也可能判错」交代了为什么还要验收。l21 的问句点明了听众现在应该会区分哪两种评论。"
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l06 小林两次、小周一次，三条记录对应两个人。l07「写个断言就能测」把查数字和评评论分开。l17 十条都漏掉指的是人工判不合格的那十条，l18 明说统计通过或不通过，听得出弃判不在其中。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l12 先说明把哪条评论放进请求，l13 用「开头这条」承接，紧接着给出判定、原话和理由。l19 再提两条评论是为了示范怎么配正反例。没有可以整句删掉而不损失信息或衔接的内容。"
+      },
+      "V5": {
+       "score": 3,
+       "evidence": "l16 标注 18.0 秒，拆成了七个短句。「请工程师各自看留好的评论」能单独收住，再问「重复计数、人数偏高，这两点都讲清楚了吗」，两项之间有自然停顿。l21「改法对，原因没讲」短句收得干净。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "l01 至 l21 都按聊天口气复述并与原话核对。包括 l13「它引的是」和 l16「这两点都讲清楚了吗」，没有判为「有点怪」或「很怪」的句子，无需替换。相对费口的五处在末尾排序。"
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I8 l13 已解决。开头评论缩为「开头这条」，用「模型判了」「它引的是」「说这句话」串起三项，去掉了重复句式。I9 l16 已解决。「请工程师各自看留好的评论」后断句，两个验收要点间用了顿号，再用「这两点」提问。两条均已采纳，未改出新问题，无不采纳项。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-12-18T19:12:19",
+     "report_sha": "d6fb7c4a02374d73c365c1437ae51197d616be9f711dc99f5212a049da915522",
+     "rows": 0
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "R"
+   ],
+   "retell_min": 16,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 3,
+       "evidence": "All 21 lines sound natural for a developer explaining the example to a colleague. l03 gives the two engineers distinct, believable reactions. l09 answers each question in the same casual voice. l10 “When someone logs in twice” sounds like an explanation I could give at a code review."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l02’s question about the comment leads straight to the disagreement in l03. l05 picks up “that ticket” from l04. l09 settles what counts as a pass, l12 asks what to send, and l16 explains why checking a quote alone leaves work to do. Each of the four silent chapter titles fits its transition. l21 answers the cold open."
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l09 gives two questions with distinct yes and no answers. l10 names the original query and says who gets counted twice. l15 makes the judge abstain and lets us accept null. l17 identifies the engineers’ two groups before asking about the judge’s errors. I can reconstruct the ninety out of a hundred example by ear."
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l04 now combines the time saving with batch grading. l07, l13 and l21 repeat “Count each user ID once” for different jobs, first as the item under test, then as quoted evidence, finally as the answer to the opening puzzle. I would keep all three."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l16 fits 44 words into 16.9 seconds and l17 follows with two rates and the ninety and ten example in 15.4 seconds. The sentences are individually easy to say, but the two lines together leave little thinking time. Keep the sentence breaks audible, especially after “Resolve disagreements” and “failed ten.”"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "No spoken line needs a replacement. Ranked from most to least demanding to deliver, the five closest calls are l16 (handoff between engineers and judge), l17 (two rates), l15 (three outcomes), l04 (45 words) and l20 (two assistants and a fixed judge). All five read naturally in the conversational retell."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I4 l04 resolved, access to the ticket now stays together before batch speed and risk. I5 l09 resolved, “We asked two questions” introduces each answer separately. I6 l10 resolved, the original query counts one person twice when they log in twice and this raises the total. I7 l17 resolved, the engineers identify the rejected and approved groups before the percentages. All four changes match the stated fixes. No declined items or new problems arose."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-12-18T19:10:52",
+     "report_sha": "23f9c2cd782e577a3ba967a958aa238bfdb8aa9af7f0c5e1787d5329756a8619",
+     "rows": 0
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "R"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "逐张查看 l01–l21、片头和四张章卡。计入图中文字后，l09 以 9 字原话作标题，配 16 字对照图，共 25 字，为全片最多。非标题单块最多 16 字，单屏最多 3 块，均符合上限。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l07 用 result == 2 和“为何多算一人？”分清断言与评论的检查对象。l10 用加号合并两个条件，l11 用小林的例子解释两者，l19 正例仍写“原因 + 影响”。l21 用“先验收，再批量评”概括口播最后的做法。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "intro 与 l01 同题。四张章卡从“准备样本和依据”到“验收裁判”，序号、章名和进度与 l05、l09、l12、l16 页眉对应。l17 一致率放在标题，误放与误拦的分数右对齐，能直接比较两个分母。"
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "l02“改对了，讲清了吗？”与 l21“先验收，再批量评”读起来顺。l02、l09、l21 引号里的句号属于待核对的评论原文，与 l13 的 quote 字段一致。普通纲要没有多余句号。l13 的 FAIL、quote、reason 对应判定值和字段名。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "按给出的时长估算，正文阅读负担最高的 l03 有 23 字、9.6 秒，约 2.40 字/秒。l06 的两行 SQL 有 12.6 秒可对读，l09 的 25 字有 15 秒。静帧未见文字遮挡或裁切。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "l12“评论”和 l13“判定 · FAIL”已经采用短写，均保留必要信息。逐屏复核未发现其余超限或不顺之处，无需再改。"
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I2 已解决，l12 的第三项由“待评评论”改为“评论”，与背景材料、评分标准各占一栏。I3 已解决，l13 标题从“JSON 判定 · FAIL”改为“判定 · FAIL”，口播解释返回格式，画面说明评论没有通过。两项均未引出新问题，无不采纳项。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-12-18T19:11:37",
+     "report_sha": "adb2bdb31413ca76d3725a6d753b6eee4865f5607e28d0b127cd97c1f76b6077",
+     "rows": 0
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "R"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "I checked all 21 screenshots and five title stills. The longest headline has six words (l02). The largest chart has nine (including l06 and l13). The busiest screens have thirteen words in two blocks."
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "At l07 the assertion checks a value and the judge checks an explanation. At l17 the graphic supplies 10/10 and 0/90 while the narrator explains whose decisions form each denominator."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "The chapter cards match the numbers and labels at l05, l09, l12 and l16. The l21 headline “Test before you scale” draws a conclusion above the two contrasting findings."
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "All four chapter headings read naturally aloud. The intro and l01 agree on sentence case. The period in l09 belongs to the quoted comment, and the labels below it use question marks consistently."
+      },
+      "P5": {
+       "score": 2,
+       "evidence": "The peak load is l02 at 13 words in 10.0 seconds, or 1.30 words/s. The lower part of each frame is clear for captions. The five card durations and final subtitle overlays were unavailable for timing checks."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "No remaining limit violations or awkward passages need replacement. The five-word comment in l02 and l13 should retain its punctuation for the exact-match example."
+      },
+      "R": {
+       "score": 3,
+       "evidence": "I1 resolved. I compared l02, l09, l13 and l21 visually. All show “Count each user ID once.” Retaining the period in the recorded response and matching the three other appearances preserves the example. No new issue or rejected recommendation."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-12-18T19:10:58",
+     "report_sha": "bf60d1a647b1a6f4c15449bc35caec2d59d72de2b36b7ec153a4fedf1aca37ae",
+     "rows": 0
+    }
+   },
+   "disagree": [],
+   "audit": []
+  }
+ ],
+ "materials": {
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen_en.md": "4c657323ba97a9a87a631be07958301494d83241a3c03ced285e664a8e60c61b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen_zh.md": "872630ec4922e061d0e5d339d218e9d119c08ef5b89004051ecb3d168073ae08",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/voice_en.md": "093401be6c950b73f6b17c5b44bff099ac61aefe69edeeb03976527a41287a7e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/voice_zh.md": "3c4362ed4ffaae329f04970ae6e7a8fb80d5463409c60853de3f202e8a5166a7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s1_l01.png": "1aacc4cd3f40a3638cd1ac0fceb44778a8dad15a4e953499dd37bcb33e3f4406",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s1_l02.png": "91c0009b6b33109314c85fbd5c584308b8458ba93e3c43eec11b6fb257fa19f2",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s2_l03.png": "0614489f7b638ee988a288401b7c2654c3664428ed8bb4cda3b481dd0172768b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s2_l04.png": "da190b94462a7e43edc50e9e95ba0c5c398a19b1073c96f2f8319700b073fbc0",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s3_l05.png": "1e9a4f84d6a2d26dce8f68eeef7acc4f153114a97bfd65e9f34ad2b233d9850c",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s3_l06.png": "4bd19f0be72dfa0952a39c1c17b92519c9d520c25cfba03e684e8516d68ab059",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s3_l07.png": "8aa8cdfb2b681318f7565147cc2366f8ed0558622e231908f42a53aee2f76697",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s3_l08.png": "5113552f28ab33f4f75eef3b502bff09044defceac9052c2c253e8b3282564e6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s4_l09.png": "e673a0901af6b7884746784c3f39d3647e35d3ef4c2870ba38fd0f39e07cad24",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s4_l10.png": "f90383faf5dccfd5c7a4a6f61b237d7dd81b0c714b45e55c144c2092c0dde09d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s4_l11.png": "5a436999af1522fb465534722260136fbc26c892156f9733f2518baad8c3589a",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s5_l12.png": "3ce9bcf276aff3a7aeebc0b43ab43ed41a8b50d5af95f516055767c52332fd00",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s5_l13.png": "4471e0f50f56ba743bd151bf33e0720fa79874e9ffb06c85ac3c91f958fcc964",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s5_l14.png": "484cf01c97023da1c1f442c7d489e0c59f5e26e36943bb3cf47d43cd0fd830a7",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s5_l15.png": "9bc15cbd1a21aa5dc803aabefc2ac68a5e0d4a7b11956797a33a6cd9a303fc27",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l16.png": "78d884f43e3cea845ce2109e28207ea9e217c4942cb5bb2302947cd2b9e5e90f",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l17.png": "62fa2225e2149f3dea1ac14da738a8721c05c137cb212d65f4465562b0395b51",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l18.png": "0fd3899c9b2acded87b465d04c0e30bedfb75d72918e86baec27c83a998d69a2",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l19.png": "7732c5d70184757e720784180a69496b47d65c2d6e18e07f7237b2211c2ee8c3",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l20.png": "cc907f21067a874e55e646c6ad373d82e8257b1497e35eed34573de5b5817a7d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/en/s6_l21.png": "9e336cdfc8ff1057655fc74e8ebc8141a481ecd5da78ac9ee85de62a0066c921",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s1_l01.png": "8bea9194354daa67fe8f0425bb12fa259bee202b5a18807f56bb36dd99efcfb6",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s1_l02.png": "373f80733e21fe4fddf020850fd2ce1c9551470111565ed646de22ac8043ab0f",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s2_l03.png": "0acb8adebdf4a09a363be36edd8c2568068d7445e0a080196dcb77b720bed774",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s2_l04.png": "38a5994048b37c124d44290ab90c4008c482ad4eb982887721378dc86c009c48",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s3_l05.png": "71ad45bbc8c68a85dc1bb6ed9d13e8e41b8addf8f7e3a6f2302de1dd55554284",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s3_l06.png": "55c6d32e603fed240a07831432f988dc8c79b39f1f9d90064bb352d57acbf728",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s3_l07.png": "e910f372362cad455f4d965059ac8da496ec2f042fb204504dea68dc08c1bdca",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s3_l08.png": "7773a3fc1decadca40731aae39ba615c0d67fa4c2abc1ad182e8740cea784932",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s4_l09.png": "6c83e0b531a077a0d27b2dc9fbe9aa390521bf7c382cbe0ba3498bdcfb913aff",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s4_l10.png": "d36e6fbd50bdae00d97b7dc1a72ee73cdd770729545cd9eb1ca4843277c46d1d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s4_l11.png": "f609eb2d2c68bcea97e127dde072296ca9bc766585d7002128ad92c341abe20e",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s5_l12.png": "9c609e2f28ec02bf24703810b4f3e9f54f29e9652e5cd8c47b395820b6b7484d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s5_l13.png": "f850239b72effe6f5242514ae6ef7c43d0b43bb98adb9982f26fe3e94faac399",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s5_l14.png": "58c5048ce15d22cee678eb894558438f1ece070b396ed19968ac9e310ef6600d",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s5_l15.png": "65401b11e80a7c2bf5359e04a0fbc7f2b72589fe0d9e443322eb31e991356aa5",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l16.png": "25b34374b910bee71700fe1a92fe2098f445544012be7d4bb11f092106ce874f",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l17.png": "b5ba0fffef9879bba8a560503b5aaa34dd75a5d6662dd694ad3b27aa8a2945e1",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l18.png": "6dcd0cf9f5f84497de4ac4c373e93e06c243d4c06051f926ebe10c9da91e6466",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l19.png": "92215897bdccd0634fbfa083c69ed5a7f3b2b5d7c3c2182554a5d51e4392e0bb",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l20.png": "d1545a25d533bf51c91aa29ae7061c41315e0a0b1ebf0351e0c1eab7d77a7bf3",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/_internal/reviews/engineering_r3/materials/screen/zh/s6_l21.png": "7997c0d721e5d50d8f1da945728b41c28083a9543b19da509d358fd9f06a7e33",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md": "437db9e0c62026d4da92583831fbd081f8d25d4d47d0694e3138c0486e6f6f13",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/script.md": "e9e50145df89325c8eafb45157fed94b4e170e44df58a865b076f62ef4d2dc2b",
+  "edu_videos/ai_terms/t41_llm_as_a_judge/learning.json": "617df02bc3ce8256660e5435ed981d153ad144ce8d71b98fc159f1fd6127132f"
+ },
+ "log": [
+  {
+   "at": "2026-12-18T19:10:52",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-12-18T19:10:58",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  },
+  {
+   "at": "2026-12-18T19:11:37",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-12-18T19:12:19",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  }
+ ],
+ "concluded_at": "2026-12-18T19:12:48",
+ "verdict": "通过：可以配音、渲染"
+}

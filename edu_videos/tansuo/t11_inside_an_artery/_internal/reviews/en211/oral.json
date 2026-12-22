@@ -1,0 +1,2742 @@
+{
+  "review_type": "oral_conversation_and_audio_timing",
+  "revision": "en211",
+  "worker_id": "/root/en200_conversation_fresh",
+  "runtime": "codex",
+  "independent": true,
+  "same_oral_reviewer_as_en200": true,
+  "created_at_utc": "2026-11-29T06:36:40.235025+00:00",
+  "source_script": {
+    "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/script.en.md",
+    "sha256": "1c0715e8da1a6c960c374f6a31b72db02ce6ef7c59cf40e31a6be029ccffe0c1",
+    "turn_count": 48,
+    "prior_text_verdict": "pass",
+    "prior_report": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/reviews/conversation.r2.json",
+    "text_changed_since_pass": false
+  },
+  "input_metadata": {
+    "preview": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio_preview.en.json",
+      "sha256": "6ae2ec252705133ead4ba7eeac864e1bfc24ba50932a0047b2c5a2207b96dc55"
+    },
+    "timeline": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/en210/timeline.json",
+      "sha256": "3212202813bd5cafcb22933c7cf186047a1f66e4e572ec7080fde9bd90f5e641"
+    },
+    "tempo_repair": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/en210/tempo_repair.json",
+      "sha256": "14f0372988c8a776526b94c18f1f0a80f63a9f9f64cc3265c2c78089be8562cd"
+    }
+  },
+  "audio_inputs": {
+    "music_preview": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/preview.music.m4a",
+      "sha256": "f597520678d6c316cc8d953c988483f26d47fc92d5bc247fd6fb818f963f35fa",
+      "container_seconds": 417.0,
+      "streams": [
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 1,
+          "duration": "417.000000"
+        }
+      ]
+    },
+    "dry_preview": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/preview.m4a",
+      "sha256": "c488d395af1e7d65aae3b13c27a72cc01480a072c3b4e8749780281376ccea8a",
+      "container_seconds": 417.1,
+      "streams": [
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 1,
+          "duration": "417.100000"
+        }
+      ]
+    }
+  },
+  "scope": "当前 en210 预览的英文口语与会话技术复核；完整48句逐句匹配当前脚本，并核对31镜（含1个无台词尾卡）的cue时长、信息密度、接话间隔、标签语言与实际音轨信号边界。只写口语项，不代科学或视觉审查。",
+  "method": {
+    "text": "保留本审稿人已通过的48句文本判断；当前script字节哈希相同，48条cue与timeline文字逐句一致。",
+    "timing": "cue为全局起止；timeline为镜内相对起止，两者逐项相符；逐一读取48个源音频容器技术数据，主预览和无配乐预览均绑定SHA。",
+    "wps": "正字词计数：含数字的连续英文词、撇号词及连字符词按一个词；ApoB100、LDL等缩写不展开，故低估实际音节负荷。WPS只帮助定位，不设机械合格阈值。",
+    "signal": "对无配乐预览用ffmpeg解码为16kHz单声道float，10ms帧峰值>-45dBFS估计有声边界；按相邻cue间隔中点划分检测窗口。仅为信号技术核对，无本地ASR、无模型、无语义识别。",
+    "container_vs_cue": "WAV容器常含首尾静音，不能把完整文件时长直接等同cue。V06 l06容器7.548104秒而cue4.53秒；源文件静音检测证实存在长尾静音，预览中实际信号边界与cue相符。",
+    "auditory": "没有实际听到音轨；未验证音色、重音、口音、缩写实际读法、听觉自然度、配乐掩蔽或音频是否逐词说全。不能冒充已听审。"
+  },
+  "summary": {
+    "spoken_turn_count": 48,
+    "shot_count_including_silent_end_card": 31,
+    "metadata_duration_seconds": 417.0,
+    "music_container_seconds": 417.0,
+    "dry_container_seconds": 417.1,
+    "all_cue_text_matches_script": true,
+    "all_relative_global_cue_times_match": true,
+    "cue_overlap_count": 0,
+    "out_of_shot_cue_count": 0,
+    "minimum_between_cue_gap_seconds": 0.35,
+    "maximum_between_cue_gap_seconds": 2.38,
+    "max_signal_start_delta_abs_seconds": 0.05,
+    "max_signal_end_delta_abs_seconds": 0.1,
+    "last_spoken_cue_end_seconds": 407.56,
+    "dry_extra_tail_seconds": 0.1,
+    "dry_extra_tail_assessment": "额外0.1秒位于末句407.56秒之后的无对白尾部，不构成对白越界。"
+  },
+  "v06_local_repair": {
+    "label": "S2 st2 = V06",
+    "shot_start_seconds": 46,
+    "shot_end_seconds": 61,
+    "shot_duration_seconds": 15,
+    "l06_cue_seconds": 4.53,
+    "l07_cue_seconds": 8.22,
+    "question_answer_gap_seconds": 0.65,
+    "extra_gap_seconds_vs_other_within_shot_pairs": 0.3,
+    "lead_seconds": 0.6,
+    "tail_seconds": 1.0,
+    "duration_and_sha_verification": [
+      {
+        "turn_id": "l06",
+        "source_path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_af4c2f9a41_s1.wav",
+        "processed_path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/l06.slower.wav",
+        "hashes_match_manifest": true,
+        "recorded_tempo": 0.8,
+        "recorded_old_active_seconds": 3.654,
+        "recorded_new_active_seconds": 4.529,
+        "source_container_seconds": 6.048,
+        "processed_container_seconds": 7.548104,
+        "container_duration_ratio": 1.248033,
+        "pitch_preservation_recorded": true,
+        "pitch_preservation_auditorily_verified": false
+      },
+      {
+        "turn_id": "l07",
+        "source_path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_c3072fe41a_s1.wav",
+        "processed_path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/l07.slower.wav",
+        "hashes_match_manifest": true,
+        "recorded_tempo": 0.8,
+        "recorded_old_active_seconds": 6.597,
+        "recorded_new_active_seconds": 8.222,
+        "source_container_seconds": 7.056,
+        "processed_container_seconds": 8.799229,
+        "container_duration_ratio": 1.247056,
+        "pitch_preservation_recorded": true,
+        "pitch_preservation_auditorily_verified": false
+      }
+    ],
+    "assessment": "两个已登记处理文件SHA与清单一致，容器时长比约1.248和1.247，符合约0.8倍速度的技术结果；实际干声预览信号位于对应cue范围内。信息密度和接话空间的修复方向成立；实际自然度和音高听感仍未验收。"
+  },
+  "language_labels": {
+    "preview_json_han_string_count": 0,
+    "preview_speaker_labels": [
+      "Kai",
+      "Lin"
+    ],
+    "preview_visible_text_status": "JSON中的标题、章节、字幕、说话人和说明无中文。",
+    "internal_timeline_han_field_count": 79,
+    "internal_timeline_han_field_types": [
+      "shots[].title",
+      "shots[].lines[].speaker"
+    ],
+    "internal_metadata_assessment": "31个镜标题及48个说话人元数据仍为中文，共79项；当前预览使用英文titles和who。内部中文不等于观众已看到中文，不列当前字幕语言blocker。",
+    "image_text_status": "未看图片，不批准图片内标签语言。",
+    "spoken_language_status": "未听也未做远程ASR；只确认48条文本均为英文，不声称已排除实际音轨中中文语音。"
+  },
+  "per_shot": [
+    {
+      "scene": "s1",
+      "shot_id": "V01",
+      "preview_title": "V01 · Understanding the lab report",
+      "start_seconds": 0.0,
+      "end_seconds": 14.0,
+      "duration_seconds": 14,
+      "turn_ids": [
+        "l01",
+        "l57"
+      ],
+      "cue_duration_sum_seconds": 11.67,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.38,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 13.42,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s1",
+      "shot_id": "V02",
+      "preview_title": "V02 · Can this affect me?",
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "duration_seconds": 7,
+      "turn_ids": [
+        "l02"
+      ],
+      "cue_duration_sum_seconds": 5.38,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.02,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 6.78,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s1",
+      "shot_id": "V03",
+      "preview_title": "V03 · Following an LDL particle",
+      "start_seconds": 21.0,
+      "end_seconds": 29.0,
+      "duration_seconds": 8,
+      "turn_ids": [
+        "l03"
+      ],
+      "cue_duration_sum_seconds": 6.09,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.31,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 7.49,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s2",
+      "shot_id": "V04",
+      "preview_title": "V04 · Finding LDL in the blood",
+      "start_seconds": 29.0,
+      "end_seconds": 46.0,
+      "duration_seconds": 17,
+      "turn_ids": [
+        "l04",
+        "l05"
+      ],
+      "cue_duration_sum_seconds": 14.27,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.78,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 16.02,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s2",
+      "shot_id": "V06",
+      "preview_title": "V06 · How lipoproteins carry fats",
+      "start_seconds": 46.0,
+      "end_seconds": 61.0,
+      "duration_seconds": 15,
+      "turn_ids": [
+        "l06",
+        "l07"
+      ],
+      "cue_duration_sum_seconds": 12.75,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.0,
+      "within_shot_gaps_seconds": [
+        0.65
+      ],
+      "metadata_speech_need_seconds": 14.8,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s2",
+      "shot_id": "V08",
+      "preview_title": "V08 · The protein on LDL",
+      "start_seconds": 61.0,
+      "end_seconds": 71.0,
+      "duration_seconds": 10,
+      "turn_ids": [
+        "l08"
+      ],
+      "cue_duration_sum_seconds": 8.56,
+      "lead_seconds": 0.6,
+      "tail_seconds": 0.84,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 9.96,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s2",
+      "shot_id": "V10",
+      "preview_title": "V10 · What LDL-C measures",
+      "start_seconds": 71.0,
+      "end_seconds": 82.0,
+      "duration_seconds": 11,
+      "turn_ids": [
+        "l09"
+      ],
+      "cue_duration_sum_seconds": 9.59,
+      "lead_seconds": 0.6,
+      "tail_seconds": 0.81,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 10.99,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s2",
+      "shot_id": "V11",
+      "preview_title": "V11 · Why cholesterol can become a concern",
+      "start_seconds": 82.0,
+      "end_seconds": 103.0,
+      "duration_seconds": 21,
+      "turn_ids": [
+        "l10",
+        "l11"
+      ],
+      "cue_duration_sum_seconds": 18.72,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.33,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 20.47,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s3",
+      "shot_id": "V12",
+      "preview_title": "V12 · Crossing an intact lining",
+      "start_seconds": 103.0,
+      "end_seconds": 114.0,
+      "duration_seconds": 11,
+      "turn_ids": [
+        "l12",
+        "l13"
+      ],
+      "cue_duration_sum_seconds": 8.93,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.12,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 10.68,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s3",
+      "shot_id": "V13",
+      "preview_title": "V13 · Transport through an endothelial cell",
+      "start_seconds": 114.0,
+      "end_seconds": 125.0,
+      "duration_seconds": 11,
+      "turn_ids": [
+        "l14"
+      ],
+      "cue_duration_sum_seconds": 9.39,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.01,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 10.79,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s3",
+      "shot_id": "V14",
+      "preview_title": "V14 · Why some particles stay",
+      "start_seconds": 125.0,
+      "end_seconds": 142.0,
+      "duration_seconds": 17,
+      "turn_ids": [
+        "l15",
+        "l16"
+      ],
+      "cue_duration_sum_seconds": 14.66,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.39,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 16.41,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s4",
+      "shot_id": "V15",
+      "preview_title": "V15 · Binding within the artery wall",
+      "start_seconds": 142.0,
+      "end_seconds": 160.0,
+      "duration_seconds": 18,
+      "turn_ids": [
+        "l17",
+        "l18"
+      ],
+      "cue_duration_sum_seconds": 15.38,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.67,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 17.13,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s4",
+      "shot_id": "V16",
+      "preview_title": "V16 · Uptake and lipid buildup",
+      "start_seconds": 160.0,
+      "end_seconds": 175.0,
+      "duration_seconds": 15,
+      "turn_ids": [
+        "l19",
+        "l20"
+      ],
+      "cue_duration_sum_seconds": 12.62,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.43,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 14.37,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s4",
+      "shot_id": "V18",
+      "preview_title": "V18 · Plaque develops over time",
+      "start_seconds": 175.0,
+      "end_seconds": 184.0,
+      "duration_seconds": 9,
+      "turn_ids": [
+        "l23"
+      ],
+      "cue_duration_sum_seconds": 6.74,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.66,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 8.14,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s4",
+      "shot_id": "V19",
+      "preview_title": "V19 · Plaque rupture and a blood clot",
+      "start_seconds": 184.0,
+      "end_seconds": 194.0,
+      "duration_seconds": 10,
+      "turn_ids": [
+        "l24",
+        "l25"
+      ],
+      "cue_duration_sum_seconds": 7.64,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.41,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 9.39,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s4",
+      "shot_id": "V20",
+      "preview_title": "V20 · Reducing further buildup",
+      "start_seconds": 194.0,
+      "end_seconds": 212.0,
+      "duration_seconds": 18,
+      "turn_ids": [
+        "l26",
+        "l27"
+      ],
+      "cue_duration_sum_seconds": 15.39,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.66,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 17.14,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "V23",
+      "preview_title": "V23 · Starting with the liver",
+      "start_seconds": 212.0,
+      "end_seconds": 228.0,
+      "duration_seconds": 16,
+      "turn_ids": [
+        "l52",
+        "l30"
+      ],
+      "cue_duration_sum_seconds": 13.4,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.65,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 15.15,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L16",
+      "preview_title": "L16 · Where LDL comes from",
+      "start_seconds": 228.0,
+      "end_seconds": 242.0,
+      "duration_seconds": 14,
+      "turn_ids": [
+        "l42"
+      ],
+      "cue_duration_sum_seconds": 12.11,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.29,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 13.51,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L25",
+      "preview_title": "L25 · How the liver takes up LDL",
+      "start_seconds": 242.0,
+      "end_seconds": 260.0,
+      "duration_seconds": 18,
+      "turn_ids": [
+        "l31",
+        "l53",
+        "l54"
+      ],
+      "cue_duration_sum_seconds": 15.69,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.01,
+      "within_shot_gaps_seconds": [
+        0.35,
+        0.35
+      ],
+      "metadata_speech_need_seconds": 17.79,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L15",
+      "preview_title": "L15 · Introducing statins",
+      "start_seconds": 260.0,
+      "end_seconds": 275.0,
+      "duration_seconds": 15,
+      "turn_ids": [
+        "l41",
+        "l32"
+      ],
+      "cue_duration_sum_seconds": 12.95,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.1,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 14.7,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L26",
+      "preview_title": "L26 · Less synthesis, more LDL uptake",
+      "start_seconds": 275.0,
+      "end_seconds": 286.0,
+      "duration_seconds": 11,
+      "turn_ids": [
+        "l56"
+      ],
+      "cue_duration_sum_seconds": 8.71,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.69,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 10.11,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L19",
+      "preview_title": "L19 · Muscle symptoms",
+      "start_seconds": 286.0,
+      "end_seconds": 304.0,
+      "duration_seconds": 18,
+      "turn_ids": [
+        "l44",
+        "l45"
+      ],
+      "cue_duration_sum_seconds": 15.48,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.57,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 17.23,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L20",
+      "preview_title": "L20 · Liver enzymes and blood sugar",
+      "start_seconds": 304.0,
+      "end_seconds": 315.0,
+      "duration_seconds": 11,
+      "turn_ids": [
+        "l46"
+      ],
+      "cue_duration_sum_seconds": 9.41,
+      "lead_seconds": 0.6,
+      "tail_seconds": 0.99,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 10.81,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L21",
+      "preview_title": "L21 · Interactions and follow-up",
+      "start_seconds": 315.0,
+      "end_seconds": 331.0,
+      "duration_seconds": 16,
+      "turn_ids": [
+        "l47",
+        "l48"
+      ],
+      "cue_duration_sum_seconds": 13.98,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.07,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 15.73,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L22",
+      "preview_title": "L22 · What to do about symptoms",
+      "start_seconds": 331.0,
+      "end_seconds": 346.0,
+      "duration_seconds": 15,
+      "turn_ids": [
+        "l49",
+        "l50"
+      ],
+      "cue_duration_sum_seconds": 12.5,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.55,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 14.25,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s5",
+      "shot_id": "L24",
+      "preview_title": "L24 · Symptoms that need prompt care",
+      "start_seconds": 346.0,
+      "end_seconds": 363.0,
+      "duration_seconds": 17,
+      "turn_ids": [
+        "l51"
+      ],
+      "cue_duration_sum_seconds": 15.29,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.11,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 16.69,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s6",
+      "shot_id": "V29",
+      "preview_title": "V29 · Evidence from clinical trials",
+      "start_seconds": 363.0,
+      "end_seconds": 377.0,
+      "duration_seconds": 14,
+      "turn_ids": [
+        "l34",
+        "l35"
+      ],
+      "cue_duration_sum_seconds": 12.12,
+      "lead_seconds": 0.6,
+      "tail_seconds": 0.93,
+      "within_shot_gaps_seconds": [
+        0.35
+      ],
+      "metadata_speech_need_seconds": 13.87,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s6",
+      "shot_id": "V33",
+      "preview_title": "V33 · From study averages to personal benefit",
+      "start_seconds": 377.0,
+      "end_seconds": 386.0,
+      "duration_seconds": 9,
+      "turn_ids": [
+        "l36"
+      ],
+      "cue_duration_sum_seconds": 7.54,
+      "lead_seconds": 0.6,
+      "tail_seconds": 0.86,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 8.94,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s7",
+      "shot_id": "V35",
+      "preview_title": "V35 · Medical and family history",
+      "start_seconds": 386.0,
+      "end_seconds": 400.0,
+      "duration_seconds": 14,
+      "turn_ids": [
+        "l39"
+      ],
+      "cue_duration_sum_seconds": 11.63,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.77,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 13.04,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s7",
+      "shot_id": "V36",
+      "preview_title": "V36 · Bringing previous lab reports",
+      "start_seconds": 400.0,
+      "end_seconds": 409.0,
+      "duration_seconds": 9,
+      "turn_ids": [
+        "l40"
+      ],
+      "cue_duration_sum_seconds": 6.96,
+      "lead_seconds": 0.6,
+      "tail_seconds": 1.44,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 8.36,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "not_listened",
+      "assessment": "逐句密度与接话见 per_line；排程无重叠或越镜。"
+    },
+    {
+      "scene": "s7",
+      "shot_id": "V38",
+      "preview_title": "V38 · For education only",
+      "start_seconds": 409.0,
+      "end_seconds": 417.0,
+      "duration_seconds": 8,
+      "turn_ids": [],
+      "cue_duration_sum_seconds": 0,
+      "lead_seconds": null,
+      "tail_seconds": null,
+      "within_shot_gaps_seconds": [],
+      "metadata_speech_need_seconds": 1.4,
+      "metadata_over_max": false,
+      "cue_bounds_within_shot": true,
+      "auditory_status": "no_spoken_cues",
+      "assessment": "8秒尾卡没有台词 cue；不作画面或卡中文字批准。"
+    }
+  ],
+  "per_line": [
+    {
+      "order": 1,
+      "turn_id": "l01",
+      "scene": "s1",
+      "shot_id": "V01",
+      "speaker": "Kai",
+      "text": "Lin, my report says 'low-density lipoprotein cholesterol' is high. What does that mean?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 0.6,
+      "cue_end_seconds": 5.14,
+      "cue_duration_seconds": 4.54,
+      "orthographic_words": 13,
+      "wps_hint": 2.863,
+      "gap_before_seconds": null,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 0.65,
+        "last_above_threshold": 5.1,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.04
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_cdd20dac2d_s1.wav",
+        "sha256": "b59668f54d5a8bca235ba4bce315945411f720d8658e168eed9a2151c0c6f7cd",
+        "container_seconds": 5.064,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.064000"
+          }
+        ]
+      },
+      "assessment": "长名称含多音节词；先念报告再问意思，4.54秒并非明显塞不下，真实发音清晰度待听。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 2,
+      "turn_id": "l57",
+      "scene": "s1",
+      "shot_id": "V01",
+      "speaker": "Lin",
+      "text": "Low-density lipoprotein is a type of particle that carries cholesterol through your blood. We call it LDL for short.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 5.49,
+      "cue_end_seconds": 12.62,
+      "cue_duration_seconds": 7.13,
+      "orthographic_words": 19,
+      "wps_hint": 2.665,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.98,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 5.54,
+        "last_above_threshold": 12.6,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_52dcf6375f_s1.wav",
+        "sha256": "7e93a73b73dca0a3cf522073a8a18218d2b41ca7f186c1c69fb2c221f9e10095",
+        "container_seconds": 7.56,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.560000"
+          }
+        ]
+      },
+      "assessment": "解释颗粒功能并给简称，7.13秒有展开空间；前句后0.35秒进入回答，未见排程重叠。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 3,
+      "turn_id": "l02",
+      "scene": "s1",
+      "shot_id": "V02",
+      "speaker": "Kai",
+      "text": "But I'm only twenty-eight, and I'm not overweight. Could this still affect my arteries?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 14.6,
+      "cue_end_seconds": 19.98,
+      "cue_duration_seconds": 5.38,
+      "orthographic_words": 14,
+      "wps_hint": 2.602,
+      "gap_before_seconds": 1.98,
+      "gap_after_seconds": 1.62,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 14.65,
+        "last_above_threshold": 19.98,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_37e88a8370_s1.wav",
+        "sha256": "a4baa355dba506b8972f2d916bb26457098ff2e6b5916c92bc9e0bfb02d46010",
+        "container_seconds": 6.048,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "6.048000"
+          }
+        ]
+      },
+      "assessment": "年龄和体型均是日常表达，5.38秒；前句后1.98秒为独立镜头切换，不需按长停顿判错。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 4,
+      "turn_id": "l03",
+      "scene": "s1",
+      "shot_id": "V03",
+      "speaker": "Lin",
+      "text": "It can. Let's follow one LDL particle into the artery wall and see why it might stay there.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 21.6,
+      "cue_end_seconds": 27.69,
+      "cue_duration_seconds": 6.09,
+      "orthographic_words": 18,
+      "wps_hint": 2.956,
+      "gap_before_seconds": 1.62,
+      "gap_after_seconds": 1.91,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 21.65,
+        "last_above_threshold": 27.67,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_e2ee477717_s1.wav",
+        "sha256": "0e77874263c1c976dea3cecf5ecb34eef437b1d1719988080809d396d6ad5c36",
+        "container_seconds": 6.552,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "6.552000"
+          }
+        ]
+      },
+      "assessment": "确认加导览邀请，6.09秒；不引入一串新名词。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 5,
+      "turn_id": "l04",
+      "scene": "s2",
+      "shot_id": "V04",
+      "speaker": "Kai",
+      "text": "I can see the red blood cells. Where's the LDL?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 29.6,
+      "cue_end_seconds": 32.8,
+      "cue_duration_seconds": 3.2,
+      "orthographic_words": 10,
+      "wps_hint": 3.125,
+      "gap_before_seconds": 1.91,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 29.65,
+        "last_above_threshold": 32.72,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.08
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_9981a1b959_s1.wav",
+        "sha256": "6c93435693f3c1062fc245454c3e748f71ab57b728615c9d63e734b468248d08",
+        "container_seconds": 3.84,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "3.840000"
+          }
+        ]
+      },
+      "assessment": "3.20秒短观察问句，主要信息是找 LDL；词速提示不构成阻碍。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 6,
+      "turn_id": "l05",
+      "scene": "s2",
+      "shot_id": "V04",
+      "speaker": "Lin",
+      "text": "LDL particles are much smaller than red blood cells. We can't see them at this scale. Let's zoom in more and slow things down.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 33.15,
+      "cue_end_seconds": 44.22,
+      "cue_duration_seconds": 11.07,
+      "orthographic_words": 24,
+      "wps_hint": 2.168,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.38,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 33.2,
+        "last_above_threshold": 44.13,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.09
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_915cf20561_s1.wav",
+        "sha256": "41c2a7ab894163412b163d657d25800844bdeba43293745dee0f59fa248d746d",
+        "container_seconds": 11.736,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "11.736000"
+          }
+        ]
+      },
+      "assessment": "24词分成大小、看不到、放大慢看三步，11.07秒相对宽松。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 7,
+      "turn_id": "l06",
+      "scene": "s2",
+      "shot_id": "V06",
+      "speaker": "Kai",
+      "text": "What are all these little dots? And what's that stuff inside them?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 46.6,
+      "cue_end_seconds": 51.13,
+      "cue_duration_seconds": 4.53,
+      "orthographic_words": 12,
+      "wps_hint": 2.649,
+      "gap_before_seconds": 2.38,
+      "gap_after_seconds": 0.65,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 46.6,
+        "last_above_threshold": 51.04,
+        "start_delta_seconds": 0.0,
+        "end_delta_seconds": -0.09
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/l06.slower.wav",
+        "sha256": "6c08e9d27abaecd64c813f503b49582b707abed988a7cd40dbe72ca6ba3d1507",
+        "container_seconds": 7.548104,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.548104"
+          }
+        ]
+      },
+      "assessment": "12词的两句日常问题，已延长至4.53秒；接下句前0.65秒，修复方向和文本负荷相符。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 8,
+      "turn_id": "l07",
+      "scene": "s2",
+      "shot_id": "V06",
+      "speaker": "Lin",
+      "text": "Those are lipoprotein particles. Cholesterol and triglycerides don't dissolve easily in blood plasma, so they travel in these particles.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 51.78,
+      "cue_end_seconds": 60.0,
+      "cue_duration_seconds": 8.22,
+      "orthographic_words": 19,
+      "wps_hint": 2.311,
+      "gap_before_seconds": 0.65,
+      "gap_after_seconds": 1.6,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 51.81,
+        "last_above_threshold": 60.0,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en210/audio/l07.slower.wav",
+        "sha256": "3e022ac2b8c75d4c9ef99997ddfd9328c847c9d07b2729446a933b46ef9d7947",
+        "container_seconds": 8.799229,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "8.799229"
+          }
+        ]
+      },
+      "assessment": "19词但有 lipoprotein、cholesterol、triglycerides、plasma 等长词；8.22秒及0.65秒接话留白降低赶话风险，需实际听术语是否分清。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 9,
+      "turn_id": "l08",
+      "scene": "s2",
+      "shot_id": "V08",
+      "speaker": "Lin",
+      "text": "LDL is one type. See this protein on its surface? It's called ApoB100. We'll see what it does when the particle enters the artery wall.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 61.6,
+      "cue_end_seconds": 70.16,
+      "cue_duration_seconds": 8.56,
+      "orthographic_words": 25,
+      "wps_hint": 2.921,
+      "gap_before_seconds": 1.6,
+      "gap_after_seconds": 1.44,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 61.65,
+        "last_above_threshold": 70.17,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_458300c048_s1.wav",
+        "sha256": "0f98bed1e56a5da50c000dcbee6f72e8f6c6ee90a78d04c2ad995ef7d25f632a",
+        "container_seconds": 9.048,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "9.048000"
+          }
+        ]
+      },
+      "assessment": "ApoB100 首次出现，25词/8.56秒；缩写按一个词统计会低估发音负荷，列术语听审点而不据词速直接否决。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 10,
+      "turn_id": "l09",
+      "scene": "s2",
+      "shot_id": "V10",
+      "speaker": "Lin",
+      "text": "LDL-C measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDL-C. It isn't a count of LDL particles.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 71.6,
+      "cue_end_seconds": 81.19,
+      "cue_duration_seconds": 9.59,
+      "orthographic_words": 28,
+      "wps_hint": 2.92,
+      "gap_before_seconds": 1.44,
+      "gap_after_seconds": 1.41,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 71.65,
+        "last_above_threshold": 81.16,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_be7493f880_s1.wav",
+        "sha256": "dbe4b2710bf25185c2571b826f4742ed8f604eff7db0c11584e1fda668394357",
+        "container_seconds": 10.056,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.056000"
+          }
+        ]
+      },
+      "assessment": "比较胆固醇含量与颗粒数，28词/9.59秒；信息密度高于日常问句，句内分组和 LDL-C 读法仍待实际听审。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 11,
+      "turn_id": "l10",
+      "scene": "s2",
+      "shot_id": "V11",
+      "speaker": "Kai",
+      "text": "But doesn't the body need cholesterol? Why do people call LDL ‘bad cholesterol,’ then?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 82.6,
+      "cue_end_seconds": 87.37,
+      "cue_duration_seconds": 4.77,
+      "orthographic_words": 14,
+      "wps_hint": 2.935,
+      "gap_before_seconds": 1.41,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 82.65,
+        "last_above_threshold": 87.37,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_f63e1316d9_s1.wav",
+        "sha256": "3d2bb748593d526ab6633aa4f0b4b4d4180d3f1986388942f39735d40c4d23ab",
+        "container_seconds": 5.232,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.232000"
+          }
+        ]
+      },
+      "assessment": "4.77秒表达用途与坏名声的反差，所需术语已出现，问题可以自然跟上。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 12,
+      "turn_id": "l11",
+      "scene": "s2",
+      "shot_id": "V11",
+      "speaker": "Lin",
+      "text": "Your body uses cholesterol to build cell membranes and do other useful jobs. It isn't harmful just because it's there. The concern is having too much LDL year after year—that raises the chance of plaque building up in artery walls.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 87.72,
+      "cue_end_seconds": 101.67,
+      "cue_duration_seconds": 13.95,
+      "orthographic_words": 41,
+      "wps_hint": 2.939,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.93,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 87.77,
+        "last_above_threshold": 101.58,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.09
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_de515d8e6e_s1.wav",
+        "sha256": "cc505c5e19eac195d1a989df2c3e41fb5e05cb8a7fa2ece477ab56035df1c609",
+        "container_seconds": 14.856,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "14.856000"
+          }
+        ]
+      },
+      "assessment": "41词/13.95秒连续回答有用途、并非天然有害、长期过多三个层次；有文本句界，内部实际停顿尚未听验。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 13,
+      "turn_id": "l12",
+      "scene": "s3",
+      "shot_id": "V12",
+      "speaker": "Kai",
+      "text": "That lining doesn't look damaged. How did the LDL get through?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 103.6,
+      "cue_end_seconds": 107.27,
+      "cue_duration_seconds": 3.67,
+      "orthographic_words": 11,
+      "wps_hint": 2.997,
+      "gap_before_seconds": 1.93,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 103.65,
+        "last_above_threshold": 107.27,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_ec017032d3_s1.wav",
+        "sha256": "58563cbb6ae4bd29451b35e061a7858f2ac6ede080790efe56b11e5cc5842107",
+        "container_seconds": 4.368,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.368000"
+          }
+        ]
+      },
+      "assessment": "3.67秒用完整内壁与穿过的反差提问，语言短直。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 14,
+      "turn_id": "l13",
+      "scene": "s3",
+      "shot_id": "V12",
+      "speaker": "Lin",
+      "text": "This layer is the endothelium. LDL can cross it even when there's no damage.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 107.62,
+      "cue_end_seconds": 112.88,
+      "cue_duration_seconds": 5.26,
+      "orthographic_words": 14,
+      "wps_hint": 2.662,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.72,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 107.67,
+        "last_above_threshold": 112.83,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.05
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_840434a801_s1.wav",
+        "sha256": "9353a06d5c40fe5caf8bbf391a5446940c3f8b680830ec7683f4c6ae654b02a0",
+        "container_seconds": 5.736,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.736000"
+          }
+        ]
+      },
+      "assessment": "5.26秒引入一个主要新词 endothelium 并答无损伤也可穿过；需要术语清晰，未见仅凭排程必须加长的证据。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 15,
+      "turn_id": "l14",
+      "scene": "s3",
+      "shot_id": "V13",
+      "speaker": "Lin",
+      "text": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell and releases it on the other side. That's called transcytosis.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 114.6,
+      "cue_end_seconds": 123.99,
+      "cue_duration_seconds": 9.39,
+      "orthographic_words": 27,
+      "wps_hint": 2.875,
+      "gap_before_seconds": 1.72,
+      "gap_after_seconds": 1.61,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 114.64,
+        "last_above_threshold": 123.96,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_a9a4a80275_s1.wav",
+        "sha256": "ab3e745dffb1ff9b62c714f552fafa34c9dbe9189db9946d5f81cb53951e7746",
+        "container_seconds": 9.864,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "9.864000"
+          }
+        ]
+      },
+      "assessment": "9.39秒讲多个转运动作并引入 vesicle、transcytosis；听审需关注动作分组和末尾术语，数值不自动判错。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 16,
+      "turn_id": "l15",
+      "scene": "s3",
+      "shot_id": "V14",
+      "speaker": "Kai",
+      "text": "Wait, they all got in. Some are heading back out… but this one's just stopped. Why?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 125.6,
+      "cue_end_seconds": 130.85,
+      "cue_duration_seconds": 5.25,
+      "orthographic_words": 16,
+      "wps_hint": 3.048,
+      "gap_before_seconds": 1.61,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 125.65,
+        "last_above_threshold": 130.84,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_2594e17568_s1.wav",
+        "sha256": "62c0636d3f39d7a6115aab1f3cbbab42bee16a00e6228f9005e3b7903c71c75d",
+        "container_seconds": 5.736,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.736000"
+          }
+        ]
+      },
+      "assessment": "5.25秒是观察、转折和一个 why；语气/省略号的真实效果未听审。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 17,
+      "turn_id": "l16",
+      "scene": "s3",
+      "shot_id": "V14",
+      "speaker": "Lin",
+      "text": "Some LDL binds to material in the artery wall and stays here. Particles that aren't retained, or don't bind as strongly, may still leave.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 131.2,
+      "cue_end_seconds": 140.61,
+      "cue_duration_seconds": 9.41,
+      "orthographic_words": 24,
+      "wps_hint": 2.55,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.99,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 131.2,
+        "last_above_threshold": 140.59,
+        "start_delta_seconds": 0.0,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_161923a656_s1.wav",
+        "sha256": "18e7538fa25e3a213d4c2c22025ae6ac2075437edc2cfd4e6f96820c8ee2614b",
+        "container_seconds": 9.864,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "9.864000"
+          }
+        ]
+      },
+      "assessment": "9.41秒解释留下和离开，条件有两支但沿用已见颗粒；cue 后另有1.99秒至下句。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 18,
+      "turn_id": "l17",
+      "scene": "s4",
+      "shot_id": "V15",
+      "speaker": "Kai",
+      "text": "What's it stuck to? Is that protein on the outside involved?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 142.6,
+      "cue_end_seconds": 146.24,
+      "cue_duration_seconds": 3.64,
+      "orthographic_words": 11,
+      "wps_hint": 3.022,
+      "gap_before_seconds": 1.99,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 142.6,
+        "last_above_threshold": 146.25,
+        "start_delta_seconds": 0.0,
+        "end_delta_seconds": 0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_33b2f7cfd5_s1.wav",
+        "sha256": "f52eed0ca40467ada470189924960624f30dadae36f12094a1b3cec90127d660",
+        "container_seconds": 4.632,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.632000"
+          }
+        ]
+      },
+      "assessment": "3.64秒两个紧密问题，已有表面蛋白提示，词速较快但语义短且熟悉。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 19,
+      "turn_id": "l18",
+      "scene": "s4",
+      "shot_id": "V15",
+      "speaker": "Lin",
+      "text": "See how the ApoB100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 146.59,
+      "cue_end_seconds": 158.33,
+      "cue_duration_seconds": 11.74,
+      "orthographic_words": 33,
+      "wps_hint": 2.811,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.27,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 146.62,
+        "last_above_threshold": 158.31,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_93f3a31db0_s1.wav",
+        "sha256": "6f7a343e0ae2dc6d43715a739486b6841768194fa14337d07478af95746e9ed0",
+        "container_seconds": 12.168,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "12.168000"
+          }
+        ]
+      },
+      "assessment": "11.74秒同时涉及 ApoB100、糖链、proteoglycans 和电荷吸引；为重点听审片段，不能因2.81 WPS就认为轻松，也无听觉证据判定失效。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 20,
+      "turn_id": "l19",
+      "scene": "s4",
+      "shot_id": "V16",
+      "speaker": "Lin",
+      "text": "Look, this cell has taken up the LDL that stayed behind.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 160.6,
+      "cue_end_seconds": 164.53,
+      "cue_duration_seconds": 3.93,
+      "orthographic_words": 11,
+      "wps_hint": 2.799,
+      "gap_before_seconds": 2.27,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 160.65,
+        "last_above_threshold": 164.51,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_bca4d2d25f_s1.wav",
+        "sha256": "8f570c0e8c99d0d88411170f200fdb9d64c6cc713bc909c6ac8d5b0468a4658c",
+        "container_seconds": 4.368,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.368000"
+          }
+        ]
+      },
+      "assessment": "3.93秒指认细胞摄入，单一动作，未见密度问题。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 21,
+      "turn_id": "l20",
+      "scene": "s4",
+      "shot_id": "V16",
+      "speaker": "Lin",
+      "text": "But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 164.88,
+      "cue_end_seconds": 173.57,
+      "cue_duration_seconds": 8.69,
+      "orthographic_words": 29,
+      "wps_hint": 3.337,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.03,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 164.93,
+        "last_above_threshold": 173.57,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_7e8a8a6580_s1.wav",
+        "sha256": "63e8cb679645c6ad4f36202472f41f37ef700e500a9dd053f2a18e30ada44d12",
+        "container_seconds": 10.368,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.368000"
+          }
+        ]
+      },
+      "assessment": "8.69秒/29词，摄入不等于清除加条件积累，负荷较高；同一说话人隔0.35秒续讲，优先核实内部因果停顿。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 22,
+      "turn_id": "l23",
+      "scene": "s4",
+      "shot_id": "V18",
+      "speaker": "Lin",
+      "text": "Over many years, lipids build up here. Together with cells and fibrous tissue, they can form a plaque like this.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 175.6,
+      "cue_end_seconds": 182.34,
+      "cue_duration_seconds": 6.74,
+      "orthographic_words": 20,
+      "wps_hint": 2.967,
+      "gap_before_seconds": 2.03,
+      "gap_after_seconds": 2.26,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 175.64,
+        "last_above_threshold": 182.31,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_6145e3b324_s1.wav",
+        "sha256": "44857a3b5bbf6aed0ed55857b7c516ffd2940135058d23ace967fd415749b7e4",
+        "container_seconds": 7.248,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.248000"
+          }
+        ]
+      },
+      "assessment": "6.74秒把既有积累推进到多年和斑块；新结构名称附在已有过程上。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 23,
+      "turn_id": "l24",
+      "scene": "s4",
+      "shot_id": "V19",
+      "speaker": "Kai",
+      "text": "What happens if that layer on top tears?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 184.6,
+      "cue_end_seconds": 187.43,
+      "cue_duration_seconds": 2.83,
+      "orthographic_words": 8,
+      "wps_hint": 2.827,
+      "gap_before_seconds": 2.26,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 184.62,
+        "last_above_threshold": 187.42,
+        "start_delta_seconds": 0.02,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_5fa420b573_s1.wav",
+        "sha256": "ebb0aa0453e88c0157895306939ad9d7ed57be909ff223dfee8aaae22db1c4e2",
+        "container_seconds": 3.264,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "3.264000"
+          }
+        ]
+      },
+      "assessment": "2.83秒/8词的日常破裂问题，句短，无需因镜头紧凑自动放慢。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 24,
+      "turn_id": "l25",
+      "scene": "s4",
+      "shot_id": "V19",
+      "speaker": "Lin",
+      "text": "When some plaques rupture, a blood clot can form here. That clot can block blood flow.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 187.78,
+      "cue_end_seconds": 192.59,
+      "cue_duration_seconds": 4.81,
+      "orthographic_words": 16,
+      "wps_hint": 3.326,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.01,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 187.83,
+        "last_above_threshold": 192.59,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_1efd145846_s1.wav",
+        "sha256": "128eb99289204211b2c07692fe6059b25cae870ffe53dee0e9050e0c4adae3c0",
+        "container_seconds": 5.232,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.232000"
+          }
+        ]
+      },
+      "assessment": "4.81秒/16词，破裂、血栓、血流受阻两步因果；需实际听断句，排程有完整句槽。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 25,
+      "turn_id": "l26",
+      "scene": "s4",
+      "shot_id": "V20",
+      "speaker": "Kai",
+      "text": "So if I lower my LDL, will fewer of those particles get into the artery wall and stay there?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 194.6,
+      "cue_end_seconds": 201.58,
+      "cue_duration_seconds": 6.98,
+      "orthographic_words": 19,
+      "wps_hint": 2.722,
+      "gap_before_seconds": 2.01,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 194.63,
+        "last_above_threshold": 201.59,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": 0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_bfdc004c20_s1.wav",
+        "sha256": "72e7f58d53ac4329fee9887a569d028f63cb19535401f931bf8c31a8e9112ca8",
+        "container_seconds": 7.632,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.632000"
+          }
+        ]
+      },
+      "assessment": "6.98秒重复已知机制并联系本人，信息主要是推断而非新术语。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 26,
+      "turn_id": "l27",
+      "scene": "s4",
+      "shot_id": "V20",
+      "speaker": "Lin",
+      "text": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 201.93,
+      "cue_end_seconds": 210.34,
+      "cue_duration_seconds": 8.41,
+      "orthographic_words": 24,
+      "wps_hint": 2.854,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.26,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 201.98,
+        "last_above_threshold": 210.33,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_47b0cc1406_s1.wav",
+        "sha256": "987dc95d1bbbeae76ffc75f8163f9c74cdf29940d2000ccf0132f494569a6a17",
+        "container_seconds": 8.856,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "8.856000"
+          }
+        ]
+      },
+      "assessment": "8.41秒确认并补充时间意义；0.35秒接话不重叠，后面2.26秒至个人下一问。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 27,
+      "turn_id": "l52",
+      "scene": "s5",
+      "shot_id": "V23",
+      "speaker": "Kai",
+      "text": "So if I want less LDL in my blood, where do I start?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 212.6,
+      "cue_end_seconds": 216.51,
+      "cue_duration_seconds": 3.91,
+      "orthographic_words": 13,
+      "wps_hint": 3.325,
+      "gap_before_seconds": 2.26,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 212.61,
+        "last_above_threshold": 216.51,
+        "start_delta_seconds": 0.01,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_5bb59d4fb8_s1.wav",
+        "sha256": "eddf86f8d798a19b3d97a313d72e88229e096b08f2cf98de06b2e3faa8369cde",
+        "container_seconds": 4.848,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.848000"
+          }
+        ]
+      },
+      "assessment": "3.91秒日常行动问题，LDL 已熟悉；当前文本与下句承接已通过。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 28,
+      "turn_id": "l30",
+      "scene": "s5",
+      "shot_id": "V23",
+      "speaker": "Lin",
+      "text": "To understand what can lower it, let's start with the liver. We'll see how LDL gets into your blood and how the liver takes it out.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 216.86,
+      "cue_end_seconds": 226.35,
+      "cue_duration_seconds": 9.49,
+      "orthographic_words": 26,
+      "wps_hint": 2.74,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.25,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 216.91,
+        "last_above_threshold": 226.31,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.04
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_41611f0907_s1.wav",
+        "sha256": "523ceced0abe5ec18692cccb9cfbb9abed87ba5a4a7d75697586fd396605ca0e",
+        "container_seconds": 10.368,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.368000"
+          }
+        ]
+      },
+      "assessment": "9.49秒先说明理解目的，再预告肝脏来源与清除；保留已通过文本结论，不因追加时长审查改写。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 29,
+      "turn_id": "l42",
+      "scene": "s5",
+      "shot_id": "L16",
+      "speaker": "Lin",
+      "text": "The liver releases particles called VLDL, or very-low-density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 228.6,
+      "cue_end_seconds": 240.71,
+      "cue_duration_seconds": 12.11,
+      "orthographic_words": 33,
+      "wps_hint": 2.725,
+      "gap_before_seconds": 2.25,
+      "gap_after_seconds": 1.89,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 228.64,
+        "last_above_threshold": 240.7,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_d499fe7c24_s1.wav",
+        "sha256": "420b055747e5221bf006342bc23d539d3ed7c755c3e2c34505007e9a0d2e207e",
+        "container_seconds": 12.552,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "12.552000"
+          }
+        ]
+      },
+      "assessment": "12.11秒含 VLDL、全称、两类脂质与转变链条；多音节信息密度较高，列重点听审，不能按2.73 WPS机械放行。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 30,
+      "turn_id": "l31",
+      "scene": "s5",
+      "shot_id": "L25",
+      "speaker": "Kai",
+      "text": "How does the liver take back LDL that's already in the blood?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 242.6,
+      "cue_end_seconds": 245.98,
+      "cue_duration_seconds": 3.38,
+      "orthographic_words": 12,
+      "wps_hint": 3.55,
+      "gap_before_seconds": 1.89,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 242.62,
+        "last_above_threshold": 245.97,
+        "start_delta_seconds": 0.02,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_0b9885d800_s1.wav",
+        "sha256": "551ad68964136e4aa14134d7345cdc9c26b8ac9bc365f1600d4af299060f01c9",
+        "container_seconds": 3.84,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "3.840000"
+          }
+        ]
+      },
+      "assessment": "3.38秒/12词是熟悉对象的单一问题，3.55 WPS 仅提醒关注是否抢话，不能据此认定不自然。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 31,
+      "turn_id": "l53",
+      "scene": "s5",
+      "shot_id": "L25",
+      "speaker": "Lin",
+      "text": "LDL binds to LDL receptors on the surface of liver cells and is taken into the cells.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 246.33,
+      "cue_end_seconds": 252.08,
+      "cue_duration_seconds": 5.75,
+      "orthographic_words": 17,
+      "wps_hint": 2.957,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 246.38,
+        "last_above_threshold": 252.07,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_b777371ff6_s1.wav",
+        "sha256": "2bef08d1a7d3b1fb432efe7a991099d913f91231142b77d8e4da847a5640b4b7",
+        "container_seconds": 6.24,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "6.240000"
+          }
+        ]
+      },
+      "assessment": "5.75秒/17词引入 receptor 并描述结合摄入；下一句前0.35秒，持续同一解释。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 32,
+      "turn_id": "l54",
+      "scene": "s5",
+      "shot_id": "L25",
+      "speaker": "Lin",
+      "text": "Liver cells need cholesterol too. They make some themselves and get some from LDL in the blood this way.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 252.43,
+      "cue_end_seconds": 258.99,
+      "cue_duration_seconds": 6.56,
+      "orthographic_words": 19,
+      "wps_hint": 2.896,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.61,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 252.48,
+        "last_above_threshold": 258.96,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_9a6c33b8fd_s1.wav",
+        "sha256": "2c18b4146b2a5270a811925705ea49c847cbf11d7f7ccd8507037ba77ac05b61",
+        "container_seconds": 7.056,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.056000"
+          }
+        ]
+      },
+      "assessment": "6.56秒讲细胞所需和两种来源，是前句的动机补充；没有堆新机制名词。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 33,
+      "turn_id": "l41",
+      "scene": "s5",
+      "shot_id": "L15",
+      "speaker": "Kai",
+      "text": "Is there a way to make the liver cells take up more LDL?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 260.6,
+      "cue_end_seconds": 264.39,
+      "cue_duration_seconds": 3.79,
+      "orthographic_words": 13,
+      "wps_hint": 3.43,
+      "gap_before_seconds": 1.61,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 260.64,
+        "last_above_threshold": 264.4,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": 0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_5f4886ad77_s1.wav",
+        "sha256": "7c09e8422854d4febe9e98a15d48337e1e64d4d3a8b7472a8395315f41e8d530",
+        "container_seconds": 4.848,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.848000"
+          }
+        ]
+      },
+      "assessment": "3.79秒/13词追问增强回收，词速较快但句义简单，未检测到相邻 cue 重叠。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 34,
+      "turn_id": "l32",
+      "scene": "s5",
+      "shot_id": "L15",
+      "speaker": "Lin",
+      "text": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 264.74,
+      "cue_end_seconds": 273.9,
+      "cue_duration_seconds": 9.16,
+      "orthographic_words": 28,
+      "wps_hint": 3.057,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.7,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 264.75,
+        "last_above_threshold": 273.87,
+        "start_delta_seconds": 0.01,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_1c2287d55e_s1.wav",
+        "sha256": "ab9d855299afa761426f7cfabd57b5aea6f3988fb3e4f041f576bfc988758b72",
+        "container_seconds": 10.056,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.056000"
+          }
+        ]
+      },
+      "assessment": "9.16秒引入 statins、酶和减少合成，多个新环节；重点听句内层次，下一解释镜头前有1.70秒。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 35,
+      "turn_id": "l56",
+      "scene": "s5",
+      "shot_id": "L26",
+      "speaker": "Lin",
+      "text": "With less cholesterol inside, the cells put more LDL receptors on their surface. More receptors let them take more LDL out of the blood.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 275.6,
+      "cue_end_seconds": 284.31,
+      "cue_duration_seconds": 8.71,
+      "orthographic_words": 24,
+      "wps_hint": 2.755,
+      "gap_before_seconds": 1.7,
+      "gap_after_seconds": 2.29,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 275.65,
+        "last_above_threshold": 284.25,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.06
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_290906f218_s1.wav",
+        "sha256": "0633b1a251da831b35295845ba502993072966d22d6d0714bf2cc6c51b677c07",
+        "container_seconds": 9.36,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "9.360000"
+          }
+        ]
+      },
+      "assessment": "8.71秒从少胆固醇到多受体、多回收，沿用刚学对象；仍需真实听审因果连接是否清楚。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 36,
+      "turn_id": "l44",
+      "scene": "s5",
+      "shot_id": "L19",
+      "speaker": "Kai",
+      "text": "Could taking it affect my body in other ways?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 286.6,
+      "cue_end_seconds": 289.49,
+      "cue_duration_seconds": 2.89,
+      "orthographic_words": 9,
+      "wps_hint": 3.114,
+      "gap_before_seconds": 2.29,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 286.65,
+        "last_above_threshold": 289.49,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_72b66afb20_s1.wav",
+        "sha256": "5eb48e0774db788ef59cb0d9b4780a5cf6ca03daa823397e4bffcc94d90ddec9",
+        "container_seconds": 3.96,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "3.960000"
+          }
+        ]
+      },
+      "assessment": "2.89秒/9词的简单副作用问题，未含新术语清单。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 37,
+      "turn_id": "l45",
+      "scene": "s5",
+      "shot_id": "L19",
+      "speaker": "Lin",
+      "text": "Most people tolerate statins well. Some have muscle pain, but things like exercise can cause it too. Pain while you're taking a statin doesn't automatically mean the drug caused it.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 289.84,
+      "cue_end_seconds": 302.43,
+      "cue_duration_seconds": 12.59,
+      "orthographic_words": 30,
+      "wps_hint": 2.383,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.17,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 289.89,
+        "last_above_threshold": 302.43,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_9c693cae5f_s1.wav",
+        "sha256": "ab211ddf1c92e1c2fec13d04c1cc93ac861fb1af74ac59e6d0a28ed3a4d6a8ae",
+        "container_seconds": 13.368,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "13.368000"
+          }
+        ]
+      },
+      "assessment": "12.59秒/30词处理肌痛和因果不确定，排程相对宽松；真实安抚语气不作判断。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 38,
+      "turn_id": "l46",
+      "scene": "s5",
+      "shot_id": "L20",
+      "speaker": "Lin",
+      "text": "Liver enzymes can rise too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise, with a small increase in the risk of developing diabetes.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 304.6,
+      "cue_end_seconds": 314.01,
+      "cue_duration_seconds": 9.41,
+      "orthographic_words": 29,
+      "wps_hint": 3.082,
+      "gap_before_seconds": 2.17,
+      "gap_after_seconds": 1.59,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 304.65,
+        "last_above_threshold": 314.0,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_4020d32681_s1.wav",
+        "sha256": "a4d184d552724467649a39da51f34d0425c6fc63eb8f6d4bd8f60f23276c0080",
+        "container_seconds": 9.864,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "9.864000"
+          }
+        ]
+      },
+      "assessment": "9.41秒/29词包含肝酶、损伤区分与血糖风险，限定关系较多；列听审点，医学准确性另审。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 39,
+      "turn_id": "l47",
+      "scene": "s5",
+      "shot_id": "L21",
+      "speaker": "Kai",
+      "text": "If my doctor recommends it someday, what would I need to do?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 315.6,
+      "cue_end_seconds": 319.17,
+      "cue_duration_seconds": 3.57,
+      "orthographic_words": 12,
+      "wps_hint": 3.361,
+      "gap_before_seconds": 1.59,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 315.64,
+        "last_above_threshold": 319.16,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_1275f381a8_s1.wav",
+        "sha256": "ea522fe801fb66e2067ac3a8ae081db6bc92fc614c5ae41c7adfd2f9925a0a6e",
+        "container_seconds": 4.056,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "4.056000"
+          }
+        ]
+      },
+      "assessment": "3.57秒/12词的未来情境问题，熟悉语言，较快词速不足以构成文本或时长缺陷。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 40,
+      "turn_id": "l48",
+      "scene": "s5",
+      "shot_id": "L21",
+      "speaker": "Lin",
+      "text": "First, tell your doctor about your medicines and supplements so they can check for interactions. Follow-up checks on your cholesterol, liver enzymes and blood sugar should be planned around your situation.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 319.52,
+      "cue_end_seconds": 329.93,
+      "cue_duration_seconds": 10.41,
+      "orthographic_words": 31,
+      "wps_hint": 2.978,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.67,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 319.52,
+        "last_above_threshold": 329.94,
+        "start_delta_seconds": 0.0,
+        "end_delta_seconds": 0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_f5a68d63c1_s1.wav",
+        "sha256": "2f00f36cac6ac7da672cebf7ff6ebea307ad7630113f73bec021b6c8da21db28",
+        "container_seconds": 10.848,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.848000"
+          }
+        ]
+      },
+      "assessment": "10.41秒/31词是现用药、相互作用和检查项目；多项列表需实际听分组，但 cue 无排程溢出。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 41,
+      "turn_id": "l49",
+      "scene": "s5",
+      "shot_id": "L22",
+      "speaker": "Kai",
+      "text": "What if I get muscle pain after starting it?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 331.6,
+      "cue_end_seconds": 333.59,
+      "cue_duration_seconds": 1.99,
+      "orthographic_words": 9,
+      "wps_hint": 4.523,
+      "gap_before_seconds": 1.67,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 331.63,
+        "last_above_threshold": 333.51,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": -0.08
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_9bba8c3301_s1.wav",
+        "sha256": "7797eda1051a762ba02f10764944d72fcca9aa877ecee04abfa7f80d9e431d92",
+        "container_seconds": 2.832,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "2.832000"
+          }
+        ]
+      },
+      "assessment": "1.99秒/9词、约4.52 WPS为全片最高，但只是一句日常短问且 muscle pain 已熟悉；重点听是否压缩，不能自动要求减速。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 42,
+      "turn_id": "l50",
+      "scene": "s5",
+      "shot_id": "L22",
+      "speaker": "Lin",
+      "text": "Contact your doctor about unexplained muscle pain or weakness. They can assess it and order tests if needed. They may adjust the dose, change the statin or consider another cholesterol-lowering medicine.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 333.94,
+      "cue_end_seconds": 344.45,
+      "cue_duration_seconds": 10.51,
+      "orthographic_words": 31,
+      "wps_hint": 2.95,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 2.15,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 333.99,
+        "last_above_threshold": 344.43,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.02
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_8785ca3644_s1.wav",
+        "sha256": "bd3a7d94823be4789c28485c6d7c54d75e505670c7e4ed5be623a75a783d4558",
+        "container_seconds": 10.848,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "10.848000"
+          }
+        ]
+      },
+      "assessment": "10.51秒/31词给出联系、评估与调整选项；0.35秒接话，后有2.15秒至警示补充。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 43,
+      "turn_id": "l51",
+      "scene": "s5",
+      "shot_id": "L24",
+      "speaker": "Lin",
+      "text": "Serious muscle injury is rare. But get medical help promptly for severe muscle pain, marked weakness or tea-colored urine. Don't try to push through it. Discuss your treatment with your doctor rather than stopping it long-term without follow-up.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 346.6,
+      "cue_end_seconds": 361.89,
+      "cue_duration_seconds": 15.29,
+      "orthographic_words": 38,
+      "wps_hint": 2.485,
+      "gap_before_seconds": 2.15,
+      "gap_after_seconds": 1.71,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 346.63,
+        "last_above_threshold": 361.86,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": -0.03
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_e723e0d9e7_s1.wav",
+        "sha256": "2adb5d6432a2c6db139d67a7f76daf267a6f26f59854d0241f7c73460d6bf14b",
+        "container_seconds": 15.744,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "15.744000"
+          }
+        ]
+      },
+      "assessment": "15.29秒/38词列严重症状和后续沟通，时长不短但信息关系重要；须真实听警示断句、否定与行动是否清楚。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "high",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 44,
+      "turn_id": "l34",
+      "scene": "s6",
+      "shot_id": "V29",
+      "speaker": "Kai",
+      "text": "Does lowering LDL actually mean fewer heart attacks? Have trials looked at that?",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 363.6,
+      "cue_end_seconds": 368.0,
+      "cue_duration_seconds": 4.4,
+      "orthographic_words": 13,
+      "wps_hint": 2.955,
+      "gap_before_seconds": 1.71,
+      "gap_after_seconds": 0.35,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 363.63,
+        "last_above_threshold": 368.0,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_2820090c9a_s1.wav",
+        "sha256": "34be96464fb8a83bde9e4eb264e585454ccf22fecd794a7602b2bb7d70004442",
+        "container_seconds": 5.232,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "5.232000"
+          }
+        ]
+      },
+      "assessment": "4.40秒/13词问已有机制能否带来实际获益，没有新增术语串。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 45,
+      "turn_id": "l35",
+      "scene": "s6",
+      "shot_id": "V29",
+      "speaker": "Lin",
+      "text": "Yes. Clinical trials have measured that. Groups receiving treatment that lowered LDL had fewer heart attacks and other cardiovascular problems.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 368.35,
+      "cue_end_seconds": 376.07,
+      "cue_duration_seconds": 7.72,
+      "orthographic_words": 20,
+      "wps_hint": 2.591,
+      "gap_before_seconds": 0.35,
+      "gap_after_seconds": 1.53,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 368.39,
+        "last_above_threshold": 376.03,
+        "start_delta_seconds": 0.04,
+        "end_delta_seconds": -0.04
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_0687eac801_s1.wav",
+        "sha256": "d506178d6c5c44847f3304ff5328f7eed3ae194903b084298ad58e386a7783f1",
+        "container_seconds": 8.16,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "8.160000"
+          }
+        ]
+      },
+      "assessment": "7.72秒/20词直接回答临床结果，速度提示低于多数解释句；不能据此判断实际重音。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 46,
+      "turn_id": "l36",
+      "scene": "s6",
+      "shot_id": "V33",
+      "speaker": "Lin",
+      "text": "But that's the average result across people in those studies. How much benefit you might get depends on your own situation.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 377.6,
+      "cue_end_seconds": 385.14,
+      "cue_duration_seconds": 7.54,
+      "orthographic_words": 21,
+      "wps_hint": 2.785,
+      "gap_before_seconds": 1.53,
+      "gap_after_seconds": 1.46,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 377.65,
+        "last_above_threshold": 385.04,
+        "start_delta_seconds": 0.05,
+        "end_delta_seconds": -0.1
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_4eb6a6f57e_s1.wav",
+        "sha256": "2f28ca24af27ebaca2e13a39427d269320a497f1b95398a62dadbae362e5b745",
+        "container_seconds": 8.064,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "8.064000"
+          }
+        ]
+      },
+      "assessment": "7.54秒/21词区分群体与个人，后有1.46秒至医生问题；文字可顺接。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 47,
+      "turn_id": "l39",
+      "scene": "s7",
+      "shot_id": "V35",
+      "speaker": "Lin",
+      "text": "A doctor will also ask whether you've had cardiovascular disease, and whether anyone in your family developed it at a young age. Those details help them judge how much lowering LDL might benefit you.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 386.6,
+      "cue_end_seconds": 398.23,
+      "cue_duration_seconds": 11.63,
+      "orthographic_words": 34,
+      "wps_hint": 2.923,
+      "gap_before_seconds": 1.46,
+      "gap_after_seconds": 2.37,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 386.63,
+        "last_above_threshold": 398.22,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": -0.01
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_020ff479/l_2efd07147a_s1.wav",
+        "sha256": "1fa162e947c995dc74ff816adb22b8239f732c037a957025d8a413f5cf5e1817",
+        "container_seconds": 12.048,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "12.048000"
+          }
+        ]
+      },
+      "assessment": "11.63秒/34词是两类病史和个人意义，列表有限且条理清楚；真实语音是否像讲课未听审。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    },
+    {
+      "order": 48,
+      "turn_id": "l40",
+      "scene": "s7",
+      "shot_id": "V36",
+      "speaker": "Kai",
+      "text": "I'll take my older reports too, and ask how long my LDL's been high and what that means for my risk.",
+      "text_matches_current_script": true,
+      "cue_start_seconds": 400.6,
+      "cue_end_seconds": 407.56,
+      "cue_duration_seconds": 6.96,
+      "orthographic_words": 21,
+      "wps_hint": 3.017,
+      "gap_before_seconds": 2.37,
+      "gap_after_seconds": null,
+      "signal_bounds_in_dry_preview": {
+        "first_above_threshold": 400.63,
+        "last_above_threshold": 407.56,
+        "start_delta_seconds": 0.03,
+        "end_delta_seconds": 0.0
+      },
+      "source_audio": {
+        "path": "edu_videos/tansuo/t11_inside_an_artery/previews/en200/audio/preview/en200/en/lines/v_50dd3567/l_ef15fd62c0_s1.wav",
+        "sha256": "fc12a6482445c5b486bba7fa20fa4522e217f4586bb5158254517ad72002b343",
+        "container_seconds": 7.632,
+        "streams": [
+          {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 1,
+            "duration": "7.632000"
+          }
+        ]
+      },
+      "assessment": "6.96秒/21词以本人行动收尾，语义来自已有长期暴露和个人风险；未新增知识包。",
+      "technical_status": "checked_no_determined_timing_blocker",
+      "listening_priority": "normal",
+      "auditory_status": "not_listened"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "oral-listening-01",
+      "kind": "uncompleted_required_verification",
+      "scope": "全部48句实际音轨",
+      "issue": "缺少实际听审，不能将当前口语项整体签为听觉通过。技术排程通过不能替代对自然语气、重音、发音、缩写及音乐掩蔽的听觉判断。",
+      "minimum_next_step": "由能够真实播放并听到当前绑定SHA音轨的审核者完成全48句听审并留实际结论；优先复听V06、V08/V10、V13/V15、V16、L16、L15/L20/L21/L22/L24。不要让作者或技术指标冒充听审。"
+    }
+  ],
+  "detected_text_or_timing_defect_blockers": [],
+  "minimal_repair_suggestions": [
+    {
+      "status": "none_required_by_current_evidence",
+      "suggestion": "保留已通过的48句文字及当前V06局部修复；未发现由cue/信号数据足以确定必须再改脚本或音轨的缺陷。"
+    },
+    {
+      "status": "conditional_only_after_listening",
+      "turn_id": "l49",
+      "shot_id": "L22",
+      "range_seconds": [
+        331.6,
+        344.45
+      ],
+      "suggestion": "先听1.99秒短问是否抢快。仅当实际听审确认不清或不自然时，可将此cue局部增加约0.4–0.6秒、顺移l50并减少同镜1.55秒尾部空白；保留文本并复核该镜，不因4.52 WPS数值先行修改。"
+    },
+    {
+      "status": "conditional_only_after_listening",
+      "turn_ids": [
+        "l07",
+        "l08",
+        "l09",
+        "l14",
+        "l18",
+        "l42",
+        "l32",
+        "l46",
+        "l48",
+        "l50",
+        "l51"
+      ],
+      "suggestion": "仅对实际听审确认的术语吞读、列表挤压或因果连接不清处增加局部停顿；不要对所有镜头统一机械减速。"
+    }
+  ],
+  "verdict": "text_and_timing_checked_listening_pending",
+  "text_verdict": "pass_carried_forward_same_sha",
+  "timing_verdict": "pass_technical_scope",
+  "actual_listening_verdict": "not_performed",
+  "science_verdict": "not_in_scope",
+  "visual_verdict": "not_in_scope",
+  "frozen": true
+}

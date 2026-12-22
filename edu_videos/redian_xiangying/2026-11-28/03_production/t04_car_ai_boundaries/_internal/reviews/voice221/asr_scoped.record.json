@@ -1,0 +1,104 @@
+{
+  "worker_id": "voice221_asr",
+  "stage": "voice221_scoped_review",
+  "role": "validator",
+  "status": "complete",
+  "reviewer": {
+    "identity": "Codex independent sub-agent /root/voice221_asr",
+    "model": "not exposed in task runtime; no model identity inferred",
+    "execution": "independent text comparison; no audio playback or external call"
+  },
+  "created_at": "2026-11-29T17:48:24.706500+08:00",
+  "scope": "27 English utterances: approved script vs existing remote Scribe v2 transcript; proper-name recognizability, key qualifiers/negations, dates/models/prices; measured timeline inspection only",
+  "inputs": [
+    {
+      "path": "C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\2026-11-28\\03_production\\t04_car_ai_boundaries\\script.en.md",
+      "sha256": "90e5a7bef0b2fa98aa9f4652275ccfd33f44c7d416733f7d6c2c48372b3b2e88"
+    },
+    {
+      "path": "C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\2026-11-28\\03_production\\t04_car_ai_boundaries\\audio\\voice221\\full_asr.json",
+      "sha256": "2de1339ce36e654352016cd0f67eb9681776c552c7e32bf737b2fd6b35d1e3c6"
+    },
+    {
+      "path": "C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\2026-11-28\\03_production\\t04_car_ai_boundaries\\audio\\voice221\\pronunciation.json",
+      "sha256": "9171d90337fe1a1ce75c95973359e18f7bcf36f49d06d72da6fc61fd6c1b2ed0"
+    },
+    {
+      "path": "C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\2026-11-28\\03_production\\t04_car_ai_boundaries\\production\\voice_pace221.json",
+      "sha256": "0b51a3396f01c077e54985df31d4352104aa152c7fac359080fde61bab9a6dff"
+    }
+  ],
+  "audio_identity": {
+    "path": "C:\\workspace\\micro-drama-platform\\edu_videos\\redian_xiangying\\2026-11-28\\03_production\\t04_car_ai_boundaries\\audio\\preview\\voice221fullpaced\\en\\preview.m4a",
+    "sha256": "31bbbf0bca9bb8117d9f3eac248b7ed90ca98ae8a941c6414743d531d132dfd6",
+    "matches_asr_source_and_pace": true
+  },
+  "findings": {
+    "critical_content_omission_detected_in_transcript": false,
+    "proper_names_recognizable_in_transcript": [
+      "Yinwang",
+      "Jin Yuzhi",
+      "Xingchi",
+      "Guangzhou",
+      "Deepal",
+      "Fang Nan",
+      "Huawei",
+      "ADS",
+      "AI LiDAR",
+      "S07",
+      "L07",
+      "BYD",
+      "God?s Eye"
+    ],
+    "asr_homophone_suspicions": [
+      {
+        "line": "l12",
+        "seconds": [
+          113.3,
+          121.12
+        ],
+        "script": "The exact date and additions still aren?t clear.",
+        "asr": "The exact date and editions still aren?t clear.",
+        "classification": "ASR lexical ambiguity; actual utterance not established",
+        "user_relisten": true,
+        "reason": "additions refers to future added features; editions would refer to variants and change the meaning. Unstressed initial vowels are close, so ASR alone does not establish mispronunciation."
+      }
+    ],
+    "pace_observations": {
+      "duration_seconds": 292.0,
+      "factor": 0.9,
+      "display_word_wpm_is_true_spoken_rate": false,
+      "denser_utterances_for_relisten": [
+        {
+          "line": "l04",
+          "seconds": [
+            35.52,
+            42.38
+          ]
+        },
+        {
+          "line": "l17",
+          "seconds": [
+            164.65,
+            177.21
+          ]
+        },
+        {
+          "line": "l22",
+          "seconds": [
+            218.65,
+            229.78
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "No audio listened to. Accent, stress, articulation, fluency, intonation, naturalness and perceived speed are unverified.",
+    "Existing remote ASR supplies recognition evidence only; correct transcription does not prove standard pronunciation.",
+    "display_word_wpm counts written whitespace units and undercounts expanded numbers, acronyms and hyphenated phrases; no phoneme-rate claim.",
+    "No language.en registration, full final approval, or factual re-verification."
+  ],
+  "overall": "Transcript preserves the key claims and boundaries; one additions/editions ambiguity merits user relistening. Actual listening remains unreviewed.",
+  "full_language_or_final_pass": false
+}

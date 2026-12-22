@@ -12,7 +12,7 @@ description: 经 Codex CLI 调内置 image_gen 出高质量图片（ChatGPT 订�
 ## 什么时候用
 
 - **2026-11-08 用户定：以后出图全部用 Codex（`tools/codex_image.py` / 各出图器 `--engine auto` 现在只用 Codex）；没有用户明确允许不用 ElevenLabs，ElevenLabs 失败也不再是自动回退的一环。** 下面关于 ElevenLabs 的说明只在用户允许时适用。
-- 旧规则（只在用户允许用 ElevenLabs 时适用）——出图顺序（follow-up 275，取代 270 的 Codex 优先）：默认 ElevenLabs，ElevenLabs 有任何 blocker（额度、审核、网络、超时）就用本脚本，不问用户（dota_yingxiong follow-up 066）；Codex 也可直接点名（出图器 `--engine codex`）；资产出图器（`gen_char_images` / `gen_bg_images` / `gen_bg_assets` / `gen_outfit_views` / `gen_equipment`）的 `--engine auto` 已按 ElevenLabs → Codex 自动调用本脚本，批量出资产走出图器即可；零散单张直接调本脚本。出图只有 Codex 与 ElevenLabs 两个选择，即梦只用于视频。
+- 所有图片的 `auto` 只走本脚本。ElevenLabs 须用户明确允许并显式点名，失败不换家；即梦不出图。批量资产使用各出图器的 `--engine auto`，零散单张直接调本脚本。
 - 视频不走这里；视频生成仍由用户决定。
 
 ## 步骤

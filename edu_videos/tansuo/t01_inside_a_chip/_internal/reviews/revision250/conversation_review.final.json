@@ -1,0 +1,600 @@
+{
+  "review_version": 2,
+  "rewrite_first": true,
+  "worker_id": "kimi-independent-conversation-reviewer-final",
+  "runtime": "kimi",
+  "independent": true,
+  "input_sha256": {
+    "script.md": "b4e7d0f39fec83360f381d4b28bad6feb981b7d5ac603d9d011c6d4c62f6f05f",
+    "script.en.md": "b8f5b936cd7b7088a660fb4c625d2a1a60c1106fa5b46892b77cfbb8ed749cb9"
+  },
+  "rows": [
+    {
+      "id": "l01",
+      "rewrite_first_zh": "这手机怎么这么厉害，什么 App 都跑得起来？",
+      "rewrite_first_en": "How does this phone manage to run all these apps?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "从日常使用体验随口发问，措辞和节奏都自然。",
+      "spoken_en_reason": "The single question is direct and conversational, with no unnatural split between two scripted questions.",
+      "intent_reason": "凯从手机能运行各种 App 的现象提出整段探索要回答的问题。",
+      "reason": "中英文都能直接引出 l02 的芯片回答，开场没有作者代问的赘余。"
+    },
+    {
+      "id": "l02",
+      "rewrite_first_zh": "这些程序，都是靠芯片跑起来的。",
+      "rewrite_first_en": "The chip is what runs all those programs.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "短答只给当前所需因果，不提前讲课。",
+      "spoken_en_reason": "The clipped answer is believable from a guide and leaves space for Kai's next question.",
+      "intent_reason": "林先指出芯片与程序运行的关系，暂不解构芯片。",
+      "reason": "回答与 l01 一一对应，也自然让凯在 l03 追问芯片本身。"
+    },
+    {
+      "id": "l03",
+      "rewrite_first_zh": "那芯片到底是个什么东西？",
+      "rewrite_first_en": "Okay, but what actually is a chip?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "像第一次听到这个名词后立刻追问，不装懂。",
+      "spoken_en_reason": "‘So’ ties the question directly to the previous answer and sounds spontaneous.",
+      "intent_reason": "凯需要从运行结果回到对象定义，给林进入芯片的理由。",
+      "reason": "中英文均顺接 l02，没有跳到后文才出现的知识。"
+    },
+    {
+      "id": "l04",
+      "rewrite_first_zh": "简单说，就是一片硅，上面塞满特别小的开关。走，咱们进去看看！",
+      "rewrite_first_en": "Picture a piece of silicon packed with tiny switches. Come on—let's go inside!",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "直观定义加共同探索邀请，符合林的向导身份。",
+      "spoken_en_reason": "The plain definition and energetic invitation are easy to deliver and remain in character.",
+      "intent_reason": "林回答 l03，并把两人的观察带入芯片内部。",
+      "reason": "后半句是对凯的邀请，不是镜头播报；l10 能承接进入后的观察。"
+    },
+    {
+      "id": "l10",
+      "rewrite_first_zh": "先别只看脚下这一个，抬头瞧瞧，上面还有好多层呢。",
+      "rewrite_first_en": "Don't just stare at that one switch. Look up—there's a whole stack above us.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "像林看见凯盯着脚下后给出即时提醒。",
+      "spoken_en_reason": "The guide reacts to Kai's attention and gives a simple visual direction in natural English.",
+      "intent_reason": "把注意从单个开关转到上方的层叠结构。",
+      "reason": "l11 直接描述抬头所见，刺激和反应完整。"
+    },
+    {
+      "id": "l11",
+      "rewrite_first_zh": "这么多线，还一层压着一层……咱们这是进了一栋楼啊？",
+      "rewrite_first_en": "Look at all these wires, stacked floor after floor. It's like we're inside a building.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘咱们跟进了栋楼似的’已修成通顺口语，保留了当场发现的感觉。",
+      "spoken_en_reason": "The fragmented observation and building comparison sound like someone taking in the space.",
+      "intent_reason": "凯确认自己看到层叠导线，并用楼的经验建立空间直觉。",
+      "reason": "一审中文句法问题已消除；l14 的‘对’可以确认这一观察。"
+    },
+    {
+      "id": "l14",
+      "rewrite_first_zh": "对，这些线是一层层架起来的。脚下的开关只记一句：一处电信号能控制另一处电流通断，里面没有会动的接点。看完它，咱们就看这些层。",
+      "rewrite_first_en": "Right, those wires are stacked in levels. Here's the one thing to remember about the switches: an electrical signal controls current elsewhere, without any moving contacts. Then we can look at the layers.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "三个短句分别承担确认、开关直觉和下一步引导；‘一处电的变化，控制另一处的电通不通’虽信息密，但顺序清楚，像向导当面讲解。",
+      "spoken_en_reason": "The turn is longer than a casual reply, but its sentence boundaries give the guide natural pauses and avoid one overloaded technical sentence.",
+      "intent_reason": "林先认可 l11 的层级观察，再给开关最低限度的直觉解释，最后把注意交还给层。",
+      "reason": "开头的层级确认没有原地停住，而是接到开关和后续观察；l15 因最后一句追问各层用途，衔接成立。一审的长句与转场问题未构成当前阻塞。"
+    },
+    {
+      "id": "l15",
+      "rewrite_first_zh": "那这些层各自管什么？",
+      "rewrite_first_en": "Then what does each of these layers do?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "已删掉宣布教学进度的‘先讲到这儿’，只剩凯真实想知道的问题。",
+      "spoken_en_reason": "The short follow-up directly accepts the guide's proposed focus on layers.",
+      "intent_reason": "凯把注意从单个开关转向刚看见的多层分工。",
+      "reason": "紧接 l14 的‘接着看这些层’，中英文都不再像作者控制篇幅。"
+    },
+    {
+      "id": "l16",
+      "rewrite_first_zh": "咱们从侧面切开看。最下面是开关，中间的细线负责连接，再往上还有粗一些的线。",
+      "rewrite_first_en": "Let's look at a cutaway. You can see the switches underneath, the fine connecting wires above them, and thicker wires higher up.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "改为两人共同‘切开看’，随后指认具体物件，已不是向制作端下分镜指令。",
+      "spoken_en_reason": "The three-part list remains, but it is a simple visual inventory rather than the previous abstract grouping-into-jobs lecture.",
+      "intent_reason": "林用剖面回应 l15，建立开关、细线和粗线的上下关系。",
+      "reason": "中文动作自然，英文保留可说的列举；l17 的立体发现与最下层确认都能接上。一审镜头播报 blocker 可关闭。"
+    },
+    {
+      "id": "l17",
+      "rewrite_first_zh": "我还以为就是一片平的，没想到里面还有上下几层。最底下这些就是开关？",
+      "rewrite_first_en": "I thought it was just a flat sheet. There's real depth in here—are those the switches at the bottom?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先纠正原先想象，再指着最下层确认，符合初次看剖面的反应。",
+      "spoken_en_reason": "‘There's depth to it’ avoids overly formal geometry language, and the final question sounds like a learner checking what he sees.",
+      "intent_reason": "凯确认立体结构，并让林解释最底层的作用。",
+      "reason": "l18 的肯定回答有明确落点，不是空转问答。"
+    },
+    {
+      "id": "l18",
+      "rewrite_first_zh": "对，App 里的每一步，最后都得由这儿的电路做出来。",
+      "rewrite_first_en": "Right. Whatever an app does, circuits down here ultimately carry it out.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先回答上一问，再说明用途，短而清楚。",
+      "spoken_en_reason": "The revised sentence is less cumbersome and keeps the guide's affirmation conversational.",
+      "intent_reason": "林说明程序步骤最终由底层电路执行。",
+      "reason": "信息足够触发 l19 关于开关如何连接其他地方的追问。"
+    },
+    {
+      "id": "l19",
+      "rewrite_first_zh": "可开关全在这儿，怎么跟芯片其他地方接上呢？",
+      "rewrite_first_en": "But how do these switches reach the rest of the chip?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前版本明确主语是‘这些开关’，比旧代词更清楚，仍是现场疑问。",
+      "spoken_en_reason": "The question is short, concrete, and grounded in the spatial arrangement just described.",
+      "intent_reason": "凯从底层执行功能自然追问它与别处的联系。",
+      "reason": "l20 分别给出就近与跨层连接，正面回应了问题。"
+    },
+    {
+      "id": "l20",
+      "rewrite_first_zh": "开关旁边的细线管近处，这些小柱管上下层之间的连接。",
+      "rewrite_first_en": "The fine wires handle nearby connections, while these little vertical links join one level to another.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前一句分清两类连接，没有先看再看的导览套式，也没有术语堆叠。",
+      "spoken_en_reason": "The concise parallel clauses are speakable and answer both nearby and vertical connectivity.",
+      "intent_reason": "林回应 l19，建立细线就近连接、小柱跨层连接的分工。",
+      "reason": "l20 本身已修订到位；但凯在 l21 仅把其中跨层半句再说一次，问题留到下一轮处理。"
+    },
+    {
+      "id": "l21",
+      "rewrite_first_zh": "那两条线要是交叉，就算连上了吗？",
+      "rewrite_first_en": "So if two wires cross, does that mean they're connected?",
+      "zh_verdict": "needs_changes",
+      "en_verdict": "needs_changes",
+      "spoken_zh_reason": "‘小柱就是跨层的接口，对吧’只把 l20 的‘小柱再把不同层接通’换成确认问句，没有产生新理解；‘接口’还比原讲解更术语化。",
+      "spoken_en_reason": "This repeats l20's ‘vertical links connect one level to the next’ almost proposition for proposition. Adding ‘right?’ makes it a scripted comprehension check rather than a new learner response.",
+      "intent_reason": "凯此刻可以顺着连接概念问交叉是否等于接通，既处理真实视觉疑问，也为 l26 的绝缘限定提供直接动机。",
+      "reason": "一审复述 blocker 尚未真正关闭：改成疑问语气没有改变信息仍在原地复读。l26 已准备好回答交叉问题，因此自写版本能让 l20—21—26 形成新的问题—回答链。"
+    },
+    {
+      "id": "l26",
+      "rewrite_first_zh": "不一定。线之间有绝缘材料，电不能随便穿过去，所以看着交叉也可能没接上。",
+      "rewrite_first_en": "Not necessarily. Insulation stops current from crossing directly, so two wires can cross without being connected.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先给绝缘的作用，再纠正视觉误判，口语顺序自然。",
+      "spoken_en_reason": "The revised ‘Just because … doesn't mean’ construction is idiomatic and much easier to say than the old subject phrase.",
+      "intent_reason": "林需要限定连接概念，防止凯把所有交叉线都当成导通。",
+      "reason": "当前句本身清楚；若 l21 改成交叉疑问，本轮会成为直接回答，旧复述修复也会同时改善相邻承接。"
+    },
+    {
+      "id": "l27",
+      "rewrite_first_zh": "所以只有在预留的位置用连接柱打通，上下两层才真的导通？",
+      "rewrite_first_en": "So the levels only conduct where one of those vertical links was built in?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "从交叉反例推到真正连接的条件，虽带总结性质，但包含凯自己整合出的正向规则。",
+      "spoken_en_reason": "The learner now uses a natural checking question; the passive expert statement from the first review is gone.",
+      "intent_reason": "凯确认交叉与真正导通的区别，并回收 l20 的连接柱概念。",
+      "reason": "中英文不再是替林补工程限定；l28 的‘对/Right’有明确确认对象。"
+    },
+    {
+      "id": "l28",
+      "rewrite_first_zh": "对。越往上，有些线越粗，能把信号送得更远，也有一些负责供电。",
+      "rewrite_first_en": "Right. The thicker wires higher up can carry signals farther, and some of them also deliver power.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘有些还负责供电’已替代旧‘承担一部分供电’，书面腔消除。",
+      "spoken_en_reason": "The short sentences make thickness, distance, and power easy to deliver without a dense list.",
+      "intent_reason": "林确认 l27，再解释上层粗线的信号与供电作用。",
+      "reason": "自然引出 l29 对实际层数的追问，一审中文措辞 blocker 已关闭。"
+    },
+    {
+      "id": "l29",
+      "rewrite_first_zh": "所以细线管近处，粗线管送远。那这些线实际有多少层？",
+      "rewrite_first_en": "So the fine wires connect nearby points, and the thicker ones carry signals farther. How many levels are there in practice?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "归纳服务于后面的真实疑问，不是独立复述上一句。",
+      "spoken_en_reason": "The recap is brief and directly motivates the numerical question at the end.",
+      "intent_reason": "凯需要确认前面三类结构是否等于实际三层。",
+      "reason": "l30 的回答有明确认知缺口，问答有推进。"
+    },
+    {
+      "id": "l30",
+      "rewrite_first_zh": "不一定，不同芯片差很多。先进芯片的金属线能有十几层；刚才说的是三种分工，不是总共只有三层。",
+      "rewrite_first_en": "It depends on the chip. Advanced chips can have more than a dozen metal wiring levels; those three groups were about jobs, not a literal total of three.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "先回答层数不固定，再澄清三部分与三层的区别，信息虽多但顺序符合问题。",
+      "spoken_en_reason": "The clauses answer Kai's exact misconception and allow a natural pause before the clarification.",
+      "intent_reason": "林给出实际层数范围，并保住按用途分类的解释价值。",
+      "reason": "必要限定不是人物突然背参数；l31 将明确认领这个误解。"
+    },
+    {
+      "id": "l31",
+      "rewrite_first_zh": "哦，是我把三种分工听成总共三层了。",
+      "rewrite_first_en": "Oh, I mixed up three kinds of jobs with three actual levels.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前版本只说凯自己错在哪里，不再重播三类工作或谈背诵。",
+      "spoken_en_reason": "Naming his own misunderstanding is a believable learner reaction and avoids another list recap.",
+      "intent_reason": "凯确认‘三类工作’与‘实际层数’不是同一回事。",
+      "reason": "一审复述和说教 blocker 已关闭，也给 l32 解释为何需要多层留下空间。"
+    },
+    {
+      "id": "l32",
+      "rewrite_first_zh": "开关太多，线没法全铺在一个平面上，只能往上分层接。",
+      "rewrite_first_en": "There are too many switches to fit all the wires on one flat level, so the connections have to spread upward.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "林直接解释原因，不再自己提问再自己回答。",
+      "spoken_en_reason": "The direct causal explanation sounds like a guide answering the underlying issue, not reading a lesson heading.",
+      "intent_reason": "说明导线为何必须向多个层级展开。",
+      "reason": "一审自问自答 blocker 已关闭；l33 的道路类比是凯对新原因的个人消化。"
+    },
+    {
+      "id": "l33",
+      "rewrite_first_zh": "所以路不够就往上架。那不同的 App，都是靠这些开关和线跑起来的吗？",
+      "rewrite_first_en": "So when the roads run out of room, you build up. And every app runs through these switches and wires?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "新问题回到凯开场关心的不同 App，比旧‘同一片地方管不同事’有明确经验来源。",
+      "spoken_en_reason": "The road analogy responds to l32, and the app question reconnects the physical structure to Kai's original curiosity.",
+      "intent_reason": "凯确认所有 App 是否共用这些物理结构，为林展示不同工作区提供入口。",
+      "reason": "l34 以俯视分区扩展回答，虽不是简单‘是’，但属于合理引导，不再是硬塞下一节标题。"
+    },
+    {
+      "id": "l34",
+      "rewrite_first_zh": "咱们从上面看。除了上下分层，表面还分成不同区域，负责不同的活。",
+      "rewrite_first_en": "Look at it from above. Besides the layers, the surface is divided into regions that handle different jobs.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘我们从正上方向下看’是在邀请凯共同观察，不再出现‘把镜头转到’。",
+      "spoken_en_reason": "The guide addresses Kai's viewpoint directly and gives the new visual information concisely.",
+      "intent_reason": "林通过改变观察角度回答 l33：同样的开关和线还按区域承担不同工作。",
+      "reason": "一审中文镜头播报 blocker 已关闭；l35 的城市地图类比有当前观察作依据。"
+    },
+    {
+      "id": "l35",
+      "rewrite_first_zh": "这么看真像张城市地图，每个区都有自己的活。",
+      "rewrite_first_en": "From up here it looks like a city map, with every district doing its own job.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "是凯看见俯视图后的即时类比，短而具体。",
+      "spoken_en_reason": "The city-map image naturally expresses the new regional division without technical phrasing.",
+      "intent_reason": "凯用城市分区理解芯片表面的功能分区。",
+      "reason": "与前面的道路和楼层直觉一致，l36 的‘对’有真实确认对象。"
+    },
+    {
+      "id": "l36",
+      "rewrite_first_zh": "对，咱们挑几个最关键的区域看看。",
+      "rewrite_first_en": "Exactly. Let's focus on a few of the key regions.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前只负责认可类比并选择参观对象，不再第三次解释什么是分区。",
+      "spoken_en_reason": "The single concise sentence is a natural guide response rather than another definition of regions.",
+      "intent_reason": "林把全景观察收束到几个重要工作区。",
+      "reason": "与 l37 都有‘看’，但本轮选对象、下一轮确定逐个看及打开 App 的观察目标，功能不同，不构成原来的双轮定义复述。"
+    },
+    {
+      "id": "l37",
+      "rewrite_first_zh": "那挨个看的时候，顺便看看我打开 App，它们都在忙什么。",
+      "rewrite_first_en": "Let's go through them individually and see what happens when I open an app.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯主动确定参观方式，并把分区与自己的 App 体验重新连上。",
+      "spoken_en_reason": "The request adds order and purpose to l36's selection rather than merely repeating it.",
+      "intent_reason": "凯推动逐区观察，并提出打开 App 这一具体观察任务。",
+      "reason": "l36—37 当前是选择和行动目的的短衔接，可接受；l38 随即开始第一个区域。"
+    },
+    {
+      "id": "l38",
+      "rewrite_first_zh": "先看通用计算区。程序里各种不同的活，很多都交给它，尤其是要连续决定下一步做什么的时候。",
+      "rewrite_first_en": "Start with the general-purpose area. It handles many kinds of program steps, especially when the program has to make one decision after another.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘很多不同的活都交给它’已经比旧‘由它接着做’自然，后一限定也能直接听懂。",
+      "spoken_en_reason": "The plain explanation of sequential decisions keeps the technical label grounded in speech.",
+      "intent_reason": "林介绍第一个区域及其处理多种程序步骤、连续判断的作用。",
+      "reason": "一审中文书面腔 blocker 已关闭；l39 将用游戏图形提出真实边界问题。"
+    },
+    {
+      "id": "l39",
+      "rewrite_first_zh": "那游戏画面也都归这个通用计算区管吗？",
+      "rewrite_first_en": "What about a game's graphics? Are those all handled here too?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯不再复述定义和解释名称，而是拿一个具体任务测试‘通用’的边界。",
+      "spoken_en_reason": "The question gives Kai a genuine reason to speak and directly sets up the graphics area in l40.",
+      "intent_reason": "凯想确认通用计算区是否也包办游戏图形。",
+      "reason": "这是有信息缺口的问题，l40 用新区域的能力作答，一审复述 blocker 已关闭。"
+    },
+    {
+      "id": "l40",
+      "rewrite_first_zh": "图形区更适合干这个：它能把许多相似的计算同时做，游戏光影正用得上。",
+      "rewrite_first_en": "The graphics area is built for that kind of work: lots of similar calculations at once, which game visuals need.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "用游戏光影直接回应上一问，能力解释简短。",
+      "spoken_en_reason": "The sentence supplies the new graphics area and its capability without restating the general-purpose definition.",
+      "intent_reason": "林说明图形工作并非只依赖通用区，并介绍图形区的并行计算特点。",
+      "reason": "与 l39 构成真正问题—回答，l41 可继续把能力应用到画面变化。"
+    },
+    {
+      "id": "l41",
+      "rewrite_first_zh": "所以游戏里很多地方同时变化，就是图形区把一批相似的计算一起做了？",
+      "rewrite_first_en": "So when lots of the game picture changes together, this area is doing many similar calculations at the same time?",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前是凯把并行能力应用到具体画面现象后的确认，不是把 l38 和 l40 并排背一遍。",
+      "spoken_en_reason": "The learner applies the new mechanism to a familiar visual experience, so the question adds a personal inference.",
+      "intent_reason": "凯确认图形区的并行计算如何解释游戏画面的同时更新。",
+      "reason": "一审双区对照复述 blocker 已关闭；问题有具体体验作新内容。"
+    },
+    {
+      "id": "l42",
+      "rewrite_first_zh": "拍照时，这一区把镜头收到的信息变成照片，还能把暗处处理得更清楚、颜色调得更自然。",
+      "rewrite_first_en": "When you take a photo, this area turns what the camera captures into a picture, improving dark details and colors.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "从熟悉的拍照动作进入，再举暗处和颜色两个可见效果。",
+      "spoken_en_reason": "The revised two-sentence version gives the guide a natural pause between process and examples.",
+      "intent_reason": "林介绍图像处理区的输入、输出及常见改善。",
+      "reason": "l43 的夜景联想直接由暗处处理触发，承接顺畅。"
+    },
+    {
+      "id": "l43",
+      "rewrite_first_zh": "所以夜景照片不是只靠镜头拍出来的，这一区也在后面处理。",
+      "rewrite_first_en": "So a night photo isn't just the lens doing the work. This area processes it too.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘不是只靠镜头’已去掉旧拟人搭配，保留凯自己的夜景联想。",
+      "spoken_en_reason": "The specific night-photo application sounds like a learner connecting the explanation to experience.",
+      "intent_reason": "凯修正照片完全由镜头决定的直觉，确认图像处理区的贡献。",
+      "reason": "新增夜景场景使归纳有认知推进，不属于原地复述。"
+    },
+    {
+      "id": "l44",
+      "rewrite_first_zh": "还有些区域专门把 AI 任务算得更快，比如认出照片里的人和东西；程序会决定什么时候用它们。",
+      "rewrite_first_en": "Some regions speed up AI work, like recognizing people and objects in photos. The program decides when to use them.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘让任务跑得更快’比‘加速任务’口语，例子和程序安排也清楚。",
+      "spoken_en_reason": "The wording is plain, and the second sentence supplies the usage condition without an awkward caveat.",
+      "intent_reason": "林介绍 AI 区域及程序决定是否调用的关系。",
+      "reason": "新区域、新例子与必要限定构成完整导览话轮。"
+    },
+    {
+      "id": "l45",
+      "rewrite_first_zh": "工作区旁边还有临时记忆区，马上要用的数据就放在附近，省得总跑远处拿。",
+      "rewrite_first_en": "There's also temporary memory near the work areas, holding the data they need right away so they don't have to fetch it from farther away.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘旁边’和‘远处拿’用空间关系解释临时记忆，符合现场说法。",
+      "spoken_en_reason": "The sentence remains easy to follow because it describes one location and one reason for it.",
+      "intent_reason": "林说明临时记忆区给当前工作提供就近数据。",
+      "reason": "l46 的长期存储区分有本轮作依据，不是凭空反驳。"
+    },
+    {
+      "id": "l46",
+      "rewrite_first_zh": "明白，它不是长期存照片的地方，只是把当前要用的数据备好。",
+      "rewrite_first_en": "Got it—it isn't long-term photo storage; it just keeps data ready for the current work.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯用长期照片作对照，确认临时用途，口语自然。",
+      "spoken_en_reason": "The concise distinction between long-term storage and current work avoids the older anthropomorphic wording.",
+      "intent_reason": "凯确认临时记忆区的期限和减少等待的作用。",
+      "reason": "包含长期/临时的新对照，不是把 l45 原样再说一次。"
+    },
+    {
+      "id": "l47",
+      "rewrite_first_zh": "可这些区域怎么知道下一步做什么？得靠程序。你下载的 App，里面就是人写好的一整套步骤。",
+      "rewrite_first_en": "What tells each area its next job? The program does. Every app contains a sequence of steps that people wrote.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "虽然仍是林自设问题，但它明确指出各区域协作所需的新信息，不再反驳凯从未表达的‘一句话拍照’误解。",
+      "spoken_en_reason": "The rhetorical question now exposes a real coordination gap, and the answer follows in plain spoken English.",
+      "intent_reason": "林从区域能力过渡到程序如何安排先后步骤。",
+      "reason": "当前自问有明确教学动机且顺势回答，不是旧课件式‘还差一样’或虚构误解；一审 blocker 可关闭。"
+    },
+    {
+      "id": "l48",
+      "rewrite_first_zh": "所以芯片不是自己猜我要什么，是照着程序的步骤往下做。",
+      "rewrite_first_en": "So the chip isn't figuring out what I want; it's following the program's steps.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯简短确认程序与芯片的关系，语气自然。",
+      "spoken_en_reason": "The extra clause about choices in different situations has been removed, leaving a concise learner realization.",
+      "intent_reason": "凯确认芯片执行程序步骤，而非自行理解用户意图。",
+      "reason": "中英文信息已对齐，旧英文额外专业限定 blocker 已关闭。"
+    },
+    {
+      "id": "l49",
+      "rewrite_first_zh": "对。你一点拍照，程序就把镜头信息送去图像处理区，也把马上要用的数据放进临时记忆区。",
+      "rewrite_first_en": "Right. Tap the shutter, and the program sends camera data to the image processor and puts the data it needs right away into temporary memory.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "以一次点击把程序、图像区和记忆区串成操作顺序，信息多但方向明确。",
+      "spoken_en_reason": "Splitting the routing into two sentences makes the process more speakable and easier to follow.",
+      "intent_reason": "林用拍照实例展示程序怎样调度区域和临时数据。",
+      "reason": "新例子推动认知，l50 能自然补出屏幕上看到结果的末步。"
+    },
+    {
+      "id": "l50",
+      "rewrite_first_zh": "处理完，照片再送到屏幕。原来我看到的这一张，是几个区域一起做出来的。",
+      "rewrite_first_en": "Once it's processed, the photo goes to the screen. So the picture I see comes from several areas working together.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯顺着流程补出最后一步，再联系自己的拍照结果。",
+      "spoken_en_reason": "The short process statement and personal conclusion remain conversational and add the final output.",
+      "intent_reason": "凯完成拍照链路，并认识多区域协作的结果。",
+      "reason": "有具体例子支撑的总结有推进，不属于机械复述。"
+    },
+    {
+      "id": "l51",
+      "rewrite_first_zh": "玩游戏也是一样：有的管规则，有的管画面，临时记忆区在中间给它们传数据。",
+      "rewrite_first_en": "A game works the same way: one area handles rules, another handles graphics, and temporary memory keeps data moving between them.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "平行结构对应真实分工，例子短，没有继续堆无关区域。",
+      "spoken_en_reason": "The parallel clauses are natural in an explanation, and data movement gives the example a concrete mechanism.",
+      "intent_reason": "林用游戏证明同样的协作模式适用于另一常见 App。",
+      "reason": "新增应用场景，不是把拍照流程换名复读。"
+    },
+    {
+      "id": "l52",
+      "rewrite_first_zh": "原来我随便点一下，里面就有这么多区域一起忙。",
+      "rewrite_first_en": "It's amazing that one simple tap gets all these regions working together.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前只保留凯对一次点击背后协作的个人发现，不再复述程序、开关和区域定义。",
+      "spoken_en_reason": "The single reaction ties the examples back to Kai's own action without delivering another system summary.",
+      "intent_reason": "凯把拍照和游戏的共同协作机制落到自己的触屏体验。",
+      "reason": "一审总结腔已消除；l57 转向整块芯片全景，观察尺度有变化。"
+    },
+    {
+      "id": "l57",
+      "rewrite_first_zh": "从这里能看到整块芯片了。开关、导线和各个区域，谁也不能独自把任务做完。",
+      "rewrite_first_en": "From here you can take in the whole chip. None of these parts—the switches, the wires, or the regions—can handle the job alone.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘现在能看到整块芯片了’描述两人的共同视野，不再命令拉镜头。",
+      "spoken_en_reason": "The camera command is gone, and the whole-chip observation gives the guide a natural reason to speak.",
+      "intent_reason": "林从具体 App 例子拉回全景，强调开关、导线和区域必须按任务协作。",
+      "reason": "l52 是个人触屏反应，本轮是全景结构关系，层次不同；一审镜头播报 blocker 已关闭。"
+    },
+    {
+      "id": "l58",
+      "rewrite_first_zh": "我看见了，它既有一层层的上下结构，表面也按区域分了工。",
+      "rewrite_first_en": "I can see it now—the vertical stack and the different regions across the surface exist together.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯只说自己现在看清的两种空间结构，没有再回到‘不是一片只会开关的硅’的旧误解。",
+      "spoken_en_reason": "The turn gives Kai a concise visual realization rather than repeating every component and coordination rule from l57.",
+      "intent_reason": "凯确认上下分层与表面分区同时存在。",
+      "reason": "l57 强调协作，l58 强调空间结构，两轮不再互为同义复述；旧 blocker 已关闭。"
+    },
+    {
+      "id": "l59",
+      "rewrite_first_zh": "它们一起干活，还得对上节奏。时钟负责这个拍子，不是用来看时间。有些手机芯片一秒几十亿拍，但每个开关不必每拍都变。",
+      "rewrite_first_en": "All this coordination needs a shared rhythm. The clock supplies it. Some phone chips run billions of cycles a second, though not every switch changes on every cycle.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "首句先把时钟与区域节奏配合连起来，再给定义、数量和限定，已不再无提示跳转。",
+      "spoken_en_reason": "The opening ‘stay in step’ creates the missing transition, and shorter sentences keep the number and qualification speakable.",
+      "intent_reason": "林解释多区域协作所需的共同节奏，并给手机芯片速度一个直觉尺度。",
+      "reason": "一审时钟跳转与单句信息堆叠 blocker 已关闭；l60 的惊讶有明确数字作刺激。"
+    },
+    {
+      "id": "l60",
+      "rewrite_first_zh": "几十亿拍？难怪我一碰屏幕，它就能飞快地执行那么多步骤。",
+      "rewrite_first_en": "Billions every second? That explains why it can get through so many steps the moment I touch the screen.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯先对数字惊讶，再联系触屏速度，像真实抓到一个直观意义。",
+      "spoken_en_reason": "The reaction is spontaneous and avoids merely repeating the clock definition.",
+      "intent_reason": "凯把时钟频率换算成日常触屏体验中的速度感。",
+      "reason": "重复数字是惊讶所需，不是无效复述；与 l59 衔接自然。"
+    },
+    {
+      "id": "l61",
+      "rewrite_first_zh": "所以你最初那个问题，答案不是一个聪明的开关，而是程序、层层连线和不同区域一起跑。",
+      "rewrite_first_en": "So the answer to your first question isn't a clever switch. It's programs, connections across layers, and specialized regions working as one system.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "明确说‘回到你最初的问题’，让这次总结承担首尾回扣，而不是无目的地再讲一遍。",
+      "spoken_en_reason": "The explicit return to Kai's opening question gives the summary a conversational purpose and a clear endpoint.",
+      "intent_reason": "林用已经看过的结构回答 l01，完成认知闭环。",
+      "reason": "这是全段必要收束；l62 已改为个人视觉想象，不再把同一三项列表复述一次。"
+    },
+    {
+      "id": "l62",
+      "rewrite_first_zh": "现在我再拿起手机，脑子里能想象里面的层和区域正在一起工作。",
+      "rewrite_first_en": "When I pick up my phone now, I can imagine the layers and regions working together inside.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "当前说的是凯以后看手机时的主观画面，不是‘我知道里面有什么’后重新报组成。",
+      "spoken_en_reason": "The personal image supplies a new emotional and experiential response instead of a second recap of l61.",
+      "intent_reason": "凯表达自己获得的持久心智图像，给探索一个个人落点。",
+      "reason": "一审 l61—62 双重复述 blocker 已关闭，两个话轮分别是回扣开场与个人变化。"
+    },
+    {
+      "id": "l66",
+      "rewrite_first_zh": "这些开关和线是在硅片上一起制造出来的，每层还得对准，不是后来再一件件装上去。",
+      "rewrite_first_en": "The switches and wires are built together on the silicon, with every layer aligned, rather than being assembled piece by piece later.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "已去掉无人提过的镊子误解，直接给一起制造和逐层对准的新事实。",
+      "spoken_en_reason": "The statement is concise and presents manufacturing facts without setting up an unmotivated strawman.",
+      "intent_reason": "林提供制造方式及对准要求，为凯的难度反应和下次请求建立知识来源。",
+      "reason": "一审虚构误解 blocker 已关闭；l67 现在使用的信息都来自本轮。"
+    },
+    {
+      "id": "l67",
+      "rewrite_first_zh": "东西这么小，层又这么多，还得逐层对准，做起来肯定特别难。",
+      "rewrite_first_en": "With everything that tiny and every layer needing to line up, making the whole thing must be incredibly hard.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯只是消化 l66 刚听到的微小、多层和对准要求，再表达难度感受，不再提前讲未教过的制造知识。",
+      "spoken_en_reason": "Although it echoes the new facts, the repetition supports a believable reaction of awe rather than an expert engineering lecture.",
+      "intent_reason": "凯对刚了解的制造要求产生难度直觉，为提出下次看制造蓄力。",
+      "reason": "一审未学先知 blocker 已关闭；l68 接着表达参观愿望，动作链完整。"
+    },
+    {
+      "id": "l68",
+      "rewrite_first_zh": "下次我想去看看，这些开关和一层层的线究竟怎么做出来。",
+      "rewrite_first_en": "Next time, I want to see how they actually build these switches and layers of wiring.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "凯把刚产生的难度感转成明确的下一步愿望，像自己的选择。",
+      "spoken_en_reason": "The request follows naturally from l67 and gives the guide something concrete to accept.",
+      "intent_reason": "凯提出下一次观察制造过程的行动目标。",
+      "reason": "连续两个凯话轮分别是感叹和请求，功能清楚，不需要插入林的填充回应。"
+    },
+    {
+      "id": "l69",
+      "rewrite_first_zh": "好，那就这么约好了，下次看它们怎么制造。",
+      "rewrite_first_en": "Deal. Next time, we'll go see the manufacturing process.",
+      "zh_verdict": "pass",
+      "en_verdict": "pass",
+      "spoken_zh_reason": "‘好，说定了’直接答应，短句不再总结整集内容。",
+      "spoken_en_reason": "The concise acceptance is natural and avoids the previous two-part episode recap.",
+      "intent_reason": "林接受 l68 的约定，让本次探索以明确的下次目标结束。",
+      "reason": "当前收尾简洁、 responsive，与 l67—68 的难度反应和参观请求衔接完整。"
+    }
+  ],
+  "blockers": [
+    {
+      "ids": ["l21"],
+      "languages": ["zh", "en"],
+      "type": "residual_immediate_recap",
+      "issue": "l21 仅将 l20 已说明的‘小柱连接不同层’改为‘对吧/right?’确认，信息没有推进；中文还额外换成更术语化的‘接口’。建议改问两条线交叉是否就算连接，使 l26 的绝缘与交叉限定成为直接回答。"
+    }
+  ],
+  "summary": {
+    "overall_verdict": "needs_changes",
+    "rows_reviewed": 51,
+    "languages_reviewed": ["zh", "en"],
+    "resolved_old_blockers": [
+      "l11 中文句法、l15 作者控制篇幅、l16 动作播报与授课腔、l27 英文工程腔、l28 中文书面供电表述均已解除。",
+      "l31、l39、l41、l52、l58、l62 已通过自我纠错、真实问题、具体应用或个人反应摆脱原地复述。",
+      "l32 自问自答、l33 硬转分区、l34/l57 镜头播报、l47 虚构误解、l48 英文额外限定均已修订。",
+      "l59 已补区域节奏到时钟的动机；l61—62 已分开首尾回扣与个人心智画面。",
+      "l66 先给一起制造与对准事实，l67 再表达难度，l68—69 形成自然的请求与约定，制造难点不再未学先知。"
+    ],
+    "remaining_findings": [
+      "唯一剩余 blocker 是 l21 中英文对 l20 跨层连接半句的确认式复读。",
+      "l36—37 虽连续使用‘看/Let's’，但分别负责选区域和确定逐个观察 App 的目的，本轮不判为 blocker。",
+      "l14 信息较多但分句与停顿合理，l47 的自设问题已对应真实协调信息缺口，均不沿用一审过度宽泛的长句或自问判断。",
+      "未发现连续填充词、人物播报镜头、未学先知或中英文额外知识不对齐的新问题。"
+    ]
+  }
+}

@@ -8,7 +8,7 @@ description: 短剧人物资产补齐：立绘、4 秒建立视频、三视图�
 # 人物资产一条龙
 
 **调用前关卡**：独立补资产和旧剧续跑也遵 `CONVENTIONS.md` § 外部服务请求审计（全局必经）；先读 `.agents/references/project/paid_services.md`，由已接入的生成器先记录请求再调用服务，归属本剧/系列的 characters 日志。已有产物跳过不等于后续调用可免审计。
-新生成的声音资产默认走 [Suno 音频入口](../ai-videos-pipeline/modules/sound.md)，先查 capabilities。当前不支持精确对白/声线克隆时记为缺口，不拿唱歌替代声样，也不自动换本地语音模型；已有真实声样与视频音轨可继续复用。
+新生成的声音资产统一调度 [media_generation_service](../../references/project/media_generation_service.md)，从当前目录选择非本地能力。服务缺能力时记缺口，不使用本地 GPU／模型或替代入口；已有真实声样与视频音轨可继续复用。
 
 Kimi 中用 `/skill:ai-videos-char-assets <剧目录名>`，Codex 中用 `$ai-videos-char-assets <剧目录名>`；也可自然语言指定本 skill。
 
@@ -19,9 +19,9 @@ Kimi 中用 `/skill:ai-videos-char-assets <剧目录名>`，Codex 中用 `$ai-vi
 
 **全剧命名规则**：所有剧（含旧剧续跑、系列共享资产）、所有character今后的新建/补齐/重生成/抽帧/导入三视图和声样，必须使用下述front/side/back/audio文件名。`{角色}`取角色目录名；历史文件只兼容读取，不作为新输出命名依据。生成器及导入器不得把新文件改回数字名或中文方向后缀。
 
-每个已入画人物交付当前造型三张PNG与实际声样MP3，文件统一为 `views/{角色}_front.png`、`{角色}_side.png`、`{角色}_back.png`、`{角色}_audio.mp3`；换装子目录用 `{造型键}_front/side/back.png`，复用本角色声样。不因文件数或新文件名宣称方向质量通过；不从建立视频的示例句推导当前剧情。编译时每个出场人物上传三视图合图与声样，见 [参考](../ai-videos-pipeline/modules/prompts-references.md) 与 [资产](../ai-videos-pipeline/resources/assets.md)；请求留痕沿用 paid_services.md。
+每个已入画人物交付当前造型三张PNG与实际声样MP3，文件统一为 `views/{角色}_front.png`、`{角色}_side.png`、`{角色}_back.png`、`{角色}_audio.mp3`；换装子目录用 `{造型键}_front/side/back.png`，复用本角色声样。不因文件数或新文件名宣称方向质量通过；不从建立视频的示例句推导当前剧情。编译时上传每个出场人物的三视图合图，声样只给本镜实际说话的人，见 [参考](../ai-videos-pipeline/modules/prompts-references.md) 与 [资产](../ai-videos-pipeline/resources/assets.md)；请求留痕沿用 paid_services.md。
 
-**三视图合图交接（2026-10-03，follow-up 102）**：所有剧、所有character今后的资产流程在三张源图齐备后，用 `python tools/character_sheet.py ai_videos/{剧}` 确定性拼接；左front、中side、右back，原像素保留，尺寸不同时等宽格内居中补边，不裁切/拉伸/重画。基础输出 `views/{角色目录名}_views.png`，换装输出 `{造型键}_views.png`；三张源图及 `_audio.mp3` 保留。合图内写源图SHA，源图改变须重建合图；每人只上传合图与声样，不同时上传三张单图；缺合图或源指纹过期即阻碍编译。合图三格代表同一角色三个角度；原图朝向质量问题仍须单独验收。
+**三视图合图交接（2026-10-03，follow-up 102）**：所有剧、所有character今后的资产流程在三张源图齐备后，用 `python tools/character_sheet.py ai_videos/{剧}` 确定性拼接；左front、中side、右back，原像素保留，尺寸不同时等宽格内居中补边，不裁切/拉伸/重画。基础输出 `views/{角色目录名}_views.png`，换装输出 `{造型键}_views.png`；三张源图及 `_audio.mp3` 保留。合图内写源图SHA，源图改变须重建合图；每人只上传合图，不同时上传三张单图；只有本镜说话者另传声样；缺合图或源指纹过期即阻碍编译。合图三格代表同一角色三个角度；原图朝向质量问题仍须单独验收。
 
 ## 流程
 

@@ -1,0 +1,1 @@
+请帮我research最近youtube， tiktok，抖音最火的topic，选择最适合做ai视频的一个topic，然后直接帮我制作视频，全程不要问我任何问题，直接做到正片出片为止。

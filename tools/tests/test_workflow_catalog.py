@@ -16,11 +16,20 @@ def catalog() -> dict:
     }
 
 
+def write_sources(root: Path, data: dict) -> None:
+    for source in data["sources"]:
+        path = root / source["path"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x", encoding="utf-8")
+
+
 def test_fix_compacts_groups_and_sources_and_appends_new(tmp_path: Path) -> None:
+    data = catalog()
+    write_sources(tmp_path, data)
     (tmp_path / "refs").mkdir()
     (tmp_path / "refs" / "old.md").write_text("x", encoding="utf-8")
     (tmp_path / "refs" / "new.md").write_text("x", encoding="utf-8")
-    result = plan(catalog(), repo=tmp_path, home=tmp_path / "home")
+    result = plan(data, repo=tmp_path, home=tmp_path / "home")
     assert [group["number"] for group in result.groups] == ["1.1", "1.2"]
     assert result.numbers == {
         "repo:a.md": "1.1.1",
@@ -34,6 +43,7 @@ def test_sub_pages_number_under_their_parent(tmp_path: Path) -> None:
     data["sources"] += [{"path": "a2.md", "group": "story", "parent": "a.md"}, {"path": "a1.md", "group": "story", "parent": "a.md"},
                         {"path": "b.md", "group": "story"}]
     data["source_numbers"].update({"repo:a1.md": "1.1.2.1", "repo:b.md": "1.1.3"})
+    write_sources(tmp_path, data)
     result = plan(data, repo=tmp_path, home=tmp_path)
     assert {key: result.numbers[key] for key in ("repo:a.md", "repo:a1.md", "repo:a2.md", "repo:b.md")} == {
         "repo:a.md": "1.1.1", "repo:a1.md": "1.1.1.1", "repo:a2.md": "1.1.1.2", "repo:b.md": "1.1.2"}
@@ -41,6 +51,7 @@ def test_sub_pages_number_under_their_parent(tmp_path: Path) -> None:
 
 def test_clean_catalog_has_no_problems(tmp_path: Path) -> None:
     data = catalog()
+    write_sources(tmp_path, data)
     first = plan(data, repo=tmp_path, home=tmp_path)
     data["groups"], data["source_numbers"] = first.groups, first.numbers
     assert plan(data, repo=tmp_path, home=tmp_path).problems == []
@@ -71,7 +82,17 @@ def test_overview_group_is_numbered_zero_and_keeps_module_numbers(tmp_path: Path
     data["groups"].insert(0, {"id": "overview", "number": "", "category": "ai", "overview": True})
     data["sources"].append({"path": "map.json", "group": "overview"})
     data["source_numbers"]["repo:map.json"] = "1.0.1"
+    write_sources(tmp_path, data)
     result = plan(data, repo=tmp_path, home=tmp_path)
     assert [group["number"] for group in result.groups] == ["1.0", "1.1", "1.2"]
     assert result.numbers["repo:map.json"] == "1.0.1" and result.numbers["repo:a.md"] == "1.1.1"
 
+
+
+def test_missing_and_duplicate_repo_sources_are_rejected(tmp_path: Path) -> None:
+    data = catalog()
+    data["sources"].append(dict(data["sources"][0]))
+    result = plan(data, repo=tmp_path, home=tmp_path / "home")
+    assert "源文件不存在 repo:a.md" in result.problems
+    assert "源文件不存在 repo:moved.md" in result.problems
+    assert "重复源 repo:a.md" in result.problems

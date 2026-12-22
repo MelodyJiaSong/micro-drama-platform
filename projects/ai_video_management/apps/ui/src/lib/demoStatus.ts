@@ -44,9 +44,10 @@ function watch(): void {
 }
 
 /** 人物目录 → 定版信息；没有定版的人物不在表里。 */
-export function useDemoStatus(): DemoStatusMap {
+export function useDemoStatus(enabled = true): DemoStatusMap {
   const [map, setMap] = useState<DemoStatusMap>(current);
   useEffect(() => {
+    if (!enabled) return;
     listeners.add(setMap);
     watch();
     if (current === EMPTY) void load(); else setMap(current);
@@ -54,7 +55,7 @@ export function useDemoStatus(): DemoStatusMap {
       listeners.delete(setMap);
       if (listeners.size === 0 && unsubscribe) { unsubscribe(); unsubscribe = null; }
     };
-  }, []);
+  }, [enabled]);
   return map;
 }
 

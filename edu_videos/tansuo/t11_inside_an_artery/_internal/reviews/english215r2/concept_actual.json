@@ -1,0 +1,596 @@
+{
+  "worker_id": "/root/en211_concept",
+  "stage": "english215r2_targeted_actual_concept_review",
+  "role": "validator",
+  "level": "concept/science",
+  "runtime": "Codex",
+  "model": "not exposed by this runtime",
+  "independent": true,
+  "status": "complete",
+  "checked_by_reviewer": true,
+  "reviewed_at": "2026-11-29T09:14:16.203424+00:00",
+  "scope": "12 replacement sources only; actual remote ASR meaning, negation, abbreviations and terminology; no listening",
+  "input_manifest": "reviews/english215r2/cases.json",
+  "input_manifest_sha256": "fb852e760793655b2d68897d400457db224612b27a81cd9e4058b6f1f041b79c",
+  "prior_report": "reviews/english215/concept_actual.json",
+  "prior_report_sha256": "b767967feb11efa1ed74035879ce3e6f30a37ddda4eb07e1a6d738c59761fb00",
+  "coverage": {
+    "source_cases": 12,
+    "parent_shots": 10,
+    "dialogue_lines": 13,
+    "case_ids": [
+      "V06A",
+      "V10",
+      "V12B",
+      "V13",
+      "V16",
+      "L16",
+      "L15A",
+      "L15B",
+      "V20B",
+      "L20",
+      "V15A",
+      "V15B"
+    ],
+    "full_film_rerun": false
+  },
+  "summary": "本轮只复核 r2 的 12 个局部源（13 行），没有重跑全片。10 源 ASR 科学含义通过，V13 和 V15B 出现新的核心术语识别风险，建议只再次定点原生重拍这两源。旧六项具体错误均已修正；V13 原错误虽修复，源级风险因替代错误仍未关闭。",
+  "verdict": "hold_two_targeted_sources",
+  "pass_ASR_content_only_count": 10,
+  "blockers": [
+    {
+      "case_id": "V13",
+      "kind": "new_unresolved_ASR_core_term_risk",
+      "confirmed_actual_speech_error": false
+    },
+    {
+      "case_id": "V15B",
+      "kind": "new_unresolved_ASR_core_term_risk",
+      "confirmed_actual_speech_error": false
+    }
+  ],
+  "conservative_native_reshoot_case_ids": [
+    "V13",
+    "V15B"
+  ],
+  "old_six_blocker_closures": [
+    {
+      "old_case": "V10",
+      "replacement_case": "V10",
+      "old_problem": "isn't a count 被识别成 is an account",
+      "specific_old_error": "resolved",
+      "source_status": "closed_ASR_content_only",
+      "evidence": "It isn't a count of LDL particles"
+    },
+    {
+      "old_case": "V12",
+      "replacement_case": "V12B",
+      "old_problem": "endothelium 被识别成 antebolus",
+      "specific_old_error": "resolved",
+      "source_status": "closed_for_replaced_Lin_line_ASR_content_only",
+      "evidence": "This layer is the endothelium. LDL can cross it even when there's no damage",
+      "retained_Kai_line": {
+        "line_id": "l12",
+        "assembly_name": "V12Kai",
+        "status": "unchanged_retained_per_parent_instruction",
+        "prior_ASR": "That lining doesn't look damaged. How did the LDL get through?",
+        "review_scope": "只沿用上一轮该首句的识别证据；本次未重新转写或检查裁切后的 V12Kai 媒体。"
+      }
+    },
+    {
+      "old_case": "V13",
+      "replacement_case": "V13",
+      "old_problem": "transcytosis 被识别成 transcybosis",
+      "specific_old_error": "resolved",
+      "source_status": "still_hold_new_errors_same_source",
+      "evidence": "That's called transcytosis",
+      "remaining_new_errors": [
+        "endothelial→endovidual",
+        "LDL→LDB"
+      ]
+    },
+    {
+      "old_case": "V16",
+      "replacement_case": "V16",
+      "old_problem": "lipids 被识别成 FIDs",
+      "specific_old_error": "resolved",
+      "source_status": "closed_ASR_content_only",
+      "evidence": "doesn't mean the lipids have been cleared away"
+    },
+    {
+      "old_case": "L16",
+      "replacement_case": "L16",
+      "old_problem": "lipoproteins 被识别成 palho proteins",
+      "specific_old_error": "resolved",
+      "source_status": "closed_ASR_content_only",
+      "evidence": "VLDL, or very low density lipoproteins"
+    },
+    {
+      "old_case": "L15B",
+      "replacement_case": "L15B",
+      "old_problem": "Statins 被识别成 Storons",
+      "specific_old_error": "resolved",
+      "source_status": "closed_ASR_content_only",
+      "evidence": "Statins are one example"
+    }
+  ],
+  "case_findings": [
+    {
+      "case_id": "V06A",
+      "parent_shot": "V06",
+      "line_ids": [
+        "l06"
+      ],
+      "inspection": "reviews/english215r2/cases/V06A/inspection.json",
+      "inspection_sha256": "4f1cc74631fea5d19f8553bf2ef1156ff1c2a2bf959ea980275eff299d62e7d1",
+      "source_video": "renders/english215r2/V06A/video.mp4",
+      "source_video_sha256_recorded": "30a0d0b56a358511520a281fa1c08f368d2394da947e24fc601292256d4d6875",
+      "source_audio_sha256_recorded": "eaed22107cdff1b274d1f3cbbeb81f48375134e316d2375b6eb659ff2712a370",
+      "transcript": "reviews/english215r2/cases/V06A/transcript.json",
+      "transcript_sha256": "4dc70e6b1ba2ed6e904fc2aec38532381fd4567f6a0d5c1c616d82383036471d",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "What are all these little dots? And what's that stuff inside them?",
+      "actual_ASR": "What are all these little dots? And what's that stuff inside them?",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "提问完整，无科学断言偏移；语速与听感不在本项。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V10",
+      "parent_shot": "V10",
+      "line_ids": [
+        "l09"
+      ],
+      "inspection": "reviews/english215r2/cases/V10/inspection.json",
+      "inspection_sha256": "fd7115509c8f1cb27da16abd604e663ffeac711da73fb2dbd60799bcd05539a2",
+      "source_video": "renders/english215r2/V10/video.mp4",
+      "source_video_sha256_recorded": "3303e4f1503d46b4e03f155ef73cefaa34647bdc7f63c5fe416abf5079ceff3f",
+      "source_audio_sha256_recorded": "bd837de55a65e091154e806544ec50faaa9aca01c72294ce60df44bb0862cc70",
+      "transcript": "reviews/english215r2/cases/V10/transcript.json",
+      "transcript_sha256": "e16a60cbc3d4bb2d8f4061622c8a10a52556cc4b1c7ef05a300c30c2220c83e8",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "LDL-C measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDL-C. It isn't a count of LDL particles.",
+      "actual_ASR": "LDLC measures the cholesterol carried by LDL. For the same volume of blood, more of that cholesterol means a higher LDLC. It isn't a count of LDL particles",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "LDLC 是 LDL-C 的识别格式变化。关键 It isn't a count of LDL particles 已明确保留，旧否定风险关闭。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V12B",
+      "parent_shot": "V12",
+      "line_ids": [
+        "l13"
+      ],
+      "inspection": "reviews/english215r2/cases/V12B/inspection.json",
+      "inspection_sha256": "811f344b5115823833f01ad8798a23205e6ea897304f2b154e089f89f4cce28e",
+      "source_video": "renders/english215r2/V12B/video.mp4",
+      "source_video_sha256_recorded": "84dae025c844a681da6906b2e5aa833db8a7c52a48bdf898e431dfe0f7fa4db9",
+      "source_audio_sha256_recorded": "66baa0edb7ebc51942b4d3c0ea97f4be22950aa4c61028de4cf1630b79d5077f",
+      "transcript": "reviews/english215r2/cases/V12B/transcript.json",
+      "transcript_sha256": "43eb13710bd5dce8ae28dd74c140bc252471d11d8261628830e3c8bbb3c43e07",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "This layer is the endothelium. LDL can cross it even when there's no damage.",
+      "actual_ASR": "This layer is the endothelium. LDL can cross it even when there's no damage",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "endothelium 已正确识别，no damage 的否定保留；内皮可被跨越而不必先破损的含义正确。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V13",
+      "parent_shot": "V13",
+      "line_ids": [
+        "l14"
+      ],
+      "inspection": "reviews/english215r2/cases/V13/inspection.json",
+      "inspection_sha256": "5c5fb77f120897aafec1f9e338fde0a47750e275e7fd2c75183ad8f7685479b5",
+      "source_video": "renders/english215r2/V13/video.mp4",
+      "source_video_sha256_recorded": "cc4891aa88e8b77dfef5f30f49361c77d01384f849d0c98ee03ed43cbf349c86",
+      "source_audio_sha256_recorded": "7056ce29fff450291d23fbe5669f9e410da0d00fe652cea882e646cf6a4fab6f",
+      "transcript": "reviews/english215r2/cases/V13/transcript.json",
+      "transcript_sha256": "66aecaec234c5f8b643ac4854b1ce3d7a8df25e93fd055c03d2378f9ae3504a0",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Watch this endothelial cell. It encloses the LDL in a tiny vesicle, carries it across the cell and releases it on the other side. That's called transcytosis.",
+      "actual_ASR": "Watch this endovidual cell. It encloses the LDB in a tiny vesicle, carries it across the cell, and releases it on the other side. That's called transcytosis",
+      "flags": [
+        "term:LDL",
+        "term:endothelial"
+      ],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "finding": "旧 transcytosis 错词已修正，但出现新的 endothelial→endovidual 与 LDL→LDB。跨胞运输解释的细胞类型和运输对象不再可靠，源级风险不能关闭。",
+      "minimal_fix": "只再次定点原生重拍 V13，确保 endothelial cell、LDL 和 transcytosis 同时保留。不要只改字幕或 ASR 文本。",
+      "source_ids": [
+        "S2"
+      ],
+      "risks": [
+        {
+          "expected": "endothelial",
+          "recognized": "endovidual",
+          "tokens": [
+            "endovidual"
+          ]
+        },
+        {
+          "expected": "LDL",
+          "recognized": "LDB",
+          "tokens": [
+            "LDB"
+          ]
+        }
+      ],
+      "result": "hold_ASR_core_term_risk",
+      "recommended_action": "targeted_native_reshoot",
+      "word_evidence": [
+        {
+          "text": "endovidual",
+          "start": 1.38,
+          "end": 2.08,
+          "logprob": -0.40608669000212105
+        },
+        {
+          "text": "LDB",
+          "start": 5.84,
+          "end": 6.4,
+          "logprob": -0.002481361788037854
+        }
+      ]
+    },
+    {
+      "case_id": "V16",
+      "parent_shot": "V16",
+      "line_ids": [
+        "l19",
+        "l20"
+      ],
+      "inspection": "reviews/english215r2/cases/V16/inspection.json",
+      "inspection_sha256": "b0617743c32c264feeb57680c9db5d8012e2270cea3294353925a65f2a9647b8",
+      "source_video": "renders/english215r2/V16/video.mp4",
+      "source_video_sha256_recorded": "7aefb2bd4688de8d969dfe3f9ebb40803eb48ef8d7698d66ca280dafae8f01c8",
+      "source_audio_sha256_recorded": "daae0bfa83819cdd89b28ce2c1f4b0888c90d5115a4576ca62c83a16271a8761",
+      "transcript": "reviews/english215r2/cases/V16/transcript.json",
+      "transcript_sha256": "35c925d7be50589d75c0010c628847f6316e6cee588cee2bd537b80d5e591d6f",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Look, this cell has taken up the LDL that stayed behind. But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it.",
+      "actual_ASR": "Look, this cell has taken up the LDL that stayed behind. But taking it in doesn't mean the lipids have been cleared away. If more comes in than the cell can process and move out, lipid builds up inside it",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "lipids 已正确识别，doesn't mean 否定和 lipid builds up 的供入/处理/外运关系完整。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "L16",
+      "parent_shot": "L16",
+      "line_ids": [
+        "l42"
+      ],
+      "inspection": "reviews/english215r2/cases/L16/inspection.json",
+      "inspection_sha256": "e2ece74b1013032b4a93c928ff77d268b306f351819d9a227f4b07fc6a4de40e",
+      "source_video": "renders/english215r2/L16/video.mp4",
+      "source_video_sha256_recorded": "36e5a2ea57a13f2da044d5c2c0a7befd6d5a346cf15760655ab58994b2635065",
+      "source_audio_sha256_recorded": "8781fbbc8f85ac9bf1624fad4d18355653733e4bb4b54ab1f206b8d86c3c4908",
+      "transcript": "reviews/english215r2/cases/L16/transcript.json",
+      "transcript_sha256": "2279fdadc3c198c3532d74a2183e9c65c28982e803c0d5ea9f0dba3d81148296",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "The liver releases particles called VLDL, or very-low-density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL.",
+      "actual_ASR": "The liver releases particles called VLDL, or very low density lipoproteins. They mainly carry triglycerides, but also carry cholesterol. As triglycerides are broken down in the blood, some VLDL particles change further and become LDL",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "very low density lipoproteins、VLDL、triglycerides、some 和 become LDL 均正确，定义与部分转化限定完整。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "L15A",
+      "parent_shot": "L15",
+      "line_ids": [
+        "l41"
+      ],
+      "inspection": "reviews/english215r2/cases/L15A/inspection.json",
+      "inspection_sha256": "ccd41c26fa086fc6cffe2aea68d076b9b7c025a135b2ebac33c0413239069e9a",
+      "source_video": "renders/english215r2/L15A/video.mp4",
+      "source_video_sha256_recorded": "457604276b09f63e843eb04b1a5275262069cbede0753aa8d42e49081ee61e58",
+      "source_audio_sha256_recorded": "e3a4b12839f6d2a71b6538c1606c161864fe9a0bc92efea820230d8fb437b8a0",
+      "transcript": "reviews/english215r2/cases/L15A/transcript.json",
+      "transcript_sha256": "099b83006a22ecc60405e5564914c7c6fa3e6f18328758b4fbce909523eedff9",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Is there a way to make the liver cells take up more LDL?",
+      "actual_ASR": "Is there a way to make the liver cells take up more LDL?",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "增加肝细胞摄取 LDL 的问题完整，没有新增治疗建议。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "L15B",
+      "parent_shot": "L15",
+      "line_ids": [
+        "l32"
+      ],
+      "inspection": "reviews/english215r2/cases/L15B/inspection.json",
+      "inspection_sha256": "b00ae9330c963a2a1b9d1a2745916877a9cefb8bde24914e4ec23e60d2709756",
+      "source_video": "renders/english215r2/L15B/video.mp4",
+      "source_video_sha256_recorded": "80d38b63db1e15716983033e24ad274035ba42b705e8a27f57f23ce933b94827",
+      "source_audio_sha256_recorded": "00f83afd3673b9a647ccc768c411b0545086082a8e0e73c3d6c552fce7b92bbf",
+      "transcript": "reviews/english215r2/cases/L15B/transcript.json",
+      "transcript_sha256": "4740e824efecb9b2cfe931c994bd8728aed9b74b9bbb047bf7c5205658c63ffd",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it.",
+      "actual_ASR": "Yes. Some medicines affect this process. Statins are one example. They block a key enzyme liver cells use to make cholesterol, so the cells make less of it",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "Statins 已正确识别；抑制肝细胞胆固醇合成关键酶、使胆固醇减少的因果链保留。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V20B",
+      "parent_shot": "V20",
+      "line_ids": [
+        "l27"
+      ],
+      "inspection": "reviews/english215r2/cases/V20B/inspection.json",
+      "inspection_sha256": "61a981f894633ebca067c0f5996a4c24df294bfe60bc35716f9ceedfd9d7f9b6",
+      "source_video": "renders/english215r2/V20B/video.mp4",
+      "source_video_sha256_recorded": "19aa73d3e58aa7f660832e8172a6ca390a326190949bdfe424b36fa0b804cc6b",
+      "source_audio_sha256_recorded": "e163079bd647be73fa3307f1e63821194679b7273c5ffb3ce2204ef42cefe831",
+      "transcript": "reviews/english215r2/cases/V20B/transcript.json",
+      "transcript_sha256": "4fec6a83d82ed2df047f47fc88049881827308334a97b8104c43f65824cb93f6",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time.",
+      "actual_ASR": "Yes. With less LDL in the blood, fewer particles can enter the artery wall and stay there. That can reduce the buildup over time",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "less LDL、fewer particles、can reduce 和 over time 保留，没有将降低风险说成保证消除。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "L20",
+      "parent_shot": "L20",
+      "line_ids": [
+        "l46"
+      ],
+      "inspection": "reviews/english215r2/cases/L20/inspection.json",
+      "inspection_sha256": "eb0401114646d0ccf7d61828850384bd8cc931e8f36f4b5115a6c9df10f5ab49",
+      "source_video": "renders/english215r2/L20/video.mp4",
+      "source_video_sha256_recorded": "9a40fe52ae6945ca83744444ed37827689038a8964b162bcd2d06f548404f40c",
+      "source_audio_sha256_recorded": "ed33203cd9575edc2e20fac9aa9d4cb0b0597aa7ad0b61d39e2001cbc749100d",
+      "transcript": "reviews/english215r2/cases/L20/transcript.json",
+      "transcript_sha256": "462afa0d8ad10360a46499e549ad68dbca8d0e08d16b021362567edb56f672dc",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "Liver enzymes can rise too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise, with a small increase in the risk of developing diabetes.",
+      "actual_ASR": "Liver enzymes can rise too, but that doesn't necessarily mean the liver is damaged. Blood sugar may also rise with a small increase in the risk of developing diabetes",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "doesn't necessarily mean liver damaged 否定完整；may rise 和 small increase 风险限定保留。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V15A",
+      "parent_shot": "V15",
+      "line_ids": [
+        "l17"
+      ],
+      "inspection": "reviews/english215r2/cases/V15A/inspection.json",
+      "inspection_sha256": "af5af8598b9f4302b58139124fa8ff01163902c9a3d4379f75764242eff88a49",
+      "source_video": "renders/english215r2/V15A/video.mp4",
+      "source_video_sha256_recorded": "cad3528b013c14294fb21d3c80fb8988689f90d2a39f38ac737ba51f2419b333",
+      "source_audio_sha256_recorded": "2d2a8e2bf8dbe9cba10c91599a2787adf99776a3a70a762d2cd27616e8dfe172",
+      "transcript": "reviews/english215r2/cases/V15A/transcript.json",
+      "transcript_sha256": "40c8223f7a18e25a32a20f9a9e78efd51617f100890e1c2f180efd58561666b3",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "What's it stuck to? Is that protein on the outside involved?",
+      "actual_ASR": "What's it stuck to? Is that protein on the outside involved?",
+      "flags": [],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "result": "pass_ASR_content_only",
+      "finding": "表面蛋白是否参与结合的问题完整，未新增医学断言。",
+      "recommended_action": "retain_for_later_full_film_listening",
+      "required_concept_fix": null
+    },
+    {
+      "case_id": "V15B",
+      "parent_shot": "V15",
+      "line_ids": [
+        "l18"
+      ],
+      "inspection": "reviews/english215r2/cases/V15B/inspection.json",
+      "inspection_sha256": "68e626a4825ac9e913ddc03ebafd0f85dfcdb144e3d98d90a93b6527e7576e40",
+      "source_video": "renders/english215r2/V15B/video.mp4",
+      "source_video_sha256_recorded": "b5b01d67276c3264a2065d43164b69fd77a6fc9040e2fec27bd180d97ebe1340",
+      "source_audio_sha256_recorded": "6d0d326ba8f15c02edab94a75423eaa69e6ab3465e12773916295d737b6cba55",
+      "transcript": "reviews/english215r2/cases/V15B/transcript.json",
+      "transcript_sha256": "30b9a4e84a4be23da2d82dac4c6becea2f78101e65c18463e05237ab3cffb0f0",
+      "ASR_provider": "elevenlabs",
+      "ASR_model": "scribe_v2",
+      "expected": "See how the ApoB100 on the LDL surface binds to those sugar chains? The chains are part of proteoglycans in the artery wall. The attraction between their charges can hold the particle here.",
+      "actual_ASR": "See how the ApoB 109 on the LDD surface binds to those sugar chains? The chains are part of protein glogades in the artery wall. The attraction between their charges can hold the particle here",
+      "flags": [
+        "term:LDL",
+        "term:ApoB100",
+        "term:proteoglycan"
+      ],
+      "listened": false,
+      "actual_speech_error_confirmed": false,
+      "finding": "ApoB100→ApoB 109、LDL→LDD、proteoglycans→protein glogades。虽保留糖链和电荷吸引的描述，参与结合的分子、颗粒和壁内材料均不可靠，不能通过该核心科学关系。",
+      "minimal_fix": "只再次定点原生重拍 V15B，清楚保留 ApoB100、LDL、proteoglycans 三个术语及其结合关系。",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "risks": [
+        {
+          "expected": "ApoB100",
+          "recognized": "ApoB 109",
+          "tokens": [
+            "ApoB",
+            "109"
+          ]
+        },
+        {
+          "expected": "LDL",
+          "recognized": "LDD",
+          "tokens": [
+            "LDD"
+          ]
+        },
+        {
+          "expected": "proteoglycans",
+          "recognized": "protein glogades",
+          "tokens": [
+            "protein",
+            "glogades"
+          ]
+        }
+      ],
+      "result": "hold_ASR_core_term_risk",
+      "recommended_action": "targeted_native_reshoot",
+      "word_evidence": [
+        {
+          "text": "ApoB",
+          "start": 2.1,
+          "end": 2.58,
+          "logprob": -0.08875969071232248
+        },
+        {
+          "text": "109",
+          "start": 2.68,
+          "end": 3.36,
+          "logprob": -2.1099391780410315e-05
+        },
+        {
+          "text": "LDD",
+          "start": 3.8,
+          "end": 4.22,
+          "logprob": -0.0009211721480824053
+        },
+        {
+          "text": "protein",
+          "start": 9.56,
+          "end": 9.96,
+          "logprob": -0.018082646653056145
+        },
+        {
+          "text": "glogades",
+          "start": 10.02,
+          "end": 10.66,
+          "logprob": -0.2003622567281127
+        }
+      ]
+    }
+  ],
+  "prior_authoritative_source_evidence": {
+    "artifact": "reviews/en211/concept.json",
+    "artifact_sha256": "dba3a68dfd7683bda88ae384fd2077cd0f91f4b165cc198514e713f8ade70396",
+    "source_records": [
+      {
+        "id": "S1",
+        "title": "Clinical implications of discordance between low-density lipoprotein cholesterol and particle number (2011)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21392724/",
+        "type": "original cohort analysis (MESA)",
+        "access": "PubMed/PMC indexed abstract and results excerpts",
+        "supports": "LDL-C 与颗粒浓度可不一致，每颗粒胆固醇含量有差别。"
+      },
+      {
+        "id": "S2",
+        "title": "SR-B1 drives endothelial cell LDL transcytosis via DOCK4 to promote atherosclerosis (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6631346/",
+        "type": "original mechanistic study",
+        "access": "PMC author manuscript plus journal abstract",
+        "supports": "细胞和小鼠研究支持内皮中的囊泡跨胞运输，并不要求血管壁先破损。"
+      },
+      {
+        "id": "S3",
+        "title": "Identification of the principal proteoglycan-binding site in LDL (1998)",
+        "url": "https://www.jci.org/articles/view/2265",
+        "type": "original mechanistic study",
+        "access": "publisher abstract",
+        "supports": "apoB100 碱性位点参与结合带负电蛋白聚糖，与 LDL 受体结合可区分。"
+      },
+      {
+        "id": "S4",
+        "title": "Subendothelial retention of atherogenic lipoproteins in early atherosclerosis (2002)",
+        "url": "https://www.nature.com/articles/nature00804",
+        "type": "original mechanistic study",
+        "access": "indexed publisher abstract; full-page retrieval blocked",
+        "supports": "apoB100 颗粒内皮下滞留是早期动脉粥样硬化的重要步骤。"
+      },
+      {
+        "id": "S5",
+        "title": "Atorvastatin calcium prescribing information, sections 5, 12 and patient information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d841ca90-a8dc-4bf2-ade3-51e03e828027",
+        "type": "official US prescribing information",
+        "access": "full official label, relevant sections read",
+        "supports": "HMG-CoA reductase 抑制、肝合成与 LDL 受体清除；肌肉、肝酶、血糖风险、相互作用与按临床情况检测。"
+      },
+      {
+        "id": "S6",
+        "title": "Conversion of very low density lipoprotein to low density lipoprotein. A metabolic study of apolipoprotein B kinetics in human subjects",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC333126/",
+        "type": "original human tracer study",
+        "access": "indexed study metadata; direct full page returned captcha",
+        "supports": "原始人类 VLDL 到 LDL 代谢研究；部分转化另由 S7 支持。"
+      },
+      {
+        "id": "S7",
+        "title": "Metabolism of apolipoprotein B in large triglyceride-rich very low density lipoproteins of normal and hypertriglyceridemic subjects",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC425410/",
+        "type": "original human kinetic study",
+        "access": "indexed original-study results",
+        "supports": "不同 VLDL 亚群到达 LDL 区间的比例不同，并非全部 VLDL 都变成 LDL。"
+      }
+    ],
+    "new_browsing_performed": false
+  },
+  "limits": [
+    "未听音频，用户 215 将实际听审延后整片；不评价声调、口音、音色、语速或听感。",
+    "ASR 风险不是实际发音错误已被听审证实；本轮仍按保守原生重拍策略处理关键术语异常。",
+    "仅本轮 12 个源有新判断，其他源沿用已冻结上一轮证据，没有重新审整片。",
+    "媒体哈希采用 inspection 记录值，本次重新计算清单、inspection 与 transcript 文件哈希。",
+    "未调用外部检索、外部 ASR、任何生成或收费接口，也未使用本地模型。",
+    "这份报告不批准整片视听、剪辑或声音；V12Kai 的保留依据是父任务声明与旧首句 ASR 证据。"
+  ],
+  "actual_listening": "deferred_by_user215_not_performed",
+  "external_calls_performed": false,
+  "script_modified": false,
+  "artifact_frozen": true
+}

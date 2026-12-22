@@ -1,0 +1,298 @@
+{
+ "kind": "lines",
+ "round": 1,
+ "after": null,
+ "created_at": "2026-11-28T21:41:01",
+ "state": "已收轮",
+ "models": {
+  "a": "codex"
+ },
+ "author": "codex",
+ "items": [
+  {
+   "id": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 9,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l02“把变化前后的值，以及每个值在什么时间有效，一起保存下来”需要等到末尾才收住句法；l06“这一行回答上海”、l07“一段说明它何时有效的时间”、l11“把上海版结束在三月一日”均不如直接说动作顺口。l12“回到这个字段需要回答的问题”又转回提纲式片尾。"
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "技术到案例的l04“来看一位模拟客户小林”和练习入口l10“现在让小林再搬一次家”顺畅，不需要业务悬念。问题在l02开场说明、l06查询对照收束和l12片尾的语言组织；l12“按各自的查询需求选择做法”与前面的“搬家、北京、上海”口吻有落差，依从严标准列必改。"
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l02一个长句既要求选择“只维护最新值”，又要求记住“变化前后的值”及“每个值在什么时间有效”，后半还是嵌套问句作宾语；第一次听容易漏掉要存哪两类信息。l11“一月查到的仍然是北京”可由l10的一月二十日推知，但改成“查一月二十日，仍然得到北京”更明确地区分查询时刻与所查日期。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l07前面已经说“北京这一版会保留”“结束时间写成二月一日”“上海版……结束时间先空着”，最后“旧值没有丢，每个版本还多了一段……”重复这些内容，可删或缩成短句。l06解释不能还原历史的原因有必要，不建议把整段删除。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l03“要么一起成功，要么一起撤回”有清楚的口语停顿点；l08日期例子后再说边界规则，顺序能跟上。l02标注20.7秒，l04至l12多数是约16至19秒的长播放单元，连续说明较密；需先把长嵌套和不顺搭配改成短句。未试听，不将标注时长当成真实节奏合格证明。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "逐句表判怪的五处为l02、l06、l07、l11、l12，问题表均有完整、可直接替换的中文；五句排序与原因另列。l02改写保留英文全称、维度表及两种存法，不改回业务悬念。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-11-28T21:45:21",
+     "report_sha": "5e9897f30de9fb7755bd549a7844f1a66dd1bcdd2c79ec4d2c82800083d50366",
+     "rows": 5
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "dims": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "retell_min": 9,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l04 says \"Let's try one fictional customer\" and \"Lin's registered city is Beijing from January first\"; both are noticeably less idiomatic than the surrounding direct narration. l06's \"That's the result of choosing to replace the city value instead of preserving its history\" returns to a written explanatory register."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "The overall sequence works: l01-l03 explain the mechanisms, l04 introduces the customer, l05-l06 show overwrite, l07-l09 show versions, and l10-l12 test and generalize the choice. But l04's example introduction and l06's closing transition are a bit off. Both are strict chapter-linking items and require repair even though the conceptual continuity is sound."
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l03 explains the transaction's purpose as \"so they succeed together\"; l08 explains the included start and excluded end using February first; l09 distinguishes version IDs from people. l11's historical/current results follow directly after its SCD2 action. The listener can follow the mechanism without another language or visual explanation."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l06's final sentence restates the overwrite choice already shown in l05 and the lost January answer already stated in l06. Replacing it with the reason to keep the old value strengthens the transition. The repeated unchanged customer ID at l04/l05/l09 is useful because it distinguishes person identity from row identity."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l03's UPDATE/INSERT explanation has sentence boundaries, l10 includes a 2.4-second answer pause, and l12 uses balanced conditionals. l09/l11 concentrate city names and version numbers and need deliberate delivery. Actual breaths, pronunciation, pace and recording intelligibility cannot be verified without audio."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "All 12 lines are independently retold below. Both lines marked a bit off, l04 and l06, have complete drop-in rewrites. The five relative awkwardness/delivery points are ranked without inventing three additional wording defects."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-11-28T21:45:04",
+     "report_sha": "9c91cc4b51a6776e64f20338cce3a63ad38c7ca57c8f5a633ae6cef85017de52",
+     "rows": 3
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "12屏标题最高8字、全屏最高l07为28字、图块最高l07为16字；同构短卡合并后每屏3块或更少，全部满足硬限；屏幕为短语、编号、数据和操作词，未复印口播整句。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l03右卡UPDATE向下到INSERT，脚注“SCD2：同一事务”，对应口播先结束旧版再插入新版；l07北京01-01至02-01、上海02-01起未结束，l08边界当天只查上海，均与口播一致。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "12张角标均为DATA ENGINEERING / SCD1 × SCD2；l02、l05、l07、l09表头与每行数据逐列对应；l09两行客户均C001而版本101/102不同，没有把两行画成两个客户。"
+      },
+      "P4": {
+       "score": 1,
+       "evidence": "l11标题材料为“一行最新，多版历史”，实图两段紧接呈现；“一行最新”是倒装压缩，“多版历史”也是生造概括，读起来不像自然中文。屏幕标题从严，应改成“最新值相同，历史不同”。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "最短l01为25字/8.3秒，按6字/秒读字约4.2秒，尚有看字幕的余量；l07表格含图28字/17.2秒、l09为25字/16.7秒，表头与行内容有充分时间对照，未见字号挤压或裁切。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "唯一不顺标题l11给出9字、可直接替换的“最新值相同，历史不同”；逐屏核对字数、块数与图内文字后，其余未发现需要更短替换的超限文本，不增造无必要改写。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-11-28T21:45:42",
+     "report_sha": "475e605a7d816266dcafde9f1a0ff7fc2558ae20d315a08bf74247f0e3a6a206",
+     "rows": 1
+    }
+   },
+   "disagree": [],
+   "audit": []
+  },
+  {
+   "id": "screen_en",
+   "name": "English on-screen text (slides)",
+   "dims": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "retell_min": 0,
+   "runtime_slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "All numeric ceilings pass: maximum title four words, maximum screen 15 words on l11, maximum table block eight words on l02/l07, and at most four grouped blocks. However, l04 “A customer changes city” and l06 “This row has no history” remain complete explanatory sentences instead of outline phrases. l04 is also the strict chapter/example opening."
+      },
+      "P2": {
+       "score": 2,
+       "evidence": "l03's UPDATE / UPDATE→INSERT operations and “SCD2: one transaction” match narration. l08's boundary dates and inclusive/exclusive footer agree with the spoken lookup results. A minor opportunity remains: l03's SCD2 UPDATE label does not identify the end-time target that narration distinguishes from SCD1's value update."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "DATA ENGINEERING branding is consistent on all 12 inspected images. Generic mechanisms occupy l01–l03 before customer Lin is introduced on l04. l09's aligned table repeats C001 while changing 101 to 102, clearly distinguishing customer identity from row version. Tables, cards and footers stay within three text levels."
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "“SCD1 and SCD2,” “Write operations,” “Select by date,” “One customer, two versions” and “Keep the old value?” are idiomatic headings. SCD1/SCD2 card labels are parallel; city names and field labels are consistent; fragment headings have no stray trailing periods. l04/l06 are grammatical English, with their outline-policy problem recorded under P1."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l02 has 14 words in 11.2s, l03 ten words in 13.1s, and the densest screen l11 has 15 in 13.5s. The final screen has nine noncredit words in 15.4s. All 12 inspected 1920×1080 images have readable text with no clipping or column mismatch."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "Both required outline repairs have shorter or equally short phrase replacements below; l03's optional clarification specifies a complete drop-in SCD2 operation block and preserves the transaction footer within the limits."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-11-28T21:47:52",
+     "report_sha": "f673a15a8a571867229d7606410f84d45b2cba1929fffdacdbdae94bc6a87a86",
+     "rows": 3
+    }
+   },
+   "disagree": [],
+   "audit": []
+  }
+ ],
+ "materials": {
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen_en.md": "cccb56fe947cfff71f2ca378a0113bc40bba93c3c34da46ff2a9d35e0f342db8",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen_zh.md": "a9d5cd4c38e3fbfc4c9580353ed9c67f325407be0548ef4a731f5991e5800268",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/voice_en.md": "9b5c10c5a293934ffbd702d5b750101e55f26631982c6a6d1dbe93d4a13b39cb",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/voice_zh.md": "a3a53dd94ea6a420816cccb08493f6d3b54265fa649c9f2ad9138569712c002b",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s1_l01.png": "96c891545d47477882f7a1de65c428866116f6ea4ea37aca79f96f9faa80033c",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s1_l02.png": "ef6e997258eeef01dae2b4f05d9a1aa67b8f252b586f1e6eb344aabb73e007d7",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s1_l03.png": "bfbddd46de0c0d4fa7fff5e8d3f063c3f6b621904dd1641d422a622a8cc67236",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s2_l04.png": "5ccef51674dbd43470ef46401ab2bd3afb6a205291d2a0c7513d3dfd4f695e1f",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s2_l05.png": "516a9c3464f8330f9fda37a78dbd678c91800f8be9593109c793d719a6b94460",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s2_l06.png": "22864ec8df584680dcabf9d62c93bf14a857191f3431bd7509ca40d22e8605b4",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s3_l07.png": "30f65902cc1998e1207e5868897e8b831271ec974619c93aa7d645c16e16c8a8",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s3_l08.png": "274527b01e14526c7745c8c32cfa4654e46ed32241457ad92d928f84b331abf8",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s3_l09.png": "b893e1444d88aba9f793cedf81c9a65bf68de559174456e5df6843b751bf7255",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s4_l10.png": "5dfcac8a193a07c77a7418f7b1dedee61da52f609dd65eb636d5042452d8e6d5",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s4_l11.png": "4d3b08f7dd4fd1b10619a54a5461aa4ddd46e39e400f7684ab180306c303ca3f",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/en/s4_l12.png": "a31ae8a0e68f817ac954fccbbd3e04f90ed0086dc7f0971490e11f4d313f93aa",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s1_l01.png": "b5f92ebafa79f5d4081de494fdd24ba50c285ed9473d1c8c57d9591a47c75eb6",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s1_l02.png": "52f721e2154e91dd6926cda418835ae0dedd67461ef38be005cfd95afa9a6c32",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s1_l03.png": "1c3ee423811613e1f1272e981f5cb07d4b8a91287ff3bf9377678bda96ae7c49",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s2_l04.png": "afaea229c1bc9bc2136bcba8303dfd1a681dc31f7073c848cb386d17df53577c",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s2_l05.png": "065496cf62d867038abf5b9439beebd14f6e242b9eca702866213e1f85d26e54",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s2_l06.png": "224544e9d93d93ddab02a6b5c3a9e443f94ec676ac357e34ce01d318fc679849",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s3_l07.png": "1f2696daf4b97a264753c5fac46da97c6daa6b4f0613e14c7c684842eee42a93",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s3_l08.png": "ccef713d6a42a64941378294020545c8103a20f124aa6dac271836b1c62d7d00",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s3_l09.png": "16a7a1bafab688285a7f5b671108997850ade2a43959537b44026e46ea6138ab",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s4_l10.png": "6834239d3f24b621197417081adbbafd7aba6661206e73e940d0a65e03d2af5b",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s4_l11.png": "645bd57479de5aa6d3f1e5070e2229a8f95fc2634975989a45d5ecec2c564abe",
+  "edu_videos/data_history/t01_scd_quant/reviews/address168_r1/materials/screen/zh/s4_l12.png": "87bf156d463f363c5f3d1b0aada55f81723b38da6560cc16ac49d9c8969949da",
+  "edu_videos/data_history/t01_scd_quant/script.en.md": "ddc2e978d2861cfa423715bf5eb1e6d4ab041f75616b8909c5d6ce19c8a6c58c",
+  "edu_videos/data_history/t01_scd_quant/script.md": "d6f9ae240488c92792e02b3cdf31ead50e57e6a0966b296cb9483464f08ac2c3",
+  "edu_videos/data_history/t01_scd_quant/learning.json": "2fe8b9d2a6954160dd40a9397731aba601f1137a4396a324e56ad5d2859470c8"
+ },
+ "log": [
+  {
+   "at": "2026-11-28T21:45:04",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-11-28T21:45:21",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-11-28T21:45:42",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-11-28T21:47:52",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  }
+ ],
+ "concluded_at": "2026-11-28T21:49:43",
+ "verdict": "不通过：4 项未过；还有 1 条没处理"
+}

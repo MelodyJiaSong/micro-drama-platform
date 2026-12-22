@@ -94,7 +94,7 @@ function FirstFrame({ frame, label }: { frame?: { path: string; mtime: number };
     <figcaption>本镜首帧（现行）。点击放大。</figcaption></figure>;
 }
 
-export function EpisodeWorkflowPage({ dramaPath, title }: { dramaPath: string; title: string }): JSX.Element {
+export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { dramaPath: string; title: string; reviewEpisode?: string }): JSX.Element {
   const [params] = useSearchParams();
   const episode = /^ep\d+$/.test(params.get("episode") || "") ? params.get("episode")! : "ep01";
   const path = `${dramaPath}/episodes/${episode}`;
@@ -185,8 +185,10 @@ export function EpisodeWorkflowPage({ dramaPath, title }: { dramaPath: string; t
   return <div className={`episode-workflow${storyboardOpen ? " storyboard-wide" : ""}`}>
     <header><div><p className="workflow-eyebrow">创作工作台 · EP{Number(episode.slice(2))}</p><h1>{title}</h1></div>
       <div className="workflow-header-actions">
-        <Link className="workflow-header-link" to={episodePreviewHref(path)}>单集预览</Link>
-        <Link className="workflow-header-link" to={storyboardHref()} aria-current={storyboardOpen && !selectedScene ? "page" : undefined}>故事板</Link>
+        {reviewEpisode !== path && <>
+          <Link className="workflow-header-link" to={episodePreviewHref(path)}>单集预览</Link>
+          <Link className="workflow-header-link" to={storyboardHref()} aria-current={storyboardOpen && !selectedScene ? "page" : undefined}>故事板</Link>
+        </>}
         <Link className="workflow-header-link" to={reviewRunHref(path)}>审查单</Link>
         <Link className="workflow-header-link" to={reelHref(!reelOpen)} aria-pressed={reelOpen}>{reelOpen ? "返回模块" : "审片串联"}</Link>
         <button type="button" onClick={() => setRefresh(value => value + 1)}>刷新</button></div></header>

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-02T09:43:00/2026-12-02T09:44:41+08:00",
+  "language_region": "YouTube英文页面搜索样本",
+  "limitations": [
+    "不是趋势榜或随机样本；累计播放不是72小时增量",
+    "频道基线、CTR、留存和评论未知，不将播放归因于标题或卖点",
+    "watch页与yt-dlp受反机器人限制，实际读取范围为搜索元数据、标题、频道、年龄、时长和播放，不声称看过完整视频",
+    "不同搜索返回不同结果和排序，不与模块1快照计算动量"
+  ],
+  "evidence": [
+    {
+      "id": "AE01", "type": "youtube_search_metadata", "query": "Warren Buffett dies", "url": "https://www.youtube.com/results?search_query=Warren+Buffett+dies",
+      "supports_routes": ["R1"], "content_read": "12条突发视频元数据；主流标题聚焦去世、即时反应与生平",
+      "items": [
+        {"video_id": "H6q9JGWVBqA", "title": "BREAKING: 'Oracle of Omaha' Warren Buffett dead at 96", "channel": "Fox News", "published_display": "2h ago", "views_display": "71,772 views", "duration": "5:57", "url": "https://www.youtube.com/watch?v=H6q9JGWVBqA"},
+        {"video_id": "_mlVrhYQcjs", "title": "Warren Buffett dead at 96", "channel": "CNBC Television", "published_display": "2h ago", "views_display": "35,836 views", "duration": "6:29", "url": "https://www.youtube.com/watch?v=_mlVrhYQcjs"},
+        {"video_id": "Hu_GNnSbgFc", "title": "Warren Buffett dies at 96", "channel": "ABC News", "published_display": "2h ago", "views_display": "25,560 views", "duration": "1:17", "url": "https://www.youtube.com/watch?v=Hu_GNnSbgFc"},
+        {"video_id": "ikQ8n6XBrv8", "title": "Warren Buffett Dies at 96: How He Conducted His Business Life", "channel": "WSJ News", "published_display": "2h ago", "views_display": "11,621 views", "duration": "4:45", "url": "https://www.youtube.com/watch?v=ikQ8n6XBrv8"}
+      ],
+      "channel_baseline": "unknown", "interpretation": "事件即时关注强；R1的角色分工钩子效果未证"
+    },
+    {
+      "id": "AE02", "type": "module1_bound_observation", "source_ids": ["O-H01-1", "O-H01-2"], "observed_at": "2026-12-02T08:29:53+08:00",
+      "supports_routes": ["R1"], "content_read": "模块1前8条搜索样本均约1小时内，单条3,901—46,574播放；最高46,574",
+      "channel_baseline": "unknown", "interpretation": "绑定原始热度证据，不外推全平台或中文热度"
+    },
+    {
+      "id": "AE03", "type": "youtube_search_metadata", "query": "Warren Buffett 2034 shares charity", "url": "https://www.youtube.com/results?search_query=Warren+Buffett+2034+shares+charity",
+      "supports_routes": ["R2"], "content_read": "捐赠与死亡相关搜索元数据；相关结果包括两条11月捐赠短讯，时长0:48和0:49。仅读取标题、频道、年龄、时长与播放，未读取完整视频，具体论证深度未知。",
+      "items": [
+        {"video_id": "7EbPyzFCCHk", "title": "Warren Buffett quadruples his Thanksgiving gift with a $5 billion donation.", "channel": "Yahoo Finance", "published_display": "13d ago", "views_display": "3,566 views", "duration": "0:48", "url": "https://www.youtube.com/watch?v=7EbPyzFCCHk"},
+        {"video_id": "W1hvBaGRyDM", "title": "Warren Buffett Donates $5.47 Billion In Berkshire Hathaway Shares To Family Charities #shorts", "channel": "ET Now", "published_display": "2w ago", "views_display": "1,530 views", "duration": "0:49", "url": "https://www.youtube.com/watch?v=W1hvBaGRyDM"}
+      ],
+      "channel_baseline": "unknown", "interpretation": "只能作捐赠议题兴趣线索；样本小且与突发新闻快照不可比，不判断R2相对吸引力，不作负向结论"
+    },
+    {
+      "id": "AE04", "type": "youtube_search_metadata", "query": "Warren Buffett 90/10 index fund", "url": "https://www.youtube.com/results?search_query=Warren+Buffett+90%2F10+index+fund",
+      "supports_routes": ["R3"], "content_read": "90/10和两基金组合的长青内容标题与播放元数据",
+      "items": [
+        {"video_id": "qNZ9NcCKq9g", "title": "Top 10 Investment Portfolios Better Than Yours", "channel": "Tae Kim - Financial Tortoise", "published_display": "1y ago", "views_display": "479,912 views", "duration": "20:33", "url": "https://www.youtube.com/watch?v=qNZ9NcCKq9g"},
+        {"video_id": "bHD7iH8nU1Q", "title": "2-Fund Portfolio - Warren Buffet Recommends", "channel": "Tae Kim - Financial Tortoise", "published_display": "4y ago", "views_display": "305,376 views", "duration": "13:17", "url": "https://www.youtube.com/watch?v=bHD7iH8nU1Q"},
+        {"video_id": "VYr1qjrFgsc", "title": "The Warren Buffett Portfolio -- 2 Index Funds to Rule Them All", "channel": "Rob Berger", "published_display": "5y ago", "views_display": "327,399 views", "duration": "22:40", "url": "https://www.youtube.com/watch?v=VYr1qjrFgsc"},
+        {"video_id": "etxNZSSphz4", "title": "Warren Buffett: How To Select Index Funds To Invest In", "channel": "The Long-Term Investor", "published_display": "3y ago", "views_display": "254,118 views", "duration": "6:47", "url": "https://www.youtube.com/watch?v=etxNZSSphz4"},
+        {"video_id": "OvbsLJlFlrQ", "title": "The Warren Buffett Portfolio: Simplify with Only 2 Index Funds", "channel": "Andrew Giancola", "published_display": "3y ago", "views_display": "75,737 views", "duration": "13:40", "url": "https://www.youtube.com/watch?v=OvbsLJlFlrQ"}
+      ],
+      "channel_baseline": "unknown", "interpretation": "说明长期存在相关内容消费，不证明R3当前钩子或相同播放表现"
+    },
+    {
+      "id": "AE05", "type": "explainer_article", "title": "Warren Buffett’s 90/10 Rule: Simple Investment Strategy for Individual Investors", "url": "https://www.investopedia.com/how-warren-buffett-s-90-10-rule-simplifies-investing-for-everyday-investors-12182613", "publisher": "Investopedia", "published_at": "2026-11-01", "accessed_at": "2026-12-02",
+      "supports_routes": ["R3"], "content_read": "全文解释低成本、分散、长期和90%股票波动风险，特别提示临近退休及低风险承受者",
+      "interpretation": "支持R3的观众问题与边界，不是热度证据或个别化投资建议"
+    },
+    {
+      "id": "AE06", "type": "document_analysis", "title": "The Conversion Ratchet: Berkshire's Vote After Buffett", "url": "https://brk-b.com/the-conversion-ratchet-berkshires-vote-after-buffett_260810.html", "publisher": "brk-b.com", "published_at": "2026-08-10", "accessed_at": "2026-12-02",
+      "supports_routes": ["R2"], "content_read": "全文及作者模型；区分官方转换事实与作者对2042、回购吸收、基金会出售的推断",
+      "interpretation": "证明该机制已有深度内容，R2不能自称独家；其传播指标未知"
+    }
+  ],
+  "comment_sampling": {"status": "not_sampled", "reason": "没有实际读取评论；所有观众问题为代理拟议"}
+}

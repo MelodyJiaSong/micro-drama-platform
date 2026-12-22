@@ -1,0 +1,61 @@
+{
+  "worker_id": "opening178_conversation",
+  "stage": "local-text-review",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "candidate": "r3",
+  "review_scope": "仅复核V01局部改动是否解决D3概念缺口，以及这项改动对当前段落理解的影响；未重跑六维完整验证。",
+  "material": {
+    "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/opening178/case_r3.txt",
+    "hash_basis": "UTF-8文件全部字节，含末尾换行",
+    "sha256": "4baa1b9a1c2f8af1e0f5781e223acf9b965aba44ca83c863b88513d0611898aa",
+    "exact_text": "镜头1报告“低密度脂蛋白胆固醇（LDL-C）”被标高；凯“林，帮我看看，这个低密度脂蛋白胆固醇偏高是什么意思？” 林“低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒。这项要是一直偏高，血管壁里长斑块的风险就会增加。” 镜头2凯“可我才二十八，也不胖。LDL偏高，怎么会让血管里长斑块？” 镜头3林“那我们跟着一颗LDL看看，它怎么进到血管壁里，又为什么会留在那儿。” 随后缩小进入血管。"
+  },
+  "excluded_material": "不采用V10内容、作者意图或其他后续知识作为当前理解证据。",
+  "actual_understanding": [
+    "LDL是低密度脂蛋白，是存在于血里、运送胆固醇的一种颗粒。它是运送者，胆固醇是它运送的东西，二者没有被说成同一个实体。",
+    "被标高的报告项目名是低密度脂蛋白胆固醇（LDL-C）；林说的是这项持续偏高与血管壁斑块风险增加有关。当前没有把该项目明说成颗粒数量。",
+    "随后跟随的一颗LDL可以和刚解释的颗粒对应起来；进入和滞留的地方明确是血管壁。"
+  ],
+  "checks": [
+    {
+      "id": "T1_D3_concept_gap",
+      "result": "pass",
+      "quote": "低密度脂蛋白，简称LDL，是血里运送胆固醇的一种颗粒。",
+      "evidence": "既给全称与缩写，又立即给出普通汉语说明：在哪里、做什么、属于什么实体。观众无须先懂医学词，就能理解后续为什么说‘一颗LDL’。这已解决r2只给术语换名的缺口。"
+    },
+    {
+      "id": "V01_current_reference",
+      "result": "pass",
+      "quote": "这项要是一直偏高，血管壁里长斑块的风险就会增加。",
+      "evidence": "‘这项’有屏幕报告和凯读出的完整项目名作明确锚点；接在颗粒定义后，仍能指向报告项目。它没有把‘一颗颗LDL的数量’写成报告检测量。"
+    },
+    {
+      "id": "current_ldlc_particle_distinction",
+      "result": "pass",
+      "evidence": "报告项目名包含‘胆固醇’，新定义又明确颗粒是运送胆固醇的实体，当前已有区别二者的文本关系。为通过本次D3局部复核，不必立即增加‘不是颗粒数’或完整检测原理。这个判断仅依赖当前提供的文字。"
+    },
+    {
+      "id": "T2_D4_remaining_shorthand",
+      "result": "flag",
+      "quote": "LDL偏高，怎么会让血管里长斑块？",
+      "evidence": "凯把报告项目缩称为‘LDL偏高’，仍可能让首次接触者短暂失去‘这项报告值’的指向。这是现有凯对白的消歧意见，不能记成此次V01定义仍未解释清楚。建议只改这个指称，不继续加概念段落。",
+      "minimal_speakable_revision": "这项偏高，怎么会让血管里长斑块？"
+    }
+  ],
+  "overall_result": "pass_for_local_D3_revision",
+  "whole_opening_status": "本次V01概念缺口已解决；整段保留凯对白的一处D4 flag，未冒充完整六维重新通过。",
+  "blockers_for_local_D3_revision": [],
+  "remaining_flags": [
+    "T2：凯‘LDL偏高’可用‘这项偏高’直接消歧；唯一给出的修法见对应检查项。"
+  ],
+  "requires_immediate_measurement_exposition": false,
+  "confidence": "high",
+  "limitations": [
+    "本次只审文字与待拍设计，未听音、未审动态或发音。",
+    "没有外部服务调用，未做医学事实核验。",
+    "旧报告与旧审查材料不改；本次仅冻结r3文件。"
+  ],
+  "reviewer_attestation": "本局部结论由审稿上下文作出，不用后文为当前表达补洞；r3材料与报告现已冻结。"
+}

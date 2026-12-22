@@ -1,5 +1,8 @@
 # t10 模型与参数 Model and parameters（播放 1-2）
 
+[出片检查清单](production_checklist.md)
+
+
 > 一句话：模型是一台带旋钮的机器，参数就是旋钮；学，就是把旋钮拧到合适的位置。
 
 ## 本期说明

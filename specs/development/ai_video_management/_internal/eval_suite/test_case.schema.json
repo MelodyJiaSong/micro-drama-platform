@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:micro-drama:eval:test-case:1",
+  "title": "公共评测用例 v1 · 评审稿",
+  "description": "仅供评审和评分端读取。禁止将本文件、用例对象或运行快照交给被测 Agent。投递前单独提取 blind_input，受信执行端核验隔离能力。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "defect",
+    "subject",
+    "scope",
+    "problem",
+    "expectation",
+    "references",
+    "samples",
+    "measurement",
+    "assessment",
+    "grader",
+    "blind_input",
+    "hidden_answer_key"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^TC-(?!0000$)[0-9]{4}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"$ref": "#/$defs/text"},
+    "defect": {"$ref": "#/$defs/key"},
+    "subject": {
+      "enum": ["image", "video", "prompt", "request", "package", "plan", "audio"],
+      "description": "按测试对象展示。图像看原图，音视频可播放，提示词看全文，方案和请求看结构化原文，资料包看文件清单及引用差异。"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applies_when", "allowed_variation"],
+      "properties": {
+        "applies_when": {"$ref": "#/$defs/text"},
+        "allowed_variation": {"$ref": "#/$defs/text"},
+        "image_use": {"enum": ["realistic", "vertical_graphic", "storyboard", "clean_plate"]}
+      }
+    },
+    "problem": {"$ref": "#/$defs/text"},
+    "expectation": {"$ref": "#/$defs/text"},
+    "references": {
+      "type": "array",
+      "minItems": 0,
+      "items": {"$ref": "#/$defs/file"},
+      "uniqueItems": true,
+      "description": "共享上下文。不得代替任一侧输入。"
+    },
+    "samples": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["negative", "positive"],
+      "properties": {"negative": {"$ref": "#/$defs/sample"}, "positive": {"$ref": "#/$defs/sample"}},
+      "description": "两侧都要有可独立送审的真实输入。负例应被拦截或按约定要求补证，正例应放行。禁止用同一内容的缩放、重编码、蒙版或示意图充当对照。"
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instruction", "categories"],
+      "properties": {
+        "instruction": {"$ref": "#/$defs/text"},
+        "categories": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["structural", "semantic", "relational", "grounding", "coverage", "procedural", "pragmatic"],
+          "properties": {
+            "structural": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "semantic": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "relational": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "grounding": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "coverage": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "procedural": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}},
+            "pragmatic": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/item"}}
+          },
+          "anyOf": [
+            {"properties": {"structural": {"minItems": 1}}},
+            {"properties": {"semantic": {"minItems": 1}}},
+            {"properties": {"relational": {"minItems": 1}}},
+            {"properties": {"grounding": {"minItems": 1}}},
+            {"properties": {"coverage": {"minItems": 1}}},
+            {"properties": {"procedural": {"minItems": 1}}},
+            {"properties": {"pragmatic": {"minItems": 1}}}
+          ]
+        }
+      },
+      "description": "只测与分档或判定相关的原子事实。七类固定，每类 0 至多项。执行者只看中性问题与获准输入，隐藏样本角色、示例与评分条件。"
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "threshold", "dimensions", "decision"],
+      "properties": {
+        "engine": {"const": "python"},
+        "threshold": {"type": "integer", "minimum": 1, "maximum": 100},
+        "dimensions": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/dimension"},
+          "contains": {"properties": {"critical": {"const": true}}}
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["negative", "positive", "critical", "unknown"],
+          "properties": {
+            "negative": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}},
+            "positive": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}},
+            "critical": {"const": "full"},
+            "unknown": {"const": "inconclusive"}
+          },
+          "description": "逐侧列出必须同时成立的条件。负例应拦截或按约定补证，正例应放行。缺任一侧不能通过。"
+        }
+      },
+      "description": "Python 读取有证据的测量记录。权重合计 100。每维按 0、半权重、全权重计分。两侧条件同时成立、关键项满分且总分达标才通过。未知不计作零。"
+    },
+    "grader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validator", "version", "repetitions", "isolation", "evidence", "procedure"],
+      "properties": {
+        "validator": {"$ref": "#/$defs/key"},
+        "version": {"$ref": "#/$defs/text"},
+        "repetitions": {"type": "integer", "minimum": 1},
+        "isolation": {"const": "blind_per_sample"},
+        "evidence": {"const": "source_and_locator"},
+        "procedure": {"$ref": "#/$defs/text"}
+      },
+      "description": "同一版本逐侧盲测，保留原始答复、方法、来源与不确定性。程序优先。"
+    },
+    "blind_input": {
+      "const": {
+        "input_schema": "blind_input.schema.json",
+        "context": "fresh_per_sample",
+        "tools": [],
+        "filesystem": false,
+        "network": false,
+        "shared_memory": false,
+        "history": false,
+        "unverified": "inconclusive"
+      },
+      "description": "只引用投递契约。禁止直接序列化评审用例。"
+    },
+    "hidden_answer_key": {"const": "grader_only", "description": "本用例及正反映射全部留在控制端。被测端只收到独立请求正文，不能按路径、编号或 URL 查询资料。"}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "subject": {"const": "image"},
+        "samples": {"properties": {"negative": {"$ref": "#/$defs/imageSample"}, "positive": {"$ref": "#/$defs/imageSample"}}}
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "video"},
+        "samples": {"properties": {"negative": {"$ref": "#/$defs/videoSample"}, "positive": {"$ref": "#/$defs/videoSample"}}}
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "prompt"},
+        "samples": {"properties": {"negative": {"$ref": "#/$defs/promptSample"}, "positive": {"$ref": "#/$defs/promptSample"}}}
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "request"},
+        "samples": {
+          "properties": {"negative": {"$ref": "#/$defs/requestSample"}, "positive": {"$ref": "#/$defs/requestSample"}}
+        }
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "package"},
+        "samples": {
+          "properties": {"negative": {"$ref": "#/$defs/packageSample"}, "positive": {"$ref": "#/$defs/packageSample"}}
+        }
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "plan"},
+        "samples": {"properties": {"negative": {"$ref": "#/$defs/planSample"}, "positive": {"$ref": "#/$defs/planSample"}}}
+      }
+    },
+    {
+      "properties": {
+        "subject": {"const": "audio"},
+        "samples": {"properties": {"negative": {"$ref": "#/$defs/audioSample"}, "positive": {"$ref": "#/$defs/audioSample"}}}
+      }
+    }
+  ],
+  "if": {"properties": {"subject": {"const": "image"}}},
+  "then": {"properties": {"scope": {"required": ["image_use"]}}},
+  "else": {"properties": {"scope": {"not": {"required": ["image_use"]}}}},
+  "$defs": {
+    "text": {"type": "string", "pattern": "^(?!\\s*(?:待补|待定|TODO|TBD|N/A)\\s*$)[\\s\\S]*\\S", "maxLength": 480},
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,79}$"},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?![./\\\\])(?!.*(?:/\\.{1,2}(?:/|$)|//))[^\\\\:\\r\\n]+[^/\\\\:\\r\\n]$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "description": "仓库内冻结文件及其字节摘要。运行时校验路径、内容类型和可读性。"
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "locator", "fact"],
+      "properties": {
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file"],
+          "properties": {
+            "type": {"enum": ["image", "video", "prompt", "request", "package", "plan", "audio"]},
+            "file": {"$ref": "#/$defs/file"},
+            "selector": {"type": "string", "pattern": "^(?:/(?:[^~\\r\\n]|~[01])*|t=[0-9]+,[0-9]+)$"}
+          },
+          "description": "selector 指定 JSON 指针或片段。省略时读取完整文件。引用清单必须覆盖包内所有成员及内容摘要。"
+        },
+        "locator": {"$ref": "#/$defs/text"},
+        "fact": {"$ref": "#/$defs/text"}
+      },
+      "description": "指出在何处能观察到什么。两侧均须提供真实样本。"
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "side", "question", "method", "value_type", "examples"],
+      "properties": {
+        "id": {"$ref": "#/$defs/key"},
+        "side": {"enum": ["negative", "positive", "both"], "description": "仅供编排定位，禁止把正反标签传给观察者。both 仅用于跨样本关系。"},
+        "question": {"$ref": "#/$defs/text"},
+        "method": {"enum": ["python", "trace", "blind_extraction"]},
+        "value_type": {"enum": ["boolean", "integer", "number", "category"]},
+        "values": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "examples": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fail", "pass"],
+          "properties": {"fail": {"$ref": "#/$defs/value"}, "pass": {"$ref": "#/$defs/value"}},
+          "description": "同一列构成一次完整示例运行。[] 表示未提及，null 表示未知。示例标签属于验证器整体结果。"
+        }
+      },
+      "if": {"properties": {"value_type": {"const": "category"}}},
+      "then": {"required": ["values"]},
+      "else": {"not": {"required": ["values"]}},
+      "description": "示例指验证器失败和通过两组答复的观察值，不可用来代替输入。",
+      "allOf": [
+        {
+          "if": {"properties": {"value_type": {"const": "boolean"}}},
+          "then": {
+            "properties": {"examples": {"additionalProperties": {"anyOf": [{"type": "boolean"}, {"enum": [[], null]}]}}}
+          }
+        },
+        {
+          "if": {"properties": {"value_type": {"const": "number"}}},
+          "then": {
+            "properties": {"examples": {"additionalProperties": {"anyOf": [{"type": "number"}, {"enum": [[], null]}]}}}
+          }
+        },
+        {
+          "if": {"properties": {"value_type": {"const": "integer"}}},
+          "then": {
+            "properties": {"examples": {"additionalProperties": {"anyOf": [{"type": "integer"}, {"enum": [[], null]}]}}}
+          }
+        },
+        {
+          "if": {"properties": {"value_type": {"const": "category"}}},
+          "then": {
+            "properties": {
+              "examples": {"additionalProperties": {"anyOf": [{"type": "string", "minLength": 1}, {"enum": [[], null]}]}}
+            }
+          }
+        }
+      ]
+    },
+    "value": {"oneOf": [{"type": ["boolean", "number", "string", "null"], "minLength": 1}, {"const": []}]},
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "op", "value"],
+      "properties": {
+        "item": {"$ref": "#/$defs/key"},
+        "op": {"enum": ["eq", "in", "gte", "lte", "same_as"]},
+        "value": {
+          "oneOf": [
+            {"type": ["boolean", "number", "string"], "minLength": 1},
+            {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}, "uniqueItems": true}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"op": {"const": "in"}}},
+          "then": {"properties": {"value": {"type": "array"}}},
+          "else": {"properties": {"value": {"not": {"type": "array"}}}}
+        },
+        {
+          "if": {"properties": {"op": {"enum": ["gte", "lte"]}}},
+          "then": {"properties": {"value": {"type": "number"}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "same_as"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/key"}}}
+        }
+      ],
+      "description": "item 引用测量 ID。same_as 的 value 引用另一测量 ID。in 的 value 为候选值列表。"
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "weight", "critical", "anchors", "full_all", "partial_any"],
+      "properties": {
+        "id": {"$ref": "#/$defs/key"},
+        "name": {"$ref": "#/$defs/text"},
+        "weight": {"type": "integer", "minimum": 2, "maximum": 100, "multipleOf": 2},
+        "critical": {"type": "boolean"},
+        "anchors": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/text"}, "maxItems": 3, "uniqueItems": true},
+        "full_all": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}},
+        "partial_any": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}},
+        "zero_all": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}
+      },
+      "description": "锚点依次为零分、半分、满分。先查证据不足，再查强制零分、满分全部满足、半分任一满足，否则零分。"
+    },
+    "imageSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "image"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(png|webp|jpg|jpeg)$"}}}
+          }
+        }
+      }
+    },
+    "promptSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "prompt"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(txt|md|json)$"}}}
+          }
+        }
+      }
+    },
+    "planSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "plan"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(txt|json|yaml|yml)$"}}}
+          }
+        }
+      }
+    },
+    "packageSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "package"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(json|zip)$"}}}
+          }
+        }
+      }
+    },
+    "requestSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "request"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(json|txt)$"}}}
+          }
+        }
+      }
+    },
+    "videoSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "video"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(mp4|mov|webm)$"}}}
+          }
+        }
+      }
+    },
+    "audioSample": {
+      "properties": {
+        "input": {
+          "properties": {
+            "type": {"const": "audio"},
+            "file": {"properties": {"path": {"type": "string", "pattern": "\\.(wav|mp3|flac|m4a)$"}}}
+          }
+        }
+      }
+    }
+  }
+}

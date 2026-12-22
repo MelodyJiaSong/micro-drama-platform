@@ -1,0 +1,77 @@
+{
+  "claims": [
+    {
+      "id": "kd_definition",
+      "lines": ["l01", "l02", "l03", "l04", "l06", "l07", "l08", "l09"],
+      "source": "https://arxiv.org/abs/1503.02531",
+      "quote": "compress the knowledge in an ensemble into a single model which is much easier to deploy",
+      "note": "开场大、小模型是说明性设定；定义与独立部署由 Hinton 2015 摘要及 DistilBERT 第 2 节支持"
+    },
+    {
+      "id": "soft_information",
+      "lines": ["l10"],
+      "source": "https://arxiv.org/pdf/1503.02531",
+      "quote": "When the soft targets have high entropy, they provide much more information per training case than hard targets",
+      "note": "硬标签与高熵软目标的信息量对比"
+    },
+    {
+      "id": "soft_example",
+      "lines": ["l12", "l13", "l14", "l15", "l16", "l17", "l18"],
+      "source": "experiment",
+      "note": "测试集索引 632，真实标签 2；老师温度 2 的分布为 2=55.7%、1=44.2%、3=0.1%、7 的原概率大于零但不足 0.1%，画面显示＜0.1%；温度 4 的 2.1%/0.9% 属于 s4，不得混入本例"
+    },
+    {
+      "id": "digits_protocol",
+      "lines": ["l20", "l21"],
+      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+      "quote": "Samples total 1797; Dimensionality 64; Each datapoint is an 8x8 image of a digit.",
+      "note": "1078/360/359 为本实验固定分层划分，见 data.json"
+    },
+    {
+      "id": "experiment_parameters",
+      "lines": ["l22", "l23", "l24", "l25"],
+      "source": "experiment",
+      "note": "老师 17226、学生 1210，减少 93.0%；学生同结构、初始参数、数据与训练轮数；温度 2，硬标签 0.75/软目标 0.25，由验证集选取"
+    },
+    {
+      "id": "experiment_results",
+      "lines": ["l26", "l27", "l28", "l29", "l30", "l31"],
+      "source": "experiment",
+      "note": "359 道测试题：350/346/348，对应 97.5%/96.4%/96.9%；只多对 2 题，不宣称普遍提升"
+    },
+    {
+      "id": "temperature",
+      "lines": ["l32", "l33", "l34", "l35"],
+      "source": "https://arxiv.org/html/1910.01108v4",
+      "quote": "The same temperature TT is applied to the student and the teacher at training time, while at inference, TT is set to 1 to recover a standard softmax.",
+      "note": "高温使分布更平滑；联合使用蒸馏损失和监督损失"
+    },
+    {
+      "id": "limitations",
+      "lines": ["l36", "l37", "l47"],
+      "source": "https://arxiv.org/abs/1503.02531",
+      "quote": "We achieve some surprising results on MNIST and we show that we can significantly improve the acoustic model",
+      "note": "限制为机制推论与本期实验边界：学生模仿老师行为，老师错误会被模仿；结果依赖容量与设置，不作普遍保证"
+    },
+    {
+      "id": "distilbert",
+      "lines": ["l38", "l39", "l40", "l41", "l42"],
+      "source": "https://arxiv.org/html/1910.01108v4",
+      "quote": "reduce the size of a BERT model by 40%, while retaining 97% of its language understanding capabilities and being 60% faster",
+      "note": "2019 年；三重损失含语言建模、蒸馏与余弦距离；97% 是 GLUE 九任务宏平均相对表现，不是普遍准确率"
+    },
+    {
+      "id": "quantization_cost",
+      "lines": ["l43", "l44"],
+      "source": "https://arxiv.org/html/1910.01108v4",
+      "quote": "Weights pruning ... Quantization ... are orthogonal to the present work.",
+      "note": "论文说明剪枝、量化与蒸馏正交；第 1 节说明更小模型降低推理成本，训练老师成本仍存在"
+    },
+    {
+      "id": "takeaway_next",
+      "lines": ["l45", "l46", "l48"],
+      "source": "analogy",
+      "note": "片尾为全片总结；l48 仅预告混合专家，不对具体 MoE 方案或普遍程度作事实判断"
+    }
+  ]
+}

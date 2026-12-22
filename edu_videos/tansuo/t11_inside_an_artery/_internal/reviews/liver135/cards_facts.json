@@ -1,0 +1,92 @@
+{
+  "worker_id": "facts122",
+  "runtime": "codex",
+  "independent": true,
+  "stage": "followup",
+  "followup": 135,
+  "role": "reviewer",
+  "status": "complete",
+  "verdict": "pass",
+  "revision": 2,
+  "previous_report": {
+    "path": "reviews/liver135/cards_facts_r1.json",
+    "sha256": "b58b7d84f70cb9876e765ddfe755bc2cd6ebc949767b1ff9cb15cc3fce89f9f3",
+    "preservation": "本轮开始逐字节保存旧cards_facts.json，核对旧SHA一致；r1保留旧renderer和旧图指纹，不回改。"
+  },
+  "reviewed_at": "2026-11-28",
+  "confidence": "high",
+  "scope": "4张v10.2肝脏说明静帧的实际医学文字、概念箭头方向及药物/受体靶点标注。不签布局、播放时长、动态、声音或真正解剖膜结构通过。",
+  "input_sha256": {
+    "storyboard/render_liver135.py": "4d65a1147ba2be93c7c45673b8ba0f08f02663cc9f4aa9023a2dfdb254046544",
+    "storyboard/diagrams/v10_2/zh/normal_liver.png": "8fc667aa8fa60953c1b99c236e8afdfd5bcbc3ff6e66eecc3de92b191e6413a8",
+    "storyboard/diagrams/v10_2/zh/statin_feedback.png": "905d29578696c55213f91c54dd504e7b08fbba4c90d3648a25e7c5be0cb2cebd",
+    "storyboard/diagrams/v10_2/en/normal_liver.png": "12ca9c5d9a647027297c63adc6d671b5738ff1aa9b89784ff56df11082f9a756",
+    "storyboard/diagrams/v10_2/en/statin_feedback.png": "115ca7f7077b0ff1dd2736f38b2bbe588d9d5a45f427e68636592d9d6af5fc25"
+  },
+  "supporting_inputs_sha256": {
+    "script.md": "b2d06c2929be45c8275f27c350eb77924e9cd76ac330d2f059982fcbdc4d6de1",
+    "script.en.md": "7f3b88efafebba9803b9f286b68c15f4fc707bb136828dd97dd8ca4de0a5c8c0",
+    "reviews/liver135/fact_constraints.json": "80a8acd93b8161447a716c09894dd17179067dc9da5c3a22d74afcd69d2779e6"
+  },
+  "method": "r1已实际逐张查看4张PNG。本轮读取更新renderer箭头定义、实际view_image复看中英两张更新statin_feedback图，核对两张normal_liver的字节SHA均与r1一致，因此未变图沿用r1实际看图结论。当前图在查看前后两次哈希一致，父级亦已确认渲染完成稳定。",
+  "revision_checks": {
+    "change": "顶框少合成胆固醇的向下箭头改落左下原有反馈框，随后横向指向表面LDLR增多，再指向摄取增加。",
+    "observed_zh": "实际新中文PNG向下箭头落在触发原有反馈调节框上方，接LDLR增加、更多回收两枚横箭头；文字和靶点标注未变。",
+    "observed_en": "实际新英文PNG向下箭头落在Existing feedback responds框上方，再到More LDLR、More LDL taken out of the blood；未绕过反馈框。",
+    "medical_result": "pass：主因果链明确为合成减少→原有反馈→LDLR增多→血中LDL摄取增加；没有药直接作用LDLR或把合成减少与表面受体增加写成无反馈的直接操作。",
+    "unchanged_normal_images": "两张normal_liver的SHA与r1完全相同，正常先于药物、VLDL部分转LDL、受体结合内吞等已审内容沿用。",
+    "unchanged_script_and_audio_scope": "两稿实际SHA与r1 supporting_inputs完全相同；本轮无音频调用、重提、回听或音轨验收。未用图形调整触发声音生成。",
+    "excluded": "独立视觉布局检查未完成的状态不由本报告补签；这里只确认医学文字与概念因果方向，不签布局或动态。"
+  },
+  "findings": [
+    {
+      "id": "normal_liver_zh",
+      "image": "storyboard/diagrams/v10_2/zh/normal_liver.png",
+      "verdict": "pass",
+      "finding": "上行肝脏释放VLDL→血中代谢变化→一部分成为LDL，方向与部分限定正确；下行血LDL→结合表面LDLR→经内吞进入肝细胞，分清输出与摄取。正常卡没有药名，未将正常功能归于用药。",
+      "boundary": "胆固醇自身合成+LDL摄取是本段展示的两种供给，不是穷举所有肝脏来源。页脚明确肝脏主要清除、非唯一，未写固定比例或清零。"
+    },
+    {
+      "id": "normal_liver_en",
+      "image": "storyboard/diagrams/v10_2/en/normal_liver.png",
+      "verdict": "pass",
+      "finding": "Source与Uptake两行方向和中文一致，Some becomes LDL限制并非全部。标题normal LDL production and uptake由上行明确解释为经VLDL血中变化的来源，不声称所有LDL由肝直接原样释放。",
+      "boundary": "Taken into liver cells与l53内吞语境一致，没有吞入=胆固醇消失；major site, not the only one保留。"
+    },
+    {
+      "id": "statin_feedback_zh",
+      "image": "storyboard/diagrams/v10_2/zh/statin_feedback.png",
+      "verdict": "pass",
+      "finding": "抑制HMG-CoA还原酶和合成减少在上，随后原有反馈→表面LDLR增多→血中LDL摄取增加，方向正确。胞内合成酶与朝血侧膜上LDLR的文字定位明确，不把受体当成药物直接靶点。",
+      "boundary": "中间细胞内胆固醇下降由当前l56口播补足；卡是合成到反馈的简写，不表示反馈无中间机制。未呈现全部脂质生产停工，页脚否定固定数量/比例并说明时间过程。"
+    },
+    {
+      "id": "statin_feedback_en",
+      "image": "storyboard/diagrams/v10_2/en/statin_feedback.png",
+      "verdict": "pass",
+      "finding": "inhibits HMG-CoA reductase inside liver cells→make less cholesterol→Existing feedback responds→More LDLR→More LDL taken out of blood，与中文及l32/l56一致。blood-facing membrane标注区分膜受体与胞内合成酶。",
+      "boundary": "affect synthesis/make less不是stop all synthesis；正常后再用药的顺序由First/Then及配套文字成立，实际播放顺序仍须后续核对。"
+    }
+  ],
+  "cross_card_consistency": {
+    "normal_before_drug": "正常两卡不含他汀名称；药物两卡才出现药名与靶点。文字First/先看与Then/再看可正确表达顺序，但本报告没有观看实际剪辑。",
+    "production_effect_limit": "四卡只呈现主链，没有额外宣称产生端作用不存在。当前l55/l43仍以some studies/有些研究补充VLDL产生分泌影响，无作用占比。",
+    "target_and_direction": "审查通过的是文字定位及概念箭头；卡内是方框流程，没有实际细胞膜或内吞囊泡的结构模型，不能据此宣称膜拓扑已视觉验收。"
+  },
+  "sources": [
+    {"url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=reader", "kind": "Endotext权威教材原文", "read_scope": "沿用135已实际核读的正常内源性来源、LDLR结合内吞及胆固醇反馈；不新增比例。"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308544/", "kind": "EAS2020共识原文", "read_scope": "沿用135已读Figure2，支持VLDL血中重塑及部分转化，非所有肝输出或全部VLDL的排他公式。"},
+    {"url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s047lbl.pdf", "kind": "FDA官方说明书", "read_scope": "沿用128/135实际核读的§12.1–12.2，HMG-CoA还原酶抑制与LDLR摄取，未引入剂量。"},
+    {"url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK395573/", "kind": "Endotext权威教材原文", "read_scope": "沿用128已核读的主链及部分研究VLDL产生/分泌限制；当前四卡不作新量化结论。"}
+  ],
+  "issues": [],
+  "minimal_required_changes": [],
+  "blockers": [],
+  "limitations": [
+    "只通过4张静帧的医学文字、概念方向和靶点标注，不签布局、文字大小或实际阅读时长，也不签动态或口语视听。",
+    "没有审查所有旧肝脏镜头、血管壁镜头或真正膜结构；若后续生成结构画面，仍按135视觉契约验收。",
+    "未变安全问答与个人获益风险沿用已审statin128/focus134医学源，不全片重跑。",
+    "本期不是完整生理综述或药品说明书，不给个体处方、剂量、阈值、启停或换药方案。",
+    "未改canonical、未读角色候选、未收费调用或另开代理；任一图或文字变更后须复核并更新对应SHA。"
+  ]
+}

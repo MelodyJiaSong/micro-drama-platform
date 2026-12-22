@@ -233,6 +233,7 @@ CLAUDE.md
 # validation, findings, self-evolution logs). Not committed.
 # NOTE: primary user deliverables live under top-level /reports/ and ARE tracked.
 .audit/
+projects/ai_video_management/apps/ui/test-results/
 
 # Media files generated under ai_videos/ (per follow-up 014, NFR-18)
 # Heavy binaries — user-rendered turntable mp4 / scene reference png / shot video output etc.
@@ -289,10 +290,42 @@ projects/*/apps/*/static/
 # Build & dependency caches
 *.tsbuildinfo
 .vite/
+.codegraph/
+ai_videos/**/_build/
+edu_videos/**/_build/
 
 # ---- Transient runtime files ----
 *.part
 *.pid
+*.pids
+*.err
+logs/
+temp/
+
+# Agent-only runtime audits stay available locally without flooding Git.
+request_log.md
+archive.local.jsonl
+
+# Generated geometry, downloaded archives and remaining production binaries.
+*.npz
+*.bin
+*.casc
+*.w3x
+*.gz
+*.avif
+frames.dat
+*.pcm
+*.raw
+*.mkf
+*.rpg
+*.sf2
+*.[dD][lL][lL]
+*.[eE][xX][eE]
+*.[aA][vV][iI]
+*.js.map
+ai_videos/**/ui_build/
+edu_videos/**/*.pdf
+edu_videos/**/*.ttf
 
 # ---- Downloaded novel content ----
 # Scraped novel corpus — data only (the downloader was removed 2026-10-11), not source.
@@ -303,8 +336,9 @@ downloaded_novels/*
 # Archived copies of superseded skills/hooks - kept locally, not tracked.
 archive/
 
-# Stray scratch file
+# Stray scratch files
 test.txt
+/NUL
 
 # 3D / binary production assets - large binaries, not source.
 *.blend
@@ -368,3 +402,6 @@ edu_videos/**/*.blend
 edu_videos/**/*.blend[0-9]
 edu_videos/**/media/
 edu_videos/**/renders/
+
+# 本机隔离验证结果，原始回执位于 .audit。
+/ai_videos/_internal/eval_runs/isolated/

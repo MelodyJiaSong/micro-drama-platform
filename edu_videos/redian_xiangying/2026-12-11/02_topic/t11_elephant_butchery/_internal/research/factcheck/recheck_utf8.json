@@ -1,0 +1,51 @@
+{
+  "worker_id": "elephant_factcheck",
+  "stage": 2,
+  "role": "validator",
+  "status": "complete",
+  "blockers": [],
+  "confidence": "high",
+  "as_of": "2026-12-11",
+  "report_type": "已执行定点复核的UTF-8报告修复",
+  "provenance": {
+    "encoding_repair": "原round1_recheck.json和round1_recheck.md中文实际损为问号，CJK计数均为0。本文件以apply_patch直接写UTF-8，保留原件，不伪造新增重审。",
+    "original_recheck_action": "原审本人在收到修订通知后实际重新读取03_handoff.md及dossier.md全文，核实FC01/FC02修法。当前两文件SHA仍与该次定点复核采样一致。",
+    "initial_review_fingerprint_gap": "初审问题来自首次读取的旧文本，但旧版文件SHA未在作者修订前冻结；原round1实际已绑定修订版，不能用作旧版指纹。该历史缺口不影响本报告对已实际读取修订版的当前绑定。",
+    "damaged_original_report_sha256": {
+      "round1.json": "4f058e03380b20240acdaf16690efed0f028bdc418432fe1a9547bae9e5e7a32",
+      "round1.md": "623e30d5d1155cdd4b5a63a7fe5200ea1780dce84b5678fd745e7999d31f6e0e",
+      "round1_recheck.json": "b67f223de01ffd341eaae48d42ba02e9f6bb1df6c09703ca72aa460901d0bf8e",
+      "round1_recheck.md": "8f026cb9ba6b391c7659816a785bb674dc1ee55f1214c6fd2977f66f72be55b0"
+    }
+  },
+  "input_sha256": {
+    "03_handoff.md": "413fa9ad6980605c21807a185f61a478925e9855fc64b36de68884188e42b2d9",
+    "_internal/research/dossier.md": "ffe31f9a107990cc80e596e97784ac0388895a818a13d488b6ea722cc078fca5"
+  },
+  "scope": "本次有效当前绑定仅覆盖03_handoff与dossier的两处修订及其事实语境；不将损坏报告当可交付，不把claims摘录变动或其他作者文件纳入本次复核。",
+  "resolved": [
+    {
+      "id": "FC01",
+      "location": "03_handoff.md:13",
+      "verdict": "resolved",
+      "actual_text": "现代试验确实用小石片切开象皮；本次肋骨切痕支持切割处理象尸，但没有直接记录切皮这一步。",
+      "reason": "已区分现代实验能力与AT2具体动作证据，消除原跨越。"
+    },
+    {
+      "id": "FC02",
+      "location": "_internal/research/dossier.md:25",
+      "verdict": "resolved",
+      "actual_text": "论文先推断现场利用窗口短于一月，Discussion又称像AT2这样大的象尸可能至少持续一月；两句存在未解决的张力，不能自行解释成完全无关的一般观察。",
+      "reason": "已保留原文两种表述的对象与张力，没有替论文自行调和，也未采用倒计时。"
+    }
+  ],
+  "overall": "所审当前共同策划的事实必改0，R1/R2可继续讨论。没有将猎杀、合作分食、精确人数或具体古人类种属当已证实；现代实验不能倒推AT2效率。此结论不是生产、素材动态或传播效果验收。",
+  "remaining_boundaries": [
+    "初审N01媒体包象牙caption与论文地层描述矛盾仍需制作时防误用，当前正文无该具体误认。",
+    "现代实验仅摘要范围，ORBi伪PDF为HTML申请页面，不算已读全文。",
+    "未重算补充数据，未逐项播放素材视频，未核传播效果和观众评分。",
+    "初审历史版本指纹缺失如实保留，不以当前SHA补造旧版。"
+  ],
+  "repository_checks": "本轮仅编码修复，依父代理要求不重复跑仓库检查，由父代理统一执行。此前三项配置/技能/目录检查通过，followup输出仍含其他会话历史待补提示。",
+  "author_files_modified": false
+}

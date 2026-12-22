@@ -360,11 +360,9 @@ def generate(j: Job, world: World, engine: str) -> None:
         try:
             (_codex if eng == ie.CODEX else _elevenlabs)(j, text, refs, t0)
             return
-        except (Exception, SystemExit) as e:   # noqa: BLE001 —— ElevenLabs 失败就换下一家（dota 066）；其余错原样抛出
+        except (Exception, SystemExit) as e:   # noqa: BLE001 —— 不换引擎，不自动重提
             errs.append(e)
             print(f"  ! {j.name} {eng} 失败：{str(e)[:200]}", flush=True)
-            if not ie.fallback_ok(eng, e):
-                break
     raise errs[-1]
 
 

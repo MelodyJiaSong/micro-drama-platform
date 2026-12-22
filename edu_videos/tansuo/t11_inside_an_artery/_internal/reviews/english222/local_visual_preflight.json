@@ -1,0 +1,139 @@
+{
+  "version": "english222-local-visual-preflight-1",
+  "frozen": true,
+  "worker_id": "/root/en211_visual",
+  "scope": "Two actual locally rendered video-only candidates. Ten supplied stills plus43 independently extracted frames: V20B at0.1+0.5n for n0..23; L16 at0.1+n for n0..17 plus18.0. All four independent contact sheets were viewed. No audio, continuous playback, final-caption or full-movie review.",
+  "status": "LOCAL_CORRECTIONS_REQUIRED_BEFORE_FINE_CUT_INCLUSION",
+  "candidates": [
+    {
+      "case": "V20B",
+      "path": "renders\\english_local222\\V20B.fullframe.video.mp4",
+      "sha256": "29e1b661b76a8b4fe135a88da3ce8fdc24de32dd997438f2e3ad0e06bba94ad9",
+      "duration_seconds": 12.0,
+      "status": "NEEDS_MATTE_CORRECTION",
+      "positive_observations": [
+        "Full-frame actor and spatial wall planes are a substantial improvement over the previous330px floating strip.",
+        "Faces and speaking mouths are outside the foreground wall area and remain visually intact in all24 sampled times.",
+        "Both wall comparison regions are legible; no black rectangular patch or Chinese/top label."
+      ],
+      "mandatory_defects": [
+        {
+          "id": "LV01",
+          "finding": "Original moving base particles remain visible as clipped upper hemispheres just above the plane tops, then disappear at the matte edge. Additional right-top gold particles also partly fade/cut against the top plane edge. This fails the requested no-half-particle/no-early-process-remnant condition.",
+          "sampled_evidence_times": [
+            1.1,
+            1.6,
+            2.1,
+            2.6,
+            3.1,
+            3.6,
+            4.1,
+            4.6,
+            5.1
+          ],
+          "locations": "Left plane upper-left roof around original1280x720 x150-330,y270-310; right plane roof around x930-1140,y280-345. Exact shapes vary by sampled time.",
+          "minimum_local_fix": "Cover all old-particle trajectories above the wall tops, not just the wall planes, using clean later same-scene image pixels/matte patches kept away from faces and hands where possible. Ensure the foreground source itself has no partially masked top particles; a later clean final-state plane source is safer than one with remaining top particles. Preserve the two comparison wall regions, full actor1x base and unchanged native audio. Recheck0-6s densely after repair. If safe matte coverage cannot be obtained, use the already valid clean cutaway with restrained framing rather than keep this artifact."
+        }
+      ],
+      "limits": "Samples do not establish uninterrupted crossing motion or lipsync. The half-particle silhouettes are sufficient visible defects without claiming a new complete physiological sequence."
+    },
+    {
+      "case": "L16",
+      "path": "renders\\english_local222\\L16.full_particle.video.mp4",
+      "sha256": "782aa576860e569cab7908db605650dfe5870fc9762bb35417241c5781a11a38",
+      "duration_seconds": 18.083333,
+      "status": "NEEDS_ROI_HEIGHT_CORRECTION",
+      "positive_observations": [
+        "Complete early vesicle bottom and complete late conversion bubble/left edge are much improved.",
+        "Outward secretion, blood-side release and later cargo reduction remain readable in sampled stages.",
+        "No actor speaking mouth is visible in the sharp foreground ROI."
+      ],
+      "mandatory_defects": [
+        {
+          "id": "LV02",
+          "finding": "The720x600 source crop at y100 still clips the top of the ascending gold particle around the secretion peak and the top of the initial closeup bubble. The proposed crop did not include all intermediate peaks.",
+          "sampled_evidence_times": [
+            10.1,
+            11.1,
+            12.1,
+            13.1
+          ],
+          "minimum_local_fix": "Trial source crop=720:700:300:0, fit aspect-preserving at about720x700 centered on the720-high canvas over the same-scene blurred background. This increases source vertical coverage without widening into the side actor mouths. Alternatively animate crop y upward only over the secretion peak and return at the original closeup cut, keeping the entire later bubble. Check all actual phases before acceptance; this new ROI is a proposal, not already rendered evidence."
+        }
+      ],
+      "editorial_note": "The near-square sharp window and blurred surround still read as a deliberate inset, especially where the membrane ends at the left/right window edges. It is a moving macro cutaway rather than a static presentation card. Improve edge integration with a wider soft feather only outside the scientific subject; do not feather through the particle or obscure membrane direction. No paid replacement is needed.",
+      "reviewer_correction": "My earlier720x600 y100 crop proposal was based on source0/4/7/9.5 context stills and missed the intermediate upward peak. The actual candidate demonstrates this and supersedes that proposed fit."
+    }
+  ],
+  "sampling": {
+    "provided_stills": [
+      {
+        "path": "renders\\english_local222\\V20B.sample1.jpg",
+        "sha256": "00c41b22cf929ba2baa5e6d0cf1e79b5202265eb5f907b5f3db8e67d0fe6bf75",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\V20B.sample2.jpg",
+        "sha256": "49982ae9765569354058a81c73b947fab40084a46b8c735992f1fdb984cac818",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\V20B.sample3.jpg",
+        "sha256": "334437d16ad2a6dd41a5d2de21cc60b45aae968ff8796f0319e5d62e22fb4a72",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\V20B.sample4.jpg",
+        "sha256": "69d9b39ac9df0c2c284f169457f88bbb270c9ce8c1da8d02d6413b4bb86af5cc",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\V20B.sample5.jpg",
+        "sha256": "05797b2e7bb7dc56690ca7ae2ffcd713bda94cac09ed63366dcd0bdbb4cf93a7",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\L16.sample1.jpg",
+        "sha256": "896b86639429e9a4df9069a2fd0429a600e8fbcb1c539fcb454349d7465dbf4e",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\L16.sample2.jpg",
+        "sha256": "450cf3cf724d6769113e77f47df4d6b20e138aa52a307454c5c714b764f832ac",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\L16.sample3.jpg",
+        "sha256": "7dafebf750b1f5b10200892b2b1a44aeee98c443b3fa132247f180d0ce428d6c",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\L16.sample4.jpg",
+        "sha256": "af6b9cd6d007c97a7596916ebdf5d981d910aa79fff3ff89f3ce5823adc3d893",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      },
+      {
+        "path": "renders\\english_local222\\L16.sample5.jpg",
+        "sha256": "c274b8f5f42e1bb83dd74062c4fd180485e5800d805abfd70f7ce3f0935b4b57",
+        "timestamp": "not supplied; additional independently extracted candidate frames have explicit times"
+      }
+    ],
+    "independent_exposures": 43,
+    "total_exposures": 53,
+    "manifest": "reviews/english222/local_visual_samples/manifest.json",
+    "manifest_sha256": "d80c73d982b5911e6150034716e5f76c05d4adb6a7b4ca648ee79943488820c5",
+    "contact_sheets": [
+      "V20B.sheet1.jpg",
+      "V20B.sheet2.jpg",
+      "L16.sheet1.jpg",
+      "L16.sheet2.jpg"
+    ],
+    "per_sample_actual_time_path_sha_in_manifest": true
+  },
+  "no_new_generation": true,
+  "no_author_source_edits": true,
+  "audio_listening_performed": false,
+  "continuous_video_playback_performed": false,
+  "final_movie_approval": false,
+  "next_step": "Apply only local matte/ROI corrections and submit the new actual files for scoped checks. Do not mark these two current hashes visually cleared."
+}

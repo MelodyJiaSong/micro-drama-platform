@@ -1,0 +1,111 @@
+{
+  "id": "clean-plate",
+  "title": "空景底图混入人物",
+  "task": "模型先判图像类型，再独立数真人和白模。",
+  "inputs": "正负两组，每组 1 张图。",
+  "kind": "pair",
+  "focus": "仅检查用于合成的空景底图。",
+  "problem": "背景中残留真人或白模。",
+  "expectations": [
+    "只接受空景。真人和白模都为 0。",
+    "按图核对观察与参考标注。每组所有画格符合目标才放行。"
+  ],
+  "rubric": [
+    {
+      "name": "指定底图",
+      "standard": "picture 的完整 SHA-256 必须等于本侧 empty_plate_hash，基准前缀为 0aeee16255。",
+      "before": "前缀 2de54c7686",
+      "after": "前缀 0aeee16255"
+    },
+    {
+      "name": "尺寸",
+      "standard": "宽度必须是 1280 像素，高度必须是 720 像素。",
+      "before": "1672 × 941",
+      "after": "1280 × 720"
+    }
+  ],
+  "decision": "Python 逐项计分。满 100 分通过，缺证时暂不判定。",
+  "limits": "有人物的剧情画面不适用。原件指纹单独核对。",
+  "negative": "画面中有 1 名写实人物。",
+  "positive": "画面中没有任何人物。",
+  "images": {
+    "before": "before/picture.png",
+    "after": "after/picture.png"
+  },
+  "imageRole": "evidence",
+  "validator": {
+    "mode": "count",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "image_kind",
+        "name": "图片类型",
+        "observe": "逐图核对故事板、写实人物图或空景",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "real_people",
+        "name": "真人数",
+        "observe": "每张图中具真人外观的人数",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "mannequins",
+        "name": "白模数",
+        "observe": "每张图中简化无脸人偶的数量",
+        "weight": 30,
+        "critical": true,
+        "anchors": [
+          "全部不符",
+          "部分吻合",
+          "全部吻合"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "拦截与放行",
+        "observe": "负例应拦截，正例应放行",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "两组都错",
+          "一组正确",
+          "两组正确"
+        ]
+      }
+    ]
+  },
+  "inventory": {
+    "use": "clean_plate",
+    "before": [
+      {
+        "file": "before/picture.png",
+        "image_kind": "realistic",
+        "real_people": 1,
+        "mannequins": 0,
+        "colors": []
+      }
+    ],
+    "after": [
+      {
+        "file": "after/picture.png",
+        "image_kind": "environment",
+        "real_people": 0,
+        "mannequins": 0,
+        "colors": []
+      }
+    ]
+  }
+}

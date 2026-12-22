@@ -1,0 +1,33 @@
+<style>
+ .eb{position:absolute;left:var(--mx);top:var(--mt)}
+ #paper{position:absolute;left:120px;right:120px;top:175px;bottom:180px;padding:55px 70px}
+ #paperTitle .display{font-size:108px}.paperSub{margin-top:18px}
+ #metrics{position:absolute;left:0;right:0;top:290px;display:flex;justify-content:space-between}.metric{width:30%;text-align:center}.metric .display{font-size:105px}.metric .h2{margin-top:20px}
+ #scope,#compare,#saving{position:absolute;left:120px;right:120px;top:260px;text-align:center}
+ #scope .h1{margin-bottom:35px} #compare .cols{display:flex;justify-content:space-around;margin-top:70px}.col{width:42%}.col .h2{margin-top:20px}
+ #saving .h1{margin-top:80px}#saving .h2{margin-top:35px}
+ .source{position:absolute;left:120px;top:850px;width:1680px}
+ html[lang=en] #paperTitle .display{font-size:92px}html[lang=en] .metric .display{font-size:88px}
+</style>
+<div class="eb eyebrow" data-zh="05 · 现实里的蒸馏" data-en="05 · DISTILLATION IN PRACTICE"></div>
+<div id="paper" class="card">
+ <div id="paperTitle"><div class="eyebrow" data-zh="经典案例 · 2019" data-en="CLASSIC EXAMPLE · 2019"></div><div class="display grad">DistilBERT</div><div class="paperSub h2 sub" data-zh="BERT 老师 → 小模型学生" data-en="BERT teacher → smaller student"></div></div>
+ <div id="metrics">
+  <div class="metric" id="m1"><div class="display accent">−40%</div><div class="h2" data-zh="参数量" data-en="Parameters"></div></div>
+  <div class="metric" id="m2"><div class="display accent">+60%</div><div class="h2" data-zh="运行速度" data-en="Inference speed"></div></div>
+  <div class="metric" id="m3"><div class="display c-good">97%</div><div class="h2" data-zh="语言理解相对成绩" data-en="Relative language score"></div></div>
+ </div>
+</div>
+<div id="scope"><div class="h1" data-zh="并非每项都达 BERT 的 97%" data-en="97% ≠ accuracy on every task"></div><div class="h2 sub" data-zh="本组测试的整体对比" data-en="Overall score on these tests"></div></div>
+<div id="compare"><div class="h1" data-zh="蒸馏 ≠ 量化" data-en="Distillation ≠ quantization"></div><div class="cols"><div class="col soft"><div class="h1" data-zh="蒸馏" data-en="Distillation"></div><div class="h2" data-zh="换小模型重新学" data-en="Train a smaller model"></div></div><div class="col soft"><div class="h1" data-zh="量化" data-en="Quantization"></div><div class="h2" data-zh="用更低精度表示数字" data-en="Use lower-precision numbers"></div></div></div></div>
+<div id="saving"><div class="eyebrow" data-zh="省在哪里" data-en="WHERE THE SAVING COMES FROM"></div><div class="h1 accent" data-zh="以后每次使用" data-en="Every future inference"></div><div class="h2" data-zh="老师训练成本不消失" data-en="Upfront teacher cost"></div></div>
+<div class="source src" data-zh="来源：Sanh 等，2019，DistilBERT · arXiv:1910.01108v4" data-en="Source: Sanh et al., 2019, DistilBERT · arXiv:1910.01108v4"></div>
+<script>
+gsap.set(["#paperTitle","#metrics","#m1","#m2","#m3","#scope","#compare","#saving"],{opacity:0});
+EDU.in("#paperTitle",EDU.t("l38",.1));
+EDU.in("#metrics",EDU.t("l40",.05),{y:0});EDU.in("#m1",EDU.t("l40",.1));EDU.in("#m2",EDU.t("l40",.45));
+EDU.in("#m3",EDU.t("l41",.15));
+EDU.out("#paper",EDU.t("l42"));EDU.in("#scope",EDU.t("l42",.1));
+EDU.out("#scope",EDU.t("l43"));EDU.in("#compare",EDU.t("l43",.08));
+EDU.out("#compare",EDU.t("l44"));EDU.in("#saving",EDU.t("l44",.08));
+</script>

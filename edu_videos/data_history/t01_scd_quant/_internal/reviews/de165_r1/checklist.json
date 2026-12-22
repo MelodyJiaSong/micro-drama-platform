@@ -1,0 +1,849 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "de165_r1",
+ "chain": "t01_scd_quant/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "t01_scd_quant · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/data_history/t01_scd_quant",
+ "episode": "t01_scd_quant",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-11-28T20:55:32",
+ "author": "codex",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l01“处理的是维度属性变了以后怎样更新”“前者……后者……”把课件定义压进开场；l24“选择哪种方式，先看维度字段需要保留什么”“只要最新值，可用”仍有提纲朗读感。课程直接讲技术名词没有问题，问题在于其后的句式没有变成自然讲述。"
+      },
+      "V2": {
+       "score": 2,
+       "evidence": "l02“我们用模拟量化交易数据来演示”接l03“拿一只虚构的股票来说”，从课程主题进入案例是顺的；l18“我们当天就知道了”接l19“当时，我们真的知道它换行业了吗”也有具体接点。l05末尾“先看维度表怎样覆盖旧值”与l06开头“先看艾丝西迪一”连用，略重复，可合并一次提示。"
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "l01在11.5秒内连续给出“维度属性”“前者”“后者”“有效时间的版本”，还没给出“属性”的具体对象，就要听者记住两种更新法；l02才用股票行业解释。可以直接报SCD1/SCD2，但随后应立刻说清“行业之类的信息变了，原来的记录怎么办”，不必先压一整句抽象定义。"
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l04“交易记录不变”与l05再次强调它，承担区分两张表的作用，可以保留；l23是案例总结，l24再给通用选择原则也有作用。但l24“它也能查当前有效的版本”与l20“也照样能查现在的行业”重复，可选压缩，见问题表。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l10“从二月一日开始，就算金融”和l20“找现在有效的那一行就行”短而明确；l01则在11.5秒里连讲名称、对象、两种动作，l17又在17.4秒内讲错法、结果及两种修法。文字密度有起伏，开场需要拆句；未试听，不对实际配音停顿下结论。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "对两句判“有点怪”的l01、l24，问题表均提供可直接替换的中文；改写仍直接点名SCD1/SCD2，保留覆盖、留历史和有效时间。其余两条列为可选建议；相对最别扭的五句排序在后面说明，没有把自然句凑成五个缺陷。"
+      }
+     },
+     "by": "codex/voice_zh__a",
+     "ticked_at": "2026-11-28T20:58:41",
+     "report_sha": "4be7446ea4f91e2809b9f5d5658b0e994a82e2a9990b35d59b9b37a8d0df7bb2",
+     "rows": 4
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 1,
+     "a_ev": "l01“处理的是维度属性变了以后怎样更新”“前者……后者……”把课件定义压进开场；l24“选择哪种方式，先看维度字段需要保留什么”“只要最新值，可用”仍有提纲朗读感。课程直接讲技术名词没有问题，问题在于其后的句式没有变成自然讲述。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 2,
+     "a_ev": "l02“我们用模拟量化交易数据来演示”接l03“拿一只虚构的股票来说”，从课程主题进入案例是顺的；l18“我们当天就知道了”接l19“当时，我们真的知道它换行业了吗”也有具体接点。l05末尾“先看维度表怎样覆盖旧值”与l06开头“先看艾丝西迪一”连用，略重复，可合并一次提示。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 1,
+     "a_ev": "l01在11.5秒内连续给出“维度属性”“前者”“后者”“有效时间的版本”，还没给出“属性”的具体对象，就要听者记住两种更新法；l02才用股票行业解释。可以直接报SCD1/SCD2，但随后应立刻说清“行业之类的信息变了，原来的记录怎么办”，不必先压一整句抽象定义。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 2,
+     "a_ev": "l04“交易记录不变”与l05再次强调它，承担区分两张表的作用，可以保留；l23是案例总结，l24再给通用选择原则也有作用。但l24“它也能查当前有效的版本”与l20“也照样能查现在的行业”重复，可选压缩，见问题表。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l10“从二月一日开始，就算金融”和l20“找现在有效的那一行就行”短而明确；l01则在11.5秒里连讲名称、对象、两种动作，l17又在17.4秒内讲错法、结果及两种修法。文字密度有起伏，开场需要拆句；未试听，不对实际配音停顿下结论。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "对两句判“有点怪”的l01、l24，问题表均提供可直接替换的中文；改写仍直接点名SCD1/SCD2，保留覆盖、留历史和有效时间。其余两条列为可选建议；相对最别扭的五句排序在后面说明，没有把自然句凑成五个缺陷。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 1,
+    "V2": 2,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 4,
+   "ticked_by_list": [
+    "codex/voice_zh__a"
+   ]
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "done",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 1,
+       "evidence": "l01 says \"handle changes to dimension attributes differently\" and l24 says \"to meet those query needs.\" These bookend the lesson in a more written register than l08's direct question or l14's minus-sign reminder. l02/l05 also read like definitions copied from teaching notes."
+      },
+      "V2": {
+       "score": 1,
+       "evidence": "The conceptual sequence is coherent, but strict linking lines l02/l05 and the cold open/outro l01/l24 retain a textbook voice. l08's question and the l17-l20 sequence connect naturally. The problem is the spoken phrasing of key structural lines, not putting SCD1/SCD2 first."
+      },
+      "V3": {
+       "score": 1,
+       "evidence": "The first sentence introduces \"dimension attributes\" and the third introduces \"effective dates\" before a plain explanation. l02 repeats \"dimension attribute\" and adds \"quant\" without a gloss. A listener can understand the two actions sooner if l01 says what changes and what the dates mean in ordinary words."
+      },
+      "V4": {
+       "score": 2,
+       "evidence": "l24's \"Choose S C D one or S C D two to meet those query needs\" restates l23's \"depends on what you're trying to find out\" without adding a concrete criterion. Its final sentence repeats l20's current-view capability; the rewrite can combine that useful reminder with the choice rather than stack abstract recap statements."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l11 has 12.7 seconds for the code and two version numbers; l19 has 21.2 seconds and sensible sentence-level breath points. l14/l21-l22 keep human and varied rhythms. The new l01/l24 are denser in terminology than their neighbors. Actual speed, pronunciation, breaths and audio intelligibility remain unverified."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "All 24 lines are retold below. Complete drop-in rewrites are provided for every line marked off: l01, l02, l05 and l24. The five relative pressure points are ranked separately without inventing a fifth wording defect."
+      }
+     },
+     "by": "codex/voice_en__a",
+     "ticked_at": "2026-11-28T20:58:17",
+     "report_sha": "e7dd1c1d6dac727987886634da21e1529bf575dc482dbe96e9b44c3fdd56f86e",
+     "rows": 5
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 1,
+     "a_ev": "l01 says \"handle changes to dimension attributes differently\" and l24 says \"to meet those query needs.\" These bookend the lesson in a more written register than l08's direct question or l14's minus-sign reminder. l02/l05 also read like definitions copied from teaching notes.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 1,
+     "a_ev": "The conceptual sequence is coherent, but strict linking lines l02/l05 and the cold open/outro l01/l24 retain a textbook voice. l08's question and the l17-l20 sequence connect naturally. The problem is the spoken phrasing of key structural lines, not putting SCD1/SCD2 first.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 1,
+     "a_ev": "The first sentence introduces \"dimension attributes\" and the third introduces \"effective dates\" before a plain explanation. l02 repeats \"dimension attribute\" and adds \"quant\" without a gloss. A listener can understand the two actions sooner if l01 says what changes and what the dates mean in ordinary words.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 2,
+     "a_ev": "l24's \"Choose S C D one or S C D two to meet those query needs\" restates l23's \"depends on what you're trying to find out\" without adding a concrete criterion. Its final sentence repeats l20's current-view capability; the rewrite can combine that useful reminder with the choice rather than stack abstract recap statements.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 2,
+     "a_ev": "l11 has 12.7 seconds for the code and two version numbers; l19 has 21.2 seconds and sensible sentence-level breath points. l14/l21-l22 keep human and varied rhythms. The new l01/l24 are denser in terminology than their neighbors. Actual speed, pronunciation, breaths and audio intelligibility remain unverified.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "All 24 lines are retold below. Complete drop-in rewrites are provided for every line marked off: l01, l02, l05 and l24. The five relative pressure points are ranked separately without inventing a fifth wording defect.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 5,
+   "ticked_by_list": [
+    "codex/voice_en__a"
+   ]
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "24屏均未超过标题12字、非标题块16字、4块、全屏36字上限；最高l05为32字、4块；l09整表含表头16字刚好达标；l01为25字，只有术语、短语和方法对照，没有口播整句复印。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l01用“SCD1／覆盖旧值”“SCD2／保留版本”建立对照，具体有效时间由口播解释；l02图中“属性／旧值／新值”及“行业／科技／金融”只给例子；l24“旧值要不要保留？”与口播选择依据一致，未将SCD2说成只能查历史。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "24屏角标均为“DATA ENGINEERING / SCD1 × SCD2”；l02、l04、l06、l09、l20表头与数据逐列一致，无错列、空余表头；l05标题、表名、字段两级卡片关系清楚，总层级不超过三级。"
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "开场标题“SCD1 与 SCD2”直达主题，l05“事实表与维度表”、l24“旧值要不要保留？”自然完整；中文主信息以短语呈现，无句末句号；技术缩写为必要术语，未见无意义中英夹杂、断行或文字裁切。"
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l05虽为最密屏32字，但8.9秒中按6字/秒读字约5.3秒，仍有看对照与字幕的余量；l20删去重复页脚后仅18字/5.7秒，约3秒读完；l02为24字/15秒，三列表格可看清。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "已逐屏检查标题、图块、卡片、脚注并给出实际计数；l09图块16字、l05全屏32字均符合上限，l01/l02/l05/l24未发现不顺或矛盾之处，因此无须为通过文本强行提供替换。"
+      }
+     },
+     "by": "codex/screen_zh__a",
+     "ticked_at": "2026-11-28T20:58:36",
+     "report_sha": "fd5251a5c117c65e4b04a6e5b443a3b44bd02c6827f017efff7fafacc864402e",
+     "rows": 0
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 3,
+     "a_ev": "24屏均未超过标题12字、非标题块16字、4块、全屏36字上限；最高l05为32字、4块；l09整表含表头16字刚好达标；l01为25字，只有术语、短语和方法对照，没有口播整句复印。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 3,
+     "a_ev": "l01用“SCD1／覆盖旧值”“SCD2／保留版本”建立对照，具体有效时间由口播解释；l02图中“属性／旧值／新值”及“行业／科技／金融”只给例子；l24“旧值要不要保留？”与口播选择依据一致，未将SCD2说成只能查历史。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "24屏角标均为“DATA ENGINEERING / SCD1 × SCD2”；l02、l04、l06、l09、l20表头与数据逐列一致，无错列、空余表头；l05标题、表名、字段两级卡片关系清楚，总层级不超过三级。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 3,
+     "a_ev": "开场标题“SCD1 与 SCD2”直达主题，l05“事实表与维度表”、l24“旧值要不要保留？”自然完整；中文主信息以短语呈现，无句末句号；技术缩写为必要术语，未见无意义中英夹杂、断行或文字裁切。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 3,
+     "a_ev": "l05虽为最密屏32字，但8.9秒中按6字/秒读字约5.3秒，仍有看对照与字幕的余量；l20删去重复页脚后仅18字/5.7秒，约3秒读完；l02为24字/15秒，三列表格可看清。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "已逐屏检查标题、图块、卡片、脚注并给出实际计数；l09图块16字、l05全屏32字均符合上限，l01/l02/l05/l24未发现不顺或矛盾之处，因此无须为通过文本强行提供替换。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "codex/screen_zh__a"
+   ]
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "done",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "done",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "All 24 rendered screens pass: maximum title five words, maximum total 16 words on l17, maximum table block eight words on l09, and maximum four grouped blocks. The new opening “SCD1 and SCD2,” l02 “Slowly changing dimension,” and l05 “Fact and dimension tables” are concise outline headings, not narration paragraphs."
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l01 carries SCD1 / Overwrite against SCD2 / Keep versions while narration explains effective dates. l02 labels the stock sector as “Example”; l05 pairs Trade facts with Date · P&L and Stock dimension with ID · Sector. The l24 general question “Keep the old value?” matches the spoken latest-value/history choice without claiming SCD2 cannot show current data."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "“DATA ENGINEERING / SCD1 × SCD2” appears consistently in all 24 screenshots. l01 starts with the actual topic before the trading example. l05 establishes the fact/dimension distinction, and l23/l24 return to the general storage choice. All inspected table headings align with their data; matching card rows preserve at most three text levels."
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "The strict cold open “SCD1 and SCD2” and ending “Keep the old value?” read naturally aloud. l05 uses standard “Fact and dimension tables”; l08's transition is the clear “Which moment matters?” and l23 reads “Question first, storage second.” Fragment headings have no stray trailing periods and the parallel card labels are grammatical."
+      },
+      "P5": {
+       "score": 3,
+       "evidence": "l01 presents 12 words in 9.6s; l02 12 in 11.9s; l05 15 in 10.4s; l24 nine noncredit words in 14.2s. The shortest screen l20 has ten words in 6.5s and a five-word table. Every inspected 1920×1080 still is readable, with no clipped text or contradictory column alignment."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "No breach or awkward phrase requiring a rewrite was found. The specific new screens l01/l02/l05/l24 meet both the English-copy constraints and their paired narration; therefore no replacement text is necessary."
+      }
+     },
+     "by": "codex/screen_en__a",
+     "ticked_at": "2026-11-28T21:00:31",
+     "report_sha": "62b4b4e5ec36fd5f03b60d81dda87844e5adb50bcc9ecaaa0dd0d45e8f268ec3",
+     "rows": 0
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 3,
+     "a_ev": "All 24 rendered screens pass: maximum title five words, maximum total 16 words on l17, maximum table block eight words on l09, and maximum four grouped blocks. The new opening “SCD1 and SCD2,” l02 “Slowly changing dimension,” and l05 “Fact and dimension tables” are concise outline headings, not narration paragraphs.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 3,
+     "a_ev": "l01 carries SCD1 / Overwrite against SCD2 / Keep versions while narration explains effective dates. l02 labels the stock sector as “Example”; l05 pairs Trade facts with Date · P&L and Stock dimension with ID · Sector. The l24 general question “Keep the old value?” matches the spoken latest-value/history choice without claiming SCD2 cannot show current data.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "“DATA ENGINEERING / SCD1 × SCD2” appears consistently in all 24 screenshots. l01 starts with the actual topic before the trading example. l05 establishes the fact/dimension distinction, and l23/l24 return to the general storage choice. All inspected table headings align with their data; matching card rows preserve at most three text levels.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 3,
+     "a_ev": "The strict cold open “SCD1 and SCD2” and ending “Keep the old value?” read naturally aloud. l05 uses standard “Fact and dimension tables”; l08's transition is the clear “Which moment matters?” and l23 reads “Question first, storage second.” Fragment headings have no stray trailing periods and the parallel card labels are grammatical.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 3,
+     "a_ev": "l01 presents 12 words in 9.6s; l02 12 in 11.9s; l05 15 in 10.4s; l24 nine noncredit words in 14.2s. The shortest screen l20 has ten words in 6.5s and a five-word table. Every inspected 1920×1080 still is readable, with no clipped text or contradictory column alignment.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "No breach or awkward phrase requiring a rewrite was found. The specific new screens l01/l02/l05/l24 meet both the English-copy constraints and their paired narration; therefore no replacement text is necessary.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 0,
+   "ticked_by_list": [
+    "codex/screen_en__a"
+   ]
+  }
+ ],
+ "state": "已收轮",
+ "concluded_at": "2026-11-28T21:01:35",
+ "result": "结果.md",
+ "verdict": {
+  "result": "不通过",
+  "text": "不通过：2 项未过；还有 1 条没处理"
+ },
+ "log": [
+  {
+   "at": "2026-11-28T20:58:17",
+   "event": "tick",
+   "item": "voice_en",
+   "slot": "a",
+   "by": "codex/voice_en__a"
+  },
+  {
+   "at": "2026-11-28T20:58:36",
+   "event": "tick",
+   "item": "screen_zh",
+   "slot": "a",
+   "by": "codex/screen_zh__a"
+  },
+  {
+   "at": "2026-11-28T20:58:41",
+   "event": "tick",
+   "item": "voice_zh",
+   "slot": "a",
+   "by": "codex/voice_zh__a"
+  },
+  {
+   "at": "2026-11-28T21:00:31",
+   "event": "tick",
+   "item": "screen_en",
+   "slot": "a",
+   "by": "codex/screen_en__a"
+  }
+ ],
+ "materials": {
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen_en.md": "b328bc5bb1efb099ef8c09ccaf6f4d4a8018dd8d80469b7d65bc7db4ed81a7c4",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen_zh.md": "d4c892427e9d45c160892709684fbbe966642d617d540ac4948f426eeb223faf",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/voice_en.md": "307a2f3bd637ef6d29749813436d612de67e2a1f1a3106f6f57320b4b89c126d",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/voice_zh.md": "4b230da9026b640c6750cc9b0269023e1b07e92a41d3dc861442fda6d856ff9a",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s1_l01.png": "9c933a4800b40385fe0b6bc6f20770bb5a63c3df74190d5e330cedc4b1da957a",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s1_l02.png": "7122bd766a9b38a0cb7866b0c25a747cb7f68370130da50c9675bbbcaa1cbbba",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s1_l03.png": "92180a052cbe5626f23e22c2d151f7547f76530b98c465afe09624279128fdf4",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s1_l04.png": "7ac61ca47638dfce3e7c38cddd1a7e2f8b8a1d567539d9ce51fdcbbad3db6814",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s2_l05.png": "5b418c8a91a99326bfe02d91a2be842b99324e5600168a7d8a99136c2dc5729f",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s2_l06.png": "6cdb36c9f9c92f991d845c515b9b4739618b790e880c734ac96ec4412517383b",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s2_l07.png": "51e743ff90e09b6e72b18647a4b8896fcf756a84bab56c00d93382ecdbc89e91",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s2_l08.png": "5892d312f6df248b3bbfabe34996a898e4b7739559366528274a668598e5af86",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s3_l09.png": "4b9c96c3f5c20f8f2ce5af961622480fcbe2ae8819c69065113d62ba4dca3d27",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s3_l10.png": "c505ed1f31b3c0958d6d5eafd4cc386276a4dd98d89624fbb354f83e400d48e9",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s3_l11.png": "65cb09bf0466b1daa2074c34c62340a13f6d140d33ef2dbed31c58d8b5fb17b4",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s3_l12.png": "9124031e6d0e62959d062504b2a961ed19ccdd4dcf5161fa53df59c36e53569c",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s4_l13.png": "d9905189380c72a151528e266cc154500e7a476c8b7ebe81b710e502fc3749bf",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s4_l14.png": "35dd582c2edd3e96f11c514295ad698a4f38f30174ca9aad821f457012b15666",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s4_l15.png": "e5f04f6c717af82a425f0bd69a33d5afa1786c70cc48b31a63d838454513bf63",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s4_l16.png": "41dfa8eb06122888416a8651591baac447ac77b3ef2a13c987306840029c8755",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s5_l17.png": "f0dda73e990c2ce4ced15a14611225e85b7df988d47eb24b2c8a57e7691aa243",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s5_l18.png": "53c8bd130439c2528fdfa9efdb3ab8b778f651a1caa99da1f603e7eedf3f3a9b",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s5_l19.png": "cd97588016544bd00dc4bfbf0b742c172001b18c4b4d9052ab3a9a6e459831d4",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s5_l20.png": "48af835c150d6de71e3b77d204ce94b805363b613b334b97750f1b8cc63f03f4",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s6_l21.png": "83f56470d2dd32aaaf370c4adec833e19ee049ddb9c5a10984a9dc509cca9e5e",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s6_l22.png": "1195ef9cfce0a11994d80f31a03362a37250c532de7a94cf0cf6b5b436b33599",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s6_l23.png": "e4658f469511991c07e67de1836567f2bddebed0b85b13ebee26bada88eab2e5",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/en/s6_l24.png": "a27d75bb16e7c7618c81431c549d86324989d8b14f40c9d312c4f9534a2625d9",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s1_l01.png": "ba5ae62849520323d3978131ecccc510e7fdf0ea20850fcefd1f41d7519aacfc",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s1_l02.png": "db6e32955f6249c3ff67c82713e60a4e9ccbc7592d78c74851d985b645fd9e1b",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s1_l03.png": "275415fa4b6576bab992a372d703c26675b00d5cf6ff8cee74137391b342f178",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s1_l04.png": "9e0bcb4b12e441574e7bb0225a430bdba7d59055cdb4cce383973913a848f65a",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s2_l05.png": "1d8199fff10e5c38a712a179ddb4122df850e18819420205d50fc05bbf3882af",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s2_l06.png": "6f48dfd92268da5826056632e6694b29dce4d781c1f9f884d052b9a1293b4e90",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s2_l07.png": "fa405a67be024756d065c78b2005d8a2285875ed71d73eb825201ef691faa676",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s2_l08.png": "fe867f93002cceba967aa0757862b7c59878012eb99bc6c5c755d524e81a95da",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s3_l09.png": "a36ee9152ad81d792017c23df777a2c40288c6a8754955350c16167311ecffcc",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s3_l10.png": "58f0a33a9d03fc1ee5595f53f3ff2db0097104e8b0fea9369f7bfadfcf3a9a67",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s3_l11.png": "9252300876a25c487754d05d754ee8b2c7dc803f43a811bc10910d739780d8eb",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s3_l12.png": "1cebb2f0e540ab22de8ac2a37394dc80151e5e9d6677eab0f9fab0fc4d95ba56",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s4_l13.png": "aeea56ca59252f93d29752b8c3bf520587f63b87c543b52113b8d4132f0c8442",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s4_l14.png": "0714877aa6386989900032326b056b3a7a0578da0b42169cdf1cf0723b1ab34d",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s4_l15.png": "5ccc5d1cc3e80a3a223d960d9970cdcfb56fe7f3b60ea41edf7424f85a6935db",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s4_l16.png": "a981f5428c0f231b81665c31a220256a0831f89bcb3e3c7bb74a6b6d20a08d06",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s5_l17.png": "ec8c8798cbf2c19911677bda66eb9809a8c58e9b134e717664bee2ad9ff20116",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s5_l18.png": "492069243b1743f1d7ac200b248db08ced68fc39273bc2e8e4adf817fde2c18d",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s5_l19.png": "2c9608f9862871183c50d3ad12220876df53ec7fac730640deb3c1c8a46178ca",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s5_l20.png": "5dd151f64c1e5557ada7cec5fe19aba30d7e8bdbfdac0b4609c6eea40cc0d581",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s6_l21.png": "4abd8df6441e8d70368b15f2b82cb3f74d6292842c687ad7015bed42f9cc428d",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s6_l22.png": "633f052cca2dd18fa6c07e8e2cb39113067637bbbc861e7ad70fcd5f9416c7e8",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s6_l23.png": "e8add927cd6d7ddac5aa271cb255591dd5adc3bcfd164f501ae99a4b6534ae19",
+  "edu_videos/data_history/t01_scd_quant/reviews/de165_r1/materials/screen/zh/s6_l24.png": "aae68ee6e3a17ce077de55cdbf993e7a254e3b97b26fe503c4530fcfea62f05b",
+  "edu_videos/data_history/t01_scd_quant/script.en.md": "f45cc377a7735df6e8d5b37f20875f8965a77014645f574729640f92a1eb5b47",
+  "edu_videos/data_history/t01_scd_quant/script.md": "5b0057bcfb206942d53d4072b9a87cdb17c3ec3468f1f3d61b9d448a0c874845",
+  "edu_videos/data_history/t01_scd_quant/learning.json": "30bdf0ad8cea8a0aa68c07625ca5b6be941ce7db0fcdcfb0226adf54a2d2e7f2"
+ }
+}

@@ -33,10 +33,12 @@ flowchart LR
 
 ## 放在哪、怎么查
 
-开发稿放在 `ai_videos/xihuan/{剧}/0_开发/`，文件名同模板。
+选题候选放在框架目录 `candidates.md`，管理 UI 的「选题候选」标签用表格和关系图展示；种族只登记名称与类别，不预设派系、立场或愿景，每个候选只写两句话、剧情阵营、关系、主要矛盾与结局选择。观众偏好证据留在系列 `0_research/audience.md` 内部记录，不进入 proposal 交付页。
+
+西幻是服务多部剧的共用资料库入口。新剧开发稿放在独立的 `ai_videos/{剧}/0_开发/`，文件名同模板；本剧剧情与资产留在剧内，通过采用清单引用共用库。旧系列子目录只作历史寻址兼容。
 
 ```
-python ai_videos/xihuan/framework/check.py ai_videos/xihuan/{剧}/0_开发 --json
+python ai_videos/xihuan/framework/check.py ai_videos/{剧}/0_开发 --json
 ```
 
 检查：五页齐全、必填小节有内容、篇幅、库 ID 存在、图里的名称和编号都在表里定义过、没有季与集。结果写进 `_check.json`，管理 UI「西幻 → 新剧开发框架」里每份开发稿的「评审」页显示。

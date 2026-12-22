@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "passed_for_candidate_discussion",
+  "checked_by": "main_agent_semantic_review",
+  "checked_at": "2026-11-29T09:48:39.501803+00:00",
+  "window": {
+    "start": "2026-10-29",
+    "end": "2026-11-29",
+    "timezone": "Asia/Shanghai",
+    "inclusive": true
+  },
+  "candidate": {
+    "topic_id": "T19",
+    "episode": "t06_black_friday_deals",
+    "event": "2026年11月27日美国黑色星期五及次日初步销售/流量数据",
+    "main_question": "今年黑五的折扣、成本压力与AI导购，分别改变了商家和购物者的什么决定？",
+    "mechanisms": ["品类不同的促销目标", "价格匹配", "预算约束与必需消费品补货", "AI引荐与高意图流量"],
+    "payoffs": ["区分降价与商家购买的未来收益", "区分名义销售纪录与家庭预算宽松", "区分AI辅助研究与自主下单及因果效果"]
+  },
+  "inventory": [
+    {
+      "episode": "t01_faa_ground_stop",
+      "date_evidence": "hotspot_tracking.json登记2026-11-14；package与script正文",
+      "verdict": "different",
+      "reason": "空管改造、共同失效与停飞安全机制；非零售价格、家庭预算或购物流量。"
+    },
+    {
+      "episode": "t02_jensen_huang_resigns",
+      "date_evidence": "hotspot_tracking.json登记2026-11-14；package与script正文",
+      "verdict": "different",
+      "reason": "公司负责人私事如何变成国安议题；事件、机制和观众收获均不同。"
+    },
+    {
+      "episode": "t03_apec_trilateral",
+      "date_evidence": "hotspot_tracking.json登记2026-11-21；package与learning正文",
+      "verdict": "different",
+      "reason": "元首会晤后以政策与实际行动判断关系；非消费经济解释。"
+    },
+    {
+      "episode": "t04_car_ai_boundaries",
+      "date_evidence": "2026-11-28模块2 selection及同日模块3 learning；归并同一稳定期ID",
+      "verdict": "different",
+      "reason": "汽车辅助驾驶发布、价格段、现有功能与未来OTA；虽涉及消费价格和AI，但不回答折扣设计、通胀预算或AI导购。"
+    },
+    {
+      "episode": "t05_iphone_duo_crack",
+      "date_evidence": "2026-11-29模块2 selection与01_topic",
+      "verdict": "different",
+      "reason": "折叠屏事故、机械假说、证据范围与维修层级；虽同属消费科技且处黑五季，主问题和卖点不同。"
+    }
+  ],
+  "inventory_scope": "旧根目录t01—t03、全部日期的02_topic与03_production；M2/M3同题归并；暂停或未制作仍计入，模块1未选候选不计。",
+  "self_exclusion": "仅本次新建t06；未把t05或其他会话选题当自身排除。",
+  "gaps": [],
+  "recheck_required_after_user_route_selection": true,
+  "inputs": [
+    {"path": "edu_videos/redian_xiangying/hotspot_tracking.json", "sha256": "75bc9557c9cfed794ff7fcd1b115c06eab35738fbf92381f536212b5e4677e7a"},
+    {"path": "edu_videos/redian_xiangying/t01_faa_ground_stop/package.json", "sha256": "39e1b4d845313c4bea70c21894e3821a6225b9385d68e6c9c3fadbf2fc11f88f"},
+    {"path": "edu_videos/redian_xiangying/t02_jensen_huang_resigns/package.json", "sha256": "0df869aa8f55b6900c49209a83d9c4a7d37c1b9d9878b85599962e37bd6cc77e"},
+    {"path": "edu_videos/redian_xiangying/t03_apec_trilateral/package.json", "sha256": "ee854aaf0b42fc071f5e5e819e233fca1674667fc5f055b62012aa081782f52f"},
+    {"path": "edu_videos/redian_xiangying/2026-11-28/02_topic/t04_car_ai_boundaries/_internal/selection.json", "sha256": "6a50d4708eb7fe7121ea8a270033d8cfed8de42309e05976e3fa318cdc0771e9"},
+    {"path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t05_iphone_duo_crack/_internal/selection.json", "sha256": "e407c2dc1e81fdb11f517f24e794c3919bb181182c317ff6bb12011caa9c8182"}
+  ]
+}

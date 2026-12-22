@@ -25,7 +25,8 @@ MEDIA_EXTENSIONS: frozenset[str] = frozenset(
 # Listed in the tree and served by /api/media as a plain download, but NOT media:
 # the downloads import and the rename pass both key off MEDIA_EXTENSIONS, and a
 # `.blend` is a script-built scene file (`_blender/{bg}.blend`) neither may touch.
-DOWNLOAD_ONLY_EXTENSIONS: frozenset[str] = frozenset({".blend"})
+# Publish ZIP bundles are opaque downloads too; this path never extracts them.
+DOWNLOAD_ONLY_EXTENSIONS: frozenset[str] = frozenset({".blend", ".zip"})
 TREE_VISIBLE_EXTENSIONS: frozenset[str] = ALLOWED_EXTENSIONS | MEDIA_EXTENSIONS | DOWNLOAD_ONLY_EXTENSIONS
 MAX_FILE_BYTES: int = 1_048_576
 

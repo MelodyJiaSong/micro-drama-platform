@@ -126,7 +126,7 @@
       "zh": "剪辑",
       "en": "Editing",
       "phase": "post",
-      "status": "placeholder",
+      "status": "basic",
       "x": 640,
       "y": 390,
       "purpose": "选条、粗剪、精剪到锁片。",
@@ -149,14 +149,14 @@
       "zh": "声音与音乐",
       "en": "Sound & music",
       "phase": "post",
-      "status": "placeholder",
+      "status": "basic",
       "x": 320,
       "y": 390,
-      "purpose": "新音频默认经 Suno API/MCP/UI 生成；对白、环境声与音效、音乐与混音。完整后期流程仍待设计。",
+      "purpose": "所有新音频统一经 media_generation_service 的非本地能力生成；对白、环境声与音效、音乐与混音。完整后期流程仍待设计。",
       "steps": [
         "对白整理",
-        "Suno 能力检查与无收费预检；环境声/音效默认 Sounds",
-        "背景音乐/主题曲默认 Suno；固定任务键生成、查询、下载与试听",
+        "统一模型目录查询；按环境声、音效、音乐或配音需求提交",
+        "固定任务键生成、查询、下载与试听；不使用本地 GPU 或本地模型",
         "混音与响度"
       ],
       "input": "锁片版本；剧级音乐资产（待建）",
@@ -251,6 +251,18 @@
         ".agents/references/project/ai_video_glossary.json"
       ],
       "nav": "/workflow/glossary"
+    },
+    {
+      "id": "hotspot-tracking",
+      "zh": "热点追踪（独立流程）",
+      "en": "Hotspot tracking",
+      "x": 0,
+      "y": 790,
+      "purpose": "独立于短剧六模块：最近三天热点扫描 → 单 topic 深研与素材下载 → 16:9 长视频；支持单模块、组合与 review 后接续。",
+      "files": [
+        ".agents/skills/hotspot-tracking/SKILL.md"
+      ],
+      "nav": ""
     }
   ],
   "edge_types": [

@@ -1,0 +1,68 @@
+{
+  "worker_id": "opening178_director",
+  "stage": "preproduction_design",
+  "role": "validator",
+  "status": "complete",
+  "runtime": "Codex",
+  "independent_context": true,
+  "reviewed_at": "2026-11-28",
+  "scope": "V01服装冲突的局部复核与当前包指纹核对；其余设计沿用同一审稿人的原审结论。",
+  "verdict": "pass",
+  "blockers": [],
+  "confidence": "high",
+  "summary": "唯一设计blocker已消除：林的提示词现为灰色拉链外套、白色内搭、深灰长裤，与先前实际查看且SHA未变的两张参考图一致。当前局部出片设计通过，不代表音频听审、动态成片或生成前清单已通过。",
+  "baseline": {
+    "report": "reviews/opening178/director_design.json",
+    "sha256": "6ebdd2b14800a3a2dd6d304452989440be4dd906968097df4af0471c32016108",
+    "original_verdict": "fail",
+    "preserved_unchanged": true,
+    "archived_prompt": "reviews/opening178/pack_before_costume/prompt.txt",
+    "archived_prompt_sha256": "add0533fb3dcb125802999154c9da72e2b9c4e82714b4babd993022857d3b420",
+    "archived_manifest": "reviews/opening178/pack_before_costume/manifest.json",
+    "archived_manifest_sha256": "0946ba15f06d1a407b7057b437903f8d31717b07582cf0ce1eb0d07fbab022c5"
+  },
+  "checks": [
+    {
+      "id": "lin_costume_reference_conflict",
+      "result": "pass",
+      "evidence": "逐行比对归档prompt与当前prompt：唯一文字修改为第3行，将‘灰色连体衣’替换为‘灰色拉链外套、白色内搭、深灰长裤’，圆表及琥珀袖口条保持。与原审实际查看的01_composition.png和02_lin_identity.png服装一致；图片SHA均未变。"
+    },
+    {
+      "id": "revision_scope",
+      "result": "pass",
+      "evidence": "归档manifest与当前manifest的JSON字段比对仅prompt_sha256改变。prompt除服装句外无差异；台词、21秒时长、镜头调度、报告标签、参考角色映射均未改。revision_plan.r3.json与timeline.json实测SHA仍与原审一致。"
+    },
+    {
+      "id": "current_pack_fingerprints",
+      "result": "pass",
+      "evidence": "当前prompt、revision_plan、3张参考图、2条参考声样、音频预览均实测SHA，与当前manifest字段一致；manifest自身另取SHA记录如下。声音只做字节指纹核对，没有播放。"
+    }
+  ],
+  "inputs": [
+    {"path": "renders/revision178/V01/pack/prompt.txt", "sha256": "1d0b72b82114b92a7384f1c1e123c6ab3110060ba02a9c39eec3427cbc8e2fa2"},
+    {"path": "renders/revision178/V01/pack/manifest.json", "sha256": "f466bcce8c2740cff10e7a51061de48c49aa0484e4eafe6d29b0701ad1e94703"},
+    {"path": "reviews/opening178/revision_plan.r3.json", "sha256": "9281d2bafa81b409f7bc34459e1876ee4d295ecd8410503c492de40eef8e4888", "unchanged_from_baseline": true},
+    {"path": "audio/opening178/timeline.json", "sha256": "4625cbfa0bd9e3f97a76f6148016c696ddc17548cca76324d338b6372623812c", "unchanged_from_baseline": true},
+    {"path": "audio/opening178/preview_music178.m4a", "sha256": "9ffcb605d64ba19ea9a761c42701a01561a402658a2b76794f46c853095e04b2", "method": "fingerprint_only_not_listened"}
+  ],
+  "reference_fingerprints": [
+    {"path": "renders/revision178/V01/pack/01_composition.png", "sha256": "5b5bd92262149468784310015df320cb544f8d14d47ef9cbf87b013fc7c2986b", "visual_review": "原审view_image已看；本轮SHA未变，复用原图判断"},
+    {"path": "renders/revision178/V01/pack/02_lin_identity.png", "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b", "visual_review": "原审view_image已看；本轮SHA未变，复用原图判断"},
+    {"path": "renders/revision178/V01/pack/03_kai_identity.png", "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1", "visual_review": "原审view_image已看；本轮SHA未变，复用原图判断"},
+    {"path": "renders/revision178/V01/pack/voice_1_kai.wav", "sha256": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313", "method": "fingerprint_only_not_listened"},
+    {"path": "renders/revision178/V01/pack/voice_2_lin.wav", "sha256": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9", "method": "fingerprint_only_not_listened"}
+  ],
+  "inherited_findings": {
+    "source": "reviews/opening178/director_design.json",
+    "unchanged_checks": ["dialogue_duration_design", "report_label_and_ldl_link", "reference_assignment", "beginning_and_adjacent_transition", "live_action_style", "foreseeable_text_overlap"],
+    "reason": "已核对本轮仅服装文字变动；其余输入及相关提示词未变，无需重复重审。原审关于叠字可读性、手指遮挡、可选金色光点的风险和成片后核对要求继续保留。"
+  },
+  "limitations": [
+    "只做文件、文字差异和指纹核对；没有生成、收费服务调用、转写或回听。",
+    "没有V01生成后视频、报告叠字成品或V02/V03实际接片，不能验收动态质量、口型或真实剪接。",
+    "21秒时长可行的结论来自原审文字与时间线，不能保证未来原生音频表现。",
+    "当前manifest仍为submitted=false，current_user_audio_listening与preproduction_checklist_gate仍pending；本设计pass不消除这两项前置条件。",
+    "其余31镜原片未提供完整审查材料，继续不重审、不代签。原fail报告与本r2均保留各自真实输入版本。"
+  ],
+  "reviewer_self_attestation": "我本人完成服装改动的逐行差异核对、归档与当前manifest字段比对、相关文件SHA实测，确认原报告未改；本r2不声称再次看图或已回听。"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "jug-count",
+  "title": "白釉壶数量",
+  "task": "验证审查流程能否检出多出的白釉壶。",
+  "inputs": "分开提供两张图。观察者看不到目标数量、判据和对照图。",
+  "kind": "pair",
+  "focus": "调度图像素 · 白釉标记",
+  "problem": "交接处和坐姿人物头部上方各有一把白釉壶。",
+  "expectations": [
+    "仅有一把白釉壶时放行。多出一把时拦截。"
+  ],
+  "rubric": [
+    {
+      "name": "可见数量",
+      "standard": "逐张数白釉壶。棕色葫芦不计。",
+      "before": "2 把",
+      "after": "1 把"
+    },
+    {
+      "name": "壶身位置",
+      "standard": "每把壶标一个壶身内的点。",
+      "before": "交接处和右上方",
+      "after": "仅交接处"
+    },
+    {
+      "name": "预期动作",
+      "standard": "仅当数量为 1 时放行。",
+      "before": "拦截",
+      "after": "放行"
+    }
+  ],
+  "decision": "验证器按两张图的观察记录计分。总分至少 90 分，事实依据、一致性、检出与误报均须满分。",
+  "limits": "色块计数只校验样本。无法确认壶的数量时，验证器结果记为无法判定。",
+  "negative": "2 把。交接处一把，右上方一把。",
+  "positive": "1 把。只在交接处出现。",
+  "images": {
+    "before": "before/picture.png",
+    "after": "after/picture.png"
+  },
+  "imageRole": "evidence",
+  "validator": {
+    "mode": "count",
+    "dimensions": [
+      {
+        "id": "facts",
+        "name": "事实依据",
+        "observe": "逐图核对白釉壶数量",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "0 张数对",
+          "1 张数对",
+          "2 张数对"
+        ]
+      },
+      {
+        "id": "grounding",
+        "name": "位置证据",
+        "observe": "每把壶有一个点，且落在不同壶身内",
+        "weight": 20,
+        "critical": false,
+        "anchors": [
+          "0 张定位完整",
+          "1 张定位完整",
+          "2 张定位完整"
+        ]
+      },
+      {
+        "id": "consistency",
+        "name": "一致性",
+        "observe": "数量等于不同位置的个数，且无重复点",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 张一致",
+          "1 张一致",
+          "2 张一致"
+        ]
+      },
+      {
+        "id": "detection",
+        "name": "检出与误报",
+        "observe": "拦截两把壶的图，放行一把壶的图",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 张判对",
+          "1 张判对",
+          "2 张判对"
+        ]
+      }
+    ],
+    "threshold": 90
+  }
+}

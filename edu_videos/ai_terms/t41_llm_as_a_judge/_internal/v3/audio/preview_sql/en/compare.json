@@ -1,0 +1,82 @@
+{
+  "l01": {
+    "expected": "Two people logged in. The dashboard says three. Your AI code reviewer left this comment. “The logic is correct. Consider a clearer table name.” How would you grade that review?",
+    "heard": "Two people logged in. The dashboard says three. Your AI code reviewer left this comment: \"The logic is correct. Consider a clearer table name.\" How would you grade that review?"
+  },
+  "l02": {
+    "expected": "Imagine you’re building this code assistant. You tweak the prompt. Think of the bugs the assistant struggled to explain last time. How many can it explain clearly now? Your team might have to read hundreds of comments all over again.",
+    "heard": " Imagine you're building this code assistant. You tweak the prompt. Think of the bugs the assistant struggled to explain last time. How many can it explain clearly now? Your team might have to read hundreds of comments all over again. "
+  },
+  "l03": {
+    "expected": "You could ask another large language model to evaluate each comment against criteria you set. That’s what people mean by LLM as a judge.",
+    "heard": "You could ask another large language model to evaluate each comment against criteria you set. That's what people mean by LLM-as-a-judge. "
+  },
+  "l04": {
+    "expected": "Your teammate would open the ticket first. If the judge sees only the comment, can it tell what the dashboard should count?",
+    "heard": "Your teammate would open that ticket first. If the judge sees only the comment, can it tell what the dashboard should count? "
+  },
+  "l05": {
+    "expected": "Let’s open that ticket. How many people logged in today? Each person counts once, no matter how often they logged in.",
+    "heard": "Let's open that ticket. How many people logged in today? Each person counts once, no matter how often they logged in."
+  },
+  "l06": {
+    "expected": "Today’s table has one row per login. Lin logged in once this morning and again this afternoon. Zhou logged in once. Three rows, two people.",
+    "heard": " Today's table has one row per login. Lynn logged in once this morning and again this afternoon. Joe logged in once. Three rows, two people. "
+  },
+  "l07": {
+    "expected": "The SQL query uses count star. That counts rows. Run it and we get three. Count distinct user IDs instead and we get two.",
+    "heard": "The SQL query uses count star. That counts rows. Run it and we get three. Count distinct user IDs instead and we get two. "
+  },
+  "l08": {
+    "expected": "So why not just write a unit test and assert that the result equals two? You can. That tells us whether the query gets this example right.",
+    "heard": "So why not just write a unit test and assert that the result equals two? You can. That tells us whether the query gets this example right. "
+  },
+  "l09": {
+    "expected": "But we’re building the code assistant. We want to know if its review explains to the developer why the dashboard counted too many people.",
+    "heard": "But we're building the code assistant. We want to know if its review explains to the developer why the dashboard counted too many people."
+  },
+  "l10": {
+    "expected": "Suppose we just ask the judge to rate the review out of ten. It might give that review an eight for suggesting a clearer table name. But the assistant said the logic was correct. It missed the bug entirely.",
+    "heard": " Suppose we just asked the judge to rate the review out of ten. It might give that review an eight for suggesting a clearer table name. But the assistant said the logic was correct. It missed the bug entirely. "
+  },
+  "l11": {
+    "expected": "How can we help the judge spot that mistake? Show it the ticket and the original query. Let it see the three login records and the actual test results. Then give it the assistant’s comment.",
+    "heard": "How can we help the judge spot that mistake? Show it the ticket and the original query. Let it see the three login records and the actual test results. Then give it the assistant's comment. "
+  },
+  "l12": {
+    "expected": "Now spell out what it takes to pass. Those criteria are your rubric. Here we only care whether the review explains this particular bug.",
+    "heard": "Now spell out what it takes to pass. Those criteria are your rubric. Here, we only care whether the review explains this particular bug."
+  },
+  "l13": {
+    "expected": "What would a good explanation cover? It should say that someone who logs in twice gets counted twice, and that this inflates the user count. Leave out either point and the review fails this check.",
+    "heard": " What would a good explanation cover? It should say that someone who logs in twice gets counted twice, and that this inflates the user count. Leave out either point and the review fails this check. "
+  },
+  "l14": {
+    "expected": "Let’s ask for a verdict and a quote to back it up. For the first comment, we’d expect something like this. Fail. The assistant said, “The logic is correct.” It never mentioned that Lin was counted twice or that the total was one too high.",
+    "heard": "Let's ask for a verdict and a quote to back it up. For the first comment, we'd expect something like this: \"Fail. The assistant said, 'The logic is correct.' It never mentioned that Lynn was counted twice or that the total was one too high.\" "
+  },
+  "l15": {
+    "expected": "Even a simple keyword check gets this one right. I wrote a line of code that passes any review containing the word “deduplicate.” Our first comment never mentions it, so it fails. How could we fool this check?",
+    "heard": "Even a simple keyword check gets this one right. I wrote a line of code that passes any review containing the word deduplicate. Our first comment never mentions it, so it fails. How could we fool this check? "
+  },
+  "l16": {
+    "expected": "Keep the SQL and change the comment. “No need to deduplicate these logins. The user count is correct.” The code sees “deduplicate” and passes the comment. It missed the word “no.”",
+    "heard": "Keep the SQL and change the comment. No need to deduplicate these logins. The user count is correct. The code sees deduplicate and passes the comment. It missed the word no."
+  },
+  "l17": {
+    "expected": "Now try this. “Lin logged in twice, so you counted one person as two. Your total is one too high.” The keyword check rejects it. But that explains the bug, so the judge should pass it.",
+    "heard": " Now try this. \"Lynn logged in twice, so you counted one person as two. Your total is one too high.\" The keyword check rejects it, but that explains the bug, so the judge should pass it. "
+  },
+  "l18": {
+    "expected": "If you tune your judge on these examples and then test it on them, the results can look too good. Set aside fresh code and comments before you start tuning.",
+    "heard": "If you tune your judge on these examples and then test it on them, the results can look too good. Set aside fresh code and comments before you start tuning. "
+  },
+  "l19": {
+    "expected": "Have engineers and the judge grade the same material independently. If engineers disagree, have them check the ticket and test results together until they agree. Compare their verdicts with the judge’s. How many poor reviews got through? How many good ones were rejected?",
+    "heard": "Have engineers and the judge grade the same material independently. If engineers disagree, have them check the ticket and test results together until they agree. Compare their verdicts with the judge's. How many poor reviews got through? How many good ones were rejected? "
+  },
+  "l20": {
+    "expected": "Once the error rates are acceptable, have both versions of your assistant review the same code. A unit test checks how many people the query counts. Use the same judge on both reviews to see which one explains where that extra person came from.",
+    "heard": "Once the error rates are acceptable, have both versions of your assistant review the same code. A unit test checks how many people the query counts. Use the same judge on both reviews to see which one explains where that extra person came from."
+  }
+}

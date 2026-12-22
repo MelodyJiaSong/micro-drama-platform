@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "worker_id": "fact-review-black-friday-r02",
+  "stage": 2,
+  "role": "researcher",
+  "angle": "fact_check",
+  "status": "complete",
+  "reviewed_at": "2026-11-29",
+  "confidence": "high",
+  "scope": "复核r01的MF01—MF03、既有警告及9:16约60—90秒Shorts一致性；不评吸引力，不修改作者文件。",
+  "inputs": [
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/01_topic.md",
+      "sha256": "433fc297cca464b0147eca29bc25c6a364952c3a72823811b83db9230cb5a9c6"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/03_handoff.md",
+      "sha256": "5d72708f8baa6b17a9ea6edb66a7319dc1aef8b5f12a944d58bbe1da99056b13"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/04_improvements.md",
+      "sha256": "d7044049e13d66988ceff14ef5024d21b6cdb7d1155fe61e46cf20517a4b832c"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/claims.json",
+      "sha256": "f143d8907d08987bc1ab9b2810fcc4874f336cbc277c19cbc75a190a5b838121"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/selection.json",
+      "sha256": "4efaa63a1e889898c0b1a70b4f3b362a9ef6ab4e3961d3009aaf000769495db0"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/creative_plan.json",
+      "sha256": "83b57ca15c4cebdc1b33d09f1965b91c0f831da7e9cd79ee2fd218b66afec8d1"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/dossier.md",
+      "sha256": "09698bd2357a992d18f81ce2fc8db44707e5af6a7f6ad934f4f86bde67b9f26c"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/selling_points.md",
+      "sha256": "846da8152ea256798d2c2671298a38d7651fb23526c374524c8dcf0ebd3ec476"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/module1_feedback.md",
+      "sha256": "d5787f1bdcefc415e6e96985ce11fc5e4c8d3efa9bc395331b08f09483ba4316"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/01_discount_strategy.md",
+      "sha256": "b79277dfa7bcb7319cdca4eee64742c2578cfbea928b8aeb82abedf9f85913ba"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/02_shopper_pressure.md",
+      "sha256": "825fd59cf529e9adca732b33ef763d29f0a57dd2448b0195732ad9e96dd1b3d5"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/03_ai_shopping.md",
+      "sha256": "7994e9dcc20e389e7ba1d0ad9b849b76cb1635b55285edde30dd343e6267853e"
+    },
+    {
+      "path": "edu_videos/redian_xiangying/2026-11-29/02_topic/t06_black_friday_deals/_internal/research/angles/04_audience_and_competition.md",
+      "sha256": "5cb1ff395a2e5cf35e67c53115abb0b1cdce8027634f2a093e2529a455ceb672"
+    }
+  ],
+  "must_fix": [],
+  "warnings": [
+    {
+      "id": "W01",
+      "title": "Target价保仍为缩略表述，详细方案若采用须补限制",
+      "locations": [
+        "_internal/claims.json:10 (F06)",
+        "_internal/research/angles/01_discount_strategy.md:12"
+      ],
+      "detail": "当前“Target自身渠道、11月1日至12月24日”方向正确，但官网更准确的条件是：11月1日起购买的合格商品，若Target价格在12月24日或之前更低，可申请匹配；一般规则含14天期限，其他Target门店的店内价格匹配被排除，并有同款、地区及商品排除项。现版推荐主线已弱化该点，因此不列为讨论阻断；若R1或R1P2进入定案，应避免说成所有商品、所有Target渠道无条件互保。",
+      "source": "https://www.target.com/help/article/000062256"
+    },
+    {
+      "id": "W02",
+      "title": "creative_plan尚未绑定当前handoff散列",
+      "locations": [
+        "_internal/creative_plan.json:10-13"
+      ],
+      "detail": "format与当前handoff一致，但handoff.sha256仍为null。共同策划discussion阶段不阻断用户讨论；展开详细定案、请求用户确认或交接模块3前，应写入当时03_handoff.md的SHA256，不能把这个空散列当作版本锁定。",
+      "source": "_internal/creative_plan.json ; 03_handoff.md"
+    },
+    {
+      "id": "W03",
+      "title": "研究档案的审查状态需在登记r02后同步",
+      "locations": [
+        "_internal/research/dossier.md:76-78"
+      ],
+      "detail": "该段仍写“独立冷眼与事实核查待完成”，而handoff已记冷眼完成、事实修正待r02复核。此次r02完成后，作者汇总状态时应链接本轮报告并更新该段；这是审查状态登记问题，不是候选事实内容的必改。",
+      "source": "_internal/research/dossier.md ; 03_handoff.md:68-70"
+    }
+  ],
+  "confirmed_points": [
+    {
+      "id": "C01",
+      "point": "MF01已解决。F11明确Reuters的3.8%未注指标、BEA 10月PCE同比也是3.8%、可与BLS CPI-U同时成立，并保留Reuters实际所指未知。01_topic、03_handoff、04_improvements、dossier、module1_feedback及角度二均不再判Reuters错误，PCE与CPI已分开。",
+      "locations": [
+        "_internal/claims.json:15",
+        "01_topic.md:15",
+        "03_handoff.md:5",
+        "04_improvements.md:11",
+        "_internal/research/dossier.md:73",
+        "_internal/research/module1_feedback.md:6",
+        "_internal/research/angles/02_shopper_pressure.md:9"
+      ],
+      "sources": [
+        "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "https://www.bls.gov/news.release/cpi.nr0.htm",
+        "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"
+      ]
+    },
+    {
+      "id": "C02",
+      "point": "MF02已解决。F15和角度三明确CMSWire的68%是AI访问相对非AI访问，Reuters另写较一年前68%，比较基准不同且不能互证；NBC只同述AI流量同比100%。handoff的V3也明确两者不并置成相互印证。",
+      "locations": [
+        "_internal/claims.json:19",
+        "_internal/research/angles/03_ai_shopping.md:8",
+        "03_handoff.md:60"
+      ],
+      "sources": [
+        "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/",
+        "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"
+      ]
+    },
+    {
+      "id": "C03",
+      "point": "MF03已解决。本次指定文件中的82%候选表达均标为NRF节前计划/调查；R2明确实际支出、Adobe日用品观测与另一项计划调查是不同证据，selling_points明确不能合成同一批购物者的实测清单，R3只允许82%作一次节前计划背景。",
+      "locations": [
+        "_internal/claims.json:11",
+        "01_topic.md:15",
+        "03_handoff.md:13,27,40",
+        "_internal/research/selling_points.md:19-22,39",
+        "_internal/research/angles/02_shopper_pressure.md:7",
+        "_internal/research/angles/04_audience_and_competition.md:17"
+      ],
+      "source": "https://nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend"
+    },
+    {
+      "id": "C04",
+      "point": "F05发言归属警告已解决。现稿把最低广告价一周例外归于NPR解释，把自动比价可能卡住归于Marechal，并继续保留本款未证明发生的边界。",
+      "locations": [
+        "_internal/claims.json:9",
+        "_internal/research/angles/01_discount_strategy.md:11",
+        "03_handoff.md:19"
+      ],
+      "source": "https://www.npr.org/2026/11/27/nx-s1-6054055/the-strategy-behind-those-black-friday-deals"
+    },
+    {
+      "id": "C05",
+      "point": "NRF样本警告已解决。F08补入另项10月调查的10月1—7日、8,094名成年人，并明确不与11月感恩周末调查的7,956人混写分母；F07仍保留11月调查日期与±1.1个百分点。",
+      "locations": [
+        "_internal/claims.json:11-12",
+        "_internal/research/angles/02_shopper_pressure.md:7-8"
+      ],
+      "sources": [
+        "https://nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend",
+        "https://nrf.com/media-center/press-releases/affordability-shapes-winter-holiday-shopping-according-to-nrf-holiday-survey"
+      ]
+    },
+    {
+      "id": "C06",
+      "point": "动态快照的核心错位已解决。F20现区分Bloomberg搜索时1,351次与下载时1,376次，不再把两组数混成同一观测；角度四保留搜索快照语境，并继续声明动态累计、频道基线和因果未知。",
+      "locations": [
+        "_internal/claims.json:24",
+        "_internal/research/angles/04_audience_and_competition.md:3,10,13"
+      ],
+      "source": "_internal/claims.json F20 ; _internal/research/angles/04_audience_and_competition.md"
+    },
+    {
+      "id": "C07",
+      "point": "Shorts规格一致。selection.target_format、creative_plan.format与03_handoff均为9:16、1080×1920、60—90秒Shorts；01_topic、04_improvements、dossier和selling_points也都改为9:16约60—90秒，本次指定作者文件中未见继续把当前方案写成16:9或4—5分钟。",
+      "locations": [
+        "_internal/selection.json:28-35",
+        "_internal/creative_plan.json:3-5,14",
+        "03_handoff.md:1-5",
+        "01_topic.md:15",
+        "04_improvements.md:11",
+        "_internal/research/dossier.md:6",
+        "_internal/research/selling_points.md:1-3"
+      ],
+      "source": "当前输入文件"
+    },
+    {
+      "id": "C08",
+      "point": "其他关键口径未被本轮修订破坏：131亿美元仍为11月27日美国线上名义支出，11.1%为同比增长，约129亿美元为预测；AI流量100%不是份额，68%不是因果或自动下单；网络效应仍只是厂商目标。",
+      "locations": [
+        "_internal/claims.json:7,16-22",
+        "03_handoff.md:11-13,18-19,27-28"
+      ],
+      "sources": [
+        "https://business.adobe.com/resources/holiday-shopping-report.html",
+        "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/",
+        "https://www.npr.org/2026/11/27/nx-s1-6054055/the-strategy-behind-those-black-friday-deals"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Reuters未注明3.8%的指标和月份；BEA 10月PCE同比3.8%提供一致解释，但仍不能证明Reuters实际所指。",
+    "Adobe黑五最终AI指标原始新闻稿仍未取得；Reuters与CMSWire对68%的比较基准为何不同，仍待原稿或Adobe方法说明裁定。",
+    "AI流量绝对份额、自动完成订单占比、AI对转化的因果贡献、具体黑五AI指标样本及独立复验仍未知。",
+    "Target该款游戏店内陈列、成本分担、销量利润、节后价格恢复及是否发生自动跟价卡住仍未知。",
+    "NRF完整原始问卷、抽样与加权细节，以及节后实际购物人数和全渠道实际结果仍未知。",
+    "YouTube动态数值已区分搜索/下载，但并非所有观测都有统一的精确时刻；不得把快照当成当前实时表现或相对频道效果。",
+    "最终内容路线、拍法和详细方案仍未选择或确认；creative_plan.user_confirmation为null。"
+  ],
+  "candidate_discussion_ready": true,
+  "production_approved": false,
+  "conclusion": "r01三项必改均已解决，本次must_fix=[]。当前候选可交用户讨论；保留Target价保、handoff散列和审查状态登记三项非阻断警告。用户尚未选定路线或确认详细方案，且本审查不评吸引力、不检查制作素材成片适配，因此不批准制作。"
+}

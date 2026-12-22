@@ -14,10 +14,14 @@ from libs.common.production_key import BACKGROUND_DIR_NAME, GROUP_ID_RE, GROUPS_
 from libs.common.scene_cut import CUT_FILE_PATTERN, CUT_STAGES, EDIT_DIR, EPISODE_CUT, POST_CUT, POST_DIR, POST_FILE_PATTERN
 from urllib.parse import quote, urlencode
 from libs.common.exposed_tree import ExposedTree, TREE_VISIBLE_EXTENSIONS
+from libs.common.game_capture import CAPTURE_INDEX, CAPTURE_KEY, CAPTURE_ROUTE
 from libs.domain.errors.file__error import FileNotInSandboxError
 from libs.domain.errors.media__error import NotUnderAiVideosError
 from libs.infrastructure.readers.scene_registry__reader import SceneRegistryReader
 from libs.infrastructure.readers.shared_library_tree__reader import SharedLibraryTreeReader
+from libs.infrastructure.readers.edu_film_tree__reader import EduFilmTreeReader
+from libs.common.hotspot_tracking import HOTSPOT_CONFIG_FILE
+from libs.infrastructure.readers.hotspot_tree__reader import HotspotTreeReader
 
 _IMAGE_EXTENSIONS: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"})
 _VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v"})
@@ -70,14 +74,15 @@ _SCENE_DIR_LABELS_ZH: dict[str, str] = {
 }
 # A zone's layout input (`scenes/{大陆}/{区}/_plan/plan.toml` + apply report) is
 # tool state, not an asset library — never shown (follow-up 174).
-_HIDDEN_DIR_NAMES: frozenset[str] = frozenset({"_plan"})
+_HIDDEN_DIR_NAMES: frozenset[str] = frozenset({"_plan", "_internal"})
+_MACHINE_EXTENSIONS: frozenset[str] = frozenset({".json", ".jsonl", ".toml", ".yaml", ".yml", ".txt", ".log", ".err"})
 # Lazy tree (follow-up 280): how many real folder levels the first load expands
 # below each navigation node. Deeper folders arrive as `lazy` stubs (no
 # children) and are fetched with `subtree()` when opened. A drama walks two
-# levels so `2_世界观人设/{characters,background,…}` are listed; a shot folder one
-# level so `planning/` `renders/` `资料包/` are listed.
+# levels so `2_世界观人设/{characters,background,…}` are listed; a shot folder zero
+# levels so `planning/` `renders/` `资料包/` are listed.
 LAZY_DRAMA_DEPTH: int = 2
-LAZY_SHOT_DEPTH: int = 1
+LAZY_SHOT_DEPTH: int = 0
 
 # 教学视频一节（follow-up 357）：系列 → 课程表的季 → 期。课程表格式见 edu_videos/ai_terms/课程表.md。
 EDU_VIDEOS_DIR = "edu_videos"
@@ -87,6 +92,7 @@ EDU_SYLLABUS_NODE = "syllabus"   # 季与期是虚拟节点，路径挂在系列
 EDU_TOPIC_DIR_RE = re.compile(r"(t\d+)_.+")
 EDU_SEASON_RE = re.compile(r"^###\s*第\s*(\d+)\s*季\s*(.*)$")
 EDU_ROW_RE = re.compile(r"^\|\s*(\d+-\d+)\s*\|\s*(t\d+)\s*(✅)?\s*\|\s*([^|]+?)\s*\|")
+EDU_TOPIC_LINK_RE = re.compile(r"^\|\s*\[([^\]]+)\]\(([A-Za-z0-9_-]+\.md)\)\s*\|")
 EDU_TOPIC_FILE_EXTENSIONS: frozenset[str] = frozenset({".md", ".json"})
 
 
@@ -123,21 +129,123 @@ class TreeReader:
             "type": "section",
             "name": "root",
             "path": "",
-            "children": [self._ai_videos_section(lazy), *self._edu_videos_section()],
+            "children": [self._ai_videos_section(lazy), *self._edu_videos_section(lazy)],
         }
 
-    def subtree(self, rel_path: str, depth: int | None = 1) -> dict[str, Any]:
+    def _folders(self, root: Path) -> list[Path]:
+        if not root.is_dir() or root.is_symlink() or getattr(root, "is_junction", lambda: False)():
+            return []
+        excluded = self._exposed.excluded_dirs()
+        with os.scandir(root) as entries:
+            return sorted(Path(e.path) for e in entries if e.name not in excluded and not e.name.startswith(".")
+                          and e.is_dir(follow_symlinks=False) and not getattr(e, "is_junction", lambda: False)())
+
+    def _marker(self, folder: Path) -> str | None:
+        marker = folder / OBSOLETE_MARKER_NAME
+        return self._rel(marker) if marker.is_file() and not marker.is_symlink() else None
+
+    def _project_stub(self, folder: Path, series_note: str | None = None) -> dict[str, Any]:
+        node: dict[str, Any] = {"type": "directory", "name": folder.name, "path": self._rel(folder),
+                                "lazy": True, "branch": True, "children": []}
+        if not folder.name.startswith("_"):
+            node["is_drama"] = True
+        marker = folder / WORKFLOW_MARKER
+        if marker.is_file() and not marker.is_symlink():
+            try:
+                config = json.loads(marker.read_text(encoding="utf-8"))
+                if isinstance(config, dict) and config.get("workflow") == WORKFLOW_ID:
+                    node["workflow"] = WORKFLOW_ID
+            except (OSError, ValueError):
+                pass  # A malformed project must not prevent opening other dramas.
+        title = _SYSTEM_FOLDER_LABELS_ZH.get(folder.name) or self._project_zh_title(folder)
+        if title:
+            node["display_name"] = title
+        _mark_obsolete(node, self._marker(folder) or series_note)
+        return node
+
+    def index(self) -> dict[str, Any]:
+        """Names for the sidebar, home and drama picker. No episodes, asset trees or teaching topics."""
+        projects = []
+        for folder in self._folders(self._root / "ai_videos"):
+            if drama_ref.is_series_dir(folder):
+                note = self._marker(folder)
+                members = [self._project_stub(m, note) for m in self._folders(folder)
+                           if not m.name.startswith("_") and m.name != DEV_FRAMEWORK_DIR]
+                node = {"type": "series", "name": folder.name, "path": self._rel(folder),
+                        "display_name": self._series_zh_title(folder), "lazy": True, "branch": True,
+                        "children": members}
+                _mark_obsolete(node, note)
+                library = self._series_library(folder, lazy=True, link_only=True)
+                if library:
+                    node["navigation_href"] = library["navigation_href"]
+            else:
+                node = self._project_stub(folder)
+            projects.append(node)
+        projects.sort(key=lambda n: n["name"] == "_deleted")
+        sections = [{"type": "section", "name": "AI Videos", "path": "", "children": projects}]
+        edu = []
+        for folder in self._folders(self._root / EDU_VIDEOS_DIR):
+            if folder.name.startswith("_"):
+                continue
+            readme = folder / "README.md"
+            node = {"type": "directory", "name": folder.name, "path": self._rel(folder), "children": [],
+                    "display_name": self._edu_title(readme) or folder.name, "lazy": True, "branch": True}
+            landing = readme if (folder / HOTSPOT_CONFIG_FILE).is_file() else folder / EDU_SYLLABUS_FILE
+            if landing.is_file() and not landing.is_symlink():
+                node["navigation_href"] = "/file/" + quote(self._rel(landing), safe="")
+            edu.append(node)
+        if edu:
+            sections.append({"type": "section", "name": EDU_SECTION_NAME, "path": EDU_VIDEOS_DIR, "children": edu})
+        return {"type": "section", "name": "root", "path": "", "children": sections}
+
+    def branch(self, path: str) -> dict[str, Any]:
+        """Open one projected root. Match real directory names, never arbitrary user-supplied paths."""
+        parts = path.split("/")
+        if len(parts) not in (2, 3) or parts[0] not in {"ai_videos", EDU_VIDEOS_DIR}:
+            raise NotUnderAiVideosError(path)
+        folder = next((d for d in self._folders(self._root / parts[0]) if d.name == parts[1]), None)
+        if folder is None or not self._exposed.is_inside(self._rel(folder)):
+            raise FileNotInSandboxError(path)
+        if parts[0] == EDU_VIDEOS_DIR:
+            if len(parts) != 2 or folder.name.startswith("_"):
+                raise FileNotInSandboxError(path)
+            return self._edu_series(folder, lazy=True)
+        series = drama_ref.is_series_dir(folder)
+        if len(parts) == 3:
+            if not series:
+                raise FileNotInSandboxError(path)
+            member = next((d for d in self._folders(folder) if d.name == parts[2]), None)
+            if member is None:
+                raise FileNotInSandboxError(path)
+            node = self._walk_project(member, self._marker(folder), lazy=True, focused=True)
+        elif series:
+            node = self._walk_series(folder, lazy=True, focused=True)
+        else:
+            node = self._walk_project(folder, lazy=True, focused=True)
+        if node is None:
+            raise FileNotInSandboxError(path)
+        return node
+
+    def subtree(self, rel_path: str, depth: int | None = 1, *, shallow: bool = False) -> dict[str, Any]:
         """One real folder under `ai_videos/` for a lazy stub: its children,
         `depth` folder levels deep (None = everything below). Only `children`
         is meant to replace the stub's; the stub keeps its own labels."""
         rel = rel_path.strip().strip("/")
         parts = rel.split("/") if rel else []
-        if not parts or parts[0] != "ai_videos" or any(part in {"", ".", ".."} for part in parts):
+        if not parts or parts[0] not in {"ai_videos", EDU_VIDEOS_DIR} or any(part in {"", ".", ".."} for part in parts) or "\\" in rel:
             raise NotUnderAiVideosError(rel_path)
         target = self._root.joinpath(*parts)
-        if not target.is_dir() or target.is_symlink() or any(part in self._exposed.excluded_dirs() for part in parts):
+        if parts[0] == EDU_VIDEOS_DIR:
+            reader = HotspotTreeReader(self._exposed, self._leaf_for, self._edu_episode)
+            if not target.is_dir() or not reader.allowed(target):
+                raise FileNotInSandboxError(rel_path)
+            return reader.subtree(target, depth)
+        if (not self._exposed.is_inside(rel) or not target.is_dir()
+                or any(p.is_symlink() or getattr(p, "is_junction", lambda: False)()
+                       for p in [target, *target.parents][:len(parts)])
+                or any(part in self._exposed.excluded_dirs() for part in parts)):
             raise FileNotInSandboxError(rel_path)
-        children = self._walk_filtered(target, self._is_allowed_leaf, depth=None if depth is None else depth - 1)
+        children = self._walk_filtered(target, self._is_allowed_leaf, depth=None if depth is None else depth - 1, shallow=shallow)
         if target.name == "2_世界观人设":
             self._label_world_assets(children)
         node: dict[str, Any] = {"type": "directory", "name": target.name, "path": self._rel(target), "children": children}
@@ -181,7 +289,7 @@ class TreeReader:
             "children": children,
         }
 
-    def _edu_videos_section(self) -> list[dict[str, Any]]:
+    def _edu_videos_section(self, lazy: bool = False) -> list[dict[str, Any]]:
         """教学视频（follow-up 357）：`edu_videos/` 每个系列一个节点。
 
         系列有 `课程表.md` 时按它列「第 N 季 → 季-集 词」：有知识点目录的期点开单集预览、
@@ -195,24 +303,30 @@ class TreeReader:
         for series_dir in sorted(p for p in edu_root.iterdir() if p.is_dir() and not p.is_symlink()):
             if series_dir.name.startswith(("_", ".")) or series_dir.name in self._exposed.excluded_dirs():
                 continue
-            series_nodes.append(self._edu_series(series_dir))
+            series_nodes.append(self._edu_series(series_dir, lazy))
         return [{"type": "section", "name": EDU_SECTION_NAME, "path": EDU_VIDEOS_DIR, "children": series_nodes}]
 
-    def _edu_series(self, series_dir: Path) -> dict[str, Any]:
+    def _edu_series(self, series_dir: Path, lazy: bool = False) -> dict[str, Any]:
         rel = self._rel(series_dir)
         topics = {m.group(1): d for d in series_dir.iterdir()
                   if d.is_dir() and not d.is_symlink() and (m := EDU_TOPIC_DIR_RE.fullmatch(d.name))}
         readme, syllabus = series_dir / "README.md", series_dir / EDU_SYLLABUS_FILE
         title = self._edu_title(readme) or series_dir.name
+        hotspot = HotspotTreeReader(self._exposed, self._leaf_for, self._edu_episode, lazy=lazy).build(series_dir, title, topics)
+        if hotspot is not None:
+            return hotspot
         children: list[dict[str, Any]] = []
         node: dict[str, Any] = {"type": "directory", "name": series_dir.name, "display_name": title,
                                 "path": rel, "children": children}
+        seasons = self._edu_seasons(syllabus) if syllabus.is_file() and not syllabus.is_symlink() else []
+        standalone = self._edu_standalone_topics(syllabus) if not seasons else []
         if syllabus.is_file() and not syllabus.is_symlink():
             node["navigation_href"] = "/file/" + quote(self._rel(syllabus), safe="")
-            children.append({"type": "file", "name": syllabus.name, "display_name": "课程表", "path": self._rel(syllabus)})
+            children.append({"type": "file", "name": syllabus.name,
+                             "display_name": "主题列表" if standalone else "课程表", "path": self._rel(syllabus)})
         if readme.is_file() and not readme.is_symlink():
             children.append({"type": "file", "name": readme.name, "display_name": "系列说明", "path": self._rel(readme)})
-        seasons = self._edu_seasons(syllabus) if syllabus.is_file() and not syllabus.is_symlink() else []
+        children.extend(standalone)
         listed: set[str] = set()
         for number, season_title, rows in seasons:
             episodes = []
@@ -222,7 +336,8 @@ class TreeReader:
                                                    syllabus_href=node["navigation_href"] + "?" + urlencode({"ep": code})))
             children.append({"type": "directory", "name": f"s{number}", "display_name": season_title,
                              "path": f"{rel}/{EDU_SYLLABUS_NODE}/s{number}", "children": episodes})
-        rest = sorted((t for t in topics if t not in listed), key=_natural)
+        standalone_paths = {child["path"] for child in standalone}
+        rest = sorted((t for t in topics if t not in listed and self._rel(topics[t]) not in standalone_paths), key=_natural)
         if rest and seasons:
             children.append({"type": "directory", "name": "_unlisted", "display_name": "未排进课程表",
                              "path": f"{rel}/{EDU_SYLLABUS_NODE}/_unlisted",
@@ -230,6 +345,27 @@ class TreeReader:
         elif rest:
             children.extend(self._edu_episode(self._rel(topics[t]), topics[t].name, topics[t]) for t in rest)
         return node
+
+    def _edu_standalone_topics(self, syllabus: Path) -> list[dict[str, Any]]:
+        if not syllabus.is_file() or syllabus.is_symlink():
+            return []
+        nodes = []
+        for line in syllabus.read_text(encoding="utf-8").splitlines():
+            if not (match := EDU_TOPIC_LINK_RE.match(line)):
+                continue
+            topic = syllabus.parent / match.group(2)
+            if topic.is_file() and not topic.is_symlink():
+                folder = topic.with_suffix("")
+                title = match.group(1).strip()
+                if EDU_TOPIC_DIR_RE.fullmatch(folder.name) and folder.is_dir() and not folder.is_symlink():
+                    node = self._edu_episode(self._rel(folder), title, folder)
+                    node["display_name"] = title
+                    node.setdefault("navigation_href", "/file/" + quote(self._rel(topic), safe=""))
+                else:
+                    node = self._leaf_for(topic)
+                    node["display_name"] = title
+                nodes.append(node)
+        return nodes
 
     @staticmethod
     def _edu_title(readme: Path) -> str | None:
@@ -257,13 +393,19 @@ class TreeReader:
             if syllabus_href:
                 node["navigation_href"] = syllabus_href
             return node
-        files = [self._leaf_for(f) for f in sorted(topic.iterdir(), key=lambda f: _natural(f.name))
-                 if f.is_file() and not f.is_symlink() and f.suffix.lower() in EDU_TOPIC_FILE_EXTENSIONS]
+        topic_files = [f for f in sorted(topic.iterdir(), key=lambda f: _natural(f.name))
+                       if f.is_file() and not f.is_symlink() and f.suffix.lower() in EDU_TOPIC_FILE_EXTENSIONS]
+        files = [self._leaf_for(f) for f in topic_files if f.suffix.lower() == ".md"]
+        internal = [self._leaf_for(f) for f in topic_files if f.suffix.lower() != ".md"]
         storyboard = topic / "storyboard" / "storyboard.json"
         if storyboard.is_file() and not storyboard.is_symlink():
             files.insert(0, {"type": "file", "name": "storyboard", "display_name": "故事板",
                              "path": f"{path}/storyboard",
                              "navigation_href": "/storyboard-preview?" + urlencode({"path": self._rel(topic)})})
+        files[1:1] = EduFilmTreeReader(self._exposed, self._leaf_for).build(topic, path)
+        if internal:
+            files.append({"type": "directory", "name": "_internal", "display_name": "内部资料（无需阅读）",
+                          "path": self._rel(topic / "_internal"), "children": internal})
         done = any((topic / "final").glob("*.mp4")) if (topic / "final").is_dir() else False
         node: dict[str, Any] = {"type": "directory", "name": topic.name,
                                 "display_name": label + (" ✅" if done else " · 制作中"),
@@ -272,8 +414,10 @@ class TreeReader:
             node["navigation_href"] = "/episode-preview?" + urlencode({"path": self._rel(topic)})
         return node
 
-    def _walk_project(self, project_dir: Path, series_note: str | None = None, lazy: bool = False) -> dict[str, Any] | None:
-        sub = self._walk_filtered(project_dir, self._is_allowed_leaf, depth=LAZY_DRAMA_DEPTH if lazy else None)
+    def _walk_project(self, project_dir: Path, series_note: str | None = None, lazy: bool = False,
+                      *, focused: bool = False) -> dict[str, Any] | None:
+        depth = 0 if focused else LAZY_DRAMA_DEPTH if lazy else None
+        sub = self._walk_filtered(project_dir, self._is_allowed_leaf, depth=depth, shallow=focused)
         node: dict[str, Any] = {
             "type": "directory",
             "name": project_dir.name,
@@ -293,7 +437,18 @@ class TreeReader:
             if config.get("workflow") == WORKFLOW_ID:
                 node["workflow"] = WORKFLOW_ID
                 node["children"] = [child for child in sub if child["name"] in {"0_research", "2_世界观人设"}]
+                catalog = project_dir / CAPTURE_INDEX
+                if (config.get(CAPTURE_KEY) == CAPTURE_INDEX and not node.get("obsolete") and catalog.is_file()
+                        and not any(p.is_symlink() or getattr(p, "is_junction", lambda: False)()
+                                    for p in [catalog, *catalog.parents])):
+                    node["children"].insert(0, {
+                        "type": "file", "name": CAPTURE_KEY, "display_name": "游戏素材库",
+                        "path": f"{node['path']}/stages/{CAPTURE_KEY}",
+                        "navigation_href": CAPTURE_ROUTE + "?" + urlencode({"drama": node["path"]}),
+                    })
                 for child in node["children"]:
+                    if child["name"] == CAPTURE_KEY:
+                        continue
                     child["display_name"] = "0_research" if child["name"] == "0_research" else "1_资产库"
                     child["lifetime"] = "persistent"
                     if child["name"] == "2_世界观人设":
@@ -326,7 +481,8 @@ class TreeReader:
                             if scenes:
                                 output["type"] = "directory"
                                 output["navigation_href"] = self._workflow_url(node["path"], episode.name, module)
-                                output["children"] = self._workflow_scenes(node["path"], episode.name, module, scenes, lazy)
+                                output["children"] = self._workflow_scenes(
+                                    node["path"], episode.name, module, scenes, lazy, focused=focused)
                         # Episode-level decision record (follow-up 225): why these scenes / sequences, which guideline.
                         decision = episode / "decisions" / f"{module}.md"
                         if decision.is_file() and not decision.is_symlink():
@@ -432,7 +588,8 @@ class TreeReader:
                               "navigation_href": self._workflow_url(drama, episode.name, "edit", sid), "children": stages})
         return nodes
 
-    def _workflow_scenes(self, drama: str, episode: str, module: str, scenes: list[dict], lazy: bool = False) -> list[dict]:
+    def _workflow_scenes(self, drama: str, episode: str, module: str, scenes: list[dict],
+                         lazy: bool = False, *, focused: bool = False) -> list[dict]:
         nodes = []
         base = f"{drama}/episodes/{episode}"
         # Compiled scenes carry no location; name them after the filming scene they came from (follow-up 226).
@@ -464,7 +621,10 @@ class TreeReader:
                                                "path": f"{path}/shots/st{key.shot}",
                                                "navigation_href": self._workflow_url(drama, episode, module, scene["id"], key.value),
                                                "children": self._walk_filtered(folder, self._is_allowed_leaf, depth=LAZY_SHOT_DEPTH if lazy else None)
-                                               if folder.is_dir() and not folder.is_symlink() else []}
+                                               if not focused and folder.is_dir() and not folder.is_symlink() else []}
+                if focused:
+                    # Two virtual shot nodes can point at the same physical directory.
+                    shot_nodes[f"st{key.shot}"].update(lazy=True, lazy_path=self._rel(folder))
             if module == "prompts":     # compiled shots carry no duration; take it from filming
                 durations.update(filming_durations.get(scene["id"], {}))
             # 场 → 镜组 → 镜头 (follow-up 331): every shot sits under a group; a shot not listed in `groups` is a one-shot
@@ -514,7 +674,7 @@ class TreeReader:
                           "navigation_href": self._workflow_url(drama, episode, module, scene["id"]), "children": children})
         return nodes
 
-    def _walk_series(self, series_dir: Path, lazy: bool = False) -> dict[str, Any] | None:
+    def _walk_series(self, series_dir: Path, lazy: bool = False, *, focused: bool = False) -> dict[str, Any] | None:
         """A series folder (`series.json`) renders as one collapsible node whose
         children are its member dramas, plus any `_`-prefixed shared folder
         (`_series/` — the series bible and cross-episode locked assets)."""
@@ -522,13 +682,13 @@ class TreeReader:
         shared: list[dict[str, Any]] = []
         loose = self._walk_filtered(series_dir, self._is_allowed_leaf, dirs=False)
         note = _obsolete_note(loose)
-        for entry in sorted(p for p in series_dir.iterdir() if p.is_dir()):
+        for entry in self._folders(series_dir):
             if entry.name in self._exposed.excluded_dirs():
                 continue
             if entry.name == DEV_FRAMEWORK_DIR and (entry / "README.md").is_file() and (entry / "templates").is_dir():
                 shared.append(self._dev_framework_node(entry))
                 continue
-            node = self._walk_project(entry, series_note=note, lazy=lazy)
+            node = self._project_stub(entry, note) if focused else self._walk_project(entry, series_note=note, lazy=lazy)
             if node is None:
                 continue
             if entry.name.startswith("_"):
@@ -566,7 +726,7 @@ class TreeReader:
         return {"type": "directory", "name": framework.name, "display_name": "新剧开发框架", "path": self._rel(framework),
                 "navigation_href": DEV_PREVIEW_ROUTE + "?" + urlencode({"path": self._rel(framework)}), "children": children}
 
-    def _series_library(self, series_dir: Path, lazy: bool) -> dict[str, Any] | None:
+    def _series_library(self, series_dir: Path, lazy: bool, *, link_only: bool = False) -> dict[str, Any] | None:
         try:
             config = json.loads((series_dir / drama_ref.SERIES_MARKER_NAME).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
@@ -579,7 +739,7 @@ class TreeReader:
             return None
         return {"type": "directory", "name": "shared_library", "display_name": "公用资产",
                 "path": self._rel(library), "navigation_href": "/assets?" + urlencode({"library": self._rel(library)}),
-                "children": SharedLibraryTreeReader().read(library, self._rel(library))}
+                "children": [] if link_only else SharedLibraryTreeReader().read(library, self._rel(library))}
 
     def _series_zh_title(self, series_dir: Path) -> str:
         try:
@@ -693,7 +853,8 @@ class TreeReader:
         return scene_key.prefixed(zone, h1) if zone else h1
 
     def _walk_filtered(
-        self, directory: Path, leaf_predicate: Any, dirs: bool = True, depth: int | None = None
+        self, directory: Path, leaf_predicate: Any, dirs: bool = True, depth: int | None = None,
+        *, shallow: bool = False
     ) -> list[dict[str, Any]]:
         """`dirs=False` emits only the directory's own files — used for a series
         folder, whose sub-directories are walked as drama nodes instead.
@@ -702,6 +863,7 @@ class TreeReader:
         past it becomes a `lazy` stub — listed only when something visible lies
         inside, labelled as usual, with no children. None walks everything."""
         children: list[dict[str, Any]] = []
+        internal: list[dict[str, Any]] = []
         excluded = self._exposed.excluded_dirs()
         # `os.scandir` rather than `Path.iterdir`: on Windows the directory
         # enumeration already carries is_dir / is_file / is_symlink, so reading
@@ -715,6 +877,10 @@ class TreeReader:
                            for e in it]
         except OSError:
             return children
+        names = {row[1] for row in scanned}
+        scanned.extend((path, path.name, False, True, False)
+                       for path in asset_link.links_in_directory(self._root, directory, include_legacy=False)
+                       if path.name not in names)
         # 数字按数值排：p9 在 p10 前、bg2 在 bg10 前（p1–p463 / bg1–bg804 按字面排会乱成 p1, p10, p100 …）
         scanned.sort(key=lambda row: (not row[2], _natural(row[1])))
         for entry, name, is_dir, is_file, is_symlink in scanned:
@@ -725,7 +891,8 @@ class TreeReader:
             if is_dir and (not dirs or name in _HIDDEN_DIR_NAMES):
                 continue
             if is_dir and depth is not None and depth <= 0:
-                if self._has_visible(entry, leaf_predicate):
+                # Interactive expansion must never probe grandchildren, even for empty folders.
+                if shallow or self._has_visible(entry, leaf_predicate):
                     stub: dict[str, Any] = {"type": "directory", "name": name, "path": self._rel(entry),
                                             "children": [], "lazy": True}
                     zh_label = self._sidecar_zh_label(entry)
@@ -757,12 +924,21 @@ class TreeReader:
                         continue
                     # 解析不了就按普通 json 显示，让用户看得见、改得了
                 if leaf_predicate(entry):
-                    children.append(self._leaf_for(entry))
+                    leaf = self._leaf_for(entry)
+                    if entry.suffix.lower() in _MACHINE_EXTENSIONS and directory.name != "_internal":
+                        internal.append(leaf)
+                    else:
+                        children.append(leaf)
+        if internal:
+            children.append({"type": "directory", "name": "_internal", "display_name": "内部资料（无需阅读）",
+                             "path": self._rel(directory / "_internal"), "children": internal})
         return children
 
     def _has_visible(self, directory: Path, leaf_predicate: Any) -> bool:
         """Whether a full walk would list this folder: something visible lies
         somewhere inside (same skips as `_walk_filtered`). Stops at the first hit."""
+        if asset_link.links_in_directory(self._root, directory, include_legacy=False):
+            return True
         excluded = self._exposed.excluded_dirs()
         try:
             with os.scandir(directory) as it:
@@ -783,9 +959,8 @@ class TreeReader:
         return any(self._has_visible(sub, leaf_predicate) for sub in later)
 
     def _link_leaf(self, link_file: Path) -> dict[str, Any] | None:
-        """A `*.link.json` renders as the asset it points at — the node carries the
-        **target's** path, so /api/media and preview work with no media-layer
-        change; `is_link` is what tells the UI it is a shortcut, not a copy."""
+        """An indexed or legacy link renders as its target, with the logical path
+        retained in `link_at` and the target path used for media and preview."""
         link = asset_link.read(self._root, link_file)
         if link is None:
             return None

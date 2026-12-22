@@ -1,0 +1,124 @@
+{
+  "worker_id": "explanation_cold135",
+  "stage": "text_review",
+  "role": "validator",
+  "runtime": "codex",
+  "independent": true,
+  "status": "complete",
+  "scope": "text_explanation_only",
+  "confidence": "high",
+  "blockers": [],
+  "input_sha256": {
+    "script.md": "b2d06c2929be45c8275f27c350eb77924e9cd76ac330d2f059982fcbdc4d6de1",
+    "script.en.md": "7f3b88efafebba9803b9f286b68c15f4fc707bb136828dd97dd8ca4de0a5c8c0"
+  },
+  "reading_boundary": {
+    "content_inputs": ["script.md", "script.en.md"],
+    "rules_consulted": ["用户提供的 AGENTS.md", "CONVENTIONS.md 适用段落"],
+    "not_consulted": ["作者 brief", "目标说明文件", "候选稿", "其他审稿报告", "分镜及其意图", "医学资料", "音频"],
+    "method": "独立冷眼观众/编辑只据正式台词重建中心，再逐句检查指代、解释推进与问答动机；不代入人物。两稿本身的页首说明随文件可见，未沿其链接读取任何材料。"
+  },
+  "coverage": {
+    "languages": ["zh", "en"],
+    "s2st4": {"focus": ["l09"], "context": ["l07", "l08", "l10", "l11"], "verdict_zh": "pass", "verdict_en": "pass"},
+    "s4st2_to_4": {"focus": ["l19", "l20", "l21", "l22", "l23"], "context": ["l17", "l18", "l24", "l25", "l26", "l27"], "verdict_zh": "pass", "verdict_en": "pass"},
+    "s6": {"focus_in_script_order": ["l52", "l30", "l42", "l31", "l53", "l54", "l41", "l32", "l56", "l55", "l43", "l44", "l45", "l46", "l47", "l48", "l49", "l50", "l51", "l33"], "transition_context": ["l26", "l27", "l28", "l29", "l34", "l35", "l36"], "verdict_zh": "pass", "verdict_en": "pass"},
+    "whole_script_read_for_context": true
+  },
+  "segment_point_reconstruction": [
+    {
+      "segment": "S2st4 / l09",
+      "heard_point_zh": "报告上的 LDL-C 表示一定量血里 LDL 携带了多少胆固醇，不是 LDL 颗粒数。",
+      "heard_point_en": "LDL-C measures the cholesterol carried by LDL in a given blood volume, rather than counting LDL particles.",
+      "evidence": ["量的是血里 LDL 带着的胆固醇 / measures the cholesterol carried by LDL", "拿同样多的血来比 / For the same volume of blood", "不是在数 LDL 有几颗 / isn't a count of LDL particles"],
+      "assessment": "三句话分别定义指标、说明比较口径、排除与颗粒数的混淆，服务同一个测量问题。没有把粒径、颗粒数、ApoB 与浓度机制挤进一句。l07 的运输内容物提供胆固醇所指，l08 识别 LDL，l09 回到开场的报告数值，l10 再由胆固醇用途问到‘坏’的称呼。l08 到 l09 有观察对象向报告指标的轻微转向，但整段已有开场报告锚点，不构成理解缺口。",
+      "verdict_zh": "pass",
+      "verdict_en": "pass"
+    },
+    {
+      "segment": "S4st2–4 / l19–l23",
+      "heard_point_zh": "留下的 LDL 被细胞吞入后，脂质仍可能留在血管壁并逐年积累成斑块。",
+      "heard_point_en": "Taking retained LDL into a cell does not remove its lipids from the artery wall; continued buildup can contribute to plaque over years.",
+      "evidence": ["吞进去，不等于就把脂质清走了 / taking it in doesn't mean the lipids have been cleared away", "细胞还在血管壁里，所以脂质也还在这里 / The cell is still in the artery wall, so the lipids are still here too", "很多年下来 / Over many years"],
+      "assessment": "l19 给眼前变化，l20 解释为何吞入不是清除，l21–l22 识别可见脂滴并定位它仍在壁内，l23 才拉长时间到斑块。每步回答前一步留下的问题。l23 的‘脂质、细胞和纤维组织’是同一斑块的组成说明，不是平行开讲三个新机制；中英都没有书面嵌套造成的中心漂移。",
+      "verdict_zh": "pass",
+      "verdict_en": "pass"
+    },
+    {
+      "segment": "S6 正常来去到药物机制 / l52–l43",
+      "heard_point_zh": "先看肝脏怎样提供 LDL 来源、怎样回收 LDL，再看他汀如何让肝细胞多回收。",
+      "heard_point_en": "First see how the liver contributes to LDL supply and normally takes LDL up, then how statins increase that uptake.",
+      "evidence": ["先弄清……从哪儿来，又是怎么被收走的 / see where LDL ... comes from, and how it gets taken out", "肝细胞也需要胆固醇 / Liver cells need cholesterol too", "有办法让肝细胞多收一点 LDL 吗 / Is there a way to make the liver cells take up more LDL"],
+      "assessment": "药物首次出现前，已经依次讲了 VLDL 释放与部分变为 LDL、LDL 受体结合后收入、肝细胞自己合成和从 LDL 获取胆固醇。l41 在回收动作刚讲清时追问能否多收，l32 才引出他汀并回用‘自己合成’这条信息；l56 接足从合成变少到受体增加再到回收增加的链。l55 回问先前的 VLDL 来源，l43 答后回到回收主线。没有从正常肝脏突然跳到药名。正常功能的范围是与 LDL 去来相关的功能，台词并未承诺讲尽肝脏全部功能。",
+      "verdict_zh": "pass",
+      "verdict_en": "pass"
+    },
+    {
+      "segment": "S6 药物影响、应对与后场 / l44–l33 → S7",
+      "heard_point_zh": "了解他汀怎样降低 LDL 后，还要知道可能的不适、遇到问题如何处理，并把风险与获益一起判断。",
+      "heard_point_en": "After the mechanism, consider possible effects, what to do about symptoms, and the benefits as well as risks.",
+      "evidence": ["身体会不会有别的影响 / affect my body in other ways", "医生以后要是建议我吃 / If my doctor recommends it someday", "好处和这些风险放在一起看 / benefits ... as well as these risks"],
+      "assessment": "l44 由药物机制转到其他影响，l47 从影响转到实际用药准备，l49 从一般准备追问已提过的肌肉痛。l51 用少见严重情况与后续商量收束应对，l33 点出获益，后场 l34 立即问真实心梗获益，形成明确承接。这是机制之后的相关子问题推进，并非每句都被要求留在受体机制里。副作用部分信息较密，但中英均由问题分组，未发现解释顺序必须调整之处。",
+      "verdict_zh": "pass",
+      "verdict_en": "pass"
+    }
+  ],
+  "line_level_verdicts": [
+    {"line": "l07", "zh": "脂蛋白运输胆固醇等内容物，为 LDL-C 所量的对象铺垫。", "en": "Particles carry cholesterol and triglycerides; establishes cargo before the measurement.", "verdict": "pass"},
+    {"line": "l08", "zh": "先识别 LDL，再点表面 ApoB100 并预约壁内作用；这是邻句的另一个观察点，不侵入 l09。", "en": "Identifies LDL and its surface protein; promises the protein's later role without packing it into LDL-C.", "verdict": "pass"},
+    {"line": "l09", "zh": "‘量的是’→‘同样多的血’→‘不是在数’是定义、比较、辨别三个同心步骤。", "en": "Measures → same volume → isn't a count all clarify one metric; three short sentences remain easy to follow.", "verdict": "pass"},
+    {"line": "l10", "zh": "刚听到报告量胆固醇，追问身体需要它为何又称坏，时机成立。", "en": "The need for cholesterol motivates the bad-cholesterol question after defining the cargo measure.", "verdict": "pass"},
+    {"line": "l11", "zh": "先承认用途，再把问题放在长期偏多上，直接回答 l10。", "en": "Useful functions followed by excess over years resolves the question without replacing it with a new topic.", "verdict": "pass"},
+    {"line": "l17", "zh": "紧接 l16 的留下，追问粘住的对象，并回扣表面蛋白。", "en": "What is it stuck to follows retention and recalls the surface protein.", "verdict": "pass"},
+    {"line": "l18", "zh": "结合对象→糖链归属→电荷吸引，三句解释同一留下机制。", "en": "Binding partner, chain identity and attraction all answer why this particle stays.", "verdict": "pass"},
+    {"line": "l19", "zh": "‘刚才留下的’承接 l18，吞入是新的可见动作。", "en": "The LDL that stayed behind links the visible uptake to the preceding retention.", "verdict": "pass"},
+    {"line": "l20", "zh": "先否定吞入即清除的直觉，再用进入多于处理运出说明积累；条件句只有一层。", "en": "Taking in versus clearing away is explained by input exceeding processing and removal, with no nested detour.", "verdict": "pass"},
+    {"line": "l21", "zh": "小滴是前句积累的可见结果，识别性追问有现场触发。", "en": "The droplets concretize the buildup just explained; the question belongs here.", "verdict": "pass"},
+    {"line": "l22", "zh": "确认脂滴后，强调细胞和脂质仍在壁内，推进‘吞入不是清除’。", "en": "Stored droplets plus the cell's location reinforce why uptake has not removed lipid from the wall.", "verdict": "pass"},
+    {"line": "l23", "zh": "用多年把微观积累接到斑块；组成词都服务眼前这一个结果。", "en": "Over many years connects buildup to plaque; the brief composition list has one endpoint.", "verdict": "pass"},
+    {"line": "l24", "zh": "已有斑块后再问顶层破裂的后果，不提前引出新危险。", "en": "The plaque now exists in the explanation, so the question about its top layer has an antecedent.", "verdict": "pass"},
+    {"line": "l25", "zh": "破裂→血栓→挡血流，三步只回答破裂后果。", "en": "Rupture, clot and blocked flow form one consequence chain.", "verdict": "pass"},
+    {"line": "l26", "zh": "从积累及后果转问减少血里 LDL 能否减少进入留下，回到个人干预动机。", "en": "Asks whether lowering circulating LDL reduces future entry and retention, using the mechanism just seen.", "verdict": "pass"},
+    {"line": "l27", "zh": "肯定数量关系并落到减少未来积累，为 l52 的怎么做提供动机。", "en": "Answers the entry-and-retention question and establishes why the later how-to question matters.", "verdict": "pass"},
+    {"line": "l28", "zh": "回扣开场年轻，不是突然增加年龄知识点。", "en": "Returns to the opening concern about being young.", "verdict": "pass"},
+    {"line": "l29", "zh": "高低和多久回扣多年积累；末句保留个体不确定性，不阻断之后问如何减少 LDL。", "en": "Level and duration echo buildup over years; uncertainty about individual illness still permits asking how to lower LDL.", "verdict": "pass"},
+    {"line": "l52", "zh": "承 l27 已知减少积累的益处和 l29 的长期因素，问从哪儿下手成立。", "en": "Where do I start follows the established reason to want less LDL.", "verdict": "pass"},
+    {"line": "l30", "zh": "明确先看正常来源和去向，给进入肝脏的文字理由。", "en": "Announces supply and removal before moving to any medicine.", "verdict": "pass"},
+    {"line": "l42", "zh": "VLDL 放入血→部分变为 LDL，完成承诺的来源半边；未额外堆中间名词。", "en": "Release of VLDL and some becoming LDL explains supply without an intermediary-name list.", "verdict": "pass"},
+    {"line": "l31", "zh": "正常来源已答，顺势问另一半怎么收回。", "en": "The source has been covered, so uptake is the next promised question.", "verdict": "pass"},
+    {"line": "l53", "zh": "受体结合再收入，顺序动作直接回答怎么回收。", "en": "Binding followed by uptake directly answers how liver cells take LDL in.", "verdict": "pass"},
+    {"line": "l54", "zh": "补足肝细胞为何需要回收，并先交代自己合成，为药物抑制合成铺垫。", "en": "Cellular need, synthesis and obtaining cholesterol from LDL prepare the later synthesis-to-uptake link.", "verdict": "pass"},
+    {"line": "l41", "zh": "刚讲回收和需要，问能否多收，是正常功能到干预的桥。", "en": "Can cells take up more LDL is a motivated bridge from normal uptake to an intervention.", "verdict": "pass"},
+    {"line": "l32", "zh": "先答可以，再举他汀，再说抑制合成；药名在问题之后出现，酶名未另开术语分支。", "en": "Yes, medicines, statins, less synthesis forms a staged answer; the key enzyme is described by its job.", "verdict": "pass"},
+    {"line": "l56", "zh": "细胞内胆固醇少→表面受体多→血里收走多，接足 l32 尚未讲完的因果。", "en": "Less cellular cholesterol → more receptors → more LDL removal finishes the causal answer.", "verdict": "pass"},
+    {"line": "l55", "zh": "回问 l42 已有的来源端，在回收端讲完后提出合理。", "en": "Revisits the previously introduced VLDL supply after the uptake mechanism is complete.", "verdict": "pass"},
+    {"line": "l43", "zh": "先答来源也可能变，再把主方式收回受体和回收，没有让次要分支抢走中心。", "en": "Answers the supply question, then explicitly returns to receptors and LDL uptake as the main mechanism.", "verdict": "pass"},
+    {"line": "l44", "zh": "已讨论药物有用的影响，进一步问身体其他影响自然。", "en": "Other bodily effects follows discussion of the intended effect.", "verdict": "pass"},
+    {"line": "l45", "zh": "先总说多数耐受，再用肌肉痛区分同时发生与药物造成，仍围绕其他影响。", "en": "General tolerability followed by muscle pain and uncertain causation stays within the effects question.", "verdict": "pass"},
+    {"line": "l46", "zh": "肝酶与血糖是同一问题下两个短的其他影响；说明每项含义，不是只报术语。", "en": "Liver enzymes and blood sugar are two brief answers to other effects, with their significance stated.", "verdict": "pass"},
+    {"line": "l47", "zh": "知道其他影响后，问若医生建议该准备什么，仍是条件情景。", "en": "What to do if a doctor recommends it follows the possible-effects explanation.", "verdict": "pass"},
+    {"line": "l48", "zh": "告知用药以查相互影响、按个人情况安排复查，都是用药准备。", "en": "Disclosure for interaction checks and individualized follow-up answer preparation.", "verdict": "pass"},
+    {"line": "l49", "zh": "回到 l45 提过的肌肉痛，聚焦出现症状后的行动。", "en": "Returns to the muscle pain already introduced, now asking about action.", "verdict": "pass"},
+    {"line": "l50", "zh": "联系评估→必要检查→医生调整，按处理顺序推进。", "en": "Contact, assessment, possible tests and treatment changes follow an action sequence.", "verdict": "pass"},
+    {"line": "l51", "zh": "先定少见，再给严重信号及及时行动，末句补后续管理；较长但没有切换解释中心。", "en": "Rarity, serious warning signs, prompt help and follow-up remain a single symptom-response sequence.", "verdict": "pass"},
+    {"line": "l33", "zh": "从风险应对收束到好处与风险一起看，明确打开后场获益问题。", "en": "Benefits as well as risks creates the next question about evidence of benefit.", "verdict": "pass"},
+    {"line": "l34", "zh": "承 l33 的好处，具体问减少心梗及试验，转场有清楚触发。", "en": "Asks whether the benefit includes fewer heart attacks and whether trials show it, directly following benefits-versus-risks.", "verdict": "pass"},
+    {"line": "l35", "zh": "答有试验及实际问题减少，回应 l34 两半。", "en": "Answers both the existence of trials and their clinical-outcome finding.", "verdict": "pass"},
+    {"line": "l36", "zh": "区分群体平均与本人获益，为后续个人报告收束留路。", "en": "Distinguishes study averages from personal benefit before returning to the individual's report.", "verdict": "pass"}
+  ],
+  "issues": [],
+  "required_minimal_fixes": [],
+  "overall_verdict": {
+    "zh": "pass",
+    "en": "pass",
+    "reason": "在本轮文字讲解聚焦与顺序范围内，三个目标段都能从台词重建单一中心；中英文均有可追踪的句间推进、现场问题触发和转场。未发现必须修复的问题，不为增加建议而改稿。"
+  },
+  "limitations": [
+    "这是文字解释结构审查，不是医学事实、药物适用性或医疗建议的签字；未检索医学来源。",
+    "未听实际声音，不能签口播停顿、语速、发音、情绪或音画同步。",
+    "未看分镜，‘看’‘这些小滴’‘上面这层’等文字指示具有可理解的对象，但实际画面是否在正确时机给到尚未核验。",
+    "两稿均通读以核对邻场承接，逐句裁决仅覆盖所列重点和必要上下文，不代表全片每句均获其他维度审查通过。",
+    "仅写本报告，未修改正式讲稿、其他资产或其他审稿记录；未调用收费服务。"
+  ],
+  "frozen": true
+}

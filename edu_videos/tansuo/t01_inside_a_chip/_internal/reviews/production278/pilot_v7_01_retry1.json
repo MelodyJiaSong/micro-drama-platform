@@ -1,0 +1,107 @@
+{
+  "worker_id": "film_preflight",
+  "stage": "production278-native-pilot-retry1",
+  "role": "validator",
+  "level": "visible-native-performance",
+  "work_unit_id": "v7_01_retry1",
+  "status": "complete",
+  "decision": "pass_within_sampled_visible_performance_scope",
+  "blockers": [],
+  "confidence": "medium",
+  "reviewed_at": "2026-12-06T13:13:05.003654+00:00",
+  "source_video_sha256": "b1d24d6e111980ea27361c8f49d06ffadcfc76bee68f727343ac21ea555a044f",
+  "coverage": {
+    "shot": "v7_01_retry1",
+    "video_duration_seconds": 7.071995,
+    "sample_times_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75,
+      4.25,
+      4.75,
+      5.25,
+      5.75,
+      6.25,
+      6.75
+    ],
+    "pages_actually_viewed": [
+      "sequence_01.jpg",
+      "sequence_02.jpg"
+    ],
+    "remote_asr_read": [
+      {
+        "id": "l01",
+        "speaker": "阿凯",
+        "text": "我玩游戏的时候，手机处理器都在干什么？",
+        "start": 0.54,
+        "end": 3.08,
+        "aligned_fraction": 1.0
+      },
+      {
+        "id": "l02",
+        "speaker": "林",
+        "text": "它在算人物怎么动，画面怎么变。",
+        "start": 4.42,
+        "end": 6.76,
+        "aligned_fraction": 1.0
+      }
+    ],
+    "remote_asr_actual_text": "我玩游戏的时候，手机处理器都在干什么？ 它在算人物怎么动，画面怎么变。",
+    "remote_asr_expected_text": "我玩游戏的时候，手机处理器都在干什么？它在算人物怎么动，画面怎么变。",
+    "auditory_review": false,
+    "continuous_playback": false,
+    "precise_lip_sync_review": false
+  },
+  "previous_candidate": {
+    "report": "pilot_v7_01.json",
+    "decision_remains": "fail_current_visible_candidate",
+    "previous_video_sha256": "cbe2da981550222a5aea0771b541a96edf86a1148f6b0d5c8f896c1a5d0fa0ac"
+  },
+  "resolved_in_sampled_output": [
+    "P01",
+    "P02"
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "item": "P01实体手机连续性复核",
+      "result": "两页实际抽帧中手机均由凯左手持握，黑色完整边框与同一游戏场景持续可见。原失败的3.25–6.75秒在重试中也保持手机，没有变成悬浮芯片或被光路替代。就本次可见采样，P01已解决。"
+    },
+    {
+      "item": "P02生成界面文字复核",
+      "result": "原失败4.25–6.75秒的悬浮芯片及两行发光中文，在本次对应采样全部未出现；未发现新的屏外文字、图解界面或发光线路。手机保留原游戏画面，不把既有游戏画面误记成新增界面。就本次可见采样，P02已解决。"
+    },
+    {
+      "item": "人数与肢体",
+      "result": "始终两位真人，凯左林右；凯一手持手机、一手作疑问手势，林指手机后收手，可见手臂数量与关节连续。未发现明确新增手臂、手、手指增生或道具凭空替换。照片级细指结构及帧间瞬时畸变未审。"
+    },
+    {
+      "item": "粗略角色口形时段",
+      "result": "现有远程ASR记凯0.54–3.08秒、林4.42–6.76秒，文本全文一致。采样中凯0.75–2.75秒有不同口形，3.25/3.75秒转聆听；林4.25秒开始张口，4.75–6.25秒有变化，6.75秒闭口。整体轮次相容，没有足以判定错人/持续抢说的明显矛盾。个别张口先于ASR文字起点，粗采样不能据此判音素级同步。"
+    },
+    {
+      "item": "动作和镜头任务",
+      "result": "双人现实问答构图稳定，凯看林提问并保持手机展示，林看手机/凯并指认，后收手看凯；听者有眼神及头部响应。未见明显摆件、无意跳切、魔法道具或演到别的事。开场游戏提问与回答任务在可见表演及已有文字结果中成立。"
+    }
+  ],
+  "not_reviewed": [
+    "没有听音；现有ASR全文一致不等于音色、声线身份、发音、语气或听感通过。",
+    "没有连续实播。实际view_image两页14帧，0.25–6.75秒每0.5秒一帧；本轮未另放大单帧。",
+    "未看0–0.25秒及6.75–7.072秒尾部独立帧；帧间运动/瞬时畸变未审。2fps不代表精确同步检查。",
+    "未审其他镜或最终剪辑；旧v7_01失败报告保留，不将本次结论反写为旧候选通过。",
+    "未调用收费服务或CUA；没有重新预检或把修复提示预检通过复制为实际结果。"
+  ],
+  "input_sha256": {
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/video.mp4": "b1d24d6e111980ea27361c8f49d06ffadcfc76bee68f727343ac21ea555a044f",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/analysis/analysis.json": "5baa03204a2e1c566b0f8527902c7bf8db4c3b1ddfb6eea8433ace0fbb73a5a3",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/analysis/sequence_01.jpg": "ad7f5e1b57d0ad65509a4bb96407a111ad18096ade7080d7ec1e6903d0a706da",
+    "edu_videos/tansuo/t01_inside_a_chip/renders/production278/native/v7_01_retry1/analysis/sequence_02.jpg": "7b508f149705aae03d149436d96fde4ba630321366754f0524cbeb94707541e3",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/pilot_v7_01.json": "ce3c5a0c16368e99c3232259fa17e638aa1b7920e2bcfc8d5e1d90eb341d731c",
+    "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/production278/retry_v7_01.txt": "399581c83bea2e4e916e7cd3b533a61ac73428162e9aa0ea1851c17172145124"
+  }
+}

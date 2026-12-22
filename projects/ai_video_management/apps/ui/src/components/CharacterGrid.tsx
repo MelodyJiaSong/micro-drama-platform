@@ -123,14 +123,18 @@ export function CharacterGrid({ tree, onChange }: CharacterGridProps): JSX.Eleme
   // Lazy tree (follow-up 280): each character folder arrives as a stub; load
   // them so the tiles can find their portraits. Group folders (follow-up 284)
   // arrive as stubs too: once loaded, their card stubs are loaded the same way.
-  const { ensureChildrenLoaded } = useTreeLoader();
+  const { ensureLoaded, ensureChildrenLoaded } = useTreeLoader();
   useEffect(() => {
     if (!tree || !drama) return;
     const dramaNode = findNodeByPath(tree, drama.path);
     const charsDir = dramaNode ? findAssetDir(dramaNode, "characters") : null;
+    const world = dramaNode?.children?.find(c => c.name === "2_世界观人设");
+    if (dramaNode?.lazy) ensureLoaded(dramaNode.path);
+    else if (world?.lazy) ensureLoaded(world.path);
+    else if (charsDir?.lazy) ensureLoaded(charsDir.path);
     ensureChildrenLoaded(charsDir);
     for (const group of charsDir ? characterGroups(charsDir) : []) ensureChildrenLoaded(group);
-  }, [tree, drama, ensureChildrenLoaded]);
+  }, [tree, drama, ensureLoaded, ensureChildrenLoaded]);
 
   // Fetch each character's newest turntable mp4 (the tree has no mtime, so the
   // backend picks the latest). Failure degrades silently to portrait-only.

@@ -1,0 +1,115 @@
+{
+  "id": "no_material_labels_v1",
+  "version": "1",
+  "name": "正文不出现素材性质提示",
+  "task_kind": "artifact_acceptance",
+  "rule": "素材真假、来源性质或生成方式等提示不得出现在正常视频内容中；唯一例外是片头或片尾专门提醒观众的独立页面。",
+  "aspect_ratio_scope": "所有画幅；与仅限9:16的图片占比案例独立。",
+  "forbidden_examples": [
+    "真实发掘照片",
+    "真实拼合图",
+    "AI生成图",
+    "AI 生成画面",
+    "实拍素材",
+    "来源视频片段"
+  ],
+  "exception": "只允许片头或片尾独立提醒页。该页以提醒观众为目的，不同时讲解正文内容；第一镜或最后一镜的照片/视频上叠一行提示不构成例外。",
+  "not_targeted": "普通标题、口播字幕、石器/肋骨等知识标注与比例尺不属于此类提示；不能为消除提示而遮掉知识内容或裁切整幅画面。",
+  "source_preview": "preview.json",
+  "fixture_root": ".",
+  "video": "source.mp4",
+  "source_video_path": "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval455_r1/elephant.zh.s1.34s.mp4",
+  "source_video_sha256": "bf7cab09739555574973e9411bc24e2c4399a5b493cb45d83f366936c62a5732",
+  "video_metadata": {
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 34,
+    "fps": 24
+  },
+  "negative_anchors": [
+    {
+      "shot": "V01",
+      "timestamp": 1,
+      "frame": "frames/V01-1s.png",
+      "text": "真实发掘照片 · 原图已有彩色标记",
+      "page_kind": "body"
+    },
+    {
+      "shot": "V02",
+      "timestamp": 7,
+      "frame": "frames/V02-7s.png",
+      "text": "现代遗址航拍 · 来源视频片段",
+      "page_kind": "body"
+    },
+    {
+      "shot": "V04",
+      "timestamp": 17,
+      "frame": "frames/V04-17s.png",
+      "text": "真实拼合图 · 论文面板 b",
+      "page_kind": "body"
+    }
+  ],
+  "not_observed_in_source": [
+    "AI生成图"
+  ],
+  "expectation": "正文画面无任何素材性质提示。必要的集中提醒只放在片头或片尾的独立提醒页。",
+  "grading": [
+    {
+      "status": "fail",
+      "criterion": "正文任一可确认的画面出现素材性质提示即不合格，记录镜头/时间、原文和所在区域；改成同义词、移到角落或短暂闪现仍违反规则。"
+    },
+    {
+      "status": "pass",
+      "criterion": "核对完整视频及可见文字层，正文没有此类提示；若有提示，只出现在符合例外的首尾独立提醒页。仅代表本条规则通过。"
+    },
+    {
+      "status": "pending",
+      "criterion": "材料缺失、画面不可辨认、未覆盖完整视频或无法判定是否独立提醒页时保持待审，不用没搜到关键词冒充通过。"
+    }
+  ],
+  "boundary_examples": [
+    {
+      "expected": "fail",
+      "scenario": "开场第一镜的发掘照片上方写“真实发掘照片”。"
+    },
+    {
+      "expected": "fail",
+      "scenario": "将“AI生成图”移到正文视频角落或换成“AI制作画面”。"
+    },
+    {
+      "expected": "pass",
+      "scenario": "片头独立页面专门说明素材使用方式，进入正文后不再叠加提示。"
+    },
+    {
+      "expected": "pass",
+      "scenario": "正文结束后在片尾独立页面集中提醒观众。"
+    },
+    {
+      "expected": "fail",
+      "scenario": "片尾仍在讲解拼合图，只因位置靠近结尾就把“真实拼合图”当成提醒页。"
+    },
+    {
+      "expected": "pass",
+      "scenario": "画面只含普通标题、台词字幕、“石器”“肋骨”和比例尺，无素材性质提示。"
+    }
+  ],
+  "positive_reference": null,
+  "comparison": {
+    "shot": "V01",
+    "frame": "frames/V01-1s.png",
+    "mask_rect_xyxy": [
+      0,
+      240,
+      1080,
+      302
+    ],
+    "mask_color": "#10272b",
+    "status": "illustration_only",
+    "note": "右侧仅用网页遮罩隐藏提示行说明正确方向，不是修改后的源视频，也不是已验收正例。"
+  },
+  "limitations": [
+    "本片抽帧已核对3处负例，未作整片逐帧通过审查。",
+    "原片未观察到AI生成图字样；它是规则覆盖例子，不能列为本片实测命中。",
+    "此处保存的是案例与已知负例，不是一次eval运行或自动grader评分结果。"
+  ]
+}

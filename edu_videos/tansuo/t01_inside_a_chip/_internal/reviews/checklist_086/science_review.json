@@ -1,0 +1,117 @@
+{
+  "worker_id": "chip086_science",
+  "runtime": "kimi",
+  "independent": true,
+  "status": "complete",
+  "input_sha256": {
+    "script.md": "de5a3a421dfdef3b155dd1a7c01c69b95ef137470796075c8c7b85b045f14d54",
+    "script.en.md": "fd1d0f18c7b0e6e1048ccd04939ce2b3751907432c59772c2db0e8f1bdc7b645",
+    "story_v2.md": "d63d2d86acfa5ee1b5bd431630f1429710981596d87fdbd8d77913679f5e8685",
+    "beats.md": "2bb06b9778e69ce97f092acc4e62909e5b9ee57b70a3f0e5495322d72b0e858a",
+    "claims.json": "98aa6986216dd87236fecb59a69d8a9d02849b7b3b424fe84d79cbf595716a09",
+    "storyboard/plan_v6.json": "e4b3030afa5ed3f1115663e97e3170cffd97f805d44b685faf669aef05e7f643",
+    "storyboard/science_overlays.json": "bd3fc72b721fbab5b152aabf9767abcac7d4776b0382033f41de649505466fa0",
+    "storyboard/frames/static_influence_v6_zh.png": "ff20fb08caec7ed7b71743a35257642f3aab75c4fae3e98699c0a82d6bf8bdaf",
+    "storyboard/frames/static_influence_v6_en.png": "62558035131cdc52de6951096b12e70fe00f5a67c05f210629e49f00a00a7644",
+    "storyboard/frames/switch_rules_v6_zh.png": "153dd7b37b089c587f7f9a075c5416c137cefd96042a85c4948263fee9cf29a9",
+    "storyboard/frames/switch_rules_v6_en.png": "31a6f2419061fa67011ed33bf638607ab93f436b8791a70c41432717e3766730",
+    "storyboard/frames/photo_data_v5_zh.png": "59947ee3ec3a7a67512056a2f6d36ac41beb3a27b741110ebad7327d6502e79f",
+    "storyboard/frames/photo_data_v5_en.png": "85ddc27888823a1e1eb0e0b02848e1e1e2918edb3c4140e82d9edc8f171c459d",
+    "storyboard/frames/photo_rule_v6_zh.png": "0f0d5f9bfa6591cb1721be6e7e13922105908e2251a524c46827d3f566da17ae",
+    "storyboard/frames/photo_rule_v6_en.png": "0db1d87ab8417fa88f9cf25bcfb1b74f423030cac99c0cea591aac88b92771c1"
+  },
+  "checks": [
+    {
+      "id": "S01_switch_non_mechanical",
+      "scope": "script.md / script.en.md l10-l14、l19-l20；storyboard/plan_v6.json v6_11-v6_18；storyboard/science_overlays.json v6_12-v6_18",
+      "status": "pass",
+      "evidence": "中文 l14 明确定义开和关为电子难走或好走，并明确不是把中间接上又断开；英文同句为 how easily electrons can pass 与 no physically connecting or disconnecting。l20／英文同句保留路径且只令其更难通过，没有声称机械断路或关态绝对零电流。分镜要求固体不机械移动、关态保留极少量漏电。该静态表述符合 research/angles/seeing_materials.md:194 的栅压控制电导与反型层机制。"
+    },
+    {
+      "id": "S02_static_analogy_scope",
+      "scope": "l15-l18；story_v2.md:13；plan_v6.json v6_14-v6_15；static_influence_v6_zh.png / static_influence_v6_en.png",
+      "status": "pass",
+      "evidence": "气球只用于建立不接触也能产生电影响的直觉，随后立即回到外部电压改变器件电子分布。两张图底部分别写有“类比只说明隔空作用；器件里变的是电子通过的难易”和等价英文，没有把气球机制当作晶体管完整机制。required_overlays 也对 l16-l17 要求同一限定。"
+    },
+    {
+      "id": "S03_gate_control_not_direct_source_drain_pull",
+      "scope": "l18-l20；science_overlays.json v6_15-v6_18；static_influence 双语图右侧",
+      "status": "pass",
+      "evidence": "静态文本只说改变外部电压后电子在中间聚集、路径变得易通过，没有说栅极把电子从源端直接隔空拉到漏端。科学契约进一步明确：源漏供电保持，只升栅相对源电压；栅电场隔介质改变硅内电子分布，电子从源端补入而不从栅穿介质。research/factcheck_r2.md:140-150 引 Toshiba 的反型层证据并要求避免外源吸入式误述，当前静态措辞与该边界一致。"
+    },
+    {
+      "id": "S04_series_and_rule",
+      "scope": "l22-l23；plan_v6.json v6_19-v6_20；switch_rules_v6_zh.png / switch_rules_v6_en.png 左半图",
+      "status": "pass",
+      "evidence": "逐图查看左半部分：两个开关沿同一支路依次串联，两个均标开／ON，灯亮，底部为“开 + 开 = 灯亮”／“ON + ON = light”。这与两个输入都为真才输出真的 AND 规则示意一致；未把单一开关描述为智能器件。"
+    },
+    {
+      "id": "S05_parallel_or_rule",
+      "scope": "l24-l25；plan_v6.json v6_20-v6_21；switch_rules_v6_zh.png / switch_rules_v6_en.png 右半图",
+      "status": "pass",
+      "evidence": "右半图从共同左节点分出上下两条并联支路并汇入共同右节点：上支路闭合且标开／ON，下支路有明确断口、橙色断开拨杆并标关／OFF，灯仍亮；底部为“开 + 关 = 灯亮”／“ON + OFF = light”。连接关系支持任一开即亮的 OR 规则，与左图共同体现相同开关经不同接法得到不同规则。"
+    },
+    {
+      "id": "S06_rule_diagram_not_complete_cmos",
+      "scope": "switch_rules 双语图整图；science_overlays.json required_overlays 与 v6_19-v6_21；plan_v6.json visual_rules",
+      "status": "pass",
+      "evidence": "两张图底部均明示“规则示意，不是完整晶体管电路”／“Rule illustration, not a complete transistor circuit”。plan 与科学契约又称其为逻辑规则类比而非手机内部完整 CMOS 实现。图中省略电源和完整回路因此只能按已声明的规则图理解，未被冒充为完整 CMOS 晶体管级电路，也未声称两个开关已经构成计算机。"
+    },
+    {
+      "id": "S07_photo_numeric_encoding",
+      "scope": "l26；claims.json C_l26；photo_data_v5_zh.png / photo_data_v5_en.png 下部信息条",
+      "status": "pass",
+      "evidence": "follow-up093 当前 l26 中文为“开关的通断可以表示这些数字”，英文为 On-off states can stand for those numbers，仍以“可以／can”表达一种可行编码，未改成跨电路固定对应。中文末句明确手机处理“这些数字”；英文歧义修订后为 Wire enough switches together using rules like these, and the phone can process those numbers，处理对象同样明确为 numbers，不再由 them 产生指代歧义。双语图仍把绿色分量 180 写为 1011 0100，并依次对应 1/0/1/1/0/1/0/0 与开/关或 ON/OFF；独立重算 format(180, '08b') 得 10110100。图标明“信息表示示例”／“representation example”，不表示单管存一位或单管直驱一个像素。"
+    },
+    {
+      "id": "S08_group_processing_and_display_boundary",
+      "scope": "story_v2.md:15；beats.md:12；l26-l28；plan_v6.json v6_22-v6_23；science_overlays.json v6_22-v6_23；photo_data 与 photo_rule 双语图",
+      "status": "pass",
+      "evidence": "follow-up093 当前 l27 以“比如／Say”引入照片太暗与夜景模式开着两个条件，中文“两个条件都满足”与英文 Both conditions have to be true 同义，和 photo_rule 图中两个 ON 经 AND 才提亮一致；条件真值措辞没有改变输入→规则→输出。l28 当前为“关键不在开关本身，在它们怎么接”／It's not about the switch itself—it's how they're connected，双语仍将关键归于连接方式，没有赋予单管智能。两图底部继续明示“简化规则示例；真实照片处理还包含更多步骤”及等价英文，required_overlays 对 l27/l28 保留“非完整相机流程”。已实看的输入→AND→提亮和同一叶片暗／亮对照仍适用；实际时序、提亮动画及叠加字样的动态呈现仍为 deferred。"
+    },
+    {
+      "id": "S09_6nm_model_scope",
+      "scope": "l29-l30；story_v2.md:17；plan_v6.json v6_24；science_overlays.json required_overlays 与 v6_24；claims.json C_l30",
+      "status": "pass",
+      "evidence": "follow-up092 当前 l30 中文为“光看开关，还是看不出有多小。拿这片硅比比吧。模型里，它只有六纳米厚”，英文为 The switch alone doesn't tell us much／compare it with this silicon sheet／In the model；两者都用同片硅作尺度参照并保留当前模型限定。claims C_l30 已同步。科学契约仍将 6nm 限定为模型硅片上下表面厚度，不是栅长或工艺节点。research/angles/scale_structure.md:237-250 将 6.0 nm 标为 IRDS 2022 路线图 2025 列的纳米片量级而非桌面样品实测，当前措辞未扩大适用范围。"
+    },
+    {
+      "id": "S10_atomic_layer_scope",
+      "scope": "l31-l32；plan_v6.json v6_25；science_overlays.json v6_25；claims.json C_l32",
+      "status": "pass",
+      "evidence": "台词只说当前这片硅厚度为几十层原子，没有泛化为所有晶体管或声称只有几层。科学契约指定金刚石 Si 沿 [001] 的 a/4 投影层、约44层对应约6nm，并说明球体不代表真实原子大小。按 research/angles/scale_structure.md:257-282 的 NIST 晶格常数重算：a/4 = 0.1357755 nm，6/(a/4) = 44.19，故“几十层”成立且计数口径明确。"
+    },
+    {
+      "id": "S11_supporting_physics_and_manufacturing",
+      "scope": "l02、l05-l10、l33-l34 及对应 claims",
+      "status": "pass",
+      "evidence": "l02 用“有些这样的芯片”限定上百亿器件规模，没有说每颗手机芯片均如此；research/dossier.md:67-80 的核查要求正是手机只说上百亿。l06/l09 的器件间与外部金属互连、交叉不必然连接和连接柱说法符合研究档案；l10 把纳米结构说成普通光看不清并使用放大模型，符合 seeing_materials.md:21-35 的衍射极限证据。l34 只说在硅上成批集成制造而非逐颗装配，没有添加未核实的工艺细节。"
+    },
+    {
+      "id": "S12_bilingual_semantics",
+      "scope": "script.md 与 script.en.md 全部 s1-s7、l01-l35；八张指定双语图；science_overlays.json 双语 required_overlays",
+      "status": "pass",
+      "evidence": "follow-up093 复核当前全部 35 个同编号话轮，重点检查 l26/l27/l28：l26 中文处理“这些数字”与英文 process those numbers 完全一致，英文已消除 them 的指代歧义；l27 中文“两个条件都满足”与英文 Both conditions have to be true 一致，并与画面 ON/AND 状态等价；l28 中文“关键不在开关本身，在它们怎么接”与英文 It's not about the switch itself—it's how they're connected 同义，单数类别指称与复数回指不构成事实分歧。其他科学限定、八张双语图及 required_overlays 未变。未发现科学或双语语义 blocker；此处不评价配音听感。"
+    },
+    {
+      "id": "D01_real_actions_and_electron_motion",
+      "scope": "plan_v6.json v6_12-v6_18 的真实开关动作、电子聚集与源到漏净运动、关态漏电；v6_25 的真实原子层扫光动作",
+      "status": "deferred",
+      "evidence": "本次材料只有动作契约和关键静帧，未观看真实动态镜头。静帧不能证明固体始终不动、电子没有从栅穿介质、电子净运动方向为源到漏、关态仅少量漏电，也不能证明扫光不让原子剥离飞走。这些项目须在动态成片上另审，当前不作放行。"
+    },
+    {
+      "id": "D02_dynamic_rules_and_photo_pipeline",
+      "scope": "plan_v6.json v6_19-v6_23 的实际串联到并联切换、左右结果出现时序，以及新 photo_rule 的两个输入→AND→提亮依次显现和同一照片暗到亮动画",
+      "status": "deferred",
+      "evidence": "静态图已核对串联/并联拓扑、180 编码，以及新图的输入、AND 条件、提亮输出和暗／亮照片对照；但静帧不能证明动画实际只换接法、不偷换器件，也不能证明新例按契约依次出现并真实完成同一照片的可见提亮。实际时序、连续动作和观看中是否仍清楚保持简化示例边界，须看动态镜头后判定，当前不放行。"
+    },
+    {
+      "id": "D03_bilingual_voice_listening",
+      "scope": "当前中英文配音的自然度、可懂度、术语与数字读法、话轮衔接和听感误导风险",
+      "status": "deferred",
+      "evidence": "本轮只读双语文本，没有听当前配音，也未以脚本语义一致替代听审。中英文配音听感均未验收，须由实际音频／整集预览另审。"
+    }
+  ],
+  "blockers": [],
+  "summary": "follow-up093 最终口语修订复核完成：12 项 pass、0 项 fail、3 项 deferred，blockers 为空。l26 英文已明确处理对象为 those numbers，与中文这些数字一致；l27 的条件满足／true 与画面 ON/AND 等价；l28 双语均把关键归于连接方式。颜色编码、成组处理、简化示例及非完整相机流程等边界未变。既有开关、静电、AND/OR、6nm／原子层和 photo_rule 静态结论仍通过。真实动态动作、电子运动、规则与照片提亮动画以及中英文配音听感仍为 deferred，未由文本或静帧放行。"
+}

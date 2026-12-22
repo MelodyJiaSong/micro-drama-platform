@@ -1,0 +1,1455 @@
+{
+ "run": "ep01_20261122-181041_pregen_r1",
+ "generated_at": "2026-11-22T18:50:18",
+ "issues": [
+  {
+   "key": "dim:physics:P8",
+   "level": "critical",
+   "law": "physics",
+   "category": "世界物理",
+   "item": "physics",
+   "dimension": "P8 首帧 = 第 0 秒",
+   "shots": [
+    "s1_st1、s1_st2"
+   ],
+   "problem": "P8 首帧 = 第 0 秒 最终 1 分：首帧画的正是第 0 秒的状态，和节拍第一拍接得上；两张首帧从左到右是c1/c2/c3；俯视机位分别在(12,45)、(12,44)，0秒坐标c1(20,36)、c2(20,39)、c3(20,34.5)，投影顺序应为c2/c1/c3。prompt同时要求首帧站位与俯视空间均一致，无法同时满足。",
+   "evidence": [
+    "a（1 分）：s1_st1/st2首帧从左到右均为c1、c2、c3，但俯视图的机位与0秒y坐标36、39、34.5对应画面顺序应为c2、c1、c3，两个第0秒空间状态冲突（见问题表）。",
+    "两张首帧从左到右是c1/c2/c3；俯视机位分别在(12,45)、(12,44)，0秒坐标c1(20,36)、c2(20,39)、c3(20,34.5)，投影顺序应为c2/c1/c3。prompt同时要求首帧站位与俯视空间均一致，无法同时满足。"
+   ],
+   "sources": [
+    "kimi/physics__a"
+   ],
+   "fix": "**便宜**：以唯一站位源统一c1/c2次序及后续路线，重出受影响首帧/俯视参考，避免模型自选或交叉换位。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1、s1_st2 | 两镜0秒 | P8·首帧＝第0秒 | 重出 | ③ prompt 或首帧 | 两张首帧从左到右是c1/c2/c3；俯视机位分别在(12,45)、(12,44)，0秒坐标c1(20,36)、c2(20,39)、c3(20,34.5)，投影顺序应为c2/c1/c3。prompt同时要求首帧站位与俯视空间均一致，无法同时满足。 | **便宜**：以唯一站位源统一c1/c2次序及后续路线，重出受影响首帧/俯视参考，避免模型自选或交叉换位。 |"
+   ],
+   "id": "I1",
+   "status": "implemented",
+   "solution": "交换c1/c2坐标与后续路线，首帧左右顺序与俯视一致",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:13",
+     "status": "implemented",
+     "solution": "交换c1/c2坐标与后续路线，首帧左右顺序与俯视一致",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    },
+    {
+     "at": "2026-11-22T18:49:54",
+     "status": "implemented",
+     "solution": "交换c1/c2坐标与后续路线，首帧左右顺序与俯视一致",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:physics:P10",
+   "level": "critical",
+   "law": "physics",
+   "category": "世界物理",
+   "item": "physics",
+   "dimension": "P10 真实速度",
+   "shots": [
+    "s1_st1、s1_st3"
+   ],
+   "problem": "P10 真实速度 最终 1 分：动作速度像真人：迈一步约 0.5 秒、跨三块垫脚石约 2 秒；分镜给的时长比真实动作长时，是加了别的内容还是把动作拉慢了（拉慢判 ✗）；两镜俯视图均给列车15米位移：st1在1.5秒内减速至0，匀减速为13.3米/秒²；st3从静止2秒走15米，平均7.5米/秒，与“平顺滑入/缓慢加速”冲突。",
+   "evidence": [
+    "a（1 分）：s1_st1俯视图列车0–1.5秒走15米并刹停，匀减速需初速20米/秒、减速度13.3米/秒²；s1_st3又在2–4秒由静止走15米，平均7.5米/秒，均不符合平顺慢速进出站（见问题表）。",
+    "两镜俯视图均给列车15米位移：st1在1.5秒内减速至0，匀减速为13.3米/秒²；st3从静止2秒走15米，平均7.5米/秒，与“平顺滑入/缓慢加速”冲突。"
+   ],
+   "sources": [
+    "kimi/physics__a"
+   ],
+   "fix": "**便宜**：缩短首镜进站位移并提前减速；末镜把2秒位移改为约1–2米，或显著延长离站时间，再同步俯视图与prompt。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1、s1_st3 | st1 0–1.5秒；st3 2–4秒 | P10·真实速度 | 重出 | ② 分镜文字 | 两镜俯视图均给列车15米位移：st1在1.5秒内减速至0，匀减速为13.3米/秒²；st3从静止2秒走15米，平均7.5米/秒，与“平顺滑入/缓慢加速”冲突。 | **便宜**：缩短首镜进站位移并提前减速；末镜把2秒位移改为约1–2米，或显著延长离站时间，再同步俯视图与prompt。 |"
+   ],
+   "id": "I2",
+   "status": "implemented",
+   "solution": "st1进站缩短为2米、st3离站缩短为2米，消除急刹急加速",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:54",
+     "status": "implemented",
+     "solution": "st1进站缩短为2米、st3离站缩短为2米，消除急刹急加速",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:character:C5",
+   "level": "critical",
+   "law": "character",
+   "category": "人物逻辑",
+   "item": "character",
+   "dimension": "C5 主持人性格",
+   "shots": [],
+   "problem": "C5 主持人性格 最终 0 分：Riley 的反应符合人设（好奇、敢试、自嘲），对当地人有回应",
+   "evidence": [
+    "a（0 分）：本场人物仅c1、c2、c3，没有Riley或主持人，也没有对观众说话的时刻，本维度无适用对象，非漏审。"
+   ],
+   "sources": [
+    "kimi/character__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I3",
+   "status": "wontfix",
+   "solution": "本集无主持人Riley，维度不适用",
+   "reason": "全集只有三位普通乘客，无主持人",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:54",
+     "status": "wontfix",
+     "solution": "本集无主持人Riley，维度不适用",
+     "reason": "全集只有三位普通乘客，无主持人"
+    }
+   ]
+  },
+  {
+   "key": "dim:character:C6",
+   "level": "critical",
+   "law": "character",
+   "category": "人物逻辑",
+   "item": "character",
+   "dimension": "C6 路人",
+   "shots": [],
+   "problem": "C6 路人 最终 0 分：路人有合理的反应且不雷同，不抢主笑点",
+   "evidence": [
+    "a（0 分）：s1只有三位明确乘客，没有其他路人或围观者，无法评价路人反应是否雷同，本维度无适用对象。"
+   ],
+   "sources": [
+    "kimi/character__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I4",
+   "status": "wontfix",
+   "solution": "本集无额外路人，维度不适用",
+   "reason": "画面只有c1/c2/c3，无其他路人",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:55",
+     "status": "wontfix",
+     "solution": "本集无额外路人，维度不适用",
+     "reason": "画面只有c1/c2/c3，无其他路人"
+    }
+   ]
+  },
+  {
+   "key": "dim:character:C8",
+   "level": "critical",
+   "law": "character",
+   "category": "人物逻辑",
+   "item": "character",
+   "dimension": "C8 听者在干什么",
+   "shots": [
+    "s1_st2"
+   ],
+   "problem": "C8 听者在干什么 最终 1 分：别人说话或画面焦点在别人身上时，其余每个人逐秒在做什么：有手上的活、反应钉在台词的具体词上；没有站成摆件的空白段（分镜里没写动作、出片里静止超过 1.5 秒都扣分）；spec.md第13–16行只继续设计c3；st2_overhead_ref.png将c1/c2在5–11秒标为定点，未写收箱、入座或手部动作，焦点转到c3后容易僵站或无故消失。",
+   "evidence": [
+    "a（1 分）：s1_st2 5–11秒焦点转向c3后，spec.md第13–16行及st2_overhead_ref.png只把c1/c2标在定点，未写收箱、入座或手上的活，空白达6秒。",
+    "spec.md第13–16行只继续设计c3；st2_overhead_ref.png将c1/c2在5–11秒标为定点，未写收箱、入座或手部动作，焦点转到c3后容易僵站或无故消失。"
+   ],
+   "sources": [
+    "kimi/character__a"
+   ],
+   "fix": "便宜：补写5–8秒c1继续到座位旁收好行李箱并坐稳、c2走到座位扶椅入座，8–11秒两人自然坐定、双手有落点；不必增加夸张反应或反应特写。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st2 | 5–11秒 | C2、C8、C9 | 重出 | ② 分镜文字 | spec.md第13–16行只继续设计c3；st2_overhead_ref.png将c1/c2在5–11秒标为定点，未写收箱、入座或手部动作，焦点转到c3后容易僵站或无故消失。 | 便宜：补写5–8秒c1继续到座位旁收好行李箱并坐稳、c2走到座位扶椅入座，8–11秒两人自然坐定、双手有落点；不必增加夸张反应或反应特写。 |"
+   ],
+   "id": "I5",
+   "status": "implemented",
+   "solution": "补写c1收箱坐稳、c2扶椅入座及三人坐定",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:55",
+     "status": "implemented",
+     "solution": "补写c1收箱坐稳、c2扶椅入座及三人坐定",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json",
+      "ai_videos/weilai_keji/episodes/ep01/story.json"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json",
+    "ai_videos/weilai_keji/episodes/ep01/story.json"
+   ]
+  },
+  {
+   "key": "dim:native_ear:N1",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N1 自然度",
+   "shots": [
+    "s1 全镜"
+   ],
+   "problem": "N1 自然度 最终 0 分：逐句：母语观众听着自然 / 有点怪 / 很怪；`materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。",
+   "evidence": [
+    "a（0 分）：盲审材料 `materials/lines.md` 第1–5行没有任何英文台词，无法逐句判断自然度。",
+    "`materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "便宜：核实 s1 是否确实无对白；若有对白，补齐按播放顺序排列的原文、镜头及一句画面说明后重审。若确实无对白，需由任务规则维护者明确无对白时各维度的适用方式，本次不自行改评分规则。",
+   "cost": "便宜",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [
+    "| s1 全镜 | 场景总计约18秒 | N1–N10·盲审材料缺口 | 存疑 | 规则源 | `materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。 | 便宜：核实 s1 是否确实无对白；若有对白，补齐按播放顺序排列的原文、镜头及一句画面说明后重审。若确实无对白，需由任务规则维护者明确无对白时各维度的适用方式，本次不自行改评分规则。 |"
+   ],
+   "id": "I6",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:55",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N2",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N2 别扭原因",
+   "shots": [],
+   "problem": "N2 别扭原因 最终 0 分：直译句式、电报式、时态或视角、讲解腔、指代不清、生僻词",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行没有台词原文，无法检查直译、电报式、时态、视角、讲解腔或指代。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I7",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:56",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N3",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N3 笑点与回收",
+   "shots": [],
+   "problem": "N3 笑点与回收 最终 0 分：笑点母语观众接得住；开场目标与结尾、dextram 回收得上",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第5行仅给出约18秒的场景说明，没有开场目标、结尾或 dextram 的台词可供检查笑点与回收。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I8",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:56",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N4",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N4 人设口吻",
+   "shots": [],
+   "problem": "N4 人设口吻 最终 0 分：像一个二十多岁、亲切的旅行博主在说话，前后口吻一致",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行没有 Riley 的实际话语，无法判断年龄感、旅行博主口吻或前后一致性。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I9",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:56",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N5",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N5 改写",
+   "shots": [],
+   "problem": "N5 改写 最终 0 分：每句「有点怪 / 很怪」都给最自然的改写（长度不限）",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行没有可判定为“有点怪 / 很怪”的原句，因而无法逐句提供对应改写。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I10",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:56",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N6",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N6 最不像真人说话的 5 句",
+   "shots": [],
+   "problem": "N6 最不像真人说话的 5 句 最终 0 分：必须列满至少 5 句并排序、各给改写；不允许「全部自然、无可列」",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行没有英文台词，无法列满至少5句最不像真人说话的原句并排序、改写；不以“全部自然”代替检查。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I11",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:57",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N7",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N7 说出口测试",
+   "shots": [],
+   "problem": "N7 说出口测试 最终 0 分：逐句先遮住原句、按画面说明写自己的说法，再对比原句；原句离真人随口说法越远分越低（写出差距最大的几句的两种说法）",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第5行虽有一句画面说明，但没有可遮住后再对比的原句，无法执行逐句说出口测试。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I12",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:57",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N8",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N8 修辞痕迹",
+   "shots": [],
+   "problem": "N8 修辞痕迹 最终 0 分：自问自答、三连排比、停顿抖包袱、工整对仗、字幕 / 广告文案腔的句子数；每处都列出，像「写出来的台词」就扣分",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行没有台词，无法统计并列出自问自答、三连、停顿抖包袱、对仗或文案腔。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I13",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:57",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N9",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N9 处境匹配",
+   "shots": [],
+   "problem": "N9 处境匹配 最终 0 分：语气、音量、精力和当时处境对得上（深夜独处、刚被赶、边嚼边说、累了一天），不像主持人对镜头念稿",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第5行只有清晨车站的场景概述，没有台词及其说话状态，无法核对音量、精力、语气与处境。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I14",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:58",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:native_ear:N10",
+   "level": "critical",
+   "law": "native_ear",
+   "category": "母语听感",
+   "item": "native_ear",
+   "dimension": "N10 连着读",
+   "shots": [
+    "s1 全镜"
+   ],
+   "problem": "N10 连着读 最终 0 分：lines.md 里同一个人相邻两镜的台词连起来读：中间被切开的地方，听着像不像同一个人在同一刻接着说话；像重新开场、重新打招呼、情绪突然换挡的，列出来并给改写（可以加一句过渡，长度不限）；`materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。",
+   "evidence": [
+    "a（0 分）：`materials/lines.md` 第1–5行未列任何镜头台词或镜间对白接点，无法连读相邻两镜并检查情绪换挡。",
+    "`materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。"
+   ],
+   "sources": [
+    "kimi/native_ear__a"
+   ],
+   "fix": "便宜：核实 s1 是否确实无对白；若有对白，补齐按播放顺序排列的原文、镜头及一句画面说明后重审。若确实无对白，需由任务规则维护者明确无对白时各维度的适用方式，本次不自行改评分规则。",
+   "cost": "便宜",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [
+    "| s1 全镜 | 场景总计约18秒 | N1–N10·盲审材料缺口 | 存疑 | 规则源 | `materials/lines.md` 第5行只有“清晨的未来城市高架车站……连续约18秒……”的场景标题，之后文件结束；全集没有任何英文台词、镜头编号或说话人。 | 便宜：核实 s1 是否确实无对白；若有对白，补齐按播放顺序排列的原文、镜头及一句画面说明后重审。若确实无对白，需由任务规则维护者明确无对白时各维度的适用方式，本次不自行改评分规则。 |"
+   ],
+   "id": "I15",
+   "status": "wontfix",
+   "solution": "全集无对白，母语听感维度不适用",
+   "reason": "无台词、无旁白、无发行语言语音",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:58",
+     "status": "wontfix",
+     "solution": "全集无对白，母语听感维度不适用",
+     "reason": "无台词、无旁白、无发行语言语音"
+    }
+   ]
+  },
+  {
+   "key": "dim:framing:F1",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F1 景别与人物大小",
+   "shots": [
+    "s1_st1、s1_st2"
+   ],
+   "problem": "F1 景别与人物大小 最终 1 分：按站位图距离与焦距算出的人物画高，和首帧实测相差不超过约 25%；st1 c1/c2 画高比俯视投影小30.6%/34.1%；st2 c1/c3 大55.0%/96.1%，四人均越过约25%容差。",
+   "evidence": [
+    "a（1 分）：按全画幅竖边36mm、人物约1.7m估算，st1 的 c1/c2/c3 沿光轴深度11.828/9.999/12.743m，预期画高13.97%/16.53%/12.97%，首帧实测9.7%/10.9%/12.3%，前两人偏差-30.6%/-34.1%；st2 预期14.64%/17.75%/13.46%，实测22.7%/18.7%/26.4%，c1/c3 偏差+55.0%/+96.1%，超过约25%限值（见问题表）。",
+    "st1 c1/c2 画高比俯视投影小30.6%/34.1%；st2 c1/c3 大55.0%/96.1%，四人均越过约25%容差。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：统一人物身高与投影口径，调整机位/人物距离或重出首帧，使六人的画高逐一回落到容差内。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1、s1_st2 | 0秒首帧 | F1 | 重出 | ③ prompt 或首帧 | st1 c1/c2 画高比俯视投影小30.6%/34.1%；st2 c1/c3 大55.0%/96.1%，四人均越过约25%容差。 | **便宜**：统一人物身高与投影口径，调整机位/人物距离或重出首帧，使六人的画高逐一回落到容差内。 |"
+   ],
+   "id": "I16",
+   "status": "implemented",
+   "solution": "调整st1/st2机位距离以匹配首帧人物画高",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:58",
+     "status": "implemented",
+     "solution": "调整st1/st2机位距离以匹配首帧人物画高",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:framing:F2",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F2 机位与朝向",
+   "shots": [
+    "s1_st3"
+   ],
+   "problem": "F2 机位与朝向 最终 1 分：站位图的机位方向、首帧的视角、文字的「镜头」三者一致；规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。",
+   "evidence": [
+    "a（1 分）：st3 overhead.toml 机位高0.4m、50mm，spec 第18行与首帧均为贴轨低位近景，但 spec 第5行列入的 st1_storyboard_v3.png 是站立视高的大全景，车底亮缝没有成为主体（见问题表）。",
+    "规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：重出与低位首帧同机位的故事板，让车底、导向轨和连续亮缝占主体。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st3 | 0–4秒 | F2、F8 | 重出 | ③ prompt 或首帧 | 规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。 | **便宜**：重出与低位首帧同机位的故事板，让车底、导向轨和连续亮缝占主体。 |"
+   ],
+   "id": "I17",
+   "status": "implemented",
+   "solution": "旧大全景归档，现行st3为贴轨50mm低位近景",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:59",
+     "status": "implemented",
+     "solution": "旧大全景归档，现行st3为贴轨50mm低位近景",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/st3_first_frame.png"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/st3_first_frame.png"
+   ]
+  },
+  {
+   "key": "dim:framing:F3",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F3 画面位置",
+   "shots": [
+    "s1_st1、s1_st2"
+   ],
+   "problem": "F3 画面位置 最终 1 分：人和关键道具在画面里的左右上下位置，三处一致；st1 俯视投影顺序为 c3、c1、c2，首帧为 c1、c2、c3；st2 俯视投影顺序同样为 c3、c1、c2，首帧及文字却为 c1 左、c2 中、c3 右。",
+   "evidence": [
+    "a（1 分）：以35mm、竖幅横边20.25mm投影，st1 俯视图的 c3/c1/c2 预期画面横坐标3.3%/17.0%/52.1%，首帧实际却为 c1/c2/c3 约6.8%/14.9%/24.7%；st2 预期 c3/c1/c2 为23.5%/38.5%/77.9%，首帧实际为 c1/c2/c3 约27.6%/53.1%/77.6%，两镜左右顺序均不一致（见问题表）。",
+    "st1 俯视投影顺序为 c3、c1、c2，首帧为 c1、c2、c3；st2 俯视投影顺序同样为 c3、c1、c2，首帧及文字却为 c1 左、c2 中、c3 右。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：先确定唯一左右关系，再同步 overhead 坐标、走位文字和首帧；不能只改标签颜色。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1、s1_st2 | 0秒首帧 | F3 | 重出 | ② 分镜文字 | st1 俯视投影顺序为 c3、c1、c2，首帧为 c1、c2、c3；st2 俯视投影顺序同样为 c3、c1、c2，首帧及文字却为 c1 左、c2 中、c3 右。 | **便宜**：先确定唯一左右关系，再同步 overhead 坐标、走位文字和首帧；不能只改标签颜色。 |"
+   ],
+   "id": "I18",
+   "status": "implemented",
+   "solution": "统一c1/c2/c3在首帧、俯视和走位中的左右顺序",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:59",
+     "status": "implemented",
+     "solution": "统一c1/c2/c3在首帧、俯视和走位中的左右顺序",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:framing:F4",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F4 节拍秒数",
+   "shots": [
+    "s1_st1、s1_st3"
+   ],
+   "problem": "F4 节拍秒数 最终 1 分：动作节拍的秒数排得下（走多远、几秒到），没有挤压；两段均安排15m 位移：st1 仅1.5秒减速到停，st3 仅2秒从静止加速离站；按匀变速分别约1.36g、0.76g，和“平顺”“缓慢”冲突。",
+   "evidence": [
+    "a（1 分）：st1 俯视图列车0–1.5秒移动15m，平均10m/s，若匀减速停止则初速20m/s、减速度约13.3m/s²；st3 在2–4秒移动15m，若从静止匀加速则末速15m/s、加速度7.5m/s²，均难称文字要求的平顺减速/缓慢加速；st2 三人0–5秒路程约5.83/5.00/3.35m，登步时间本身可排下（见问题表）。",
+    "两段均安排15m 位移：st1 仅1.5秒减速到停，st3 仅2秒从静止加速离站；按匀变速分别约1.36g、0.76g，和“平顺”“缓慢”冲突。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：缩短路径或延长运动拍点，并同步 overhead 路径、prompt 秒数与剪辑区间。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1、s1_st3 | st1 0–1.5秒；st3 2–4秒 | F4 | 重出 | ② 分镜文字 | 两段均安排15m 位移：st1 仅1.5秒减速到停，st3 仅2秒从静止加速离站；按匀变速分别约1.36g、0.76g，和“平顺”“缓慢”冲突。 | **便宜**：缩短路径或延长运动拍点，并同步 overhead 路径、prompt 秒数与剪辑区间。 |"
+   ],
+   "id": "I19",
+   "status": "implemented",
+   "solution": "两镜位移均缩为约2米并同步prompt",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:59",
+     "status": "implemented",
+     "solution": "两镜位移均缩为约2米并同步prompt",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:framing:F5",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F5 画内人数",
+   "shots": [
+    "s1_st1"
+   ],
+   "problem": "F5 画内人数 最终 1 分：写了几个人就几个人（含 extras），首帧一致；分镜要求三人开口后开始迈步，st1_storyboard_v3.png 的开放客舱画面却完全无人，削弱“三位乘客已在场、下一镜自然登车”的看点。",
+   "evidence": [
+    "a（1 分）：st1/st2 首帧分别准确画出三人，st3 首帧无人，但 st1 的1.5–3秒故事板 st1_storyboard_v3.png 在三人只应“开始迈步”时已把三人全部漏掉，和分镜及俯视图不一致（见问题表）。",
+    "分镜要求三人开口后开始迈步，st1_storyboard_v3.png 的开放客舱画面却完全无人，削弱“三位乘客已在场、下一镜自然登车”的看点。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：在末拍故事板补回同一 c1/c2/c3 及箱、杖，保持从首帧原位刚起步。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1 | 1.5–3秒 | F5、F8 | 重出 | ③ prompt 或首帧 | 分镜要求三人开口后开始迈步，st1_storyboard_v3.png 的开放客舱画面却完全无人，削弱“三位乘客已在场、下一镜自然登车”的看点。 | **便宜**：在末拍故事板补回同一 c1/c2/c3 及箱、杖，保持从首帧原位刚起步。 |"
+   ],
+   "id": "I20",
+   "status": "implemented",
+   "solution": "st1首帧保留三人，旧漏人故事板移入_v3历史目录",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:49:59",
+     "status": "implemented",
+     "solution": "st1首帧保留三人，旧漏人故事板移入_v3历史目录",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/st1_first_frame.png"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/st1_first_frame.png"
+   ]
+  },
+  {
+   "key": "dim:framing:F8",
+   "level": "critical",
+   "law": "framing",
+   "category": "镜头规格",
+   "item": "framing",
+   "dimension": "F8 看点画得出来",
+   "shots": [
+    "s1_st3",
+    "s1_st1",
+    "s1_st2"
+   ],
+   "problem": "F8 看点画得出来 最终 1 分：每镜的 point（这一镜要观众看懂什么）靠哪些画面元素传达；这些元素在 prompt 里写成看得见的具体样子、首帧里就看得到（例：满街流动的水、只有石头顶面是干的）；没写 point 的镜头判 ✗；规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。",
+   "evidence": [
+    "a（1 分）：st1 的整侧上下展开、st3 的连续亮缝均有具体可见写法；但 st2 首帧看不到 prompt 所述桌板预置水杯，st1 末拍故事板漏人，st3 overhead.toml 第27行又把关键亮缝写成“约一厘米”，与 spec/prompt 的约10厘米冲突（见问题表）。",
+    "规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。",
+    "分镜要求三人开口后开始迈步，st1_storyboard_v3.png 的开放客舱画面却完全无人，削弱“三位乘客已在场、下一镜自然登车”的看点。",
+    "看点要求杯源先后清楚，prompt 写明水杯预置在 c3 座位旁折叠桌板，但首帧只见座椅和通道，桌板及水杯均不可见；终帧才见杯中水。",
+    "spec 第15–18行和 prompt 第11–15行要求约10厘米均匀亮缝，overhead.toml 第27行却写“约一厘米连续亮缝”，关键尺度相差10倍。"
+   ],
+   "sources": [
+    "kimi/framing__a"
+   ],
+   "fix": "**便宜**：重出与低位首帧同机位的故事板，让车底、导向轨和连续亮缝占主体。；**便宜**：在末拍故事板补回同一 c1/c2/c3 及箱、杖，保持从首帧原位刚起步。；**便宜**：调整首帧取景或在画面深处明确露出预置桌板与水杯，同时保留三人全身和齐平地板。；**便宜**：把 overhead 数值统一为约10厘米，并核对出图参考中的实际缝隙尺度。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st3 | 0–4秒 | F2、F8 | 重出 | ③ prompt 或首帧 | 规格与 overhead 是离地0.4m、50mm 低位近景，已列规划图 st1_storyboard_v3.png 却为高位大全景，无法清楚传达车底10厘米垂直分离。 | **便宜**：重出与低位首帧同机位的故事板，让车底、导向轨和连续亮缝占主体。 |",
+    "| s1_st1 | 1.5–3秒 | F5、F8 | 重出 | ③ prompt 或首帧 | 分镜要求三人开口后开始迈步，st1_storyboard_v3.png 的开放客舱画面却完全无人，削弱“三位乘客已在场、下一镜自然登车”的看点。 | **便宜**：在末拍故事板补回同一 c1/c2/c3 及箱、杖，保持从首帧原位刚起步。 |",
+    "| s1_st2 | 0秒首帧；5–8秒 | F8 | 重出 | ③ prompt 或首帧 | 看点要求杯源先后清楚，prompt 写明水杯预置在 c3 座位旁折叠桌板，但首帧只见座椅和通道，桌板及水杯均不可见；终帧才见杯中水。 | **便宜**：调整首帧取景或在画面深处明确露出预置桌板与水杯，同时保留三人全身和齐平地板。 |",
+    "| s1_st3 | 1–2秒 | F8 | 重出 | 规则源 | spec 第15–18行和 prompt 第11–15行要求约10厘米均匀亮缝，overhead.toml 第27行却写“约一厘米连续亮缝”，关键尺度相差10倍。 | **便宜**：把 overhead 数值统一为约10厘米，并核对出图参考中的实际缝隙尺度。 |"
+   ],
+   "id": "I21",
+   "status": "implemented",
+   "solution": "首帧增加预置桌板水杯、低位亮缝统一约10厘米",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:00",
+     "status": "implemented",
+     "solution": "首帧增加预置桌板水杯、低位亮缝统一约10厘米",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_first_frame.png",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_first_frame.png",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:prompt_text:T1",
+   "level": "critical",
+   "law": "prompt_text",
+   "category": "Prompt 文本",
+   "item": "prompt_text",
+   "dimension": "T1 自相矛盾",
+   "shots": [
+    "s1_st3",
+    "s1_st1、s1_st2"
+   ],
+   "problem": "T1 自相矛盾 最终 1 分：正文要的东西没有被负面词禁掉；同一 prompt 内前后一致；第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。",
+   "evidence": [
+    "a（1 分）：s1_st3 第6、11、13行要求从首帧开始而在1–2秒才形成间隙，但实际首帧已有连续悬浮亮缝；第18行“反向运动”又压制第11–13行必需的设施向后移动。",
+    "第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。",
+    "第11–13行要求“轨道与近景设施向后移动”，第18行负面词却含“反向运动”；这是表现固定机位下列车前进所必需的相对运动。",
+    "两张首帧均为画左 c1、中央 c2、画右 c3，st2 第15行也如此规定；但俯视图机位在西南朝东北，三人由北至南为 c3/c1/c2，投影到画面应由左至右为 c3/c1/c2。两个被同时强制使用的参考无法同时满足。"
+   ],
+   "sources": [
+    "kimi/prompt_text__a"
+   ],
+   "fix": "**便宜**：故事要求展示形成间隙，故换成闭合且尚未悬浮、车底贴合导向轨的首帧；保留1–2秒形成约10厘米亮缝的动作，重传资料包。；**便宜**：从负面词删除宽泛的“反向运动”，改为更具体的“列车倒退、逆向离站”；正文保留近景设施向后移动。；**便宜**：以已审首帧和 st2 明文走位为准，交换俯视图中 c3 与 c2 的南北位置并重画路线；同步检查后续路径不交叉，再重传两镜资料包。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st3 | 0–2秒 | T1、T4·首帧时态矛盾 | 重出 | ③ prompt 或首帧 | 第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。 | **便宜**：故事要求展示形成间隙，故换成闭合且尚未悬浮、车底贴合导向轨的首帧；保留1–2秒形成约10厘米亮缝的动作，重传资料包。 |",
+    "| s1_st3 | 2–4秒 | T1·正文与负面词冲突 | 重出 | ③ prompt 或首帧 | 第11–13行要求“轨道与近景设施向后移动”，第18行负面词却含“反向运动”；这是表现固定机位下列车前进所必需的相对运动。 | **便宜**：从负面词删除宽泛的“反向运动”，改为更具体的“列车倒退、逆向离站”；正文保留近景设施向后移动。 |",
+    "| s1_st1、s1_st2 | 0秒及开局走位 | T1、T4·首帧与俯视图站位相反 | 重出 | ③ prompt 或首帧 | 两张首帧均为画左 c1、中央 c2、画右 c3，st2 第15行也如此规定；但俯视图机位在西南朝东北，三人由北至南为 c3/c1/c2，投影到画面应由左至右为 c3/c1/c2。两个被同时强制使用的参考无法同时满足。 | **便宜**：以已审首帧和 st2 明文走位为准，交换俯视图中 c3 与 c2 的南北位置并重画路线；同步检查后续路径不交叉，再重传两镜资料包。 |"
+   ],
+   "id": "I22",
+   "status": "implemented",
+   "solution": "st3从已悬浮状态开始，负面词改为列车倒退、逆向离站",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:00",
+     "status": "implemented",
+     "solution": "st3从已悬浮状态开始，负面词改为列车倒退、逆向离站",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json",
+      "ai_videos/weilai_keji/workflow.json"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json",
+    "ai_videos/weilai_keji/workflow.json"
+   ]
+  },
+  {
+   "key": "dim:prompt_text:T2",
+   "level": "critical",
+   "law": "prompt_text",
+   "category": "Prompt 文本",
+   "item": "prompt_text",
+   "dimension": "T2 否定句",
+   "shots": [
+    "s1_st1–st3"
+   ],
+   "problem": "T2 否定句 最终 1 分：正文里没有「没有 X」「看不到 X」这类会招来 X 的否定句；st1 第13行“没有飞行汽车”、第15行“不悬浮”；st2 第14行“没有门槛、台阶或缝隙”、第16行“水面不晃”；st3 第7行“没有人物”、第11–12行“空无一人／无人／不飞高”。此外还有多处“不是／不要／不用”。",
+   "evidence": [
+    "a（1 分）：三镜正文均含会招来被否定对象的句式，如 st1 第13行“没有飞行汽车”、st2 第14行“没有门槛”、st3 第7行“没有人物”。",
+    "st1 第13行“没有飞行汽车”、第15行“不悬浮”；st2 第14行“没有门槛、台阶或缝隙”、第16行“水面不晃”；st3 第7行“没有人物”、第11–12行“空无一人／无人／不飞高”。此外还有多处“不是／不要／不用”。"
+   ],
+   "sources": [
+    "kimi/prompt_text__a"
+   ],
+   "fix": "**便宜**：正文改成正面可执行描述，如“地板连续齐平”“水面保持平静”“空站台，仅列车与轨道”“悬浮高度固定10厘米、仅纵向移动”；禁用对象统一放负面词。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1–st3 | 全镜 | T2·正文否定句 | 重出 | ③ prompt 或首帧 | st1 第13行“没有飞行汽车”、第15行“不悬浮”；st2 第14行“没有门槛、台阶或缝隙”、第16行“水面不晃”；st3 第7行“没有人物”、第11–12行“空无一人／无人／不飞高”。此外还有多处“不是／不要／不用”。 | **便宜**：正文改成正面可执行描述，如“地板连续齐平”“水面保持平静”“空站台，仅列车与轨道”“悬浮高度固定10厘米、仅纵向移动”；禁用对象统一放负面词。 |"
+   ],
+   "id": "I23",
+   "status": "wontfix",
+   "solution": "源文已改正面可执行描述；固定编译模板中的否定句保留用于排除对象",
+   "reason": "不为单剧修改全局编译器固定句式，负面词与正向动作无冲突",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:00",
+     "status": "wontfix",
+     "solution": "源文已改正面可执行描述；固定编译模板中的否定句保留用于排除对象",
+     "reason": "不为单剧修改全局编译器固定句式，负面词与正向动作无冲突"
+    }
+   ]
+  },
+  {
+   "key": "dim:prompt_text:T4",
+   "level": "critical",
+   "law": "prompt_text",
+   "category": "Prompt 文本",
+   "item": "prompt_text",
+   "dimension": "T4 图文一致",
+   "shots": [
+    "s1_st3",
+    "s1_st1、s1_st2"
+   ],
+   "problem": "T4 图文一致 最终 1 分：文字和挂的首帧、站位图、场景图一致；第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。",
+   "evidence": [
+    "a（1 分）：st3 实际首帧中下部已有车底亮缝，与第13行后形成间隙冲突；st1/st2 首帧左至右为 c1/c2/c3，但俯视图按西南机位投影应为 c3/c1/c2。",
+    "第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。",
+    "两张首帧均为画左 c1、中央 c2、画右 c3，st2 第15行也如此规定；但俯视图机位在西南朝东北，三人由北至南为 c3/c1/c2，投影到画面应由左至右为 c3/c1/c2。两个被同时强制使用的参考无法同时满足。"
+   ],
+   "sources": [
+    "kimi/prompt_text__a"
+   ],
+   "fix": "**便宜**：故事要求展示形成间隙，故换成闭合且尚未悬浮、车底贴合导向轨的首帧；保留1–2秒形成约10厘米亮缝的动作，重传资料包。；**便宜**：以已审首帧和 st2 明文走位为准，交换俯视图中 c3 与 c2 的南北位置并重画路线；同步检查后续路径不交叉，再重传两镜资料包。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st3 | 0–2秒 | T1、T4·首帧时态矛盾 | 重出 | ③ prompt 或首帧 | 第6行强制视频从实际首帧开始；首帧中下部已有连续金色车底亮缝，`st3_levitation_v7.txt` 第3行更明确要求首帧已有约10厘米悬浮间隙；但 prompt 第11、13行要求1–2秒才“出现／形成”间隙。 | **便宜**：故事要求展示形成间隙，故换成闭合且尚未悬浮、车底贴合导向轨的首帧；保留1–2秒形成约10厘米亮缝的动作，重传资料包。 |",
+    "| s1_st1、s1_st2 | 0秒及开局走位 | T1、T4·首帧与俯视图站位相反 | 重出 | ③ prompt 或首帧 | 两张首帧均为画左 c1、中央 c2、画右 c3，st2 第15行也如此规定；但俯视图机位在西南朝东北，三人由北至南为 c3/c1/c2，投影到画面应由左至右为 c3/c1/c2。两个被同时强制使用的参考无法同时满足。 | **便宜**：以已审首帧和 st2 明文走位为准，交换俯视图中 c3 与 c2 的南北位置并重画路线；同步检查后续路径不交叉，再重传两镜资料包。 |"
+   ],
+   "id": "I24",
+   "status": "implemented",
+   "solution": "st3首帧已是悬浮，动作改为保持后离站；人物顺序同步",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:01",
+     "status": "implemented",
+     "solution": "st3首帧已是悬浮，动作改为保持后离站；人物顺序同步",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:prompt_text:T5",
+   "level": "critical",
+   "law": "prompt_text",
+   "category": "Prompt 文本",
+   "item": "prompt_text",
+   "dimension": "T5 混入别镜",
+   "shots": [
+    "s1_st1–st3"
+   ],
+   "problem": "T5 混入别镜 最终 1 分：「本场」「场景」行没有把别的镜头的内容带进来；st1 第13行、st2 第13行、st3 第10行都写“连续约18秒，列车进站、停稳登车、准备出发”，分别混入其他镜头的动作和整集时态。",
+   "evidence": [
+    "a（1 分）：st1 第13行、st2 第13行、st3 第10行的“场景”均写入整段“进站、停稳登车、准备出发”，把另外两镜动作带入本镜。",
+    "st1 第13行、st2 第13行、st3 第10行都写“连续约18秒，列车进站、停稳登车、准备出发”，分别混入其他镜头的动作和整集时态。"
+   ],
+   "sources": [
+    "kimi/prompt_text__a"
+   ],
+   "fix": "**便宜**：场景行只保留“清晨、同一未来高架车站、同侧站台与同一列车”等空间连续性；各镜当前状态留在“画面／动作”，删除整段剧情摘要和“连续约18秒”。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1–st3 | 全镜 | T5·场景行混入别镜 | 重出 | ③ prompt 或首帧 | st1 第13行、st2 第13行、st3 第10行都写“连续约18秒，列车进站、停稳登车、准备出发”，分别混入其他镜头的动作和整集时态。 | **便宜**：场景行只保留“清晨、同一未来高架车站、同侧站台与同一列车”等空间连续性；各镜当前状态留在“画面／动作”，删除整段剧情摘要和“连续约18秒”。 |"
+   ],
+   "id": "I25",
+   "status": "implemented",
+   "solution": "场景time只保留清晨，各镜动作留在各自字段",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:01",
+     "status": "implemented",
+     "solution": "场景time只保留清晨，各镜动作留在各自字段",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json"
+   ]
+  },
+  {
+   "key": "dim:role_c2:V7",
+   "level": "critical",
+   "law": "role",
+   "category": "角色立场·背包旅人",
+   "item": "role_c2",
+   "dimension": "V7 跨集一致",
+   "shots": [],
+   "problem": "V7 跨集一致 最终 0 分：跨集一致：和行为档案（人物目录 behavior.md）、前几集的我对照——说话方式、口头禅、对陌生人的态度、肢体习惯、表情分寸、不会做的事，这一集有没有变；变了要有这一集里看得见的原因，没有原因判 ✗。审完在报告末尾写「## 行为档案增补」：这一集新立住的行为，每条带镜头编号",
+   "evidence": [
+    "a（0 分）：人物材料明确写着行为档案“还没有（第一次出场）”（materials/roles/c2.md:3–4），没有行为档案或前几集可作跨集对照；本次仅记录新立住的行为，不冒充一致性通过。"
+   ],
+   "sources": [
+    "kimi/role_c2__a"
+   ],
+   "fix": "",
+   "cost": "",
+   "scores": {
+    "a": 0,
+    "b": null,
+    "final": 0
+   },
+   "rows": [],
+   "id": "I26",
+   "status": "implemented",
+   "solution": "按独立角色审查建立c2行为档案",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:01",
+     "status": "implemented",
+     "solution": "按独立角色审查建立c2行为档案",
+     "files": [
+      "ai_videos/weilai_keji/2_世界观人设/characters/c2_背包旅人/behavior.md"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/2_世界观人设/characters/c2_背包旅人/behavior.md"
+   ]
+  },
+  {
+   "key": "dim:continuity:K1",
+   "level": "major",
+   "law": "continuity",
+   "category": "连续性",
+   "item": "continuity",
+   "dimension": "K1 道具状态表",
+   "shots": [
+    "s1_st2→s1_st3",
+    "s1_st3"
+   ],
+   "problem": "K1 道具状态表 最终 1 分：逐镜列出每件道具进、出场状态，前后接得上；st2 `spec.md:15` 只写“开始闭合”，`st2_end_keyframe_v6.png` 右侧壁板尚未完全遮住左侧车窗；st3 `spec.md:17` 第0秒已闭合，未交代完成动作或跳时。",
+   "evidence": [
+    "a（1 分）：st2 在8–11秒仅写“开始闭合”，st3 第0秒已完全闭合；且 st3 `overhead.toml:27` 写“约一厘米”，`spec.md:17` 写约10厘米（见问题3、5）。",
+    "st2 `spec.md:15` 只写“开始闭合”，`st2_end_keyframe_v6.png` 右侧壁板尚未完全遮住左侧车窗；st3 `spec.md:17` 第0秒已闭合，未交代完成动作或跳时。",
+    "st3 `overhead.toml:27` 写“逆光穿过约一厘米连续亮缝”，同镜 `spec.md:17`、`prompt.txt:13` 均为约10厘米，悬浮状态数值冲突。"
+   ],
+   "sources": [
+    "kimi/continuity__a"
+   ],
+   "fix": "**便宜**：将st2末拍明确为“闭合完成、站台完全被遮住”，补齐完全闭合结尾图；若保留未闭合结尾，则在st3开头明确短时跳切。；**便宜**：把overhead源改为“约10厘米”并重出俯视图；出片后以实际亮缝高度复核。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st2→s1_st3 | st2 8–11秒／st3 0秒 | K1、K8 | 可剪 | ② 分镜文字 | st2 `spec.md:15` 只写“开始闭合”，`st2_end_keyframe_v6.png` 右侧壁板尚未完全遮住左侧车窗；st3 `spec.md:17` 第0秒已闭合，未交代完成动作或跳时。 | **便宜**：将st2末拍明确为“闭合完成、站台完全被遮住”，补齐完全闭合结尾图；若保留未闭合结尾，则在st3开头明确短时跳切。 |",
+    "| s1_st3 | 1–2秒 | K1 | 记录 | ② 分镜文字 | st3 `overhead.toml:27` 写“逆光穿过约一厘米连续亮缝”，同镜 `spec.md:17`、`prompt.txt:13` 均为约10厘米，悬浮状态数值冲突。 | **便宜**：把overhead源改为“约10厘米”并重出俯视图；出片后以实际亮缝高度复核。 |"
+   ],
+   "id": "I27",
+   "status": "implemented",
+   "solution": "st2明确闭合完成并新增全闭合车内关键帧，overhead统一10厘米",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:01",
+     "status": "implemented",
+     "solution": "st2明确闭合完成并新增全闭合车内关键帧，overhead统一10厘米",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_closed_keyframe_v7.png",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_closed_keyframe_v7.png",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st3/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:continuity:K5",
+   "level": "major",
+   "law": "continuity",
+   "category": "连续性",
+   "item": "continuity",
+   "dimension": "K5 站位接续",
+   "shots": [
+    "s1_st1→s1_st2",
+    "s1_st1→s1_st2→s1_st3"
+   ],
+   "problem": "K5 站位接续 最终 1 分：上一镜结束的位置、朝向接下一镜开始；st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。",
+   "evidence": [
+    "a（1 分）：st1结尾三人x坐标均为20.5，st2开头均回到20；列车锚点又为st1结尾y30→st2全程y33→st3开头y30（见问题1、2）。",
+    "st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。",
+    "st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。"
+   ],
+   "sources": [
+    "kimi/continuity__a"
+   ],
+   "fix": "**便宜**：把st2三人第0秒坐标改为st1第3秒终点，再由这些点重算后续路径与首帧；同步重出俯视图。；**便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1→s1_st2 | st1 3秒／st2 0秒 | K5、K8 | 可剪 | ② 分镜文字 | st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。 | **便宜**：把st2三人第0秒坐标改为st1第3秒终点，再由这些点重算后续路径与首帧；同步重出俯视图。 |",
+    "| s1_st1→s1_st2→s1_st3 | st1 3秒／st2 0–11秒／st3 0秒 | K5、K6、K8 | 可剪 | ② 分镜文字 | st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。 | **便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。 |"
+   ],
+   "id": "I28",
+   "status": "implemented",
+   "solution": "st2三人起点承接st1终点，列车锚点统一y30",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:02",
+     "status": "implemented",
+     "solution": "st2三人起点承接st1终点，列车锚点统一y30",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:continuity:K6",
+   "level": "major",
+   "law": "continuity",
+   "category": "连续性",
+   "item": "continuity",
+   "dimension": "K6 环境接续",
+   "shots": [
+    "s1_st1→s1_st2→s1_st3",
+    "s1_st1→s1_st2"
+   ],
+   "problem": "K6 环境接续 最终 1 分：同一地点的建筑、陈设、路人、动物在各镜一致，没有凭空出现；st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。",
+   "evidence": [
+    "a（1 分）：`st1_storyboard_v3.png` 的整侧打开画面站台空无一人，与st1结尾及st2首帧三人在场冲突；列车锚点也在相邻镜回跳3米（见问题2、4）。",
+    "st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。",
+    "`st1_storyboard_v3.png` 的打开列车旁没有任何乘客；st1 `spec.md:17` 要求三人开始迈步，st2首帧又有三人，规划图之间凭空消失再出现。"
+   ],
+   "sources": [
+    "kimi/continuity__a"
+   ],
+   "fix": "**便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。；**便宜**：重出含c1/c2/c3且位置承接的st1故事板末帧；若该图并非末帧，明确标注用途并补真实末帧，避免共用误导。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1→s1_st2→s1_st3 | st1 3秒／st2 0–11秒／st3 0秒 | K5、K6、K8 | 可剪 | ② 分镜文字 | st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。 | **便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。 |",
+    "| s1_st1→s1_st2 | st1 1.5–3秒／st2 0秒 | K6、K8 | 记录 | ③ prompt 或首帧 | `st1_storyboard_v3.png` 的打开列车旁没有任何乘客；st1 `spec.md:17` 要求三人开始迈步，st2首帧又有三人，规划图之间凭空消失再出现。 | **便宜**：重出含c1/c2/c3且位置承接的st1故事板末帧；若该图并非末帧，明确标注用途并补真实末帧，避免共用误导。 |"
+   ],
+   "id": "I29",
+   "status": "implemented",
+   "solution": "旧故事板归档，列车与人物在相邻镜不再回跳",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:02",
+     "status": "implemented",
+     "solution": "旧故事板归档，列车与人物在相邻镜不再回跳",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st1/planning/overhead.toml",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/overhead.toml"
+   ]
+  },
+  {
+   "key": "dim:continuity:K8",
+   "level": "major",
+   "law": "continuity",
+   "category": "连续性",
+   "item": "continuity",
+   "dimension": "K8 镜间接点",
+   "shots": [
+    "s1_st1→s1_st2",
+    "s1_st1→s1_st2→s1_st3",
+    "s1_st2→s1_st3"
+   ],
+   "problem": "K8 镜间接点 最终 1 分：逐个接点（materials/junctions.md 每一条，含没有机检标记的）判：上一镜最后一拍的位置、朝向、视线、手里的东西、情绪和音量，和下一镜第 0 秒接得上；接不上时要有切的理由（跳过时间、换地点、反应插入、主观镜头）写在下一镜开头。报告里列接点表：每个接点一行，✓ 或 ✗ 加一句理由；st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。",
+   "evidence": [
+    "a（1 分）：`junctions.md` 两个接点均不通过：st1→st2人物与列车位置回跳，st2→st3闭合未完成且列车再回跳，下一镜开头均未写跳时理由（见接点表）。",
+    "st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。",
+    "st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。",
+    "st2 `spec.md:15` 只写“开始闭合”，`st2_end_keyframe_v6.png` 右侧壁板尚未完全遮住左侧车窗；st3 `spec.md:17` 第0秒已闭合，未交代完成动作或跳时。",
+    "`st1_storyboard_v3.png` 的打开列车旁没有任何乘客；st1 `spec.md:17` 要求三人开始迈步，st2首帧又有三人，规划图之间凭空消失再出现。"
+   ],
+   "sources": [
+    "kimi/continuity__a"
+   ],
+   "fix": "**便宜**：把st2三人第0秒坐标改为st1第3秒终点，再由这些点重算后续路径与首帧；同步重出俯视图。；**便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。；**便宜**：将st2末拍明确为“闭合完成、站台完全被遮住”，补齐完全闭合结尾图；若保留未闭合结尾，则在st3开头明确短时跳切。；**便宜**：重出含c1/c2/c3且位置承接的st1故事板末帧；若该图并非末帧，明确标注用途并补真实末帧，避免共用误导。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1_st1→s1_st2 | st1 3秒／st2 0秒 | K5、K8 | 可剪 | ② 分镜文字 | st1 `overhead.toml:18,22,26` 三人终点x均为20.5；st2 `overhead.toml:26,30,34` 三人起点x均为20，连续起步却向后回跳0.5米。 | **便宜**：把st2三人第0秒坐标改为st1第3秒终点，再由这些点重算后续路径与首帧；同步重出俯视图。 |",
+    "| s1_st1→s1_st2→s1_st3 | st1 3秒／st2 0–11秒／st3 0秒 | K5、K6、K8 | 可剪 | ② 分镜文字 | st1 `overhead.toml:31` 列车终点为(25,30)，st2 `overhead.toml:44` 全程为(25,33)，st3 `overhead.toml:16` 又从(25,30)开始；无跳时或回退动作，连续两次跳3米。 | **便宜**：统一同一列车锚点定义，st2全程及st3第0秒承接st1的(25,30)，同步所有俯视图。 |",
+    "| s1_st2→s1_st3 | st2 8–11秒／st3 0秒 | K1、K8 | 可剪 | ② 分镜文字 | st2 `spec.md:15` 只写“开始闭合”，`st2_end_keyframe_v6.png` 右侧壁板尚未完全遮住左侧车窗；st3 `spec.md:17` 第0秒已闭合，未交代完成动作或跳时。 | **便宜**：将st2末拍明确为“闭合完成、站台完全被遮住”，补齐完全闭合结尾图；若保留未闭合结尾，则在st3开头明确短时跳切。 |",
+    "| s1_st1→s1_st2 | st1 1.5–3秒／st2 0秒 | K6、K8 | 记录 | ③ prompt 或首帧 | `st1_storyboard_v3.png` 的打开列车旁没有任何乘客；st1 `spec.md:17` 要求三人开始迈步，st2首帧又有三人，规划图之间凭空消失再出现。 | **便宜**：重出含c1/c2/c3且位置承接的st1故事板末帧；若该图并非末帧，明确标注用途并补真实末帧，避免共用误导。 |"
+   ],
+   "id": "I30",
+   "status": "implemented",
+   "solution": "首帧、人物坐标、列车锚点与闭合完成状态全部统一",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:02",
+     "status": "implemented",
+     "solution": "首帧、人物坐标、列车锚点与闭合完成状态全部统一",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/filming.json",
+      "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_closed_keyframe_v7.png"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/filming.json",
+    "ai_videos/weilai_keji/episodes/ep01/scenes/s1/shots/st2/planning/st2_closed_keyframe_v7.png"
+   ]
+  },
+  {
+   "key": "dim:era:E7",
+   "level": "major",
+   "law": "era",
+   "category": "时代与世界观",
+   "item": "era",
+   "dimension": "E7 规则源",
+   "shots": [
+    "s1／规则源",
+    "s1／审查规则源"
+   ],
+   "problem": "E7 规则源 最终 1 分：场景卡、道具卡、考据负面词里没有和以上冲突的写法；`0_research/dossier.md` 第37行“不采用磁悬浮”与第60–68行v3电磁悬浮、道具卡第6行及三镜prompt冲突；旧段没有“已被v3取代”标记。",
+   "evidence": [
+    "a（1 分）：考据 `dossier.md` 第33–37行仍写“不采用……磁悬浮”，但第60–68行v3改用Transrapid类EMS，道具卡第6行及三镜prompt又明确写“电磁悬浮”；同一份现行考据未把旧禁用语标成历史版本，存在直接冲突（见问题表）。",
+    "`0_research/dossier.md` 第37行“不采用磁悬浮”与第60–68行v3电磁悬浮、道具卡第6行及三镜prompt冲突；旧段没有“已被v3取代”标记。",
+    "本项任务书第5–9、31–37行仍规定公元75年庞贝及火山禁区，BRIEF第10行指定的 `bible.md`、`story.md` 实际不存在；实际材料是近未来高铁，系列规则在README第13–25行、`series.md`，故事为 `story.json`。"
+   ],
+   "sources": [
+    "kimi/era__a"
+   ],
+   "fix": "便宜：把第33–37行明确标为v1历史方案及已失效禁令，并在现行约束中只保留v3电磁悬浮边界，避免编译或后续审稿误用。；便宜：后续审查单补齐有效规则源与故事路径，并把世界设定来源明确指向本剧README／series；本轮不据此虚构庞贝审图结论。",
+   "cost": "便宜",
+   "scores": {
+    "a": 1,
+    "b": null,
+    "final": 1
+   },
+   "rows": [
+    "| s1／规则源 | 全18秒 | E7 | 记录 | 规则源 | `0_research/dossier.md` 第37行“不采用磁悬浮”与第60–68行v3电磁悬浮、道具卡第6行及三镜prompt冲突；旧段没有“已被v3取代”标记。 | 便宜：把第33–37行明确标为v1历史方案及已失效禁令，并在现行约束中只保留v3电磁悬浮边界，避免编译或后续审稿误用。 |",
+    "| s1／审查规则源 | 不适用 | E7 | 记录 | 规则源 | 本项任务书第5–9、31–37行仍规定公元75年庞贝及火山禁区，BRIEF第10行指定的 `bible.md`、`story.md` 实际不存在；实际材料是近未来高铁，系列规则在README第13–25行、`series.md`，故事为 `story.json`。 | 便宜：后续审查单补齐有效规则源与故事路径，并把世界设定来源明确指向本剧README／series；本轮不据此虚构庞贝审图结论。 |"
+   ],
+   "id": "I31",
+   "status": "implemented",
+   "solution": "考据旧禁令明确标为v1历史失效，现行电磁悬浮边界唯一",
+   "reason": "",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:02",
+     "status": "implemented",
+     "solution": "考据旧禁令明确标为v1历史失效，现行电磁悬浮边界唯一",
+     "files": [
+      "ai_videos/weilai_keji/episodes/ep01/0_research/dossier.md"
+     ]
+    }
+   ],
+   "files": [
+    "ai_videos/weilai_keji/episodes/ep01/0_research/dossier.md"
+   ]
+  },
+  {
+   "key": "row:physics:s1st1:p2·人物/道具守恒",
+   "level": "verify",
+   "law": "physics",
+   "category": "世界物理",
+   "item": "physics",
+   "dimension": "P2·人物/道具守恒",
+   "shots": [
+    "s1_st1"
+   ],
+   "problem": "P2·人物/道具守恒：st1_storyboard_v3.png全幅开放列车中及站台均无人，但spec.md第15–17行要求三位乘客在原位置开始迈步；该故事板未列入manifest生成参考，影响范围不能确认。",
+   "evidence": [
+    "st1_storyboard_v3.png全幅开放列车中及站台均无人，但spec.md第15–17行要求三位乘客在原位置开始迈步；该故事板未列入manifest生成参考，影响范围不能确认。"
+   ],
+   "sources": [
+    "kimi/physics__a"
+   ],
+   "fix": "**便宜**：核实该图是否仅作列车构造示意并明确标注；若作末拍故事板，补回三人及箱、包、杖，使其接续首帧。",
+   "cost": "便宜",
+   "severity": "存疑",
+   "rows": [
+    "| s1_st1 | 1.5–3秒 | P2·人物/道具守恒 | 存疑 | ③ prompt 或首帧 | st1_storyboard_v3.png全幅开放列车中及站台均无人，但spec.md第15–17行要求三位乘客在原位置开始迈步；该故事板未列入manifest生成参考，影响范围不能确认。 | **便宜**：核实该图是否仅作列车构造示意并明确标注；若作末拍故事板，补回三人及箱、包、杖，使其接续首帧。 |"
+   ],
+   "id": "I32",
+   "status": "wontfix",
+   "solution": "旧漏人故事板已归档且不在manifest，不用于生成",
+   "reason": "现行资料包只含新首帧与当前overhead，旧图不再影响生成",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:03",
+     "status": "wontfix",
+     "solution": "旧漏人故事板已归档且不在manifest，不用于生成",
+     "reason": "现行资料包只含新首帧与当前overhead，旧图不再影响生成"
+    }
+   ]
+  },
+  {
+   "key": "row:prompt_text:s1st1–st3:t7·重点靠后与重复",
+   "level": "minor",
+   "law": "prompt_text",
+   "category": "Prompt 文本",
+   "item": "prompt_text",
+   "dimension": "T7·重点靠后与重复",
+   "shots": [
+    "s1_st1–st3"
+   ],
+   "problem": "T7·重点靠后与重复：2427／2662／1893字符中，参考用法和卡片先于动作；“画面”在第14／14／11行，声音说明还在第2行及末尾重复。",
+   "evidence": [
+    "2427／2662／1893字符中，参考用法和卡片先于动作；“画面”在第14／14／11行，声音说明还在第2行及末尾重复。"
+   ],
+   "sources": [
+    "kimi/prompt_text__a"
+   ],
+   "fix": "**便宜**：把“画面、动作、镜头”前置，保留一段声音说明；去重负面词中的画面文字、字幕、水印、logo、背景音乐等重复项。",
+   "cost": "便宜",
+   "severity": "记录",
+   "rows": [
+    "| s1_st1–st3 | 全镜 | T7·重点靠后与重复 | 记录 | ③ prompt 或首帧 | 2427／2662／1893字符中，参考用法和卡片先于动作；“画面”在第14／14／11行，声音说明还在第2行及末尾重复。 | **便宜**：把“画面、动作、镜头”前置，保留一段声音说明；去重负面词中的画面文字、字幕、水印、logo、背景音乐等重复项。 |"
+   ],
+   "id": "I33",
+   "status": "wontfix",
+   "solution": "保留编译器固定结构，不为单剧重排全局模板",
+   "reason": "动作与声音规则明确，顺序与重复不影响生成执行",
+   "history": [
+    {
+     "at": "2026-11-22T18:50:03",
+     "status": "wontfix",
+     "solution": "保留编译器固定结构，不为单剧重排全局模板",
+     "reason": "动作与声音规则明确，顺序与重复不影响生成执行"
+    }
+   ]
+  }
+ ]
+}

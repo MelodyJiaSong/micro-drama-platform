@@ -1,0 +1,774 @@
+{
+ "version": 5,
+ "kind": "edu_lines",
+ "scoring": {
+  "scale": {
+   "0": "没查或查不了（写 `原因：`）",
+   "1": "有问题（问题表里必须有对应条目）",
+   "2": "基本没问题，有小瑕疵（写证据）",
+   "3": "没问题（写证据）"
+  },
+  "evidence_rule": "证据要指到句号 lNN / 屏号、原文或数字，至少 8 个字；没证据的高分按 0 处理。",
+  "disagreement": "单审：a 位评分即最终分。（双审时：两位同一维度差 ≥2，或一人 ≤1、另一人 ≥2，交裁决人；两人都 ≥2 的维度，裁决人每项抽 2 维复核。）"
+ },
+ "adjudicator": {
+  "runner": "",
+  "model": ""
+ },
+ "id": "jinghu_lines_r1",
+ "chain": "_internal/lines",
+ "loop": 1,
+ "max_loops": 3,
+ "parent": "",
+ "title": "_internal · 台词审（口播＋屏幕文字）第 1 轮",
+ "target": "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal",
+ "episode": "_internal",
+ "stage": "lines",
+ "stage_name": "台词审（口播＋屏幕文字 × 中英）",
+ "scenes": [],
+ "created_at": "2026-12-06T15:34:39",
+ "author": "codex",
+ "known": "",
+ "changes": "",
+ "items": [
+  {
+   "id": "voice_zh",
+   "law": "lines",
+   "law_name": "中文口播（母语听感，盲审）",
+   "color": "#c0502e",
+   "scope": [],
+   "checks": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "pending",
+   "report": "reconcile/voice_zh.md",
+   "prompt": "items/voice_zh__a.md",
+   "what": "逐句听讲解员的中文：真人讲解会不会这么说、听一遍能不能懂。",
+   "problem": "上一版「本期内容」念成「这一期，讲四件事：它是个什么问题；为什么只背练习册不行……」，像在念目录，正常人不会这么说话（用户 2026-11-08 指出）；原先的审稿没抓到。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "像真人在讲",
+     "question": "逐句：自然 / 有点怪 / 很怪。书面腔、讲解腔、翻译腔、念稿感、报菜名式罗列都算怪"
+    },
+    {
+     "id": "V2",
+     "name": "衔接与过渡",
+     "question": "开场、本期内容、章节转换、举例前后：像一个人顺着思路往下讲，而不是「下面讲第一点」式的模板或目录朗读；上下句接得上"
+    },
+    {
+     "id": "V3",
+     "name": "一遍听懂",
+     "question": "只靠耳朵：一句只带一个新意思；指代清楚（说「这个」时观众知道指什么）；术语先解释再用；数字、同音字不会听错"
+    },
+    {
+     "id": "V4",
+     "name": "精炼",
+     "question": "没有废话、重复、正确的空话；删掉不影响理解的句子要指出来"
+    },
+    {
+     "id": "V5",
+     "name": "口吻与节奏",
+     "question": "从头到尾是同一个亲切、清楚、不端着的讲解者；长短句交替，每句适合一口气念完"
+    },
+    {
+     "id": "V6",
+     "name": "改写",
+     "question": "每句「有点怪 / 很怪」都给出可以直接替换、当下能自然说出口的中文改写（不限制原句长度）；列出最别扭的 5 句并排序"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/voice_zh__a.md",
+     "prompt": "items/voice_zh__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l03「拿北京到上海这一千三百多公里作示意」像解释计算例子的说法，能顺着听懂；「作示意」略书面，可选改成「举个例子」，未达到出戏程度。"
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l02「能给普通人带来什么」接 l03 的长途例子，再由 l04「探亲、出差、周末串门」接到 l05 的实际行程限制，前后意思连贯，没有目录朗读。"
+      },
+      "V3": {
+       "score": 3,
+       "evidence": "l03 明说「按全程匀速算」，l05 紧接「实际能省多少，还得看线路、停站和整段行程」，假设与实际分开说明；「近半小时」也能直接听懂。"
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l03 交代距离、两档速度与节省时间，l05 补充「线路、停站和整段行程」；后一句限制了前句例子的使用范围，不是可删的空话。"
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l03「时速从三百五十提高到四百，按全程匀速算」含连续数字及条件，需要在句号和逗号处留出自然停顿；l04、l05 接着用较短分句，整体口吻一致。未听音频，不能确认标注的 7.4 秒是否足以自然播完。"
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "逐句复述已覆盖 l01—l13；没有判为「有点怪／很怪」的句子。l03 的可选替换「拿北京到上海这一千三百多公里举个例子」已在问题表给出，不需强制重写。"
+      }
+     }
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "像真人在讲",
+     "a": 2,
+     "a_ev": "l03「拿北京到上海这一千三百多公里作示意」像解释计算例子的说法，能顺着听懂；「作示意」略书面，可选改成「举个例子」，未达到出戏程度。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "衔接与过渡",
+     "a": 3,
+     "a_ev": "l02「能给普通人带来什么」接 l03 的长途例子，再由 l04「探亲、出差、周末串门」接到 l05 的实际行程限制，前后意思连贯，没有目录朗读。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "一遍听懂",
+     "a": 3,
+     "a_ev": "l03 明说「按全程匀速算」，l05 紧接「实际能省多少，还得看线路、停站和整段行程」，假设与实际分开说明；「近半小时」也能直接听懂。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "精炼",
+     "a": 3,
+     "a_ev": "l03 交代距离、两档速度与节省时间，l05 补充「线路、停站和整段行程」；后一句限制了前句例子的使用范围，不是可删的空话。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "口吻与节奏",
+     "a": 2,
+     "a_ev": "l03「时速从三百五十提高到四百，按全程匀速算」含连续数字及条件，需要在句号和逗号处留出自然停顿；l04、l05 接着用较短分句，整体口吻一致。未听音频，不能确认标注的 7.4 秒是否足以自然播完。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "逐句复述已覆盖 l01—l13；没有判为「有点怪／很怪」的句子。l03 的可选替换「拿北京到上海这一千三百多公里举个例子」已在问题表给出，不需强制重写。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 3,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_zh__judge.md",
+    "report": "reports/voice_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 2,
+   "ticked_by_list": []
+  },
+  {
+   "id": "voice_en",
+   "law": "lines",
+   "law_name": "English narration (native ear, blind)",
+   "color": "#2e6fc0",
+   "scope": [],
+   "checks": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "how": "盲审：只听口播（按播放顺序）",
+   "blind": true,
+   "status": "pending",
+   "report": "reconcile/voice_en.md",
+   "prompt": "items/voice_en__a.md",
+   "what": "Listen line by line: would a real explainer say this, and can you follow it on one hearing?",
+   "problem": "The previous agenda read 'In this episode: What the problem is. Why memorizing answers fails. A different way to think about learning…' — a table of contents read aloud. No one talks like that (caught by the user, 2026-11-08); earlier reviews missed it.",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "V1",
+     "name": "Sounds like a person talking",
+     "question": "Each line: natural / a bit off / clearly off. Written-style, lecture tone, translated-from-Chinese phrasing, telegraphic lists all count as off"
+    },
+    {
+     "id": "V2",
+     "name": "Flow and transitions",
+     "question": "Cold open, the 'what's coming' part, chapter changes, before/after examples: does it sound like one person following a thought, not 'Point one…' templates or a TOC read aloud? Do adjacent lines connect?"
+    },
+    {
+     "id": "V3",
+     "name": "Clear on one hearing",
+     "question": "Ear only: one new idea per line; clear reference ('this' points to something); terms explained before used; numbers and words not misheard"
+    },
+    {
+     "id": "V4",
+     "name": "Tight",
+     "question": "No filler, repetition, or empty truisms; point out lines that could go without losing anything"
+    },
+    {
+     "id": "V5",
+     "name": "Voice and rhythm",
+     "question": "One warm, clear, unpretentious narrator throughout; varied sentence length; each line sayable in one breath"
+    },
+    {
+     "id": "V6",
+     "name": "Rewrites",
+     "question": "For every 'a bit off' / 'clearly off' line, a drop-in rewrite natural to the situation, with no original-length cap; rank the 5 most awkward lines"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/voice_en__a.md",
+     "prompt": "items/voice_en__a.md",
+     "scores": {
+      "V1": {
+       "score": 2,
+       "evidence": "l03 \"At constant speed\" and l05 \"constant-speed illustration\" are understandable explainer language, although slightly more technical than everyday conversation; l04 \"fit in a family visit\" is easy, idiomatic speech."
+      },
+      "V2": {
+       "score": 3,
+       "evidence": "l03 presents the time-saving example, l04 connects that saving to visits and trips, and l05 limits the example before the international comparison. l09 \"But how do you stop a faster train?\" clearly introduces the next thought."
+      },
+      "V3": {
+       "score": 2,
+       "evidence": "l03 explicitly names Beijing and Shanghai and both comparison speeds; l05 explicitly says \"Actual savings depend on the line, stops, and your whole journey.\" The repeated speed figures require attention, but the comparison is recoverable on one hearing."
+      },
+      "V4": {
+       "score": 3,
+       "evidence": "l10 states the test conditions and comparator; l11 then isolates the intended contrast in two short sentences. l05 supplies a necessary limitation rather than an empty disclaimer."
+      },
+      "V5": {
+       "score": 2,
+       "evidence": "l11 \"The speed goes up\" and l13 \"more time with the people we love\" give the narration a clear human rhythm. l03 is the densest numerical line and should be paced carefully; its printed duration is not verified audio evidence."
+      },
+      "V6": {
+       "score": 3,
+       "evidence": "All 13 lines have independent conversational retellings below. Suggestions for l03 and l05 are drop-in wording options; neither is a blocker. Five relatively least conversational lines are ranked below without implying that five lines fail."
+      }
+     }
+    }
+   },
+   "scores": {
+    "V1": {
+     "name": "Sounds like a person talking",
+     "a": 2,
+     "a_ev": "l03 \"At constant speed\" and l05 \"constant-speed illustration\" are understandable explainer language, although slightly more technical than everyday conversation; l04 \"fit in a family visit\" is easy, idiomatic speech.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V2": {
+     "name": "Flow and transitions",
+     "a": 3,
+     "a_ev": "l03 presents the time-saving example, l04 connects that saving to visits and trips, and l05 limits the example before the international comparison. l09 \"But how do you stop a faster train?\" clearly introduces the next thought.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V3": {
+     "name": "Clear on one hearing",
+     "a": 2,
+     "a_ev": "l03 explicitly names Beijing and Shanghai and both comparison speeds; l05 explicitly says \"Actual savings depend on the line, stops, and your whole journey.\" The repeated speed figures require attention, but the comparison is recoverable on one hearing.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V4": {
+     "name": "Tight",
+     "a": 3,
+     "a_ev": "l10 states the test conditions and comparator; l11 then isolates the intended contrast in two short sentences. l05 supplies a necessary limitation rather than an empty disclaimer.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "V5": {
+     "name": "Voice and rhythm",
+     "a": 2,
+     "a_ev": "l11 \"The speed goes up\" and l13 \"more time with the people we love\" give the narration a clear human rhythm. l03 is the densest numerical line and should be paced carefully; its printed duration is not verified audio evidence.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "V6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "All 13 lines have independent conversational retellings below. Suggestions for l03 and l05 are drop-in wording options; neither is a blocker. Five relatively least conversational lines are ranked below without implying that five lines fail.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "V1": 2,
+    "V2": 3,
+    "V3": 2,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/voice_en__judge.md",
+    "report": "reports/voice_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 3,
+   "ticked_by_list": []
+  },
+  {
+   "id": "screen_zh",
+   "law": "lines",
+   "law_name": "中文屏幕文字（PPT 式画面）",
+   "color": "#b8860b",
+   "scope": [],
+   "checks": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "how": "硬上限（超了必须报）：标题 ≤12 字；其余每块 ≤16 字；同屏文字块 ≤4 块（不含页眉小标签、出处与图表刻度）；一屏总字数 ≤36 字。屏幕下方还有口播字幕，观众要同时看。计数口径（第 2 轮裁决定，2026-11-09）：页眉小标签、案例页签、出处、片尾署名不计；同构的列表 / 表格 / 卡片行（每项 ≤8 字、最多 6 项、样子一样）合算 1 块，编号不计字；图里的文字（区域名、曲线名、轴标题、柱条标签、图上注释）要计字数，整张图合算 1 块，只有坐标刻度数字豁免；表格的列头算在表里。",
+   "blind": false,
+   "status": "pending",
+   "report": "reconcile/screen_zh.md",
+   "prompt": "items/screen_zh__a.md",
+   "what": "逐屏看画面上的中文字：是不是只列纲要、够不够简练、和口播有没有分工、看不看得完。",
+   "problem": "上一版屏幕文字很多是整句（如「另训一个模型，在两家医院的片子上认医院的准确率——胸片里藏着医院的“指纹”」），等于把口播又印了一遍；用户要求画面只列纲要、相对简练（2026-11-08）。",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "只列纲要",
+     "question": "每屏只放关键词、短语、关键数字、标签；不是口播整句的复述。按硬上限逐屏数字数，超了就报"
+    },
+    {
+     "id": "P2",
+     "name": "与口播分工",
+     "question": "屏幕给结构、数字、对比，口播负责解释；不和口播逐字重复，也不出现口播没说过的新说法；术语、叫法与口播一致"
+    },
+    {
+     "id": "P3",
+     "name": "层级与体例",
+     "question": "一眼先看到什么、第二眼看什么；标题—要点—注释不超过三级；编号、标签、章节名、目录项前后一致（例：目录写的和章节卡写的是不是同一个说法）"
+    },
+    {
+     "id": "P4",
+     "name": "中文措辞与排版",
+     "question": "短语化、不带句末句号；标点、引号、空格规范；不半中半英；**标题、章名读出来要顺**：名词堆砌、生造的名词短语（如「现实里的祸」）算必改"
+    },
+    {
+     "id": "P5",
+     "name": "看得完",
+     "question": "按截图和停留时间：文字量在停留时间内读得完（约 6 字/秒，还要分神看字幕和图）"
+    },
+    {
+     "id": "P6",
+     "name": "改写",
+     "question": "每处超限或不顺的屏幕文字，都给出更短、可直接替换的写法"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/screen_zh__a.md",
+     "prompt": "items/screen_zh__a.md",
+     "scores": {
+      "P1": {
+       "score": 1,
+       "evidence": "l03标题7字、资料照5字、实际连通图16字、必要限定11字，共39字，超过36。图块须计总字数；材料23字的总数排除了图字，不能放行。"
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l03屏幕“1318公里／350→400／约省28分钟”给数字，口播解释全程匀速；l05“到站→候车→接驳／站间时间≠门到门”补整段行程结构，与修改后的实际线路、停站等限定不矛盾。"
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l03标题、连通图、照片身份和40px条件4块；图中大数字先读，来源独立；l05沿用本人已看旧图，未发现分工变化导致层级失配。"
+      },
+      "P4": {
+       "score": 2,
+       "evidence": "l03“京沪，长途更有感”作为结论标题可读，数字及“非时刻表”用词清楚；本轮唯一必改是总量，不额外改变口语或风格。"
+      },
+      "P5": {
+       "score": 2,
+       "evidence": "l03有39字配暂估7.4秒，信息可读但必须先满足36字硬限；40px条件在下部且独立静帧无遮挡。新音频/实际字幕未生成，停留与字幕叠加须后续局部核验。"
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "将l03标题7字缩成“京沪省时”4字，恰好减少3字至36；不删CR400资料照身份、匀速非时刻表限定和关键数字。"
+      }
+     }
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "只列纲要",
+     "a": 1,
+     "a_ev": "l03标题7字、资料照5字、实际连通图16字、必要限定11字，共39字，超过36。图块须计总字数；材料23字的总数排除了图字，不能放行。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 1,
+     "final": 1,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "与口播分工",
+     "a": 3,
+     "a_ev": "l03屏幕“1318公里／350→400／约省28分钟”给数字，口播解释全程匀速；l05“到站→候车→接驳／站间时间≠门到门”补整段行程结构，与修改后的实际线路、停站等限定不矛盾。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "层级与体例",
+     "a": 3,
+     "a_ev": "l03标题、连通图、照片身份和40px条件4块；图中大数字先读，来源独立；l05沿用本人已看旧图，未发现分工变化导致层级失配。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "中文措辞与排版",
+     "a": 2,
+     "a_ev": "l03“京沪，长途更有感”作为结论标题可读，数字及“非时刻表”用词清楚；本轮唯一必改是总量，不额外改变口语或风格。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "看得完",
+     "a": 2,
+     "a_ev": "l03有39字配暂估7.4秒，信息可读但必须先满足36字硬限；40px条件在下部且独立静帧无遮挡。新音频/实际字幕未生成，停留与字幕叠加须后续局部核验。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "改写",
+     "a": 3,
+     "a_ev": "将l03标题7字缩成“京沪省时”4字，恰好减少3字至36；不删CR400资料照身份、匀速非时刻表限定和关键数字。",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 3,
+    "P4": 2,
+    "P5": 2,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_zh__judge.md",
+    "report": "reports/screen_zh__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 2,
+   "ticked_by_list": []
+  },
+  {
+   "id": "screen_en",
+   "law": "lines",
+   "law_name": "English on-screen text (slides)",
+   "color": "#6b4fc0",
+   "scope": [],
+   "checks": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "how": "Hard limits (report every breach): title ≤6 words; any other block ≤9 words; ≤4 text blocks per screen (not counting the small eyebrow label, source line or chart ticks); ≤22 words per screen. Narration subtitles also sit at the bottom of the frame. Counting rules (round-2 ruling, 2026-11-09): eyebrow labels, case tabs, source lines and end-card credits are exempt; a list, table or card row of look-alike items (each ≤6 words, at most 6 items) counts as one block, and numbering doesn't count as words; in-chart text (zone names, curve names, axis titles, bar labels, callouts) counts toward words and the whole chart counts as one block — only axis tick numbers are exempt; a table's column headers count with the table.",
+   "blind": false,
+   "status": "pending",
+   "report": "reconcile/screen_en.md",
+   "prompt": "items/screen_en__a.md",
+   "what": "Screen by screen: is the on-screen English an outline (not prose), tight, divided from the narration, and readable in time?",
+   "problem": "The previous version put full sentences on screen (e.g. 'A separate model identified the hospital for scans from two hospitals — a hospital fingerprint'), repeating the narration. The user wants outline-only, concise slides (2026-11-08).",
+   "model_why": "单审：a 位评分即最终分，不对比、不裁决",
+   "rubric": [
+    {
+     "id": "P1",
+     "name": "Outline, not prose",
+     "question": "Only keywords, short phrases, key numbers, labels; no full narration sentences. Count words per screen against the hard limits"
+    },
+    {
+     "id": "P2",
+     "name": "Divided from narration",
+     "question": "Screen carries structure, numbers, contrasts; narration explains. No verbatim repetition, no new claims the narration doesn't make; terms match the narration"
+    },
+    {
+     "id": "P3",
+     "name": "Hierarchy and consistency",
+     "question": "What reads first, second; ≤3 levels (title, point, note); numbering, labels, chapter names and agenda items consistent with each other"
+    },
+    {
+     "id": "P4",
+     "name": "Native phrasing and style",
+     "question": "Sentence case headline style; no Chinglish; consistent punctuation (no trailing periods on fragments), en dashes, quotes; parallel grammar in lists; **chapter titles and headings must read naturally aloud** — awkward noun stacks are must-fix"
+    },
+    {
+     "id": "P5",
+     "name": "Readable in time",
+     "question": "From the screenshot and how long it stays: readable in time (~3 words/s while also reading subtitles and the chart)"
+    },
+    {
+     "id": "P6",
+     "name": "Rewrites",
+     "question": "For every breach or awkward phrase, a shorter drop-in rewrite"
+    }
+   ],
+   "slots": {
+    "a": {
+     "slot": "a",
+     "runner": "codex",
+     "model": "codex",
+     "status": "pending",
+     "report": "reports/screen_en__a.md",
+     "prompt": "items/screen_en__a.md",
+     "scores": {
+      "P1": {
+       "score": 3,
+       "evidence": "l03 has four blocks: “Beijing–Shanghai example” 2 words, “CR400 archive photo” 3, the connected diagram 9, and “Route and constant-speed illustration, not a timetable” 7. Total 21, within 22; diagram text is included. km/h is one unit abbreviation, not two words or an exempt tick. All block and title limits are met."
+      },
+      "P2": {
+       "score": 3,
+       "evidence": "l03 supplies distance, speed change and 28 minutes; narration explains the constant-speed assumption. l05's journey structure supports the updated narration about the line, stops and the whole journey without asserting an actual timetable."
+      },
+      "P3": {
+       "score": 3,
+       "evidence": "l03 has an identifiable archive-photo label, one connected route/number graphic and a distinct 40px qualifier. The headline and large saving read before the condition; the source line remains separate."
+      },
+      "P4": {
+       "score": 3,
+       "evidence": "“Beijing–Shanghai example” is a natural short heading; “CR400 archive photo” identifies the photograph, and “not a timetable” gives a direct limitation. No new awkward title or prose paragraph is introduced."
+      },
+      "P5": {
+       "score": 2,
+       "evidence": "21 words over the dispatch's provisional 8.8 seconds is feasible, and the 40px qualifier is readable in the static frame. Actual new narration timing and subtitle placement have not been checked; the later UI check must remain pending."
+      },
+      "P6": {
+       "score": 3,
+       "evidence": "No hard-limit breach or awkward phrase was found in the changed l03 or its l05 division of work. The exact limitation “Route and constant-speed illustration, not a timetable” should be kept; no rewrite is required."
+      }
+     }
+    }
+   },
+   "scores": {
+    "P1": {
+     "name": "Outline, not prose",
+     "a": 3,
+     "a_ev": "l03 has four blocks: “Beijing–Shanghai example” 2 words, “CR400 archive photo” 3, the connected diagram 9, and “Route and constant-speed illustration, not a timetable” 7. Total 21, within 22; diagram text is included. km/h is one unit abbreviation, not two words or an exempt tick. All block and title limits are met.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P2": {
+     "name": "Divided from narration",
+     "a": 3,
+     "a_ev": "l03 supplies distance, speed change and 28 minutes; narration explains the constant-speed assumption. l05's journey structure supports the updated narration about the line, stops and the whole journey without asserting an actual timetable.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P3": {
+     "name": "Hierarchy and consistency",
+     "a": 3,
+     "a_ev": "l03 has an identifiable archive-photo label, one connected route/number graphic and a distinct 40px qualifier. The headline and large saving read before the condition; the source line remains separate.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P4": {
+     "name": "Native phrasing and style",
+     "a": 3,
+     "a_ev": "“Beijing–Shanghai example” is a natural short heading; “CR400 archive photo” identifies the photograph, and “not a timetable” gives a direct limitation. No new awkward title or prose paragraph is introduced.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    },
+    "P5": {
+     "name": "Readable in time",
+     "a": 2,
+     "a_ev": "21 words over the dispatch's provisional 8.8 seconds is feasible, and the 40px qualifier is readable in the static frame. Actual new narration timing and subtitle placement have not been checked; the later UI check must remain pending.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 2,
+     "final": 2,
+     "judge_reason": ""
+    },
+    "P6": {
+     "name": "Rewrites",
+     "a": 3,
+     "a_ev": "No hard-limit breach or awkward phrase was found in the changed l03 or its l05 division of work. The exact limitation “Route and constant-speed illustration, not a timetable” should be kept; no rewrite is required.",
+     "b": -1,
+     "b_ev": "",
+     "verdict": "一致",
+     "agreed": 3,
+     "final": 3,
+     "judge_reason": ""
+    }
+   },
+   "disputes": [],
+   "audits": [],
+   "final_scores": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 2,
+    "P6": 3
+   },
+   "judge": {
+    "runner": "",
+    "model": "",
+    "status": "skipped",
+    "dims": [],
+    "prompt": "items/screen_en__judge.md",
+    "report": "reports/screen_en__judge.md",
+    "ruling": {}
+   },
+   "findings": {},
+   "rows": 1,
+   "ticked_by_list": []
+  }
+ ],
+ "state": "进行中",
+ "concluded_at": "",
+ "result": "",
+ "verdict": {
+  "result": "",
+  "text": ""
+ },
+ "log": [],
+ "materials": {
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen_en.md": "73f98e2cf9e1429f2de83730fa502ef2d2f8a3cd20fe23624581dd29b85b3971",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen_zh.md": "ef13f3b661fa694f3301c6f50c1849b88358913b3f46a3f3511880272129e9a4",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/voice_en.md": "2b7021753c207ac67d053b675aaec7618f25e1cb552f9c78645efdf333beb7ca",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/voice_zh.md": "a0f0945bcebdb70e973199c6014c7da33e29789ca3ab246e8eed0d63faa00afc",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l01.png": "2cb367633e5c1591bfba849a0c0c76e7a15ec74b7fb2b95795aaa2ff940e9fb2",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l02.png": "118a26c60bc9d216d83b7ae5846e64aa55e1c9defb8a756ed5285b0f05c6215a",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l03.png": "10eba4bee05f632ab1ea2704cf8aae3e63a41416e24f9c436be3de6225859cca",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l04.png": "dc68926206c9a8d90b5ed6b71c2ba8f47603ed897f773b093a9206fa019eed33",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l05.png": "c55f4092a7667c4428da54948c49db40c0684aa6279b83e035ddaef2e161bd55",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l06.png": "28313ecc5b3a7194d26d64da0c5f3944878a6537f0e8ff049f272f74823ab2fa",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l07.png": "6e940890958ba477f072215349a18abbdc87f9e5dbacb06b3d3a9826e198e374",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l08.png": "b650cb195f1921727355dd9a8cdf9c080ee8030ff6f1db2cc65b075d527f7463",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l09.png": "c198d716097ecc897871fdbb9f18a43c4b772b20534a31c666cb0adb0972c897",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l10.png": "53ef26a8c8a7ebfdcbf9fa24566ff3b5d5005c59ec003339f2fc21ee1cb0fa29",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l11.png": "0800c90fdbfabe92b50ed22ac32ca643a938cb9157e6e5780cc61dc8ea487672",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l12.png": "f833a1e7a0bdd8aafb08be307382be823e8029932a84183885e3ee96a529365f",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/en/l13.png": "ee1b333a5fc38ebf4e8ac5f61f4d40455134273761b483308b54bf9d24bf09fe",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l01.png": "aa4de1ab5d3bb7156d74f25f96f1d839ea615e41843ccd4d33a88c3607390976",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l02.png": "484ca3b70869fd70533323571b17124bff9ac4ab72dd85f3c47c17e0686f2769",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l03.png": "d611024257858c99126dce9020547638250b8d7b42e496be7da5abab6849a1ad",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l04.png": "20d2bb8a2c7bb9fa0d140e41b225db209a94f87325da41ac94c3cf9e2d426b4b",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l05.png": "879755c8c00c8b88ac1effe8ee2b01bc0f81d590dae18695aac5b1bdbc4b7ad4",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l06.png": "389ec2c646529a7a2fb0220f0e1e003f46cf628b9d024836d1c034ac4e2c65b0",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l07.png": "418f42e8e16a0b1212482d39710a49eeb6619ae45ab53f5ab2f99bdcc8ee5dcb",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l08.png": "60b4058c3dfdb27d48be03f4b18fa8cc9e42f41a6aeb34fe755ea5c493d08ee1",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l09.png": "e1e92ca948aa2865d965383a35f8cf39024ee544b1eb37169213c9bf541f8704",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l10.png": "1ebc8081dcd7964911fac16ff89a25078fe2121d9cae3beae62da9278d0470ce",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l11.png": "84712a45c288dc86a99308bec3e5ee09f4ebf48425974b4b9f90dc5babab0339",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l12.png": "b1aca8e627f93b888dfc4ddb739b6a6eb7eeba43968a51e5faf98f1ad55dddd2",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/_internal/reviews/jinghu_lines_r1/materials/screen/zh/l13.png": "0327a2347a52f1d7374a71e9d445391860fe2e91218b18d2358eca26285b490b",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/script.en.md": "fdd12cc433910d8e547d756bbfc32e491ad410c37f6986e86690591032fcc5d7",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/script.md": "d8fd17172acecda66dad31d41fbc8f77c23b24f0c2965d5a0b0ad8af5b39d7fd",
+  "edu_videos/redian_xiangying/2026-12-06/03_production/t10_cr450_design_finalization/learning.json": "62fd8f848ef8686598201d7089c78158023a257921d835143f787a4db0b18b5e"
+ }
+}

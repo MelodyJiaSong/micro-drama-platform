@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "scope": "当前 v6 双语讲稿、28镜、整集音频机检与 Chrome 实际播放；不等于用户听审或动态成片验收",
+  "lines_per_language": 35,
+  "shots": 28,
+  "audio": {
+    "zh": {
+      "duration_seconds": 240.0,
+      "lines": 35,
+      "max_cer": 0.0,
+      "threshold": 0.15,
+      "over_max_shots": [],
+      "preview_sha256": "871ce8e60c91f58163f710fd9e5342a65ee1c1b7f92e5717bfb966c114dd0b66"
+    },
+    "en": {
+      "duration_seconds": 239.0,
+      "lines": 35,
+      "max_wer": 0.062,
+      "threshold": 0.2,
+      "over_max_shots": [],
+      "preview_sha256": "cb667d66fb7794ff85fc3b9f2909f7ddce7592229e1d775f8c71974e384883cc"
+    }
+  },
+  "checks": {
+    "character_dialogue": "pass：全角色、全句、双语与当前指纹",
+    "whole_conversation_build_gate": "pass：第二轮35行双语pass、无blocker、当前指纹",
+    "spoken_lint": "pass：无可疑句",
+    "claims_and_science_fingerprint": "pass：35句逐字匹配，中文讲稿SHA一致",
+    "storyboard_build": "pass：双语28镜、35句、缺图0、待实测0",
+    "browser_zh": "HTTP 200；audio.paused=false；duration=240.0；v6_14静电图、v6_19规则图、v6_23照片规则图、v6_28结尾图均可见；无页面错误",
+    "browser_en": "HTTP 200；audio.paused=false；duration=239.0；对应英文静电、规则、照片规则和结尾图均可见；无页面错误",
+    "unit_tests": "tools.tests.test_character_dialogue：9项通过（含v2审稿身份与独立口语理由）；tools/tests/test_audio_preview.py：3项通过",
+    "retry_recovery": "中文l27原请求aca616ac无产物/回执；经用户090授权，新请求266691ff成功；重试字段保留测试通过"
+  },
+  "browser_evidence": ".audit/adhoc_agents/2026-11-21/t01-chip-narrative-086/browser_check.py",
+  "audio_listening": "代理未实际听音；ASR只是机检，用户听审仍pending",
+  "animation_review": "未生成动态成片；科学报告3组动态与听感检查deferred"
+}

@@ -147,7 +147,7 @@ confidence: medium
 ### 3.1 为什么叫「好」
 观察性研究中 HDL-C 低的人心血管病多（本次未单独查 Framingham 等原始数据；记忆中：Framingham 等早期队列，未证实）。HDL 参与把外周胆固醇运回肝脏（「逆向转运」）。但「相关」不等于「升高它就能保护」。
 
-### 3.2 升 HDL 的药物试验——一个接一个失败
+### 3.2 升 HDL-C 的药物试验——结局不一致，不能只看指标升高
 
 | 药物（试验，年） | HDL-C 变化 | 结局 | 可靠度 |
 |---|---|---|---|
@@ -180,7 +180,7 @@ confidence: medium
 | 作者保留 | 需在其他研究中证实 | 同上 | "These findings need confirmation in other studies." | — |
 
 ### 3.5 现状怎么表述
-- **已证实**：用药把 HDL-C 数字抬高，并不能减少心血管事件；部分遗传性 HDL 升高也不降低心梗风险。
+- **已证实**：不能仅凭药物升高HDL-C推断获益；REVEAL有主要冠脉事件获益，但non-HDL-C也下降，不能归因于升HDL-C本身；部分遗传性 HDL 升高也不降低心梗风险。
 - **有争议 / 尚不清楚**：HDL 的「功能」（如胆固醇外流能力）可能比 HDL-C 数量重要。综述原话："HDL-C may not be protective against CHD and it may be the functions of HDL"；"CEC may capture key HDL traits that are not captured simply by measuring HDL-C."（Biomedicines 2022）。同一综述也指出 CETP 活性降低的常见基因变异与 HDL 升高、风险降低相关，与药物试验结果不一致——所以作者说「HDL 还没死」。
 - **建议口径**：「HDL-C 低是一个提醒你风险偏高的信号，但目前没有证据表明把它人为抬高就能保护心脏；它是标记，不是治疗靶点。HDL 很高也不代表可以忽视 LDL。」
 
@@ -261,7 +261,7 @@ confidence: medium
 
 ### 最容易讲错的地方
 - 说「LDL 是坏东西」→ 错。LDL 是必需的运输车，问题是**太多、太久**。
-- 说「HDL 越高越好」→ 错（极高 HDL 与死亡率升高相关；升 HDL 药无效）。
+- 说「HDL 越高越好」→ 错（极高HDL与死亡率升高相关；升HDL-C不保证获益）。
 - 说「降到很低完全安全」→ 只能说「在约 2 年的试验里没看到安全问题」，且主要在已有心血管病的人群中。
 - 把 FOURIER 15% 相对降低讲成「心梗少 15 个人」→ 绝对差是 1.5 个百分点（11.3% vs 9.8%）。区分相对 / 绝对风险。
 - 说「Lp(a) 新药已证明有效」或「Lp(a) 已被证明无关」→ 两者都错。
@@ -287,3 +287,5 @@ confidence: medium
 - 「降胆固醇药会把必需的胆固醇降没。」（细胞可自己合成；极低 LDL 试验 2.2 年未见安全信号——只能说到这一步）
 - 「网上说生酮的人 LDL 很高也没斑块。」（证据弱，关键论文已撤稿）
 - 每期都要提醒：个人情况请咨询医生，本片不替代诊疗。
+
+> follow-up079（2026-11-21）补核：[REVEAL原始RCT摘要](https://pubmed.ncbi.nlm.nih.gov/28847206/)确认anacetrapib减少主要冠脉复合终点，同时降低non-HDL-C。上文保留原轮次阅读范围，不把本次补核冒充历史。

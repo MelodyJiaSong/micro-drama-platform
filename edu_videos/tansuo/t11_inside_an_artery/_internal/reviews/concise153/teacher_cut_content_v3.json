@@ -1,0 +1,136 @@
+{
+  "worker_id": "concise153_teacher",
+  "stage": 4,
+  "role": "validator",
+  "level": "science_content_transfer",
+  "status": "complete",
+  "confidence": "high",
+  "runtime": "Codex independent context",
+  "review_type": "v3内容同一性核验＋受影响帧抽检",
+  "frozen": true,
+  "verdict": "pass_with_scope_limits",
+  "blockers": [],
+  "summary": "v3内容同一性记录与已审v2视频指纹对应，实际AAC流数据亦一致。中文248.940秒受影响句完整显示为两行，无漏字或反义；英文药物链和片尾抽检亦保留原意。沿用v2医学文字链结论，不声称重新看过v3全部图。",
+  "inherited_medical_review": {
+    "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/teacher_cut_review_v2.json",
+    "sha256": "7b334ed44eb3299cf4e03edf0d83009288066399ceb605da092b4319eeafb7de",
+    "inherited_scope": "沿用该报告关于LDL-C与颗粒、进入壁内和滞留、细胞脂质累积、正常VLDL和LDLR先于他汀、合成抑制与反馈、群体和个人获益区别、安全限定及片尾提示的医学文字链结论。v3未抽看的具体布局不据此自动通过。"
+  },
+  "identity_review": {
+    "proof_path": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/v3_content_transfer.json",
+    "proof_interpretation": "读取双语same_31_source_takes_and_cut_timing、same_original_dialogue_text_and_line_timing、final_aac_packet_bytes_equal均为true；125张字幕卡去空白保全文字，最多两行，所报最大测宽1002小于安全宽1020。",
+    "independent_verification": "实际计算两语v2和v3四个视频SHA，与证据记录一致；以ffmpeg stream copy把每个现有视频的AAC流输出为ADTS字节，计算SHA，双语分别v2等于v3且与proof内aac_adts_sha256相等。该步骤是文件字节检查，没有生成、识别或回听音频。",
+    "evidence_boundary": "31源条、源取景、原句和句时序不变，依据所交内容同一性记录，未额外读取作者剪辑plan或独立重建源条比较。字幕预检只核记录内全部125条的行数与宽度自洽，不以预检代替完整布局审查。",
+    "original_reports_preserved": true,
+    "proof_sha256": "c9c31d3d8b04c427f2b935c18ea74463e355fc6be21d27d736cb836197bf6edf"
+  },
+  "visual_spot_checks": [
+    {
+      "lang": "zh",
+      "time": 248.94,
+      "file": "reviews/concise153/cold_frames_v3/zh/frame_042.jpg",
+      "observed_text": "可以，有些药就能影响这个过程，比如他汀。它先抑制肝细胞\n合成胆固醇时需要的一个关键酶，让细胞少合成一些胆固醇。",
+      "result": "pass",
+      "finding": "真实查看当前单帧，句首可以与句尾胆固醇均在画面内，两行完整。关键靶点仍是胆固醇合成酶，先抑制合成的因果和一些的非清空限定保留。此帧边缘缺字已修复。",
+      "sha256": "74d37af27c8bd77171386bd5535baf9dadd4382040a3b72cb68f07edf2dfd9a5"
+    },
+    {
+      "lang": "en",
+      "time": 257.3,
+      "file": "reviews/concise153/cold_frames_v3/en/frame_051.jpg",
+      "result": "pass",
+      "finding": "Some medicines及Statins are one example完整，保留举例限定。",
+      "sha256": "2e8c4b30b79b3d0c22afe48ff96b174ab1a51744bd5d79479189e666ea35eba1"
+    },
+    {
+      "lang": "en",
+      "time": 262.36,
+      "file": "reviews/concise153/cold_frames_v3/en/frame_052.jpg",
+      "result": "pass",
+      "finding": "两行完整说明抑制肝细胞合成胆固醇的关键酶、细胞少合成胆固醇，未把靶点改成LDLR。",
+      "sha256": "8ceadbaf2cebcb313057087ec594f07e1cca39fcb9c2b5b35fa6511d55e98823"
+    },
+    {
+      "lang": "en",
+      "time": 269.575,
+      "file": "reviews/concise153/cold_frames_v3/en/frame_053.jpg",
+      "result": "pass",
+      "finding": "With less cholesterol inside引出表面更多LDLR，反馈因果完整。",
+      "sha256": "52972a0b7014771b172a10d77a5ce950c558d9c027194a390d14cb29b9ead325"
+    },
+    {
+      "lang": "en",
+      "time": 273.925,
+      "file": "reviews/concise153/cold_frames_v3/en/frame_054.jpg",
+      "result": "pass",
+      "finding": "更多受体让细胞从血中摄取更多LDL，方向完整且无反义。",
+      "sha256": "94b7789c4f30d9ee6ae7640d9327d9d2d5aabdcc592847419b147aef95c7abc1"
+    },
+    {
+      "lang": "en",
+      "time": 408.132,
+      "file": "reviews/concise153/cold_frames_v3/en/frame_080.jpg",
+      "result": "pass",
+      "finding": "片尾完整保留仅科普、非医疗建议、个人诊疗询问临床医生。",
+      "sha256": "993c5fb9bf2c5a05452b91c0e988cead23651f54f7d6e245c659edf5e1fab1bc"
+    }
+  ],
+  "actual_current_visual_coverage": {
+    "zh_frames_viewed": 1,
+    "en_frames_viewed": 5,
+    "sheets_viewed": 0,
+    "all_v3_frames_or_sheets_reviewed": false,
+    "full_layout_owner": "原冷眼观众独立复核；本报告不替代其完整布局结论。"
+  },
+  "unreviewed_scope": [
+    "v3除所列6帧外的当前画面未由本审重新看过，未判v3整片布局。",
+    "未听原声；AAC字节同一性不等于原声发音、音质或声画同步验收。",
+    "未连续动态播放，未验动作、转场或字幕出现消失边界。",
+    "未独立重建31条源视频和原对白时序比较；这些同一性依据提交的确定性证据记录。"
+  ],
+  "self_attestation": {
+    "listed_six_frames_actually_viewed": true,
+    "not_claiming_all_v3_viewed": true,
+    "v1_v2_reports_not_modified": true,
+    "reviewer_froze_report": true
+  },
+  "video_bindings": {
+    "zh": {
+      "v2_video": "edu_videos/tansuo/t11_inside_an_artery/final/t11_inside_an_artery.concise.v2.mp4",
+      "v2_sha256": "7839bc7f7122e662617124095ff4cd1152dba2cd411ae0b209a23501ec0799e3",
+      "v3_video": "edu_videos/tansuo/t11_inside_an_artery/final/t11_inside_an_artery.concise.v3.mp4",
+      "v3_sha256": "8c4db113bd31e1928515c293b60764e7c5095a869429750340c3cda274045c56",
+      "same_31_source_takes_and_cut_timing": true,
+      "same_original_dialogue_text_and_line_timing": true,
+      "final_aac_packet_bytes_equal": true,
+      "aac_adts_sha256": "39a32ed33edc7935a6ecd0d17c70b667676f6c2185e0d1b8d0723759ed2c0af9",
+      "only_change": "explicit two-line subtitle layout instead of relying on automatic wrapping"
+    },
+    "en": {
+      "v2_video": "edu_videos/tansuo/t11_inside_an_artery/final/t11_inside_an_artery.concise.v2.en.mp4",
+      "v2_sha256": "4d81eecdff14abfaff988762b004091db9e1d22060acc58efad5da5805dd76e8",
+      "v3_video": "edu_videos/tansuo/t11_inside_an_artery/final/t11_inside_an_artery.concise.v3.en.mp4",
+      "v3_sha256": "c1e0174ab93666828296366a87de6e96d71755ccde2a9f99a447e7bb0700e686",
+      "same_31_source_takes_and_cut_timing": true,
+      "same_original_dialogue_text_and_line_timing": true,
+      "final_aac_packet_bytes_equal": true,
+      "aac_adts_sha256": "7587177fbced856b8cf80009dc5dd45d12fed485d8bb08d9f200062cf5b7580b",
+      "only_change": "explicit two-line subtitle layout instead of relying on automatic wrapping"
+    }
+  },
+  "current_manifests": {
+    "zh": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/cold_frames_v3/zh/manifest.json",
+      "sha256": "4fe6569cf37ae5051fbf4317720571f77036f9efe3b4e5f7f908ac43a89315f7",
+      "available_frame_count": 61,
+      "not_all_viewed": true
+    },
+    "en": {
+      "path": "edu_videos/tansuo/t11_inside_an_artery/reviews/concise153/cold_frames_v3/en/manifest.json",
+      "sha256": "e5fd091b01db8a6492a25137ed43edc3691e2f50bfb037f8b086bc10c73d876a",
+      "available_frame_count": 80,
+      "not_all_viewed": true
+    }
+  },
+  "created_at": "2026-11-28T10:08:57.632549+00:00"
+}

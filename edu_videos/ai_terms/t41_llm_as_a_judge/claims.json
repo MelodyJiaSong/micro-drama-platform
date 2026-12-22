@@ -1,0 +1,103 @@
+{
+  "claims": [
+    {
+      "id": "definition",
+      "lines": [
+        "l01",
+        "l02",
+        "l04"
+      ],
+      "source": "https://arxiv.org/pdf/2306.05685",
+      "quote": "an LLM judge is asked to directly assign a score to a single answer",
+      "note": "§3.1 单条评判，本期将单条任务设计成是否通过。批量评审为设计选择。"
+    },
+    {
+      "id": "scenario",
+      "lines": [
+        "l02",
+        "l03",
+        "l04",
+        "l05",
+        "l07",
+        "l10",
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l20",
+        "l21"
+      ],
+      "source": "judgment",
+      "basis": "软件团队和需求单为虚构，选择单次无工具调用。两项要求只服务于本例，格式与引文检查不代替语义核验。"
+    },
+    {
+      "id": "count",
+      "lines": [
+        "l05",
+        "l06",
+        "l07"
+      ],
+      "source": "https://www.sqlite.org/lang_aggfunc.html",
+      "quote": "The count(*) function (with no arguments) returns the total number of rows in the group.",
+      "note": "仅当天成功登录，每人唯一且非空的 user_id。实际 SQLite 查询见 scenes/data.py，返回 3 和 2。"
+    },
+    {
+      "id": "case",
+      "lines": [
+        "l06",
+        "l09",
+        "l10",
+        "l11",
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l20",
+        "l21"
+      ],
+      "source": "experiment",
+      "quote": "scenes/data.py",
+      "note": "独立上下文 Codex 六项同批，输入和原始结果在 _internal/reviews/engineering/judge_{input.txt,output.md}。两项标准由本例设定。英文转述。假引文为反例，非模型实际输出。"
+    },
+    {
+      "id": "test",
+      "lines": [
+        "l08",
+        "l10",
+        "l16",
+        "l17",
+        "l18",
+        "l19",
+        "l20"
+      ],
+      "source": "https://hamel.dev/blog/posts/llm-judge/",
+      "quote": "Keep these examples hidden until you finish revising the prompt.",
+      "note": "FAQ How do you validate an LLM judge against human labels? 分开调试和验收集，用人工对照看两类错误。"
+    },
+    {
+      "id": "always-pass",
+      "lines": [
+        "l16",
+        "l17",
+        "l18"
+      ],
+      "source": "experiment",
+      "quote": "scenes/data.py: experiment / audit",
+      "note": "合成 90 好 10 坏，程序全判通过，总一致率 90/100，误放 10/10，误拦 0/90，无弃判。 同组再测全弃判，有效判定 0/100，人工复核 100/100。"
+    },
+    {
+      "id": "calibration",
+      "lines": [
+        "l08",
+        "l16",
+        "l18",
+        "l19",
+        "l20",
+        "l21"
+      ],
+      "source": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "quote": "Use human feedback to calibrate automated scoring.",
+      "note": "开发集反复对照。冻结评分标准、提示词和裁判版本，用未见题验收，再比新旧助手。"
+    }
+  ]
+}

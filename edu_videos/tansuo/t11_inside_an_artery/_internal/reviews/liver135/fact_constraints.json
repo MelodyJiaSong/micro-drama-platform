@@ -1,0 +1,131 @@
+{
+  "worker_id": "facts122",
+  "runtime": "codex",
+  "independent": true,
+  "stage": "followup",
+  "followup": 135,
+  "role": "reviewer",
+  "status": "complete",
+  "artifact_type": "normal_liver_then_statin_constraints_before_new_script",
+  "verdict": "sequence_supported_with_boundaries",
+  "reviewed_at": "2026-11-28",
+  "scope": "只核定S6先正常产生/摄取再引入他汀的医学与画面边界；不读取作者候选、不改canonical、不重审未变副作用段。新稿尚未送审，无新讲稿SHA。",
+  "central_decision": "可以先看正常肝细胞的胆固醇供给、脂蛋白输出与LDL摄取，再引出他汀改变合成和受体反馈。正常摄取功能必须在用药前已存在。",
+  "what_must_stay": [
+    {
+      "id": "L01_normal_supply",
+      "constraint": "肝细胞所需胆固醇可来自自身合成，也可随血中脂蛋白摄取；本段可选LDL摄取这一条展示。",
+      "boundary": "不能说肝细胞的胆固醇全靠LDL，或合成胆固醇本来就是病态过程；也不必穷举膳食残粒等所有供给来源。",
+      "sources": ["A LDL receptor / LDL metabolism", "D Figure4"]
+    },
+    {
+      "id": "L02_output_to_ldl",
+      "constraint": "本段可追随肝脏分泌的VLDL：其在血中经脂质移除与重塑，其中一部分经残粒/IDL成为LDL，另有部分被清除。",
+      "boundary": "保留部分，不固定转化比例；不能把颗粒只换标签当成代谢。也不能说肝脏绝不直接产生LDL，或所有输出颗粒都必为VLDL。",
+      "sources": ["A endogenous pathway", "B Figure2及particle origin"]
+    },
+    {
+      "id": "L03_normal_ldlr_uptake",
+      "constraint": "正常肝细胞在血侧表面的LDLR可识别LDL并介导内吞；这是生理清除功能，不等用药才出现。",
+      "boundary": "分泌VLDL和摄取LDL是不同方向与环节；不把同一完整LDL颗粒画成进肝后马上原样吐出VLDL。肝脏是主要摄取部位，不是唯一部位。",
+      "sources": ["A LDL receptor / LDL metabolism", "D Figure2"]
+    },
+    {
+      "id": "L04_intracellular_fate",
+      "constraint": "内吞后颗粒成分被处理，胆固醇供细胞利用或储存并进入后续代谢；血中LDL被清除不等于胆固醇立刻消失。",
+      "boundary": "若展示受体循环，应画颗粒与受体分离后受体返回表面；不是受体把胆固醇直接烧掉，也不是颗粒作为整物体穿过受体管。后续胆汁/胆汁酸等可省，不声称所有摄入胆固醇都即时排出身体。",
+      "sources": ["A LDL receptor", "D Figure2"]
+    },
+    {
+      "id": "L05_normal_feedback",
+      "constraint": "肝细胞胆固醇水平会参与调节自身合成与LDLR表达；细胞内胆固醇减少时，相关反馈可增加受体摄取。",
+      "boundary": "反馈本来存在，不是药物带来的新感觉或新器官；这是有时间过程的调节，不是一个脂滴少了马上多一只受体的固定算式。",
+      "sources": ["A LDL receptor / SREBP pathway", "D Figure4"]
+    },
+    {
+      "id": "L06_statin_target_and_sequence",
+      "constraint": "他汀抑制HMG-CoA还原酶，使肝细胞胆固醇合成减少，再经原有反馈使表面LDLR增加、血中LDL摄取清除增强。",
+      "boundary": "口播可省HMGCR名称；按本轮制作约定，图中若标药物作用靶点，必须落在肝细胞内胆固醇合成的HMG-CoA还原酶节点，与表面LDLR分开，不把药直接贴LDL或堵受体。",
+      "sources": ["C §12.1–12.2", "D Figure4", "E Mechanism of Action"]
+    },
+    {
+      "id": "L07_production_effect_limit",
+      "constraint": "可以补充部分研究还观察到VLDL产生及分泌减少，故不能绝对否认产生端作用。",
+      "boundary": "主链仍为合成抑制及受体反馈；有些研究/部分研究和可能等限定保留，不说各端固定占比、全部个体一致。指定阿托伐他汀标签中的减少LDL产生处于动物模型语境，不能据此写普遍人体定量保证。",
+      "sources": ["E Mechanism of Action", "F §12.1"]
+    },
+    {
+      "id": "L08_outcome_limit",
+      "constraint": "肝摄取增加可降低血中LDL，但并不抹除所有病因或心血管风险。",
+      "boundary": "不显示血中颗粒、肝胆固醇或所有脂质生产清零；不把正常生理展示导向凯必须吃药的结论。原已审副作用、警号、复查个体化及获益风险边界继续保留。",
+      "sources": ["既有reviews/statin128/facts.json与fact_brief.json"]
+    }
+  ],
+  "what_can_be_visual_or_omitted": [
+    {"item": "VLDL→IDL→LDL的全部酶名和交换过程", "decision": "口播可只说部分VLDL在血中经代谢成为LDL；图示以尺寸/脂质含量变化表示重塑，不用列LPL、HL、CETP。"},
+    {"item": "正常受体循环、细胞内处理", "decision": "可主要用画面讲清结合—囊泡内吞，不必在对白增加酸化、溶酶体和受体回收的分子名。若画后续步骤则仍须拓扑正确。"},
+    {"item": "SREBP、SCAP和转录调控细节", "decision": "口播可省，用细胞根据胆固醇水平作调节概括；但不能把合成减少与受体增加画成两个互不相关的魔法效果。"},
+    {"item": "HMG-CoA还原酶名称", "decision": "口播可省，图中合成节点标真实靶点。无需原子级对接；功能示意必须标示意，不能伪造真实分子外形。"},
+    {"item": "胆固醇酯化、水解、储存、胆汁排泄全部路径", "decision": "可省，不在本段分散主线；只需避免回收=全部消灭的错误。"},
+    {"item": "VLDL产生作用的具体量、相对清除的占比", "decision": "省略数字和各占多少；只作有些研究的补充，不承担主链。"},
+    {"item": "副作用类别与应对", "decision": "本次正常肝脏段不再扩展或重写；未变部分沿用statin128当前医学结论，不代表新稿同hash自动通过。"}
+  ],
+  "visual_contract": {
+    "normal_first": "用药前同时存在肝细胞正常合成、向血侧输出VLDL和从血侧摄取LDL；以动作先后逐步展示，不要求三件事同屏拥挤。",
+    "orientation": "标清血侧与细胞内。LDLR位于接触血中颗粒的膜面；LDL先在细胞外结合，再被有膜囊泡带入，不能从胆汁侧进入或裸穿完整细胞膜。",
+    "after_drug": "先在细胞内合成酶节点显示抑制，再示胆固醇供给变化和受体调节，最后显示相同血侧的摄取增强。合成、分泌及血流仍持续。",
+    "objects": "区分胆固醇分子、LDL/VLDL颗粒、受体和药物；数量变化只是概念示意，不标固定单次转化、清除概率或实际速度。",
+    "no_false_single_loop": "血中VLDL代谢形成LDL与肝细胞摄取画为不同阶段；不演成肝脏一个管口刚吐颗粒就由同口吸回的原样循环。"
+  },
+  "sources": [
+    {
+      "id": "A",
+      "title": "Endotext: Introduction to Lipids and Lipoproteins",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/?report=reader",
+      "kind": "NCBI Bookshelf权威教材原文",
+      "read_scope": "本轮实际打开核读内源性通路、LDLR、LDL代谢及SREBP反馈段。支持正常生理与正常反馈，不把教材当成单项原始试验。"
+    },
+    {
+      "id": "B",
+      "title": "Borén et al. EAS2020 consensus，doi10.1093/eurheartj/ehz962",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308544/",
+      "kind": "学会共识原文",
+      "read_scope": "本轮与134核读Figure2和particle origin：肝输出颗粒范围及VLDL在血中重塑。用于避免绝无直接LDL输出和全部转化等排他性表述。"
+    },
+    {
+      "id": "C",
+      "title": "FDA2026 CRESTOR label，§12.1–12.2",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s047lbl.pdf",
+      "kind": "官方说明书",
+      "read_scope": "本轮重新打开，结合128轮已实际核读的机制段：HMG-CoA还原酶抑制、LDLR表达与摄取；不转入剂量或用药推荐。"
+    },
+    {
+      "id": "D",
+      "title": "Goldstein and Brown. A Century of Cholesterol and Coronaries: From Plaques to Genes to Statins. Cell2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4525717/",
+      "kind": "机制发现者综述原文，非新原始实验",
+      "read_scope": "沿用既有claims C05及此前事实审实际核读的Figure2–4记录；本轮仅补定位PMC原站，PubMed直接open不完整。未声称本轮重新通读全部图文或原始发现实验。"
+    },
+    {
+      "id": "E",
+      "title": "Endotext: Cholesterol Lowering Drugs",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK395573/",
+      "kind": "权威教材原文",
+      "read_scope": "沿用128实际核读的合成反馈、LDLR清除及some studies的VLDL产生/分泌段，不新增占比。"
+    },
+    {
+      "id": "F",
+      "title": "DailyMed ATORVASTATIN CALCIUM，指定标签§12.1",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604a011e-6c64-4895-8f6e-d28f119c4c22",
+      "kind": "官方说明书",
+      "read_scope": "沿用128实际核读记录；同时写降低合成、增加LDLR和减少LDL产生的句子以In animal models开头，适用限度保留。"
+    }
+  ],
+  "limitations": [
+    "约束不是新稿通过；收到新稿后只核改句、医学邻接与实际图文并绑定新SHA。",
+    "不签尚未查看的静帧或动态、音频、布局及观众理解。",
+    "未改canonical、未读作者候选、未另开代理、无收费调用。",
+    "不是完整脂蛋白生理综述或药品说明书，不给凯或观众作个人风险判断和处方。"
+  ],
+  "next_step": "等待主代理送冻结新稿；将135正常生理到药物作用顺序与134局部约束一并做定点事实复核。"
+}

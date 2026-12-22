@@ -26,6 +26,8 @@ from libs.domain.errors.episode_workflow__error import EpisodeWorkflowError
 from libs.domain.errors.review_reel__error import ReviewReelError
 from libs.domain.errors.scene_cut__error import SceneCutError
 from libs.domain.errors.shot_take__error import ShotTakeError
+from libs.domain.errors.eval_suite__error import EvalSuiteError
+from libs.common.game_capture import CaptureDataError
 from libs.domain.errors.drama__error import (
     DramaNotFoundError,
     InvalidDramaPathError,
@@ -119,6 +121,14 @@ def _make_plain_handler(status: int, kind: str, include_message: bool):
 
 
 def _register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(CaptureDataError)
+    def _game_capture(_request: Request, exc: CaptureDataError) -> Response:
+        return _err(exc.status, "game_capture", message=str(exc))
+
+    @app.exception_handler(EvalSuiteError)
+    async def _eval_suite(request: Request, exc: EvalSuiteError) -> JSONResponse:
+        return _err(exc.status, "eval_suite", message=str(exc))
+
     @app.exception_handler(GlobalWorkflowError)
     def _global_workflow_error(_req: Request, exc: GlobalWorkflowError) -> Response:
         return _err(exc.status_code, "global_workflow", message=str(exc))

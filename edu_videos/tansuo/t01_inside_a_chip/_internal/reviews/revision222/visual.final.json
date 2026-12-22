@@ -1,0 +1,117 @@
+{
+  "worker_id": "agent-28",
+  "reviewer": "kimi-independent-visual-prompts",
+  "runtime": "kimi",
+  "independent": true,
+  "review_round": "revision222_v7_2_intro_under_10s",
+  "scope": "prompt_design_only",
+  "verdict": "passed",
+  "status": "passed",
+  "passed": true,
+  "blockers": [],
+  "total_blockers": 0,
+  "previous_review": {
+    "path": "edu_videos/tansuo/t01_inside_a_chip/_internal/reviews/revision221/visual.final3.json",
+    "sha256": "e2870b2efa1a7bf72a9941e18e87a3d4bfef7e884b497995ad109e2dc556de4a",
+    "preserved": true
+  },
+  "summary": "v7.2开场l01为“手机夜景怎么变亮的？”，l02为“靠芯片计算，我们进去看看。”，script.md与v7_01/v7_02中文提示词逐字一致，英文讲稿亦已同步为对应的短问短答。v7_01只保留夜景同构图变亮的实景动作；v7_02在“我们进去看看”时立刻从手机屏幕连续推进芯片世界，v7_06承接缩小落盘。无新增导航、多芯片分工、抽象定义、探索目标或PPT式铺垫，0 blocker。",
+  "checks": {
+    "l01_l02_prompt_exactly_match_script": {
+      "result": "passed",
+      "evidence": "确定性字符串核对确认：v7_01凯的台词与script.md l01均为“手机夜景怎么变亮的？”；v7_02林的台词与script.md l02均为“靠芯片计算，我们进去看看。”。说话人与manifest的l01/l02绑定一致。"
+    },
+    "english_opening_updated": {
+      "result": "passed",
+      "evidence": "script.en.md为v7.2，l01是“How does Night mode brighten a photo?”，l02是“The phone's chips compute it. Let's go inside.”，与中文短问短答及进入动作对应。"
+    },
+    "immediate_visual_entry_to_chip_world": {
+      "result": "passed",
+      "evidence": "v7_02明确在说“我们进去看看”时镜头立刻从手机屏幕连续推进到芯片世界，后半句开始推进并匹配切到主芯片空间；v7_06随后让两人缩小落在同一托盘、穿过封装剖层，空间链路连续。"
+    },
+    "no_new_intro_detour": {
+      "result": "passed",
+      "evidence": "v7_01仅保留开启夜景、同一构图暗处变清楚后立即追问，明确不增加其他铺垫；v7_02明确不展开导航、多芯片分工、抽象定义或探索目标。plan的c01仍只有v7_01/l01和v7_02/l02，随后直接进入v7_06无对白落盘。"
+    },
+    "live_action_spatial_effects_not_ppt": {
+      "result": "passed",
+      "evidence": "v7_01采用手机特写、双人过肩和实景屏幕光变化；v7_02采用连续尺度变化；v7_06采用同一托盘和封装剖层的连续推进。三镜均明确不要课件构图、PPT边框、UI卡片或全息文字，科学标签全部留到后期。"
+    },
+    "character_voice_and_native_lip_sync": {
+      "result": "passed",
+      "evidence": "v7_01引用林、凯各自turnaround.png且仅使用凯的voice_zh.wav；v7_02引用相同角色图且仅使用林的voice_zh.wav。两镜均要求当前中文台词原生表演、不能套用旧口型、不复用旧台词视频，manifest均native_lip_sync_required=true。"
+    },
+    "manifest_32_new_seedance_only": {
+      "result": "passed",
+      "evidence": "当前manifest版本为v7.2-revision220-intro-under-10s；重新解析仍为32个new_seedance镜头，l03–l09引用为空，首三项保持v7_01/l01、v7_02/l02、v7_06/无台词。"
+    },
+    "unchanged_downstream_and_assets": {
+      "result": "passed",
+      "evidence": "v7_06、v7_07提示词及林、凯turnaround.png和voice_zh.wav的SHA均与revision221 visual.final3绑定值相同；本轮台词缩短没有改动后续选器件、沿互连观察的提示词。"
+    }
+  },
+  "non_blocking_observations": [
+    "manifest中v7_02仍保留历史字段prompt_revision=v7_1_two_line_intro；当前顶层version已为v7.2，实际prompt路径与本轮SHA均绑定v7.2文本，该历史标签不影响本次视觉内容结论。",
+    "脚本目标是开场两句在10秒内完成，但manifest时长仍pending_actual_audio；静态提示词审不能证明实际时长少于10秒。"
+  ],
+  "inputs": {
+    "series_readme": {
+      "path": "edu_videos/tansuo/README.md",
+      "sha256": "eac1e8343f59f79c74a16cfc2d4dac7b95bcf03bb039897e347483145407e71c"
+    },
+    "script": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.md",
+      "sha256": "a475df9c6f23ad3c9d530a2bdf96d1a6235176ae49ae6fb018505fe3a72066c4"
+    },
+    "script_en": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/script.en.md",
+      "sha256": "45a7f2d67f27151fb535a54c1cc4decc48c60bf92f99f57e8ad8f9be164c961d"
+    },
+    "plan": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/plan_v7.json",
+      "sha256": "5ce31c402cead22d5ed44c36dcdfda3ffa82eff0aff1896a40aceca5cc9baabd"
+    },
+    "manifest": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/manifest.json",
+      "sha256": "19d545d303ec0f0c068cc70ba8dc3dab7789cafbbfb929f7014532e8462ba9a5"
+    },
+    "v7_01_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_01.txt",
+      "sha256": "b64808e766f8caaf5b4a5149639f847f674058b7cebab12602b16ccfbbdf0b63"
+    },
+    "v7_02_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_02.txt",
+      "sha256": "e15129f6b004b80541ffd99c770aea044a0a13887402aa67124ae8f0453c804a"
+    },
+    "v7_06_prompt": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_06.txt",
+      "sha256": "5d277e290cd16e28b5b0b1c361b2fd290264196ec1151b78d22c35fccf56f2f9"
+    },
+    "v7_07_prompt_unchanged_downstream_reference": {
+      "path": "edu_videos/tansuo/t01_inside_a_chip/storyboard/video_prompts/v7/zh/v7_07.txt",
+      "sha256": "196968f822e4e093e6fb6d3b2414bd937c2c6d0852bf47674525685ce78452cf"
+    }
+  },
+  "reference_assets": {
+    "lin_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/turnaround.png",
+      "sha256": "fb53350c565845d80e62df1a517540142b1006c809a63525b95f0194bd460f6b"
+    },
+    "kai_turnaround": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/turnaround.png",
+      "sha256": "132cfbb4f976a20b038e1614a18b963e2bb3ab6cdc1aff4e83f1373e75b0c6c1"
+    },
+    "lin_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/lin/voice_zh.wav",
+      "sha256": "115dab1738dfe6e5da5935eabf9334b327256035d4915206ddb5a5007493a8b9"
+    },
+    "kai_voice_zh": {
+      "path": "edu_videos/tansuo/_shared/cast/kai/voice_zh.wav",
+      "sha256": "3d91bdc5bb325b42f53e1313d16bc0c02453271fe47a2804c4dc6fbb076be313"
+    }
+  },
+  "actual_video_review": {
+    "status": "not_reviewed",
+    "note": "提示词审不等于实片审。本轮只确认v7.2当前文本、提示词同步和视觉进入链路；没有观看或验收实际生成视频。实际两句时长是否少于10秒、人物一致性、屏幕到芯片世界的连续运镜、实景质感、无新增铺垫、无PPT/生成文字及原生口型仍须生成后逐镜和连续播放验收。"
+  }
+}

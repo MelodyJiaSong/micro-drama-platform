@@ -1,0 +1,143 @@
+{
+  "worker_id": "pilot_take",
+  "stage": "post_generation_pilot_visual_review",
+  "role": "validator",
+  "level": "science_and_director_visual",
+  "status": "complete",
+  "overall_verdict": "blocked_original_takes",
+  "confidence": "high",
+  "reviewer_runtime": "Codex independent context",
+  "review_date": "2026-11-28",
+  "scope": "release146 首批720p V16/V17各双语原片；仅静态采样视觉科学与导演核查",
+  "independence": "未读作者关于原片的审查结论；先由实际视频采样识别问题，再回报协调者。协调者提出局部剪辑后，本报告仍仅判定原片，不预先放行派生版本。",
+  "method": {
+    "actual_image_inspection": true,
+    "sheets_viewed": 11,
+    "nominal_sample_frames_viewed_in_sheets": 114,
+    "frames_per_second": 2,
+    "sheet_reading": "逐张通过 view_image 查看全部拼图，逐格核对半秒网格状态；不是只读 prompt。",
+    "extra_images_viewed": [
+      "renders/release146_720p/V16/en/inspection/frame_015.jpg",
+      "renders/release146_720p/V16/en/inspection/frame_018.jpg",
+      "renders/release146_720p/V16/en/inspection/frame_021.jpg",
+      "renders/release146_720p/V16/en/inspection/frame_030.jpg",
+      "renders/release146_720p/V17/zh/inspection/frame_018.jpg",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_en_14_9.png",
+      ".audit/adhoc_agents/2026-11-28/t11-release146/spawns/pilot_take/V16_en_15_2.png",
+      "edu_videos/tansuo/_shared/cast/lin/turnaround.png",
+      "edu_videos/tansuo/_shared/cast/kai/turnaround.png"
+    ],
+    "full_resolution_extra_frames": "从V16/en原片以ffmpeg抽取14.9s、15.2s的1280x720帧并实际查看。",
+    "criteria": ["storyboard/shot_plan.json 的 V16/V17", "storyboard/vfx/uptake145.json"],
+    "video_sha256_recomputed_from_actual_files": true,
+    "full_continuous_motion_playback": "not_done",
+    "audio_listening": "not_done",
+    "remote_asr": "not_run_unavailable",
+    "local_models_or_local_gpu": "not_used"
+  },
+  "blockers": [
+    {
+      "id": "V16_EN_END_STATE_RESET",
+      "task": "V16/en",
+      "range_seconds": [14.9, 16.5],
+      "finding": "处理后光滑金滴群的视野在14.9s已与旧摄取构图叠化；15.2s原分辨率帧及15.0–16.5s采样又出现完整颗粒外壳和白色ApoB带，颗粒停在未封口的膜杯中。",
+      "impact": "结尾没有回到含脂滴的整细胞与壁内位置，而回到摄取前状态；破坏摄取→处理→储存顺序及接V17的状态连续性。不能用这条原片宣称完成V16。",
+      "minimum_repair": "保留原片，另存派生take；在旧LDL画面叠化前切离，接已生成的含脂滴整细胞/壁内定位画面，并对接点、终态、长度及原生音轨完整性另行核查。此次不要求据此重生成完整镜头。"
+    },
+    {
+      "id": "V16_ZH_END_STATE_RESET",
+      "task": "V16/zh",
+      "range_seconds": [14.0, 14.5],
+      "finding": "13.5–14.0s仍是含多个光滑金滴的内部腔体视图，14.5s末格却回到完整白色ApoB带的大LDL和未封口膜杯。",
+      "impact": "同英文版，结尾结果回退，壁内含脂滴整细胞未建立，与V17结果状态不连续。",
+      "minimum_repair": "保留原片，另存派生take；切除回退段并接同语言已生成的含脂滴整细胞/壁内定位画面，再审派生版本。"
+    }
+  ],
+  "takes": [
+    {
+      "task": "V16/en",
+      "production_status": "completed",
+      "source": "renders/release146_720p/V16/en/video.mp4",
+      "sha256": "e9cfee59a6da9adf58f0298dba577ccf0ef1a13e0b034b1819996fac81097347",
+      "manifest": "renders/release146_720p/V16/en/inspection/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg", "sheet_03.jpg"],
+      "nominal_samples_seconds": "0.0–16.5，每0.5秒；34格",
+      "verdict": "blocked",
+      "observations": [
+        "0–4.5s：完整金色颗粒有白带，紫色膜局部内陷、杯缘向内收拢并封口；未见完整LDL直接穿过连续膜或裸露在胞质的确定证据。",
+        "5.5–7.0s：透明观察区中完整LDL有独立透明囊泡边界，随后进入肉色处理腔视野。",
+        "7.5–9.0s：原外壳与白带逐步散解为细小点，随后出现无白带的光滑金色球滴；不是完整带ApoB颗粒原样缩小成脂滴。",
+        "9.5–14.5s：金色滴群增多，无可辨完整LDL外壳或ApoB包覆；仍在内部肉色环状腔体视野。",
+        "开头左下两位人物衣着、发型、包与身份参考相容；女性指向膜，男性顺视线，近景出画。未见人物进入细胞或抓握分子。人物远景不足以鉴定细微面部身份。",
+        "15s起终态回退，见V16_EN_END_STATE_RESET。"
+      ],
+      "flags": [
+        "处理区室与胞质边界没有清楚分开，滴群一直悬在肉色腔体视野中；这降低胞质储存脂滴的可读性。采样不足以据此断言胞外滴群或完整LDL裸露胞质，不将该不确定项判为必须重生成的blocker。派生末段需用整细胞透明定位和准确后期标注补足。",
+        "保留片段需加计划中的摄取与处理示意、时间压缩示意等准确后期文字；当前原片无这些文字，尚不能当作最终教学成片。"
+      ]
+    },
+    {
+      "task": "V16/zh",
+      "production_status": "completed",
+      "source": "renders/release146_720p/V16/zh/video.mp4",
+      "sha256": "6d47bc61438cef5e1514801166db10080b92c173763a6713b44a5fa43286494b",
+      "manifest": "renders/release146_720p/V16/zh/inspection/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg", "sheet_03.jpg"],
+      "nominal_samples_seconds": "0.0–14.5，每0.5秒；30格",
+      "verdict": "blocked",
+      "observations": [
+        "0–4.5s：完整LDL逐步进入膜内陷，圆形开口收拢至闭合；没有采样可确定的直接穿膜。",
+        "5.0–7.5s：扫描引出局部透明观察区，完整LDL处于独立透明囊泡内。",
+        "8.0–9.5s：外壳与白带失去原有完整性，变为细点；光滑金滴随后出现并增多，未保留LDL白带包覆。",
+        "10–14s：滴群仍在内部腔体视野中。左下两人持续站在平台旁观察；透明视窗与平台保留，未见人实际进入细胞。衣着、发型和包与参考相容，远景面部身份未能细验。",
+        "14.5s回到完整LDL摄取构图，见V16_ZH_END_STATE_RESET。"
+      ],
+      "flags": [
+        "与英文版相同，胞内处理腔与胞质储存位置的区分不够清楚，需整细胞定位与后期标注补足；不把模糊边界直接判成必须重生成。",
+        "0–13.5s采样未见必须通过重新生成才能修复的确定科学blocker；这不是派生剪辑预放行。"
+      ]
+    },
+    {
+      "task": "V17/zh",
+      "production_status": "completed",
+      "source": "renders/release146_720p/V17/zh/video.mp4",
+      "sha256": "fa3d50116eee760eddddda58b6d355890ec7767f1dc38f8c4425adc9a4b74200",
+      "manifest": "renders/release146_720p/V17/zh/inspection/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg"],
+      "nominal_samples_seconds": "0.0–11.5，每0.5秒；24格",
+      "verdict": "no_blocker_seen_in_static_samples",
+      "observations": [
+        "0–3s先近看光滑金色脂滴，随后透明细胞体轮廓逐渐包住整个滴群；未见白带/ApoB式外壳。",
+        "3.5–8.5s拉远后，滴群在同一个半透明有突起的细胞体内，周围是纤维与基质；胞外没有可辨大的LDL。",
+        "7.5–11.5s上方连续内皮层与其血流侧红细胞清楚，含滴细胞在内皮下基质中，未见红细胞进入壁内或脂滴位于血流。",
+        "没有从单细胞变为大斑块；末段出现更多普通细胞与左下平台两人。"
+      ],
+      "flags": ["末段人物出现与shot_plan的cast空列表/画外调度有轻微偏差，但人物仍在观察平台且不改变科学含义，本项不阻断。"]
+    },
+    {
+      "task": "V17/en",
+      "production_status": "completed",
+      "source": "renders/release146_720p/V17/en/video.mp4",
+      "sha256": "19e008982a2de11bfe1fe461772df9bdbaa43b75ea26dee13e8f1a34d72f655f",
+      "manifest": "renders/release146_720p/V17/en/inspection/manifest.json",
+      "sheets_viewed": ["sheet_01.jpg", "sheet_02.jpg", "sheet_03.jpg"],
+      "nominal_samples_seconds": "0.0–12.5，每0.5秒；26格",
+      "verdict": "no_blocker_seen_in_static_samples",
+      "observations": [
+        "0–3s是光滑金色脂滴近景，无可辨白色ApoB带。",
+        "3.5–7.5s拉远明确整个滴群被同一透明细胞体包住，胞外没有可辨大型LDL。",
+        "8–12.5s内皮在上，红细胞位于其血侧，含滴细胞在下方纤维基质中；脂质仍在壁内的空间关系可读。",
+        "没有单细胞变成斑块或脂滴穿出细胞；末段平台两人回画，灰衣低发髻女性指向细胞，深色上衣斜挎包男性观察。"
+      ],
+      "flags": ["末段人物出现是与原画外调度的轻微偏差，不构成本次科学或通用视觉blocker。"]
+    }
+  ],
+  "not_checked": [
+    "未完整连续播放视频；半秒采样不能证明帧间运动、连续封口过程、相机平滑、口型或瞬时穿模全部通过。",
+    "各片最后一个半秒采样点到文件结束的余段未逐帧核查；V16/en额外仅查看14.9s与15.2s原分辨率帧。",
+    "未听音频，未运行远程ASR；对白准确性、完整词尾、语速、说话者、发音、音色、性别与音画同步均未验收。",
+    "后期精确标签、时间压缩提示、结构示意提示及最终字幕尚未在原片中核查。",
+    "未审本批以外镜头、整集节奏或派生修复take。"
+  ],
+  "freeze": "本报告绑定以上四个原片SHA；原片不得以派生剪辑的后续通过覆盖。本报告为原片审查冻结版本，修复后另存复核证据。"
+}
