@@ -1,0 +1,35 @@
+{
+  "tests": [
+    {
+      "command": "python -m pytest -q tools/tests/test_visual_usage.py tools/tests/test_reference_use.py tools/tests/test_preview_handoff.py --disable-warnings --maxfail=1",
+      "files": {
+        "tools/tests/test_visual_usage.py": "94fa4af7327256f45b85031af0e37ff71ed7eb0f841269e6a566064b1f2bf7d0",
+        "tools/tests/test_reference_use.py": "08a18779e26a0bda4624b278cae71c08d8e5b7b1ea91bbe9a98f10c5bc574fb7",
+        "tools/tests/test_preview_handoff.py": "c46f6491ad1476ef79b07e073525c9e65c698957bddf31808d9941056fb765ec"
+      },
+      "passed": 94
+    },
+    {
+      "command": "projects/ai_video_management/.venv/Scripts/python.exe -m pytest -q projects/ai_video_management/tests/test_video_review.py --disable-warnings --maxfail=1",
+      "files": {
+        "projects/ai_video_management/tests/test_video_review.py": "ca60213e4434a5526bbad44ae4322c55ee199cb6824b15481d75aabc48b09a73"
+      },
+      "passed": 39
+    }
+  ],
+  "scope": "核对本次屏蔽旧参考与新清单输入的行为。管理后端使用它自己的虚拟环境。",
+  "code": {
+    "tools/visual_usage.py": "8f850f2eff5e91331c5b92be72f2e62f4fc91178477230c40c1836292153824b",
+    "tools/reference_use.py": "3d517dc0e7e6fa66eae40231d831492a75eafba74cc5a5b87ae089b489e0540f",
+    "tools/preview_handoff.py": "9bd717648a2eaaca4933e0bd5d731e4c6ab4e36a23b68cdd3591d4a9d70fa868",
+    "tools/video_review.py": "4d01d3fe2c5860c83c78dc573f0a91717d107c826da6e3f26ccfbc5ce863f430"
+  },
+  "attempt": "合并执行时系统 Python 缺 FastAPI，按项目拆开后 94 和 39 项均通过。",
+  "preSubmission": {
+    "去掉实景声明": "M023R133 @图片1 第一尊 · 湿石水阵实景 缺少或错误填写 seedance.visualUsage，请逐份声明素材用途",
+    "伪称实景为定妆": "M023R133 @图片1 第一尊 · 湿石水阵实景 未按 identity 核准本次上传原件（c54a11bd8860）",
+    "仅预览站位图替代实景": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_lab129/_internal/local/CAM.023/08.png 图像类型或预览与上传用途冲突",
+    "原有视频顶替实景": "ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/lotus_take128/M023/original.mp4 图像类型或预览与上传用途冲突",
+    "加入未复核的旧场景": "M023R133 @图片1 第一尊 · 湿石水阵实景 未按 plate 核准本次上传原件（27df01dc9cb4）"
+  }
+}

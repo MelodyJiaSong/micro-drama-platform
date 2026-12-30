@@ -1,0 +1,58 @@
+ if first:
+  if ff<64:
+   focus=p+xyz(.62,0,.28);cam=p+xyz(2.7-.67*smooth(0,64,ff),-4.51,1.11);lens=36.
+  elif ff<109:
+   focus=p+xyz(3.8,.24,1.44-1.04*smooth(64,109,ff));cam=p+xyz(.44,-2.05,1.03);lens=29.
+  elif ff<181:
+   focus=xyz(1.21+2.98*smooth(109,182,ff),.11,.84-.54*smooth(109,181,ff));cam=focus+xyz(-.69,-4.17,.59);lens=36.
+  elif ff<237:
+   focus=p+xyz(.51,0,.23);cam=focus+xyz(2.46,-3.63,.42);lens=39.
+  elif ff<285:
+   focus=xyz(2.21,.11,1.05);cam=focus+xyz(-1.62+.62*smooth(229,291,ff),-8.97,1.26);lens=34.
+  elif ff<345:
+   u=smooth(277,351,ff);focus=xyz(4.38,.01,.39+.06*u);cam=focus+xyz(-3.33+.53*u,-4.67+.87*u,.62-.2*u);lens=37.
+  elif ff<451:
+   # The master holds through the leap, contact, recoil and landing.
+   u=smooth(338,461,ff)
+   focus=xyz(2.21-.45*pulse(ff,362,398,405,428),-.12,1.04)
+   cam=focus+xyz(-1.72+2.46*u,-8.21-.58*u,.72+.33*u);lens=33.
+  elif ff<525:
+   u=smooth(450,530,ff);focus=xyz(1.78,-.1,.864)
+   cam=focus+xyz(3.83-u,-7.76,.84);lens=34.
+  elif ff<590:
+   u=smooth(521,595,ff);focus=xyz(1.72-1.05*pulse(ff,532,557,562,588),-.15,.72)
+   cam=focus+xyz(.85-1.64*u,-8.02,3.53+.51*u);lens=31.
+  elif ff<661:
+   u=smooth(587,670,ff);focus=xyz(1.92,.05,.937);cam=focus+xyz(1.23-2.06*u,-7.8-.39*u,.85);lens=32.
+  else:
+   focus=p+xyz(1.23,.03,.152);cam=focus+xyz(2.76,-6.9,1.18);lens=35.
+  hits=[400,606]
+ else:
+  # The hero and the distant caster stay in the same frame through the full cast.
+  if ff<92:
+   v=smooth(-10,94,ff)
+   focus=xyz(7.49,.56,1.01);cam=focus+xyz(-10.9+3.17*v,-10.6-2.7*v,2.81-.95*v);lens=28.
+  elif ff<291:
+   v=smooth(63,312,ff)
+   focus=xyz(7.74,.078,1.05);cam=focus+xyz(-2.42+4.93*v,-15.81-1.21*sin(pi*v),1.8-.61*v);lens=29.
+  elif ff<331:
+   u=smooth(290,336,ff);focus=xyz(7.74-3.36*u,.10,1.28)
+   cam=focus+xyz(1.46-1.36*u,-15.68+4.4*u,1.74+.23*u);lens=29.
+  elif ff<411:
+   u=smooth(324,422,ff);focus=xyz(4.244,.05,1.14)
+   cam=focus+xyz(1.86-2.83*u,-9.43-.61*u,.96-.49*u);lens=32.
+  elif ff<517:
+   u=smooth(393,529,ff);focus=xyz(4.183,-.04,1.004)
+   cam=focus+xyz(-2.86+1.84*u,-9.41+.28*u,2.61-1.09*u);lens=33.
+  elif ff<632:
+   u=smooth(512,641,ff)
+   focus=xyz(4.18+.53*u,-.064,1.04);cam=focus+xyz(1.73-2.97*u,-9.73+.39*u,.82+.61*u);lens=34.
+  else:
+   v=smooth(625,719,ff)
+   focus=lerp(p+xyz(2.84,.19,.23),xyz(18.62,.13,.38),v)
+   cam=p+xyz(-5.15,-4.05+1.36*v,2.23+2.15*v);lens=31.
+  hits=[238,325,355,486,578]
+ for hit in hits:
+  elapsed=(ff-hit)/24
+  if 0<elapsed<.29:cam+=xyz(.021,-.026,.026)*sin(23*elapsed)*(1.-elapsed/.29)
+

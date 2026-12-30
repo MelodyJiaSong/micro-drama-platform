@@ -1,0 +1,440 @@
+{
+  "title": "056 整集试剪 · 原景别与声音复核",
+  "name": "门槛上的醉汉",
+  "storyboard": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs",
+    "sha256": "7350966e74a5ec5559e377e1220c51057437a7343677f8874620b1ee1a902297"
+  },
+  "before": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn055_cut",
+    "video": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn055_cut/_internal/86b2e1e38b78/trial.mp4",
+    "sha256": "86b2e1e38b7862fae005da3109cb9036802177a1bf601eef72c0d63f4b780f4c",
+    "items": {
+      "s3_st5": {
+        "title": "S3 · st5 · 一步也走不动",
+        "detail": "逍遥听见醉汉讨酒，垂下眼。醉汉靠着圆柱央求他。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn054_cut/_internal/e58bc516475c/still073.jpg",
+        "subtitle": "哎呀，没酒喝我一步也走不动。你就行行好吧。",
+        "t": 207.33333333333334,
+        "end": 212.16666666666666
+      },
+      "s3_st8": {
+        "title": "S3 · st8 · 一小口",
+        "detail": "醉汉靠着圆柱，抬手比出一小口。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn054_cut/_internal/e58bc516475c/still076.jpg",
+        "subtitle": "拜托嘛，小兄弟。我只要喝一小口就行了。",
+        "t": 217.58333333333334,
+        "end": 221.70833333333334
+      }
+    }
+  },
+  "after": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_cut",
+    "video": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_cut/_internal/36f8abb1e6f8/trial.mp4",
+    "sha256": "36f8abb1e6f8f91cf26a737e8a979d1a6cdcbf6bf571cba82e7e8578cdc01eeb",
+    "items": {
+      "s3_st5": {
+        "title": "S3 · st5 · 一步也走不动",
+        "detail": "醉客求逍遥行行好。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_cut/_internal/36f8abb1e6f8/still073.jpg",
+        "subtitle": "哎呀，没酒喝我一步也走不动。你就行行好吧。",
+        "t": 207.33333333333334,
+        "end": 212.16666666666666
+      },
+      "s3_st8": {
+        "title": "S3 · st8 · 一小口",
+        "detail": "醉客比划着只要一小口。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_cut/_internal/36f8abb1e6f8/still076.jpg",
+        "subtitle": "拜托嘛，小兄弟。我只要喝一小口就行了。",
+        "t": 217.58333333333334,
+        "end": 221.70833333333334
+      }
+    }
+  },
+  "issues": [
+    {
+      "id": "foot",
+      "analysis": {
+        "cause": "三维场景相同，但每条视频单独推断柱径、门槛遮挡和脚的位置。小色点还可能被画成实物。",
+        "precheck": "提交前可检验两张位置图里柱身宽度、门槛两侧、鞋底及石座接触关系是否可辨。回片才能确认模型是否保留这些关系。",
+        "miss": "上次检查验证了机位和空间坐标，未充分检查简图能否让人单看轮廓就认出门槛内外，细小定位点有误入画面的风险。",
+        "prevention": "只保留粗略人物体块。用相邻机位的无字投影对照石座和门槛遮挡，先由独立审稿人辨认谁在门内、脚落在哪里。不能明确辨认就先改参考。",
+        "decision": "沿用 TC-0052，不为单剧新增案例。",
+        "rationale": "现有用例针对固定支撑关系，能发现输入冲突，无法保证生成模型复原。先强化原用例对可辨性的审查。",
+        "evidence": "03:27.33 的 R05 两人看起来在门槛外，和 R04 屈膝坐在堂内石地上的位置对不上。"
+      },
+      "shots": [
+        "s3_st5"
+      ],
+      "problem": "03:27.33 的 R05 两人看起来在门槛外，和 R04 屈膝坐在堂内石地上的位置对不上。",
+      "solution": "已恢复 R05 双人全景，修去靴子旁的绿点。建议下一轮重拍这段，保留 R04 的柱径、石座与门槛内侧落脚点，明确逍遥在堂内。位置图删除单独的彩色脚点。",
+      "materials": [
+        {
+          "label": "R05 · S3 st5–7 · 赖着不肯走",
+          "role": "056 试剪原片",
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/prompt.txt",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "name": "机位位置图",
+              "role": "机位位置图 · 只取空间位置和接触区域，色块不入画",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/01_image1.png",
+              "sha256": "791e0f40838880df9c511c9a86c6bed8eccd5b84843ce9b03498dc7bf31bb4dd",
+              "bytes": 254988,
+              "width": 960,
+              "height": 540
+            },
+            {
+              "tag": "@图片2",
+              "name": "李逍遥全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/02_image2.jpg",
+              "sha256": "64d5f10ecf3bf3a9406cc04193b3e23ff46bf4ec3c9ccf2fc50322dfcc86e640",
+              "bytes": 112572,
+              "width": 1536,
+              "height": 808
+            },
+            {
+              "tag": "@图片3",
+              "name": "李逍遥近照",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/03_image3.jpg",
+              "sha256": "93a23b54a5a2189493ea7e5e553231c2c216c42819a1db4b8aed36ba35d5544c",
+              "bytes": 250369,
+              "width": 1122,
+              "height": 1402
+            },
+            {
+              "tag": "@图片4",
+              "name": "店巾",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/04_image4.jpg",
+              "sha256": "fdb8287c53a03dffa0dc463f4ded7ad32eb7b7a4b5346ad2cc13287060cafa29",
+              "bytes": 368687,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片5",
+              "name": "酒剑仙全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/05_image5.jpg",
+              "sha256": "4af520289373af4dc032b60706d3e0b210e9b5337a20daf22a0fe4a37294421a",
+              "bytes": 129534,
+              "width": 1536,
+              "height": 910
+            },
+            {
+              "tag": "@图片6",
+              "name": "随身葫芦",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/06_image6.jpg",
+              "sha256": "3ca76aa377856310d6e63b3da397a761d7678581df6e3f58f00cfedb297e5c15",
+              "bytes": 245342,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片7",
+              "name": "院落 BG25",
+              "role": "只取建筑和场景美术",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/07_image7.jpg",
+              "sha256": "6e30280e5c3614206e9e4618f05199f4b4ac0f4121704d6abfc579ca70e67fb9",
+              "bytes": 432514,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@音频1",
+              "name": "酒剑仙声样",
+              "role": "只取说话音色",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/08_audio1.mp3",
+              "sha256": "01613caf80aaffa51d32cb4de77c9feabebf6e9b74da03da325371e87288b3cd",
+              "bytes": 242540
+            },
+            {
+              "tag": "@音频2",
+              "name": "李逍遥声样",
+              "role": "只取说话音色",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/09_audio2.mp3",
+              "sha256": "c3fc3a9b83f912af91e7bdda07430a6aa5f5857ac1269b13aeb3b52af6b54572",
+              "bytes": 147756
+            }
+          ],
+          "promptHash": "58baf1415dac699265714d3ea3995e3b0d16d3eeb3ce26905f2518d517cdb0d5",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/inn056/R05/original.mp4",
+          "model": "Seedance 2.5",
+          "spec": "720p · 220 积分",
+          "videoHash": "c4a7154fe68db20cac6ca7a1e24493ae7d605bd935bc31e3c01d8e7a7167a226"
+        }
+      ],
+      "state": "pending",
+      "origin": "user",
+      "groups": [
+        "P01"
+      ],
+      "missing": "仅为建议，下轮参考与清单尚未准备，未获出片授权。"
+    },
+    {
+      "id": "knock",
+      "analysis": {
+        "cause": "原片在抬脚时带有木响。",
+        "precheck": "生成前能指出地面与拟发声物体，不能提前听见模型的实际输出。",
+        "miss": "原稿没有同时交代脚下材质和声音来源。",
+        "prevention": "脚下写明石板，靴子不踢门槛。回片同时检查动作与声音，保留自然衣料声。",
+        "decision": "不新增专项用例。",
+        "rationale": "音色和材质需要结合剧情及实际音轨判断，不把一个音效扩大为跨剧本规则。",
+        "evidence": "声音复核通过，仍能听到“没酒喝”起音略亮。"
+      },
+      "shots": [
+        "s3_st5"
+      ],
+      "problem": "讨酒时两声木响和脚下石地不符。055 压低了撞击声，原动作与声音仍需一起核对。",
+      "solution": "减轻 03:12–03:14 的画外脚步，移除讨酒段对白间的碰响，保留原混音的底乐。“哎呀”衔接前版原声，“你赶快走吧”保留完整尾字。",
+      "materials": [
+        {
+          "label": "R05 · S3 st5–7 · 赖着不肯走",
+          "role": "056 试剪原片",
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/prompt.txt",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "name": "机位位置图",
+              "role": "机位位置图 · 只取空间位置和接触区域，色块不入画",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/01_image1.png",
+              "sha256": "791e0f40838880df9c511c9a86c6bed8eccd5b84843ce9b03498dc7bf31bb4dd",
+              "bytes": 254988,
+              "width": 960,
+              "height": 540
+            },
+            {
+              "tag": "@图片2",
+              "name": "李逍遥全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/02_image2.jpg",
+              "sha256": "64d5f10ecf3bf3a9406cc04193b3e23ff46bf4ec3c9ccf2fc50322dfcc86e640",
+              "bytes": 112572,
+              "width": 1536,
+              "height": 808
+            },
+            {
+              "tag": "@图片3",
+              "name": "李逍遥近照",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/03_image3.jpg",
+              "sha256": "93a23b54a5a2189493ea7e5e553231c2c216c42819a1db4b8aed36ba35d5544c",
+              "bytes": 250369,
+              "width": 1122,
+              "height": 1402
+            },
+            {
+              "tag": "@图片4",
+              "name": "店巾",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/04_image4.jpg",
+              "sha256": "fdb8287c53a03dffa0dc463f4ded7ad32eb7b7a4b5346ad2cc13287060cafa29",
+              "bytes": 368687,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片5",
+              "name": "酒剑仙全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/05_image5.jpg",
+              "sha256": "4af520289373af4dc032b60706d3e0b210e9b5337a20daf22a0fe4a37294421a",
+              "bytes": 129534,
+              "width": 1536,
+              "height": 910
+            },
+            {
+              "tag": "@图片6",
+              "name": "随身葫芦",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/06_image6.jpg",
+              "sha256": "3ca76aa377856310d6e63b3da397a761d7678581df6e3f58f00cfedb297e5c15",
+              "bytes": 245342,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片7",
+              "name": "院落 BG25",
+              "role": "只取建筑和场景美术",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/07_image7.jpg",
+              "sha256": "6e30280e5c3614206e9e4618f05199f4b4ac0f4121704d6abfc579ca70e67fb9",
+              "bytes": 432514,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@音频1",
+              "name": "酒剑仙声样",
+              "role": "只取说话音色",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/08_audio1.mp3",
+              "sha256": "01613caf80aaffa51d32cb4de77c9feabebf6e9b74da03da325371e87288b3cd",
+              "bytes": 242540
+            },
+            {
+              "tag": "@音频2",
+              "name": "李逍遥声样",
+              "role": "只取说话音色",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R05/upload/09_audio2.mp3",
+              "sha256": "c3fc3a9b83f912af91e7bdda07430a6aa5f5857ac1269b13aeb3b52af6b54572",
+              "bytes": 147756
+            }
+          ],
+          "promptHash": "58baf1415dac699265714d3ea3995e3b0d16d3eeb3ce26905f2518d517cdb0d5",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/inn056/R05/original.mp4",
+          "model": "Seedance 2.5",
+          "spec": "720p · 220 积分",
+          "videoHash": "c4a7154fe68db20cac6ca7a1e24493ae7d605bd935bc31e3c01d8e7a7167a226"
+        }
+      ],
+      "state": "edited",
+      "origin": "user"
+    },
+    {
+      "id": "post",
+      "analysis": {
+        "cause": "三维场景相同，但每条视频单独推断柱径、门槛遮挡和脚的位置。小色点还可能被画成实物。",
+        "precheck": "提交前可检验两张位置图里柱身宽度、门槛两侧、鞋底及石座接触关系是否可辨。回片才能确认模型是否保留这些关系。",
+        "miss": "上次检查验证了机位和空间坐标，未充分检查简图能否让人单看轮廓就认出门槛内外，细小定位点有误入画面的风险。",
+        "prevention": "只保留粗略人物体块。用相邻机位的无字投影对照石座和门槛遮挡，先由独立审稿人辨认谁在门内、脚落在哪里。不能明确辨认就先改参考。",
+        "decision": "沿用 TC-0052，不为单剧新增案例。",
+        "rationale": "现有用例针对固定支撑关系，能发现输入冲突，无法保证生成模型复原。先强化原用例对可辨性的审查。",
+        "evidence": "03:37.58 切至 R06，右柱变细，靴子和袍摆搭到门槛，逍遥更靠近镜头。"
+      },
+      "shots": [
+        "s3_st8"
+      ],
+      "problem": "03:37.58 切至 R06，右柱变细，靴子和袍摆搭到门槛，逍遥更靠近镜头。",
+      "solution": "先保留 R06 全景供对照。建议待上个镜头站位确定后，以同一根柱子、石座和靴子接地点为准补拍，走位一致再切反应。",
+      "materials": [
+        {
+          "label": "R06 · S3 st8–9 · 只讨一小口",
+          "role": "056 试剪原片",
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/prompt.txt",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "name": "机位位置图",
+              "role": "机位位置图 · 只取空间位置和接触区域，色块不入画",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/01_image1.png",
+              "sha256": "bf0e995ff1f4e179bbd659fa781cc62be63947d5f6385ffdbe00d804edd0c73a",
+              "bytes": 264489,
+              "width": 960,
+              "height": 540
+            },
+            {
+              "tag": "@图片2",
+              "name": "李逍遥全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/02_image2.jpg",
+              "sha256": "64d5f10ecf3bf3a9406cc04193b3e23ff46bf4ec3c9ccf2fc50322dfcc86e640",
+              "bytes": 112572,
+              "width": 1536,
+              "height": 808
+            },
+            {
+              "tag": "@图片3",
+              "name": "李逍遥近照",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/03_image3.jpg",
+              "sha256": "93a23b54a5a2189493ea7e5e553231c2c216c42819a1db4b8aed36ba35d5544c",
+              "bytes": 250369,
+              "width": 1122,
+              "height": 1402
+            },
+            {
+              "tag": "@图片4",
+              "name": "店巾",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/04_image4.jpg",
+              "sha256": "fdb8287c53a03dffa0dc463f4ded7ad32eb7b7a4b5346ad2cc13287060cafa29",
+              "bytes": 368687,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片5",
+              "name": "酒剑仙全身",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/05_image5.jpg",
+              "sha256": "4af520289373af4dc032b60706d3e0b210e9b5337a20daf22a0fe4a37294421a",
+              "bytes": 129534,
+              "width": 1536,
+              "height": 910
+            },
+            {
+              "tag": "@图片6",
+              "name": "随身葫芦",
+              "role": "只取身份与造型或道具形制",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/06_image6.jpg",
+              "sha256": "3ca76aa377856310d6e63b3da397a761d7678581df6e3f58f00cfedb297e5c15",
+              "bytes": 245342,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@图片7",
+              "name": "院落 BG25",
+              "role": "只取建筑和场景美术",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/07_image7.jpg",
+              "sha256": "6e30280e5c3614206e9e4618f05199f4b4ac0f4121704d6abfc579ca70e67fb9",
+              "bytes": 432514,
+              "width": 1536,
+              "height": 864
+            },
+            {
+              "tag": "@音频1",
+              "name": "酒剑仙声样",
+              "role": "只取说话音色",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn056_inputs/_internal/R06/upload/08_audio1.mp3",
+              "sha256": "01613caf80aaffa51d32cb4de77c9feabebf6e9b74da03da325371e87288b3cd",
+              "bytes": 242540
+            }
+          ],
+          "promptHash": "3733950b8eefa57c4ec9f0fce922cdf3acc7e89260ca31c9a919d86590b5bc36",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/inn056/R06/original.mp4",
+          "model": "Seedance 2.5",
+          "spec": "720p · 120 积分",
+          "videoHash": "e81445670929a914b8619f604e50af7519f3a758290f9da27766aae8962d79df"
+        }
+      ],
+      "state": "pending",
+      "origin": "user",
+      "groups": [
+        "P02"
+      ],
+      "missing": "仅为建议，下轮参考与清单尚未准备，未获出片授权。"
+    }
+  ],
+  "at": "2026-12-25T08:25:37+00:00"
+}

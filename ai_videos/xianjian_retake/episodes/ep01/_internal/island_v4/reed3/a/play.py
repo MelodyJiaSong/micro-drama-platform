@@ -1,0 +1,978 @@
+# -*- coding:utf-8 -*-
+# Motion study 01. All lengths in metres, Z up. Camera and solid geometry are shared by the blend and the playblast.
+import bpy, math, random, json, sys, os
+from pathlib import Path
+from mathutils import Vector as V, Matrix as M, Quaternion as Q
+from math import sin,cos,sqrt,pi,atan2,exp
+import numpy as np
+here=Path(__file__).parent;os.chdir(here)
+fps=24; end=300
+def xyz(a=0,b=0,c=0):return V((a,b,c))
+X=xyz(1);Y=xyz(0,1);Z=xyz(0,0,1);O=xyz()
+def clamp(x,a=0.,b=1.):return max(a,min(x,b))
+def smooth(a,b,x):
+ t=clamp((x-a)/(b-a));return t*t*(3-2*t)
+def pulse(t,a,b,c,d):return smooth(a,b,t)*(1-smooth(c,d,t))
+def lerp(a,b,w):return a+(b-a)*w
+def move(t,arr):
+ if t<=arr[0][0]:return arr[0][1]
+ for i in range(1,len(arr)):
+  b,q=arr[i];a,p=arr[i-1]
+  if t<=b:
+   z=(t-a)/(b-a)
+   c,r=arr[max(0,i-2)];d,s=arr[min(i+1,len(arr)-1)]
+   m=(q-r)*(b-a)/(b-c) if i>1 else (p-p)
+   n=(s-p)*(b-a)/(d-a) if i+1<len(arr) else (q-q)
+   return lerp(p,q,z*z*(3-2*z))+z*(1-z)*((1-z)*m-z*n)
+ return arr[-1][1]
+def rx(x):return M.Rotation(x,3,'X')
+def ry(x):return M.Rotation(x,3,'Y')
+def rz(x):return M.Rotation(x,3,'Z')
+I=M.Identity(3)
+def tf(p=O,r=I):return M.Translation(p)@r.to_4x4()
+def orient(z,x=X):
+ z=z.normalized()
+ if abs(z.dot(x.normalized()))>.985:x=Y if abs(z.y)<.96 else Z
+ y=z.cross(x).normalized()
+ return M((y.cross(z),y,z)).transposed()
+def axis(a,x=X):
+ v=a.normalized()
+ if v.length<.99:return I
+ return orient(v,x)
+def norm(a):return a.normalized()
+def compose(p,r=I,scale=(1,1,1)):
+ return M.LocRotScale(p,r,V(scale))
+def spin(k):return pi*2*k
+# palette: neutral clay, pooled shadow, two restrained motion accents
+clay=(.875,.91,.915);face=(.99,.952,.85);trim=(.49,.64,.675);hem=(.76,.813,.81);ink=(.14,.20,.245);jade=(.052,.356,.326);hair=(.13,.185,.228);sole=(.17,.237,.27)
+silver=(.76,.82,.79);ghost=(.077,.243,.207);robe=(.058,.145,.139);horn=(.065,.105,.136);violet=(.50,.341,.685,.71);spell=(.768,.695,.93,1.12);fu=(.528,.764,.869,.247);gold=(1.,.79,.32,1.9);fog=(.666,.79,.84)
+# local mesh forms: closed lathed shapes. flat normals on rocks, soft normals on cloth
+shapes={};objects={};tape={};static=[];refmap={}
+def addmesh(name,v,f,soft=False):
+ shapes[name]=(v,f,soft)
+def revolve(name,profiles,n=14,soft=True,offset=0):
+ v=[];f=[]
+ for ring in profiles:
+  z,a,b,*zxy=ring;px,py=zxy if zxy else (0,0)
+  v.extend([(px+a*cos(spin(i/n)+offset),py+b*sin(spin(i/n)+offset),z)for i in range(n)])
+ for j in range(len(profiles)-1):
+  for i in range(n):
+   a=j*n+i;b=j*n+(i+1)%n;f.append((a,b,b+n,a+n))
+ f.append(tuple(reversed(range(n))));f.append(tuple(range(len(v)-n,len(v))))
+ addmesh(name,v,f,soft)
+revolve('ovoid',[(sin(p),cos(p),cos(p)) for p in np.linspace(-1.559,1.559,10)],16)
+revolve('rod',[(-.5,1,1),(.5,1,1)],10)
+revolve('taper',[(-.5,.96,.96),(-.36,1.,1.),(.37,.76,.76),(.5,.61,.61)],12)
+revolve('thorn',[(-.5,1.,1.),(-.31,.96,.96),(.5,.005,.005)],9)
+revolve('box',[(-.5,.707107,.707107),(.5,.707107,.707107)],4,False,pi*.25)
+revolve('skull',[(-.128,.035,.046,.04,0),(-.102,.071,.079,.025,0),(-.052,.098,.094,.013,0),(.008,.104,.103,.006,0),(.084,.095,.092,-.004,0),(.121,.061,.066,-.008,0),(.134,.023,.025,-.014,0)],20)
+revolve('boots',[(-.001,.131,.055,.045,0),(.021,.15,.062,.057,0),(.05,.148,.065,.057,0),(.077,.125,.061,.039,0),(.103,.075,.052,.01,0),(.138,.06,.052,-.004,0)],16)
+revolve('chest',[(-.055,.114,.148),(.115,.107,.143),(.241,.121,.164,.015,0),(.379,.127,.199,.014,0),(.466,.102,.207),(.505,.079,.14),(.53,.066,.082)],20)
+revolve('pants',[(-.55,.077,.074),(-.38,.09,.082),(0,.085,.083),(.28,.067,.067),(.55,.068,.068)],14)
+revolve('sleeve',[(-.56,.087,.086),(-.414,.097,.094),(.02,.088,.091),(.32,.08,.093),(.5,.099,.098),(.531,.091,.093)],14)
+
+revolve('coat',[(-.29,.185,.229,-.06,0),(-.235,.167,.215,-.043,0),(-.03,.143,.19,-.012,0),(.086,.111,.152)],18)
+revolve('wrap',[(-.07,.123,.166),(-.046,.13,.17),(.047,.122,.164),(.063,.113,.163)],18)
+revolve('cuff',[(-.273,.087,.087),(-.247,.087,.087),(-.196,.08,.079),(.061,.071,.068),(.481,.056,.055),(.535,.049,.049)],20)
+
+# A straight, two edged forged jian. Cross-section from edge to spine, tip, double shoulders and waisted handguard.
+bladeStations=[(-1.07,.127,.030),(-.92,.127,.030),(-.82,.123,.029),(.55,.104,.026),(1.006,.088,.022),(1.308,.064,.017),(1.55,.0005,.001)]
+def panel(key,pp):
+ v=[];f=[]
+ for j,(x,d,w) in enumerate(bladeStations):
+  v.extend([(x,y*d,z*w) for y,z in pp])
+  if j:
+   a=j*2;f.append((a-2,a,a+1,a-1))
+ addmesh(key,v,f)
+for i,(a,b)in enumerate([((0,1),(.13,.79)),((.13,.79),(.78,.43)),((.78,.43),(1,0))]):
+ for side in [-1,1]:
+  for z in [-1,1]:
+   panel('facet'+str((i,side,z)),[(side*y,z*k)for y,k in [a,b][::side*z]])
+# Cloud scrolls and faceted quillons
+def emboss(key,points,h):
+ n=len(points);v=[];f=[]
+ x=sum(a for a,b in points)/n;y=sum(b for a,b in points)/n
+ for j,(a,b) in enumerate([(.76,-1),(1,-.45),(1,.45),(.76,1)]):
+  v.extend([(x+(u-x)*a,y+(w-y)*a,b*h) for u,w in points])
+  if j:
+   for k in range(n):
+    f.append(((j-1)*n+k,(j-1)*n+(k+1)%n,j*n+(k+1)%n,j*n+k))
+ f.extend([tuple(reversed(range(n))),tuple(range(n*3,n*4))])
+ addmesh(key,v,f)
+emboss('guard',[(-1.154,0),(-1.114,-.133),(-1.019,-.222),(-.953,-.237),(-.88,-.215),(-.972,-.177),(-1.012,-.117),(-.988,-.073),(-.88,0),(-.988,.073),(-1.012,.117),(-.972,.177),(-.88,.215),(-.953,.237),(-1.019,.222),(-1.114,.133)],.061)
+emboss('seal',[(-1.177,0),(-1.064,-.093),(-.866,0),(-1.064,.093)],.071)
+emboss('eyelet',[(-1.125,0),(-1.064,-.058),(-.933,0),(-1.064,.058)],.079)
+emboss('stone',[(-1.101,0),(-1.053,-.035),(-.981,0),(-1.053,.035)],.084)
+emboss('pommel',[(-1.682,-.036),(-1.64,-.079),(-1.56,-.068),(-1.504,0),(-1.56,.068),(-1.64,.079),(-1.682,.036)],.044)
+def mesh(n,geo,col,p,r=I,sc=(1,1,1),group='world'):
+ # Exclude the same decoration layers as the second recorded pass.
+ if str(n).startswith(('skirt','train','mane','ribbon','branch','mistPine','treeStem','crack','fracture')):return
+ if str(n).startswith('start'):p=p-Z*6
+ k=group+'/'+str(n)
+ if k not in objects:objects[k]=(geo,col,group)
+ m=compose(p,r,sc)
+ if FRAME<0:static.append((k,m))
+ else:tape[k]=m
+def geom(g):
+ def emit(n,kind,col,p,r=I,sc=(1,1,1)):mesh(n,kind,col,p,r,sc,g)
+ return emit
+def link(fn,n,a,b,rad,c,shape='rod',guide=X):
+ d=b-a
+ if d.length<.00005:return
+ ra,rb=(rad,rad)if isinstance(rad,(float,int))else rad
+ fn(n,shape,c,(a+b)/2,axis(d,guide),(ra,rb,d.length))
+def ell(fn,n,p,sc,c,r=I):fn(n,'ovoid',c,p,r,sc)
+def strip(fn,k,points,width,c,orientv=Y,thickness=.013):
+ for i,(a,b)in enumerate(zip(points,points[1:])):
+  w=width[i]if isinstance(width,list)else width
+  link(fn,k+str(i),a,b,(w,thickness),c,'taper',orientv)
+def two(a,b,L1,L2,dir):
+ v=b-a;d=max(.00001,v.length);u=v/d
+ n=norm(dir-u*dir.dot(u));h=clamp((d*d+L1*L1-L2*L2)/(2*d),-.97*L1,L1)
+ return a+u*h+n*sqrt(max(0,L1*L1-h*h))
+
+revolve('ball',[(sin(a),cos(a),cos(a)) for a in np.linspace(-pi/2+.0001,pi/2-.0001,33)],48)
+revolve('limb',[(-.5,.99,.99),(-.45,1.,1.),(.46,1.,1.),(.5,.99,.99)],28)
+prev_pole={}
+def neutral(fn,side,a,target,pole,foe=False):
+ # A fixed elbow-to-sphere span includes the distance from wrist to palm centre.
+ L,H,arm_rad,r,colour=(.440,.414,.079,.105,(.196,.421,.344)) if foe else (.302,.333,.050,.069,clay)
+ delta=target-a
+ axis0=norm(delta)
+ dist=clamp(delta.length,.163,L+H-.00065)
+ point=a+axis0*dist
+ # Transport the elbow plane and limit orientation flips at extension.
+ def planar(vec):return vec-axis0*vec.dot(axis0)
+ bend=norm(planar(pole))
+ last=prev_pole.get((foe,side))
+ if last is not None:
+  old=norm(planar(last))
+  if old.length>.9:
+   theta=atan2(axis0.dot(old.cross(bend)),old.dot(bend))
+   bend=Q(axis0,clamp(theta,-.50,.50))@old
+ if bend.length<.9:bend=norm(planar(Y))
+ prev_pole[foe,side]=bend
+ along=(dist*dist+L*L-H*H)/(2*dist)
+ e=a+axis0*along+bend*sqrt(max(0,L*L-along*along))
+ tag=('dark' if foe else 'light')+str(side)
+ upper=ghost if foe else clay
+ up_r=.127 if foe else .076
+ link(fn,'upper_'+tag,a,e,up_r,upper,'limb')
+ fn('elbow_'+tag,'ball',upper,e,I,(up_r,)*3)
+ link(fn,'span_'+tag,e,point,arm_rad,upper,'limb')
+ fn('ball_'+tag,'ball',colour,point,I,(r,)*3)
+ return point
+
+
+end=300
+# Coordinates in metres. A faceless stunt proxy and two botanical training targets.
+FRAME=-1; states=[];cams=[];probe=[];over=[];T=1e6
+rec=json.loads((here.parent/'plan.json').read_text('utf8'))[here.name]
+land=geom('Ground');wood=geom('Grove');fig=geom('Stunt');tool=geom('Single blade');bud=geom('Leaf');linkage=geom('Tethers');stone=geom('Basin')
+rad=pi/180
+def flow(t,r):
+ if t<=r[0][0]:return r[0][1:]
+ for i,(a,*u) in enumerate(r[:-1]):
+  b,*v=r[i+1]
+  if t<=b:
+   x=(t-a)/(b-a);l,*w=r[max(0,i-1)];h,*z=r[min(len(r)-1,i+2)]
+   def slope(a,b):return 0. if a*b<=0 else 2*a*b/(a+b)
+   result=[]
+   for j,k in enumerate(v):
+    d=(k-u[j])/(b-a)
+    m=slope((u[j]-w[j])/max(.00001,a-l),d)if i else 0
+    n=slope(d,(z[j]-k)/max(.00001,h-b)) if i<len(r)-2 else 0
+    result.append(lerp(u[j],k,x*x*(3-2*x))+x*(1-x)*(b-a)*((1-x)*m-x*n))
+   return result
+ return r[-1][1:]
+def Vt(t,keys):return V(flow(t,keys))
+def arc(t,x,y,u,v):return lerp(x,y,smooth(u,v,t))
+def frame(fn,key,p,s,c,r=I):fn(key,'box',c,p,r,s)
+def tuft(name,fn,p,d,l,w,clr,up=Z):
+ u=norm(d);side=norm(up.cross(d))
+ if not side.length:side=Y
+ r=M((u,side,u.cross(side))).transposed()
+ fn(name,'sheet',clr,p,r,(l,w,w))
+v=[];faces=[]
+for i in range(8):
+ f=i/7;w=.023+sin(pi*f)**.78
+ for j in range(5):
+  y=(j-2)/2
+  v.append((f,y*w,.4*sin(pi*f)-.18*y*y*w-.22*f))
+  if j and i:
+   a=i*5+j;faces.append((a-6,a-1,a,a-5))
+addmesh('sheet',v,faces,False)
+revolve('leafBlock',[(-.53,.15,.11),(-.31,.86,.19),(.08,1,.29),(.36,.69,.226),(.55,.018,.015)],9)
+revolve('knot',[(-.48,.57,.6),(-.23,.97,1),(.18,.94,.91),(.33,.72,.74),(.47,.46,.52)],10,False)
+revolve('palm',[(-.5,.86,.89),(-.13,.82,.85),(.31,.78,.77),(.5,.59,.66)],10,False)
+revolve('back',[(-.195,.03,.07),(-.148,.084,.144),(-.032,.097,.155),(.098,.080,.123),(.156,.045,.069)],14)
+revolve('steel',[(.072,.031,.014),(.157,.034,.015),(.60,.033,.012),(.81,.028,.011),(.912,.0001,.0001)],6,False)
+teal=(.039,.235,.264);clay=(.955,.971,.99);linen=(.78,.844,.876);shade=(.193,.299,.361)
+gold=(.91,.55,.167);brass=(.51,.29,.15);bronze=(.29,.275,.174);bark=(.255,.329,.336);soil=(.47,.527,.530);dark=(.11,.185,.197)
+bowl=(.215,.525,.53);rush=(.149,.412,.366);moss=(.28,.447,.389);wool=(.64,.717,.733)
+def human(t,legs,arm,foot,mode=0):
+ x,y,z,tilt,spin0,look=flow(t,legs)
+ if take=='c':
+  u=pulse(t,3.852,4.56,8.23,9.614)
+  x-=.242*u+.334*smooth(11.62,12.32,t);y-=.095*u
+ if take=='b':
+  b0=pulse(t,8.28,9.24,9.68,10.73)
+  x-=.358*b0
+  shock=pulse(t,11.302,11.481,11.515,11.945)
+  tilt+=9*pulse(t,1.103,1.32,1.39,1.557)-9*pulse(t,1.36,1.52,1.61,1.849)-21*shock
+  spin0-=19*shock
+  look-=21*shock
+  z-=.075*shock
+ x+=approach(t)
+ left,right=foot
+ # Translate each support at touchdown, and keep it planted through push off.
+ if take in 'bc':
+  def fix(points):
+   ret=[]
+   for j,r in enumerate(points):
+    time,loc,*other=r;dx=approach(time)
+    if ret and points[j-1][1:5]==r[1:5]:dx=ret[-1][1]-loc
+    ret.append((time,loc+dx,*other))
+   return ret
+  left,right=fix(left),fix(right)
+ if take=='a':
+  thrust=pulse(t,5.365,5.792,5.867,6.42)
+  tilt+=25*thrust;spin0+=23*thrust;z-=.089*thrust;x+=.173*thrust
+ points=[];joints=[]
+ for seq,i in [(left,1),(right,-1)]:
+  (u,v,h,az)=seq[0][1:];al=0
+  for j in range(len(seq)-1):
+   a,*a0=seq[j];b,*b0=seq[j+1];a0=a0[:4]
+   if t<a:break
+   if t>b:u,v,h,az=b0[:4];continue
+   f=(t-a)/(b-a);q=f*f*(3-2*f)
+   rise=b0[4]if len(b0)==5 else 0.
+   u,v,h,az=[lerp(a0[k],b0[k],q) for k in range(4)]
+   h+=rise*(sin(pi*f)**1.22);al=rise*1.54*sin(2*pi*f);break
+  points.append([xyz(u,v,h),rz(az*rad)@ry(al)])
+ p=xyz(x,y,z);tor=rz(spin0*rad)@ry(tilt*rad)
+ for (ank,B),i in zip(points,(1,-1)):
+  if take=='b':ank.x-=.358*pulse(t,8.28,9.24,9.68,10.73)
+  if take=='c':ank.x-=.225*pulse(t,3.87,4.58,8.87,9.672)+.334*smooth(11.62,12.32,t)
+  j=p+tor@xyz(0,.093*i,0)
+  if ank.z<.009 and (ank+Z*.1-j).length>.908:
+   # Maintain the contact patch through the push-off, let the non-support leg follow the hip.
+   keep=ank.z;delta=ank-j;rad0=sqrt(max(.03,.908**2-(delta.z+.1)**2))
+   if delta.xy.length>rad0:
+    v=delta.xy.normalized()*rad0;ank.x=j.x+v[0];ank.y=j.y+v[1]
+   continue
+  if (ank+Z*.1-j).length>.908:
+   d=norm((ank+Z*.1)-j);a=j+d*.908-Z*.1
+   ank.x=a.x;ank.y=a.y;ank.z=max(.002,a.z)
+ def pos(a,b,c):return p+tor@xyz(a,b,c)
+ fig('tunic','chest',clay,p,tor)
+ fig('hips','coat',linen,p,tor,(.93,.98,.62))
+ fig('belt','wrap',teal,pos(0,0,.064),tor,(1.,1.,.65))
+ # Single narrow carry pouch attached rigidly to the same side of the belt.
+ fig('satchel','back',(.376,.486,.517),pos(-.167,.118,.212),tor@rx(-.17),(.87,.79,.84))
+ link(fig,'collar',pos(0,0,.435),pos(0,0,.602),.068,linen)
+ hr=rz(spin0*.38*rad+(headturn if take in 'efgh' else 0.))@ry(look*rad)
+ head=pos(.023,0,.645)
+ fig('mask','skull',clay,head,hr)
+ ell(fig,'facing',head+hr@xyz(.094,0,-.012),(.016,.066,.013),shade,hr)
+ fig('neckband','rod',shade,pos(0,0,.528),tor,(.078,.081,.038))
+ a,b,c,beta,gamma,ad,bd,cd=flow(t,arm)
+ for j,((at,B),i) in enumerate(zip(points,(1,-1))):
+  k=str(i);r=at+B@xyz(0,0,.10);l=p+tor@xyz(0,.093*i,0)
+  kne=two(l,r,.475,.464,xyz(.94,.37*i+.36*sin(spin0*rad),.04))
+  link(fig,'leg'+k,l,kne,(1.1,1.1),linen,'pants',X)
+  ell(fig,'kneecap'+k,kne,(.081,.074,.078),linen)
+  link(fig,'shin'+k,kne,r,(.92,.97),wool,'cuff',X)
+  link(fig,'boot top'+k,lerp(kne,r,.37),r,.061,shade,'taper')
+  fig('shoe'+k,'boots',shade,at,B)
+  ell(fig,'pad'+k,at+B@xyz(.055,0,.016),(.155,.061,.017),dark,B)
+  shoulder=pos(.018,i*.207,.426)
+  ell(fig,'shoulder'+k,shoulder,(.085,.084,.091),clay,tor)
+  target=p+(xyz(ad,bd,cd)if i==1 else xyz(a,b,c))
+  ball=neutral(fig,i,shoulder,target,xyz(-.62,i*.94,-.96))
+  if i==-1:grip=ball
+  joints.append([*at,*kne,*ball])
+ direction=rz(gamma*rad)@ry(-beta*rad)@X
+ orientblade=axis(direction,Z if abs(direction.z)<.99 else X)
+ # Solid proxy for blade. Elbow and palm use fixed-radius joints.
+ tool('blade','steel',(.845,.889,.917),grip,orientblade)
+ link(tool,'spine',grip+direction*.122,grip+direction*.817,.013,shade)
+ link(tool,'hilt',grip-direction*.186,grip+direction*.125,.024,dark)
+ ell(tool,'pommel',grip-direction*.178,(.035,)*3,brass)
+ tool('quillon','ovoid',gold,grip+direction*.097,orientblade,(.123,.046,.022))
+ tip=grip+direction*.912
+ return p,head,grip,direction,tip,joints
+def target(prefix,center,R,radius,flex=0.,collapse=0.,big=False):
+ emerald=(.056,.334,.236)if big else (.27,.525,.122)
+ lime=(.14,.49,.296)if big else (.53,.708,.19)
+ colors=[emerald,lime,(.1,.413,.261)if big else(.41,.605,.156)]
+ def rel0(x,y,z):return center+R@xyz(x,y,z)*radius
+ ell(bud,prefix+'heart',center,(radius*.65,radius*.71,radius*.65),dark,R)
+ for i in [-1,1]:
+  j=str(i)
+  ell(bud,prefix+'socket'+j,rel0(-.575,i*.256,.066),(radius*.113,radius*.158,radius*.10),dark,R)
+  ell(bud,prefix+'eye'+j,rel0(-.68,i*.252,.067),(radius*.06,radius*.104,radius*.068),(.985,.353,.037,.36),R@rx(-.26*i))
+  for k in [-1,1]:
+   a=rel0(.24*k,.26*i,-.34);b=rel0(.49*k,i*.46,-.69);c=rel0(.69*k-i*.058,.57*i,-.93)
+   link(bud,prefix+'l'+j+str(k),a,b,.135*radius,bronze,'taper')
+   link(bud,prefix+'f'+j+str(k),b,c,.097*radius,brass,'taper')
+ for ring in [0,1]:
+  for j in range(8):
+   phi=pi*2*(j+.5*ring)/8
+   z1=.21+ring*.44;w=rz(phi)@X;open0=.30*flex+.27*collapse
+   u=.96+open0-ring*.235
+   climb= -.50+.25*ring+flex*.54
+   off=(.13 if ring else .01)*sin(phi*4+t*3.5)
+   if 2.0<phi<4.3:climb-=.29 if ring==0 else -.36
+   ori=norm(w*u+Z*(climb+off))
+   ori=R@ori
+   at=center+R@(w*(u*.59)+Z*(z1+climb*.51-.113))*radius
+   bud(prefix+str(ring)+'scale'+str(j),'leafBlock',colors[(j+ring)%3],at,axis(ori,R@rz(phi)@Y),(radius*(.32+.14*ring),radius*.59,radius*(1.04-.23*ring)))
+ tuft(prefix+'point',bud,rel0(0,0,.51),R@xyz(.43,.01,.81),radius*.85,radius*.26,lime,R@X)
+ if big:
+  for k in [-1,1]:
+   for j in range(9):
+    def curl(f):
+     u=1.8*pi*f;return rel0(.06+.28*sin(u)*f,k*(.36+.26*sin(u)*(.8-.48*f)),.51+.74*f-.22*f*cos(u))
+    link(bud,prefix+'roll'+str(k)+'_'+str(j),curl(j/9),curl((j+1)/9),radius*(.084-.005*j),lime,'taper')
+def ground():
+ rng=random.Random(193)
+ frame(land,'level',xyz(16,0,-.17),(108,77,.34),soil)
+ for i in range(150):
+  p=xyz(rng.uniform(-20,29),rng.uniform(3.5,23),0);r=rng.uniform(.12,.44);h=rng.uniform(7,12)
+  b=p+xyz(rng.uniform(-1,1),.32,h)
+  link(wood,'ash'+str(i),p-Z*.4,b,r,(.324,.43,.431) if i%3 else bark,'palm')
+  if i%3==0:ell(wood,'cap'+str(i),b-Z*1.6,(3,3,1.7),moss)
+  if i<55:
+   ell(wood,'outcrop'+str(i),p,(r*4,r*3,r*2.8),(.36,.435,.46),rz(i))
+   for j in range(6):tuft('fan'+str(i)+'_'+str(j),wood,p+Y*.26,rz(j)@xyz(.5,0,rng.uniform(.04,.81)),rng.uniform(.5,1.74),rng.uniform(.14,.29),moss)
+ for i in range(94):
+  p=xyz(rng.uniform(-6,13),rng.uniform(-4,3.5),0)
+  ell(land,'gravel'+str(i),p,(rng.uniform(.035,.14),.049,.023),(.35,.42,.43),rz(i))
+ for i in range(58):
+  p=xyz(rng.uniform(-4,12),rng.choice([rng.uniform(-3.75,-2.3),rng.uniform(2.35,3.8)]),-.04)
+  for j in range(5):tuft('fern'+str(i)+'_'+str(j),wood,p,rz(j*1.36+i)@xyz(.54,0,rng.uniform(.06,.52)),rng.uniform(.33,.71),.077,moss)
+ for j,(x,y,w)in enumerate([(-1.26,.32,.594),(11.54,2.55,.60),(4.25,3.25,.47),(-4.7,1.44,.51)]):
+  base=xyz(x,y,0);key='tree%d_'%j
+  link(wood,key+'trunk',base-Z*.35,base+Z*9+X*.21,w,bark,'palm')
+  for i in range(7):
+   d=rz(i*spin(1/7)+.41*j)@X
+   link(wood,key+'root'+str(i),base+d*w*.42+Z*.48,base+d*w*1.53-Z*.088,.19,bark,'thorn')
+  link(wood,key+'fork',base+Z*3.2,base+xyz(1.41,-.74,5.73),w*.55,bark,'taper')
+  if j==0:link(wood,key+'reach',base+Z*3.4,base+xyz(3.,1.,4.5),.19,bark,'taper')
+
+
+# The floor, foot plants and contacts all share one coordinate system.
+idle=(.39,-.35,.045,-22,-13,.20,.37,.086)
+ready=(.49,-.29,.21,33,2,.39,.32,.34)
+high=(.38,-.29,.78,125,-18,.47,.31,.30)
+low=(.52,-.19,.015,-33,27,.03,.49,.33)
+guard=(.53,-.23,.275,71,6,.48,.16,.36)
+def A(u,*q):return (u,*q[0])if len(q)==1 else(u,*q)
+def step(x,y,r=0):return (0,x,y,.003,r)
+def plant(a,b,x,y,r=0,h=.145):
+ old=a[-1];a.extend([(b[0],*old[1:5]),(b[1],x,y,.003,r,h)])
+def run(t):
+ a=.5+.5*cos(spin(t));return (.28+a*.31,-.36,.18+.12*sin(spin(t)),22-39*a,-21,.58-.65*a,.34,.03+.36*(1-a))
+def sequence(t):
+ if take=='a':
+  L=[step(-.81,-.91,33)];R=[step(-.29,-1.196,14)]
+  plant(L,(.021,.426),-.477,-.375,22,.124);plant(R,(.35,.786),.317,-.549,17,.121)
+  plant(L,(.735,1.26),.254,.243,19);plant(R,(1.15,1.672),.954,.274,5)
+  plant(L,(1.814,2.232),.059,.661,13);plant(R,(2.219,2.637),.547,.077,-7)
+  plant(L,(2.587,3.018),-.27,.145,27);plant(R,(2.99,3.44),.27,-.14,0,.078)
+  plant(L,(3.96,4.23),-.74,.26,24);plant(R,(4.20,4.54),-.047,-.14,9)
+  plant(R,(5.911,6.237),.543,-.126,-3,.081);plant(L,(6.182,6.426),-.053,.32,19,.109)
+  plant(L,(6.64,6.913),-.724,.224,17,.111);plant(R,(6.912,7.29),-.047,-.14,9,.098)
+  plant(L,(7.56,7.91),-.48,.87,33,.13);plant(R,(7.84,8.21),.08,.58,6,.18)
+  plant(L,(8.26,8.67),-.145,.686,9,.075);plant(R,(8.79,9.14),.75,.07,-37,.21);plant(L,(9.35,9.69),.29,.42,6)
+  plant(L,(10.84,11.38),1.26,.15,0);plant(R,(11.47,11.95),1.72,-.18,0);plant(L,(12.37,12.73),.99,.26,22)
+  k=[(0,-.54,-1.056,.759,17,7,13),(.389,-.47,-.845,.807,14,12,8),(.804,-.151,-.497,.833,23,-16,14),(1.267,.264,-.13,.816,17,21,6),(1.729,.624,.202,.673,26,-26,12),(2.219,.497,.401,.811,14,12,21),(2.741,.289,.274,.826,15,-4,7),(3.073,-.011,.125,.814,20,17,8),(3.31,-.049,0,.774,19,9,8),(3.71,.041,-.02,.82,12,10,-1),(3.89,.106,0,.84,5,11,-3),(4.1,-.203,.034,.757,-12,-8,2),(4.42,-.41,.058,.693,17,-19,8),(4.83,-.44,.09,.748,24,-9,21),(5.82,-.36,.078,.811,8,-10,23),(6.155,-.035,.113,.792,23,29,17),(6.382,.214,.136,.814,17,21,12),(6.615,.212,.131,.669,37,-16,16),(6.878,-.016,.165,.823,12,11,1),(7.191,-.268,.056,.78,15,22,8),(7.37,-.315,.079,.741,24,13,8),(7.64,-.16,.18,.69,26,20,17),(7.93,-.22,.62,.787,19,-11,17),(8.23,-.18,.73,.693,26,-32,17),(8.69,-.057,.621,.809,17,-35,19),(9.0,.345,.326,.80,16,-23,23),(9.28,.562,.206,.701,31,28,31),(9.64,.611,.178,.67,36,34,40),(10.16,.57,.192,.734,25,-21,34),(10.82,.674,.174,.79,19,-13,22),(11.34,1.11,.08,.917,14,-11,11),(11.92,1.51,-.03,.883,16,12,21),(12.47,1.341,.014,.82,11,2,7),(13.48,1.277,.05,.838,11,4,-4)]
+  a=[A(0,idle),A(1.4,.27,-.38,.067,-24,-22,.15,.42,.104),A(2.2,.34,-.36,.153,6,-22,.32,.38,.19),A(3.14,ready),A(3.61,.24,-.45,.183,29,-21,.422,.275,.44),A(3.87,guard),A(4.082,.32,-.224,.42,81,-16,.34,.124,.45),A(4.51,.485,-.427,.225,25,-25,.042,.52,.36),A(5.04,idle),A(5.46,.229,-.467,.45,53,-23,.342,.341,.31),A(5.811,.772,-.184,.33,-3,1,.061,.454,.37),A(6.01,.57,-.121,.347,12,31,.17,.353,.27),A(6.31,.34,-.45,.14,5,-21,.27,.418,.16),A(6.567,.405,-.446,.137,-11,-16,.176,.479,.334),A(6.926,half),A(7.43,.387,-.48,.205,27,-22,.38,.35,.31),A(7.93,.293,-.57,.52,90,-18,.19,.62,.252),A(8.38,.193,-.51,.422,84,-16,.061,.492,.17),A(8.86,high),A(9.043,.561,-.456,.651,43,-32,.20,.515,.292),A(9.213,.702,-.275,.127,-20,-22,.053,.547,.425),A(9.37,.63,-.123,-.041,-34,42,-.087,.528,.283),A(9.62,low),A(10.24,idle),A(11.45,.39,-.37,.128,-21,-29,.35,.304,.22),A(12.05,idle),A(13.5,ready)]
+ elif take=='b':
+  L=[step(.99,.26,22)];R=[step(1.72,-.18)]
+  plant(R,(.009,.413),2.232,-.428,5,.159);plant(L,(.318,.685),1.564,.089,21,.121)
+  plant(L,(.928,1.247),.99,.26,22,.079);plant(R,(1.148,1.533),1.72,-.18,0,.129)
+  plant(L,(2.19,2.5),.78,.17,21,.084);plant(R,(2.48,2.76),1.57,-.23,1,.12)
+  plant(L,(3.1,3.46),.76,.46,33);plant(R,(3.41,3.78),1.49,.04,3)
+  # Foot slides only once the tightened vine has taken the weight.
+  R.extend([(4.22,1.49,.04,.003,3),(4.55,2.16,-.046,.22,-2),(4.93,2.37,-.063,.09,-6),(5.31,2.71,-.045,.036,1),(6.95,2.71,-.045,.036,1),(7.55,2.32,-.17,.003,2,.13)])
+  L.extend([(4.34,.76,.46,.003,33),(4.67,1.18,.54,.078,29),(5.36,1.94,.543,.003,14),(6.83,1.94,.543,.003,14),(7.33,1.58,.24,.003,22,.08)])
+  plant(L,(7.99,8.42),2.76,.19,3,.22);plant(R,(8.22,8.68),3.47,-.22,2,.27);plant(L,(8.51,8.925),4.24,.17,-3,.27);plant(R,(8.78,9.21),5.12,-.18,5,.28);plant(L,(9.12,9.34),4.47,.23,21,.11)
+  plant(L,(9.88,10.24),4.032,.232,22,.122);plant(R,(10.18,10.47),4.78,-.24,8,.087)
+  plant(L,(10.73,11.15),3.62,.18,34,.2);plant(R,(11,11.42),3.12,-.28,24,.165);plant(L,(11.27,11.7),2.43,.07,32,.193);plant(R,(11.56,12.02),1.83,-.365,22,.165)
+  plant(L,(11.86,12.32),1.01,-.012,22,.20);plant(R,(12.18,12.66),.52,-.48,12,.16);plant(L,(12.53,13.02),-.36,.073,22,.16);plant(R,(12.86,13.26),.378,-.45,5,.10)
+  k=[(0,1.277,.05,.838,11,4,-4),(.412,1.59,-.074,.792,25,-17,17),(.805,1.869,-.151,.774,24,12,13),(1.139,1.643,-.123,.79,22,-11,3),(1.386,1.424,.018,.815,9,2,5),(1.554,1.27,.024,.721,-8,-12,10),(1.896,1.336,.046,.814,16,6,6),(2.14,1.24,.04,.815,13,-13,9),(2.46,1.26,-.023,.64,44,-24,33),(2.75,1.115,-.07,.50,66,-11,39),(3.03,1.03,-.06,.505,59,7,26),(3.42,1.18,.145,.786,24,7,11),(3.89,1.079,.245,.815,9,-21,21),(4.21,1.145,.18,.757,28,-17,31),(4.42,1.21,.178,.77,-9,7,18),(4.71,1.48,.12,.256,-47,18,-8),(4.94,1.56,.11,.18,-61,6,-12),(5.36,1.92,.15,.171,-42,0,8),(5.86,1.92,.15,.23,4,0,37),(6.234,1.91,.17,.247,-4,-20,24),(6.545,1.919,.154,.24,35,19,37),(6.84,1.93,.13,.21,28,29,34),(7.23,1.96,.059,.38,43,10,24),(7.71,1.96,.02,.705,30,-14,13),(8.03,2.117,.001,.803,38,4,7),(8.41,2.62,0,.861,31,12,3),(8.68,3.36,0,.873,24,-15,3),(8.947,4.13,.0,.869,28,14,8),(9.21,4.79,.0,.798,17,-18,8),(9.433,4.96,0,.683,31,22,16),(9.691,4.82,0,.751,18,16,2),(10.053,4.45,0,.831,-8,-9,-4),(10.4,4.396,-.024,.752,9,-17,7),(10.755,4.326,-.068,.77,16,-2,9),(10.972,4.11,.0,.812,-11,11,-4),(11.174,3.742,-.04,.729,-25,17,-2),(11.431,3.16,-.16,.775,-11,-16,7),(11.72,2.444,-.136,.81,-3,17,9),(12.034,1.823,-.147,.848,3,-12,5),(12.35,1.10,-.182,.815,-4,12,6),(12.651,.53,-.29,.794,-12,-9,4),(13.01,.04,-.214,.664,33,-17,28),(13.44,-.051,-.22,.534,48,-14,29),(14.5,.0,-.188,.637,31,-7,4)]
+  a=[A(0,ready),A(.92,idle),A(1.335,guard),A(1.537,.34,-.213,.43,94,-5,.317,.17,.411),A(1.83,.51,-.358,.19,11,-13,.39,.34,.27),A(2.16,ready),A(2.758,.536,-.528,.067,-26,-16,.452,.421,-.23),A(3.14,.48,-.44,.19,-11,-17,.471,.42,.119),A(3.494,.55,-.3,.31,43,-9,.37,.24,.37),A(3.699,.28,-.459,.372,66,-21,.22,.33,.41),A(3.933,ready),A(4.203,idle),A(4.46,.165,-.59,.668,129,-25,.227,.68,.497),A(4.86,.121,-.608,.182,15,-24,-.442,.47,-.07),A(5.37,.26,-.523,.228,22,-14,-.38,.391,-.076),A(5.92,.31,-.496,.336,55,-16,-.24,.44,-.149),A(6.225,high),A(6.36,.517,-.38,.674,30,10,.12,.57,.28),A(6.55,.681,-.322,.205,-18.5,13,.098,.581,.13),A(6.755,.73,-.272,.118,-14,12,.04,.604,.066),A(7.28,.614,-.434,.098,-15,-11,.537,.32,-.174),A(7.85,idle)]
+  for n,tm in enumerate([8.12,8.396,8.674,8.936]):a.append(A(tm,run(n/2+.5)))
+  a.extend([A(9.194,high),A(9.32,.49,-.39,.695,38,-28,.214,.451,.33),A(9.46,.553,-.207,.34,35,8,.097,.54,.306),A(9.678,.525,-.252,.378,43,-5,.147,.535,.24),A(10.12,.32,-.45,.421,82,-24,.416,.236,.23),A(10.47,ready),A(10.838,guard),A(11.064,.241,-.233,.417,90,-13,.23,.19,.39),A(11.275,.303,-.339,.493,62,13,.367,.302,.257),A(11.507,-.089,-.501,.544,126,-22,.325,.321,.114),A(11.96,ready),A(12.26,idle),A(12.69,ready),A(13.411,.59,-.401,-.076,-23,-9,.525,.28,-.375),A(14.5,idle)])
+ elif take=='c':
+  L=[step(-.36,.073,22)];R=[step(.378,-.45,5)]
+  plant(R,(.046,.467),.641,-.842,-11,.087);plant(L,(.42,.954),.173,-.517,21,.106)
+  plant(R,(.898,1.367),.982,-.641,1,.154);plant(L,(1.472,1.855),-.071,-.282,24,.109)
+  plant(R,(1.849,2.245),.392,-.699,-4,.094);plant(L,(2.15,2.661),-.36,.073,22,.108)
+  plant(R,(2.62,3.04),.125,-.269,-7,.091)
+  plant(L,(3.33,3.77),-1.133,-.89,-48,.28);plant(R,(3.651,4.043),-1.768,-.417,11,.18)
+  plant(L,(4.034,4.45),-2.436,.284,6,.17);plant(R,(4.31,4.67),-1.975,-.144,18,.105)
+  plant(L,(4.919,5.34),-2.815,.523,17,.067);plant(R,(5.217,5.742),-2.217,.354,12,.152)
+  plant(L,(5.71,6.19),-2.836,1.046,7,.096);plant(R,(6.375,6.926),-2.114,.418,12,.135)
+  plant(L,(6.943,7.373),-2.498,.289,9,.079);plant(R,(7.423,7.842),-1.975,-.144,18,.138)
+  plant(L,(7.89,8.305),-2.436,.284,6,.097)
+  plant(R,(9.335,9.704),-1.611,-.886,-14,.15);plant(L,(9.562,9.98),-.929,-.724,7,.19)
+  for j,f in enumerate([10.229,10.489,10.749,11.009,11.269,11.529,11.79,12.067]):
+   plant(R if j%2==0 else L,(f-.437,f),-.186+j*.769,(-.898 if j%2==0 else -.536)+.09*j,3,.276)
+  plant(R,(11.934,12.302),5.387,-.171,3,.22);plant(L,(12.14,12.55),4.66,.2,37,.1)
+  k=[(0,0,-.188,.637,31,-7,4),(.421,.131,-.362,.716,25,-14,2),(.91,.419,-.618,.847,16,12,-7),(1.35,.606,-.595,.763,24,-14,-12),(1.764,.411,-.556,.837,16,19,-3),(2.22,.184,-.516,.747,26,-14,7),(2.616,-.08,-.167,.759,21,2,-5),(3.22,-.22,-.235,.68,26,-18,8),(3.495,-.485,-.521,.716,34,-32,23),(3.77,-1.033,-.864,.641,48,-54,29),(4.105,-1.824,-.665,.529,35,-26,12),(4.51,-2.208,-.054,.512,28,19,4),(5.32,-2.239,.25,.447,33,-17,16),(5.78,-2.349,.432,.657,22,12,12),(6.289,-2.363,.772,.693,18,27,-9),(6.861,-2.316,.591,.582,25,9,2),(7.38,-2.163,-.017,.553,23,-17,-14),(8.16,-2.141,-.159,.63,18,-28,-11),(8.96,-2.14,-.149,.701,33,-31,8),(9.41,-2.064,-.28,.624,39,-32,11),(9.716,-1.643,-.801,.79,35,-29,7),(9.991,-.999,-.79,.864,26,9,1)]
+  for j,f in enumerate([10.229,10.489,10.749,11.009,11.269,11.529,11.79,12.067]):
+   v=1 if j%2 else -1;u=-.263+j*.769
+   k.extend([(f,u,-.687+j*.08,.855,27,14*v,5),(f+.12,u+.37,-.681+j*.08,.938,22,-9*v,8)])
+  k.extend([(12.358,5.136,-.013,.737,17,-24,24),(12.566,5.194,-.005,.592,39,27,39),(12.787,5.155,.023,.564,46,35,43),(13.32,5.11,.06,.674,29,12,28),(14.66,4.99,.081,.792,22,-15,26),(15.95,5.01,.046,.892,11,-18,8)])
+  a=[A(0,idle),A(1.69,ready),A(3.06,guard),A(3.49,.317,-.56,.46,68,-10,.451,.106,.621),A(4.13,.233,-.55,.116,-8,-18,.312,.238,.487),A(4.55,.38,-.4,.074,-12,-26,.38,-.084,.574),A(5.61,.482,-.478,.107,-22,-13,.454,-.104,.526),A(6.64,.49,-.352,.281,24,-14,.354,-.066,.612),A(7.595,.36,-.426,.241,18,-20,.341,.007,.463),A(8.61,idle),A(9.541,.2,-.56,.262,11,-11,.402,.216,.21)]
+  for j,tm in enumerate([9.966,10.229,10.489,10.749,11.009,11.269,11.529,11.79,12.012]):a.append(A(tm,run(j/2)))
+  a.extend([A(12.286,high),A(12.43,.499,-.47,.739,53,-32,.40,.312,.198),A(12.58,.753,-.263,.217,-25,12,.102,.54,.306),A(12.777,.639,-.081,.003,-31,34,.083,.56,.225),A(13.312,low),A(14.678,idle),A(16,.261,-.361,.113,-24,-23,.124,.342,.011)])
+ else:
+  L=[step(-3.074,.129)];R=[step(-2.56,-.114)]
+  k=[(0,-2.76,0,.915,9,5,7)];a=[A(0,idle)]
+  for j in range(4):
+   tm=.55+.59*j;x=-2.015+j*.537
+   plant(L if j%2==0 else R,(tm-.49,tm),x,.119*(-1)**j,0,.091)
+   k.extend([(tm-.26,x-.51,0,.949,8,5*(-1)**j,10),(tm,x-.213,0,.90,9,6*(-1)**j,13)])
+   a.append(A(tm,.30+.144*(-1)**j,-.331,.03,-26,-14,.24-.134*(-1)**j,.357,.115))
+  k.extend([(2.84,-.603,.01,.923,11,4,19),(4.65,-.58,.018,.902,18,3,24),(6.49,-.621,0,.945,4,9,3),(9.146,-.614,0,.927,8,-12,6),(12,-.613,0,.941,6,0,2)])
+  a.extend([A(3.51,.25,-.354,.09,-33,-18,.13,.32,.062),A(6.38,.25,-.35,.07,-26,-8,.12,.349,.079),A(12,.239,-.348,.06,-24,-13,.138,.34,.061)])
+ return human(t,k,a,[L,R])
+
+
+def pond():
+ rand=random.Random(73)
+ # The only foreground land ends at x=0. Water stays 47 cm below it.
+ frame(stone,'pool',xyz(27,0,-.585),(85,103,.23),(.154,.399,.469))
+ for j in range(14):
+  for i in range(-3,3):
+   frame(stone,'deck%02d_%02d'%(j,i),xyz(-.52-1.04*j,i*.898+.449,-.482),(1.035,.891,.964),(.60,.675,.686)if (j+i)%3 else (.56,.629,.641))
+ for i in [-1,1]:
+  for j in range(10):
+   x=-.248-.845*j
+   frame(stone,'edge%d_%d'%(i,j),xyz(x-.17,i*2.68,-.32),(.839,.19,.92),(.44,.562,.59))
+   if j%3==0:
+    p=xyz(x-.17,i*2.68,.32);key='rail%d_%d'%(i,j)
+    frame(stone,key,p,(.28,.28,.81),wool);frame(stone,key+'h',p+Z*.42,(.339,.339,.12),shade)
+    stone(key+'s','knot',wool,p+Z*.57,I,(.168,.168,.28))
+ # Low stone dividers, offset openings. No exit, mountain or statue in the reveal.
+ for j in range(10):
+  x=4.65+4.24*j;gap=(-1,1,-2,1,0,3,-1,2,0,-2)[j]
+  for n in range(-9,10):
+   if n in [gap,gap+1,gap-5,gap+6]:continue
+   pos=xyz(x,2.13*n,-.14);name='bend%02d_%02d'%(j,n)
+   frame(stone,name,pos,(.48,2.118,.95),(.40,.528,.567))
+   frame(stone,name+'rim',pos+Z*.511,(.59,2.122,.09),wool)
+   if (n+j)%2==0:
+    frame(stone,name+'post',pos+Y+Z*.29,(.514,.523,1.051),(.44,.57,.592))
+    frame(stone,name+'cap',pos+Y+Z*.852,(.61,.64,.131),wool)
+   if (n+j)%4==0:
+    frame(stone,name+'lane',pos+X*2.12-Y,(4.19,.375,.978),(.436,.558,.569))
+    frame(stone,name+'laneH',pos+X*2.12-Y+Z*.519,(4.19,.437,.076),wool)
+ for j in range(22):
+  for n in range(-8,9):
+   if j%2==0 and j>1 and n>2 and rand.random()<.32:continue
+   x=1.14+j*2.118
+   p=xyz(x+rand.uniform(-.154,.154),n*2.127+rand.uniform(-.284,.28),-.39)
+   if j==0 and n==0:p=xyz(1.07,0,-.38)
+   r=rand.uniform(.49,.845)
+   if n==0 and j<2:r=.9
+   key='pad%02d_%02d'%(j,n);tilt=rz(2*pi*rand.random())@ry(rand.uniform(-.037,.037))
+   stone(key,'lotus',[(.238,.516,.406),(.292,.539,.418),(.164,.427,.35)][(n+j)%3],p,tilt,(r,r,.12))
+   if j<5 and abs(n)<=4:
+    for k in range(9):
+     h=tilt@rz(k*2*pi/9)@X
+     link(stone,key+'line'+str(k),p+Z*.053,p+Z*.07+h*r*.92,.009,(.403,.623,.476),'taper')
+   if rand.random()<.27 or (j==0 and abs(n)==1):
+    stem=p+Y*.61;tip=stem+Z*rand.uniform(.5,.98)
+    link(stone,key+'stem',stem,tip,.035,rush)
+    for q in range(7):tuft(key+'lot'+str(q),stone,tip,rz(q*2*pi/7)@xyz(.13,0,.17),.245,.109,(.935,.754,.709))
+ for i in range(53):
+  x=rand.uniform(14,54);y=rand.choice([-1,1])*rand.uniform(19,27)
+  h=rand.uniform(2.5,5.)
+  p=xyz(x,y,0)
+  link(stone,'forest'+str(i),p,p+Z*h,.37,bark,'palm');ell(stone,'top'+str(i),p+Z*h,(2.6,2.4,1.4),moss)
+def boss(t):
+ active=take=='b'
+ if active:
+  rise=smooth(.37,1.688,t);open0=.24*pulse(t,1.44,2.,2.52,3.0)+.29*pulse(t,3.4,3.82,4.28,4.55)+.14*pulse(t,10.33,10.64,11.39,12.14)
+  recoil=.10*pulse(t,9.428,9.603,9.65,9.96);q=xyz(8.573-.272*rise+recoil,.072,.855+.063*rise+recoil*.14)
+  r=.919;R=ry(-.07+.13*rise+recoil*1.54);fall=0
+ else:
+  rise=1;burst=pulse(t,.53,2.87,5.8,7.15)
+  spent=pulse(t,6.14,7.49,12.55,13.33)
+  fall=smooth(12.597,13.616,t)
+  open0=.89*burst+.97*spent+.047*sin(t*13)*spent
+  recoil=.18*pulse(t,3.15,3.41,3.49,4.05)+.14*pulse(t,4.34,4.59,4.72,5.4)
+  q=xyz(8.301+recoil+.884*fall,.072,.918+.104*burst+.254*spent-.618*fall)
+  r=.919-.609*fall;R=ry(.06+recoil-.15*burst-.21*spent+.76*fall)
+ q.z+=.023*sin(4*t)
+ target('boss',q,R,r,open0,fall,True)
+ if take=='c':
+  # Exposed prop root comes out below the opened armour.
+  p=xyz(8.30-.252*spent,-.144,.04)
+  if t>12.622:p+=xyz(.57,0,.12)*fall
+  link(linkage,'root',p,q+xyz(-.29,-.16,-.10),.147,(.81,.47,.157),'taper')
+  if spent>.001:
+   ell(linkage,'budWeak',lerp(p,q+xyz(-.29,-.16,-.10),.346),(.184*spent,.157*spent,.135*spent),gold)
+  if fall>.05:ell(linkage,'offcut',xyz(7.97,-.167,.068),(.149,.14,.09),bronze)
+ return q
+def lash(code,base,end,ext=.0,lift=.0,r=.057):
+ prev=base
+ for n in range(20):
+  f=(n+1)/20
+  b=lerp(base,end,f)+xyz(0,ext*sin(2*pi*f+t*2.7),lift*sin(pi*f))*sin(pi*f)
+  link(linkage,code+str(n),prev,b,r*(1.13-.236*f),(.667,.376,.139)if code!='secondary'else (.384,.27,.113),'taper')
+  if n%3==1:ell(linkage,code+'knot'+str(n),b,(r*1.23,)*3,brass)
+  prev=b
+def tether(t,q,p,grip,d,joints,probe_head):
+ # Upper feint, snaring sweeper, taut section, recoil. No point passes through the actor's legs.
+ basal=q+xyz(-.48,-.16,-.34);ca=V(joints[1][:3])+Z*.151
+ # A pair of independent counterbeats, each vine stops at the sword.
+ for code,start,hit,end,along,curve in [('snap',.794,1.346,1.8,.397,-.5),('flick',2.989,3.525,3.941,.453,.38)]:
+  if start<t<end:
+   f=pulse(t,start,hit,hit+.08,end)
+   lash(code,basal,lerp(basal,grip+d*along,f),curve*(1-f),.07+.46*(1-f),.067)
+ if 1.76<t<3.60:
+  g=pulse(t,1.76,2.619,2.926,3.59)
+  v=lerp(basal,xyz(.39,.154,1.524),g)+Y*(.39*sin((t-2.619)*7)*g)
+  lash('secondary',basal,v,.36*(1-g),.45*(1-g),.06)
+ if 3.441<t<7.19:
+  f=smooth(3.441,4.075,t);anchor=ca+xyz(.091,-.057,.012)
+  v=lerp(basal,anchor,f)
+  if 6.575<=t<6.841:link(linkage,'stump',anchor,lerp(xyz(3.245,-.061,.262),anchor,smooth(6.575,6.841,t)),.043,brass)
+  if t>=6.575:v=lerp(xyz(3.245,-.061,.262),basal,smooth(6.575,7.19,t))
+  lash('snare',basal,v,.21*(1-f)+.05,.281*(1-f)+.024,.057)
+  if 4.04<t<6.905:
+   count=smooth(4.04,4.256,t)*(1-smooth(6.575,6.905,t))
+   for j in range(19):
+    def loop(x):return ca+xyz(.137*cos(x*2.54*pi),-.134*sin(x*2.54*pi),.143*x)
+    link(linkage,'loop'+str(j),loop(j/19),loop((j+1)/19),.043*count,brass)
+ if 10.22<t<11.286:
+  f=pulse(t,10.22,10.882,10.966,11.286)
+  spot=grip+d*.302
+  lash('reply',basal,lerp(basal,spot,f),-.51*(1-f),.26+.32*(1-f),.073)
+ # Counterwhip passes below the high guard and catches the exposed ribs once.
+ if 10.935<t<11.95:
+  g=pulse(t,10.935,11.29,11.357,11.95)
+  target=lerp(p,V(probe_head),.428)+xyz(.112,-.075,0)
+  strike=q+xyz(-.35,-.39,-.53)
+  lash('rib',strike,lerp(strike,target,g),-.76*(1-g),-.17*(1-g),.082)
+ return ca
+def small(t,p,grip,d):
+
+ first=grip+d*.427+xyz(.265,.02,.003)
+ last=grip+d*.70+xyz(.12,.0,-.009)
+ def hop(a,b,lo,hi,h):
+  f=(t-a)/(b-a)
+  return lerp(lo,hi,f)+Z*4*h*f*(1-f)
+ # The lower lane scout hits steel and springs back. Its second leap meets a thrust.
+ if t<7.105:
+  q=Vt(t,[(0,5.02,-.82,.354),(1.81,4.721,-.607,.414),(2.31,4.636,-.54,.375),(2.74,4.31,-.49,.463),(3.145,3.831,-.364,.261)])
+  if 3.145<=t<3.875:q=hop(3.145,3.875,xyz(3.831,-.364,.261),xyz(1.053,-.171,1.524),.481)
+  if 3.875<=t<4.71:q=hop(3.875,4.71,xyz(1.053,-.171,1.524),xyz(3.352,-.42,.34),.34)
+  q=lerp(q,first,pulse(t,3.718,3.872,3.918,4.03))
+  if t>=4.71:q=Vt(t,[(4.71,3.352,-.42,.34),(4.844,3.489,-.42,.225),(5.067,3.419,-.38,.388),(5.209,3.338,-.32,.21)])
+  if 5.209<=t<5.81:q=hop(5.209,5.81,xyz(3.338,-.32,.21),xyz(1.368,-.124,1.013),.294)
+  if t>=5.81:q=Vt(t,[(5.81,1.368,-.124,1.013),(6.08,2.106,-.65,.88),(6.394,2.827,-1.135,.183),(6.64,2.948,-1.237,.081),(7.105,2.988,-1.263,.034)])
+  q=lerp(q,grip+d*.861+xyz(.058,0,0),pulse(t,5.605,5.782,5.851,5.99))
+  fall=smooth(5.807,6.676,t)
+  r=.361-.291*fall-.087*pulse(t,2.81,3.03,3.16,3.46)-.065*pulse(t,4.92,5.17,5.19,5.32)-.063*smooth(6.67,7.105,t)
+  m=ry(-.18*pulse(t,1.29,1.74,3.085,3.44)+.95*pulse(t,3.74,4.34,4.432,4.76)+1.45*fall)
+  target('front',q,m,r,.27*pulse(t,1.45,1.86,2.51,2.96),fall)
+  near=q
+ # Second scout waits on the far side of the clearing. It follows the first at ground level.
+ q=Vt(t,[(0,7.41,.964,.372),(1.58,7.178,1.264,.341),(2.22,6.951,1.351,.518),(2.76,6.711,1.41,.347),(4.381,6.34,1.55,.354),(5.439,5.933,1.344,.355),(6.129,5.317,1.245,.318),(6.531,4.74,.818,.466),(7.016,4.239,.335,.331),(7.255,4.054,.234,.22),(7.358,4.022,.197,.289),(8.925,1.91,-.153,.368),(9.225,1.974,-.243,.437),(9.8,2.761,-.332,.18),(10.34,2.83,-.348,.085)])
+ if 7.358<=t<8.11:q=hop(7.358,8.11,xyz(4.022,.197,.289),xyz(.092,-.299,.274),.56)
+ if 8.11<=t<8.925:q=Vt(t,[(8.11,.092,-.299,.274),(8.19,.064,-.315,.244),(8.32,.109,-.313,.21),(8.56,.793,-.298,.55),(8.78,1.51,-.234,.338),(8.925,1.91,-.153,.368)])
+ q=lerp(q,last,pulse(t,9.03,9.206,9.24,9.43))
+ fall=smooth(9.22,9.98,t)
+ r=.348-.256*fall-.09*pulse(t,2.51,3.079,3.215,3.4)-.099*pulse(t,7.01,7.23,7.34,7.46)
+ m=ry(-.18*pulse(t,1.29,1.74,3.085,3.44)+.95*pulse(t,3.74,4.34,4.432,4.76)+1.25*fall)
+ m=rz(pi*pulse(t,7.99,8.372,8.739,9.07))@m
+ if t<10.78:target('flank',q,m,max(.005,r-.089*smooth(10.25,10.78,t)),.31*pulse(t,5.661,6.342,6.852,7.11),fall)
+ global farScout
+ farScout=list(q)if t<10.78 else None
+ if t<7.105:return near
+ return q
+
+
+# Curves of movement in seconds, authored on the joint rig, sampled at 24 fps.
+def source(sec):
+ return float(np.interp(sec,rec['times']+[rec['frames']/24],rec['timing']))
+
+# No air geometry, particles or lights in either camera.
+def riseShift(t,a,b):return max(0.,min(1.,(t-a)/(b-a)))
+def approach(t):
+ if take=='b':
+  return 1.76*min(riseShift(t,8.0,9.33),1-riseShift(t,11.36,13.06))
+ if take=='c':return 1.76*riseShift(t,9.68,12.18)
+ return 0
+
+# Timed metres, heading (degrees), forward lean and pelvis height. Strides follow the path, not the clock.
+take=here.name
+route={
+'e':[(0,-3.87,-1.74,2,12,.897),(1.41,-2.06,-1.33,12,18,.839),(2.61,-.218,-1.12,16,12,.86),(3.39,.412,-.73,-8,22,.71),(4.31,.776,.131,-16,19,.798),(4.84,.56,.62,-18,14,.753),(5.18,.282,.54,-8,22,.675),(5.392,.326,.41,3,11,.81),(5.59,-.01,.33,1,-13,.713),(6.04,-.447,-.052,-11,27,.716),(6.52,.152,-.92,-13,24,.782),(7.22,1.379,-1.524,24,31,.831),(7.62,1.99,-1.423,43,11,.802),(8.16,2.29,-.961,28,32,.674),(8.59,2.056,-.25,16,26,.78),(9.08,1.80,1.167,-34,32,.622),(9.34,1.908,1.58,-61,34,.679),(9.82,2.288,1.87,-70,16,.78),(10.5,3.042,1.55,-35,23,.857),(11,3.443,.902,-18,24,.716),(11.502,3.18,.15,14,20,.753),(11.95,2.66,-.31,12,13,.842),(12.24,2.185,-.62,15,-8,.719),(12.92,1.348,-1.455,8,27,.779),(13.6,.64,-1.85,21,22,.822),(14.34,-.157,-1.65,28,11,.783),(15,-.54,-1.056,21,17,.759)],
+'f':[(0,1.277,.05,0,11,.838),(1.29,2.856,.472,6,14,.908),(2.33,4.012,.19,-12,19,.871),(2.79,4.226,-.176,-9,6,.779),(3.232,3.817,-.538,3,13,.791),(3.81,2.87,-.66,12,17,.822),(4.115,2.62,-.488,4,30,.71),(4.451,2.48,.445,-15,33,.654),(4.805,2.82,1.372,-22,31,.737),(5.29,3.517,1.697,-19,29,.8),(6.045,5.219,1.343,-24,25,.86),(6.52,5.815,1.061,-2,13,.668),(6.839,5.665,.981,-16,24,.861),(7.147,5.307,.83,-18,-12,.715),(7.74,4.391,.222,-18,17,.76),(8.17,4.058,-.372,4,31,.605),(8.53,4.562,-.862,19,21,.743),(8.905,5.367,-1.22,22,36,.58),(9.12,5.643,-1.22,19,14,.736),(9.486,5.986,-.999,18,30,.756),(9.858,6.399,-.612,8,33,.642),(10.249,6.036,-.524,16,9,.784),(10.86,4.605,-.065,23,7,.824),(11.516,3.365,.692,-3,13,.735),(12.025,3.169,1.316,-17,42,.57),(12.41,2.834,1.46,-18,11,.701),(13.088,2.436,1.013,-15,18,.802),(13.73,2.145,.28,11,24,.746),(14.163,1.629,-.084,1,17,.862),(14.66,1.147,-.088,-8,14,.712),(15,1.277,.05,0,11,.838)],
+'g':[(0,0,-.188,0,31,.637),(.474,.084,-.59,7,43,.583),(1.163,.748,-1.008,19,28,.776),(2.19,2.852,-1.612,20,24,.865),(2.638,3.571,-1.579,25,34,.742),(3.057,3.932,-1.04,5,17,.784),(3.536,4.983,-.922,9,29,.841),(4.371,7.216,-1.138,17,24,.82),(5.026,8.864,-.843,11,27,.875),(5.569,9.94,-.757,5,22,.732),(5.943,10.17,-.902,6,9,.752),(6.625,8.89,-1.377,6,11,.791),(7.245,7.61,-1.15,12,32,.658),(7.659,7.221,-.9,8,47,.485),(8.146,6.87,.389,-17,38,.594),(8.729,6.624,1.332,-28,22,.8),(9.316,5.987,1.722,-27,15,.716),(9.584,5.77,1.692,-21,27,.767),(9.799,5.498,1.662,-2,3,.831),(10.123,4.973,1.338,-6,17,.746),(10.975,3.664,.808,-24,14,.822),(11.521,3.3,.062,-11,19,.684),(11.939,2.961,-1.076,14,25,.756),(12.3,2.665,-1.695,21,39,.607),(12.738,2.881,-1.802,12,17,.767),(13.33,3.354,-1.29,6,27,.827),(13.986,2.513,-.966,22,19,.842),(14.8,.911,-.962,12,16,.74),(15.628,-.07,-.49,-3,22,.692),(16,0,-.188,1,31,.637)],
+'h':[(0,6.776,-.151,-22,12,.89),(1.655,8.015,-1.009,-26,18,.83),(3.04,9.508,-1.195,2,28,.861),(4.912,11.626,-.844,18,20,.916),(6.77,13.8,.182,21,18,.889),(8.411,15.586,1.092,29,14,.912),(9.77,17.351,1.109,-15,11,.917),(11.24,19.069,.065,-39,14,.924),(12.35,20.133,-.866,-29,26,.824),(13.142,20.98,-1.187,-9,22,.906),(14.85,23.612,-1.136,16,15,.91),(16.2,26.246,.207,31,23,.84),(17.564,28.773,1.605,18,24,.869),(18.593,30.367,1.533,-23,18,.912),(20.061,31.878,-.223,-57,18,.852),(21.13,33.05,-1.494,-21,11,.9),(22.33,34.433,-1.406,15,17,.916),(23.884,36.201,-.445,29,15,.913),(25,37.67,.001,3,10,.914)]}
+def root_at(z):
+ a=flow(z,route[take]);return xyz(a[0],a[1],0),a[2]*rad,a[3],a[4]
+def running(t):
+ p,r,tilt,z=root_at(t)
+ return min(3.6,(root_at(t+.0625)[0]-root_at(t-.0625)[0]).length/.125)
+if take in route:
+ duration=rec['frames']/24;steps=[];cc=0
+ for i in range(end+1):
+  s=i/24;v=running(s)
+  steps.append(cc);cc+=max(.72,min(4.55,.69+v*(1.087 if take!='h'else .97)))/24
+ phases=np.asarray(steps);times=np.arange(end+1)/24
+ plants=[]
+ for j in range(-1,int(cc)+3):
+  toe=float(np.interp(j,phases,times))
+  center,rot,_,_=root_at(toe);sgn=1 if j%2==0 else -1
+  v=running(toe)
+  lateral=.118+(.087 if take!='h'else .021)*max(0,1-v/2.74)
+  world=center+rz(rot)@xyz(-.038-sgn*.108*max(0.,1-v/2) if take!='h' else -.042,sgn*lateral,0)
+  plants.append((j,world,rot+sgn*rad*max(0,11-v*4),toe))
+def body(t):
+ p,r,tilt,z=root_at(t);v=running(t)
+ phase=steps[FRAME]
+ halves=math.floor(phase)
+ heel=abs(sin(pi*phase))
+ burst=min(1,v/2.87)
+ z+=(-.037+.071*heel)*(1 if take=='h' else .69+.19*burst)
+ jump=0
+ if take=='f' and 8.221<t<8.847:
+  # Both feet leave the ground, with the knees tucked and the trailing sole clear of the low sweep.
+  jump=4.905*(t-8.221)*(8.847-t)
+  z+=jump*.85
+ feet=[]; R=rz(r)
+ for i in [0,1]:
+  j=halves-((halves-i)%2)
+  aj,aa,ar,st=plants[j+1];bj,bb,br,et=plants[j+3]
+  support=.554-.199*burst if take!='h'else .541-.083*burst
+  g=clamp((phase-j-support)/(2-2*support))
+  smoothg=smooth(0,1,g);lift=sin(pi*g)
+  pt=lerp(aa,bb,smoothg)
+  yaw=lerp(ar,br,smoothg)
+  pt.z=.003+(.113+.152*burst)*lift**1.46+jump*1.24
+  if jump:pt+=R@X*(.24 if not i else -.07)*jump
+  local=R.transposed()@(pt-p)
+  feet.append([(0,*local,(yaw-r)/rad)])
+ bob=sin(pi*phase)
+ sway=cos(pi*phase)
+ swing=.68+.42*burst
+ arm=(.274+.203*swing*bob,-.389,.022+.095*burst+.059*sway,-19+17*bob+26*burst,-14,.215-.298*swing*bob,.357,.034+.139*burst-.091*bob)
+ facing=0;twist=0;look=9;runarm=.42
+ if take=='h':
+  runarm=1
+  facing=-59*pulse(t,1.7,2.77,3.326,4.593)+31*pulse(t,7.1,8.59,9.122,10.25)-27*pulse(t,10.79,11.983,12.241,13.12)+31*pulse(t,15,15.63,16.78,17.31)
+  look=13+17*pulse(t,2.23,3.19,4.1,5.67)-21*pulse(t,6.75,8.84,10.6,11.34)+18*pulse(t,11.52,12.42,12.73,13.05)-18*smooth(21.87,24.61,t)
+  arm=(.266+.121*bob,-.319,-.006+.042*sway,-26+.13*look+7*bob,-21,.116-.205*bob,.275,-.098+.035*sway)
+  x0=pulse(t,.43,1.55,5.39,7.18)
+  arm=(*arm[:5],lerp(arm[5],.197,x0),lerp(arm[6],-.042,x0),lerp(arm[7],.231,x0))
+ else:
+  facing,twist,look,runarm=flow(t,beats[take])
+  arm=[lerp(m,n,runarm)for m,n in zip(flow(t,blade_keys[take]),arm)]
+ global headturn
+ headturn=facing*rad
+ k=[(0,0,.028*sway,z,tilt,twist-8*bob,look)]
+ start=len(tape)
+ root,h,g,u,tip,joint=human(0,k,[(0,*arm)],feet)
+ B=tf(p,R)
+ for key in list(tape)[start:]:tape[key]=B@tape[key]
+ j0=[]
+ for row in joint:
+  j0.append([v for n in [0,3,6]for v in B@V(row[n:n+3])])
+ return B@root,B@h,B@g,R@u,B@tip,j0
+
+
+# A bend downstream of the clearing; rocks screen the basin until the final dolly over the dyke.
+def copse():
+ rng=random.Random(2314)
+ for x0,y0 in [(10.985,-8.72),(16.72,3.95),(20.28,2.24),(23.052,1.98),(27.93,-4.81),(30.045,-4.95),(33.363,2.083),(35.572,2.431),(38.,2.96)]:
+  for j in range(6):
+   p=xyz(x0+rng.uniform(-.911,.915),y0+rng.uniform(-.339,.32),.125)
+   k='cliff%d_'%int(x0*100)+str(j)
+   h=rng.uniform(1.96,5.81);r=rng.uniform(.6,1.64)
+   rock=rz(j)@ry(rng.uniform(-.13,.14))
+   stone(k,'knot',(.295,.416,.441)if j%2 else (.32,.44,.452),p+Z*h*.212,rock,(r,r*.8,h))
+   ell(stone,k+'p',p+Z*h*.56,(r*.828,r*.702,.476),moss)
+   for l in range(3):
+    d=rz(l*2.1)@xyz(1.,0,-.62)
+    tuft(k+'f'+str(l),stone,p+Z*h*.58,d,1.08,.193,rush)
+ for i in range(86):
+  x=rng.uniform(14.6,58.);y=rng.choice([-1,1])*rng.uniform(4.8 if x<42 else 3.65,11.)
+  p=xyz(x,y,-.12);r=rng.uniform(.125,.517)
+  k='path'+str(i);w=p+xyz(.21,.551,rng.uniform(6.1,11))
+  link(wood,k,p,w,r,bark,'palm');ell(wood,k+'a',w-Z*1.3,(2.53,2.45,1.781),moss)
+ for i in range(70):
+  x=rng.uniform(8.81,39.);u=next(y for _,a,y,*o in route['h'] if a>=min(37.67,x))
+  p=xyz(x,u+rng.uniform(-1.12,1.12),-.027)
+  ell(land,'mark'+str(i),p,(.374,.222,.041),(.575,.622,.603),rz(i))
+ for i in range(130):
+  x=rng.uniform(10.3,38.);y=rng.choice([-1,1])*rng.uniform(2.51,4.92)
+  p=xyz(x,y,-.025)
+  for j in range(4):
+   tuft('undergrowth%d_%d'%(i,j),wood,p,rz(j*1.56+i)@xyz(1,0,rng.uniform(.31,1.41)),rng.uniform(.41,.962),.143,moss if j%2 else rush)
+ for i in range(14):
+  x=35.535+i*.89
+  frame(stone,'pave'+str(i),xyz(x,0,-.088),(.856,3.21,.18),(.60,.675,.686))
+ for j in range(8):
+  p=xyz(7.37,-.043,.135);tuft('husk'+str(j),stone,p,rz(j*.785)@xyz(.8,0,.02),.494,.201,moss)
+def passage(t,p):
+ # Camera travels on the human side of the gap.
+ key=[(0,1.77,-4.83,1.44),(1.85,.69,-4.27,1.359),(4.38,-2.092,-3.104,1.215),(6.735,-3.695,-1.966,1.733),(10,-4.047,-1.032,2.122),(12.61,-3.136,.34,1.062),(14.335,-2.685,-.151,1.333),(17.21,-3.86,-.4,1.625),(19.241,-3.357,-.08,1.556),(21.675,-3.88,1.158,1.67),(23.13,-3.719,-.34,1.901),(25,-1.334,-2.813,3.265)]
+ orig,_,_,_=root_at(t)
+ c=orig+Vt(t,key)
+ a=orig+Vt(t,[(0,.22,0,.934),(3.08,.0,0,1.068),(7.457,.41,.14,1.031),(10.873,.49,-.227,1.077),(13.145,.21,-.296,.97),(17.23,.791,.17,1.127),(20.02,.806,-.341,1.01),(23.754,.611,.211,.97),(25,.16,.19,.556)])
+ return c,a,36
+
+
+# Body weight and eye line react before the held object.
+beats={
+'e':[(0,18,-12,16,.54),(1.77,-11,-7,14,.49),(2.86,9,17,7,.13),(4.08,5,-17,14,.08),(4.92,-5,-34,8,0),(5.392,-6,17,2,0),(5.682,11,24,2,0),(6.41,25,-16,11,.342),(7.679,-4,-18,-2,.19),(8.445,-5,21,8,0),(9.139,4,4,11,.112),(10.09,43,28,13,.1),(10.946,19,4,11,.21),(11.678,0,-33,2,.12),(12.089,4,19,8,0),(13.623,-16,22,17,.358),(15,2,-12,13,.07)],
+'f':[(0,0,4,-4,.0),(1.537,27,2,12,.52),(2.157,11,-11,17,.58),(2.713,-4,12,-4,.08),(3.35,9,17,8,.083),(4.046,0,-19,16,.089),(4.761,8,18,17,.26),(5.814,4,18,3,.448),(6.513,1,-21,7,.01),(6.931,3,17,-2,0),(7.576,-3,12,11,.241),(8.18,7,4,25,.0),(8.543,0,6,28,0),(9.078,0,-17,15,0),(9.86,0,27,18,0),(10.571,1,11,8,.3),(11.717,7,-5,3,.215),(12.044,12,-36,12,.1),(12.74,1,-9,6,.18),(14.459,11,9,9,0),(15,0,4,-4,0)],
+'g':[(0,0,-7,4,0),(.519,21,-18,23,0),(1.121,-19,-12,7,.138),(2.44,24,11,14,.652),(3.265,0,-2,11,.752),(4.23,42,4,7,.794),(5.231,0,14,-21,.771),(5.897,0,11,-15,0),(6.652,0,21,2,.185),(7.625,0,-17,-4,0),(8.46,5,19,10,.18),(9.31,-2,-22,-4,.153),(9.73,2,19,-11,0),(10.77,9,9,12,.31),(11.717,15,-15,11,.24),(12.97,0,23,12,.07),(13.474,9,21,-13,0),(14.381,7,12,3,.24),(15.242,0,-16,1,.16),(16,0,-7,4,0)]}
+brace=(.372,-.268,.409,91,-18,.332,.133,.386)
+half=(.479,-.287,.32,43,-9,.326,.245,.24)
+floor=(.281,-.473,.098,-3,-24,.48,.411,.17)
+blade_keys={
+'e':[A(0,idle),A(1.918,.19,-.32,.13,-14,-21,.25,.37,.16),A(3.154,ready),A(4.102,low),A(4.983,.266,-.416,.23,12,-26,.33,.31,.382),A(5.369,guard),A(5.61,brace),A(5.887,.419,-.336,.513,49,34,.11,.46,.21),A(6.391,idle),A(7.095,ready),A(7.841,half),A(8.319,.337,-.41,.433,77,-25,.365,.392,.497),A(8.814,.287,-.432,.51,113,-17,.357,.524,.21),A(9.291,high),A(9.571,half),A(10.61,ready),A(11.29,idle),A(11.69,.368,-.438,.15,14,-38,.317,.31,.28),A(11.988,.563,-.22,.256,39,9,.324,.174,.41),A(12.218,.332,-.311,.47,84,31,.156,.376,.35),A(12.61,ready),A(13.84,half),A(15,idle)],
+'f':[A(0,ready),A(1.21,idle),A(2.349,idle),A(2.778,half),A(3.207,ready),A(3.856,half),A(4.338,brace),A(5.042,idle),A(6.093,ready),A(6.49,.29,-.49,.239,19,-24,.36,.45,.391),A(6.831,guard),A(7.11,brace),A(7.369,half),A(7.872,idle),A(8.177,floor),A(8.54,.424,-.487,.548,82,-26,.379,.49,.517),A(8.889,.364,-.477,.354,88,-18,.437,.48,.496),A(9.295,ready),A(9.607,.176,-.485,.213,15,-18,.287,.361,.163),A(9.861,.796,-.112,.339,7,9,.016,.519,.305),A(10.136,.414,-.29,.416,42,22,.185,.312,.479),A(10.729,low),A(11.411,half),A(11.981,floor),A(12.298,ready),A(13.065,half),A(14.398,idle),A(15,ready)],
+'g':[A(0,idle),A(.65,.333,-.394,.1,-12,-8,.178,-.032,.243),A(1.399,ready),A(2.79,floor),A(3.318,.375,-.38,.364,48,-26,.264,.385,.208),A(4.517,idle),A(5.431,ready),A(5.938,half),A(6.326,guard),A(7.073,ready),A(7.693,floor),A(8.18,.17,-.465,.244,28,-31,.287,.397,.342),A(8.949,ready),A(9.393,.249,-.501,.164,1,-26,.381,.32,.241),A(9.761,.617,-.291,.328,66,16,.339,.197,.388),A(9.967,brace),A(10.37,ready),A(11.062,low),A(11.55,ready),A(12.28,.387,-.495,.311,83,-5,.2,.463,.317),A(12.701,half),A(13.297,ready),A(13.724,guard),A(14.63,half),A(15.391,ready),A(16,idle)]}
+def vault(t,a,b,start,finish,h):
+ v=clamp((t-a)/(b-a));return lerp(xyz(*start),xyz(*finish),v)+Z*(4*h*v*(1-v))
+def exchange(t,p,g,d):
+ far=None
+ if take=='e':
+  q=Vt(t,[(0,4.943,-.854,.186),(1.56,4.84,-.752,.341),(2.28,4.924,-.833,.409),(3.05,4.26,-.774,.314),(3.76,4.12,-.45,.462),(4.217,4.38,-.34,.182),(4.65,4.16,-.085,.227),(6.083,4.249,.788,.303),(6.26,4.229,.797,.202),(6.553,4.161,.936,.362),(7.33,5.18,1.087,.376),(8.63,6.67,1.62,.352),(9.45,6.538,1.452,.379),(10.28,6.49,1.123,.421),(10.93,6.11,.916,.331),(11.336,5.943,.708,.21),(12.852,5.34,-.36,.316),(13,5.38,-.41,.225),(13.329,5.372,-.47,.352),(15,5.02,-.82,.354)])
+  if 4.65<t<6.083:
+   v=g+d*.357+xyz(.256,.018,0)
+   q=vault(t,4.65,5.39,(4.16,-.085,.227),(.953,.379,1.38),.436)if t<5.39 else vault(t,5.39,6.083,(.953,.379,1.38),(4.249,.788,.303),.33)
+   q=lerp(q,v,pulse(t,5.236,5.337,5.435,5.578))
+  if 11.336<t<12.852:
+   v=g+d*.586+xyz(.221,.031,0)
+   q=vault(t,11.336,12.0,(5.943,.708,.21),(3.795,-.093,1.404),.33)if t<12 else vault(t,12,12.852,(3.795,-.093,1.404),(5.34,-.36,.316),.497)
+   q=lerp(q,v,pulse(t,11.844,11.971,12.052,12.22))
+  second=Vt(t,[(0,7.68,.882,.26),(2.54,7.328,1.223,.347),(3.37,6.677,1.17,.521),(3.874,6.285,.979,.317),(4.841,6.816,.317,.352),(5.96,6.8,-1.24,.343),(6.823,6.342,-1.871,.37),(7.483,5.914,-1.813,.396),(8.045,5.197,-1.522,.211),(8.982,1.431,-.916,.267),(9.173,1.408,-1.012,.202),(9.863,2.775,-1.705,.381),(10.613,4.115,-1.78,.354),(11.481,5.785,-1.63,.315),(12.42,6.855,-.923,.418),(13.432,7.268,.741,.338),(15,7.41,.964,.372)])
+  if 8.045<t<8.982:second=vault(t,8.045,8.982,(5.197,-1.522,.211),(1.431,-.916,.267),.684)
+  for k,q0,sz in [('front',q,.36),('flank',second,.347)]:
+   angle=math.atan2(p.y-q0.y,p.x-q0.x)+pi
+   if k=='flank':angle*=1-pulse(t,8.41,8.8,9.05,9.78)
+   target(k,q0,rz(angle)@ry(.174*sin(t*5.1)),sz-.08*max(0,(.31-q0.z)*7.8),.212*abs(sin(3.873*t)))
+  far=list(second)
+  c=Vt(t,[(0,-7.92,-4.217,2.228),(1.62,-3.541,-8.811,2.097),(3.482,1.277,-9.552,2.48),(5.43,2.475,-7.567,1.433),(6.674,2.519,-9.707,2.746),(8.581,4.129,-7.572,4.844),(9.832,4.628,-7.161,4.306),(11.294,3.205,-6.524,2.367),(12.553,2.466,-7.023,1.637),(15,1.61,-9.446,2.64)])
+  a=Vt(t,[(0,-1.641,-.991,1.08),(1.209,.673,-.216,1.005),(3.213,3.492,.12,.949),(4.59,3.205,.05,.86),(5.739,2.78,0,.924),(7.147,3.72,-.29,.938),(8.68,3.68,-.02,.813),(10.37,4.225,.148,.76),(11.926,3.964,.021,.864),(13.549,3.718,-.273,.957),(15,3.451,.25,.93)])
+  c.y-=.964*pulse(t,.46,1.83,6.727,7.912);c.y-=.55*(1-smooth(0,1.112,t))
+  return q,far,c,a,34-3.2*pulse(t,3.46,5.088,6.711,7.992)
+ return pursuit(t,p,g,d)
+
+def pursuit(t,p,g,d):
+ if take=='f':
+  # It emerges upstage, over the right shoulder, well after the small pair have fallen.
+  q=Vt(t,[(0,10.534,2.027,.743),(1.942,10.272,1.98,.763),(2.7,9.164,.745,.997),(3.87,8.423,.027,.903),(4.521,8.206,.062,.877),(6.044,8.518,.031,1.062),(6.84,8.162,.291,.938),(7.91,8.141,.212,.937),(8.681,8.227,.114,.921),(9.85,8.383,.072,.823),(10.142,8.633,.163,.868),(11.219,8.26,.101,1.01),(12.628,8.309,.162,.937),(15,8.573,.072,.855)])
+  hits=[('thump',3.365,4.16,4.331,5.12,(2.039,-.517,.116)),('high',6.236,6.802,6.907,7.33,.414),('leap',7.903,8.418,8.569,9.067,(3.277,-1.402,.154)),('snapback',11.308,11.943,12.077,12.568,(2.578,1.058,1.602)),('cutoff',13.046,13.563,13.8,14.39,(2.873,1.201,.17))]
+  c=Vt(t,[(0,1.14,-6.59,1.617),(1.45,1.924,-5.859,2.241),(2.731,3.781,-8.633,2.219),(4.34,4.12,-8.186,3.771),(6.232,5.091,-7.46,3.011),(7.365,6.183,-6.277,1.572),(8.659,5.619,-7.745,1.143),(9.921,5.676,-5.99,1.463),(11.483,4.111,-7.355,2.176),(13.46,4.899,-9.236,3.729),(15,3.244,-10.962,2.784)])
+  a=Vt(t,[(0,2.061,0,.96),(1.39,3.443,.16,1.039),(2.722,6.624,.066,1.071),(4.228,5.276,.27,.946),(6.575,6.384,.367,.91),(7.639,6.436,-.25,.83),(8.599,6.142,-.518,1.021),(9.912,7.142,-.292,.893),(10.9,6.723,-.1,.91),(12.524,5.538,.731,.858),(15,4.761,.05,1.071)])
+  size=.919;flex=.165+.43*pulse(t,2.04,2.71,3.54,4.4)-.328*pulse(t,9.326,9.755,10.191,10.69)
+  theta=math.atan2(q.y-p.y,q.x-p.x)
+ else:
+  # A long moving flank, then the large creature bounds ahead to intercept the escape.
+  q=Vt(t,[(0,8.301,.072,.918),(.839,8.372,.142,1.047),(1.77,8.011,.273,.797),(2.781,7.508,.577,.962),(3.722,7.279,1.378,.949),(4.214,7.491,1.237,.621),(5.692,12.943,.46,.799),(5.854,13.151,.391,.62),(6.17,13.049,.334,1.043),(6.716,12.687,.164,.853),(7.55,11.599,-.241,.973),(8.498,10.726,-.345,.807),(9.94,10.282,.181,.931),(11.407,9.302,.427,.994),(12.646,8.667,.115,.837),(13.994,8.414,.078,.901),(16,8.301,.072,.918)])
+  if 4.214<t<5.692:q=vault(t,4.214,5.692,(7.491,1.237,.621),(12.943,.46,.799),2.385)
+  hits=[('seal',1.961,2.647,2.915,3.628,(3.379,-.51,.056)),('hook',6.91,7.527,7.924,8.373,(6.031,-.925,1.488)),('third',9.043,9.733,9.835,10.444,.436),('stake',11.02,11.639,11.947,12.653,(2.041,.613,.151)),('wide',12.663,13.215,13.624,14.496,(4.691,-.788,.221))]
+  theta=math.atan2(q.y-p.y,q.x-p.x)
+  size=.919-.139*pulse(t,3.825,4.159,4.269,4.55)-.106*pulse(t,5.61,5.835,5.931,6.26)
+  flex=.083+.625*pulse(t,3.928,4.63,5.335,5.763)+.242*pulse(t,7.847,8.27,8.972,9.432)
+  c=Vt(t,[(0,3.034,-12.785,1.865),(1.06,2.417,-9.323,2.271),(2.611,3.428,-8.912,2.22),(3.904,5.111,-7.891,3.934),(4.871,7.546,-8.314,2.014),(5.72,10.31,-7.283,1.412),(6.345,10.908,-7.915,1.038),(7.975,8.567,-7.837,1.978),(9.62,7.011,-7.636,2.438),(11.57,5.343,-8.686,4.291),(13.091,4.875,-8.538,2.429),(16,3.034,-12.785,1.865)])
+  a=Vt(t,[(0,3.871,0,1.02),(1.111,4.123,-.362,1.055),(2.668,5.17,-.574,.891),(3.92,6.917,.074,1.084),(4.971,9.427,-.021,1.979),(5.642,11.081,-.132,1.067),(6.909,10.323,-.477,.957),(8.91,8.475,.418,.928),(10.369,7.363,.47,.881),(11.629,6.021,.024,.982),(13.065,5.432,-.61,.924),(16,3.871,0,1.02)])
+ flex*=pulse(t,0,.43,14.332,14.98)
+ target('boss',q,rz(theta)@ry(.06+.051*sin(t*3)),size,flex,0,True)
+ for code,u,b,k,z,v in hits:
+  if not u<t<z:continue
+  progress=pulse(t,u,b,k,z)
+  pos=q+rz(theta)@xyz(-.417,-.18,-.273)
+  if isinstance(v,float):aim=g+d*v
+  else:aim=xyz(*v)
+  lift=.316 if code in ['high','third'] else (.09 if code in ['hook','snapback']else .0)
+  if code=='leap':pos.z=.31
+  lash(code,pos,lerp(pos,aim,progress),.68*(1-progress)+.029,lift+.36*(1-progress),.072)
+ return q,None,c,a,34
+
+
+take=here.name
+revolve('lotus',[(-.51,.57,.54),(-.28,.86,.847),(.077,1,.99),(.43,.988,.979),(.58,.93,.914),(.46,.75,.746),(.34,.11,.115)],19,False)
+if take=='d':pond()
+else:ground()
+if take=='h':copse()
+def lens(t,p):
+ if take=='a':
+  a=Vt(t,[(0,1.56,0,.94),(2.86,1.41,0,.91),(4.63,1.03,.0,.93),(6.85,.99,0,.86),(8.35,.615,.11,.796),(9.69,1.285,-.04,.84),(11.5,1.831,0,.85),(13.5,2.061,0,.96)])
+  c=Vt(t,[(0,-.22,-6.32,1.47),(3.1,1.334,-5.72,1.134),(5.69,1.7,-5.91,1.53),(7,1.74,-5.96,2.221),(8.46,1.021,-5.35,3.098),(10.325,.87,-5.31,1.64),(13.5,1.13,-5.363,1.18)])
+  return c,a,36
+ if take=='b':
+  a=Vt(t,[(0,2.061,0,.96),(1.617,4.013,0,1.056),(3.18,3.645,0,1),(4.247,3.481,0,.869),(5.48,2.993,0,.645),(6.55,2.994,-.06,.65),(7.934,3.233,0,.924),(9.27,5.495,0,.97),(10.52,5.428,0,.96),(11.76,4.47,0,1.044),(13.195,3.121,0,1.006),(14.5,3.011,0,1.02)])
+  c=Vt(t,[(0,1.13,-5.363,1.18),(1.866,1.432,-8.16,2.23),(4.21,2.934,-8.273,2.384),(5.934,2.604,-4.914,1.683),(7.87,3.345,-5.772,1.68),(9.28,4.121,-5.625,1.168),(10.464,4.345,-6.044,1.42),(12.52,3.25,-9.885,2.434),(14.5,2.174,-10.405,1.865)])
+  return c,a,35
+ if take=='c':
+  a=Vt(t,[(0,3.011,0,1.02),(2.75,2.893,0,1.531),(4.682,2.17,0,1.72),(6.213,2.183,0,1.67),(8.21,2.451,0,1.345),(9.61,2.534,0,1.14),(10.716,3.21,0,1.011),(12.417,5.748,-.076,.934),(13.73,6.096,.0,.88),(16,5.952,0,.82)])
+  c=Vt(t,[(0,2.174,-10.405,1.865),(2.912,2.31,-10.886,2.12),(4.82,1.144,-11.644,2.64),(7.886,.565,-11.533,3.55),(9.53,1.44,-11.879,3.21),(10.94,3.637,-10.178,2.356),(12.46,4.767,-5.29,1.174),(14.26,5.123,-5.41,1.22),(16,5.84,-4.835,1.45)])
+  return c,a,35
+ a=Vt(t,[(0,-1.46,.32,.9),(2.71,.072,.158,.709),(4.41,1.253,-.093,.115),(6.44,3.42,.307,.185),(9.28,8.31,.521,.26),(12,11.388,.61,.444)])
+ c=Vt(t,[(0,-6.123,-3.731,1.641),(2.686,-4.553,-2.469,1.905),(4.627,-3.29,-1.578,1.885),(6.522,-3.364,-.764,2.564),(9.71,-4.337,.015,4.956),(12,-4.834,.517,5.924)])
+ return c,a,34
+for FRAME in range(end):
+ sec=FRAME/24;t=source(sec);tape={}
+ p,h,g,d,v,j=body(t)if take in route else sequence(t)
+ q=w=f=farScout=None
+
+ if take=='a':q=small(t,p,g,d)
+ if take in 'bc':
+  q=boss(t)
+  if take=='b':f=tether(t,q,p,g,d,j,h)
+
+ if take=='h':c,a,mm=passage(t,p)
+ elif take in 'efg':q,farScout,c,a,mm=exchange(t,p,g,d)
+ else:c,a,mm=lens(t,p)
+ if take=='a':
+  # Open the field for both lanes, then follow the change in lead.
+  blend=smooth(.08,2.109,t)*(1-smooth(6.26,8.39,t))
+  c=Vt(t,[(0,1.61,-9.446,2.64),(2.61,2.08,-9.17,2.573),(4.099,2.053,-8.921,2.933),(5.84,1.51,-8.97,2.3),(7.146,1.287,-8.,2.48),(8.169,.61,-6.34,3.51),(9.211,.62,-5.994,1.647),(11.912,.985,-6.67,1.571),(13.5,1.14,-6.59,1.617)])
+  a=Vt(t,[(0,3.451,.25,.93),(2.85,3.14,.183,.90),(4.53,2.762,.23,.876),(5.939,2.30,.14,.903),(7.18,1.85,.075,.869),(8.34,.845,.092,.795),(9.57,1.461,-.073,.846),(12.563,2.061,0,.96),(13.5,2.061,0,.96)])
+  mm=34
+ if take in 'bc':
+  w1=(smooth(.0,1.25,t)*(1-smooth(4.26,5.627,t))+smooth(6.64,8.89,t))if take=='b'else 1.
+  if take=='b':
+   near=pulse(t,8.034,9.245,10.996,12.74)
+   out=1-smooth(0,1.306,t)
+   c.y-=1.225*out;c.z+=.436*out;mm-=out
+  else:near=smooth(10.396,12.295,t)
+  dx=w1*(.86+.90*near)
+  a.x+=dx;c.x+=dx
+  c.y-=w1*(2.38-1.32*near)
+  a.z-=.37*(pulse(t,1.251,2.517,6.789,8.997) if take=='c'else 0.)
+ cams.append([*c,*a,mm,0.,*a]);states.append(tape)
+ mid=xyz(3.051,0,.2) if take in 'bc' else xyz(3.076,0,.21)
+ alt=mid+xyz(.172,-5.2,12.994) if take in 'bc' else mid+xyz(.0,-4.016,9.053)
+ if take in 'efg':
+  mid=xyz(2.022 if take=='e' else 4.44 if take=='f'else 6.03,0,.5)
+  alt=mid+xyz(.118,-4.45,13.74 if take!='g' else 15.862)
+ over.append([*alt,*mid,34,0.,*mid])
+ probe.append(dict(t=sec,source=t,base=list(p),head=list(h),hand=list(g),point=list(v),skeleton=j,foe=list(q)if q else None,flank=farScout,foot=list(f)if f else None))
+(here/'poses.json').write_text(json.dumps(probe),'utf8')
+(here/'keys.json').write_text(json.dumps(list(objects)))
+np.save(here/'over.npy',np.asarray(over,dtype=np.float32))
+
+
+# Generate editable scene. The animation records are keyed in world coordinates.
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene=bpy.context.scene;scene.frame_start=1;scene.frame_end=end;scene.render.fps=fps
+scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
+scene.render.engine='BLENDER_WORKBENCH'
+sh=scene.display.shading;sh.light='STUDIO';sh.color_type='MATERIAL';sh.show_cavity=True;sh.cavity_type='WORLD'
+scene.world=bpy.data.worlds.new('Haze');scene.world.color=(.475,.601,.646)
+scene.view_settings.view_transform='Standard'
+ids={k:i for i,k in enumerate(objects)}
+frames=np.zeros((end,len(ids),3,4),np.float32)
+for k,m in static:frames[:,ids[k]]=np.asarray(m)[:3]
+for i,s in enumerate(states):
+ for k,m in s.items():frames[i,ids[k]]=np.asarray(m)[:3]
+parts={};mats={};groups={};light=[];batch=[];ii=[]
+def mat(c):
+ if c not in mats:
+  m=bpy.data.materials.new('Clay_%02d'%len(mats));m.diffuse_color=(*c[:3],1)
+  m.roughness=.81;mats[c]=m
+ return mats[c]
+def create(k,g,c,group):
+ if group not in groups:
+  col=bpy.data.collections.new(group);scene.collection.children.link(col);groups[group]=col
+ if (g,c)not in parts:
+  verts,fac,soft=shapes[g]
+  me=bpy.data.meshes.new(g);me.from_pydata(verts,[],fac);me.update()
+  if soft:me.polygons.foreach_set('use_smooth',[True]*len(fac))
+  me.materials.append(mat(c));me.calc_loop_triangles()
+  parts[g,c]=me
+ me=parts[g,c]
+ ob=bpy.data.objects.new(k.split('/')[-1],me);groups[group].objects.link(ob)
+ return ob
+vertex=[];offset=0;cache={}
+for k,(g,c,group)in objects.items():
+ ob=create(k,g,c,group)
+ me=ob.data
+ if (g,c) not in cache:
+  pts=[];index=[];vv={}
+  for tri in me.loop_triangles:
+   for n in tri.vertices:
+    v=me.vertices[n]
+    normal=tuple(v.normal)if shapes[g][2]else tuple(tri.normal)
+    key=(n,normal)
+    if key not in vv:
+     vv[key]=len(pts)
+     pts.append([*v.co,*normal,*c[:3],c[3]if len(c)>3 else 0.])
+    index.append(vv[key])
+  cache[g,c]=(np.array(pts,np.float32),np.array(index,np.uint32))
+ pts,index=cache[g,c]
+ vertex.append(np.column_stack((pts,np.full(len(pts),ids[k],np.float32))))
+ ii.append(index+offset);offset+=len(pts)
+fixed=dict(static)
+np.save(here/'mats.npy',frames)
+np.savez(here/'geometry.npz',vert=np.vstack(vertex),ind=np.concatenate(ii),cam=np.asarray(cams,np.float32),dyn=len(objects)-len(static))
+(here/'camera.json').write_text(json.dumps(dict(fps=24,reels=[[1,end]],units='m',columns=['camera.xyz','target.xyz','lens_mm','roll_rad','pelvis.xyz'],frames=cams)),'utf8')
+print('Exported',offset,len(ii),flush=True)
+if '--draft' in sys.argv:sys.exit(0)
+def key(o,track,cam=False):
+ o.rotation_mode='QUATERNION'
+ anim=o.animation_data_create()
+ action=bpy.data.actions.new('Motion_'+o.name);anim.action=action
+ qs=[];prior=None
+ for frame,m in track:
+  p,q,s=m.decompose()
+  if prior and q.dot(prior)<0:q.negate()
+  prior=q
+  qs.append([frame,*p,*q,*s])
+ ar=np.asarray(qs,np.float32)
+ def fc(id,path,idx,col):
+  f=action.fcurve_ensure_for_datablock(id,path,index=idx)
+  f.keyframe_points.add(len(ar));f.keyframe_points.foreach_set('co',ar[:,[0,col]].copy().ravel())
+  f.keyframe_points.foreach_set('interpolation',np.full(len(ar),1,np.int32));f.update()
+ for i in range(3):
+  fc(o,'location',i,1+i);fc(o,'scale',i,8+i)
+ for i in range(4):fc(o,'rotation_quaternion',i,4+i)
+lookup={o.name:o for o in bpy.data.objects}
+for group,col in groups.items():
+ keys=[k for k,(_,_,g)in objects.items()if g==group]
+ for k,o in zip(keys,col.objects):
+  if k in fixed:o.matrix_world=fixed[k];continue
+  record=[];older=None
+  for idx,frame in enumerate(states):
+   if k not in frame:
+    if older!=None:record.append((idx+1,compose(older.translation,I,(.00001,)*3)))
+    older=None;continue
+   a=frame[k]
+   if older==None and idx:record.append((idx,compose(a.translation,I,(.00001,)*3)))
+   record.append((idx+1,a));older=a
+  if record:key(o,record)
+cd=bpy.data.cameras.new('Optics 36');camera=bpy.data.objects.new('Camera | Island',cd);scene.collection.objects.link(camera);scene.camera=camera
+cd.sensor_width=36;cd.clip_start=.055;cd.clip_end=340
+def CM(row):
+ c,a=V(row[:3]),V(row[3:6]);return tf(c,(a-c).to_track_quat('-Z','Y').to_matrix()@rz(row[7]))
+key(camera,[(j+1,CM(x))for j,x in enumerate(cams)])
+for i,row in enumerate(cams):cd.lens=row[6];cd.keyframe_insert(data_path='lens',frame=i+1)
+for f,name in [(1+round(v*24),k) for k,v in zip(rec["shots"],rec["times"])]:
+ scene.timeline_markers.new(name,frame=f)
+scene.frame_set(98)
+for sc in bpy.data.screens:
+ for ar in sc.areas:
+  if ar.type=='VIEW_3D':
+   sp=ar.spaces.active;sp.region_3d.view_perspective='CAMERA';sp.overlay.show_overlays=False
+   sp.shading.color_type='MATERIAL';sp.shading.show_cavity=True
+scene['notes']='EP03 | Stunt rehearsal | body and contact points | hand spheres, 24 fps'
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(here/'island.blend'),compress=True)
+print('DONE',flush=True)
+

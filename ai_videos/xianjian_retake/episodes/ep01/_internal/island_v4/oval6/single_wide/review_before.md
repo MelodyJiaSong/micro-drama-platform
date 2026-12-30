@@ -1,0 +1,44 @@
+# 仙灵岛试剪与动作审看
+
+## 林战重排 · 本轮审看
+
+[16 张椭圆分镜](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_grove_oval&audio=1&v=c520192d67d4)　·　[5 张候选参考](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_grove_oval&audio=1&view=references&v=c520192d67d4)　·　[Blender 动作版](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_grove_oval&audio=1&view=motion&v=c520192d67d4)　·　[实机扑击和风咒](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_grove_playback)
+
+远景版用白色椭圆标人物位置，妖怪靠右后方，保留两者之间整段山路。接招时自然缩短距离，不让人隔空挥刀。K01 看两只小妖的距离，K04 看树如何隔开第二扑，K09 看大妖从哪儿出来，K11 留出风咒路径，K14 看最后一鞭的距离。各段只选择需要的构图，不要求模型逐张模仿。其余 11 张只供审看。
+
+[可编辑工程和视频](previews/ep03_grove_oval/blender_clay_24s.zip)里的无色素模只演节奏。24 秒内有借树、横刀、风咒受击和两次追击。动作参考改编自 [Das Morton 的居合演示](https://commons.wikimedia.org/wiki/File:Iaido_2.webm)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）和 [ColoradoKarateClub 的基本功演示](https://commons.wikimedia.org/wiki/File:Kihon_for_the_6th_kyu_test.ogv)（[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)）。在 Blender 中重定向关节运动，重排步法和攻防。
+
+本轮未经出片确认。Blender 视频、此前的白模、旧分镜和已拍林战均不进入候选参考。下方其他版本涉及林战的部分仅存档。
+
+页面提供逐镜跳转。网页打不开时，用同一行的本机视频。
+
+| 审看内容 | 网页 | 本机 | 时长 |
+|---|---|---|---|
+| **风咒与初遇 · LY45 连看** | [网页审看](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_breeze_ly45) | [本机视频](previews/ep03_breeze_ly45/screen_e37a5f7c02ec.mp4) | 12:13 |
+| 桃花泉边 · LY45 | [网页审看](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_spring_ly45) | [本机视频](previews/ep03_spring_ly45/screen_c42b4f10d618.mp4) | 03:07 |
+| 实机取材 · 泉边追雷与战斗雷咒 | [网页审看](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_spring_game) | [本机视频](previews/ep03_spring_game/game.mp4) | 01:00.68 |
+| 桃花泉边 · LY45 原时长版 | [网页审看](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/first_meeting_ly45) | [本机视频](previews/first_meeting_ly45/LY45_b8cf95aa89.mp4) | 02:58 |
+| 仙灵岛 · LY45 原时长版 | [网页审看](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_island_ly45) | [本机视频](previews/ep03_island_ly45/LY45_1e8855ae4c.mp4) | 11:47 |
+| 林中遇袭 · 实速剑战白模 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_forest_blade) | [播放](previews/ep03_forest_blade/spar_final_cc01215da5.mp4) | 00:21.33 |
+| 救婶 · 穿过海雾 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_rescue_v2) | [播放](previews/ep03_rescue_v2/context_285c7d94_5329a7.mp4) | 03:09.71 |
+| 回头是岸 · 六座石像 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep04_lotus_cinema) | [播放](previews/ep04_lotus_cinema/context_1e49e87d_dceb95.mp4) | 05:41.46 |
+| 荷叶阵 · 回头是岸 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep04_lotus_path) | [播放](previews/ep04_lotus_path/lotus.mp4) | 05:41.46 |
+| 林战 · 实机动作对照 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_guard_study) | [播放](previews/ep03_guard_study/study.mp4) | 00:50.54 |
+| 绿叶小妖 · 原速动作资料 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_leafimp) | [播放](previews/foe_leafimp/game.mp4) | 00:04.58 |
+| 绿叶妖精 · 原速动作资料 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_leafspirit) | [播放](previews/foe_leafspirit/game.mp4) | 00:11.38 |
+| 罗刹鬼婆 · 原速动作资料 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_c40) | [播放](previews/foe_c40/game.mp4) | 00:05.83 |
+| 十里坡 · 夜行小怪 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_study_1) | [播放](previews/foe_study_1/game.mp4) | 00:15.00 |
+| 客栈与苏州 · 拳脚兵器 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_study_2) | [播放](previews/foe_study_2/game.mp4) | 00:22.50 |
+| 隐龙窟至村外 · 蛇妖与猛兽 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_study_3) | [播放](previews/foe_study_3/game.mp4) | 00:20.00 |
+| 玉佛寺 · 殿内交手 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_study_4) | [播放](previews/foe_study_4/game.mp4) | 00:12.50 |
+| 黑水镇至将军冢 · 鬼怪 | [进度条](http://localhost:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/foe_study_5) | [播放](previews/foe_study_5/game.mp4) | 00:20.00 |
+
+## 这一轮看什么
+
+- 灵儿在水里时，岸上有蓝衣，镜头只取水纹、发梢、掌心和眼神。逍遥还衣退远后，树桩上空了。追雷按实机七声的间隔剪，求饶后才揭示灵儿。整集约 08:49 到泉边，09:59 进入追雷。
+- 林战按正常速度播放。看第一扑格挡、风咒破防和低头让藤能否连起来。主角只用普通长剑。五句心声用字幕审看。
+- 救婶是已有镜头重剪。入包由字幕交代，岸边和林径为环境图，战斗用白模。
+- 莲池单独成篇，保留误入岔路、两次摸到同一朵莲蓬、观音题字、逐一击破六尊、断锤和原路回阵心。大画面是场景设计，右上是实机，底部为拟拍动作。
+- 这些是审看候选。保留原来的分集索引，未发起正式重拍。
+
+[五条独立测试](EP03-eval.md)　·　[敌方动作手册](../../2_世界观人设/敌方动作手册.md)

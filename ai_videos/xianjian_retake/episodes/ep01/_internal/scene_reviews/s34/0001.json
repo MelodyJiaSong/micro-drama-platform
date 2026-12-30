@@ -1,0 +1,150 @@
+{
+  "title": "EP3 荷叶迷宫 · 背景误用复盘",
+  "name": "荷叶水阵 · 第一尊",
+  "storyboard": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus114",
+    "sha256": "64010399a66adfabc63261332d7503106f92c7b60f62ce08fbbf3e72f39ccf46"
+  },
+  "before": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_take132",
+    "video": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_take132/video_d89cd2850271.mp4",
+    "sha256": "d89cd2850271a93aa31a827a089a629e321666ee3a5eae95a219355617e8aaef",
+    "items": {
+      "s34_st22": {
+        "title": "S34 · st22 · 第一尊 · 第一尊",
+        "detail": "他走近石武士，抬眼望向石像。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_take128/_internal/7ded45a923c5/still023.jpg",
+        "subtitle": "",
+        "t": 46.166666666666664,
+        "end": 48.5
+      }
+    },
+    "part": "ep03"
+  },
+  "issues": [
+    {
+      "id": "lotus_st22_background",
+      "shots": [
+        "s34_st22"
+      ],
+      "origin": "user",
+      "state": "noted",
+      "problem": "ST22 到达第一尊石武士时，石柱、荷叶和水面仍像低精度动画。",
+      "solution": "已隔离两张校准图。后续需用同机位写实背景再审，当前试剪保留原镜。",
+      "analysis": {
+        "cause": "同一条生成请求把另一角度的写实石堤和本机位的简模空景一起上传。成片中的斜纹石柱、扁平荷叶和水面白纹与图 2 对得上。图 8 还提供了同机位的色块走位。无法从回执确定模型各自用了多少。",
+        "precheck": "能拦截两份校准素材",
+        "miss": "旧校验核对过图 1 的定稿和本镜透视，却允许图 2、图 8 一起传入。提示词中“只对齐透视”“不提供材质”无法隔离视觉输入。另一次同机位写实背景试拍只覆盖 ST17。",
+        "prevention": "图 2 和图 8 仅做本地校准。重新送审前，按 CAM.023 的视角匹配一份写实外观。逐一核对生成参考、用途、文件摘要，再独立检查模型将看到的画面。成片复看时连看 ST22 至 ST25 的柱体、水面和荷叶。",
+        "decision": "新增上传前回归测试",
+        "rationale": "正确外观和错误简模可同时存在。验证逐份用途、跨组副本、同镜备选、声明冲突和提交前换件。画面质感仍需独立看片。",
+        "evidence": "第 132 版 00:46.17–00:48.50。原批 01fb0d8b 的 M023，外观图 27df01dc9cb4，简模空景 36abe90db4d4，机位图 69593b670095。第 131 版的本地校准登记可逐字节对上后两份。",
+        "postcheck": "原片已带简模背景。试剪截取后观感仍在。旧的蓝色色块检查不评估整体材质。当前未补拍、未锁片，也没有本次独立审片结论。",
+        "postEvidence": "原片 25f5aa3af6a5，剪辑 d89cd2850271。"
+      },
+      "materials": [
+        {
+          "role": "当时实际上传的 8 份原件与回片",
+          "label": "S34 ST22 · M023 · CAM.023",
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/prompt.txt",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/lotus_take128/M023/original.mp4",
+          "model": "Seedance 2.5",
+          "spec": "4 秒 · 720p · 16:9",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "name": "湿石与青叶 · 外观原图",
+              "role": "场景外观 · 只取实景质地与天光",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/01.jpg",
+              "width": 816,
+              "height": 459,
+              "sha256": "27df01dc9cb4c776c1d1c36ceb0ff9492ae2b891dd88908aabafa14187cde9e4",
+              "bytes": 97387
+            },
+            {
+              "tag": "@图片2",
+              "name": "空景 · CAM.023",
+              "role": "场景主图 · 本机位布景边界和水线，不作质感参考",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/02.png",
+              "width": 1280,
+              "height": 720,
+              "sha256": "36abe90db4d4fe81d1219141438642b6db42577afad02fdbec9044d8180227d3",
+              "bytes": 708579
+            },
+            {
+              "tag": "@图片3",
+              "name": "李逍遥",
+              "role": "李逍遥三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/03.jpg",
+              "width": 1536,
+              "height": 808,
+              "sha256": "64d5f10ecf3bf3a9406cc04193b3e23ff46bf4ec3c9ccf2fc50322dfcc86e640",
+              "bytes": 112572
+            },
+            {
+              "tag": "@图片4",
+              "name": "选角近照",
+              "role": "人物定妆",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/04.jpg",
+              "width": 1122,
+              "height": 1402,
+              "sha256": "93a23b54a5a2189493ea7e5e553231c2c216c42819a1db4b8aed36ba35d5544c",
+              "bytes": 250369
+            },
+            {
+              "tag": "@图片5",
+              "name": "灰麻行囊",
+              "role": "道具净图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/05.jpg",
+              "width": 1536,
+              "height": 864,
+              "sha256": "84ee3fd6382dcc447e73941d24ac348df534699896cef52784985b03c6d8eff6",
+              "bytes": 261987
+            },
+            {
+              "tag": "@图片6",
+              "name": "长身佩刀",
+              "role": "道具净图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/06.jpg",
+              "width": 1536,
+              "height": 864,
+              "sha256": "88694b033726d13110bb383c5dcc0e923156474557098382721cc62601daeda6",
+              "bytes": 427742
+            },
+            {
+              "tag": "@图片7",
+              "name": "石武士 · 同一尺寸",
+              "role": "六尊同模同高，脚底至发髻约3.25米，不计基台",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/07.jpg",
+              "width": 1280,
+              "height": 720,
+              "sha256": "868f5d94eb66c532cdea0f13b970c0a23199512c43add3d53c5d495e52a35435",
+              "bytes": 277227
+            },
+            {
+              "tag": "@图片8",
+              "name": "S34_ST22 位置图",
+              "role": "机位位置图 · 只取空间、支撑和遮挡，不固定肢体和表情",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep03_lotus_photo127/_internal/M023/upload/08.png",
+              "width": 960,
+              "height": 540,
+              "sha256": "69593b6700956057ec7b7f8a349148553a8d46f075b4d33b1f230b5e2cce6835",
+              "bytes": 17359
+            }
+          ],
+          "promptHash": "88fe4bd8bb033cb75a27bef9af4d95fe6a8b135d821d87296a1e789194643ff5",
+          "videoHash": "25f5aa3af6a57f20d413d5e8597dfb53b6f07724f74222f6d950bb93497f3974"
+        }
+      ]
+    }
+  ],
+  "at": "2026-12-27T06:54:02+00:00"
+}

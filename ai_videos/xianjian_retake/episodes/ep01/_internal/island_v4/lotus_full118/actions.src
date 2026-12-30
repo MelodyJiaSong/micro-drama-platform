@@ -1,0 +1,180 @@
+  v=cal['shots'][n-1]
+  mark=V(v['view']['p']);dir0=V(v['view']['face'])
+  def walk(start,end,q,e,step=.58,lift=.16):
+   global foot,gait,roll,p,rot
+   dir1=(e-q).normalized();rot=yaw(dir1)
+   steps,gait=stride(start,end,0,(e-q).length,t,step,lift)
+   foot,d0=putfeet(steps);roll=[k[2] for k in steps]
+   p=q+d0*dir1
+   if t>=end-.01:
+    r=fade(end-.01,end+.28,t)
+    foot=[blend(j,V((j.x,j.y*.28,0)),r)for j in foot]
+    p=blend(p,e,r)
+  def hold(pos=None,ang=-.61):
+   global hs,hp,ht
+   hs=1;hp=pos if pos is not None else V((.269,.09,.883));ht=hp+V((.035,.46*cos(ang),.46*sin(ang)));hands[1]=blend(hp,ht,.29)
+  def angle(subject,off,width,h=.19,focal=44):camPos(c,subject,off,h,width,focal)
+  def ride(origin,drift,face):
+   global p,raft,rot,lean,look,nod,bal,squat
+   raft=origin+drift*(u-.5);raft.z=-.068+.013*sin(t*4)
+   rot=yaw(face);p=raft.copy();lean=.105+.044*sin(t*3);look=.31*sin(3*u+.47*n);bal=.47+.13*cos(4*t);nod=.16+.18*sin(t*1.8);squat=.064+.042*cos(t*4)
+  if n<=3:
+   walk(4.42,8.24,B-D*10,B+D*5,.927,.291)
+   if t<4.43:
+    p=B-D*10;rot=yaw(D);squat=val(t,0,.026,1.2,.403,2.48,.41,3.69,0);lean=squat*1.62+.107;nod=val(t,0,.28,1.7,.68,2.29,.29,3.44,.02)
+    look=.257*sin(t*2);hands[-1]=V((-.26,.29+squat,.83-1.83*squat))
+   else:lean=.23;nod=.022
+   draw=fade(3.61,4.64,t)
+   if t<=4.66:
+    hand=blend(V((.35,.118,.871-squat)),V((-.141,.199,.963)),draw)
+    hands[1]=hand;record(blade,fr,p+rz(rot,hand),axis(rz(rot,blend(V((.274,.518,-.198)),V((-.199,-.79,-.217)),draw))),1-fade(4.25,4.66,t)+.00001)
+   else:record(blade,fr,scale=.00001)
+   if n==1:angle(p+D*.429+Z*(.95-squat),R+.68*D,5.4-1.7*u,.51-.27*u)
+   if n==2:angle(p+D*.477+Z*1.01,R+.056*D,3.972+2*u,.146,39)
+   if n==3:angle(p+D*(1.31+2.18*u)+Z*1.19,-D+.05*R,8.2+8.4*u,.34+.59*u,30)
+  elif 12<=n<=14 or n in (81,82):
+   if n==81:p=F*-3.02;rot=yaw(F);nod=.22
+   elif n==82:p=Z*.03;rot=yaw(F);nod=.61
+   else:
+    walk(25.27,27.72,-5.05*F,O,.688,.184)
+    p.z=.031*fade(1.58,.72,p.length)-.067*fade(3.93,4.38,p.length)
+    nod=val(t,25.4,.042,27.71,.43,28.54,.697,29.93,.06);squat=.11*sin(fade(27.62,28.43,t)*pi);look=.51*sin((t-28.2)*2)*fade(28.2,29.42,t)
+   if n in (12,81):angle(p*.58+Z*.379,R-.72*F,10.44-u*2,1.24,36)
+   if n in (13,82):angle(p+Z*.31+.181*F,R+.418*F,2.65-.78*u,1.12,53)
+   if n==14:angle(p+F*(1.57+u*1.68)+Z*.693,-F+.329*R,6.1+6.26*u,.51,38)
+  elif 15<=n<=20:
+   if n==15:
+    walk(30.58,31.71,O,V((-3.57,.54,0)),.75)
+    lean=.46*u;nod=.42;squat=.138*u;raft=V((-5.162,.54,-.068))
+    angle(p-X*1.78+.39*Z,-Y+.56*X,7.91-2.14*u,.756)
+   else:
+    f=val(t,31.58,0,32.73,.58,33.45,1)
+    raft=V((val(t,31.5,-5.16,33.44,-5.179,35.73,-6.65,37.58,-7.36,39.16,-5.32,40.83,-3.22),val(t,31.6,.54,34.42,.54,36.3,3.47,39.12,10.49,40.91,13.64),-.068-.042*sin(f*pi)+.01*cos(t*3)))
+    p=blend(V((-3.594,.54,0)),raft,fade(32.29,33.72,t))
+    rot=yaw(-X)*(1-fade(34.13,36.84,t))-.39*fade(37,39,t)
+    bal=val(t,31.74,.19,32.92,.71,33.54,.97,34.24,.415,34.54,.765,35.24,.403,36,.24)
+    squat=.107+.148*sin(f*pi);nod=.536-.49*fade(34,35.14,t)+.386*sin(fade(36.1,39.92,t)*pi);lean=.162+.176*sin(f*pi)
+    look=.67*sin((t-34)*1.63)*fade(33.93,34.57,t)
+    for j in range(2):
+     a0=fade(31.74 if j else 32.83,32.61 if j else 33.62,t)
+     foot[j].y=blend(-3.54,raft.x+.624 if j and t<32.73 else raft.x-.17 if j else raft.x+.18,a0)*-1+p.x
+     foot[j].y=max(-.48,min(.689,foot[j].y))
+     foot[j].z=.204*sin(pi*a0)+raft.z*a0-p.z
+    if n==16:angle(p-X*.67+Z*.113,-Y-.33*X,3.49-.39*u,1.18,51)
+    if n==17:angle(p+.687*Z,-Y+.69*X,5.43+u,.36,44)
+    if n==18:angle(p+.689*Z+X*.628,Y-.72*X,6.37+1.49*u,.56,39)
+    if n==19:angle(p+.22*Z,X+.182*Y,2.86+.51*u,.96,47)
+    if n==20:angle(p+1.213*Z,Y+.41*X,3.57-.88*u,.12,54)
+  elif n in (21,22,37,39,42,43,52,56,68,76,77,78,83):
+   direct={21:-Y,22:-Y,37:Y,39:X,42:-D,43:Y,52:-R,56:R,68:Y,76:-D,77:-X,78:Y,83:-D}[n]
+   ride(mark,direct*({43:2.28,77:.88,78:.28,68:5.11}.get(n,4.033)),direct if n not in (77,78) else Y)
+   if n in (43,77,78):
+    nod=.489 if n!=43 else .34
+    if n==43:angle(G-2.47*Y+Z*(u*1.162+1.491),-Y+.28*X,13.67-1.76*u,.2,37)
+    if n==77:angle(G-3.68*Y-.215*Z,-Y+.097*X,4.87-u,.9,47)
+    if n==78:angle(p+Z*(.997+.409*u),X+.69*Y,3.67-u,.09,55)
+   else:
+    if n in (37,39,52,68): 
+     focus=guardp[{37:1,39:2,52:3,68:5}[n]]
+     angle(p+(focus-p)*(.48+.061*u)+Z*.65,direct.cross(Z)*1.22-direct*.32,max(15.8,(focus-p).length*1.469)+.89*u,1.04,39)
+    elif n==83:angle(p*.66+U*.34+Z*.9,X-Y*.42,13.5-.98*u,.613)
+    else:angle(p+direct*.883+.662*Z,direct.cross(Z)-direct*.88,(18 if n in (21,56,76) else 9.1)+1.14*u,1.06-.43*u,37)
+  elif n in (23,24,25,26,27,38,40,41,53,60,61,62,63,64):
+   idx=0 if n<=27 else 1 if n==38 else 2 if n<=41 else 3 if n==53 else 4
+   h=hits[idx];f=-faces[idx];side=f.cross(Z);base=guardp[idx];rot=yaw(f)
+   if n<=24 or n==60:
+    approach=val(t,45.56,2.61,46.55,1.67,49.5,1.147) if idx==0 else val(t,125.4,2.53,126.86,1.14)
+    gait=t*2.372;foot[0].y=-.22*sin(gait*pi);foot[1].y=.22*sin(gait*pi)
+    for j in range(2):foot[j].z=.125*max(0,cos(gait*pi)*(-1)**j)
+   else:approach=1.146+.511*fade(h+4,h+25,fr)
+   p=base-f*approach
+   ready=fade(46.61,48.47,t)
+   lift=fade(h-30,h-7,fr)*(1-fade(h-7,h,fr));hit=fade(h-7,h,fr)*(1-fade(h+3,h+24,fr))
+   if n>=24:
+    loc=blend(V((.209,-.093,.896)),V((.226,.168,.894)),ready)
+    loc=blend(loc,V((.336,.156,1.622)),lift)
+    loc=blend(loc,V((.103,.283,.848)),hit)
+    hold(loc,-.68+1.89*lift+.592*hit+.519*sin(fade(49.41,52.64,t)*pi))
+    hs=.00001+.99999*fade(46.94,47.911,t)
+   nod=.34-.666*fade(h,h+20,fr)+.518*fade(h+27,h+51,fr);turnbody=-.29*lift+.215*hit;lean=.078+.34*hit;squat=.17*hit
+   hands[-1]=V((-.381-.287*hit,.24,.906+.351*lift+.173*hit))
+   if n==23:angle(base-.806*f+1.53*Z,side-f*.87,8.12-.63*u,.33)
+   if n==24:angle(p+.225*f+1.096*Z,side+.24*f,3.28-.7*u,.29,50)
+   if n in (25,26,61):angle(p+.721*f+Z*(1.18-.38*u),side-.26*f,3.59-1.13*u if n==25 else 2.19+.588*u,.18,47)
+   if n in (27,38,40,41,53,60,62):angle(p+.977*f+(1.337-.48*u)*Z,side-.423*f,7.07+1.46*u,.31+.21*u)
+   if n in (63,64):
+    r=fade(130,131.4,t);hold(V((.188,.216,.91+.189*r)),-.56+1.02*r)
+    nod=.55-.64*fade(132,133.69,t);look=-.348*fade(132.8,134,t)
+    if n==63:angle(p+rz(rot,ht)+.091*Z-.115*f,side+.39*f,1.56-.51*u,.43,51)
+    if n==64:angle(p+Z*1.334+.153*f,side+.713*f,2.5+.882*u,.064,50)
+  elif n in (35,36,57,58,59):
+   site=J if n<40 else T
+   a,b=(75.98,78.26)if n<40 else(120.53,125.37)
+   v1=site-2.32*X-Z*.068;v2=site+4.28*X-Z*.068
+   if n==35:v1-=X*2.67*(1-sm(u))
+   record(deco,fr,v1,scale=1);record(second,fr,v2,scale=1)
+   start=clamp((t-a)/(b-a))*3
+   ph=start%1
+   p=blend(v1,v2,start/3);p.z+=.197*sin(pi*ph)**2;rot=yaw(X)
+   gait=start;lean=.18;nod=.41;bal=.619+.311*sin(pi*ph)
+   for i in range(2):
+    foot[i].y=(-1)**i*.347*sin(start*pi);foot[i].z=.17*max(0,(-1)**i*sin(start*pi))
+   if n==35:angle(p+1.891*X+.576*Z,-Y-.691*X,10.46+1.59*u,.72)
+   if n in (36,57):angle(p+.619*Z+.44*X,-Y-.043*X,7.68-u,.53,37)
+   if n==58:angle(p+.319*Z,-Y+.387*X,3.61,.65,40)
+   if n==59:angle(p+.847*Z,-Y+.318*X,5.71+.72*u,.43,41)
+  elif 44<=n<=51 or n==79:
+   rot=0;p=G-Y*(1.64+.287*fade(100.32,101.48,t))
+   if n==44:
+    walk(92.97,94.62,G-Y*3.46,G-Y*1.64)
+   lifted=fade(93.56,94.91,t)*(1-fade(95.157,97.26,t))
+   hold(V((.257,.168,.868+.739*lifted)),-.703+1.69*lifted)
+   lean=.079+.13*lifted;turnbody=-.198*lifted
+   nod=val(t,93,.27,94.86,.125,95.86,.598,97,.496,99.71,-.789,100.53,-.759,102.43,.397,105,.57,108.9,.43,109.77,-.179)
+   if n==44:angle(p+.738*Y+1.438*Z,X-.827*Y,7.222-1.82*u,.283)
+   if n==45:angle(p+.138*Y+1.408*Z,X+.545*Y,2.56-.609*u,.193,51)
+   if n in (46,79):
+    if n==46:hold(V((.247,.038,.773)),-1.19)
+    target=G-Y*.972+Z*(.709 if n==46 else .54)
+    eye=target-Y*(.466-.047*u);mm=9.2 if n==46 else 10.42
+   if n==47:angle(G+Z*(3.25+.319*u),-Y+.197*X,4.92-.589*u,-.105,50)
+   if n==48:
+    foot[0].z=.11*sin(pi*fade(100.32,101.48,t));angle(p+1.32*Z,X+Y*.56,3.11-.66*u,.244)
+   if n in (49,50,51):
+    take=fade(102.47,103.79,t)*(1-fade(107.65,108.916,t))
+    hands[-1]=blend(V((.11,.141,.919)),V((-.181,.46,1.167)),take)
+    rot=2.949*fade(109,110.32,t)
+    seedpos=p+rz(rot,hands[-1])+Z*.069;scaleSeed=max(.00001,fade(.19,.623,take))
+    if n==49:angle(seedpos+Z*.039,-X+Y*.44,1.55-.707*u,.767,52)
+    if n==50:angle(bed-X*.595+Z*1.041,-Y+X*.41,2.16-.721*u,.706,57)
+    if n==51:angle(p+1.132*Z,-X+Y*.4,3.767+1.464*u,.34)
+  elif n in (54,55):
+   walk(114.87,116.98,guardp[3]+R*1.91,V((-27.18,61.76,0)),.761)
+   if n==55:foot[1].z=.195*sin(pi*u);foot[1].y+=.311*sin(pi*u)
+   hold();lean=.199+.067*sin(pi*u);nod=.44-.475*fade(117.25,118.45,t)
+   if n==54:angle(p-Y*1.05+.764*Z,X+.42*Y,7.761,.68)
+   else:angle(p*.536+guardp[4]*.464+.791*Z,X+.37*Y,31.7+2*u,.83,36)
+  elif 65<=n<=67:
+   raft=K-2.414*Y-Z*.068;p=raft+.91*Y;rot=0
+   v1=val(t,135.36,.08,136.49,.799,136.94,.797,137.51,.24,138.09,.122)
+   nod=.762;squat=.331*v1;lean=v1
+   a1=val(t,135.48,V((-.213,.096,.91)),136.483,V((-.152,.947,.127)),136.75,V((-.152,.962,.118)),137.52,V((-.208,.399,1.073)),138.035,V((.127,.127,.9)))
+   hands[-1]=a1
+   loc=blend(K-Y*.551+Z*.093,p+a1+Z*.119,fade(136.36,136.63,t))
+   record(talis,fr,loc,(.17,.19,.28),scale=.00001+1-fade(137.74,138.076,t))
+   if n==65:angle(p+.72*Y+.48*Z,X-.648*Y,6.43-2.1*u,.696)
+   if n==66:angle(loc+Z*.074,X+.29*Y,1.77-.47*u,.864,45)
+   if n==67:angle(loc+Z*.061,X+.689*Y,2.15,.555,45)
+  elif n==80:
+   p=U-Y*.755-Z*.067;rot=0;lean=.27;nod=.54;raft=U-Y*1.535-Z*.068
+   angle(U+Z*.706,X-.834*Y,1.415-u*.34,1.193,50)
+  elif n>=92:
+   walk(195.02,198.2,P-7.08*D,P-.711*D,.682)
+   if n>=94:walk(201.43,202.9,P-.711*D,P+.819*D,.494)
+   rot=yaw(D)+val(t,195,.0,198,.06,199.22,-.84,201.17,-.878,202.16,.0,203.42,.0,204.83,.375)
+   look=val(t,195,0,196.49,.735,197.17,.959,198.5,-.425,201.63,-.186,202.99,.069,203.47,.423,205.56,.06)
+   nod=.096*sin(t*2);lean=.09
+   if n==92:angle(p+D*.874+Z*.94,R-.72*D,9.16-2*u,.39)
+   if n==93:angle(P+R*1.44+.991*Z-D*.514,-D+.033*R,4.72-1.192*u,.082,50)
+   if n==94:angle(p+Z*1.298,D+R*.69,3.372-.74*u,.093,53)
+   if n==95:angle(p+D*(.44+u*.652)+Z*1.322,-D-R*.449,4.74+1.22*u,.193,39)

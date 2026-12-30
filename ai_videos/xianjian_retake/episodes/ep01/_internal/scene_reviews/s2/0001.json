@@ -1,0 +1,198 @@
+{
+  "title": "客栈修订 054",
+  "name": "五百文 · 客栈来客",
+  "storyboard": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_arc_v7",
+    "sha256": "022ac6f1f3c3dfc3c33a9bef4b3f951ea9c92eefabc1dd08cd4dec25d3358efc"
+  },
+  "before": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn053_cut",
+    "video": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn053_cut/_internal/dd7176c39a19/trial.mp4",
+    "sha256": "dd7176c39a19b96cbe315ab6b88446e96949338e8f2f171b5db563a3a4bc15ff",
+    "items": {
+      "s2_st5": {
+        "title": "S2 · st5 · 里边请",
+        "detail": "掌柜抬手让客，两名随从转进房门，首领却盯住了逍遥。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_threshold_cut/_internal/bf21cbc5367a/still051.jpg",
+        "subtitle": "嘿，几位客官，里边请！",
+        "t": 139.375,
+        "end": 143.0
+      }
+    }
+  },
+  "after": {
+    "path": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn054_cut",
+    "video": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn054_cut/_internal/e58bc516475c/trial.mp4",
+    "sha256": "e58bc516475cadc9f9d5f2acf1d0e09c8eb02383ca027489b988a9a1f80ee3a9",
+    "items": {
+      "s2_st5": {
+        "title": "S2 · st5 · 里边请",
+        "detail": "婶婶抬手让客，两名随从往房里走。",
+        "image": "ai_videos/xianjian_retake/episodes/ep01/previews/ep01_inn054_cut/_internal/e58bc516475c/still051.jpg",
+        "subtitle": "嘿，几位客官，里边请！",
+        "t": 139.375,
+        "end": 142.0
+      }
+    }
+  },
+  "issues": [
+    {
+      "id": "gaze",
+      "analysis": {
+        "cause": "原全景里有重复的首领。为遮住这段画面，剪辑从 st12 借了首领质问逍遥的特写。迎客时没有人回应这个眼神，单独停留 37 帧，像突然插入了一场对峙。",
+        "precheck": "剪辑时引入",
+        "miss": "迎客组镜 614cc374 已要求只有一名首领、两名随从进房、婶婶回身，全程不跳切。盯人是另一个镜头 st12 的质问动作。送拍稿中没有把这段特写插进迎客，因此当时无法从这份稿子发现插入时机的问题。",
+        "prevention": "送拍前连看有声分镜，核对人物数量、进出方向和动作衔接。若计划借镜，先把借来的片段放进预览，连看前后动作再决定是否要拍。临时借镜在剪辑决定时单独复查。",
+        "decision": "不新增 · 本剧剪辑取舍",
+        "rationale": "TC-0046 检查视线目标，不能裁定是否该插入特写。插入同样的凝视，在悬疑场面可以刻意制造不安，在这里却打断了迎客。没有不依赖剧情意图的判错标准，留给本剧连看判断。",
+        "evidence": "迎客组镜 614cc374 与 st12 原条 4fdf4c92 的提示词｜047 借镜决定",
+        "postcheck": "047 版修了张嘴无声，却明确保留了盯人的意图。我核对了闭口、切点和音轨，没有重新判断这段特写在迎客时有没有必要。053 版沿用了这个切法。",
+        "postEvidence": "047 剪辑决定与核验记录 · 第 3390–3426 帧｜053 实际采用镜头清单"
+      },
+      "shots": [
+        "s2_st5"
+      ],
+      "problem": "首领突然盯住逍遥，打断了婶婶迎客的动作",
+      "solution": "删去从 st12 借来的 37 帧特写，接回婶婶收手转身的动作。补回 13 帧后，全片缩短 1 秒。",
+      "materials": [
+        {
+          "take": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/shots/st12/renders/20261220-173738_4fdf4c92",
+          "role": "删去的特写取自 st12，李逍遥三视图按原指纹找回。",
+          "archive": {
+            "@图片3": "ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/recast_X48/before/2_世界观人设/characters/c1_李逍遥/views/c1_李逍遥_views.png"
+          },
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/shots/st12/renders/20261220-173738_4fdf4c92/prompt.txt",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/shots/st12/renders/20261220-173738_4fdf4c92/ep1_s2_st12_4fdf4c92.mp4",
+          "label": "ep1_s2_st12 · 20261220-173738_4fdf4c92",
+          "model": "seedance2.5",
+          "spec": "6 秒 · 720p · 16:9",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "role": "首帧画面",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/shots/st12/planning/st12_first_frame.png",
+              "sha256": "9cd5e14d2a3012a77305522582db7117a3c4409fdd5c61f7fd44fac2a690bb8b"
+            },
+            {
+              "tag": "@图片2",
+              "role": "苗人头领三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c3_苗人头领/views/c3_苗人头领_views.png",
+              "sha256": "aa9b84176406f3e20ae1ac90dfecaf6c88aa7188dc798c2903f5ea022ddc3f69"
+            },
+            {
+              "tag": "@图片3",
+              "role": "李逍遥三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/recast_X48/before/2_世界观人设/characters/c1_李逍遥/views/c1_李逍遥_views.png",
+              "sha256": "d9b89bddff03b269bddbb8df5a32907d5bb0abd0b45c5aa8a070151a48177241"
+            },
+            {
+              "tag": "@图片4",
+              "role": "场景 客栈东廊",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/background/yuhang/bg32_客栈东廊/bg32_客栈东廊.png",
+              "sha256": "dc987d76efa1a53ab9e55254b89f68dbf95b9d35be5573476ff20fd61653372a"
+            },
+            {
+              "tag": "@音频1",
+              "role": "苗人头领的声音",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/_internal/auditions_v4/review/H5.mp3",
+              "sha256": "a7711bbd7c125ecf03548b861d56afa4f3f554a58b891825db4478b0f52dd841"
+            }
+          ],
+          "promptHash": "e503b5c450a3f54dfdf80160af16daff64ac4a80914d1ca4f920bf9903cf227e",
+          "videoHash": "9e0fc8d9bc93afbc04428422aad898960f7fdfb5c3ac5d2821cfffcdc26e71c1"
+        },
+        {
+          "take": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/groups/g2/renders/20261223-102624_614cc374",
+          "role": "保留迎客全景，取同组的转身动作衔接。",
+          "prompt": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/groups/g2/renders/20261223-102624_614cc374/prompt.txt",
+          "video": "ai_videos/xianjian_retake/episodes/ep01/scenes/s2/groups/g2/renders/20261223-102624_614cc374/ep1_s2_g2_614cc374.mp4",
+          "label": "ep1_s2_g2 · 20261223-102624_614cc374",
+          "model": "seedance2.5",
+          "spec": "12 秒 · 720p · 16:9",
+          "refs": [
+            {
+              "tag": "@图片1",
+              "role": "李逍遥三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/recast_X48/B_selected/X48B_views.png",
+              "sha256": "c72112de0985184a7fd0030e1f3a898f45ea5b8190fe83275ee050dbffbabf6f"
+            },
+            {
+              "tag": "@图片2",
+              "role": "人物定妆",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/recast_X48/eye_review/X48B.png",
+              "sha256": "a1201f1dd3b8394afb4c6b1fe34068ea2b4458bfb83490dc950718a96b2b72de"
+            },
+            {
+              "tag": "@图片3",
+              "role": "李大娘三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c2_李大娘/views/c2_李大娘_views.png",
+              "sha256": "6b9f1c8e0ef0b09bd297869c15172c285b7aadbde72eaa674a39ef51070fc0f8"
+            },
+            {
+              "tag": "@图片4",
+              "role": "苗人头领三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c3_苗人头领/views/c3_苗人头领_views.png",
+              "sha256": "aa9b84176406f3e20ae1ac90dfecaf6c88aa7188dc798c2903f5ea022ddc3f69"
+            },
+            {
+              "tag": "@图片5",
+              "role": "蓝巾随从三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c4_蓝巾随从/views/c4_蓝巾随从_views.png",
+              "sha256": "67d13b2eedc29902e632d6a75b6ae8ff453249985b33a7710cb50af8ca9b3922"
+            },
+            {
+              "tag": "@图片6",
+              "role": "青衣随从三视图",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c5_青衣随从/views/c5_青衣随从_views.png",
+              "sha256": "afc17f53414720a2b8695cc635d6b6e13f3f44853d077581913a72c63b524dbd"
+            },
+            {
+              "tag": "@图片7",
+              "role": "场景净景",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/background/yuhang/bg32_客栈东廊/bg32_客栈东廊.png",
+              "sha256": "dc987d76efa1a53ab9e55254b89f68dbf95b9d35be5573476ff20fd61653372a"
+            },
+            {
+              "tag": "@图片8",
+              "role": "场景净景",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/background/yuhang/bg6_客栈大堂/bg6_客栈大堂.png",
+              "sha256": "789e101ff607aa8581d61a805905e7e67f6779dfdca795ba531d2ad620e00e41"
+            },
+            {
+              "tag": "@图片9",
+              "role": "道具定型",
+              "kind": "image",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/props/p5_白色店巾/p5_白色店巾.png",
+              "sha256": "58fbe71c47d5a36a7b2d21ad495f234748ca73628617d517df67973583a6cbda"
+            },
+            {
+              "tag": "@音频1",
+              "role": "李大娘的声音",
+              "kind": "audio",
+              "path": "ai_videos/xianjian_retake/2_世界观人设/characters/c2_李大娘/views/c2_李大娘_audio.mp3",
+              "sha256": "ce6ff3e65c533984ae7e50aeb4f0cb573c66b86f99913c7abdfd96038e364d86"
+            }
+          ],
+          "promptHash": "5c045222a22034d868a4a1b4b391c1c5b063dca3e96867d27bfb5f0a3ceb7c21",
+          "videoHash": "4ae21acdf7a6afd5621fdfffe5873ada54de9e0288495c352d205efcd7b15c27"
+        }
+      ],
+      "state": "edited",
+      "origin": "user"
+    }
+  ],
+  "at": "2026-12-25T05:35:34+00:00"
+}

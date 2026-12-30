@@ -1,0 +1,80 @@
+from core import *
+# The staging notes refer to actual pilot framing. Keep image/audio references isolated per generation group.
+notes={
+4:'随行全景|背后三分之四跟拍，少年从石堤深处向第一片青叶走。两侧是水，尽头无路|入阵石堤',
+5:'越肩远景|肩后抬高，堤头在下，固定的青叶一道接一道通向远处。先让他停步，再向上揭开莲池|入阵石堤',
+6:'落脚特写|堤边在左，第一片青叶在右。蓝块只定腰胯投影，左脚留在石堤，右靴尖试压叶缘|左脚石堤，右脚首叶',
+7:'侧面中全景|人朝青叶方向把重心移向右脚，左脚离开石堤，双脚在同一片叶上站住|青叶01',
+8:'侧前中景|两靴都在第一片青叶上，身体略向前探，看着脚尖|青叶01',
+9:'俯拍近景|只在原叶上屈膝试压，不换叶。叶面受压下沉，随后回弹|青叶01',
+10:'中全景|从首叶往相邻青叶跨出一步，石堤留在身后|青叶02',
+11:'升高远景|跟着他连续跨过第三片青叶，人物逐渐变小，露出前方叶列和未激活的石台|青叶03至04',
+28:'俯拍渐近|少年乘褐叶来到裂柱南面，莲蓬在柱脚，粉瓣留在裂缝里。褐叶与柱保持一臂距离|裂柱南侧褐叶',
+29:'过肩近景|莲蓬在右，白点在蓬心，上方是粉瓣。手指靠近，取籽前仍在孔里|裂柱南侧褐叶',
+30:'手部特写|手心白点是刚取出的唯一一颗莲子，蓬心留暗孔。手只向包的方向收回|裂柱南侧褐叶',
+31:'高位全景|把莲子收进右胯包。褐叶从柱子西侧绕走，画右的裂柱和粉瓣留下|绕柱褐叶',
+32:'俯拍转中景|省去远处绕行，褐叶从柱阵再回到同一裂柱南面。莲蓬里的白点已经消失|裂柱南侧褐叶',
+33:'重复过肩近景|复用取籽时的机位，暗孔代替白籽，裂口与粉瓣在同一个位置。手悬在空孔上方|裂柱南侧褐叶',
+34:'侧面中景|人直起身，往上看同一瓣粉花，收手摸右后方的包，褐叶停在原处|裂柱南侧褐叶',
+69:'斜后全景|省去途中的几座石台。少年举着有裂纹的短柄锤沿东北窄堤接近第六尊，石像在画左|东北折堤',
+70:'低机位中景|沿窄堤走上石台，双脚踩稳后两手举锤，红色锤头仍连在柄上，石武士始终高过他|第六石台',
+71:'侧面中景|左侧石武士，右侧少年。锤面打实石膝前的石甲才开裂，先有接触再有碎块，不能隔空碎石|第六石台',
+72:'落地近景|锤头和断柄在脚尖前分开落定，碎石向台外滚。靴子与锤头保持距离|第六石台',
+73:'中近景|他屈膝只拾起木柄，红色锤头一直在地上，无完整锤子|第六石台',
+74:'斜上方近景|从手上跟到地面，半截木柄放回锤头旁边。两个部件没有接合|第六石台',
+75:'拉远全景|双手空着退开一步，两截断锤留在碎甲外侧，远处还没有通路|第六石台',
+84:'斜俯全景|省去折返的中段。空手乘褐叶从东南侧驶近八角台。台上四砖仍暗，断锤留在远处的第六石台|返程褐叶',
+85:'落脚中景|褐叶在后，石台在前，双脚依次从叶缘踏上台沿，四砖尚未亮起|八角台外圈',
+86:'俯拍转侧景|他走到交缝中央，脚踩实后四边才亮。转向东北，眼前尚无路|四砖交点',
+87:'台沿中全景|他向台边迈出几步停下，只有紧贴台沿的第一根白柱从水下升至齐平|八角台内圈',
+88:'起重机远景|人留在台上向台边移近，镜头顺着水花抬高。柱顶由近及远依次升出水面，落幅才连成路|八角台外圈',
+89:'侧面中景|跨过台边试踩第一根已经停稳的石柱，脚下平台与柱顶等高|白柱桥首柱',
+90:'侧后跟拍|他从第一根柱顶起跑，随镜头沿桥前进，身后石柱保持原位|白柱桥',
+91:'越肩远景|省去桥中段，方向不变。前方露出桃林岸线与落花，身后仍是齐平的桥面|白柱桥近岸'}
+overrides={6:'靴尖抵上叶子，叶面往下一沉，又慢慢托了回来。',9:'他试着屈膝往下压。叶子颤了颤，水面荡开两圈，他站住了。',11:'他加快脚步，往前连跨几片叶。再往前的路，在雾里只看得见一半。',28:'池上又是一排高柱。其中一根柱子有道旧裂痕，里头嵌了瓣粉色的花。',31:'他把白莲子收进右胯包，褐叶贴着柱侧滑过去。',32:'水道转了几个弯，眼前又有一只莲蓬。他俯身去摘。',69:'窄堤尽头只剩最后一尊。少年握着开裂的锤柄，朝它走去。',71:'锤头撞上石膝前的石甲，石身先裂，锤柄跟着折断。',72:'锤头在脚边砸出一声闷响。木柄滚了半圈，停在他面前。',75:'他退开一步等着。水面慢慢平了，路却没出现。',84:'褐叶把他带回了开头那座八角台。',85:'他从褐叶跨上石台外圈，看着正中那四块砖。',86:'靴底踩实，四块砖之间透出一线光。水下传来沉响，他转过身。',87:'第一根白柱破水，升到台面一样高的位置，停了。',89:'他先探一脚。这一次，脚下的白石纹丝不动。'}
+def angle(v):
+ x,y,z=[a-b for a,b in zip(v['target'],v['eye'])];az=math.degrees(math.atan2(x,y))%360;tilt=math.degrees(math.atan2(-z,math.hypot(x,y)))
+ return (round(az,2),round(tilt,2))
+def assets():
+ layout=put(H/'pilot.blend',U/'pilot.blend')
+ cal=F/'calibration.json';base=dict(layoutSha256=sha(layout),geometry=audit['geometry'],fps=24,frameCount=track['frames'],predecessor=track['prior'],shots=[])
+ last=None;draft=[];chapters=[];items=[]
+ with (F/'angles.csv').open('w',encoding='utf-8-sig',newline='')as fd:
+  log=csv.writer(fd);log.writerow(['镜号','机位','入帧','出帧','参考帧','机位XYZ','朝向目标XYZ','焦距mm','方位角','俯角','角度说明','支撑'])
+  for j,row in enumerate(shots,1):
+   n=row['n'];item=copy.deepcopy(ref['items'][n-1]);g=copy.deepcopy(ref['seedance']['groups'][n-1]);s=g['shots'][0];gid=g['id']
+   label,pos,support=notes[n].split('|');v=row['sample'];act=overrides.get(n,item['detail'])
+   az,tilt=angle(v);focal=int(v['lens'])
+   ca=label+f'，{focal}mm，'+('俯拍' if tilt>=0 else '仰拍')+f'{abs(tilt):.1f}°。'+pos
+   log.writerow([item['key'],row['camera'],row['a'],row['b'],v['fr'],v['eye'],v['target'],focal,az,tilt,pos,support])
+   contacts={'少年':support};stage=dict(view='@图片1',positions=ca,contacts=contacts,changes={'少年':pos},camera=row['camera'],key=item['key'])
+   s.update(item=j,referenceTime=(v["fr"]-.58)/24,staging=stage,text='@图片1 '+ca+'。'+act)
+   home=F/gid;upload=home/'upload'
+   for i,file in enumerate(g['inputs']):
+    source=Path(file['path'])
+    if i==0:
+     source=pp(v['fr'],True);file.update(width=960,height=540,role='机位位置图 · 只取空间、支撑和遮挡，不固定肢体和表情')
+    else:assert sha(source)==file['sha256']
+    target=put(source,upload/Path(file['path']).name)
+    file.update(path=target.as_posix(),sha256=sha(target),bytes=target.stat().st_size)
+   if n==87:g['prefix']+='\n升桥后景图只参考石材和池岸。本镜只升靠近石台的第一根，后面仍是开阔水面。'
+   if n==88:g['prefix']+='\n位置图和升桥后景图说明的是结束时的桥面。承接第一根已升起，余下柱子由近及远依次出现。'
+   if n==72:g['prefix']+='\n整身石武士图只取石材、造型和体量。承接石身已碎的状态，禁止恢复为完整立像。'
+   if n in (29,30,33):g['prefix']=g['prefix'].replace('体块颜色只区分身份。','白点是莲子，深色圆孔是取籽后留下的空位。蓝块省去手臂，接触动作由演员完成。')
+   if 69<=n<=75:g['prefix']=g['prefix'].replace('红块为锤头，短棕条为锤柄。','红块为锤头，短棕条为锤柄。蓝块不画手臂，持锤时手必须实际握住木柄。')
+   pr=home/'prompt.txt';pr.write_bytes(('\n'.join((g['prefix'],s['text'],g['suffix']))).encode('utf8'))
+   g.update(promptPath=pr.as_posix(),promptSha256=sha(pr));draft.append(g)
+   init=row['samples'][0];end=row['samples'][-1];before=init if last is None else last
+   base['shots'].append(dict(index=j,shot=item['key'],camera=row['camera'],fixed=audit['geometry'],eye=v['eye'],target=v['target'],lens=focal,az=az,tilt=tilt,enter=before,start=init,view=v,exit=end,event=pos,contacts=contacts,imageSha256=g['inputs'][0]['sha256'],range=[row['a'],row['b']]))
+   last=end
+   item.update(image=(F/'cards'/f"{n:03}.png").as_posix(),t=(row['a']-1)/24,end=row['b']/24,detail=act,note=ca,badge=f'{gid} · {label} · {focal} mm',referenceUse='review-only')
+   if n in (4,5,69):chapters.append(dict(id=item['chapter'],t=item['t'],title={4:'出林',5:'试踩与折返',69:'断锤升桥'}[n]))
+   items.append(item)
+ write(cal,base)
+ for g in draft:
+  g['space'].update(place='仙灵岛水阵 · 双层预演117',layout=layout.as_posix(),sha256=sha(layout),calibration=cal.as_posix(),calibrationSha256=sha(cal))
+ data=dict(version=3,part='ep03',lang='zh',title='第 3 集 · 荷叶水阵 · 三维预演',tagline='选段试映，沿用原混音。切换画面保留播放位置。第三段省去中途折返，从断锤直接接回八角台。',duration=70,items=items,chapters=chapters,navigation=[dict(label='原版 95 镜与俯视图',href='/episode-preview?path='+V.as_posix()),ref['navigation'][2]],images=[dict(path=(U/'comparison.jpg').as_posix(),caption='同帧对照 · 左侧仅供审看，右侧演示几何简化')],seedance=dict(model='Seedance 2.5',format='16:9 · 各镜独立 · 未提交',groups=draft))
+ return data
+if __name__=='__main__':
+ meta=assets();write(H/'metadata.json',meta)
+ print('inputs',sum(len(g['inputs'])for g in meta['seedance']['groups']))

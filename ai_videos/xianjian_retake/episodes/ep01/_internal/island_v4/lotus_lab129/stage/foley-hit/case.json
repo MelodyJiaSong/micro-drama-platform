@@ -1,0 +1,22 @@
+{
+  "id": "foley-hit",
+  "label": "手明明停住了，为什么还有拍桌声？",
+  "rule": "动作写未碰到且同步声写碰撞声就拦截。只检查指令，不分析录音。",
+  "summary": "同一镜头写明是否接触桌面及这只手的同步声。",
+  "controls": 2,
+  "files": 7,
+  "before": {
+    "image": "before/prompt.png",
+    "title": "调整前",
+    "prompt": "手将拍桌又停住，声音只来自这次动作。动作未碰到。同步声碰撞声。",
+    "verdict": "未通过",
+    "evidence": "手停在半空却发出撞击声。"
+  },
+  "after": {
+    "image": "after/prompt.png",
+    "title": "调整后",
+    "prompt": "手将拍桌又停住，声音只来自这次动作。动作未碰到。同步声只有掠空声。",
+    "verdict": "通过",
+    "evidence": "手停在半空，只听到衣袖掠空。"
+  }
+}

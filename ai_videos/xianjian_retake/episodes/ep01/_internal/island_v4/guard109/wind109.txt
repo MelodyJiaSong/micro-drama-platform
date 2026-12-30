@@ -1,0 +1,28 @@
+# Proxy is visible ONLY in director playback. Never export it in the reference video.
+proxy=coll('08　审看专用 · 风压示意')
+t=np.arange(N)
+def ramp(a,z):
+ phase=np.clip((t-a)/(z-a),0,1);return phase*phase*(3-2*phase)
+growth=ramp(0,13)*(1-ramp(140,153))
+x0=2.38-3.94*(np.minimum(1,t/81)**1.19)
+x0+=np.where(t>81,palm[:,0]-palm[81,0],0)
+wx=np.column_stack([x0,.02*t*0,floor(x0)+ramp(131,154)*2.93])
+scale=np.column_stack([growth*(1+.065*np.sin(t*.52)),growth,ramp(0,15)*(.95+.2*ramp(129,150))])
+root=b.data.objects.new('风柱 · 到刀为止',None);proxy.objects.link(root)
+actor(root,wx,[Quaternion((0,0,1),t0*.295)for t0 in t],scale)
+for k in range(4):
+ vs=[];ff=[];turn=2*math.pi*k/4
+ for j in range(62):
+  u=j/61;z=.04+4.35*u;r=.155+.265*z+.065*math.sin(5*u);a=turn-7.8*u
+  band=(.025+.01*(k%3))*(.32+math.sin(math.pi*u))
+  for side in [-1,1]:
+   vs.append((math.cos(a)*r,math.sin(a)*r,z+side*band))
+  i=2*j
+  if i:ff.append((i-2,i-1,i+1,i))
+ ob=mount(proxy,'风线',vs,ff,[(.48,.67,.625),(.44,.57,.645),(.63,.754,.725)][k%3]);ob.parent=root
+for k in range(28):
+ u=(k*7.312)%1;a=math.tau*(k*.3819%1);z=.09+u*2.92;r=.37+z*.33+.09*math.sin(k)
+ ob=egg(proxy,'碎叶',(.211,.432,.301) if k%2==0 else (.542,.668,.491),8)
+ ob.location=(r*math.cos(a),r*math.sin(a),z);ob.scale=(.115,.045,.018);ob.rotation_euler=(.63,.23,a+1);ob.parent=root
+proxy.hide_render=True
+

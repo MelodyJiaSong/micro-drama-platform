@@ -1,0 +1,23 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as rt:
+ b=rt.chromium.launch(channel='chrome')
+ p=b.new_page(viewport={'width':1440,'height':940})
+ p.set_default_timeout(15000)
+ p.on('pageerror',lambda e:print(e))
+ p.goto('http://127.0.0.1:8766/asset-library?drama=xianjian_retake&subject=c34')
+ p.wait_for_function("()=>document.querySelector('.asset-main img')?.naturalWidth===3100")
+ print(p.locator('.asset-lib h2').inner_text(),p.locator('.seed-nav-entry').all_text_contents())
+ p.locator('.asset-main img').evaluate("el=>el.decode()")
+ p.wait_for_timeout(600)
+ p.screenshot(path=str(Path(__file__).parent/'lib.jpg'))
+ p.locator('.asset-main img').click()
+ assert p.locator('dialog[open] img').is_visible()
+ p.keyboard.press('Escape')
+ p.locator('.asset-main figure button').nth(1).click()
+ p.wait_for_function("()=>document.querySelector('dialog audio')?.duration>0")
+ p.keyboard.press('Escape')
+ p.get_by_role('button',name='背景',exact=True).click()
+ p.wait_for_function("()=>document.querySelector('.asset-grid img')?.naturalWidth>0")
+ print(p.locator('.asset-lib h2').inner_text())
+ b.close()

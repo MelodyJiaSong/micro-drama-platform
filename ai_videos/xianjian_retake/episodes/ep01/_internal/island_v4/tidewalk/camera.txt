@@ -1,0 +1,65 @@
+ if first:
+  if ff<64:
+   focus=p+xyz(.38,0,.41);cam=p+xyz(2.11-.93*smooth(0,64,ff),-2.29,.91);lens=39.
+  elif ff<109:
+   focus=p+xyz(2.6,.21,1.33-1.03*smooth(64,109,ff));cam=p+xyz(-1.20,-.69,1.01);lens=33.
+  elif ff<181:
+   focus=xyz(.55+1.23*smooth(109,181,ff),.11,.82-.42*smooth(109,181,ff));cam=focus+xyz(-.45,-2.28,.352);lens=34.
+  elif ff<237:
+   focus=p+xyz(.066,0,.537);cam=focus+xyz(1.35,-1.03,.12);lens=49.
+  elif ff<285:
+   focus=xyz(.36,.11,.89);cam=focus+xyz(-1.25,-5.61,.38);lens=39.
+  elif ff<345:
+   focus=xyz(1.82,.01,.24);cam=focus+xyz(-1.53,-1.32,.27);lens=44.
+  elif ff<383:
+   focus=p+xyz(.14,-.12,.44);cam=focus+xyz(1.44,-1.82,.03);lens=37.
+  elif ff<422:
+   focus=xyz(.811,-.17,1.018+.18*pulse(ff,382,393,401,413));cam=focus+xyz(-.15,-4.58,.23);lens=35.
+  elif ff<455:
+   focus=xyz(.88,-.1,.94);cam=focus+xyz(1.79,-4.47,.99);lens=36.
+  elif ff<527:
+   focus=p+xyz(.14,-.18,.435);cam=focus+xyz(1.44,-1.77,.15);lens=42.
+  elif ff<590:
+   focus=xyz(.61,-.058,.92);cam=focus+xyz(.23,-4.45,2.02);lens=31.
+  elif ff<661:
+   focus=xyz(.98,.04,.83);cam=focus+xyz(.87-1.27*smooth(590,661,ff),-4.84,.49);lens=37.
+  else:
+   focus=p+xyz(.51,.03,.399);cam=focus+xyz(2.2,-3.6,.546);lens=43.
+  hits=[400,606]
+ else:
+  if ff<49:
+   focus=xyz(10.03,1.9-1.36*smooth(0,49,ff),.64);cam=focus+xyz(-2.88,-1.78,.11);lens=43.
+  elif ff<93:
+   focus=p+xyz(4.07,.353,.48);cam=p+xyz(-2.46,-1.36,.88);lens=31.
+  elif ff<128:
+   focus=xyz(5.63,.048,1.07);cam=focus+xyz(-1.86+.93*smooth(85,135,ff),-11.06+.72*smooth(85,135,ff),2.31-.57*smooth(85,135,ff));lens=29.
+  elif ff<173:
+   focus=xyz(9.63,.01,1.19);cam=focus+xyz(-2.42,-3.85,.44);lens=32.
+  elif ff<232:
+   focus=xyz(5.55,.02,1.3);cam=focus+xyz(-.36,-10.18,1.26);lens=29.
+  elif ff<254:
+   focus=p+xyz(.29,-.03,.286);cam=focus+xyz(1.38,-3.9,.093);lens=34.
+  elif ff<290:
+   focus=p+xyz(.051,0,.18);cam=focus+xyz(1.28,-3.35,.461);lens=33.
+  elif ff<328:
+   focus=xyz(5.52-2.79*smooth(290,328,ff),.12,1.23);cam=focus+xyz(-.5,-10.1+4.3*smooth(290,328,ff),.71);lens=29.
+  elif ff<376:
+   focus=xyz(2.48,0,1.165);cam=focus+xyz(1.27,-5.15,.46);lens=35.
+  elif ff<411:
+   focus=xyz(2.49,-.05,.98);cam=focus+xyz(.05,-4.05,.17);lens=32.
+  elif ff<464:
+   focus=xyz(2.61,-.094,.932);cam=focus+xyz(-.99,-3.68,.56);lens=34.
+  elif ff<517:
+   focus=xyz(2.76,-.12,1.03);cam=focus+xyz(.38,-5.08,.77);lens=35.
+  elif ff<563:
+   focus=xyz(2.64,-.05,.942);cam=focus+xyz(-.97,-4.87,.28);lens=37.
+  elif ff<632:
+   focus=xyz(3.03,-.02,1.04);cam=focus+xyz(.72-1.65*smooth(563,632,ff),-5.13,.74);lens=36.
+  else:
+   focus=lerp(p+xyz(.84,.03,.242),xyz(13.6,.06,.33),smooth(635,715,ff))
+   cam=p+xyz(-2.82,-1.94+1.08*smooth(635,715,ff),1.48+1.462*smooth(635,715,ff));lens=30.
+  hits=[238,325,355,486,578]
+ for hit in hits:
+  elapsed=(ff-hit)/24
+  if 0<elapsed<.29:cam+=xyz(.05,-.075,.045)*sin(23*elapsed)*(1.-elapsed/.29)
+

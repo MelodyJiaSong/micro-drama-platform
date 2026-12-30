@@ -1,0 +1,2 @@
+请完整阅读审查任务书 C:\workspace\micro-drama-platform\ai_videos\xianjian_retake\episodes\ep01\_internal\island_v4\lotus_retake133\qc\_internal\reviews\ep03_133_20261227-164014_episode_r1\items\native_ear__a.md 以及 BRIEF.md，按实际本轮资料、审法和规定格式独立完成，并执行本人 tick 核实。固定只负责这一个项目，不要启动任何其他任务、审稿人、工作流或做其他检查。禁止本地模型、GPU、语音识别、转写、联网或其他媒体生成，无法回听记未核。不要将未检查项写成通过。不得读取其他人审查意见。
+盲审仅看材料 C:\workspace\micro-drama-platform\ai_videos\xianjian_retake\episodes\ep01\_internal\island_v4\lotus_retake133\qc\_internal\reviews\ep03_133_20261227-164014_episode_r1\materials\lines.md。
