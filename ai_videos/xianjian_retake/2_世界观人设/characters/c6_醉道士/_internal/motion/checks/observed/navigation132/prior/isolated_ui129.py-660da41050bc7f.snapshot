@@ -1,0 +1,38 @@
+"""仅供本轮断联时在本机测试同一管理应用。登记副本与正式索引分开。"""
+import os,json,sys,time,shutil,hashlib,pathlib,socket
+from pathlib import Path
+root=Path.cwd().parents[1]
+m=Path(__file__).resolve().parent
+store=m/'checks/observed/navigation129'
+dirname=store/'mirror'
+dirname.mkdir(exist_ok=True)
+port=int(os.environ['BACKEND_PORT'])
+assert 15000<port<55000
+assert root.name=='micro-drama-platform' and m.is_relative_to(root)
+def write(p,value):p.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf8')
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+from apps.api.main import _build_container,create_app,PORT,HOST
+from apps.api.routes import navigation__route
+from apps.api.routes.navigation__route import Entry
+import uvicorn
+assert PORT==port and HOST=='127.0.0.1'
+c=_build_container(True)
+assert c.repo_root_path().resolve()==root.resolve()
+base=root/navigation__route._INDEX
+work=dirname/'staged-nav.json'
+parent=work.parent.relative_to(root)
+if not work.exists():
+    data=base.read_bytes()
+    assert isinstance(json.loads(data),list)
+    work.write_bytes(data)
+navigation__route._INDEX=parent/work.name
+assert navigation__route._index(root)==work and work.resolve()!=base.resolve()
+app=create_app(c,serve_static=True)
+@ app.middleware('http')
+async def readonly(request,call_next):
+    if request.method not in ('GET','HEAD','OPTIONS') and not (request.method=='POST' and request.url.path=='/api/navigation/transient'):
+        from fastapi.responses import Response
+        return Response(status_code=405)
+    return await call_next(request)
+write(dirname/'server.json',dict(pid=os.getpid(),port=port,staged=str(work),index=digest(Path('apps/api/static/index.html')),official=digest(base),start=time.time()))
+uvicorn.run(app,host=HOST,port=port,access_log=False,log_level='warning',timeout_graceful_shutdown=1)

@@ -1,0 +1,35 @@
+<main><header><div><small>人物试镜　/　第十二轮</small><h1>赵灵儿 · 十种笑容</h1></div><div class="pager"><a href="overview.jpg" target="_blank">十张总览</a><a class="pill" href="LY31-40.zip" download>下载十张原图 ↓</a></div></header>
+<div class="tools"><label>左侧对照　<select id="anchor" aria-label="选择左侧对照图"></select></label><button id="pin">把右图放到左侧</button></div>
+<div class="viewer">
+<button class="pic" onclick="zoom(true)"><img id="original" alt="对照图"><span id="base" class="label"></span></button>
+<button class="pic" onclick="zoom(false)"><img id="current" alt="当前笑容"><span id="name" class="label"></span></button>
+</div>
+<div class="nav"><div class="pager"><button onclick="pick(i-1)">← 上一张</button><span id="count"></span><button onclick="pick(i+1)">下一张 →</button></div><div class="pager"><button id="full">看全幅</button><button id="swap">按住对比</button></div><a id="single" download>下载当前图</a></div>
+<div class="grid"></div>
+<footer>十张都以 LY21 为底图。点下方缩略图切换右图，或用左右方向键。点击照片可放大。仅供选角，未替换剧中人物卡。</footer></main>
+<dialog><img id="show"><div class="pager"><button onclick="pick(i-1)">←</button><span id="info"></span><a id="raw" target="_blank">原图 ↗</a><button onclick="pick(i+1)">→</button><button onclick="modal.close()">关闭</button></div></dialog>
+<script>
+const labels=%%LABELS%%,q=id=>document.getElementById(id),modal=document.querySelector('dialog'),grid=document.querySelector('.grid'),viewer=document.querySelector('.viewer'),id=k=>k<0?'LY21':'LY'+(k+31),label=k=>id(k)+' · '+(k<0?'底图':labels[k]),file=k=>id(k)+'.png'
+let i=0,ref=-1,side=false
+const select=q('anchor')
+for(let j=-1;j<10;j++)select.add(new Option(label(j),j))
+labels.forEach((s,j)=>{let b=document.createElement('button');b.innerHTML='<img src="'+file(j)+'" alt="'+s+'"><span><b>'+id(j)+'</b>'+s+'</span>';b.onclick=()=>pick(j);grid.appendChild(b)})
+function display(k){q('current').src=file(k);q('name').textContent=label(k)}
+function pick(k){
+ i=(k+10)%10;display(i);q('original').src=file(ref);q('base').textContent=label(ref);select.value=ref
+ q('single').href=file(i);q('count').textContent=(i+1)+' / 10'
+ ;[...grid.children].forEach((v,j)=>v.setAttribute('aria-pressed',i===j))
+ if(modal.open)zoom(side)
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+id(i)+(ref>=0?'-'+id(ref):''))
+}
+select.onchange=()=>{ref=Number(select.value);pick(i)}
+q('pin').onclick=()=>{ref=i;pick(i+1)}
+function zoom(left){side=left;let k=left?ref:i;q('show').src=q('raw').href=file(k);q('info').textContent=label(k);if(!modal.open)modal.showModal()}
+document.onkeydown=e=>{if(e.target===select)return;if(e.key==='ArrowRight')pick(i+1);if(e.key==='ArrowLeft')pick(i-1)}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+q('full').onclick=()=>{let on=viewer.classList.toggle('full');q('full').textContent=on?'看五官':'看全幅';q('full').classList.toggle('active',on)}
+q('swap').onpointerdown=e=>{e.preventDefault();q('swap').setPointerCapture(e.pointerId);display(ref);q('swap').classList.add('active')}
+q('swap').onlostpointercapture=()=>{display(i);q('swap').classList.remove('active')}
+const [cur,prev]=location.hash.slice(1).split('-').map(key=>labels.findIndex((_,k)=>id(k)===key))
+ref=prev??-1;pick(cur<0?0:cur)
+</script></html>

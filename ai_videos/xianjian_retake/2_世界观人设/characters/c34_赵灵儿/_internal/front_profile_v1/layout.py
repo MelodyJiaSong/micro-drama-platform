@@ -1,0 +1,21 @@
+from export import *
+out=w/'local';out.mkdir(exist_ok=True)
+shutil.copyfile(original,out/'source.png')
+for k in ('A01','A04','A05'):shutil.copyfile(prev/(k+'.png'),out/(k+'.png'))
+ids=[key(i) for i in range(41,51) if src(key(i)).exists()]
+for k in ids:shutil.copyfile(src(k),out/(k+'.png'))
+html=(w/'index.html').read_text(encoding='utf8').replace("Array.from({length:10},(_,i)=>'LY'+(41+i))",json.dumps(ids))
+(out/'index.html').write_text(html,encoding='utf8')
+with sync_playwright()as rt:
+ br=rt.chromium.launch(channel='chrome',headless=True)
+ pg=br.new_page(viewport=dict(width=1220,height=850))
+ pg.on('pageerror',lambda err:print(err))
+ pg.goto((out/'index.html').as_uri())
+ pg.evaluate('Promise.all([...document.querySelectorAll("main img")].map(im=>im.decode()))')
+ pg.screenshot(path=str(w/'draft.jpg'))
+ pg.locator('#pin').click()
+ pg.set_viewport_size(dict(width=390,height=820))
+ pg.locator('.route button').nth(2).click()
+ pg.evaluate('Promise.all([...document.querySelectorAll("main img")].map(im=>im.decode()))')
+ pg.screenshot(path=str(w/'mobile.jpg'))
+ br.close()

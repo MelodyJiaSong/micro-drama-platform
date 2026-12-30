@@ -1,0 +1,57 @@
+"""读回现站构建和同一组页面，在隔离的同版应用验证。不会写入正式左栏或生产验收。"""
+import os,sys,json,shutil,urllib.request
+import nav129 as n
+import nav_live129 as live
+import formal129 as f
+from urllib.parse import urlsplit
+from book import C,ROOT,load,digest,textfile
+permanent=n.NAV
+mirror=n.NAV/'mirror'
+port=load(mirror/'server.json')['port']
+site='http://127.0.0.1:'+str(port)
+assert site=='http://127.0.0.1:35439'
+def registry():
+    with urllib.request.urlopen(site+n.END,timeout=120)as conn: rows=json.load(conn)
+    assert len(rows)==len(set(r['href']for r in rows))
+    return {r['href']:r['title']for r in rows}
+for module in [n,live,f]:
+    module.NAV=mirror
+    module.registry=registry
+    module.local=site
+    module.apiurl=urlsplit(site)
+    module.HOST=site
+f.lib=site+f.lib.removeprefix('http://127.0.0.1:8766')
+f.store=mirror/'official-role'
+f.store.mkdir(parents=True,exist_ok=True)
+def stage():
+    orig=permanent/'registration.log'
+    for name in ['registration.log','before-folding-129.json','targets.json']:
+        if not (mirror/name).exists()or name=='targets.json':
+            shutil.copy2(permanent/name,mirror/name)
+    assert orig.is_file()
+    rows=load(permanent/'targets.json')['entries']
+    place=ROOT/'specs/development/ai_video_management/_internal/transient_pages.json'
+    test=mirror/'staged-nav.json'
+    assert test.resolve()!=place.resolve()
+    data0=digest(place)
+    live.register(rows)
+    print('正式索引本次未变',data0==digest(place),digest(test),flush=True)
+def test():
+    rows=load(permanent/'targets.json')['entries']
+    groups=list(map(int,sys.argv[2].split(',')))
+    split=(sys.argv[3]if len(sys.argv)>3 else '0/1').split('/')
+    files=live.select(rows,groups,split)
+    if '--all' not in sys.argv:
+        files=[row for row in files if not previously(row)]
+    live.live(files)
+def previously(row):
+    p=permanent/'grouped'/(n.marker(row)+'.json')
+    if not p.is_file():return False
+    j=load(p)
+    return j.get('ok') and j.get('digest')==digest(ROOT/row['file'])and row['title']==j.get('title')
+if __name__=='__main__':
+    mode=sys.argv[1]
+    if mode=='register':stage()
+    elif mode=='test':test()
+    elif mode=='formal':f.run(sys.argv[2])
+    else:raise ValueError(mode)

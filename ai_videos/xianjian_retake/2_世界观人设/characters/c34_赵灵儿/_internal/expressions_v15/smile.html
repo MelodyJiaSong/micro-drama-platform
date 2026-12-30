@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赵灵儿 · LY30 笑容对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#193845;font-family:"Microsoft YaHei",sans-serif}main{max-width:1160px;padding:3vw;margin:auto}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+h1{font:600 clamp(24px,3vw,36px) SimSun,serif;margin:0}a{color:#1c625e;text-underline-offset:4px}section{display:grid;grid-template-columns:1fr 1fr;gap:1vw}figure{margin:0;background:white}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center top}figcaption{padding:12px;font-size:clamp(13px,2vw,17px)}
+button{background:#164657;color:white;border:0;border-radius:4px;font:inherit;padding:10px 16px;cursor:pointer;user-select:none;touch-action:none}button:active{background:#256b73}
+@media(max-width:630px){section{grid-template-columns:1fr}figure:first-child{display:none}nav,header{font-size:14px}button{padding:10px}main{padding:4vw}}
+</style>
+<main><header><h1>赵灵儿 · LY30</h1><a href="index.html#LY30">查看整组试装</a></header>
+<section><figure><a href="smile-before.png"><img src="smile-before.png" alt="原版笑容"></a><figcaption>修改前 · 开怀</figcaption></figure>
+<figure><a href="LY30.png?v=2"><img id="photo" src="LY30.png?v=2" alt="新版笑容"></a><figcaption id="caption">修改后 · 甜笑</figcaption></figure></section>
+<nav><button id="swap">按住看原版</button><a href="LY30.png?v=2" target="_blank">看全幅</a><a href="LY30.png?v=2" download="LY30.png">下载新版</a></nav></main>
+<script>
+const swap=document.querySelector('#swap'), photo=document.querySelector('#photo'), caption=document.querySelector('#caption');
+function view(old){photo.src=old?'smile-before.png':'LY30.png?v=2';caption.textContent=old?'修改前 · 开怀':'修改后 · 甜笑'}
+swap.onpointerdown=e=>{e.preventDefault();swap.setPointerCapture(e.pointerId);view(true)};
+swap.onlostpointercapture=()=>view(false);
+swap.onkeydown=e=>{if(e.key===' '||e.key==='Enter')view(true)};swap.onkeyup=swap.onblur=()=>view(false)
+</script></html>

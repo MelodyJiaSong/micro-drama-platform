@@ -1,0 +1,60 @@
+    static bool r04Fail;
+    static void R04Measure(C6Player p,string dest) {
+        string title=p.Cue.key;
+
+        using(var wr=new StreamWriter(Path.Combine(dest,"states.tsv"),false,Encoding.UTF8)){
+            wr.WriteLine("key\tmode\tfault\tat\tstatus\tgot\tpreview\tframe\tangle\tlayers\treference\tpose\tprevideo\trecompute\tcount\tspeed\tloop\tplaying\toldY\tnewY");
+            foreach(bool active in new[]{false,true}){
+                foreach(bool fault in new[]{false,true}){
+                    // All cues test success and fault. Both playback states run on both paths.
+
+                    int at=fault?(active?p.Cue.frames-1:0):p.Cue.peak;
+                    var opts=new Layers {adjustment=1f,offsetTime=at/(float)Score.FPS,
+                        handOffset=new V(.01f,0,0),leftOffset=new V(-.002f,.003f,.003f),
+                        gazeOffset=new V(1,2,-.5f),falloff=.42f,fx=false,response=false,airStrength=.72f,seed=83};
+                    string pre=JsonUtility.ToJson(opts);
+                    string folder=Path.Combine(dest,(active?"play":"hold")+(fault?"-fault":"-normal"));
+                    Directory.CreateDirectory(folder);
+                    File.WriteAllText(Path.Combine(folder,"expected.json"),pre);
+                    p.Pause();p.layers=opts;p.angle=Angle.Master;p.Go(at);string master=Line(p);
+                    p.layers.white=true;p.layers.bare=true;p.angle=Angle.Side;p.loop=true;p.playbackSpeed=.25f;
+                    if(active)p.Play();
+                    p.Go(at);
+                    string before=Line(p), settings=JsonUtility.ToJson(p.layers);float y=p.stage.b.palmR.y;
+                    bool thrown=false;
+                    string status="ok";
+                    r04Fail=fault;
+                    try {
+                        RenderSelected(p,folder);
+                    } catch(InvalidOperationException e) when (e.Message=="r04 expected trace fault") {
+                        thrown=true;status="injected";
+                    } catch(Exception e){status=e.GetType().Name+" "+e.Message.Replace('\t',' ').Replace('\n',' ');}
+                    finally{r04Fail=false;}
+                    bool preview=p.loop&&p.playbackSpeed==.25f&&p.playing==active;
+                    bool frame=p.frame==at, angle=p.angle==Angle.Side;
+                    bool layers=JsonUtility.ToJson(p.layers)==settings, refOk=object.ReferenceEquals(p.layers,opts);
+                    bool pose=before==Line(p);float restored=p.stage.b.palmR.y;
+                    bool playing=p.playing,loop=p.loop;float speed=p.playbackSpeed;
+                    p.Pause();
+                    string check=Path.Combine(folder,"before-video.json");
+                    bool preVideo=fault?!File.Exists(check):File.Exists(check)&&File.ReadAllText(check)==pre;
+                    string[] data=File.ReadAllLines(Path.Combine(folder,"pose.csv"));
+                    int count=data.Length-1;
+                    bool same=fault?count==1:count==p.Cue.frames&&data[at+1]==master;
+                    p.angle=Angle.Master;p.layers=JsonUtility.FromJson<Layers>(pre);
+                    foreach(int f in new int[]{0,at,Math.Max(0,at-6),Math.Min(at+3,p.Cue.frames-1),p.Cue.frames-1}.Distinct()){
+                        if(f>=count)continue;
+                        p.Go(f);
+                        if(Line(p)!=data[f+1])same=false;
+                        p.layers.white=true;p.Refresh();
+                        if(Line(p)!=data[f+1])same=false;
+                        p.layers.white=false;
+                    }
+                    wr.WriteLine(string.Join("\t",new object[]{title,active?"play":"paused",fault,at,status,thrown,preview,frame,angle,layers,refOk,pose,preVideo,same,count,N(speed),loop,playing,N(y),N(restored)}));
+                    wr.Flush();
+                }
+            }
+        }
+        p.Pause();p.layers=new Layers();p.angle=Angle.Master;p.Go(0);
+    }
+

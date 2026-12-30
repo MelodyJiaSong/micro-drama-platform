@@ -1,0 +1,42 @@
+--- 
+
++++ 
+
+@@ -73,5 +73,13 @@
+
+                 };
+                 string input=JsonUtility.ToJson(player.layers);
+-                Process(player,test,"trace",width);
++                int at=key=="k6003"?250:player.Cue.peak;
++                bool active=key!="a612";
++                player.Go(at);player.loop=true;player.playbackSpeed=.25f;
++                if(active)player.Play();else player.Pause();
++                RenderWithPreview(player,test,"trace");
++                if(player.frame!=at || player.playbackSpeed!=.25f || !player.loop || player.playing!=active)
++                    throw new Exception("Preview state after export "+key);
++                File.WriteAllText(Path.Combine(test,"preview.txt"),key+" "+at+" "+N(player.playbackSpeed)+" "+player.loop+" "+player.playing);
++                player.Pause();player.playbackSpeed=1;player.loop=false;
+                 if(JsonUtility.ToJson(player.layers)!=input)throw new Exception("Changed custom export settings");
+                 var samples=File.ReadAllLines(Path.Combine(test,"pose.csv"));
+@@ -133,11 +141,18 @@
+
+     }
+     public static void RenderSelected(C6Player p,string path){
++        RenderWithPreview(p,path,"export");
++    }
++    static void RenderWithPreview(C6Player p,string path,string mode){
++        float speed=p.playbackSpeed;bool loop=p.loop;
+         int frame=p.frame;var angle=p.angle;var layer=p.layers;bool was=p.playing;p.Pause();
+         try{
+             Config();p.angle=Angle.Master;p.layers=JsonUtility.FromJson<Layers>(JsonUtility.ToJson(layer));
+             p.layers.white=p.layers.bare=false;p.Refresh();
+-            Process(p,path,"export",1280);
++            Process(p,path,mode,1280);
+         }finally{
+-            p.layers=layer;p.angle=angle;p.Go(frame);if(was)p.Play();
++            p.Pause();
++            p.layers=layer;p.angle=angle;p.playbackSpeed=speed;p.loop=loop;
++            if(was)p.Play();
++            p.Go(frame);
+         }
+     }

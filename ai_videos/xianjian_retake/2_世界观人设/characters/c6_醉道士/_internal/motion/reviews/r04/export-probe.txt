@@ -1,0 +1,19 @@
+var state=new System.Text.StringBuilder();
+            foreach(int when in new int[]{player.Cue.peak,0}){
+                var probeDest=Path.Combine(dest,when.ToString());
+                Directory.CreateDirectory(probeDest);
+                player.angle=Angle.Master;player.layers=new Layers();
+                player.layers.adjustment=1;player.layers.offsetTime=when/30f;player.layers.handOffset=new V(.01f,0f,0f);
+                player.Go(when);
+                var initial=Line(player);
+                state.AppendLine("U"+when+" start "+initial);
+                try {
+                    Process(player,probeDest,"trace",width);
+                    state.AppendLine("U"+when+" trace passes");
+                } catch(Exception e){state.AppendLine("U"+when+" "+e.GetType().Name+" "+e.Message);}
+                player.Go(when);
+                state.AppendLine("U"+when+" end "+Line(player));
+                state.AppendLine("U"+when+" preserved="+(initial==Line(player))+" adjustment="+player.layers.adjustment+" offset="+Vec(player.layers.handOffset));
+            }
+            File.WriteAllText(Path.Combine(dest,"r04-preserve.txt"),state.ToString());
+            player.layers=new Layers();player.Go(0);

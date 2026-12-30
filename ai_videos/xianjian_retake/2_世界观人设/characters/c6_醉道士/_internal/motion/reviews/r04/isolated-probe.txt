@@ -1,0 +1,23 @@
+using(var results=new StreamWriter(F("r04-edit.csv"),false,Encoding.UTF8)) {
+                results.WriteLine("frame,mode,rX,rY,rZ,lX,lY,lZ,dr,dl");
+                foreach(int j in new int[]{61,82,214,250,288,520}.Where(n=>n<p.Cue.frames)){
+                    p.layers=new Layers();
+                    p.Go(j);
+                    var old=p.stage.b;
+                    foreach(string setting in new[]{"default","zero","remote","local","restored"}){
+                        p.layers=new Layers();
+                        if(setting!="default"&&setting!="restored"){
+                           p.layers.adjustment=1;
+                           p.layers.offsetTime=setting=="remote"?0:j/30f;
+                           if(setting!="zero")p.layers.handOffset=new V(.045f,.033f,-.019f);
+                        }
+                        p.Go(j);p.Refresh();
+                        var d=p.stage.b;
+                        results.WriteLine(j+","+setting+","+Vec(d.palmR)+","+Vec(d.palmL)+","+N((d.palmR-old.palmR).magnitude)+","+N((d.palmL-old.palmL).magnitude));
+                        if((j==82 && p.Cue.key=="k6002" || j==250 && p.Cue.key=="k6003" || j==288 && p.Cue.key=="k6004") && setting!="restored"){
+                            using(var take=new Take(p.stage.cam,w)){take.Png(F($"r04-{j}-{setting}.png"));}
+                        }
+                    }
+                }
+                p.layers=new Layers();p.Go(peak);
+            }

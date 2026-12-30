@@ -1,0 +1,98 @@
+    // r04 private measurement shim. No image writes, no video encoding.
+    static void R04(C6Player p,string dest) {
+        string key=p.Cue.key;
+        bool own=key=="k6002"||key=="k6003"||key=="k6004";
+        var delta=new V(.045f,.033f,-.019f);
+        var gaze=new V(2,4,-1);
+        string root=Path.Combine(dest,"independent.csv");
+        using(var wr=new StreamWriter(root,false,Encoding.UTF8)){
+            wr.WriteLine("frame,zero,outside,gazeArms,gazeAngle,other,feet,dr,dl,hr,hl,armError,deltaError");
+            for(int j=0;j<p.Cue.frames;j++){
+                float t=j/(float)Score.FPS;
+                Body b=Performance.Evaluate(p.action,t);
+                Body Try(V dr,V dl,V g,float center) {
+                    var a=b;
+                    var opt=new Layers{adjustment=1,offsetTime=center,falloff=.42f,handOffset=dr,leftOffset=dl,gazeOffset=g};
+                    Stage.ApplyEdits(ref a,t,opt);
+                    return a;
+                }
+                bool Arms(Body q)=>q.palmR.Equals(b.palmR)&&q.palmL.Equals(b.palmL)&&q.elbowR.Equals(b.elbowR)&&q.elbowL.Equals(b.elbowL);
+                bool Feet(Body q)=>q.rf.Equals(b.rf)&&q.lf.Equals(b.lf)&&q.hips.Equals(b.hips);
+                var z=Try(V.zero,V.zero,V.zero,t);
+                var remote=Try(delta,-delta,gaze,t+1f);
+                var g=Try(V.zero,V.zero,gaze,t);
+                var rt=Try(delta,V.zero,V.zero,t);
+                var lt=Try(V.zero,-delta,V.zero,t);
+                var half=Try(delta,-delta,gaze,t+.21f);
+                bool uni=rt.palmL.Equals(b.palmL)&&rt.elbowL.Equals(b.elbowL)&&lt.palmR.Equals(b.palmR)&&lt.elbowR.Equals(b.elbowR);
+                bool stable=Feet(rt)&&Feet(lt)&&Feet(g)&&Feet(half);
+                float al=Mathf.Max(Mathf.Abs((rt.palmR-rt.elbowR).magnitude-.352f),Mathf.Abs((rt.elbowR-rt.shoulderR).magnitude-.321f),
+                    Mathf.Abs((lt.palmL-lt.elbowL).magnitude-.352f),Mathf.Abs((lt.elbowL-lt.shoulderL).magnitude-.321f));
+                float Error(V before,V actual,V shoulder,V intended) {
+                    float desired=(before-shoulder+intended).magnitude;
+                    if(desired<.032f||desired>.666f)return 0;
+                    return ((actual-before)-intended).magnitude;
+                }
+                float dev=Mathf.Max(Error(b.palmR,rt.palmR,b.shoulderR,b.yaw*delta),Error(b.palmL,lt.palmL,b.shoulderL,b.yaw*(-delta)));
+                wr.WriteLine(j+","+z.Equals(b)+","+remote.Equals(b)+","+Arms(g)+","+N(Quaternion.Angle(g.look,b.look))+","+uni+","+stable+","+
+                    N((rt.palmR-b.palmR).magnitude)+","+N((lt.palmL-b.palmL).magnitude)+","+N((half.palmR-b.palmR).magnitude)+","+N((half.palmL-b.palmL).magnitude)+","+N(al)+","+N(dev));
+            }
+        }
+        p.Pause();
+        using(var wr=new StreamWriter(Path.Combine(dest,"stage.csv"),false,Encoding.UTF8)){
+            wr.WriteLine("frame,mode,rX,rY,rZ,lX,lY,lZ,dr,dl,lookAngle");
+            var marks=new List<int>{0,p.Cue.peak,p.Cue.frames-1};
+            if(own) marks.AddRange(new[]{61,82,214,215,221,228,242,249,250,255,260,288,520,961});
+            foreach(int when in marks.Where(n=>n<p.Cue.frames).Distinct().OrderBy(n=>n)) {
+                p.angle=Angle.Master;p.layers=new Layers();p.Go(when);var b=p.stage.b;
+                foreach(var mode in new[]{"default","zero","remote","gaze","right","half","left","restored"}) {
+                    var s=new Layers();float t=when/(float)Score.FPS;
+                    if(mode!="default"&&mode!="restored"){
+                        s.adjustment=1;s.offsetTime=mode=="remote"?0:mode=="half"?t+.21f:t;
+                        if(mode=="remote"&&when==0)s.offsetTime=1;
+                        if(mode=="gaze")s.gazeOffset=gaze;
+                        if(mode=="right"||mode=="remote"||mode=="half")s.handOffset=delta;
+                        if(mode=="left")s.leftOffset=-delta;
+                    }
+                    p.layers=s;p.Go(when);var now=p.stage.b;
+                    wr.WriteLine(when+","+mode+","+Vec(now.palmR)+","+Vec(now.palmL)+","+N((now.palmR-b.palmR).magnitude)+","+N((now.palmL-b.palmL).magnitude)+","+N(Quaternion.Angle(now.look,b.look)));
+                }
+            }
+        }
+        using(var report=new StreamWriter(Path.Combine(dest,"preflight.tsv"),false,Encoding.UTF8)) {
+            report.WriteLine("frame\tstatus\tsettings\tpose\tangle\tframeBack\tpreVideoLayers\trecompute\trows\tloopBefore\tloopAfter\tspeedBefore\tspeedAfter");
+            foreach(int when in (own?new[]{p.Cue.peak,0}:new[]{p.Cue.peak})) {
+                string dir=Path.Combine(dest,"pre-"+when);
+                Directory.CreateDirectory(dir);
+                var request=new Layers { adjustment=1, offsetTime=when/30f, handOffset=new V(.01f,0,0), fx=false,response=false, seed=71, airStrength=.86f };
+                if(!own){request.adjustment=.79f;request.gazeOffset=gaze;request.leftOffset=new V(-.007f,.004f,.002f);}
+                p.layers=request;p.angle=Angle.Master;p.Go(when);
+                string master=Line(p),normal=JsonUtility.ToJson(request);
+                p.angle=Angle.Side;p.layers.bare=true;p.layers.white=true;p.Go(when);
+                p.loop=true;p.playbackSpeed=.25f;p.Pause();
+                var start=JsonUtility.ToJson(p.layers);string before=Line(p);
+                File.WriteAllText(Path.Combine(dir,"requested.json"),normal);
+                string status="ok";bool settings=false,pose=false,angle=false,frameBack=false,pre=false,recompute=false;
+                int count=0;bool loop=false;float speed=0;
+                try {
+                    RenderSelected(p,dir);
+                    settings=JsonUtility.ToJson(p.layers)==start;
+                    pose=before==Line(p);angle=p.angle==Angle.Side;frameBack=p.frame==when;loop=p.loop;speed=p.playbackSpeed;
+                    pre=File.ReadAllText(Path.Combine(dir,"before-video.json"))==normal;
+                    var lines=File.ReadAllLines(Path.Combine(dir,"pose.csv"));
+                    count=lines.Length-1;
+                    recompute=count==p.Cue.frames&&lines[when+1]==master;
+                    p.angle=Angle.Master;p.layers=JsonUtility.FromJson<Layers>(normal);
+                    foreach(int j in new[]{0,when,p.Cue.peak,p.Cue.frames-1,Math.Max(0,when-4),Math.Min(p.Cue.frames-1,when+7)}.Distinct()){
+                        p.Go(j);if(lines[j+1]!=Line(p))recompute=false;
+                        p.layers.white=true;p.Refresh();if(lines[j+1]!=Line(p))recompute=false;
+                        p.layers.white=false;
+                    }
+                }catch(Exception e){status=e.GetType().Name+" "+e.Message.Replace('\t',' ').Replace('\n',' ');}
+                report.WriteLine(when+"\t"+status+"\t"+settings+"\t"+pose+"\t"+angle+"\t"+frameBack+"\t"+pre+"\t"+recompute+"\t"+count+"\tTrue\t"+loop+"\t0.25\t"+N(speed));
+                report.Flush();
+            }
+        }
+        p.layers=new Layers();p.angle=Angle.Master;p.Go(0);
+    }
+

@@ -1,0 +1,19 @@
+--- Delivery.cs
++++ Delivery.cs
+@@ -48,11 +48,13 @@
+         string text=Application.unityVersion+"\n"+SystemInfo.graphicsDeviceName+"\n"+scene+"\n"+AssetDatabase.GetAssetDependencyHash(scene)
+             +"\ncurves="+AnimationUtility.GetCurveBindings(i0.motion).Length+"\nmissing="+miss+"\nframes=0.."+i0.end+"\nfps="+i0.fps+"\narmClamp_m="+arm+"\nlegStretch_m="+leg+"\nminHemReserve_m="+hem+"\nmaxIndexDelta_m="+delta+" @F"+fr;
+         if(s.score.key==1014)text+="\nguestRange_local_m="+guestRange+"\nguestGripClamp_m="+guestClamp;
+-        s.Evaluate(i0.peak);V snap=s.actor.Point;
++        int editFrame=(i0.key==1016||i0.key==1014||i0.key==1017||i0.key==1005)?43:i0.peak;
++        text+="\neditFrame="+editFrame;
++        s.Evaluate(editFrame);V snap=s.actor.Point;
+         float old=i0.stepLength;
+-        try{i0.stepLength=old+.015f;s.Evaluate(i0.peak);text+="\neditDelta_m="+V.Distance(s.actor.Point,snap);}
++        try{i0.stepLength=old+.015f;s.Evaluate(editFrame);text+="\neditDelta_m="+V.Distance(s.actor.Point,snap);}
+         finally{i0.stepLength=old;}
+-        s.Evaluate(0);s.Evaluate(i0.peak);text+="\nrestoreDelta_m="+V.Distance(s.actor.Point,snap);
++        s.Evaluate(0);s.Evaluate(editFrame);text+="\nrestoreDelta_m="+V.Distance(s.actor.Point,snap);
+         s.pass=Version.Body;s.Evaluate(i0.peak);text+="\ncoreOff="+!s.spell.core.gameObject.activeInHierarchy;
+         s.pass=Version.Composite;s.Evaluate(i0.peak);
+         foreach(Renderer mr in s.art.root.GetComponentsInChildren<Renderer>(true))

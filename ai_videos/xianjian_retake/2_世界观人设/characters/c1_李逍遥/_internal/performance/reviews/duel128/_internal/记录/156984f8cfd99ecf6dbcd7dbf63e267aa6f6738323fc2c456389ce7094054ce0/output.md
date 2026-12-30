@@ -1,0 +1,645 @@
+---
+worker_id: duel128
+stage: 3
+role: validator
+level: character-performance
+work_unit_id: c1_k2001_cuts05_r3
+work_unit_ids:
+  - c1_k2001_cuts05_r3
+  - c1_k2002_cuts05_r3
+  - c1_k2003_spray03_r4
+status: complete
+blockers: []
+confidence: high
+---
+
+# 李逍遥普通武打 · angle04 电影定帧独立复验
+
+三项的替身动作和电影图组分别通过，限 c1_X48B-01 的人物动作与电影美术参考。新交 22 幅逐张看原图，联系前审同帧工程机位和实机冻结材料，均可入选。原来的 37 幅经复核摘要原样保留，12 幅沿用通过，25 幅维持原退回含旧版隔离。三个图组累计 59 幅，只入选 34 幅。k2002 U20 无电影图，单项未审、不计入任何一列。该过渡点不影响从现有图识别一整次接剑，具体取舍见分项。
+
+| 动作 | 同版工程和动作 | 电影全景 | 反侧接触 | 五向 | 入选 / 累计实审 |
+|---|---|---|---|---|---|
+| 拔步平斩 | cuts05 通过 | U2、26、35、38、45、90 | U38 | 正、侧、背、斜、顶 | 12 / 15 |
+| 后园接剑 | cuts05 通过 | U2、33、42、51、85 | U42 | 正、侧、背、斜、顶 | 11 / 20 |
+| 受击退身 | spray03 通过 | U2、29、38、45、83 | U38 | 正、侧、背、斜、顶 | 11 / 24 |
+
+## 核对顺序与使用范围
+
+先比对本人动作报告及电影图前签的两份原件，再查三个冻结文件、实机输入、存档、事件与全幅帧数据，复查工程 ZIP 和 SHA256SUMS 所列 81、88、73 项，全部吻合。上轮签过的图片逐件校验与备份旧表一致。按本轮委托沿用此前私有副本开包、实测、逐帧核对、1 倍与 0.33 倍实播的同版结论。未重新游玩、重开 Unity、重生成、查询外部请求或修改作者文件。影像判定以实际打开的图片为准。前审签件和本轮旧表的原字节均保留。
+
+F 为 98 柔情版实机帧，U 为 50 fps 工程表演帧，各自从 0 计，按转折对应。实机给出出招者、承受者和先后顺序，人物本人的左右手、支撑腿、剑线、坛及腕侧作用点按替身判断。原作像素不能证明手指、喷沫成分及精确关节。电影画面核对动作可读性、受力、视点、人物数量、造型和道具。屏幕投影重合需交叉看反侧和俯视，不将二维阴影或剑尖像素直接换算为空间距离。
+
+定妆以 X48B 的眉眼、青年下颌、浅布扎高发和双带、米麻短褐深边交领、毛边短袖、白内袖、缠臂与腰封为依据。看得见的脸、服装和背影能认作同一个李逍遥。蓝衣对练者只作施力或受力对象，后园蒙面者不作林天南的定妆结论。所有入选帧均是两人对练，局部构图裁掉的肢体由全景及侧视互证，未把实机旁观角色加入替身。图组不含正式连续镜头、真人安全距离、道具模型定版或逐指微距验收。三项 Web 均非本人审查，用户确认未签。
+
+签署根目录及旧签摘要如下。R 为 _internal/performance/reviews/duel128，旧签副本在 .audit/adhoc_agents/2026-12-29/c1-motion-review-20261229-103621/spawns/duel128。以下 SHA-256 均已核过两份签件。
+
+- R/output.md · af33384af6997854bfca8abe5c4852327f53d57af9ae49e3b779ace30c77261e
+- R/spray03.md · 84dbf57596b599c35d7c94b6e5d640a33b8a205504d261b097336dde151e232e
+- R/leap02.md · 8a2fddab552b571f77fe60d3739a1f9c60de1d4801fdb229540ccc0d015eb3a4
+- R/saliva03.md · 8617e6bb45a785f90007eed2e7738e14f37b8d127965431fc541e9003db42f47
+
+造型核对原件的 SHA-256
+
+- _internal/recast_X48/B_selected/identity.png · 143c3c8099e9b44f9e3474c9f22e58aeb1d84db2de9abb5fdb31ccc2552337f5
+- _internal/recast_X48/B_selected/X48B_views.png · c72112de0985184a7fd0030e1f3a898f45ea5b8190fe83275ee050dbffbabf6f
+- _internal/recast_X48/eye_review/X48B.png · a1201f1dd3b8394afb4c6b1fe34068ea2b4458bfb83490dc950718a96b2b72de
+
+## k2001 拔步平斩 · c1_k2001_cuts05_r3
+
+结论 k2001 cuts05 动作=通过 美术=通过
+
+- work_unit_id: c1_k2001_cuts05_r3
+- 工程 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/actions/k2001_拔步平斩/Unity/cuts05
+- k2001_cuts05_Unity.zip SHA-256 66f596b7e15fe857dbf88d37070b69831e72bfda1d0185b1a2ae6c98276b07c2
+- SHA256SUMS SHA-256 2ca294fcf24ae929715a4bda0da54b044794fca34e55f961e41f9d4e329fd466，81 项。
+- C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2001_cuts05/冻结.md SHA-256 83de3e5dd5c6706270e2dd0a49c3b31eb2c79e46906c600bd8025ef3afee775a
+- 已备份旧表 k2001_cuts05/_internal/cinema-checked.leap02.tsv SHA-256 c38981d68b4435351382869386607f2db6348ece96ba3f4d8348970cc83b6121
+- 本次 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2001_cuts05/_internal/cinema-checked.tsv SHA-256 8a735d80e87dc32c7ac5a035a63c5cdee288f1c135330d184d9de3e49f26718a
+- strike128_a/frames.dat SHA-256 63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+- strike128_b/frames.dat SHA-256 63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+
+### 技术及原作
+
+strike128_a、strike128_b 各自的 F100 引剑、F102–103 腾进、F104 斜掠、F105–106 最近敌人闪白及蓝 66 连续。F109 尚低身，F110 已回位，F111 保持。排练只留一名蓝衣空手靶和李右手的一把剑。U26 两跟均抬起，U35 右跟回到 0.092 m。U35、38、45 剑尖高度依次 1.52110、1.15593、0.74564 m，尖至靶标依次 0.629217、0.022387、0.938055 m。由高落到腰侧再下扫离开，只有一次近靶。这些量指工程标记。
+
+原作还原、替身动作、核心效果和工程复用通过。前审 12 条驱动曲线，重开七图四表一致，彩色和灰白各 93 帧、1.86 秒，两速完整。电影六个全景点对应的工程 Composite 与 Body 逐对相同。U40 近敌短白另有工程开关效果对照，电影未另画闪白或数字，用蓝衣让身、剑身离开表达结果。
+
+### 电影美术
+
+| 新交图 | 处置 | 本次看到的依据 |
+|---|---|---|
+| g03/Wide_0035.png | 入选通过 | 两人全身落在同一雪地。李前脚踏实，右臂仍屈，左拳收在肋侧。锋斜向左上，高过蓝衣前拳，和拳、脸、衣都留出可见空隙。衔接 U26 的后引与 U38 的伸臂，已消除提前贴衣。 |
+| g02/Contact_0038.png | 入选通过 | 反侧近景已成李左敌右。李右近臂经缠腕接到握柄，指节在护手后。蓝衣两空拳可数，剑尖叠在腰带上方衣面前且尖端仍完整可见。侧面和顶视核其掠过方向。不能仅用这张图证明物理净空。 |
+| g02/FieldThree_0038.png | 入选通过 | 蓝衣背肩在左近处，李的正侧脸和双脚在右远处，右剑伸前、左肘收回。剑前段被蓝衣前臂遮住，和工程 14 同向，斜向纵深已区别于侧面。蓝衣近脚出画，落点、全身支撑分别看反侧和全景。 |
+
+旧入选 9 幅为 g01 的 Wide U2、26、38、45、90，另有同版 U38 的 FieldFront、FieldSide、FieldBack、FieldTop。起架、提膝、踏住、腰侧掠过、放低剑锋、回架现在能顺序连读。单看 U38 正侧近似直刺，须连 U35、45 使用。U35 山谷开阔程度与相邻旧图有差，作为定帧动作参考保留。旧 g02 的 U35 提前贴衣，g01 的 Contact 同侧、FieldThree 近似侧视，仍退回。工程依旧通过，电影 12 幅入选，组成完整动作及五向。
+
+## k2002 后园接剑 · c1_k2002_cuts05_r3
+
+结论 k2002 cuts05 动作=通过 美术=通过
+
+- work_unit_id: c1_k2002_cuts05_r3
+- 工程 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/actions/k2002_后园接剑/Unity/cuts05
+- k2002_cuts05_Unity.zip SHA-256 e4c8343ec6cc6d16685a21b61579c81c481407b673177e35b78db156b832bf99
+- SHA256SUMS SHA-256 dae25ac42c6ed71977d10f4793eca5b0a4f771f602f380d87cf541fc66de7d7a，88 项。
+- C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2002_cuts05/冻结.md SHA-256 e981caecc15ee10f2b6f3a1943c9d34d692b37857976e48d1c064a8759fffc50
+- 已备份旧表 k2002_cuts05/_internal/cinema-checked.leap02.tsv SHA-256 b8c56c8d17fb5cf78d9263e809bb3e524e80bc709a8d372b3032bf3860548097
+- 本次 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2002_cuts05/_internal/cinema-checked.tsv SHA-256 c5ad9d7d133514df4d3681ff84478d1b5daec7f717062048bab72d94d11ece83
+- duel128_guard/frames.dat SHA-256 0145c58bbe3b1c0829b2d4336a0e71ab90db4925156ef3c7b4c3d1e8234b44c9
+- duel128_hold/frames.dat SHA-256 0145c58bbe3b1c0829b2d4336a0e71ab90db4925156ef3c7b4c3d1e8234b44c9
+- duel128_open/frames.dat SHA-256 f89f6d8cb9b28e939cbbd84004763ff3b7cb339ab4523c92021b7a45dd12e2da
+
+### 技术及原作
+
+duel128_guard、duel128_hold 实机先选防御，F2116 李举架，F2117–2119 敌动到贴近，F2120–2121 敌剑扫出，F2122 李仍掉 3，F2127 敌退，F2128–2132 李重新抬架。duel128_open 首令为取物，F2157 掉 53，只作不同分支对照。本组没有李主动砍入或无伤挡回。
+
+原作还原、替身动作、核心效果和工程复用通过。U39 初搭，U42 交在李方刃长约 33.499%、对方约 68.801%，U45 让腕肘。U51 李剑尖约 1.43884 m，后腿接重。U2、U33、U42、U51、U85 李方靶至来剑线段距分别为 1.287101、0.718867、0.000001、0.558427、1.287127 m。两剑尖在画面上接近不能直接当成仍然交刃。
+
+前审 9 条曲线，重开四表一致。Hand 自动容差原报错保留，七图共 21 个零散差异像素已经本人逐点放大核对，不涉及交点、手型及角色位置。两版各 89 帧、1.78 秒，两速完整。U2、20、33、42、51、85 的完整与裸动作工程全景两两相同。电影保留实体双剑及让身，不另画弧光、护罩或数值。
+
+### 电影美术
+
+| 新交图 | 处置 | 本次看到的依据 |
+|---|---|---|
+| g03/Wide_0002.png | 入选通过 | 左蓝右米，双方足下已有大段空地，双锋举起但分开，尚未压成弓步。李右手握黄铜格，左拳护胸。站姿比排练偏直，可作起势。 |
+| g03/Wide_0033.png | 入选通过 | 蓝衣右臂提剑、身体压入弓步，李只是立架并收住左拳，两锋将近仍有空隙。和 U2 对读，先动的是蓝衣，U42 才交刃。 |
+| g03/Wide_0051.png | 入选通过 | 李头肩在髋后，后腿接重，右腕回收而剑尖仍高，左拳仍在胸前。蓝衣收肘，双尖之间有小缝，已无早早垂地、抽到胯后的抢拍。石榴树和主光在此图换边，人物轴与手别没翻，作姿态图用，连续剪辑需统一背景。 |
+| g03/Contact_0042.png | 入选通过 | 反侧近景为李左蓝右，黄铜格、深铁格和两只握柄手清楚，李另一拳在胸口。刃只交一次，来剑尖与鼻尖已有可见空隙。 |
+| g03/FieldFront_0042.png | 入选通过 | 蓝衣背向、手臂一前一后。李右手剑和收在胸口的左拳能区分，双方站位明确。正向投影两刃接近并线，剑格有暖色反光，辨别交点和剑格颜色用近景。 |
+| g03/FieldBack_0042.png | 入选通过 | 可见李的浅色双带、腰背和两只屈肘，左手已抬。右后侧露出柄尾，肩背遮挡了部分手腕与刃根，与背机位一致。双方支撑脚和来敌位置成立。 |
+| g03/FieldSide_0042.png | 入选通过 | 蓝衣前压，李立架而空拳护胸，双右手、单一交点与脚下支撑可读。来剑与面部留缝，用这张结合近景检查俯视重叠。 |
+| g03/FieldTop_0042.png | 入选通过 | 垂直向下，头顶、肩、肘和地面阴影清楚，蓝衣右手在下，李右手在上。两刃成斜十字，来剑末段在李左拳上方投影重合，工程俯视同样重合。侧面、反侧均能看见左拳收在胸前，不按空手抓刃解释。 |
+
+旧入选 g02/Wide_0042.png、g02/FieldThree_0042.png 与 g01/Wide_0085.png 沿用。斜角李左掌稍张但仍收在胸前。末拍双方退开后左手放松，区别于交锋期间垂手。旧版其余 9 幅此前退回，维持原判。
+
+**U20 电影图未审。** 本地 g01/Wide_0020.log 为 HTTP 409、结果未知、rc=1，未取回图片。不登记虚构行，不签这一帧。该点对应 F2117 开始逼近，工程可见迈步启动，启动到托架之间无额外交刃、换手或反向。在本次实交图上，U2 仍远，U33 已见蓝衣前压而李守、双锋尚未搭，U42 相压，U51 后让分刃，U85 重新拉开。攻守、距离、交点和承力先后均有可读证据，故按这 11 幅整组通过。不能宣称有 12 幅或已看见 U20 的电影起脚姿势。
+
+## k2003 受击退身 · c1_k2003_spray03_r4
+
+结论 k2003 spray03 动作=通过 美术=通过
+
+- work_unit_id: c1_k2003_spray03_r4
+- 工程 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/actions/k2003_受击退身/Unity/spray03
+- k2003_spray03_Unity.zip SHA-256 b1bf83b358a3ebc0726a94948156747a3f5ba312c856638a1a93c547f765a6b8
+- SHA256SUMS SHA-256 e2d0f25ab3878c4aef6f5dd7bad98fdb055eddbbf07eb40cc2dff7589f85b9c9，73 项。
+- C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2003_spray03/冻结.md SHA-256 6e0d8506c8062d102df58a10973124a31bac30c23594b45803a2e83eec05c08c
+- 已备份旧表 k2003_spray03/_internal/cinema-checked.saliva03.tsv SHA-256 a3716e2caa1a177b27306fd474e06da940b39e02937ff79f74e79f4e57e650c4
+- 本次 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥/_internal/performance/reviews/duel128/k2003_spray03/_internal/cinema-checked.tsv SHA-256 e1c733e52966e64d99832dd15fcbe91a1d01aa8c925e884f10ca47d3ee9a7a4b
+- strike128_a/frames.dat SHA-256 63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+- strike128_b/frames.dat SHA-256 63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+- blind_duel128_2003_spray/frames.dat SHA-256 63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+
+### 技术及原作
+
+strike128_a、strike128_b 与本人前次补玩的 blind_duel128_2003_spray 完整源摘要相同。F138 双方尚远，F139 李抬臂，F142 来者举红坛在脸前，F143 坛撤开、口前散白朝李上身，F144 短白和蓝 31，李头肩后仰。F148 敌仍近，F149 敌撤而李未直身，F150 复架。F160 蓝 30 属下一招。原作短白及数字仅作对位。
+
+原作还原、替身动作、核心效果和工程复用通过。仅据 spray03。U29 仰饮，U30–35 右臂转腕撤坛。U35 起算，U36 首见白流，U38 前缘到靶，嘴前到靶 0.812183 m，靶与李左腕参考点相距 0.017776 m。U38 至 U45 剑尖高度由 1.832130 降至 1.341560 m，U50 骨盆水平退距约 0.216392 m，左跟恢复承重。U53 流止，U60 敌还在近处，U64–65 敌先撤，李 U68 开始复位，U83 能回守。前缘控制点签署不代表对每一颗水滴作碰撞验算。
+
+前审 9 条曲线，重开七图四表一致，另核过四机位 80 张重绘。彩色和灰白各 87 帧、1.74 秒，两速完整。U38 关核心的 Body 保留两人、右手坛和右手剑，去掉口至腕的白流。Composite、White 均保留白流。电影图以口喷、左腕溅起、头肩后让为主要效果，不要求另造相同的裸动作电影图。原技术留注仍有效，仰饮手模近景有坛口与唇细缝及指节和坛颈局部相交，实拍道具或极近手部须另校。
+
+### 电影美术
+
+| 新交图 | 处置 | 本次看到的依据 |
+|---|---|---|
+| g04/Wide_0002.png | 入选通过 | 雪地远距对立，蓝衣右臂自近肩向下提一只红坛，李一把右剑，空左手举在身前。首尾比工程站直，足距比旧版清楚。 |
+| g04/Wide_0029.png | 入选通过 | 蓝衣大步压近，近侧右肩、蓝袖、灰卷袖、前臂和托坛手一路相连，坛口抵近嘴，尚未喷。李左手抬高防护，右剑仍立。全景看得清举坛手别，不凭遮住的指节认定完全贴合。 |
+| g04/Wide_0038.png | 入选通过 | 近侧右臂从蓝衣肩袖一直伸到身后红坛，远侧空手另见。水线从唇边发出，经过剑线投影，最集中的溅点在李空左手缠腕。李右拳持柄，只有一剑。 |
+| g04/Wide_0045.png | 入选通过 | 对方仍近，右臂后展握坛，唇前还有断续水珠。李闭眼抬颌，头肩越过髋向后，屈膝接重，剑已明显下沉，左臂仍在身前。退身幅度比替身强，未倒地或反砍。 |
+| g04/Wide_0083.png | 入选通过 | 两人退回远距，液流消失。蓝衣右手降坛，李右手重新提剑、左拳护胸。能识别复位，敌先撤的具体时刻由工程和实机确认。 |
+| g04/Contact_0038.png | 入选通过 | 反侧李在左、蓝衣在右。近侧李右拳握剑，左腕外侧溅起，流从蓝衣嘴边到腕，和低处的红坛有明确分离。蓝衣近侧左拳空，远侧持坛臂有遮挡，握坛看侧面和俯视。 |
+| g04/FieldFront_0038.png | 入选通过 | 李面朝镜头，蓝衣背影的右侧是握坛手，左手空。前景两肘分开，水线到李左腕，两人足位有据。 |
+| g04/FieldSide_0038.png | 入选通过 | 双人全身，蓝衣近侧右袖口接前臂和扣住坛口的手，前腿弓步与后撤手都能看清。李右剑与受喷左腕分开。 |
+| g04/FieldBack_0038.png | 入选通过 | 前景李背影两肘分开，右肩上方出剑，左腕前方是水花。迎面蓝衣右掌握坛在画左。柄部部分被肩遮住，持握由近景互证。 |
+| g04/FieldThree_0038.png | 入选通过 | 蓝衣背肩近景，右手握坛和身侧左空拳同现，远处李右剑、左腕水珠可分。水线在剑手前方横过，俯视可解遮挡。近腿末端裁掉，脚位看全景。 |
+| g04/FieldTop_0038.png | 入选通过 | 俯拍有两个人头和两组肩臂。蓝衣右手撤坛在左下，李右剑在上，左腕在下方接水。水线保持口至腕，和剑身之间有空隙，能排除坛口直接喷或剑格为落点。 |
+
+g04 五张全景加反侧和五向，11 幅整组入选。先前 g01 红垫杆保留旧版退回，g02 的 11 幅和 g03 的 1 幅维持退回。前轮的远近变化不足、持坛手跨侧、近袖接不上、李缩腹而未后仰、反侧和俯视失效均有相应改图。U38 不同角度仍可见扣坛口、握颈或扶坛腹的差别，U45、83 坛颈略长，李左手有松开和收拳之别。持物人、左右手、来势与受力稳定，这些差别不妨碍排演。若连剪特写，需要同一只坛的颈口比例、手指落点和握紧程度对齐。
+
+## 逐图与工程证据
+
+除另注外，以下文件路径相对 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/characters/c1_李逍遥。逐图表的路径相对每招 cinema。审查时图组.md 仍少列后园接剑 g03 的 Contact_0042、FieldTop_0042 和受击退身 g04 的 Contact_0038，实际 PNG 均已打开并纳入，发布索引可据本表对齐。文档摘要按审时记录，前审实机、工程、图表用于追溯，并非本次新采集。
+
+### k2001 拔步平斩 · cinema-checked.tsv
+
+~~~text
+本次处置	图组相对路径	SHA256
+退回	g01/Contact_0038.png	64787d91c76b976dbfcc4a9414ad4cfa59a9a3ff06c2d27e54455283d5863acf
+入选通过	g01/FieldBack_0038.png	21c3f27d7386ff94315f5769901a38d4b3e48a7952fd56dc48e5194a552472e5
+入选通过	g01/FieldFront_0038.png	26caf20c10db61ca49cda5a4a4caf6bab7a7ff8cf4563cf1cdc34195619f6316
+入选通过	g01/FieldSide_0038.png	77805ff5ecb9ee296fa95c7bcd3d24e136b6c1a54737f6eb919e23b7620271e8
+退回	g01/FieldThree_0038.png	d364b0b2f3cb84a7b2882b901e5ad564b7f44b7d8d949fac25227a66fba80ee3
+入选通过	g01/FieldTop_0038.png	56c4d36ea0183b2523934d055267887b7e918a23691cf25eaffb9b8d342500cf
+入选通过	g01/Wide_0002.png	00d8172880849a40a2427b5efa5f13f7357f7cbf63ee3f7636c7dc41560842da
+入选通过	g01/Wide_0026.png	877a49d054d28e21279d613c145d40d0d24b6299bffb53fdbf13ad31d6d4f2f8
+入选通过	g01/Wide_0038.png	d3dea3e9a62412898b1f504cbbe9aa654fc627f60efbc80215bc78fa58493c30
+入选通过	g01/Wide_0045.png	715956ddf00b07973fdfbe9f9cc6e2046037a9b8389272c5db02e867f287923f
+入选通过	g01/Wide_0090.png	e5ec721c190b9751e17ba5641debc44cffd0b854c04b064182aadfdd58341e24
+退回	g02/Wide_0035.png	b83ec6de6081feedb078a6b06b3606f2d9e8d4f8feda2b7748f056407b46b76b
+入选通过	g02/Contact_0038.png	b6471468ffa43c9a973c816259697979ef8d2c9e1aa08cbef33ca1bf5183835d
+入选通过	g02/FieldThree_0038.png	b0ea1367db387eb8bb549585a5c3b66a0bbe724de26ee98e14ba8a5fe33aeedb
+入选通过	g03/Wide_0035.png	aa20135944fb3586e1174a720b13cd187e88180ab3517536484afd220b0e9f7e
+~~~
+
+<details>
+<summary>对应原件与图表的 SHA-256</summary>
+
+~~~text
+相对路径	SHA256
+_internal/performance/reviews/duel128/k2001_cuts05/_internal/cinema-checked.leap02.tsv	c38981d68b4435351382869386607f2db6348ece96ba3f4d8348970cc83b6121
+_internal/performance/reviews/duel128/k2001_cuts05/Composite_0.33.jpg	8677e438e4f168fefa8e8a9245b4fb4cbaa3be3fd52f110bbc539174b2e931b6
+_internal/performance/reviews/duel128/k2001_cuts05/Composite_1.jpg	35287e24d6aac1a579cd382854f5c49de0efad8e1f9abdeb5bb1a9e5bc12ac46
+_internal/performance/reviews/duel128/k2001_cuts05/number.png	588a84e930e32182945179a67695bf44f8d10c07117f4e5e0eb77b21ea1f7780
+_internal/performance/reviews/duel128/k2001_cuts05/strike128_a_101.png	ba049edcaeb43b21b01ffc6294f824a7e2187d2a8d3b9a362b3020a9087c67b0
+_internal/performance/reviews/duel128/k2001_cuts05/strike128_a_81.png	89b4eb6608b62b159ff86c30ba601c6a94016802968045fb2c3a20bc5d44cc2d
+_internal/performance/reviews/duel128/k2001_cuts05/strike128_a_detail0.png	7e4953ff84732a570b3fffdc8e1e06a69243ee49f30c16df12f6497dc91713f1
+_internal/performance/reviews/duel128/k2001_cuts05/strike128_b_101.png	ba049edcaeb43b21b01ffc6294f824a7e2187d2a8d3b9a362b3020a9087c67b0
+_internal/performance/reviews/duel128/k2001_cuts05/strike128_b_81.png	89b4eb6608b62b159ff86c30ba601c6a94016802968045fb2c3a20bc5d44cc2d
+_internal/performance/reviews/duel128/k2001_cuts05/White_0.33.jpg	967c1c3ba302042d1037988e46f3426a5bfc5396f604b14857323db6fb6c6144
+_internal/performance/reviews/duel128/k2001_cuts05/White_1.jpg	957f296f94c7403619b34b2b6d345b2da5b82480f394f1737ab4a8ff3fbd8a50
+_internal/performance/reviews/duel128/k2001_cuts05/其他角度.jpg	896ba49630a80e83956b5a4d55e7226af7768c11ca030db53fe3d71f8f22415c
+_internal/performance/reviews/duel128/k2001_cuts05/冻结.md	83de3e5dd5c6706270e2dd0a49c3b31eb2c79e46906c600bd8025ef3afee775a
+_internal/performance/reviews/duel128/k2001_cuts05/包核验.json	685f63202a97e7718ae62ab1428c726fd668b25a6fba4ca8cd8fcd89fbb77e06
+_internal/performance/reviews/duel128/k2001_cuts05/实机反证.png	d9237d4f12d494cd402a63a64c410b710ff51f23043c6085f9e6d5484e60ba36
+_internal/performance/reviews/duel128/k2001_cuts05/实测七机位.jpg	88847d7eb36aa3e5b015293fd036ea733bb0d66565de1bf9220259288fa714fc
+_internal/performance/reviews/duel128/k2001_cuts05/实测比对.tsv	e6d6f2a22990b461795561fba66ef39472a46a8437af0eb81be315fa5e762b62
+_internal/performance/reviews/duel128/k2001_cuts05/接触反证.tsv	1af2dfdf8ff866ac3356cab2c26dc03b04c3d518c057835906ab932299ae1228
+_internal/performance/reviews/duel128/k2001_cuts05/电影候选.jpg	c3e2d4b09ba5fb2b40a6bdee5e496c04c05ab8422395d5145f4457a40214e2b2
+_internal/performance/reviews/duel128/k2001_cuts05/空间.jpg	83815c65b4a81f7c4339a6d3671d26ffe9713c66bf5aa041fdfcc201fe21bb15
+_internal/performance/reviews/duel128/k2001_cuts05/视频实播.jsonl	23a5736648ffbb013b753f537ee39f0d1d3450d341a244be51da3403cb878488
+_internal/performance/stills/k2001/g02/Contact_0038.txt	5b400281189a0931fc3a7858cb0030bc5e8fe705acd5ae2f7d116405c620c458
+_internal/performance/stills/k2001/g02/FieldThree_0038.txt	b6e5be698df710c2117ce1d2d0ea6e3212e967c08d252efa1840aa8fba762b91
+_internal/performance/stills/k2001/g03/Wide_0035.txt	bb917fe6723899d3f83d1bcc0f866a13af091b1dd9aab93bc43143e00ea956f9
+_internal/performance/takes/strike128_a/1.rpg	084cbb6c664b32da1217e3a9e54f1fc716fca4f16b2067e816c278a6e9b8a5a4
+_internal/performance/takes/strike128_a/events.tsv	e0c7a100da546def7128102c9954f24b8adbab54cb3e9966da10eb2b5bca5e46
+_internal/performance/takes/strike128_a/frames.dat	63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+_internal/performance/takes/strike128_a/inputs.txt	5a902dc80e9d225968d839b4ea73aed6e211a5c42b27300d77c4c76a942e4d78
+_internal/performance/takes/strike128_b/1.rpg	084cbb6c664b32da1217e3a9e54f1fc716fca4f16b2067e816c278a6e9b8a5a4
+_internal/performance/takes/strike128_b/events.tsv	e0c7a100da546def7128102c9954f24b8adbab54cb3e9966da10eb2b5bca5e46
+_internal/performance/takes/strike128_b/frames.dat	63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+_internal/performance/takes/strike128_b/inputs.txt	5a902dc80e9d225968d839b4ea73aed6e211a5c42b27300d77c4c76a942e4d78
+actions/k2001_拔步平斩/cinema/图组.md	c3824a5dd7b7f1a5818761c7f365fb52457b93410088da1b50aa03f70c2a2fd0
+actions/k2001_拔步平斩/k2001_拔步平斩.md	da4d66b4ed2652c49df313b0dd6f0a9fd27675e34810363dd61da3c04ce41ac6
+actions/k2001_拔步平斩/ref/原作分解.png	5ae1cc5470faf718678260c7ceae378e0c0cd9e2528cf3e5834585b494e4c8ae
+actions/k2001_拔步平斩/ref/原作观察.md	2c3033397063e2a7c16d483234ff85721d09601a81fbd374ac801e5f2c82feda
+actions/k2001_拔步平斩/ref/近部.png	6351d30e958c4e42f31c3c89b3b7cf9174bc910e24b740e28e05f93c4fb09c56
+actions/k2001_拔步平斩/Unity/cuts05/angles/Back_Composite_0038.png	538725cd79d38639f041dcf927b6d593e7777c3c610644ad1896a380ded65b08
+actions/k2001_拔步平斩/Unity/cuts05/angles/Contact_Composite_0038.png	c23784b67c6332005b65163c5eaa9ef6b77796810e2a0024a70c28d1b41a2d7c
+actions/k2001_拔步平斩/Unity/cuts05/angles/Face_Composite_0038.png	23ae834f5fa647dfda9ebb2431a0bbd8f78b1a45829c44416ecad41c3ededd68
+actions/k2001_拔步平斩/Unity/cuts05/angles/Hand_Composite_0038.png	d6664e78fe9fb5bf89ecf7a1e30b62639b95887a5acae2d43db31c3c9ebdcdc8
+actions/k2001_拔步平斩/Unity/cuts05/angles/Hero_Body_0038.png	47fec0809cb4be3f16901a0644d31c94d0d86423a5c465842257427e5162de36
+actions/k2001_拔步平斩/Unity/cuts05/angles/Hero_Composite_0038.png	47fec0809cb4be3f16901a0644d31c94d0d86423a5c465842257427e5162de36
+actions/k2001_拔步平斩/Unity/cuts05/angles/Hero_Core_0038.png	47fec0809cb4be3f16901a0644d31c94d0d86423a5c465842257427e5162de36
+actions/k2001_拔步平斩/Unity/cuts05/angles/High_Composite_0038.png	7fbfce6c27911b7b775325cc7d9e9a54382d9c9323f1dd6496eb28dcd3be9ca4
+actions/k2001_拔步平斩/Unity/cuts05/angles/Side_Composite_0038.png	6e01a35b794191d781e83de6f416ce5cfd57961408920936458838fb29c29082
+actions/k2001_拔步平斩/Unity/cuts05/angles/ThreeQuarter_Composite_0038.png	1203e3dbd3fd9a3f9afe9daf3e49608d0fe78f77e05125d93c6eb4f1168e3f8e
+actions/k2001_拔步平斩/Unity/cuts05/angles/Top_Composite_0038.png	ef64e915e8287025a477734f3555bc2bd0d4caecec6a0e4cabb9b8c28fe20b18
+actions/k2001_拔步平斩/Unity/cuts05/cameras.tsv	85d2d80405f0fade759d8e6468e3dca0eb1bc251beb54f0299d81e03ffa17238
+actions/k2001_拔步平斩/Unity/cuts05/Composite.tsv	021a3f2a302351db8e00ac1d9c5f7bd7d9003504b6e7ec30fe8bc5a2d5349510
+actions/k2001_拔步平斩/Unity/cuts05/contacts.tsv	fca74cff046049b43fc6f81b336463544cd2b999a29744c01bdef181018eca4e
+actions/k2001_拔步平斩/Unity/cuts05/geometry/High_Composite_0038.png	cfb513cfb3e9fe30fa5754fa8b842b693f1c9065229a6360d16805e8681d5544
+actions/k2001_拔步平斩/Unity/cuts05/k2001_cuts05_Unity.zip	66f596b7e15fe857dbf88d37070b69831e72bfda1d0185b1a2ae6c98276b07c2
+actions/k2001_拔步平斩/Unity/cuts05/k2001_Wide_Composite.mp4	0ca7477d611aa10df55a4c1050774ebf26a581ae176becf6ccde6b665d7a31c1
+actions/k2001_拔步平斩/Unity/cuts05/k2001_Wide_White.mp4	1c7a312731b8e3727e7801a2e22d1d479b2a86ee979e739aebf96ec3784c8b24
+actions/k2001_拔步平斩/Unity/cuts05/motion.tsv	23a63e6c439df2808a650f190dd4cfa5ccbf240661836d919385c3d81747c3d6
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0002.png	9cfa490aa19183247f6525b249b719adc5a05235ea74e2a47522945629afed0c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0015.png	91fa8a59b26e862f3fccf97d4e41319b59664ecfff97f69cebb6b4f5ae57e6b4
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0026.png	52a024926335b0f75d0f2e4fa1f8100d60159a20055fd3e06f5cb16c20d1b3f1
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0035.png	f009c908b748bbd22439d5fe6d35178e7c08dbe345a1d86f30db914b9219908c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0038.png	c2ea1a54597b808e75368d2180fb316cbaaf61c37bf1f1d9f650402580407a38
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0040.png	1311777300bc711c371870d8ee34aa1762341f463fcc9825b1226969c416a334
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0045.png	3cb7666ea35563aaf61ac80f1c29ec7d37c164c887e7c661d2aff1d88a174d2f
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0052.png	a75eff76a7a36d2464faadb9bf4705e2ca9d4b624ced9dd85d4748a644980e39
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0063.png	b9b1e792d66b78d93256941265e66cfd6609ac83e6152eb47b91c791f420a21b
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0076.png	5c977469c9c16ab09ac2943ce9397d352f98819f6e3918c6e7061ae3489805cc
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Body_0090.png	d7ed770ebec51849de213aad080379a0265209737bb8c75a2c042dc803a831d2
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0002.png	9cfa490aa19183247f6525b249b719adc5a05235ea74e2a47522945629afed0c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0015.png	91fa8a59b26e862f3fccf97d4e41319b59664ecfff97f69cebb6b4f5ae57e6b4
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0026.png	52a024926335b0f75d0f2e4fa1f8100d60159a20055fd3e06f5cb16c20d1b3f1
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0035.png	f009c908b748bbd22439d5fe6d35178e7c08dbe345a1d86f30db914b9219908c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0038.png	c2ea1a54597b808e75368d2180fb316cbaaf61c37bf1f1d9f650402580407a38
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0040.png	01224c3d4f43561cbfa45fd58aceb846a41b275f8f656d26298cc6d3502c0315
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0045.png	3cb7666ea35563aaf61ac80f1c29ec7d37c164c887e7c661d2aff1d88a174d2f
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0052.png	a75eff76a7a36d2464faadb9bf4705e2ca9d4b624ced9dd85d4748a644980e39
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0063.png	b9b1e792d66b78d93256941265e66cfd6609ac83e6152eb47b91c791f420a21b
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0076.png	5c977469c9c16ab09ac2943ce9397d352f98819f6e3918c6e7061ae3489805cc
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Composite_0090.png	d7ed770ebec51849de213aad080379a0265209737bb8c75a2c042dc803a831d2
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0002.png	9cfa490aa19183247f6525b249b719adc5a05235ea74e2a47522945629afed0c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0015.png	91fa8a59b26e862f3fccf97d4e41319b59664ecfff97f69cebb6b4f5ae57e6b4
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0026.png	52a024926335b0f75d0f2e4fa1f8100d60159a20055fd3e06f5cb16c20d1b3f1
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0035.png	f009c908b748bbd22439d5fe6d35178e7c08dbe345a1d86f30db914b9219908c
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0038.png	c2ea1a54597b808e75368d2180fb316cbaaf61c37bf1f1d9f650402580407a38
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0040.png	1311777300bc711c371870d8ee34aa1762341f463fcc9825b1226969c416a334
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0045.png	3cb7666ea35563aaf61ac80f1c29ec7d37c164c887e7c661d2aff1d88a174d2f
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0052.png	a75eff76a7a36d2464faadb9bf4705e2ca9d4b624ced9dd85d4748a644980e39
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0063.png	b9b1e792d66b78d93256941265e66cfd6609ac83e6152eb47b91c791f420a21b
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0076.png	5c977469c9c16ab09ac2943ce9397d352f98819f6e3918c6e7061ae3489805cc
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_Core_0090.png	d7ed770ebec51849de213aad080379a0265209737bb8c75a2c042dc803a831d2
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0002.png	8a8f7ce50acdcf7be9b2beac2961efa34a8d7d94ac56e96f1709a296e7fbd939
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0015.png	79b6649759b1ef747717489f0a0a916e6d844a1d1bb5c0323747871c8990be71
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0026.png	cde4d9be3247cc65a1635f05b4ef3dc2c978761eb89d2f5da50ee21ca3b71a75
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0035.png	7acb9ee2abfd0b822d559c294c989837b695ddccce6ab673fe3d76d2585a48ab
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0038.png	92d873d35a82b8321f7219cb6048892710d8df2fe728659022ea044811cae553
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0040.png	598a9cf55e184e6c521885f3ca39544b1adffc17c40d7fd97b26546bb5adf341
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0045.png	2c51d588643e414b9f46c5dd053f09f94622c2f4ba8f0d1cd3ad103cf340849d
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0052.png	e83cf2b86cd42b5959c0a1893b6c958fb70af1992e7a4617e2d4575eb6653bfa
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0063.png	40025bd4a795b22fb898a8bed669a0ed7ee93b8d8549281673729f47b37013e5
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0076.png	3aa0f7a9817fbe470f0bc213524b08c7049cf65935c9a47e1a0516a723e9d5f5
+actions/k2001_拔步平斩/Unity/cuts05/sequence/Wide_White_0090.png	110c0883d8e5d4a554a9385fa25daa4aa7852469f0805feff97e02f3fa23ce03
+actions/k2001_拔步平斩/Unity/cuts05/SHA256SUMS	2ca294fcf24ae929715a4bda0da54b044794fca34e55f961e41f9d4e329fd466
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldBack_Composite_0038.png	f35eaffba7d80fba0945b1768dcaa0110fb7435dc23010e6240d8d29780bca10
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldBack_White_0038.png	486631e8a87605d891f09428db0c341f55e0d731c90a34e685cf94410f9b056f
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldFront_Composite_0038.png	0071cb8daab356f30140ce0ecdaf683377704fbc7ec0c36e04c3318a815a3303
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldFront_White_0038.png	859670445e743a3e9ad77f5c921f1d575ae5e24e4f3ce2b13b5be39a56a60bc3
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldSide_Composite_0038.png	8530b61232267b9ebfc87e101095bda6651087175ccc02acdcb53d2bea28597b
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldSide_White_0038.png	c184a26708219225abc91d3063629add42174223205f9f6bf75b0c30a880e549
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldThree_Composite_0038.png	438ae74e192d6d832c6b9c726f9f718fdae0aed22bc04dddd677e215b0543881
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldThree_White_0038.png	2c7f876a72e75145ac1dd1f7a2f6d5f79557955368c35d3810fce42e1f8782a6
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldTop_Composite_0038.png	e0c0d91257ba5c1851923b13b2f340296e5a8f03c1bae37017e54ba05c7ca3eb
+actions/k2001_拔步平斩/Unity/cuts05/space/FieldTop_White_0038.png	306badb2458e19f0e4ae09c498f1a401bc82c03b6f297f864b8bbeac689005ba
+actions/k2001_拔步平斩/Unity/cuts05/transition.tsv	b836e835507f096450a156e1a29638a9c2bc78789ac111c8102b625a28ab37de
+actions/k2001_拔步平斩/Unity/cuts05/White.tsv	021a3f2a302351db8e00ac1d9c5f7bd7d9003504b6e7ec30fe8bc5a2d5349510
+actions/k2001_拔步平斩/Unity/cuts05/一致性.tsv	6a5e1d46d0dab0c8d6f9a4717efd2315ff8f2a15f663bf1311d1778c4540116e
+actions/k2001_拔步平斩/Unity/cuts05/双版复验.tsv	6595df81d8e9d6f56297404b7d218e31706eb4636faff696c5cc122bf0a30de1
+actions/k2001_拔步平斩/Unity/cuts05/播放检查.tsv	6676b1cad359233f12293f22c332c59010fa86610b654f67de9f546cc9683027
+actions/k2001_拔步平斩/Unity/cuts05/逐帧对照.tsv	f056271d514a740675d045231a1a229cad6a9383a2cb542ab5916525f0a74769
+~~~
+
+</details>
+
+### k2002 后园接剑 · cinema-checked.tsv
+
+~~~text
+本次处置	图组相对路径	SHA256
+退回	g01/Contact_0042.png	8d77df86755d78e20dc3919367ac7a38e03811ce2358ea85814d7a666fa917df
+退回	g01/FieldBack_0042.png	46ba266960181c9e4c411c6ada8043d3af83292ea6dd79ef94400d1f2a0ff6fa
+退回	g01/FieldFront_0042.png	a090d7945ee378a4efb73b6573f985658b2946b7fae390383d060783f4d5ef6a
+退回	g01/FieldSide_0042.png	f2b5376b204388413fe99f4284cb431d5c5aed6f67f485794e4d8aeeba77cb7f
+退回	g01/FieldTop_0042.png	ce05be61966a4207f861c572999c40c9a0672a608a8fb8f61c55f5592bf653fa
+退回	g01/Wide_0033.png	f0cdb3fd4277866380f2561859a45e2ade266c72564c79611e4bc8fe11225559
+退回	g01/Wide_0042.png	adb474e5bd160d4a59cd0bd222bb62e7a40d317f09d3380842fea623e7300bc0
+退回	g01/Wide_0051.png	781dc60e587231b198fb8b135f31c600129b8877ebab610d3906a89923c565e0
+入选通过	g01/Wide_0085.png	4a798dff733dcdecb5f2574a9f2b19279131a1ff14be360a9eb4c7614e3c28c8
+入选通过	g02/FieldThree_0042.png	b4b3d6c5f528e883aba6d91f63ac53dc5977fb20a7937ada4f7b3aa70c0f27c7
+退回	g02/Wide_0002.png	7169df5e19bd7c01814fd924a3b5517e86f71179709e167368b96ca66b039d39
+入选通过	g02/Wide_0042.png	10459f835f8eb20fb7f13d612ddd6fa907b4e2b6f8ab0d93fe63b453fc07b81b
+入选通过	g03/Contact_0042.png	55c1632c06701809f6e31c72a1da92ea02c0186547456e9e0771227d025ac50d
+入选通过	g03/FieldBack_0042.png	eae7bf16f1d434bb6d52cf8765075463679bf5603b943754334fc5dd2314725a
+入选通过	g03/FieldFront_0042.png	04df8e72f66393209387d5de73034b3c439ffc52b7afb0f9db1992fb86d31d4a
+入选通过	g03/FieldSide_0042.png	d8aed94267de5fbd920d6fea89d630084e791cf6777f9b653703fd357c681dd5
+入选通过	g03/FieldTop_0042.png	a77f1a47b2f7f286091267deb7687781702de1e7e2ba5f164998ab4a2b9d821c
+入选通过	g03/Wide_0002.png	4ec454dbb1ad0cf647e02e9a4eec9acc3c154d1ea4f7773c1cc968d20b2879f7
+入选通过	g03/Wide_0033.png	58bccb2debea4e22806a6436930bb4e5743429e7770348c70fcb9876d931abed
+入选通过	g03/Wide_0051.png	00ff56f1006e81389cbe9ff25e46c65511acda4dbbdb498a562427d24d58e48e
+~~~
+
+<details>
+<summary>对应原件与图表的 SHA-256</summary>
+
+~~~text
+相对路径	SHA256
+_internal/performance/reviews/duel128/k2002_cuts05/_internal/cinema-checked.leap02.tsv	b8c56c8d17fb5cf78d9263e809bb3e524e80bc709a8d372b3032bf3860548097
+_internal/performance/reviews/duel128/k2002_cuts05/Composite_0.33.jpg	9a65fdd7c79f709c189544f667c1354cac65b5552af87df201c87a1ae21f6c0d
+_internal/performance/reviews/duel128/k2002_cuts05/Composite_1.jpg	ab3fe4d1be40d528641f6d0b68688fdcb5ff19aa19e6249f4a7afb603981b0e1
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_guard_2096.png	9d99bddf2b4da7b65a0b463aa095c166f8db5f9ec1a80b54253e1a629bb954c8
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_guard_2116.png	f628825f882a681e52b11de03a1a71b7fb35164417e1d9891703c19cccee1f6e
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_guard_2136.png	de18be95b646723cb19bcc99d9e55b376780b916d4055ce0c301e2b75293e7fc
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_guard_detail0.png	f6193c019292ea50355469ace5792dad9deef0bec6e38e9a04b5bb3df136e267
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_hold_2096.png	9d99bddf2b4da7b65a0b463aa095c166f8db5f9ec1a80b54253e1a629bb954c8
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_hold_2116.png	f628825f882a681e52b11de03a1a71b7fb35164417e1d9891703c19cccee1f6e
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_hold_2136.png	de18be95b646723cb19bcc99d9e55b376780b916d4055ce0c301e2b75293e7fc
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_open_2096.png	87236054dda1b80fa26eb6e781d0952a96268547d880d11d5451a694020db8fa
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_open_2116.png	f4dfd05a3ddc113bbb125e04c7d330457c7732f50cb4ee1870bb75a9f6e1498d
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_open_2136.png	c2590bded999c1ecad10bc84a6fa6c1d136e96aee8b490dd66ae2e96f14c4fbc
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_open_detail0.png	842900c0ad05c13a5047117e1ce237e9832d06c9303a845267486a5596179815
+_internal/performance/reviews/duel128/k2002_cuts05/duel128_open_detail16.png	b4d5e614d3d3fae50083439658029793816f076b927b5248a205a6b815bc7252
+_internal/performance/reviews/duel128/k2002_cuts05/White_0.33.jpg	c95c12ded06ad5c02dccbf2cce5297c460c71ae2fb78041e4cc985f2ca2b6a79
+_internal/performance/reviews/duel128/k2002_cuts05/White_1.jpg	446068869604989425353ee6161bd4ebfcbe14d9662b85f526c906394d947fa8
+_internal/performance/reviews/duel128/k2002_cuts05/其他角度.jpg	8cbbbd4403591111306dcd1c4ed4ed1f6e7913b25017e1615cbaf6bc12619ec3
+_internal/performance/reviews/duel128/k2002_cuts05/冻结.md	e981caecc15ee10f2b6f3a1943c9d34d692b37857976e48d1c064a8759fffc50
+_internal/performance/reviews/duel128/k2002_cuts05/包核验.json	943c2e08bb653d8f222a0286c525af1dee8da5d993fdceb45b76f19065e24788
+_internal/performance/reviews/duel128/k2002_cuts05/实机反证.png	d917a9278f00c5db7d51ca34870b038e518d41a57bde481eb02fc7b4899d9e93
+_internal/performance/reviews/duel128/k2002_cuts05/实测七机位.jpg	3d31aa9fda348ccebe75f7982b89ad133204eeb78e7302cc34e00ea69932bdf1
+_internal/performance/reviews/duel128/k2002_cuts05/实测逐像素.tsv	326ec1b21b4e2f8100552a735e8ee4da432dfcefcbf8245e3cea7c356dea97ea
+_internal/performance/reviews/duel128/k2002_cuts05/差异原位放大.jpg	cb46d61d6ab6f590a9396a207343c91c52279da03d15d8302a9c10bc6591578f
+_internal/performance/reviews/duel128/k2002_cuts05/接触反证.tsv	cd8c89dc0424b961810208deec64cbcc76df214bed5955266cf37d333f375fc9
+_internal/performance/reviews/duel128/k2002_cuts05/电影候选.jpg	7a5729159b1eb52d44817a1f86c7bba0d3d298bb716b58a8ecaf441132111e93
+_internal/performance/reviews/duel128/k2002_cuts05/空间.jpg	5645e5c09e98e0a35cb98d3fe980253d16cdd4bfdadc228130092172d2e8ba52
+_internal/performance/reviews/duel128/k2002_cuts05/视频实播.jsonl	5e3a79ce7c2c717abc624fcef29c4a88a35dfa0e48caac4dd1a3e7a6a9e9e49d
+_internal/performance/stills/k2002/g01/Wide_0020.log	19762c74337dc764d8f46586fa1d3a1f9bb40d0377cc5bbf2022d5cfd0afd737
+_internal/performance/stills/k2002/g01/Wide_0020.txt	486be98d40c24e54fab1e480c661d1c7bc0219008544ede94ed3d868af76f383
+_internal/performance/stills/k2002/g03/Contact_0042.txt	569a72ffada3187dfe5f878ef5d609d65c6fadccd6a6b93d7d163ec70f320b4f
+_internal/performance/stills/k2002/g03/FieldBack_0042.txt	7be361ca5432682141884054ac5d2af4968f449385b5dcc576f93bff69723fa4
+_internal/performance/stills/k2002/g03/FieldFront_0042.txt	4176977c68bc17ba5eff74cb4a8a295cb138d208a482ded86927cc9e8903d681
+_internal/performance/stills/k2002/g03/FieldSide_0042.txt	ef7528e2b658c352322ccffde0a89b7b220a0b9dee004e609bdc1f66c4d73b0b
+_internal/performance/stills/k2002/g03/FieldTop_0042.txt	9a7145ed9cd2ec8f55b005ee567241c581e562788bfc7da9bdbff81d93091b00
+_internal/performance/stills/k2002/g03/Wide_0002.txt	61d6ac5f660244c48bef3c2405fb36558b00ce62e3982ad8635bfda18ef8ebad
+_internal/performance/stills/k2002/g03/Wide_0033.txt	9f1183188fe79e8606c419b156376eabbd25f090ea82dddaac5e3b4293e71f55
+_internal/performance/stills/k2002/g03/Wide_0051.txt	390423cd4f4daef1def4d0f97451f97cc1934a60f2469886ec1377016482c0a6
+_internal/performance/takes/duel128_guard/1.rpg	33f8ccd748f1be74dab028a70a4a62d72212fd956bd4286bfc2f4131de3420df
+_internal/performance/takes/duel128_guard/events.tsv	7a2eae08cb8aa726c53b341bc3d186dc6f5bf5911045bae1f1c86f8417f36b5a
+_internal/performance/takes/duel128_guard/frames.dat	0145c58bbe3b1c0829b2d4336a0e71ab90db4925156ef3c7b4c3d1e8234b44c9
+_internal/performance/takes/duel128_guard/inputs.txt	1a2f058cbfe036ab29944c20a01bafacf0a6736ed2afbc9b61a508c507e6de39
+_internal/performance/takes/duel128_hold/1.rpg	33f8ccd748f1be74dab028a70a4a62d72212fd956bd4286bfc2f4131de3420df
+_internal/performance/takes/duel128_hold/events.tsv	7a2eae08cb8aa726c53b341bc3d186dc6f5bf5911045bae1f1c86f8417f36b5a
+_internal/performance/takes/duel128_hold/frames.dat	0145c58bbe3b1c0829b2d4336a0e71ab90db4925156ef3c7b4c3d1e8234b44c9
+_internal/performance/takes/duel128_hold/inputs.txt	1a2f058cbfe036ab29944c20a01bafacf0a6736ed2afbc9b61a508c507e6de39
+_internal/performance/takes/duel128_open/1.rpg	33f8ccd748f1be74dab028a70a4a62d72212fd956bd4286bfc2f4131de3420df
+_internal/performance/takes/duel128_open/events.tsv	0ecbb9b31e0fc47c77d819d2564297c891b8dba622813bc7c0b9412e3806a42b
+_internal/performance/takes/duel128_open/frames.dat	f89f6d8cb9b28e939cbbd84004763ff3b7cb339ab4523c92021b7a45dd12e2da
+_internal/performance/takes/duel128_open/inputs.txt	9b5268c981c45cdf2faa9204e1e567a310abbd4326ecbb714f02785b9f6afc23
+actions/k2002_后园接剑/cinema/图组.md	84291c495572a03181a054974be9e8b542954cee6e331d623749a5097f52fd2b
+actions/k2002_后园接剑/k2002_后园接剑.md	cb8a4dda74a1326b2b9bc6e1bc351ea887dcc85f3ba6443ad0f61f2b53ff992b
+actions/k2002_后园接剑/ref/原作分解.png	8dacc7829ebf50419039c58b6548d22bbd94de08a639c47c657b2271d78bef38
+actions/k2002_后园接剑/ref/原作观察.md	37c6b5389ddf42c154acaeafdebe45788cc7adcd836a303109e904c6d6e76062
+actions/k2002_后园接剑/ref/近部.png	7310e4f9b1466e76e89d5d75a8da240efe4fe54d01d42e5cfea817cd1b70103c
+actions/k2002_后园接剑/Unity/cuts05/angles/Back_Composite_0042.png	7b5007fce6f41d0ab6522354cc863d005a9f4f34978dfa50c873b49af24d2ece
+actions/k2002_后园接剑/Unity/cuts05/angles/Contact_Composite_0042.png	75f1f2cbcde379aac1b2026cb77dd571b82f8dd5319ed819bb34b1e1723d00ee
+actions/k2002_后园接剑/Unity/cuts05/angles/Face_Composite_0042.png	49ad520b613f950e667642b582dd65e14681ace2886619778adcaab1ed605c32
+actions/k2002_后园接剑/Unity/cuts05/angles/Hand_Composite_0042.png	61ea5a99256ee84f3e4367f55ac270786f7edc721b71e4c794e28147851a134f
+actions/k2002_后园接剑/Unity/cuts05/angles/Hero_Body_0042.png	3b8d1ceaa789f6026d8cc13bc57d04923eb58e9eb2c5ee67cd5eaed997d33833
+actions/k2002_后园接剑/Unity/cuts05/angles/Hero_Composite_0042.png	3b8d1ceaa789f6026d8cc13bc57d04923eb58e9eb2c5ee67cd5eaed997d33833
+actions/k2002_后园接剑/Unity/cuts05/angles/Hero_Core_0042.png	3b8d1ceaa789f6026d8cc13bc57d04923eb58e9eb2c5ee67cd5eaed997d33833
+actions/k2002_后园接剑/Unity/cuts05/angles/High_Composite_0042.png	a0302e756f6e24fa1f5b1fe2a90d02316584510c18aa07ccc36341e763637a1e
+actions/k2002_后园接剑/Unity/cuts05/angles/Side_Composite_0042.png	db566fbfc132e00f3b23f1eba107a5c8a8045a5610d33b21fe2f3a21b1df0a21
+actions/k2002_后园接剑/Unity/cuts05/angles/ThreeQuarter_Composite_0042.png	248522b88d828a9cab33fba81bb8c76a02c5db5e7f5e4876980a7a9876366ea1
+actions/k2002_后园接剑/Unity/cuts05/angles/Top_Composite_0042.png	8e18fb83a71d5e9ff705c0a17d54477406ecd706ac6427ff3c06bc9a8ce32b24
+actions/k2002_后园接剑/Unity/cuts05/cameras.tsv	55b32db9b982d54fbf2080f8f4bb469c04d805fb70881543f9606573018005b5
+actions/k2002_后园接剑/Unity/cuts05/Composite.tsv	8b409f0938f1edee1b76ef24bc16e4b32fc88081c559db0754210054c1b1750c
+actions/k2002_后园接剑/Unity/cuts05/contacts.tsv	8e122668e9fde4c8a9af51c0ef0c1595eb23e537cbc9b4859293def8a6ee93bf
+actions/k2002_后园接剑/Unity/cuts05/geometry/High_Composite_0042.png	fdba1c9b2cfa34725f4df58b722234416d8579bc2625be629ddc122e84da1f8e
+actions/k2002_后园接剑/Unity/cuts05/k2002_cuts05_Unity.zip	e4c8343ec6cc6d16685a21b61579c81c481407b673177e35b78db156b832bf99
+actions/k2002_后园接剑/Unity/cuts05/k2002_Wide_Composite.mp4	572469033b51bec221179d123e225206cc0837aa467583b158e8a9ca2974c532
+actions/k2002_后园接剑/Unity/cuts05/k2002_Wide_White.mp4	8841764d9cd50a812b3988e0f70c83a7532d0436e933b1867a5ca7f47d15ad47
+actions/k2002_后园接剑/Unity/cuts05/motion.tsv	fe89357f1b2f252f5b2e6a7748585425c52e6cae2d8fb9e92a75c1c870fba8d3
+actions/k2002_后园接剑/Unity/cuts05/recheck/Hand_Composite_0042.png	92f88aea22761de78ee1541ca2e70d62a2a4dbaa0d9ca78b9ec0ff5e0b3b213e
+actions/k2002_后园接剑/Unity/cuts05/recheck/Hero_Composite_0042.png	2cbe59f4827a096bf6cb1c1cbeb20facfd8d9ae18f0297593000631560611313
+actions/k2002_后园接剑/Unity/cuts05/recheck/Side_Composite_0042.png	87bb76364df3699f0b77f727f6c08693ccc57c6cd81d982a5af463972d402cf6
+actions/k2002_后园接剑/Unity/cuts05/recheck/Top_Composite_0042.png	2800be5f2cbebad1ffcf757242fee385e24c46386cacf5eebc5089f22b6674ef
+actions/k2002_后园接剑/Unity/cuts05/recheck/Wide_Body_0042.png	01a01787bb41529105ccc5346eabdd2f96ab07a301ddc485cdbe19f728ffc251
+actions/k2002_后园接剑/Unity/cuts05/recheck/Wide_Composite_0042.png	01a01787bb41529105ccc5346eabdd2f96ab07a301ddc485cdbe19f728ffc251
+actions/k2002_后园接剑/Unity/cuts05/recheck/Wide_White_0042.png	b320c4598642fd03f785df12d834f26a3fd293b68dcf62313b36bfe301d44193
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0002.png	8a46f94b7e0f5ee4f84c03284e19779c21ebb43c40732764a19361116c9e8b51
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0011.png	eafd4e1616c552a4d514a60cee9efcf1ed02026c021835bfd5a12353bf31297a
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0020.png	e67dbc2efd4babc102c79d00a627c93f40a50e72fa8b76399a65a8023da1d3a2
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0033.png	5e55dd014000c56c92f7f7f6aac702a505207f6a6c6e71951ac0a6326dca64f7
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0039.png	4a83da193c7244f240496df9ff3909965a21b8e51895f2f6aa93bd73b4b79aff
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0042.png	c26a8663357941a31b121b755734245003cb49cf5df0073af1ed604727bac7e3
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0045.png	45e9668ddcb9a16ba61d0b4df8816559ef8e7d67e33b110cf05359f211dd72d4
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0051.png	97181c33dd55c445f14f094bd841ce8f75180478996eecf2c3225cf129b715fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0058.png	15888b2b3e4bb2c3b73ec960347522479948d0d80f3c39b9eb9b238946f742fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0071.png	ccebab1269de1f10fd9a3cf6e758d2da382b00b61fe32a94442816a76e9d6628
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Body_0085.png	051d5997cd100de508e652b1500264aa33e4571173937669dfd4955fc4a8bc94
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0002.png	8a46f94b7e0f5ee4f84c03284e19779c21ebb43c40732764a19361116c9e8b51
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0011.png	eafd4e1616c552a4d514a60cee9efcf1ed02026c021835bfd5a12353bf31297a
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0020.png	e67dbc2efd4babc102c79d00a627c93f40a50e72fa8b76399a65a8023da1d3a2
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0033.png	5e55dd014000c56c92f7f7f6aac702a505207f6a6c6e71951ac0a6326dca64f7
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0039.png	4a83da193c7244f240496df9ff3909965a21b8e51895f2f6aa93bd73b4b79aff
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0042.png	c26a8663357941a31b121b755734245003cb49cf5df0073af1ed604727bac7e3
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0045.png	45e9668ddcb9a16ba61d0b4df8816559ef8e7d67e33b110cf05359f211dd72d4
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0051.png	97181c33dd55c445f14f094bd841ce8f75180478996eecf2c3225cf129b715fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0058.png	15888b2b3e4bb2c3b73ec960347522479948d0d80f3c39b9eb9b238946f742fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0071.png	ccebab1269de1f10fd9a3cf6e758d2da382b00b61fe32a94442816a76e9d6628
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Composite_0085.png	051d5997cd100de508e652b1500264aa33e4571173937669dfd4955fc4a8bc94
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0002.png	8a46f94b7e0f5ee4f84c03284e19779c21ebb43c40732764a19361116c9e8b51
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0011.png	eafd4e1616c552a4d514a60cee9efcf1ed02026c021835bfd5a12353bf31297a
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0020.png	e67dbc2efd4babc102c79d00a627c93f40a50e72fa8b76399a65a8023da1d3a2
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0033.png	5e55dd014000c56c92f7f7f6aac702a505207f6a6c6e71951ac0a6326dca64f7
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0039.png	4a83da193c7244f240496df9ff3909965a21b8e51895f2f6aa93bd73b4b79aff
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0042.png	c26a8663357941a31b121b755734245003cb49cf5df0073af1ed604727bac7e3
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0045.png	45e9668ddcb9a16ba61d0b4df8816559ef8e7d67e33b110cf05359f211dd72d4
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0051.png	97181c33dd55c445f14f094bd841ce8f75180478996eecf2c3225cf129b715fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0058.png	15888b2b3e4bb2c3b73ec960347522479948d0d80f3c39b9eb9b238946f742fd
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0071.png	ccebab1269de1f10fd9a3cf6e758d2da382b00b61fe32a94442816a76e9d6628
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_Core_0085.png	051d5997cd100de508e652b1500264aa33e4571173937669dfd4955fc4a8bc94
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0002.png	6137fbe54008fdeea279442633cc4c88412f4e9866392a5def71798818abe19f
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0011.png	9053fe95cee6b95ae465057b253ef11ecfc9079b4c2d3092fd2e4e37723c14f3
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0020.png	5d78b23fea151253af527d5e2e3b7b6dcb2252743112383bb374f4c5527de331
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0033.png	14bb4e83bf0d25303a7960006082ed96a393462425c05a67383bdd10fa2ff065
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0039.png	e38bc3f705739f003753ec9455d666cee0e08f6c685dda51df4e7d022fc1417a
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0042.png	8e54c6613f8d9e11a22382b536677c2c62aabb580286a074e5f9cd182119da04
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0045.png	9cb5ca6227e9ff408947351bb6327ace71248042dfc6f3f9095880a240d3dff8
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0051.png	2a64bac25699fc0a86ef6a3bb442f8a4c93902bbd16d6c7afee60e0692978163
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0058.png	e6183a13a5e1ac3e162e4e85578e03f404b5e861269e7a9605b13d0a3f1b717d
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0071.png	fb0a0231316519c65e2ec3ec8951728dd11d98b5ba31d9d172aa7ffb1a0325ec
+actions/k2002_后园接剑/Unity/cuts05/sequence/Wide_White_0085.png	5d12f7740d96b8e1897ba5cd2fde63df4bf3f97b5a635c8b5616dda6686aaa82
+actions/k2002_后园接剑/Unity/cuts05/SHA256SUMS	dae25ac42c6ed71977d10f4793eca5b0a4f771f602f380d87cf541fc66de7d7a
+actions/k2002_后园接剑/Unity/cuts05/space/FieldBack_Composite_0042.png	3059b06829522849dd20327313f6b2d69ecad83e302b900261100fa3163f07cb
+actions/k2002_后园接剑/Unity/cuts05/space/FieldBack_White_0042.png	5ca8a373c2998f88f548244a8c1e89703b7af6e18f309d514ae1858ac292c429
+actions/k2002_后园接剑/Unity/cuts05/space/FieldFront_Composite_0042.png	ad98884ae3413b26103e17f2f9f0d6b7268387a360258f5aedc944a3168a4b9a
+actions/k2002_后园接剑/Unity/cuts05/space/FieldFront_White_0042.png	2c222073b3601335b2efc04f7455d50d92ff2dde17a54125d71316eb24629a65
+actions/k2002_后园接剑/Unity/cuts05/space/FieldSide_Composite_0042.png	4799c4349d880cde95e1f9177f44ff93afd4034f1d8493bc8b1b417749fe2699
+actions/k2002_后园接剑/Unity/cuts05/space/FieldSide_White_0042.png	4a2579b58b177503311a2b48e7e79f8df4c762f209dd2a3ba14d06494b7578ad
+actions/k2002_后园接剑/Unity/cuts05/space/FieldThree_Composite_0042.png	8d14a9e11b294b2aef25e767e488eb6e37adec9d56e6560e792c62314e43084c
+actions/k2002_后园接剑/Unity/cuts05/space/FieldThree_White_0042.png	e8a2173a9ae7810cfaf1e3a3eb5b78de8b5cc7bb569ff4f87b5e26ae32c28382
+actions/k2002_后园接剑/Unity/cuts05/space/FieldTop_Composite_0042.png	51597292d90570441e7993f65ad8b42b67e8d991dfabb8de96f45f2af2d10e4e
+actions/k2002_后园接剑/Unity/cuts05/space/FieldTop_White_0042.png	c1a9a4b8392903b87897ded4b8119174073d2058621fca4a25d3b915d5abf240
+actions/k2002_后园接剑/Unity/cuts05/transition.tsv	88f81da3aa1be829a476b60f302a9b8f78ef4cafa1bba63348798e1085da529c
+actions/k2002_后园接剑/Unity/cuts05/White.tsv	8b409f0938f1edee1b76ef24bc16e4b32fc88081c559db0754210054c1b1750c
+actions/k2002_后园接剑/Unity/cuts05/一致性.tsv	c563766a6868b71f4c97819c0e1e28714d758fb88b9eedb712c00a7f10a18f49
+actions/k2002_后园接剑/Unity/cuts05/双版复验.tsv	052d4de59fe337aefa4fd6aa0ba254fafaf46e3b4b71dfa4879ae0f72c15bb5e
+actions/k2002_后园接剑/Unity/cuts05/播放检查.tsv	143f011443d9638c02bae2a896f19c9a1c80895a39532f977ad31e02a7c9025f
+actions/k2002_后园接剑/Unity/cuts05/逐帧对照.tsv	df8b8bdfc1a80c8e21b6b7c5fe59f116b5fafbb63bc6052eca240f8ea5834506
+~~~
+
+</details>
+
+### k2003 受击退身 · cinema-checked.tsv
+
+~~~text
+本次处置	图组相对路径	SHA256
+旧版退回	g01/Wide_0038.png	2f75a8f810012fe6d74055879595ab88a4b83b1386d87edd60db740b1e417b19
+退回	g02/Wide_0002.png	6cac711bbfefb21536c3ca264da1748edf173a4b5350bbae7ab2b1c7350003b5
+退回	g02/Wide_0029.png	8dbc6500b5c23cdc6d72dd48799813137316da92ff31192b28be2a24615b044f
+退回	g02/Wide_0038.png	09e290bc7e030b97612449a16000c1732f97febbe4efa5b0b2c1cd7cce86ad8d
+退回	g03/Wide_0038.png	442713e01518ed952a99de4b261b201c12430ade16cc6b844e1c8e883292b79f
+退回	g02/Wide_0045.png	44b4a9c806cf777d317a1535e0cd2f1e4f97e216d8f2f1412cc0baf0e7e0bd07
+退回	g02/Wide_0083.png	1d0857bfb632eef1be6ed73f441f7630fad08d2e57abcea5d704a67bd8299759
+退回	g02/Contact_0038.png	626c448f13c575bd9f64105ce5e856359e694cbf49e37918912810343d6e1161
+退回	g02/FieldFront_0038.png	e416224544aff64135db554ca4b3610242da18a5f755e3449db684d42c987419
+退回	g02/FieldSide_0038.png	295325db508f1a0c6a74a9a2feea5212191cbe11ae74b60a6347cd9af826217e
+退回	g02/FieldBack_0038.png	92081e264da6118c918bec28ddc916160163e87eb401d7e7a2107eb8d1291a35
+退回	g02/FieldThree_0038.png	1a33bf370db54612a52494f80562008fe75172860bc311575b64c6eee2f3df05
+退回	g02/FieldTop_0038.png	3805fa0751abb8f32fc756b48c435fb14af4223af8d65d94abdfe53362dadc17
+入选通过	g04/Contact_0038.png	377c692251403b91c8ea42aa41a0929cea33633cbc32365a4bd2c1400cfca9ab
+入选通过	g04/FieldBack_0038.png	8a6c1480ac91cf72d7d45bb3afd5a95a5fd9fe33f9c245aa1bebb660651646b0
+入选通过	g04/FieldFront_0038.png	93e647bcb02312db8341e496016b1312f041b550d862a2c3d49b2b21c9a5b956
+入选通过	g04/FieldSide_0038.png	16317636ff222c633d42a3e2f99b9609539f01c9ddc8a32d217c8ff3c88d35db
+入选通过	g04/FieldThree_0038.png	c01c396ebdfd2aa2b55f70043287e7cbaa2bc6b4d23ced659ee37aa25adbe547
+入选通过	g04/FieldTop_0038.png	0dea08324f33ced3c3260eedf40790051fdbc89ee5efe97bca7fa6ad9b2bc266
+入选通过	g04/Wide_0002.png	051d3c3a949f869c42dabb675b5aeeccb97cb74a94acdcea8074928507f64fe2
+入选通过	g04/Wide_0029.png	9569eae2e4eb8493e62567e56229256ed0a084f36a15acd3b26ece0900bec672
+入选通过	g04/Wide_0038.png	b2e8c33b2b6f8984eccf96b6a8148fcf0a7a24df2da5bfd16bab801ead6110ad
+入选通过	g04/Wide_0045.png	55f9be1eaff780d3d3749b435b0ec3fcc9ab211a7ddcf60b8abc57a2ebb7b91a
+入选通过	g04/Wide_0083.png	9af0bea881455f0cd232b67c8579f57cc6c01b472c2e0ba2599550b9bcc0905d
+~~~
+
+<details>
+<summary>对应原件与图表的 SHA-256</summary>
+
+~~~text
+相对路径	SHA256
+_internal/performance/reviews/duel128/k2003_cuts05/冻结.md	6e0d8506c8062d102df58a10973124a31bac30c23594b45803a2e83eec05c08c
+_internal/performance/reviews/duel128/k2003_cuts05/独立补玩.md	49adc68bd353908eadd7085397391b66015e1bc07d266c4ee6ff37d4c6470bb3
+_internal/performance/reviews/duel128/k2003_spray03/_internal/cinema-checked.saliva03.tsv	a3716e2caa1a177b27306fd474e06da940b39e02937ff79f74e79f4e57e650c4
+_internal/performance/reviews/duel128/k2003_spray03/angles.jpg	ac91a72fae626cbbd67fc772e2477e73447aa147a4a15384228112ef4c18b845
+_internal/performance/reviews/duel128/k2003_spray03/Composite_0.33.jpg	f23959e05c73c7ac97c23a6c1b13d99cafdcc826cd6f079e929dcc480df91d8b
+_internal/performance/reviews/duel128/k2003_spray03/Composite_1.jpg	09471242748f4b0b24db63a6e634a531b7ff7cbbad0745365acd3e04cc0f71a9
+_internal/performance/reviews/duel128/k2003_spray03/scrub_Contact.jpg	ac6eddb3970b98aa2d57f7945cd32a7088ec866179ed14a9be7e17877067d9bb
+_internal/performance/reviews/duel128/k2003_spray03/scrub_Hero.jpg	16db4f54d848e2a41b7242f1bae045a17b6e3a3186679b327acb1b9911daaf16
+_internal/performance/reviews/duel128/k2003_spray03/scrub_Side.jpg	f75be393048f771ddfb9cd568b7d9e13a9c7f409599f2a78b8c91badf7b65759
+_internal/performance/reviews/duel128/k2003_spray03/scrub_Top.jpg	e1790b10882b439afb6b001bd727ca1e068359271004868080027fd2a7cbfe9b
+_internal/performance/reviews/duel128/k2003_spray03/space.jpg	0c97a1af13f4d8370eb64c2768f14f7c245b48265647c4ce5647075352156340
+_internal/performance/reviews/duel128/k2003_spray03/White_0.33.jpg	4dc9dd8b226137c96c2a847c091228f19aaa4476ddffded43338c0520d66541e
+_internal/performance/reviews/duel128/k2003_spray03/White_1.jpg	5b7266c34ab70c6ef279c21c4fcd071278db2f7e66ad4195a0e48497f0515929
+_internal/performance/reviews/duel128/k2003_spray03/冻结.md	6e0d8506c8062d102df58a10973124a31bac30c23594b45803a2e83eec05c08c
+_internal/performance/reviews/duel128/k2003_spray03/包核验.json	97111f4af8c951191661e427404a981a67c0cfe08095df5cd125f25d43b3ebb9
+_internal/performance/reviews/duel128/k2003_spray03/基线.png	81503787dc5634d0f94f3de7c3a7e7d749e501f58a3d20ca214296382f932db1
+_internal/performance/reviews/duel128/k2003_spray03/复核量测.tsv	0bd0f61d41639ba1f66a045084f821a73ac49bee999899dc9d85be1cb447dda0
+_internal/performance/reviews/duel128/k2003_spray03/复验指纹.tsv	7607f9319925a0be81d40583c04fb54701485f114089e54a2dc8941e8fc21bf6
+_internal/performance/reviews/duel128/k2003_spray03/视频实播.jsonl	9dbdf83010c4addc64f72d7dd4d9836b93fa2740c9d45f8531c1b2b96c65c63a
+_internal/performance/reviews/duel128/k2003_spray03/重开图.jpg	9c1cd8a929e7e70ff84806f67e7ae0d5d6516d4fe6a8f6ace38f1d4c7f184195
+_internal/performance/stills/k2003/g04/Contact_0038.txt	6346d45fb91b0a269252754cd7a88ace606be4e523e781888071282e043a872c
+_internal/performance/stills/k2003/g04/FieldBack_0038.txt	6464c8214d8fbe0feb467796500e80d9fd6ba34d96eb80556e9121b28a1fa61c
+_internal/performance/stills/k2003/g04/FieldFront_0038.txt	ceee3d4c4101c6cc8d9cd3b74f8dbdd9f0ed76828c254d2a3b86e1bcb63ca1f7
+_internal/performance/stills/k2003/g04/FieldSide_0038.txt	980aeca91309ec89ff27b406dec2a3fac8fb00d73576b6aee72d0cf7d60c3cf8
+_internal/performance/stills/k2003/g04/FieldThree_0038.txt	206c3881f18778229413853dd4d5562b5b307cb87b6fd33fe8197b46abff3095
+_internal/performance/stills/k2003/g04/FieldTop_0038.txt	da913a5ed7c6a49ea92ef7c692bee75c8eb9df2e2800839f67a711f3e0616015
+_internal/performance/stills/k2003/g04/Wide_0002.txt	866bfe153852d10d7ff55e812eef9cde920b217baa32de3aca1a669b376ea7c7
+_internal/performance/stills/k2003/g04/Wide_0029.txt	938d65d7b800057f3e7c2a9dd10a2f1f838e392d34d7e8e962213f246cd726af
+_internal/performance/stills/k2003/g04/Wide_0038.txt	c6b573e89d7b43369468aaa9514f2eba8ee10259311f778b3ded2a7c4716f4d6
+_internal/performance/stills/k2003/g04/Wide_0045.txt	097fcd25b848d508cf401c94109fa88baa1cdcf809aa1f2302e152a5a2bfbcde
+_internal/performance/stills/k2003/g04/Wide_0083.txt	4e9cf9a6ed73acaa398628a50b3be09be672b1ca8881c7108da97fcb5f46083f
+_internal/performance/takes/blind_duel128_2003_spray/1.rpg	084cbb6c664b32da1217e3a9e54f1fc716fca4f16b2067e816c278a6e9b8a5a4
+_internal/performance/takes/blind_duel128_2003_spray/events.tsv	e0c7a100da546def7128102c9954f24b8adbab54cb3e9966da10eb2b5bca5e46
+_internal/performance/takes/blind_duel128_2003_spray/frames.dat	63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+_internal/performance/takes/blind_duel128_2003_spray/inputs.txt	5a902dc80e9d225968d839b4ea73aed6e211a5c42b27300d77c4c76a942e4d78
+_internal/performance/takes/strike128_a/1.rpg	084cbb6c664b32da1217e3a9e54f1fc716fca4f16b2067e816c278a6e9b8a5a4
+_internal/performance/takes/strike128_a/events.tsv	e0c7a100da546def7128102c9954f24b8adbab54cb3e9966da10eb2b5bca5e46
+_internal/performance/takes/strike128_a/frames.dat	63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+_internal/performance/takes/strike128_a/inputs.txt	5a902dc80e9d225968d839b4ea73aed6e211a5c42b27300d77c4c76a942e4d78
+_internal/performance/takes/strike128_b/1.rpg	084cbb6c664b32da1217e3a9e54f1fc716fca4f16b2067e816c278a6e9b8a5a4
+_internal/performance/takes/strike128_b/events.tsv	e0c7a100da546def7128102c9954f24b8adbab54cb3e9966da10eb2b5bca5e46
+_internal/performance/takes/strike128_b/frames.dat	63e6007fb59adef401429a3acfc5ff6ed692112d848bbef56da92be13ec8aba6
+_internal/performance/takes/strike128_b/inputs.txt	5a902dc80e9d225968d839b4ea73aed6e211a5c42b27300d77c4c76a942e4d78
+actions/k2003_受击退身/cinema/图组.md	0be0b1fb29169b509e61d982f448974bcc1da645750c9658bbf8ab9dbed20784
+actions/k2003_受击退身/k2003_受击退身.md	4a9ee9704d3f367d06ba179b897f65b088bfc8a0009a7d271c689e8daebe5af7
+actions/k2003_受击退身/ref/原作分解.png	a9cd5a71429b816c8400279f839e6790d794c43e93e97aa0d73a1cec96d9e6c6
+actions/k2003_受击退身/ref/原作观察.md	6fa12b4cfdb591dbf135af854b0c488a617399722f290fd4c43c2f97702d52ff
+actions/k2003_受击退身/ref/近部.png	bb564dd671c128e751aa2af15b7fef421233535b037b771ceea872d9b745d91a
+actions/k2003_受击退身/Unity/spray03/angles/Back_Composite_0038.png	6f5b875678786b29a50c7df37d33b8078d90cd414826e3575635081eb10a0d06
+actions/k2003_受击退身/Unity/spray03/angles/Contact_Composite_0038.png	b0c263b02c39f2132868708bab3fd97b4504857aec3052f50b39d7a6ed491811
+actions/k2003_受击退身/Unity/spray03/angles/Face_Composite_0038.png	c8bc49469ec232c07e115813e5b300ac6a578bbecc38b4ab56120d2e521f1543
+actions/k2003_受击退身/Unity/spray03/angles/Hand_Composite_0038.png	63f2686e3a41dd1d27777d242eba189b8c8f402e286296167e43abe0a9d0f7e8
+actions/k2003_受击退身/Unity/spray03/angles/Hero_Body_0038.png	10799c6f30ad1ec503e8e309880a5b6d93a7d15a59bd8de2f1f2b4646acc3081
+actions/k2003_受击退身/Unity/spray03/angles/Hero_Composite_0038.png	fce9cca66964295ea46934e93e52e7a0904d0ff1ecdfaa874056329a74e55e3d
+actions/k2003_受击退身/Unity/spray03/angles/Hero_Core_0038.png	fce9cca66964295ea46934e93e52e7a0904d0ff1ecdfaa874056329a74e55e3d
+actions/k2003_受击退身/Unity/spray03/angles/High_Composite_0038.png	0280c2f90f99e8940a62bc891346f3e80ca5dd6f37134432184baa0e8053e61e
+actions/k2003_受击退身/Unity/spray03/angles/Side_Composite_0038.png	57c85f93ad327e0fd2f78d913aa1a168dfceb78e9632489af543d464cd4497c9
+actions/k2003_受击退身/Unity/spray03/angles/ThreeQuarter_Composite_0038.png	5827301ffe8fbfa98f12910570344a6e97305b589f1622104bd9d52a5a41008f
+actions/k2003_受击退身/Unity/spray03/angles/Top_Composite_0038.png	a1a8e12e82eb6d03ed5179f161eee46ad51f26ee35412d2473d9141bf5ec36df
+actions/k2003_受击退身/Unity/spray03/cameras.tsv	2dcbe69e1cd987f4e91bec22c6f6ea116b5bdff12d49600e51e3bae474469fef
+actions/k2003_受击退身/Unity/spray03/Composite.tsv	1b38c744f03a6ff3d2b361eef0e8596ea6a87c2e0c95474e8af6a4119043a7a3
+actions/k2003_受击退身/Unity/spray03/contacts.tsv	40d49a50c641bd0cec70215be4254ccb476626628bf59100518d5f85337a0b66
+actions/k2003_受击退身/Unity/spray03/geometry/High_Composite_0038.png	0280c2f90f99e8940a62bc891346f3e80ca5dd6f37134432184baa0e8053e61e
+actions/k2003_受击退身/Unity/spray03/k2003_spray03_Unity.zip	b1bf83b358a3ebc0726a94948156747a3f5ba312c856638a1a93c547f765a6b8
+actions/k2003_受击退身/Unity/spray03/k2003_Wide_Composite.mp4	61294ef5dd172bd18aa3d563e3a773cb180d84be6831f0a9fee11041c9adb8ae
+actions/k2003_受击退身/Unity/spray03/k2003_Wide_White.mp4	c608a01538cd7e43d2cf69c1c961e2d32f9bd18f68bb85d94040efcb6fad8c21
+actions/k2003_受击退身/Unity/spray03/motion.tsv	b9be9d47a6831d9eaff11e74845054a58124431ec73002e073de1ff1a10898d6
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0002.png	2870e6e9088e7c58685a7f8472a540984c0d4a02306cdcd6c75fd077327e4a18
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0015.png	acebc00f5332f7183dc45507b8b2f329e292f4aebaaea21d29baa884705f0d2c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0029.png	a81f1a39da4370201ed6cc298cc0d961b2b3c3c40a4a442e528d5401ae61baf9
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0038.png	cef8619f93c4a14599a514eb4469f6b1bb3a35cd16265d9be5607dca5622a973
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0045.png	afbfaf11c22c9dd3e0a5303215f724ea06e7440cf3338c20546fc592f1abadd9
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0050.png	222a2bee26de30449fc4f914f7ed9c55bc76ef0807464efa796a9ed5e4a3f4d5
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0060.png	eddc7bbedb9345f11ce960d32e0adb64bb272162dedfc91b4b35061e049be74c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0068.png	3310de59d0532f78e7832bd87861415bdb3a36d15287ca4725fa7e6476f2b765
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Body_0083.png	14f3febf3dae871e6d1548638858044ad5c55e57397685f5bdb372ba84d81dee
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0002.png	2870e6e9088e7c58685a7f8472a540984c0d4a02306cdcd6c75fd077327e4a18
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0015.png	acebc00f5332f7183dc45507b8b2f329e292f4aebaaea21d29baa884705f0d2c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0029.png	a81f1a39da4370201ed6cc298cc0d961b2b3c3c40a4a442e528d5401ae61baf9
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0038.png	9fef11e83942d8330e240a62bd6d4ced71b956b46d10a67c40472614d6bfc7bb
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0045.png	aef37a8a49e771e23a711b4635923ff1ed6d37f1e712a001efdc07a2d20af4f8
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0050.png	ff6495f7589d3354498d78ce36dea01eb0f5dca09f786f1878283930db514c85
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0060.png	eddc7bbedb9345f11ce960d32e0adb64bb272162dedfc91b4b35061e049be74c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0068.png	3310de59d0532f78e7832bd87861415bdb3a36d15287ca4725fa7e6476f2b765
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Composite_0083.png	14f3febf3dae871e6d1548638858044ad5c55e57397685f5bdb372ba84d81dee
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0002.png	2870e6e9088e7c58685a7f8472a540984c0d4a02306cdcd6c75fd077327e4a18
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0015.png	acebc00f5332f7183dc45507b8b2f329e292f4aebaaea21d29baa884705f0d2c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0029.png	a81f1a39da4370201ed6cc298cc0d961b2b3c3c40a4a442e528d5401ae61baf9
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0038.png	9fef11e83942d8330e240a62bd6d4ced71b956b46d10a67c40472614d6bfc7bb
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0045.png	aef37a8a49e771e23a711b4635923ff1ed6d37f1e712a001efdc07a2d20af4f8
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0050.png	ff6495f7589d3354498d78ce36dea01eb0f5dca09f786f1878283930db514c85
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0060.png	eddc7bbedb9345f11ce960d32e0adb64bb272162dedfc91b4b35061e049be74c
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0068.png	3310de59d0532f78e7832bd87861415bdb3a36d15287ca4725fa7e6476f2b765
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_Core_0083.png	14f3febf3dae871e6d1548638858044ad5c55e57397685f5bdb372ba84d81dee
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0002.png	2becc84c4099728814fed31aeda910a5d63aa61204911bd83c201439e942e651
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0015.png	49508f11adaa6fa1f8236d075a931477aa94fb04d722973ba1311ff311dc77a9
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0029.png	28988486c09f13d6dc93adb8f5c378cc381db9c7c493eb3006a5c3851be0c3ad
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0038.png	91e796abc43fe57bd23dc2fef6ff77ef9a5130c3ed79ad2606c22c6c70545bba
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0045.png	a445ac87e20cec6b6810a48db2f2ddb0b31c66011edadfb86fb1b1aef1401089
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0050.png	1f195e51af9741517c9843988665624d9ee70f38a6ce9be033c59db85efff85b
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0060.png	dfd77636d780207e33696ee567aa682553cee61dbe4ae964a169cc5c7bac7e79
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0068.png	69b641eb88ebe50aaf8d53cabcc1dd3e2bc51a03083a6380afa5dfc054cac015
+actions/k2003_受击退身/Unity/spray03/sequence/Wide_White_0083.png	bfdb2276ea1e5ae1d5cc0e8906d9cd538b36a56ffd5a46277c5f602a4310a138
+actions/k2003_受击退身/Unity/spray03/SHA256SUMS	e2d0f25ab3878c4aef6f5dd7bad98fdb055eddbbf07eb40cc2dff7589f85b9c9
+actions/k2003_受击退身/Unity/spray03/space/FieldBack_Composite_0038.png	48daa551f77e33c406d4f12056f9367580b86e9ec856ab8601f356ed1207828d
+actions/k2003_受击退身/Unity/spray03/space/FieldBack_White_0038.png	e28ae114f9430e8378d84e0be7c51ae7fc50bdd85827f696bd6e4bbdd321ca8a
+actions/k2003_受击退身/Unity/spray03/space/FieldFront_Composite_0038.png	ffe14184942afd4d6f758746bd9bcb62c89da93c19bbd1e7680397e399753b89
+actions/k2003_受击退身/Unity/spray03/space/FieldFront_White_0038.png	1edc91be527e6b557606339c0a2746a1c03a5969dda98b8d65f002bc08e80b24
+actions/k2003_受击退身/Unity/spray03/space/FieldSide_Composite_0038.png	d8d685cb3455be124038c75803d0a4134f3b6746f96c0cc715c211c906b981ee
+actions/k2003_受击退身/Unity/spray03/space/FieldSide_White_0038.png	5af86715dea8c3c2de1aa13e68eb5f3f771530bd9462a8469fafef7e5c91bb11
+actions/k2003_受击退身/Unity/spray03/space/FieldThree_Composite_0038.png	f2b85113b093e1b8aba925618bb5529956593653a44bc8cb479904fba6be5e1e
+actions/k2003_受击退身/Unity/spray03/space/FieldThree_White_0038.png	bfbb2ec075f29beb0fc2a6a753f573f1b1f5dd4e8700f62cb7554c100d131b41
+actions/k2003_受击退身/Unity/spray03/space/FieldTop_Composite_0038.png	af176cb8e61532a4237430ce8761f91d5726fc10543dfd1ea723a0640e56c82c
+actions/k2003_受击退身/Unity/spray03/space/FieldTop_White_0038.png	b21ee187e850b46efa8ef03d5898568b97a5dd14f8ab03ab59abd87578164215
+actions/k2003_受击退身/Unity/spray03/transition.tsv	79d55e7699668783fcc16e1f03720f0d52a85b724105003e1e2cbe21c33fd322
+actions/k2003_受击退身/Unity/spray03/White.tsv	1b38c744f03a6ff3d2b361eef0e8596ea6a87c2e0c95474e8af6a4119043a7a3
+actions/k2003_受击退身/Unity/spray03/一致性.tsv	765c0d6304329430348b5a5161e627ff01b8a08da0ea87e2435e5a3d67f9a771
+actions/k2003_受击退身/Unity/spray03/双版复验.tsv	979babe2ed07f9a31ddb852b9014a02aa705fa2744adfbb4de7ad913777f0b68
+actions/k2003_受击退身/Unity/spray03/播放检查.tsv	a1d17015173d20c61c8c0428afe3e02b05c5003d7af5ac717e3a6b4967111daa
+actions/k2003_受击退身/Unity/spray03/逐帧对照.tsv	ba7efb12ab63955d9222f83efda15d9785ad13eeb87706abf7e8fda86169a51e
+~~~
+
+</details>
+
+独立复验签署人 duel128 · angle04

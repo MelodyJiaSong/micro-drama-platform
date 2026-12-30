@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>赵灵儿 · 仙灵岛试妆 | 仙剑奇侠传</title>
+<style>
+:root{--ink:#20384e;--grey:#546978;--paper:#f7f6f2;--line:#cfd5d8;--light:#e8eff3;--font:'Noto Serif SC','Songti SC',SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+a{text-underline-offset:4px;text-decoration-color:#97a9b6}
+button{padding:0;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #be7e42;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+img{display:block;width:100%;object-fit:contain;border-radius:4px}
+h1,h2,p,figure{margin:0}
+.wrap{width:min(94vw,max(920px,155vh),1610px);margin:auto;padding:clamp(12px,2.5vh,26px) 0 22px}
+header,nav,.actions,.modes,figcaption,footer,.control,.caption,.thumbnails{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{align-items:end;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.small{font-size:12px;color:var(--grey);letter-spacing:.14em}
+h1,h2{font-family:var(--font);font-weight:600;line-height:1.45;letter-spacing:.06em}
+h1{font-size:clamp(27px,2.2vw,38px)}
+h1 span{font-size:.7em;margin-left:16px;color:var(--grey);font-weight:500}
+.actions{gap:18px;font-size:14px}
+.actions a{white-space:nowrap}
+.download{display:flex;align-items:center;gap:6px;color:#fff;background:var(--ink);padding:10px 16px;border-radius:6px;text-decoration:none}
+nav{background:var(--paper);padding:12px 0 14px;position:sticky;top:0;z-index:1}
+.modes{gap:4px;justify-content:start}
+nav button{padding:7px clamp(12px,1.25vw,22px);border-radius:22px;font-size:15px;min-height:37px;white-space:nowrap}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+#compare{border:1px solid #91a6b3;display:flex;gap:8px;align-items:center;justify-content:center}
+#compare[aria-pressed=true]{background:var(--light);border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.32vw,22px);margin:auto}
+#grid.full{width:min(100%,max(74%,134vh))}
+.photo{display:block;cursor:zoom-in;width:100%;border-radius:4px;overflow:hidden}
+.photo img{aspect-ratio:4/5;object-fit:cover;background:#e0ddd8}
+.full .photo img{aspect-ratio:2/3;object-fit:contain;background:none}
+figcaption{padding:9px 0 2px}
+figcaption b{font-size:17px;font-weight:650;letter-spacing:.06em}
+figcaption .t{font-size:14px;color:var(--grey);margin-left:12px;letter-spacing:.04em}
+figcaption a{font-size:13px;display:flex;align-items:center;gap:5px}
+figcaption a svg{width:15px}
+footer{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;font-size:13px;color:var(--grey)}
+#hint{letter-spacing:.025em}
+.boards{display:flex;flex-wrap:wrap;gap:5px 16px;white-space:nowrap}
+.fail{color:#99342b}
+dialog{margin:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;padding:0;background:#14232b;color:#fff}
+dialog::backdrop{background:#14232b}
+body:has(dialog[open]){overflow:hidden}
+.frame{margin:auto;display:flex;height:100%;flex-direction:column;gap:9px;align-items:center;padding:0 20px 14px}
+.control{width:min(100%,1130px);padding:11px 0 1px}
+.control h2{font-size:21px}
+.control .toggle,.control a{font-size:14px;padding:8px 15px;border:1px solid #ffffff60;border-radius:35px;white-space:nowrap;text-decoration:none}
+.control .toggle[aria-pressed=true]{color:#1b2f3d;background:white}
+.caption{gap:12px}
+.round{display:grid;place-items:center;flex:none;border-radius:50%;width:40px;height:40px;border:1px solid #ffffff60}
+.photoFrame{width:100%;display:grid;grid-template-columns:auto minmax(0,auto) auto;max-width:1140px;justify-content:center;gap:clamp(12px,4vw,70px);align-items:center;flex:1;min-height:0;position:relative}
+.photoFrame img{height:100%;max-height:calc(100dvh - 179px);width:auto;max-width:100%;min-height:0;margin:auto}
+.thumbnails{gap:9px;justify-content:center}
+.thumbnails button{display:grid;gap:5px;place-items:center;color:#c4d0d8;font-size:12px}
+.thumbnails img{width:52px;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.thumbnails [data-idx="7"] img{object-fit:contain;background:#b6aaa5}
+.thumbnails [aria-pressed=true]{color:#fff}
+.thumbnails [aria-pressed=true] img{outline:2px solid #fff;outline-offset:2px}
+.heroLabel{display:none}
+@media(hover:hover){.photo:hover{outline:2px solid #8295a1;outline-offset:2px}.modes button[aria-pressed=false]:hover,#compare:hover{background:var(--light)}.round:hover{background:#ffffff1a}.download:hover{background:#3e596e}}
+@media(min-width:960px) and (max-height:780px){
+.wrap{padding:10px 0 6px;width:min(94vw,max(902px,152vh))}
+header{padding-bottom:10px}nav{padding:9px 0 11px}
+footer{margin-top:10px;padding-top:9px}figcaption{padding-top:7px}
+#grid.full{width:min(100%,129vh)}
+}
+@media(max-width:959px){
+.wrap{width:94vw}nav button{padding:6px 12px;font-size:14px}.modes{gap:2px}.actions{gap:13px;font-size:13px}.download{padding:8px 10px}.actions svg{display:none}figcaption .t{font-size:13px;margin-left:6px}figcaption b{font-size:16px}
+}
+</style>
+
+<style>
+@media(max-width:760px){
+.wrap{width:93vw;padding-top:13px}
+header{padding-bottom:10px;gap:4px}
+h1{font-size:24px}h1 span{margin-left:9px;font-size:16px}
+.small{font-size:11px;letter-spacing:.07em}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;text-align:center}
+.download{grid-column:1/-1;grid-row:1;justify-content:center;padding:7px 9px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 0 10px}
+.modes{display:contents}nav button{padding:5px 4px;font-size:14px;min-height:34px}
+#compare{grid-column:span 2;gap:6px}
+#grid,#grid.full{width:100%;grid-template-columns:1fr;gap:16px}
+#grid figure{max-width:500px;width:100%;margin:auto}
+figcaption{padding:6px 0 0}figcaption .t{margin-left:9px}
+footer{align-items:flex-start;flex-direction:column;gap:6px;font-size:12px}
+.frame{padding:0 10px 12px}
+.control h2{font-size:17px;letter-spacing:0}
+.caption{gap:7px}.control a,.control .toggle{font-size:12px;padding:7px 10px}.round{width:33px;height:33px}
+.photoFrame{grid-template-columns:minmax(0,1fr);justify-items:center}
+.photoFrame img{width:100%;height:100%;max-height:calc(100dvh - 172px)}
+.photoFrame .round{position:absolute;background:#172632b0;border:none;top:48%}
+#prev{left:0}#next{right:0}
+.thumbnails{width:100%;gap:5px}
+.thumbnails button{flex:1;min-width:0}
+.thumbnails img{width:100%;max-width:50px}
+}
+@media(max-width:355px){.small{font-size:10px}.actions{gap:5px;font-size:11px}h1{font-size:22px}h1 span{font-size:14px}nav button{font-size:13px}.caption{gap:4px}.control h2{font-size:15px}}
+@media(max-height:510px){.thumbnails img{display:none}.thumbnails button{padding:6px 9px}.thumbnails [aria-pressed="true"]{background:#ffffff2a}.photoFrame img{max-height:calc(100dvh - 120px)}}
+</style>
+</head>
+
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="closeicon" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="pair" viewBox="0 0 24 24"><path d="M2 4h20v16H2Z M12 2v20 M6 8h3M6 12h3M6 16h3"/></symbol></svg>
+<div class="wrap">
+<header><div><div class="small">仙剑奇侠传　/　人物试镜</div>
+<h1>赵灵儿<span>仙灵岛试妆</span></h1></div>
+<div class="actions">
+<a href="all.jpg" target="_blank" rel="noopener">表情总览</a><a href="pair.jpg" target="_blank" rel="noopener">换装前后</a>
+<a href="ling-er-LX05-LX07-LX10.zip" download class="download"><svg><use href="#down"/></svg>下载试妆原图</a></div></header>
+<nav aria-label="角度与表情">
+<div class="modes"></div>
+<button id="compare" aria-pressed="false"><svg><use href="#pair"/></svg><span>对照便装</span></button>
+</nav>
+<main id="grid" aria-live="polite"></main>
+<footer><span id="hint">点照片放大。用左右键切换人物，上下键切换角度和表情。</span>
+<span class="boards"><a href="front.jpg" target="_blank" rel="noopener">正脸对照</a><a href="full.jpg" target="_blank" rel="noopener">全身对照</a><a href="expressions.jpg" target="_blank" rel="noopener">三种神态</a></span><span>AI 试妆照　·　供选角</span></footer>
+<noscript><a href="all.jpg">查看全部试妆照</a><img src="front.jpg" alt="三人正脸试妆"><img src="full.jpg" alt="三人全身装束"></noscript>
+</div>
+<dialog id="detail" aria-labelledby="title">
+<div class="frame">
+<div class="control">
+<h2 id="title"></h2><div class="caption">
+<button class="toggle" id="switch" aria-pressed="false">对照便装</button>
+<a id="save" download>保存</a>
+<button class="round" id="close" aria-label="收起"><svg><use href="#closeicon"/></svg></button>
+</div></div>
+<div class="photoFrame">
+<button class="round" id="prev" aria-label="上一人"><svg><use href="#left"/></svg></button>
+<img id="big" alt="">
+<button class="round" id="next" aria-label="下一人"><svg><use href="#right"/></svg></button>
+</div>
+<div class="thumbnails"></div>
+</div></dialog>
+<script>
+'use strict';
+const people=['LX05','LX07','LX10'], names=['弯眼酒窝','眼下小痣','清秀长眉'];
+const tags=['front','smile','laugh','glance','surprise','left','right','full'];
+const labels=['正脸','浅笑','开怀','忍笑','惊喜','向左','向右','全身'];
+const order=[0,7,1,2,3,4,5,6];
+const el=s=>document.querySelector(s);
+const params=new URLSearchParams(location.search),dialog=el('#detail'),grid=el('#grid');
+let mode=Math.max(0,tags.indexOf(params.get('pose'))),selected=people.indexOf(params.get('pick')),before=false;
+let outside=mode;
+function path(i,v=mode,old=before,ext='png'){
+ const k=people[i];return k+'/'+k+'_'+tags[v]+(old&&v!==7?'_before':'')+'.'+ext;
+}
+const note=(i,v=mode)=>people[i]+' · '+(before?'便装':'试妆')+' · '+labels[v];
+function locationBar(){
+ const u=new URL(location.href);
+ if(mode===0)u.searchParams.delete('pose');else u.searchParams.set('pose',tags[mode]);
+ if(dialog.open)u.searchParams.set('pick',people[selected]);else u.searchParams.delete('pick');
+ try{history.replaceState({},'',u.href)}catch{}
+}
+function setPicture(img,file,desc){
+ if(img.getAttribute('src')!==file)img.src=file;
+ img.alt=desc;
+}
+function render(){
+ if(mode===7)before=false;
+ document.querySelectorAll('.modes button,.thumbnails button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.idx===mode)));
+ for(const s of ['#compare','#switch']){
+  const b=el(s);b.hidden=mode===7;
+  b.setAttribute('aria-pressed',String(before));
+  (b.querySelector('span')||b).textContent=before?'看试妆':'对照便装';
+ }
+ grid.classList.toggle('full',mode===7);
+ [...grid.children].forEach((item,i)=>{
+  setPicture(item.querySelector('img'),path(i,mode,before,'jpg'),note(i));
+  item.querySelector('a').href=path(i);
+ });
+ if(dialog.open){
+  el('#title').textContent=people[selected]+'　'+labels[mode];
+  setPicture(el('#big'),path(selected),note(selected));
+  el('#save').href=path(selected);
+  document.querySelectorAll('.thumbnails button').forEach(b=>{
+   const v=+b.dataset.idx;
+   setPicture(b.querySelector('img'),path(selected,v,false,'jpg'),people[selected]+' '+labels[v]);
+  });
+ }
+ locationBar();
+}
+function setMode(v){mode=v;before=false;render()}
+function turn(n){selected=(selected+n+people.length)%people.length;render()}
+function pose(n){setMode(order[(order.indexOf(mode)+n+order.length)%order.length])}
+function openFace(i){selected=i;outside=mode;if(!dialog.open)dialog.showModal();render()}
+function flip(){if(mode!==7){before=!before;render()}}
+order.forEach(j=>{
+ for(const slot of ['.modes','.thumbnails']){
+  const b=document.createElement('button');b.dataset.idx=j;b.type='button';
+  b.innerHTML=(slot==='.thumbnails'?'<img alt="">':'')+'<span>'+labels[j]+'</span>';
+  b.onclick=()=>setMode(j);
+  el(slot).append(b);
+ }
+});
+people.forEach((p,i)=>{
+ const fig=document.createElement('figure');
+ fig.innerHTML='<button class="photo"><img alt=""></button><figcaption><span><b>'+p+'</b><span class="t">'+names[i]+'</span></span><a target="_blank" rel="noopener">看原图 ↗</a></figcaption>';
+ fig.querySelector('button').onclick=()=>openFace(i);grid.append(fig);
+});
+el('#prev').onclick=()=>turn(-1);el('#next').onclick=()=>turn(1);
+el('#close').onclick=()=>dialog.close();el('#compare').onclick=el('#switch').onclick=flip;
+dialog.onclose=()=>{before=false;render();if(matchMedia('(max-width:760px)').matches){const box=grid.children[selected];box.scrollIntoView({block:'center'})}};
+document.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ if(!dialog.open&&['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();
+ const n=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;
+ if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))turn(n);else pose(n);
+};
+let start;
+el('.photoFrame').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+el('.photoFrame').addEventListener('touchend',e=>{
+ if(!start||e.changedTouches.length!==1)return;const p=e.changedTouches[0],dx=p.clientX-start.clientX,dy=p.clientY-start.clientY;start=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2)turn(dx>0?-1:1);
+},{passive:true});
+if(matchMedia('(max-width:760px)').matches)el('#hint').textContent='点开照片，左右滑动切换人物。下方小图可切换角度与表情。';
+if(selected>=0)openFace(selected);else render();
+</script></body></html>
