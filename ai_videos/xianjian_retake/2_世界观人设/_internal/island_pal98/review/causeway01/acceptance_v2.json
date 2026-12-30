@@ -1,0 +1,62 @@
+{
+  "instance": "maze_open",
+  "space": "maze.mazepost",
+  "items": [
+    {
+      "status": "未通过",
+      "evidence": "route1/00000.png、00003、00009、00020、00047，route2/00001.png、00003、00014、00029、00033、00059、00085，两路 walk.json 和 baseline.md，risen_mazepost_plan、risen_mazepost_wide，lotusmaze 组，static_analysis.json 及本表图组。第一路 00000、00003、00020 和第二路 00029、00033、00059 显示单列浅色柱由阵心接一座双栏石桥，侧边是孤柱、莲叶和开水。实测工程主轴与桥口、题刻在相同方位。",
+      "issue": "局部俯视原图在轴旁添近接的横向密桩，广域俯视和广角把同一条路改成串联多个四格台的分岔。广域侧向画面中长列端头与右侧阵眼分离。实机的单轴往返和双栏桥终点在这些图里无法对应。",
+      "retest": "沿 u=89、v=22 至 −22 对齐起桩、桥口及桥右刻石，在两组俯视、广角和反打逐一排除假横路、重复阵眼及断开的近端，再回走检验方向。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，基线@880f069d2c0d7195，存档@4fb77d3b47b5，两路@586c249295c5/09c2a9fa7107，lotusmaze@a3889e75101f89a9（hd02/hd01/hd01/hd02/hd02），mazepost@0d59bff9296188aa（hd01/hd01/hd01/hd02/hd02）。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 中 objects、grid、scans、ray，support.json 中 edge、aisle、allAxis。切角台 3.902×4.027 m，140/140 个格心有支承，轴上 45/45 个出水顶，实走和测网落点无阻挡冲突。(89,25) 台心西北砖高 0.049 m，南界 v=28 可横移。桩道中段务必沿轴，台与桥头可转向。实机南向止步是交互边界，工程里遗留的叶面不授权继续走，按第 3 项处理。",
+      "issue": "无",
+      "retest": "工程或落点改变时，以实际支承面沿双列、台边及轴心重扫，量四砖、两端接缝、桥栏与替身。未开态应断开，开路态核 45 个顶面及桥口。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，空间@97ede5c12683bfa5，技术报告@aa98be815156，测网@b47e4e2f3bf8，评估@726d0d743e82，实测 geometry@eb980bbf4beaccfb，双足 support@de819843190db848，场景射线 sight@958d306666339ebf。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "contact.json 的 tileProperties，sight.json 的 ownership、near，static_analysis.json 及 risen_mazepost_plan。四格中仅西北格下降 0.048 m，守阵像部件为零，白像仍在。北桥端石刻可读“仙靈洞天”。开路态台边仍保留三处接驳赭叶，与本档第一路 00000、第二路 00001、00003 的台缘状态矛盾。 台心三侧接驳在 (86,26)、(90,21)、(93,26)，对应 .028、.034、.039。北口绿叶 .195 在 (90,22)。",
+      "issue": "图 19 近台仍渲染接驳赭叶.028、.034、.039，和原帧三侧橙垫消失相冲突。北口浮行叶.195 与首桩白顶相交，.034 还穿入邻桩。见 overlap.json 与俯视对照。",
+      "retest": "仅在开路态核对 (86,26)、(90,21)、(93,26) 三处及 (90,22) 绿叶，连同相应叶脉和杆件消除旧接驳。查北口叶片与升柱、承台和白顶的网格相交。复看台前三向、俯视及止步位置，复扫 v=21、22 的支承和可见性，保留 45 顶和西北砖落差。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，基线@880f069d2c0d7195，存档@4fb77d3b47b5，两路@586c249295c5/09c2a9fa7107，contact@f9ce2b77aa526244，sight@958d306666339ebf，overlap@ec5dde0c2e7e3a2d。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "geometry.json 的 material、sun 和 inspection.json 的 render，photometry.json。risen_lotusmaze、risen_mazepost 各五向逐对打开，按同名原图和工程图比对。正向 Y′ 中位数 84.54 / 65.26，只作亮度描述。",
+      "issue": "定装将台边做成漫流水帘，正反向中央有积水和暗缝，石顶带厚苔。工程中台基高于水面，四砖仍露出，周边是少量散石与薄亮边。桩顶等亮且干净，反光位置与水花、湿边在同名图中对不上。",
+      "retest": "以本表原图和同名机位作成对校准，固定几何、色彩管理和太阳方位，逐一核查卵石覆盖尺度、桩顶苔边、水线、薄叶厚度、反光及台心亮暗。改材质或灯光后重查受波及机位。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，lotusmaze@a3889e75101f89a9（hd02/hd01/hd01/hd02/hd02），mazepost@0d59bff9296188aa（hd01/hd01/hd01/hd02/hd02），geometry@eb980bbf4beaccfb，photometry@8c4b815a8b4d410e。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "risen_mazepost_reverse、risen_mazepost_side 及本表五向、细节图。正反画面水平轴夹角 173.515°，正侧 85.483°。 鸟瞰组为 171.469° 与 80.352°。见 support.json 的 cameraDir、photometry.json 和报告图表。反向同一山口与实际回望叶带不可互换。",
+      "issue": "局部正反侧反复沿同一山口望向远方，广域侧向的桩列与阵眼脱节。工程反打右上草坡截出黑色底面，近景是碗状叶、细杆和重复亮顶。纵深延伸到题字岩的方向关系在工程内可读，定装图没有保留这一终点。",
+      "retest": "以阵心、叶带、岸线和桥头作固定参照，先查正反侧是否同场绕行，再用广角和俯视查主次和连接。原生分辨率检查草坡底面、远山和近处叶杆、散石的尺度与接触。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，lotusmaze@a3889e75101f89a9（hd02/hd01/hd01/hd02/hd02），mazepost@0d59bff9296188aa（hd01/hd01/hd01/hd02/hd02），原件清点@70a48144d2572dc4，详图 3 张。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 的 body、static、cameras，support.json 的 landing、angles、props，sight.json 的 views。替身高 1.740 m，转身外径 0.677 m，48/48 个实走本图落点可双足站立。坐卧按静态占位，risen_mazepost_side 只作细部，其他四向可收全身。室外无门。桥净宽在望柱间最窄 1.939 m，栏板间约 2.028 m。1.74、1.94 m 两高度的六组横断面未见横梁，桥为室外无顶段。",
+      "issue": "无",
+      "retest": "改动支承或镜位时，在勘景替身父集合可见后按实测坐标复验双足、转身、坐卧占位与净空，再投影额胸踝核验广、中、近及反向。不要把裁头的侧向当作完整站姿。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，实测 geometry@eb980bbf4beaccfb，双足 support@de819843190db848，场景射线 sight@958d306666339ebf，静态复核@3e377e39f405f3b5。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "manifest_check.json、registration_check.json、version_check.json。清单 30/30 条原件相符，正式登记 23 处绑定，2 组五向共 10 原图加 10 对照及 3 细节，LOD0–3 和交接文件已验。送审横向扩展网格来自 ch23/before377，图 19 与本人 ch22/before248 的落点重合 48/48。网格仅辅助测量同图地面，橙垫、桥端和止步位置依据本次 248 原帧判定。",
+      "issue": "无",
+      "retest": "仅在变更登记、清单或原件时重新校验目标状态、文件和图像回执，核对空间及机位指纹、网格来源、工程、布局、技术文件和四档 LOD。对本轮签名待补另走正式手续。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，空间@97ede5c12683bfa5，技术报告@aa98be815156，测网@b47e4e2f3bf8，评估@726d0d743e82，LOD@b60dc8d416ee，登记及清单复核@db9f336e06819293。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "page_check.json 及 page_test.jsonl, refresh_test.jsonl, sidebar.jsonl，probe.log 与 inspection.json。左栏、实例层、区域和机位选择保持 maze_open，页面复开成功，10/10 张正式五向图、18/18 个对照区按钮均实际点开、解码并与路径和版本参数核对。下载 219147548 字节工程和 7213 字节布局吻合，Blender 5.2.3 LTS 打开，缺失依赖 0。",
+      "issue": "无",
+      "retest": "若版本或页面变化，从 8766 场景背景重进本实例，刷新石桩阵，左栏选每一机位，逐张点开五向和实测大窗。仅在实例层下两文件，核字节、SHA-256，再后台只读开工程。",
+      "depends": "maze_open / maze.mazepost · ch22/before248，banks01 maze_open.blend@a7a6586569b67e44，布局@7b792302073a875d，maze_open_mazepost.json@5474a2a31c4f4b3e，lotusmaze@a3889e75101f89a9（hd02/hd01/hd01/hd02/hd02），mazepost@0d59bff9296188aa（hd01/hd01/hd01/hd02/hd02），页面实测@58fb11d97a907be7，开档@3a15e89ef47bc166。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    }
+  ]
+}

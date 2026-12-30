@@ -1,0 +1,130 @@
+import bpy,os,math,json,datetime,sys,collections,re,mathutils
+from pathlib import Path
+from mathutils import Vector
+targets=list(map(Path,json.loads(os.environ['PAL_MEASURE_DIRS'])))
+kits=[json.loads(Path(x).read_bytes()) for x in json.loads(os.environ["PAL_KITS"])]
+s=bpy.context.scene
+B=bpy.data
+def vec(a,d=5):return [round(float(v),d) for v in a]
+def box(o):
+ coords=[o.matrix_world@Vector(v)for v in o.bound_box]
+ return [vec(map(min,zip(*coords))),vec(map(max,zip(*coords)))]
+def save(i,d):
+ fn=targets[i]/(os.environ["PAL_MEASURE_KEY"]+'.json')
+ meta=dict(blender=bpy.app.version_string,sessionTime=datetime.datetime.now().astimezone().isoformat(),threads=s.render.threads,space=kits[i]['space'],instance=kits[i]['instance'],file=B.filepath,sha256=os.environ["PAL_SHA"],scene=s.name,unit=[s.unit_settings.system,s.unit_settings.scale_length],realFileVersion=list(B.version))
+ with fn.open('x',encoding='utf8') as f:json.dump({**meta,**d},f,ensure_ascii=False,indent=1)
+ print('SAVED',fn,flush=True)
+import numpy as np
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+casts=next(c for c in B.collections if '人体尺度与场面调度' in c.name)
+orig=[casts.name,casts.hide_viewport,casts.hide_render]
+casts.hide_viewport=False
+for c in casts.children_recursive:
+ if c.name.startswith(('stonegate ','hallway ')):c.hide_viewport=False
+bpy.context.view_layer.update()
+dg=bpy.context.evaluated_depsgraph_get()
+exclude={o.name for o in casts.all_objects}
+def verts(o):
+ mesh=o.data; v=np.empty(len(mesh.vertices)*3,np.float32)
+ mesh.vertices.foreach_get('co',v)
+ M=np.array(o.matrix_world)
+ return (v.reshape((-1,3))@M[:3,:3].T+M[:3,3]).astype(np.float32)
+def tri(o):
+ mesh=o.data
+ t=np.empty(len(mesh.loop_triangles)*3,np.int32)
+ mesh.loop_triangles.foreach_get("vertices",t)
+ return t.reshape((-1,3))
+class World:
+ def __init__(self):
+  self.v=[];self.t=[];self.n=[];self.sz=0;self.q=0
+ def add(self,v,t,n):
+  if not len(t):return
+  sel,idx=np.unique(t.reshape(-1),return_inverse=True)
+  self.v.append(v[sel]);self.t.append(idx.reshape((-1,3))+self.sz)
+  self.sz+=len(sel);self.q+=len(t);self.n.append([self.q,n])
+ def ready(self):
+  self.tree=BVHTree.FromPolygons(np.concatenate(self.v),np.concatenate(self.t),all_triangles=True)
+  self.end=[e[0] for e in self.n]
+  del self.v,self.t
+ def name(self,i):
+  import bisect
+  return self.n[bisect.bisect_right(self.end,i)][1]
+ def ray(self,pt,direc,dist=10):
+  a,b,i,t=self.tree.ray_cast(Vector(pt),Vector(direc).normalized(),dist)
+  return [round(t,5),self.name(i),vec(a)] if a is not None else [None,None,None]
+ def nearest(self,pt,dist=4):
+  a,b,i,t=self.tree.find_nearest(Vector(pt),dist)
+  return [round(t,5),self.name(i),vec(a)] if a is not None else [None,None,None]
+
+snapshot=[json.loads((d/'project_scan.json').read_bytes())for d in targets]
+probes=[json.loads((d/'detail_probe.json').read_bytes())for d in targets]
+poses=[json.loads((d/'measure_3d.json').read_bytes())for d in targets]
+rows={row[0]:row for q in snapshot for row in q['region']}
+selected={x['obj']for q in probes for x in q['leaves']}
+bounds=[];names=[];vertsList=[];trisList=[];rigid=[];start=0
+for name,q in rows.items():
+ if not selected:break
+ if q[7]!='MESH' or name in exclude or name in selected or q[4]or q[5]:continue
+ a,b=q[1:3]
+ if min(4.55-a[0],b[0]+1.85,4.2-a[1],b[1]+10.1,.12-a[2],b[2]+.10)<0:continue
+ o=s.objects[name]
+ if not o.visible_get()or any(c.hide_render for c in o.users_collection):continue
+ ob=o.evaluated_get(dg)
+ v=verts(ob);t=tri(ob)
+ if not len(t):continue
+ corners=v[t];mn=corners.min(axis=1);mx=corners.max(axis=1)
+ chosen=(mn<=[4.55,4.20,.12]).all(axis=1)&(mx>=[-1.85,-10.1,-.10]).all(axis=1)
+ if not chosen.any():continue
+ t=t[chosen]
+ hard=not re.match('^(?:叶片|叶丛|山花|蕨叶|落叶|叶落|散叶|枯叶|飘叶|残叶|草叶|草簇)',name)
+ bounds.append(np.c_[mn[chosen],mx[chosen]])
+ names.extend([name]*len(t));rigid.extend([hard]*len(t));idx,remap=np.unique(t.ravel(),return_inverse=True)
+ vertsList.append(v[idx]);trisList.append(remap.reshape(-1,3)+start);start+=len(idx)
+leafChecks={}
+if selected:
+ xyz=np.vstack(vertsList); tt=np.vstack(trisList)
+ world=BVHTree.FromPolygons(xyz,tt,all_triangles=True); bb=np.vstack(bounds);rigid=np.array(rigid)
+ for nm in sorted(selected):
+  o=s.objects[nm].evaluated_get(dg);v=verts(o);t=tri(o)
+  mn=v.min(0);mx=v.max(0)
+  near=((bb[:,3:5]>=mn[:2])&(bb[:,:2]<=mx[:2])).all(axis=1)
+  def lowestUpperBound(sel):
+   if not sel.any():return None
+   k=np.where(sel)[0]; k=int(k[bb[k,5].argmax()])
+   return [round(float(mn[2]-bb[k,5]),6),names[k],round(float(bb[k,5]),6)]
+  gap=lowestUpperBound(near);hardgap=lowestUpperBound(near&rigid)
+  tree=BVHTree.FromPolygons(v,t,all_triangles=True)
+  overlaps=collections.Counter(names[p]for p,_ in world.overlap(tree))
+  points=np.vstack([v,v[t].mean(axis=1)])
+  nearest=min([round(float(rec[3]),6),names[rec[2]]] for p in points if (rec:=world.find_nearest(p,.3))[0]is not None)
+  cam=s.objects['after_stonegate_wide' if v[:,1].mean()<0 else 'after_hallway_wide']
+  screen=world_to_camera_view(s,cam,Vector(v.mean(0)))
+  leafChecks[nm]=dict(lo=vec(mn),hi=vec(mx),gapBound=gap,rigidGapBound=hardgap,intersections=overlaps,nearestApprox=nearest,camera=cam.name,projectedXYTopLeft=[round(screen.x*1152,2),round((1-screen.y)*648,2)],triangles=len(t))
+print('support',len(leafChecks),len(names),flush=True)
+for i,k in enumerate(kits):
+ scan=snapshot[i];pose=poses[i]
+ body=World()
+ for name in pose['parts']:
+  if '匣'in name:continue
+  ob=s.objects[name].evaluated_get(dg); body.add(verts(ob),tri(ob),name)
+ body.ready()
+ occlusion={}
+ for ident in scan['cameras']:
+  if not ident.endswith(('front','side','reverse','wide')):continue
+  camera=s.objects[ident];pos=camera.matrix_world.translation
+  rr={}
+  for dest in pose['parts']:
+   if not any(label in dest for label in ('头部','手持小匣')):continue
+   pt=Vector(pose['parts'][dest]['center'])
+   ray=pt-pos
+   first=body.ray(pos,ray,ray.length)
+   rr[dest]=dict(toCenter=round(ray.length,4),firstBody=first)
+   if '匣'in dest:
+    boxprop=s.objects[dest].evaluated_get(dg)
+    boxTree=World();boxTree.add(verts(boxprop),tri(boxprop),'匣');boxTree.ready()
+    hit=boxTree.ray(pos,ray,ray.length);rr[dest]['propHit']=hit
+    rr[dest]['propBeforeBody']=bool(hit[0] is not None and (first[0] is None or first[0]>hit[0]))
+  occlusion[ident]=rr
+ leaves={f['obj']:leafChecks[f['obj']]for f in probes[i]['leaves']}
+ save(i,dict(method='Proxy only: first body vs its head or prop center ray, compare box surface to body excluding fixed set. Use alongside measure_3d fixed rays. Fallen leaves versus ALL other nearby visible ground meshes including soft grass. Bound = min leaf z minus highest triangle z among faces with bounding rectangle overlapping leaf XY bounds. If positive, vertical separation guaranteed for sampled geometry, negative inconclusive. BVH intersections and nearest vertex/centroid distance also given. Excludes other tested leaves and actors. Ground window [-1.85,4.55] x [-10.10,4.20] x [-.10,.12], in metres. Pixel estimates only, no render.',groundTriangles=len(names),leaves=leaves,proxyRays=occlusion))

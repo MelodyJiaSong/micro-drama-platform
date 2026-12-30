@@ -1,0 +1,62 @@
+{
+  "instance": "tomb_after",
+  "space": "tomb",
+  "items": [
+    {
+      "status": "未通过",
+      "evidence": "route1/00034–00040.png、route2/00014–00016.png、00050–00053.png 及两份 walk.json 记录三处树前停步。route2/00000、00043、00075.png 可拼合八碑。survey_check.json 的 8 组四格占地、28 格增量与工程中心相符。mobility.json 的 blocked、clearance.json 的 trees、interface.json 的 local_tree_recheck 对照广角和俯视。",
+      "issue": "三处参与绕行的树干在对应位置没有等效遮挡。墓间、花旁和坪边实机不能直行，交付中均为可穿行空地。树群退到墓带外围，改变林中转折与人物隐现关系。墓数和先后位置成立。",
+      "retest": "用 389 档重走三处，复现停步与改道。校准树木相对碑和石坪的位置，用同一投影重测躯干高度硬障、人物可见性及绕行动线，确认七冢与其前方净空仍在。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。第23章 before389、west389/survey.json、projectwalk.py 的 orchard 映射、hd08/funeral_tomb 原图及 funeral_tomb_{wide,plan} 同向机位与对照图、mounds_plan.jpg。新增占格另用 west275/survey.json 作状态差分。PAL98 地图 20，三处停步单列坐标。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "待审",
+      "evidence": "第 2 项未列入 buried03 委托。baseline.md 已限定范围，此槽没有本轮复测证据。",
+      "issue": "未重开，无本轮判定。",
+      "retest": "保持原记录，由主线核对既有证据及依赖。仅在另行重开时复测。",
+      "depends": "tomb/tomb_after · buried03 · 仅保留八项顺序。不引用他人结论，不改变主线锁项。"
+    },
+    {
+      "status": "通过",
+      "evidence": "route2/00000、00007、00043、00075.png，七座无字新碑前后错落，另有旧碑一座。八组对应 32 个占格。measured.json 的 graves、mapTest 和 survey_check.json 的 origins 核位置。旧碑 0.434×0.114×0.526 m，碑面朝南。course_tomb.jpg 与 sightlines.json 的 stone 核阴刻，clearance.json 的 meshes、mobility.json 的 contacts 核实碑土相接、各碑前可近身。",
+      "issue": "无。碑文按送审原件核字，游戏像素不足以独立读字。",
+      "retest": "若改物件或状态，按各碑前参照格复点数量、碑面方向、与土丘接触及正前方 0.40 m、0.60 m 两档实体站位，重查近摄文字。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。hd08/funeral_tomb 原图及 funeral_tomb_{front,side,plan} 同向机位与对照图、course_tomb 47.1 mm、布局物件锚点、碑体网格、mounds_plan 正交细节，单位 m。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "route1/00003、00022.png，route2/00014、00043、00062.png。photometry.json 的 regions 记录俯视旧丘亮度中位数 2.00/255，低于 10 的像素占 96.50%，原图中位数 73.00。草地 105.22，铺石 160.71。正、反向也压暗。节点、法线与灯光见 measured.json、clearance.json、inspection_local.json。",
+      "issue": "覆土和苔草暗成整块，丘体丢失从顶到坡脚的明暗变化。周边受光正常，原图能分辨土、草与苔层。七处新冢同样偏暗，暖土与旧墓的明度区别不足。",
+      "retest": "分查覆盖草叶的自遮挡、土苔材质和局部受光。用相同五机位与色彩管理复核暗部纹理、石面高光和草坪过渡，重复取样以判断改善。保留自然阴影，无固定亮度门槛。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。hd08/funeral_tomb 原图及 funeral_tomb_{front,reverse,side,wide,plan} 同向机位与对照图、mounds_plan.jpg，Cycles、AgX Medium High Contrast、曝光 +0.096，独立读图取样。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "route2/00007、00029、00043、00047、00062.png。侧向丘体中位数 62.78，有足够亮度观察外轮廓。sightlines.json 的 brushed/覆土/side 中，143 次首交里 112 次为护岸短莎，22 次为碑及碑心，直接见土 1 次。正向 98 次短莎，另 45 次碑。反向 141 次中 136 次短莎。同文件 rays 与 interface.json 的 best 另记录广角第 4 座新碑的遮挡。",
+      "issue": "侧面、正面和反向均见密集同形尖叶包成近乎整齐的圆丛，碑旁丘坡失去定装图中的裸土、湿苔、落叶与起伏。近看难辨土冢，提亮本身无法恢复被遮的表面。新旧丘面的造型区分也很弱。",
+      "retest": "疏开成片大叶，在丘肩和坡脚露出不规则土面、苔与枯叶。用侧、反向和正面近景复核墓丘形体、表面分层与碑根接合，广角再查层次。采样值只作定位，不设露土比例。另核新土区别，广角第四碑的单独构图建议不设为硬条件。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。hd08/funeral_tomb 原图及 funeral_tomb_{side,front,reverse,wide,plan} 同向机位与对照图、course_tomb、覆土网格和可见植被，实图目视与几何首交分开检查。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "通过",
+      "evidence": "route1/00000–00013.png、route2/00025–00047、00056–00075.png。正向替身图、sightlines.json 的 standing、contacts、mobility.json 的 paths/poses、clearance.json 的 initial/hand/screen、interface.json 的 casting。实测跪姿高 1.242 m、站姿 1.762 m。东西绕行、站转、坐卧空间、碑前可达与全身反打均有可用位置。墓间狭段另以 clearance.json 的 paths 对比两条平行中心线。",
+      "issue": "无阻塞。环境正向会裁人，双人全身需后移机位。若要在第四、五碑间朝北转身，建议中心线从 Y=39.625 调到 39.460 m。本区不含进门、梯段、机关或可拾取道具。",
+      "retest": "改几何后按 paths、poses 和 closeKneel 复测落脚、回转、两人间隔与伸手，按 casting 复算入画、眉心与躯干遮挡。狭段分别复测向东、向西、朝北静态摆位。坐卧仅查净空，连续动作交下游。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。hd08/funeral_tomb 原图及 funeral_tomb_{wide,front,side,reverse,plan} 同向机位与对照图、practice 站位图、.022/.023 实体替身、course_tomb、原机位及 front2/left2/reverse2 视锥，静态检查。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "通过",
+      "evidence": "registry_check.json 按正式 Registry、SpatialCatalog 与两份 schema 核对 world → isles → tomb 的状态、定位、资料、主页、图源和版本。gaps 与 invalid 为空。manifest_check.json 核定 20 个引用。survey_check.json 核 539 个落点、116 个阻挡格、951 条相邻边。measured.json 核 19 个布局锚点。lod_open.json 核四级文件。",
+      "issue": "无。外观与空间验收仍处于待审，签收状态保留给后续流程。",
+      "retest": "登记、文件或继承变化时重新校验 schema、父子和状态、实机证据、校验值、五向原图及对照、交接锚点、LOD 和主页映射。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。registry_check.json 的 references、proofs、views 及摄影视图索引。hd08/funeral_tomb 原图及 funeral_tomb_{front,reverse,side,wide,plan} 同向机位与对照图 与 layout、technical、survey、evaluation、levels 和交接参数，继承 tomb。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    },
+    {
+      "status": "通过",
+      "evidence": "browser_1798571976.json、page_retest_1798572617.json。127.0.0.1:8766 实测左栏、主页、刷新、实例往返和 14/14 大窗，原图版本匹配。原件栏实见 7/7。实例下载项目和布局与清单逐字节摘要一致。inspection_local.json、lod_open.json 核 Blender 5.2.3 LTS 后台 -t 3 实开 4/4，未发现未打包资源路径或外链库。",
+      "issue": "无持续阻塞。首次刷新等候 350 s 超时。新浏览器从左栏重进，刷新约 277 s 后回到相同主页，返回实例成功。加载慢与偶发异常单列跟踪。",
+      "retest": "从资产库新开浏览器，按左栏重进实例与机位，刷新并开齐大图，分别下载工程、布局比 SHA256，再以 Blender 后台禁脚本重开，复查外链、打包图、视角和资源。",
+      "depends": "tomb/tomb_after · buried03 · marsh07 · tomb_after.blend a6bd36389d934d65 · 基线 e126647e4954 · tomb_after_tomb_marsh07.json 25c71754025d。Chrome 159.0.8154.113 无头 1600×960，管理页 http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=tomb&instance=tomb_after。实例层下载 tomb_after.blend 和 tomb_after.json，LOD0–3 及五个登记机位。完整 SHA256 按 evidence.txt、manifest_check.json 的对应文件名。"
+    }
+  ]
+}

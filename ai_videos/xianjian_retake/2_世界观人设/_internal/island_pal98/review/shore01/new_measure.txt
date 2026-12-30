@@ -1,0 +1,220 @@
+import bpy, json, sys, os, math, re, collections, hashlib
+from pathlib import Path
+from mathutils import Vector, Matrix
+b=Path(bpy.data.filepath); root=b.parent.parent
+def read(p):return json.loads(p.read_bytes())
+def digest(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def put(worker,filename,d):
+ out=root/'review'/worker/filename
+ assert worker in ('shore01','path01') and out.parent==root/'review'/worker
+ with out.open('x',encoding='utf-8',newline='\n')as f:json.dump(d,f,ensure_ascii=False,indent=1);f.write('\n')
+def pt(v):return [round(float(a),6)for a in v]
+def box(o):
+ p=[o.matrix_world@Vector(c)for c in o.bound_box]
+ return [pt(map(min,zip(*p))),pt(map(max,zip(*p)))]
+def local(o,ya,yb):
+ if o.type!='MESH':return False
+ (u,v,z),(a,c,h)=bounds[o.name]
+ return a>=-48 and u<=-19 and c>=ya and v<=yb
+def fmt(x):
+ try:return round(float(x),6)
+ except (ValueError,TypeError):
+  try:return pt(x)
+  except:return str(x)
+s=bpy.context.scene;DG=bpy.context.evaluated_depsgraph_get()
+targets=[('shore01','landing',-219,-176),('path01','path',-177,-109)]
+lay=read(b.parent/'island_map.json')
+fp=digest(b)
+meta=dict(file=b.name,sha256=fp,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),background=bpy.app.background,threads=s.render.threads,units=s.unit_settings.system,scale=s.unit_settings.scale_length,scene=s.name,objects=len(s.objects),engine=s.render.engine,view=s.view_settings.view_transform,exposure=s.view_settings.exposure,look=s.view_settings.look,resolution=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],samples=getattr(s.cycles,'samples',None))
+
+assert bpy.app.version[:2]==(5,2) and bpy.app.background and fp==read(root/'kits/v2/island_landing.json')['project']['sha256']==read(root/'kits/v2/island_path.json')['project']['sha256']
+from mathutils.bvhtree import BVHTree as BV
+from bpy_extras.object_utils import world_to_camera_view
+import numpy as np
+from collections import Counter
+from math import sin,cos,pi
+tech=read(b.parent/'island_technical.json')
+def mesh(o):
+ eo=o.evaluated_get(DG)
+ m=eo.data;v=np.empty(len(m.vertices)*3,'f');m.vertices.foreach_get('co',v);v=v.reshape(-1,3)
+ A=np.array(eo.matrix_world,dtype='f')
+ v=v@A[:3,:3].T+A[:3,3]
+ p=np.empty(len(m.loop_triangles)*3,dtype='i');m.loop_triangles.foreach_get('vertices',p)
+ return v,p.reshape(-1,3)
+def tree(V,F):
+ return BV.FromPolygons(V.tolist(),F.tolist(),all_triangles=True)
+def anyhit(a,b):
+ t=a.overlap(b)
+ return dict(pairs=len(t),example=t[:3])
+def extrema(v):
+ return [pt(v.min(axis=0)),pt(v.max(axis=0))]
+def mainshore():
+ objectsShore=read(root/'review'/'shore01'/'engineering.json')['objects']
+ props=[n for n in s.objects.keys()if n.startswith(('实木舷','船肋与麻绳','木桨','桨叶','横座','舱板'))]
+ rocks=[n for n in s.objects.keys()if n.startswith(('潮石','浅滩草地'))]
+ ts={}; facts={}; results={}
+ for nm in props+rocks:
+  o=s.objects[nm]
+  if o.name not in objectsShore:continue
+  v,f=mesh(o);ts[nm]=tree(v,f);facts[nm]=extrema(v)
+ for nm in props:
+  if nm not in ts:continue
+  results[nm]={r:y for r in rocks if r in ts and (y:=anyhit(ts[nm],ts[r]))['pairs']}
+ print('overlap',[(n,sum(r['pairs']for r in z.values()))for n,z in results.items()if z][:12],flush=True)
+ pr=[]
+ for yy in (-209.85,-209.65,-209.45,-209.25,-209.05,-208.85,-208.65,-208.45):
+  for xx in (-31.96,-31.7,-31.486,-31.25,-31.0):
+   q={}
+   for nm,ob in ts.items():
+    pos=ob.ray_cast(Vector((xx,yy,0.7)),Vector((0,0,-1)),1.8)[0]
+    if pos is not None:q[nm]=round(pos.z,5)
+   if q:pr.append([xx,yy,q])
+ return dict(method='evaluated world triangles, BVHTree.overlap by object pair and top surface rays',objects=facts,pairs=results,sections=pr)
+def groupgeom(geo,ya,yb):
+ groups={'solid':[],'plants':[]}
+ for nm,t in geo.items():
+  lo,hi=t['b']
+  if hi[0]<-40 or lo[0]>-25 or hi[1]<ya or lo[1]>yb or hi[2]<-1.2 or lo[2]>9 or nm in ('外海及莲湖','湖底') or t['hidden'][0]:continue
+  o=s.objects[nm]
+  if not o.visible_get():continue
+  v,f=mesh(o)
+  if len(f)==0:continue
+  area=(v[f].max(axis=1)>[-40,ya,-1.2]).all(axis=1)&(v[f].min(axis=1)<[-25,yb,9]).all(axis=1)
+  if not area.any():continue
+  ids,ix=np.unique(f[area].reshape(-1),return_inverse=True)
+  grp='plants' if nm.startswith(('蕨叶','叶片','莲瓣','蕊点','莲心')) or any('山野' in n for n in t['materials']) else 'solid'
+  groups[grp].append((nm,v[ids],ix.reshape(-1,3)))
+ def combine(G):
+  if not G:return None
+  vec=[];face=[];obj=[];cnt=0
+  for nm,v,f in G:
+   vec.append(v);face.append(f+cnt);obj.extend([nm]*len(f));cnt+=len(v)
+  verts=np.vstack(vec);faces=np.vstack(face)
+  return tree(verts,faces),obj
+ return {k:combine(v) for k,v in groups.items()}
+def hit(P,D,limit=9.,vis=False):
+ best=limit;out=None
+ for k in (['solid','plants']if vis else ['solid']):
+  if not scenegeom[k]:continue
+  tree,objs=scenegeom[k]
+  p,n,i,dist=tree.ray_cast(Vector(P),Vector(D),best)
+  if p is not None:best=dist;out=[round(dist,5),objs[i],pt(p)]
+ return out
+def ground(X,Y):
+ r=hit([X,Y,.34],[0,0,-1],1.5)
+ return [r[2][2],r[1]] if r else [None,None]
+def scan(X,Y,rad=.3):
+ z,base=ground(X,Y)
+ if z is None:return dict(x=X,y=Y,z=None,support=base)
+ head=hit([X,Y,z+.07],[0,0,1],4)
+ sides=[]
+ for sign in [-1,1]:
+  rr=[hit((X,Y,z+h),(sign,0,0),6)for h in (.14,.3,.6,.9,1.2,1.55,1.75)]
+  sides.append(min((q for q in rr if q),default=None))
+ floor=[ground(X+q,Y)[0]for q in [-rad,rad]]
+ return dict(x=X,y=Y,z=z,support=base,flank=sides,width=round(sum(q[0]if q else 6 for q in sides),4),edgeZ=floor,head=head)
+def turn(X,Y):
+ z,src=ground(X,Y)
+ out={}
+ for radius in (.3,.4,.5):
+  hits=[];fs=[]
+  for j in range(48):
+   a=j*pi/24;dx=cos(a);dy=sin(a)
+   fs.append(ground(X+radius*dx,Y+radius*dy)[0])
+   for h in (.14,.28,.51,.82,1.1,1.35,1.6,1.75):
+    r=hit([X,Y,z+h],[dx,dy,0],radius)
+    if r:hits.append([j,h,r])
+  fs1=[v for v in fs if v is not None]
+  out[str(radius)]=dict(tests=384,hits=len(hits),first=hits[:2],floor_samples=len(fs1),zRange=[min(fs1),max(fs1)]if fs1 else None)
+ return [X,Y,z,src,out]
+def seat(X,Y,dx,dy,H):
+ fs=[];hits=[]
+ for xx in np.linspace(X-dx/2,X+dx/2,11):
+  for yy in np.linspace(Y-dy/2,Y+dy/2,21):
+   z,nm=ground(xx,yy);fs.append((z,nm))
+   if z is not None:
+    r=hit([xx,yy,z+.025],[0,0,1],H)
+    if r:hits.append(r)
+ valid=[z for z,nm in fs if z is not None]
+ return dict(center=[X,Y],size=[dx,dy,H],n=len(fs),support=Counter(str(nm)for z,nm in fs),z=[min(valid),max(valid)]if valid else None,obstruction=len(hits),first=hits[:2])
+def track(X,ya,yb):
+ sections=[scan(X,round(ya+i*.05,4))for i in range(1+int(round((yb-ya)*20)))]
+ s=[q for q in sections if q['z']is not None]
+ peak=max(([round(abs(u['z']-v['z']),6),u['y'],v['y']]for u,v in zip(s,s[1:])),default=None)
+ narrow=min(s,key=lambda q:q['width'])
+ low=[(q['head'][0]+.07,q['y'],q['head'][1])for q in s if q['head']]
+ blocked=[q['y']for q in s if any(z and z[0]<.3 for z in q['flank'])or q['head']and q['head'][0]<1.68]
+ return dict(x=X,samples=len(sections),valid=len(s),supports=Counter(q['support']for q in s),z=[min(q['z']for q in s),max(q['z']for q in s)],peakStep=peak,narrowest=narrow,low=min(low,default='>4.07m'),sideMiss=sum(None in q['edgeZ'] for q in s),flankZmax=max((abs(z-q['z'])for q in s for z in q['edgeZ']if z is not None),default=None),blocked=blocked[:15],blockCount=len(blocked),sections=sections)
+def actor(c):
+ col=next(k for k in bpy.data.collections if k.name.startswith(c+' · '))
+ obs={};by={}
+ for o in col.all_objects:
+  if o.type!='MESH':continue
+  def matrix(item):
+   return matrix(item.parent)@item.matrix_parent_inverse@item.matrix_basis if item.parent else item.matrix_basis
+  M=matrix(o)
+  vs=[M@v.co for v in o.data.vertices]
+  if not vs:continue
+  rr=[pt(map(min,zip(*vs))),pt(map(max,zip(*vs)))]
+  mat=o.data.materials[0].name if o.data.materials and o.data.materials[0]else 'none'
+  obs[o.name]=dict(box=rr,material=mat,parent=o.parent.name if o.parent else None)
+  by.setdefault(mat,[]).extend(vs)
+  if '足' in o.name or '脚' in o.name:
+   z,p=ground(*[(a+b)/2 for a,b in zip(*rr)][:2])
+   obs[o.name]['floor']=[p,z,round(rr[0][2]-z,5)if z is not None else None]
+ return dict(collection=col.name,disabled=[col.hide_viewport,col.hide_render],objects=obs,boxByMaterial={k:extrema(np.array(v))for k,v in by.items()})
+def views(c,people):
+ proof={}
+ for key,cam in lay[c]['views'].items():
+  if key=='default':continue
+  o=s.objects[cam['camera']];axis=o.matrix_world.to_quaternion()@Vector((0,0,-1))
+  views=[]
+  for p in people:
+   samples={}
+   for jt,tgt in p['joints'].items():
+    P=Vector(tgt);uv=world_to_camera_view(s,o,P)
+    eye=o.matrix_world.translation if o.data.type=='PERSP'else P-axis*uv.z
+    r=hit(eye,(P-eye).normalized(),(P-eye).length-.02,True)
+    samples[jt]=dict(uv=pt(uv),inside=bool((0<=uv.x<=1)and(0<=uv.y<=1)and(uv.z>0)),hit=r)
+   views.append(samples)
+  proof[key]=views
+ return proof
+def closeup(p):
+ P=Vector(p['joints']['眉心']);dx=sin(math.radians(p['degrees']));dy=cos(math.radians(p['degrees']))
+ eye=P+Vector((dx*1.35,dy*1.35,.035))
+ return dict(localEye=pt(eye),target=pt(P),lens=65,horizontalSpan=round(36*1.35/65,4),environmentHit=hit(eye,P-eye,(P-eye).length-.015,True))
+def touch(p):
+ j=p['joints']
+ if '物品' not in j:return None
+ return dict(prop=j['物品'],handDistances=[round((Vector(j[side+'掌'])-Vector(j['物品'])).length,4)for side in ['左','右']],handRays=[hit(j[side+'掌'],Vector(j['物品'])-Vector(j[side+'掌']),.12,True)for side in ['左','右']])
+def paddle():
+ eye=Vector((-32.98,-211.97,.94))
+ hand=Vector((-31.865,-212.447,-.075))
+ rr=[]
+ for x0 in [-32.94,-32.76,-32.62]:
+  eye=Vector((x0,-211.67,.49))
+  target=Vector((-31.865,-212.447,-.075))
+  delta=target-eye
+  rr.append(dict(shoulder=pt(eye),target=pt(target),dist=delta.length,hit=hit(eye,delta,delta.length-.05)))
+ return rr
+for w,c,ya,yb in targets:
+ techpeople=[p for p in tech['cast']['people']if p['area']==c]
+ records=read(root/'review'/w/'engineering.json')
+ scenegeom=groupgeom(records['objects'],ya,yb)
+ start,stop=(-211.72,-177.92)if c=='landing'else (-178.32,-111.32)
+ route=track(-33.67,start,stop)
+ turns=[turn(*p['origin'][:2])for p in techpeople]
+ A=actor(c)
+ seatAt=(-33.1,-205.2)if c=='landing'else (-33.42,-159.1)
+ points=[scan(-33.67,y)for y in ([-211.86,-210.53,-209.205,-208.4,-205,-199,-192,-185,-178.25]if c=='landing'else [-177.7,-167,-158.9,-155,-150,-144,-135,-127,-120,-118.3,-117.8,-116.2,-113.71])]
+ sight=views(c,techpeople)
+ if c=='landing':
+  put(w,'boat-contact.json',mainshore())
+  extra=dict(paddle=paddle())
+ else:
+  extra=dict(bridge=[(n,v['b'])for n,v in records['objects'].items()if n.startswith(('烟青铺板','入水承墩','桥缘','侧护足线','下承连续石梁'))and v['b'][1][0]>=-34.8 and v['b'][0][0]<=-32.5 and v['b'][0][1]<-111.1])
+ payload=dict(project=fp,meta=meta,method='World-space evaluated triangles in local corridor. Excludes lake and seabed for dry support. Soft fronds, leaves and wild grass excluded from solid tests but included in sight. Tests are static samples.',faces={k:len(v[1])if v else 0 for k,v in scenegeom.items()},route=route,profiles=points,turns=turns,sit=seat(*seatAt,.72,.78,1.22),lie=seat(*seatAt,.72,1.95,.6),mannequin=A,pose=techpeople,views=sight,closeups=[closeup(p)for p in techpeople],box=[touch(p)for p in techpeople],extra=extra)
+ print(w,[(n,route[n])for n in ['samples','valid','peakStep','blockCount','low','sideMiss']],len(A['objects']),list(A['objects'])[:3],flush=True)
+ put(w,'static52.json',payload)
+ del scenegeom

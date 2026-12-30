@@ -1,0 +1,85 @@
+from pathlib import Path
+import os,json,sys,bpy,math,collections,hashlib,datetime
+from mathutils import Vector,Matrix
+import numpy as np
+directory=Path(os.environ['REVIEWDIR'])
+repo=Path(os.environ['REPOSITORY'])
+def read(p):return json.loads(Path(p).read_bytes())
+kit=read(os.environ['KITPATH'])
+layout=read(repo/kit['layout']['path'])
+scene=bpy.context.scene
+who=kit['instance']
+cards=list(kit['cameras'])
+def J(v):
+ if isinstance(v,np.ndarray):return v.tolist()
+ if isinstance(v,np.generic):return v.item()
+ if isinstance(v,(Vector,Matrix)):return list(v)
+ if hasattr(v,'to_list'):return v.to_list()
+ return str(v)
+def save(name,data):
+ with (directory/name).open('x',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False,default=J,allow_nan=False,separators=(',',':'))
+def V(v,n=5):return [round(float(x),n) for x in v]
+def meta():
+ return dict(app=bpy.app.version_string,binary=bpy.app.binary_path,project=bpy.data.filepath,project_sha=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),threads=scene.render.threads,threadsMode=scene.render.threads_mode,scene=scene.name,units=scene.unit_settings.system,unitScale=scene.unit_settings.scale_length,loaded=datetime.datetime.now().astimezone().isoformat(),file_version=list(bpy.data.version),offline=not bpy.app.online_access)
+print(meta(),flush=True)
+assert bpy.app.version[:2]==(5,2) and Path(bpy.data.filepath).resolve()==(repo/kit['project']['path']).resolve()
+r=meta()
+r['scenes']=[(s.name,len(s.objects)) for s in bpy.data.scenes]
+r['collections']={c.name:[len(c.objects),c.hide_render,c.hide_viewport] for c in bpy.data.collections if any(z in c.name.lower() for z in ('mercy','forest','lotus','spark','岛','替身','桃','莲','观音','实测','演员','站位','测量'))}
+r['types']=collections.Counter(o.type for o in scene.objects)
+r['engine']=[scene.render.engine,scene.render.resolution_x,scene.render.resolution_y,scene.render.resolution_percentage,scene.view_settings.view_transform,scene.view_settings.look,scene.view_settings.exposure]
+r['images']=[[im.name,im.source,im.filepath,bool(im.packed_file),im.has_data,im.users] for im in bpy.data.images]
+r['libraries']=[(lb.name,lb.filepath) for lb in bpy.data.libraries]
+r['external']=[(p,bpy.path.abspath(p),Path(bpy.path.abspath(p)).is_file()) for p in bpy.utils.blend_paths(absolute=True,packed=False) if p]
+r['world']=None if not scene.world else [scene.world.name,[(n.name,n.type) for n in scene.world.node_tree.nodes] if scene.world.node_tree else []]
+r['cameras']={};r['lights']={};r['groups']={};r['anchors']={};r['materials']={}
+props=collections.Counter()
+def region(lo,hi):
+ if who=='mercy':return lo[0]<-55 and hi[0]>-76 and lo[1]<-68 and hi[1]>-90
+ return lo[0]<10 and hi[0]>-46 and lo[1]<-20 and hi[1]>-75
+def box(o):
+ pts=[o.matrix_world@Vector(p) for p in o.bound_box]
+ return V(map(min,zip(*pts))),V(map(max,zip(*pts)))
+def prop(o):return {k:str(o[k])[:120] for k in o.keys() if k!='_RNA_UI'}
+mats=set()
+local={}
+for ob in scene.objects:
+ if ob.type=='LIGHT':
+  r['lights'][ob.name]=[ob.data.type,V(ob.matrix_world.translation),ob.data.energy,V(ob.data.color),ob.hide_render]
+ if ob.type=='CAMERA' and ob.name.split('_')[0] in cards:
+  c=ob.data
+  r['cameras'][ob.name]=dict(eye=V(ob.matrix_world.translation),axis=V(ob.matrix_world.to_quaternion()@Vector((0,0,-1))),format=c.type,lens=c.lens,sensor=c.sensor_width,fit=c.sensor_fit,shift=[c.shift_x,c.shift_y],span=c.ortho_scale,near=c.clip_start,far=c.clip_end,matrix=[V(z,8) for z in ob.matrix_world])
+ if ob.type not in ('MESH','CURVE','EMPTY','ARMATURE','SURFACE','FONT'):continue
+ if ob.type=='EMPTY':lo=hi=V(ob.matrix_world.translation)
+ else:lo,hi=box(ob)
+ if not region(lo,hi):continue
+ attrs=prop(ob);props.update(attrs.keys())
+ ms=[ma.name for ma in getattr(ob.data,'materials',[]) if ma] if ob.data else []
+ mats.update(ms)
+ cols=[c.name for c in ob.users_collection]
+ key=ob.name
+ local[key]=[lo,hi,ms,cols,attrs,ob.hide_render,ob.hide_viewport,ob.type,len(ob.data.vertices) if ob.type=='MESH' else 0,[mod.type for mod in ob.modifiers],ob.data.name if ob.data else '',ob.parent.name if ob.parent else None]
+for ca in cards:
+ for anchor,vals in layout[ca]['anchors'].items():
+  ob=bpy.data.objects.get(vals[0])
+  r['anchors'][anchor]=dict(declared=vals,location=V(ob.matrix_world.translation),bounds=box(ob),props=prop(ob)) if ob else None
+r['props']=props
+for matname in sorted(mats):
+ mat=bpy.data.materials.get(matname)
+ desc={}
+ if mat.node_tree:
+  for node in mat.node_tree.nodes:
+   settings={}
+   for pin in node.inputs:
+    if pin.is_linked:settings[pin.name]=[(l.from_node.name,l.from_socket.name) for l in pin.links]
+    elif hasattr(pin,'default_value'):
+     v=pin.default_value
+     if isinstance(v,(int,float)):settings[pin.name]=round(v,5)
+     elif hasattr(v,'__len__'):settings[pin.name]=V(v)
+   desc[node.name]={'kind':node.type,'params':settings}
+   if hasattr(node,'color_ramp'):desc[node.name]['ramp']=[[e.position,V(e.color)] for e in node.color_ramp.elements]
+ r['materials'][matname]=[V(mat.diffuse_color),mat.roughness,mat.metallic,desc]
+r['localCount']=len(local)
+print('Inventory',len(local),len(r['materials']),len(r['cameras']),len(r['lights']),r['props'],flush=True)
+save('inventory.json',r)
+save('local_bounds.json',local)

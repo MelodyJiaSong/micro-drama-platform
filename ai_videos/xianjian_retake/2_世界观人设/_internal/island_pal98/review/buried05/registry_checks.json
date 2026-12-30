@@ -1,0 +1,995 @@
+{
+ "time": "2026-12-30T10:27:41.026180+08:00",
+ "schemas": {
+  "environment-spaces": {
+   "path": "tools/schemas/environment-spaces.schema.json",
+   "sha256": "948bc761dcc643bb6998bf1f2e59b6c987f745217ceeb7b5b135b5869f7a19b6",
+   "equal": false,
+   "required": [
+    "schemaVersion",
+    "drama",
+    "units",
+    "nodes",
+    "passages"
+   ],
+   "defs": {
+    "DetailLevels": [
+     "LOD0",
+     "LOD1",
+     "LOD2",
+     "LOD3"
+    ],
+    "SpaceNode": [
+     "parent",
+     "title",
+     "kind",
+     "site",
+     "area",
+     "placement"
+    ],
+    "SpatialState": [
+     "project",
+     "inherits",
+     "lod",
+     "evidence"
+    ]
+   }
+  },
+  "drama-assets": {
+   "path": "tools/schemas/drama-assets.schema.json",
+   "sha256": "835c697658e99dd3bc4f995edcff0b9ed0ca3eab601b2f6ee6f7515745034d93",
+   "equal": false,
+   "required": [
+    "schemaVersion",
+    "drama",
+    "packages",
+    "assets"
+   ],
+   "defs": {
+    "Building": [
+     "site",
+     "scene",
+     "state",
+     "title",
+     "blender",
+     "layout",
+     "cameras"
+    ],
+    "CodexPhoto": [
+     "provider",
+     "operation",
+     "requestId",
+     "instance",
+     "view",
+     "width",
+     "height"
+    ],
+    "Environment": [
+     "instance",
+     "layout",
+     "deck",
+     "card",
+     "title",
+     "master",
+     "views",
+     "materials",
+     "anchors",
+     "blender",
+     "simulation",
+     "limitations",
+     "status",
+     "area",
+     "areaTitle"
+    ],
+    "SpaceState": [
+     "instance",
+     "layout",
+     "deck",
+     "card",
+     "title",
+     "master",
+     "views",
+     "materials",
+     "anchors",
+     "blender",
+     "simulation",
+     "limitations",
+     "status"
+    ]
+   }
+  },
+  "environment-review": {
+   "path": "tools/schemas/environment-review.schema.json",
+   "sha256": "405300f7e5274f785e08dc4cf701dbc4e2f086aebaffc2288ea1b4728e3581aa",
+   "equal": false,
+   "required": [
+    "schemaVersion",
+    "space",
+    "instance",
+    "project",
+    "layout",
+    "spatial",
+    "viewFiles",
+    "comparisons",
+    "observations",
+    "limits",
+    "checkpoint",
+    "measurements",
+    "rounds"
+   ],
+   "defs": {
+    "Measurement": [
+     "survey",
+     "evaluation"
+    ],
+    "Round": [
+     "audit",
+     "report",
+     "interaction",
+     "routes",
+     "response"
+    ]
+   }
+  }
+ },
+ "owner": "xianjian_retake",
+ "registryValidation": "Registry.model_validate_json + SpatialCatalog.model_validate_json + validate_assets",
+ "fileShaAtCheck": {
+  "ai_videos/xianjian_retake/_internal/asset_registry.json": "a61669a2723086fa878e5a7f0abd6ded3b2665ef9ccf1a046e388c1a5f4deb18",
+  "ai_videos/xianjian_retake/_internal/environment_spaces.json": "ab0f821ce38fea1e1fa6125b27b7f1da015107a56df37bfe150692f8a8b0016b",
+  "ai_videos/xianjian_retake/_internal/environment_surveys.json": "715457e5db43fe26ab3c64aa5f736ed22cb51738601f607da3c9216764f53446",
+  "tools/asset_registry.py": "d5145ba1be12b92e6257ff3e9f0e20e03eff8c96890acd4b09707e9c8cf5aae6"
+ },
+ "spatialGaps": [],
+ "pending": [
+  "外观与空间验收",
+  "共享实例工程与布局待签核",
+  "环境定装待签核"
+ ],
+ "hierarchy": [
+  [
+   "tomb",
+   "灵月墓 · 竹林尽头",
+   "场地"
+  ],
+  [
+   "isles",
+   "仙灵岛",
+   "地域"
+  ],
+  [
+   "world",
+   "仙剑世界",
+   "世界"
+  ]
+ ],
+ "building": {
+  "site": "tomb",
+  "scene": "tomb_after",
+  "state": "安葬后 · 七座新冢",
+  "title": "灵月墓 · 竹林尽头",
+  "blender": {
+   "id": "xl98_tomb_after_set_e281d93b15b8",
+   "version": "marsh11",
+   "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+  },
+  "layout": {
+   "id": "xl98_tomb_after_layout_ed3baacd348c_marsh11",
+   "version": "marsh11",
+   "sha256": "ed3baacd348cf4c4d544cee467b167ea87760e85bb82575c457c48c4bbfa0c35"
+  },
+  "cameras": {
+   "tomb": "funeral_tomb_front"
+  }
+ },
+ "site": {
+  "title": "灵月墓 · 竹林尽头",
+  "site": "tomb",
+  "area": "tomb",
+  "design": "保留东西两道入口，低碑朝向墓道，丧后无新建筑。",
+  "observed": "灵月旧墓在北面林间。安葬后其西侧另见七处覆土。",
+  "built": "旧墓、旁侧草地及两条绕行路线均连续。新冢分组只在安葬后显示。",
+  "reference": "实走场景 20 的首访及安葬后状态。土坡、草高、碑材和石面刻深为推断。"
+ },
+ "instance": "tomb_after",
+ "camera": "tomb",
+ "status": "pending",
+ "source": "tomb",
+ "collection": "11 · 灵月墓与林下墓道",
+ "placement": {
+  "origin": [
+   0.0,
+   20.0,
+   3.5
+  ],
+  "yaw": 0.0,
+  "size": [
+   37.0,
+   57.0,
+   18.0
+  ]
+ },
+ "materials": [
+  "浅灰刻石",
+  "深褐覆土",
+  "细碎青砾",
+  "墓前枯草和坡根",
+  "树皮与湿苔"
+ ],
+ "anchors": [
+  "旧墓覆土",
+  "旧碑",
+  "阴刻碑文",
+  "东回转口",
+  "西回转口",
+  "新冢1",
+  "新碑1",
+  "新冢2",
+  "新碑2",
+  "新冢3",
+  "新碑3",
+  "新冢4",
+  "新碑4",
+  "新冢5",
+  "新碑5",
+  "新冢6",
+  "新碑6",
+  "新冢7",
+  "新碑7"
+ ],
+ "passages": [],
+ "files": {
+  "xl98_funeral_tomb_front_38cd203576d9": {
+   "id": "xl98_funeral_tomb_front_38cd203576d9",
+   "version": "hd08",
+   "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "57005dc47c7b410bb71bb3a5b608a894",
+    "instance": "tomb_after",
+    "view": "正向",
+    "stateSource": {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 正向 · tomb_after",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/funeral_tomb/front.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    }
+   ],
+   "verified": true,
+   "purpose": "正向"
+  },
+  "xl98_tomb_front_930b06611c1d": {
+   "id": "xl98_tomb_front_930b06611c1d",
+   "version": "hd08",
+   "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "8d07df66d2d449e89b768ee873a2d9c3",
+    "instance": "tomb",
+    "view": "正向",
+    "basis": {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 正向",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/tomb/front.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    }
+   ],
+   "verified": true,
+   "purpose": "image source xl98_funeral_tomb_front_38cd203576d9"
+  },
+  "xl98_tomb_front_266da2c49616": {
+   "id": "xl98_tomb_front_266da2c49616",
+   "version": "hd01",
+   "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "a39cf367dcd1426db2a748160bf6606d",
+    "instance": "tomb",
+    "view": "正向",
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 正向",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd01/tomb/front.png",
+   "sources": [],
+   "verified": true,
+   "purpose": "image source xl98_tomb_front_930b06611c1d"
+  },
+  "xl98_funeral_tomb_reverse_07b3de58f091": {
+   "id": "xl98_funeral_tomb_reverse_07b3de58f091",
+   "version": "hd08",
+   "sha256": "07b3de58f091f6c44c8eca52632096aa0e1bcf4871fa5848df99133d3c2b4bf2",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "44d732d2bc9142f88c7b865ce83775ee",
+    "instance": "tomb_after",
+    "view": "反向",
+    "basis": {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    },
+    "stateSource": {
+     "id": "xl98_tomb_reverse_1ba276cbdb03",
+     "version": "hd08",
+     "sha256": "1ba276cbdb030cad63abe1340257bd4adfafbba2252f6e4703474b462e2d995e"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 反向 · tomb_after",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/funeral_tomb/reverse.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_reverse_1ba276cbdb03",
+     "version": "hd08",
+     "sha256": "1ba276cbdb030cad63abe1340257bd4adfafbba2252f6e4703474b462e2d995e"
+    },
+    {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    }
+   ],
+   "verified": true,
+   "purpose": "反向"
+  },
+  "xl98_tomb_reverse_1ba276cbdb03": {
+   "id": "xl98_tomb_reverse_1ba276cbdb03",
+   "version": "hd08",
+   "sha256": "1ba276cbdb030cad63abe1340257bd4adfafbba2252f6e4703474b462e2d995e",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "1b385f9cd3344c6590f8298a9ea86269",
+    "instance": "tomb",
+    "view": "反向",
+    "basis": {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 反向",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/tomb/reverse.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    }
+   ],
+   "verified": true,
+   "purpose": "image source xl98_funeral_tomb_reverse_07b3de58f091"
+  },
+  "xl98_funeral_tomb_side_9ba5a90ab035": {
+   "id": "xl98_funeral_tomb_side_9ba5a90ab035",
+   "version": "hd08",
+   "sha256": "9ba5a90ab03517965d1662d67991557b2a243890661dd89f18861fb04362cadc",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "bc09bd27fbd4481aac588e04ce099d62",
+    "instance": "tomb_after",
+    "view": "侧向",
+    "basis": {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    },
+    "stateSource": {
+     "id": "xl98_tomb_side_ba2f1d779528",
+     "version": "hd08",
+     "sha256": "ba2f1d779528c616e284a31e2fe9078cf1d89946c9849f3f4ac880788c7a9bbf"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 侧向 · tomb_after",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/funeral_tomb/side.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_side_ba2f1d779528",
+     "version": "hd08",
+     "sha256": "ba2f1d779528c616e284a31e2fe9078cf1d89946c9849f3f4ac880788c7a9bbf"
+    },
+    {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    }
+   ],
+   "verified": true,
+   "purpose": "侧向"
+  },
+  "xl98_tomb_side_ba2f1d779528": {
+   "id": "xl98_tomb_side_ba2f1d779528",
+   "version": "hd08",
+   "sha256": "ba2f1d779528c616e284a31e2fe9078cf1d89946c9849f3f4ac880788c7a9bbf",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "ba1ba7adc1064ed2a229d0374ec95009",
+    "instance": "tomb",
+    "view": "侧向",
+    "basis": {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 侧向",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/tomb/side.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    }
+   ],
+   "verified": true,
+   "purpose": "image source xl98_funeral_tomb_side_9ba5a90ab035"
+  },
+  "xl98_funeral_tomb_wide_d8d66284dea0": {
+   "id": "xl98_funeral_tomb_wide_d8d66284dea0",
+   "version": "hd08",
+   "sha256": "d8d66284dea0c83dbde0c30e4228ddf2381bfe600ecb5a57694a93b756a94a23",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "348fdb3d7d5a40ce917584f8a36f8e77",
+    "instance": "tomb_after",
+    "view": "广角空间总览",
+    "basis": {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    },
+    "stateSource": {
+     "id": "xl98_tomb_wide_b463c4e3b481",
+     "version": "hd08",
+     "sha256": "b463c4e3b4811fc10f31ee2ff05fcb972180e6d0c1cbd776ae6fcf154e172e75"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 广角空间总览 · tomb_after",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/funeral_tomb/wide.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_wide_b463c4e3b481",
+     "version": "hd08",
+     "sha256": "b463c4e3b4811fc10f31ee2ff05fcb972180e6d0c1cbd776ae6fcf154e172e75"
+    },
+    {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    }
+   ],
+   "verified": true,
+   "purpose": "广角空间总览"
+  },
+  "xl98_tomb_wide_b463c4e3b481": {
+   "id": "xl98_tomb_wide_b463c4e3b481",
+   "version": "hd08",
+   "sha256": "b463c4e3b4811fc10f31ee2ff05fcb972180e6d0c1cbd776ae6fcf154e172e75",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "7ff098461eec46bc9e84f4f3e9af7b7c",
+    "instance": "tomb",
+    "view": "广角空间总览",
+    "basis": {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 广角空间总览",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/tomb/wide.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    }
+   ],
+   "verified": true,
+   "purpose": "image source xl98_funeral_tomb_wide_d8d66284dea0"
+  },
+  "xl98_funeral_tomb_plan_f6c9df1051c6": {
+   "id": "xl98_funeral_tomb_plan_f6c9df1051c6",
+   "version": "hd08",
+   "sha256": "f6c9df1051c6454300402d82e032553ba2a21f2ff32c1f644b36406526c6f311",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "d98efaa13d744301b463c093b12ebe0c",
+    "instance": "tomb_after",
+    "view": "俯视布局",
+    "basis": {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    },
+    "stateSource": {
+     "id": "xl98_tomb_plan_13f919c615e9",
+     "version": "hd08",
+     "sha256": "13f919c615e9f6ec354b5a06788a5e86e5ffc1aa8ae20607df84de2e0fbbd807"
+    },
+    "width": 1671,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 俯视布局 · tomb_after",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/funeral_tomb/plan.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_plan_13f919c615e9",
+     "version": "hd08",
+     "sha256": "13f919c615e9f6ec354b5a06788a5e86e5ffc1aa8ae20607df84de2e0fbbd807"
+    },
+    {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    }
+   ],
+   "verified": true,
+   "purpose": "俯视布局"
+  },
+  "xl98_tomb_plan_13f919c615e9": {
+   "id": "xl98_tomb_plan_13f919c615e9",
+   "version": "hd08",
+   "sha256": "13f919c615e9f6ec354b5a06788a5e86e5ffc1aa8ae20607df84de2e0fbbd807",
+   "photo": {
+    "provider": "codex_imagegen",
+    "operation": "image_gen",
+    "requestId": "8caabbbaa3554293ab9dbcd023ed50ed",
+    "instance": "tomb",
+    "view": "俯视布局",
+    "basis": {
+     "id": "xl98_tomb_front_266da2c49616",
+     "version": "hd01",
+     "sha256": "266da2c496169baeed9e67c02e613529da91f4d3f20b8ece4087926981fc0b21"
+    },
+    "width": 1672,
+    "height": 941
+   },
+   "subject": "tomb",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 俯视布局",
+   "kind": "image",
+   "slot": "alternate",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/tomb/plan.png",
+   "sources": [
+    {
+     "id": "xl98_tomb_front_930b06611c1d",
+     "version": "hd08",
+     "sha256": "930b06611c1d9f6fb6f5fb06b9296138c8343075ea34f6898f852df5004ee85e"
+    }
+   ],
+   "verified": true,
+   "purpose": "image source xl98_funeral_tomb_plan_f6c9df1051c6"
+  },
+  "xl98_tomb_after_set_e281d93b15b8": {
+   "id": "xl98_tomb_after_set_e281d93b15b8",
+   "version": "marsh11",
+   "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 连续勘景工程",
+   "kind": "geometry",
+   "slot": "geometry",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/tomb_after.blend",
+   "sources": [
+    {
+     "id": "xl98_funeral_tomb_front_38cd203576d9",
+     "version": "hd08",
+     "sha256": "38cd203576d92c6ca3be9e38f31a2beed67ad32700365b65c4872ec35071c692"
+    },
+    {
+     "id": "xl98_tomb_set_1be8d8a3b776",
+     "version": "marsh11",
+     "sha256": "1be8d8a3b776cb7235487f7c04f052baf59e8d6245f3cd06a8ac6bc876daa982"
+    }
+   ],
+   "verified": true,
+   "purpose": "project"
+  },
+  "xl98_tomb_after_layout_ed3baacd348c_marsh11": {
+   "id": "xl98_tomb_after_layout_ed3baacd348c_marsh11",
+   "version": "marsh11",
+   "sha256": "ed3baacd348cf4c4d544cee467b167ea87760e85bb82575c457c48c4bbfa0c35",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 陈设及机位实测",
+   "kind": "plan",
+   "slot": "plan",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/tomb_after_map.json",
+   "sources": [
+    {
+     "id": "xl98_tomb_after_set_e281d93b15b8",
+     "version": "marsh11",
+     "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+    }
+   ],
+   "verified": true,
+   "purpose": "layout"
+  },
+  "xl98_tomb_after_levels_cb990038963c": {
+   "id": "xl98_tomb_after_levels_cb990038963c",
+   "version": "marsh11",
+   "sha256": "cb990038963ccb2444b347550507c611ea97845b6a8919d6781373403ddcce9b",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 四档实开与比对",
+   "kind": "plan",
+   "slot": "plan",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/inspection.json",
+   "sources": [
+    {
+     "id": "xl98_tomb_after_set_e281d93b15b8",
+     "version": "marsh11",
+     "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+    },
+    {
+     "id": "xl98_tomb_after_lod1_dc667e4790d0",
+     "version": "marsh11",
+     "sha256": "dc667e4790d0003371c4b4d7e97c6474eafdf567574773bfdc8fff6277fa1426"
+    },
+    {
+     "id": "xl98_tomb_after_lod2_512e9cebe399",
+     "version": "marsh11",
+     "sha256": "512e9cebe399e72d2f850ab756337fab14a0d5876cc435755590a78bbe8eb7cd"
+    },
+    {
+     "id": "xl98_tomb_after_lod3_ca99e802590d",
+     "version": "marsh11",
+     "sha256": "ca99e802590dc3b7cdf43ce2b665530c57f36d4c62f413eb92f27566d52eb091"
+    }
+   ],
+   "verified": true,
+   "purpose": "levels"
+  },
+  "xl98_tomb_after_lod1_dc667e4790d0": {
+   "id": "xl98_tomb_after_lod1_dc667e4790d0",
+   "version": "marsh11",
+   "sha256": "dc667e4790d0003371c4b4d7e97c6474eafdf567574773bfdc8fff6277fa1426",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 分级 LOD1",
+   "kind": "geometry",
+   "slot": "geometry",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD1.blend",
+   "sources": [
+    {
+     "id": "xl98_tomb_after_set_e281d93b15b8",
+     "version": "marsh11",
+     "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+    }
+   ],
+   "verified": true,
+   "purpose": "LOD1"
+  },
+  "xl98_tomb_after_lod2_512e9cebe399": {
+   "id": "xl98_tomb_after_lod2_512e9cebe399",
+   "version": "marsh11",
+   "sha256": "512e9cebe399e72d2f850ab756337fab14a0d5876cc435755590a78bbe8eb7cd",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 分级 LOD2",
+   "kind": "geometry",
+   "slot": "geometry",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD2.blend",
+   "sources": [
+    {
+     "id": "xl98_tomb_after_set_e281d93b15b8",
+     "version": "marsh11",
+     "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+    }
+   ],
+   "verified": true,
+   "purpose": "LOD2"
+  },
+  "xl98_tomb_after_lod3_ca99e802590d": {
+   "id": "xl98_tomb_after_lod3_ca99e802590d",
+   "version": "marsh11",
+   "sha256": "ca99e802590dc3b7cdf43ce2b665530c57f36d4c62f413eb92f27566d52eb091",
+   "subject": "tomb_after",
+   "category": "背景",
+   "title": "灵月墓 · 竹林尽头 · 安葬后 · 七座新冢 · 分级 LOD3",
+   "kind": "geometry",
+   "slot": "geometry",
+   "status": "candidate",
+   "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD3.blend",
+   "sources": [
+    {
+     "id": "xl98_tomb_after_set_e281d93b15b8",
+     "version": "marsh11",
+     "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839"
+    }
+   ],
+   "verified": true,
+   "purpose": "LOD3"
+  }
+ },
+ "checks": {
+  "photo 正向": true,
+  "photo 反向": true,
+  "photo 侧向": true,
+  "photo 广角空间总览": true,
+  "photo 俯视布局": true,
+  "project": true,
+  "layout": true,
+  "levels": true,
+  "LOD0": true,
+  "LOD1": true,
+  "LOD2": true,
+  "LOD3": true,
+  "source": true,
+  "building": true,
+  "content": true,
+  "grid": true,
+  "evaluation": true,
+  "survey SHA": true,
+  "survey images": {
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/traversal/west389/00000.png": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_front.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_reverse.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_side.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_wide.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_plan.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/mounds_plan.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/practice_tomb_after_1152/funeral_tomb_front.jpg": true,
+   "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/course_tomb.jpg": true
+  },
+  "survey matches": true,
+  "survey starts at reviewed frame": true
+ },
+ "broken": [],
+ "survey": {
+  "hash": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839",
+  "note": "安葬后 · 七座新冢。下列 8 张为本版 Blender 工程的五向对照与试摆细节。实机图只用于核对方位。人物为量尺替身。分项结论见左栏「仙灵岛 → 分项进度」。",
+  "files": [
+   {
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/traversal/west389/00000.png",
+    "label": "实机 · 第23章 389号档",
+    "sha256": "644bc107bd9099ca6730b2ab365f3eadc2b4a5db0ec628528808a5225eca665e"
+   },
+   {
+    "label": "工程 · 正向",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_front.jpg",
+    "sha256": "ec57d844a7736a26b520d32145a9d8adde9afaf0404c6660e88c65757cfd9755"
+   },
+   {
+    "label": "工程 · 反向",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_reverse.jpg",
+    "sha256": "694cd66d3030729f728c9b8d3da0279b42b439bde04c69d07daf19beb0ad6fb6"
+   },
+   {
+    "label": "工程 · 侧向",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_side.jpg",
+    "sha256": "0fe138a8972fd80755df0aefd77c32750726f76d2394535a00ff042eb8ffb6e4"
+   },
+   {
+    "label": "工程 · 广角空间总览",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_wide.jpg",
+    "sha256": "b6091794e3d82102e4cc67c7d95509fb93c96a0ef8c372157e1037c85acb2872"
+   },
+   {
+    "label": "工程 · 俯视布局",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/funeral_tomb_plan.jpg",
+    "sha256": "34fd6eb09a4fc7f38c390792d55caa0a607e100b0db4dc4e6c5f593349fa22d0"
+   },
+   {
+    "label": "墓群鸟瞰",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/mounds_plan.jpg",
+    "sha256": "f37c7bdabed882fc030692bcd36cc14a8fac8c960a89103866e4372c70f4daec"
+   },
+   {
+    "label": "站位 · 正向",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/practice_tomb_after_1152/funeral_tomb_front.jpg",
+    "sha256": "bcccf1ab8c9945f108a7e9305d5e69757afba28930b53ef5a0b193650e938ba8"
+   },
+   {
+    "label": "碑心原刻",
+    "path": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/renders_tomb_after_1152/course_tomb.jpg",
+    "sha256": "ff229f2f713fb730705e771b154c5a7f83c24a7a08b60c9ccc0ea653f28a6489"
+   }
+  ]
+ },
+ "lod": {
+  "0": {
+   "method": "完整可拍模型与实尺度走位。",
+   "file": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/tomb_after.blend",
+   "bytes": 257902333,
+   "sha256": "e281d93b15b852aebd96bf1979dbdfa5012424600119cffc7af4458dcad05839",
+   "objects": 23149,
+   "polygons": 6113175,
+   "cameras": 149,
+   "libraries": [],
+   "unpacked": []
+  },
+  "1": {
+   "method": "去除远处细叶及分散植被，保留墙身、构件与道具。",
+   "file": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD1.blend",
+   "bytes": 169828060,
+   "sha256": "dc667e4790d0003371c4b4d7e97c6474eafdf567574773bfdc8fff6277fa1426",
+   "objects": 18471,
+   "polygons": 4047946,
+   "cameras": 149,
+   "libraries": [],
+   "unpacked": []
+  },
+  "2": {
+   "method": "去除细部雕纹和高频植被，保留主要陈设与结构。",
+   "file": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD2.blend",
+   "bytes": 98417278,
+   "sha256": "512e9cebe399e72d2f850ab756337fab14a0d5876cc435755590a78bbe8eb7cd",
+   "objects": 13704,
+   "polygons": 2172637,
+   "cameras": 149,
+   "libraries": [],
+   "unpacked": []
+  },
+  "3": {
+   "method": "清理远山及散点小构件，用于快速定轴和走位。",
+   "file": "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/marsh11/lod/tomb_after/tomb_after_LOD3.blend",
+   "bytes": 49759979,
+   "sha256": "ca99e802590dc3b7cdf43ce2b665530c57f36d4c62f413eb92f27566d52eb091",
+   "objects": 5952,
+   "polygons": 676740,
+   "cameras": 149,
+   "libraries": [],
+   "unpacked": []
+  }
+ },
+ "gridSample": {
+  "map": 20,
+  "seenCount": 539,
+  "blocked": 116,
+  "measured": 12501,
+  "mounds": [
+   [
+    71.5,
+    -23.5,
+    1.0,
+    38.0
+   ],
+   [
+    49.5,
+    -24.5,
+    -12.42,
+    38.65
+   ],
+   [
+    52.5,
+    -27.5,
+    -10.59,
+    40.6
+   ],
+   [
+    54.5,
+    -23.5,
+    -9.37,
+    38.0
+   ],
+   [
+    56.5,
+    -27.5,
+    -8.15,
+    40.6
+   ],
+   [
+    60.5,
+    -27.5,
+    -5.71,
+    40.6
+   ],
+   [
+    64.5,
+    -27.5,
+    -3.2699999999999996,
+    40.6
+   ],
+   [
+    68.5,
+    -23.5,
+    -0.8300000000000001,
+    38.0
+   ]
+  ]
+ },
+ "validatorStatus": {
+  "spatial": true,
+  "fileFailures": 0,
+  "photoReceipts": 11
+ }
+}

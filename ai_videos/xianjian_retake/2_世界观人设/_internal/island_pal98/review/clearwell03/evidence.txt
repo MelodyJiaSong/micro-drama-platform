@@ -1,0 +1,157 @@
+shuiyue.clearwell  shuiyue · north05  首访 · 宫内尚安  分项验收 v2 第 3 阶段  第 3–8 项
+独立审查 clearwell03  Codex 01a2c3b1-4cb2-7890-81ad-5258c9499f49  所有下列路径均为仓库相对路径或本审查目录文件名。
+工程文件 ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue.blend
+本次打开的 .blend SHA256 063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d
+布局 ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_map.json  0b17bb85ab8575ee42b754767b67cc07fadf2e1c58c36f9e09e1272a6b39404a
+清单 ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/kits/v2/shuiyue_clearwell_north05.json  394c2b5e2a28d9bc3a12770039e41df0776386108a3ded1976d974d885dd4e3e
+存档 ai_videos/xianjian_retake/0_research/game_capture/_internal/_internal/s020_s119/ch22/before283.rpg  349f35e140e3b08b4061aeb19fda348805d8d62bab1313c406446326fabb09ef
+PAL98 Pal98/_capture/pal_rec.exe  76d6797bb90893444576bc3088ad8c864194b86a8235b0c1361f68c813e3746b
+基准先锁于 2026-12-30T05:33:15.248881+08:00  66531c09df00402af4088d724acc15ff29a7ca55bc78d9c84daccf316b208918
+逐项结果 acceptance_v2.json SHA256 78ab52e3d3a3e4147189a9a6e3d5a6dea166761f270a3adb45ed66307f4f8f7d
+实际查看 seen.json SHA256 00998a22e4f077c5b288d85fd15000eac5ed37fbc0fff1ed31a768015463a68d
+
+独立实走。从 (119,24) 出发，先试北壁与凹口，沿一侧走到前墙，再经 v30 绕到另一侧。看过原帧后，第二次反向经 u126、v31 找出口并折返。两趟分别记录 80、81 帧，去重位置各 46、41，合计去重 77 个，均可在清单调查表中定位。u116、117 抵达 v32 后受限。本表没有在游戏中穿到下一房，连续通路证据来自本版工程。墙后可见的器皿不算池室道具。参见 `observations.md`、`route1/00009.png`、`route1/00062.png`、`route2/00030.png` 及 `route2/00039.png`。
+route1/walk.json  9eae8a743cc4d1dd9bb47546da512324d53786b6d153c8f8f6ec48b592e63115  已查看的原帧编号 00000,00002,00009,00013,00015,00016,00031,00040,00044,00046,00048,00050,00051,00052,00054,00057,00059,00062,00065,00072,00075,00076,00079
+route2/walk.json  14edffc2e046b9203ee575e7ec487e1adfcd9cf4fd09247bab3ed51a515eae4a  已查看的原帧编号 00001,00002,00011,00014,00020,00023,00027,00029,00030,00031,00037,00039,00044,00048,00055,00058,00061,00070,00078,00080
+
+Blender 5.2.3 LTS e13b728c6880，命令行后台 --factory-startup --disable-autoexec --offline-mode -t 3，实际 ["FIXED",3]。CYCLES，["AgX","AgX - Medium High Contrast",-0.07100000232458115,1.0]。场景 shuiyue 整体 21715 个对象。室内与邻接局部取值 2128 个求值对象、392622 个三角面，分组在 mesh_checks.json 的 selectedGeometry。
+采用工程米制坐标，门洞中心为本地原点，+X 东、+Y 北、+Z 上，内景换算 0.56 m/格，地面以 Z=0 作保守净高基准。空间登记使用父级相对坐标，不能直接与工程世界坐标相减。
+只读求值。三角面 BVH、定向射线、机位投影、静态替身和临时数值平移，未运行出图或保存工程。未对未采样的整座宫殿作无碰撞保证。
+Z=0.16 m 处池身外缘 X=2.496–6.072，Y=28.53418–31.61318，3.576 × 3.079 m。岸顶 Z≈0.2995，池底顶面 0.0335，水面 0.12178–0.13425 m。由北向水中四块踏面各宽约 1.502、深约 0.339 m，踏面标高 0.109、0.215、0.215、0.132 m。中间两块等高，合成约 0.677 m 深的平台。临水末块 1136 点中 34 点被波峰覆盖，最大 1.228 mm，按湿阶处理。
+池北 · 铜镜，背心 (4.284,32.251,1.491)，朝 −Y。朝 +Y 采样 709 条，命中石棱.212 共 182 条、池后石壁 498 条、回边.1904 共 29 条。最近 20.0 mm，轴心 96.5 mm。Z=1.49、Y=32.259 及 32.265 由 X=7.03 至 3.884 的横线穿过镜背间隙。
+按浮叶、.001、.002、.003、.004 的顺序，对每片 3008 个网格顶点向下投至同 XY 的水光网格，最小垂距分别为 4.300、3.965、3.344、6.189、7.270 mm。五片与水、茎、阶的三角面相交计数均为零，未见连接到池底的叶柄。采样最小值不代表连续曲面的全局最短距离。
+镜构件和背射 {"暗铜面":[[[3.971,32.21,1.178],[4.597,32.251,1.804]],["池北 · 铜镜"]],"铜扣边":[[[3.948,32.1862,1.155],[4.62,32.22381,1.827]],["池北 · 铜镜"]],"窄边线":[[[3.98,32.19309,1.187],[4.588,32.20491,1.795]],["池北 · 铜镜"]],"铜镜弧面":[[[3.9875,32.161,1.1945],[4.5805,32.197,1.7875]],["池北 · 铜镜"]]}  {"count":709,"hitNames":{"池后石壁":498,"石棱.212":182,"回边.1904":29},"minDistance":0.02,"maxDistance":0.0965}
+暗铜面  {"trianglePairs":0,"hitObjects":[],"wallY":32.251}
+铜扣边  {"trianglePairs":0,"hitObjects":[],"wallY":32.22381}
+窄边线  {"trianglePairs":0,"hitObjects":[],"wallY":32.20491}
+铜镜弧面  {"trianglePairs":0,"hitObjects":[],"wallY":32.197}
+浮叶  {"vertices":3008,"tested":3008,"mindz":[0.004300141527175894,[3.2889,29.7192,0.13625],[3.2889,29.7192,0.131948]],"maxdz":[0.028088248658180243,[3.38963,29.62029,0.15591],[3.389629,29.620289,0.127825]],"centredz":0.01297939363574982,"under":0,"intersectionsWater":0,"intersectionsSteps":0,"intersectionsStem":0}
+浮叶.001  {"vertices":3008,"tested":3008,"mindz":[0.003964670082092281,[3.87522,29.14104,0.13552],[3.875225,29.141045,0.131554]],"maxdz":[0.02861814089298248,[3.81494,29.25165,0.15329],[3.814943,29.25165,0.12467]],"centredz":0.011922846608161924,"under":0,"intersectionsWater":0,"intersectionsSteps":0,"intersectionsStem":0}
+浮叶.002  {"vertices":3008,"tested":3008,"mindz":[0.0033436603746414273,[4.29682,29.53658,0.13577],[4.296818,29.536581,0.132429]],"maxdz":[0.03082413683509827,[4.17826,29.3911,0.15529],[4.17826,29.3911,0.124469]],"centredz":0.011645735889434822,"under":0,"intersectionsWater":0,"intersectionsSteps":0,"intersectionsStem":0}
+浮叶.003  {"vertices":3008,"tested":3008,"mindz":[0.006188821543693546,[4.94708,30.50717,0.13712],[4.947081,30.507166,0.130936]],"maxdz":[0.027988600462913515,[5.0249,30.6294,0.15307],[5.024895,30.629398,0.125081]],"centredz":0.01276182076835633,"under":0,"intersectionsWater":0,"intersectionsSteps":0,"intersectionsStem":0}
+浮叶.004  {"vertices":3008,"tested":3008,"mindz":[0.007270014240264883,[5.41722,30.28251,0.13947],[5.417221,30.282511,0.132198]],"maxdz":[0.031077839402198798,[5.46738,30.15057,0.15635],[5.467382,30.150568,0.125271]],"centredz":0.013328959850311267,"under":0,"intersectionsWater":0,"intersectionsSteps":0,"intersectionsStem":0}
+
+补测时将同属地面组的高一级水阶单列为障碍物。section_tests.json 的周围实体结果不覆盖上下阶相碰。面北 X=4.65、Z=0.109，Y=31.650 时两名替身的低足点均有支撑，但右足碰水阶.001，不采用。改到 Y=31.675，蓝、橙各 66 个低点落在水阶，足端 Y 方向离高阶边界约 18.3、5.3 mm。此处为试位更正，未改工程。
+blue  {"mark":[4.65,31.675,0.109],"lowerSupport":{"左足.012":{"bounds":[[4.50137,31.60424,0.109],[4.59819,31.85003,0.2021]],"low":[[4.52132,31.6549,0.109],[4.57824,31.79937,0.11789]],"hits":{"水阶":33},"delta":[0.0],"treadEdgeMarginMinY":0.12256,"northSupportMargin":0.020306},"右足.012":{"bounds":[[4.7018,31.49996,0.109],[4.79863,31.74576,0.2021]],"low":[[4.72176,31.55062,0.109],[4.77867,31.6951,0.11789]],"hits":{"水阶":33},"delta":[0.0],"treadEdgeMarginMinY":0.018284,"northSupportMargin":0.124583}},"stepContacts":[],"solidContacts":[]}
+orange  {"mark":[4.65,31.675,0.109],"lowerSupport":{"左足.013":{"bounds":[[4.49036,31.599,0.109],[4.59436,31.863,0.209]],"low":[[4.51179,31.65341,0.109],[4.57292,31.80859,0.11855]],"hits":{"水阶":33},"delta":[0.0],"treadEdgeMarginMinY":0.117319,"northSupportMargin":0.011094},"右足.013":{"bounds":[[4.70564,31.487,0.109],[4.80964,31.751,0.209]],"low":[[4.72708,31.54141,0.109],[4.7882,31.69659,0.11855]],"hits":{"水阶":33},"delta":[0.0],"treadEdgeMarginMinY":0.00532,"northSupportMargin":0.123093}},"stepContacts":[],"solidContacts":[]}
+
+基础拍摄静态测量。原工程隐藏替身集合 clearwell · 跨水阶、池侧转身。按原变换取两套各 22 个身体网格，蓝色 1.62 m，左右足分别在水阶.002 和 .001，橙色 1.74 m，双足在整铺砂岩.242。原位与周围非地面实体无穿插。
+西、东、南、北侧近地四处实测通宽约 2.0345、3.5465、2.03268、0.68532 m。北侧数据取两段窄处，不能代表肩部余量。
+原机位无临时药架或接戏瓶。北镜下台面可进入，两侧可绕。圆镜未列为可摘物，未假设取药或采莲需求。
+east-hall  中心 [5.6, 21.28]  各标高与净宽 [(0.12, 2.369), (0.85, 2.39), (1.46, 2.39), (1.9, 2.39)]  过梁标高 3.22  本点地面 -0.006496  净高 3.2265 m
+door  中心 [5.6, 26.32]  各标高与净宽 [(0.12, 2.354), (0.85, 2.354), (1.46, 2.354), (1.9, 2.354)]  过梁标高 3.032  本点地面 -0.0065  净高 3.0385 m
+side  中心 [1.68, 26.32]  各标高与净宽 [(0.12, 1.363), (0.85, 1.363), (1.46, 1.363), (1.9, 1.363)]  过梁标高 2.774  本点地面 -0.0065  净高 2.7805 m
+corridor  中心 [5.6, 24]  各标高与净宽 [(0.12, 2.481), (0.85, 2.579), (1.46, 2.579), (1.9, 2.579)]  过梁标高 4.572398  本点地面 -0.0035  净高 4.5759 m
+entrance  197 个采样，失支撑 0，相邻采样面最大 ΔZ 0.003740 m
+side  167 个采样，失支撑 0，相邻采样面最大 ΔZ 0.016120 m
+east  155 个采样，失支撑 0，相邻采样面最大 ΔZ 0.000060 m
+west  126 个采样，失支撑 0，相邻采样面最大 ΔZ 0.003500 m
+back_west  79 个采样，失支撑 0，相邻采样面最大 ΔZ 0.000000 m
+back_east  71 个采样，失支撑 0，相邻采样面最大 ΔZ 0.000040 m
+step  30 个采样，失支撑 0，相邻采样面最大 ΔZ 0.109000 m
+blue  归一朝向包围盒 [[-0.27411,-0.17509,0.0],[0.2741,0.17503,1.62]]  面北分体扫过 7 段，障碍候选 0。静态每 15 度测 24 方向。
+  [4.284,31.16,0.215]  相交对 0  未命中地面 0  足底高差最大 0.00024 m
+  [6.599,29.378,0]  相交对 0  未命中地面 0  足底高差最大 0.0 m
+  [5.6,27.53,0]  相交对 0  未命中地面 0  足底高差最大 0.0035 m
+  [1.68,27.53,0]  相交对 0  未命中地面 0  足底高差最大 0.0035 m
+orange  归一朝向包围盒 [[-0.29441,-0.18806,0.0],[0.29441,0.188,1.74]]  面北分体扫过 7 段，障碍候选 0。静态每 15 度测 24 方向。
+  [4.284,31.16,0.215]  相交对 0  未命中地面 0  足底高差最大 0.0 m
+  [6.599,29.378,0]  相交对 0  未命中地面 0  足底高差最大 0.0 m
+  [5.6,27.53,0]  相交对 0  未命中地面 0  足底高差最大 0.0035 m
+  [1.68,27.53,0]  相交对 0  未命中地面 0  足底高差最大 0.000441 m
+
+勘景相机。实际读取相机数据，不制作新图。
+clearwell_front  18.93 mm  位置 [4.284,26.719,1.467]  光轴 [0.0,0.98559,-0.16916]  裁剪 [0.025,380.0]
+clearwell_reverse  17.62 mm  位置 [4.286,31.684,1.746]  光轴 [-0.09598,-0.98155,-0.16538]  裁剪 [0.025,380.0]
+clearwell_side  24.1 mm  位置 [0.736,26.651,1.264]  光轴 [0.7054,0.69877,-0.11889]  裁剪 [0.025,380.0]
+clearwell_wide  15.754 mm  位置 [2.26,26.643,1.413]  光轴 [0.28091,0.94643,-0.15927]  裁剪 [0.025,380.0]
+clearwell_plan  正交跨度 11.37 m  位置 [5.04,29.17,16.25]  光轴 [0.0,0.0,-1.0]  裁剪 [13.923,380.0]
+clearwell  18.93 mm  位置 [4.284,26.719,1.467]  光轴 [0.0,0.98559,-0.16916]  裁剪 [0.025,380.0]
+poolside_front  23.8 mm  位置 [4.146,28.27,0.595]  光轴 [0.03664,0.99845,0.04201]  裁剪 [0.025,380.0]
+poolside_reverse  24.3 mm  位置 [4.205,31.666,0.563]  光轴 [-0.06226,-0.99662,-0.0536]  裁剪 [0.025,380.0]
+poolside_side  26.7 mm  位置 [2.181,29.505,0.503]  光轴 [0.96705,0.23246,-0.10383]  裁剪 [0.025,380.0]
+poolside_wide  26.9 mm  位置 [6.477,27.476,0.829]  光轴 [-0.67366,0.73783,-0.04224]  裁剪 [0.025,380.0]
+poolside_plan  正交跨度 5.82 m  位置 [4.284,30.088,17.0]  光轴 [0.0,0.0,-1.0]  裁剪 [14.126,380.0]
+poolside  23.8 mm  位置 [4.146,28.27,0.595]  光轴 [0.03664,0.99845,0.04201]  裁剪 [0.025,380.0]
+course_pool  26.0 mm  位置 [5.745,19.727,1.551]  光轴 [-0.04546,0.99837,-0.03437]  裁剪 [0.025,410.0]
+course_pool_step  27.0 mm  位置 [6.446,31.767,0.678]  光轴 [-0.80553,-0.53495,-0.25485]  裁剪 [0.025,410.0]
+镜面反射方向用局部三角面法线做 15 m 范围的一次反射几何抽测。未模拟粗糙度、法线、世界光或最终像素。超出测区的射线不作漏光证据。
+clearwell_front  377  {"vow · 青石墙与竖扶壁":22,"房内红毯 · 沿榻收边":6,"借光 · vow":3,"clearwell · 地面与散水":33,"vow · 门框与过梁":18,"石池 · 北侧两级水阶":25,"清水、白莲与垂蕊":30,"clearwell · 青石墙与竖扶壁":124,"clearwell · 屋盖与顶光":29,"vow · 屋盖与顶光":2,"clearwell · 门框与过梁":45,"palace · 地面与散水":5,"outside sample":28,"palace · 门框与过梁":7}
+clearwell_side  377  {"outside sample":14,"palace · 地面与散水":2,"palace · 门框与过梁":12,"clearwell · 地面与散水":45,"clearwell · 门框与过梁":27,"clearwell · 青石墙与竖扶壁":221,"石池 · 北侧两级水阶":14,"clearwell · 屋盖与顶光":28,"清水、白莲与垂蕊":2,"借光 · clearwell":12}
+clearwell_wide  377  {"clearwell · 青石墙与竖扶壁":170,"clearwell · 地面与散水":50,"clearwell · 门框与过梁":48,"石池 · 北侧两级水阶":18,"palace · 地面与散水":5,"outside sample":28,"palace · 门框与过梁":6,"clearwell · 屋盖与顶光":33,"清水、白莲与垂蕊":18,"借光 · clearwell":1}
+
+同向图像。定装和工程图按原始像素各自采样，下列为全图 Y′ 中位数，左右分别为定装、工程。非逐像素配准，不能替代实看。
+clearwell/正向  68.23  69.1
+clearwell/反向  57.16  59.45
+clearwell/侧向  59.15  74.42
+clearwell/广角空间总览  67.08  71.1
+clearwell/俯视布局  71.49  88.43
+poolside/正向  56.45  75.8
+poolside/反向  61.46  64.16
+poolside/侧向  62.66  67.6
+poolside/广角空间总览  62.16  71.81
+poolside/俯视布局  62.96  116.59
+前景补测区 {"front/rimTop":[{"box":[663,720,986,735],"medianRGB":[160.0,160.0,157.0],"Luma_P10_P50_P90_P99":[144.5,159.9,174.1,185.6],"lumaSD":11.7},{"box":[665,552,989,577],"medianRGB":[124.0,125.0,119.0],"Luma_P10_P50_P90_P99":[112.2,124.4,140.1,151.6],"lumaSD":10.8}],"front/midWall":[{"box":[688,352,835,443],"medianRGB":[75.0,85.0,83.0],"Luma_P10_P50_P90_P99":[69.0,82.9,100.6,123.7],"lumaSD":13.0},{"box":[417,268,540,325],"medianRGB":[60.0,73.0,73.0],"Luma_P10_P50_P90_P99":[60.4,70.4,83.0,92.5],"lumaSD":8.6}],"front/leftSide":[{"box":[113,191,313,388],"medianRGB":[52.0,63.0,63.0],"Luma_P10_P50_P90_P99":[51.4,60.7,73.2,87.8],"lumaSD":8.8},{"box":[25,94,129,268],"medianRGB":[37.0,49.0,50.0],"Luma_P10_P50_P90_P99":[40.8,46.4,51.1,54.1],"lumaSD":3.9}],"side/oppositeWall":[{"box":[1144,236,1430,414],"medianRGB":[53.0,62.0,61.0],"Luma_P10_P50_P90_P99":[51.1,60.4,73.9,94.4],"lumaSD":9.7},{"box":[785,130,1002,293],"medianRGB":[43.0,55.0,55.0],"Luma_P10_P50_P90_P99":[38.9,52.4,63.8,70.8],"lumaSD":10.1}],"side/floor":[{"box":[1329,798,1656,909],"medianRGB":[92.0,94.0,93.0],"Luma_P10_P50_P90_P99":[74.2,93.5,132.1,184.5],"lumaSD":25.4},{"box":[945,460,1129,562],"medianRGB":[85.0,87.0,81.0],"Luma_P10_P50_P90_P99":[63.2,86.2,116.2,130.6],"lumaSD":20.2}],"side/water":[{"box":[823,567,1006,614],"medianRGB":[47.0,64.0,55.0],"Luma_P10_P50_P90_P99":[45.7,59.8,94.2,152.4],"lumaSD":22.7},{"box":[691,392,726,415],"medianRGB":[45.0,66.0,63.0],"Luma_P10_P50_P90_P99":[58.1,61.2,65.2,68.1],"lumaSD":3.7}]}
+
+登记 2026-12-30T05:51:44.979757+08:00  29/29 项  17/17 份登记文件  空间指纹 cbe4aeafe0aa46541aaa69fe9087e20dc36adc68680e1b0381b287d2bb386073
+tools/schemas/drama-assets.schema.json  835c697658e99dd3bc4f995edcff0b9ed0ca3eab601b2f6ee6f7515745034d93  源数据读取时 ai_videos/xianjian_retake/_internal/asset_registry.json  a306476622011e6bb94402c870018c6150189534abb8710f2139adb1fe91d65b
+tools/schemas/environment-spaces.schema.json  948bc761dcc643bb6998bf1f2e59b6c987f745217ceeb7b5b135b5869f7a19b6  源数据读取时 ai_videos/xianjian_retake/_internal/environment_spaces.json  4ab5b529a94905f338829162f711299bcb653a32e8e9e98cd1e557f4350e2a9b
+clearwell  6b51268ea63c546b71adedcfaaadc881103763f44698589ab455df99273bce65  pending  已校准  ['外观与空间验收']
+poolside  768c71c940f1da24afd9c45d5dcde22e20fdf0020c2ecc02069bdae89b515c92  pending  已校准  ['外观与空间验收']
+ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/measurements/portals_north05_dress06_dress07.json  42eb86747e80870222afaf21862793e71da64951e2ed17955829479a3aa1fe27
+锚点和布局偏差（m） {"石池底":["石池底",[4.284,30.07368,0.017],0.0],"池岸":["前沿",[4.284,28.63618,0.142],0.0],"水阶":["水阶.001",[4.284,31.31218,0.1075],0.0],"池水":["水光",[4.284,30.07368,0.12802],2e-07],"白莲":["花茎",[3.66,29.52,0.032],0.0],"铜镜":["暗铜面",[4.284,32.251,1.491],0.0]}
+
+本机 Chrome 159.0.8154.113，入口 http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background，HTTP 200，首屏等待 74.937 s，放大 30 次，去重图像正文对照 24/24。仅检查本实例。
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background&space=shuiyue&instance=shuiyue
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background&space=shuiyue.clearwell&instance=shuiyue
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=clearwell&instance=shuiyue
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=poolside&instance=shuiyue
+下载 shuiyue.json  36503 bytes  0b17bb85ab8575ee42b754767b67cc07fadf2e1c58c36f9e09e1272a6b39404a  match=True
+下载 shuiyue.blend  225709642 bytes  063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d  match=True
+载入影像 32 个文件源，未打包路径、缺图和链接库均为空。实例项目和网页临时下载字节对应。仅实开原工程。下载临时副本未留存。
+
+输入逐文件 SHA256 · 字节 · 仓库相对路径
+349f35e140e3b08b4061aeb19fda348805d8d62bab1313c406446326fabb09ef  176528  ai_videos/xianjian_retake/0_research/game_capture/_internal/_internal/s020_s119/ch22/before283.rpg
+063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d  225709642  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue.blend
+0b17bb85ab8575ee42b754767b67cc07fadf2e1c58c36f9e09e1272a6b39404a  36503  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_map.json
+57c30dcb50940ab356bd21606025bfdf2d49d647fc3873bc3dd3f63da74c60dd  704821  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_technical.json
+475e1d2c120f48d2f1e5adf59eb3aebb473d587872b2068ce90fa0efb9a7d1e4  307876  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/traversal/baths283/survey.json
+b595b9b2361c479ea78901d2fc6f62236c6293694405a86fcfec21ae3f838a4a  4584  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_evaluation.json
+3f512b776dfdcbe3d9f0bda4e39eaf40f1a8634a3766f4fa528f15d3b4c45b52  147267  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/course_pool.jpg
+0f599dea381dda9aaf8be1d4baa093f07a6d9ef1ef069663efb6f4fd2bda6bc2  218759  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/course_pool_step.jpg
+1e64a21ad725cf08470b0c2a5b27e8869c5d3eea5c5a619b888f202c7668a8f8  219187  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/practice_shuiyue_1152/clearwell_wide.jpg
+ab78ef95c2df82769996435c56b3d0bd04803634f5300b6564555bffe945bba0  2729263  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd02/clearwell/front.png
+66484346e3f4c2a68417d63dadaa86f393abff2449385eaa752e379eba517dc6  2296631  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/clearwell/reverse.png
+3ceeea9c524b2220e36d705d0e7cf6959240695946f378c5c6c00238b1491cd6  2761593  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd02/clearwell/side.png
+b828a657bc0f6b57b3baea66b3b09b98e4f24862d7f2d5a9e9e3a1eb48e024c0  2696082  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd02/clearwell/wide.png
+de8b26c1faefacdb5cefaf6c36a3772c75ecc9fe8f65d10ff8b3ed4353f64039  2651394  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd02/clearwell/plan.png
+a71320cf079108c7b77be15ebb9c1e19010ed45c356d7c7b21cd1783b44729c4  211883  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/clearwell_front.jpg
+a6626aa3da6755c2aa56eedeb1cc3e78326e85cf4ae317208e3fb8a2bebad415  211348  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/clearwell_reverse.jpg
+67e0bdeeb4311ee30a60303f8f45d851076df2fe14ce917c929eb4f1efceecbe  215563  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/clearwell_side.jpg
+a973e3662aa762ca7e178a4417ade924e1d84fddae7ba2a3d66f70157c77c7e3  214504  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/clearwell_wide.jpg
+85f6bcfbebcf478560dfe57bfae94bc503cbea831cc5a7c57a2ab0a23e56bb26  255956  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/clearwell_plan.jpg
+9d2d9dbb0c4c518723ae4718bb1217103412bc2f60c0cdc5a2ae5c859c83c4ea  2372500  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd01/poolside/front.png
+0d9e739b50bc2df2f226bd47ca70f5235f761e15bb068a57db62a78f8c2bc580  2481849  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd08/poolside/reverse.png
+9ea5cff3ab99fc245fd8106d593ff2ab2f0857e466787ea7e991bf7a8d6f8611  2442818  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd01/poolside/side.png
+68682b9822db442101b2047f412cdce991183e9066ec882ef5cf527ee3c23127  2606400  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd01/poolside/wide.png
+44f75dd8f3ae1fe7260c42f500a84be233621699c6eb40f989e5c03109725d20  2638418  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/photos/hd01/poolside/plan.png
+2fadf98a54567dbc3a45060ac4a8618300609b184eab2c0d8c5173d1c58ac609  198100  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/poolside_front.jpg
+db273c462ee661467376181365dce9e4f7e26e202fa14d88b9a1278a0bccf998  209627  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/poolside_reverse.jpg
+a760f3bba0cf1c9308956fcd024a903d7e1886ffc2120dd92d00d0fbbf2fb9a6  199440  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/poolside_side.jpg
+76f45b9d77046371f6fa3749267f6c7a1cf274d0d95ac15286db2f66f006ce31  205194  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/poolside_wide.jpg
+4e494aa034bfeb9896c62b9d4d37ee948eff7621103d97c34ee2bfd09dcb9b3a  323897  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/renders_shuiyue_1152/poolside_plan.jpg
+180b80313dac0f3f0a6079785adff1b674abe10ab6c308dc66d86cade5f10ccb  15930  ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/lod/shuiyue/inspection.json
+
+本次原始测量和页面记录 SHA256
+06331a76d4e4d1f26a75c2dd8c9dacd90fab122325e061b6d520c66e896c350f  input_checks.json
+b7bc3e8d91fbf86aea4db2fed3e06df00588b6e5da7f09fbe5319ca3b2590757  scene_inventory.json
+6217f37dd825fbea1311c27050ff3dff81fc516c8b541c9894b202385b4a70a2  mesh_checks.json
+e4303a952e5273332b4f4baf543ed95fa58225dede1f6f737ffbf1d7a9afc068  section_tests.json
+d2a29ec86ea30a636aa604c78d1d021b9eee2fd3a492763098596e84a9fc5308  support_checks.json
+d6ac9c72fc31868c4dad36c442c209b11fa4185c13c51392e434c870aff6ac56  view_metrics.json
+3e1dbb396b545132f214463bcb6fda6b356304256fc61843403bc745d0d5c4b3  tone_crosscheck.json
+59dda4e0cfa49d57507e198162c769807cbb65384915d52d06653b809b974cb7  registry_checks.json
+71d5905972926e975888d2cdae56ec10903678f9147b97239efb00e8ac025c39  page_test1.json
+bf42a5e97417238f187595dbb570b32bbe46991d6d851f70124a9fd5abad49ff  sidebar_check.json
+442f193e4cd25bbe0540fa115136e0b8637227b11e8e63176f91ae738fdee3f3  tread_checks.json
+6f27028234630e827b9ee4e06886484de73218526b592ae6e593a22d5ec99c96  approach_checks.json

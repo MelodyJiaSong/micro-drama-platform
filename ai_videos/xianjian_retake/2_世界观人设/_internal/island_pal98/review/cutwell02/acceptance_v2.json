@@ -1,0 +1,62 @@
+{
+  "instance": "shuiyue_cut",
+  "space": "shuiyue.clearwell",
+  "items": [
+    {
+      "status": "通过",
+      "evidence": "route1/00010、00020、00039，route2/00023、00039、00075 等实机 PNG 及 observations.md，孔口和池位据 cut_clearwell 的正反与俯图并查工程。可达侧室和外廊，池心禁直穿。实机是常态，借药增加的药板与南移的镜在本卡 limitations 中明确列作推定，不能反标为原著。",
+      "issue": "无",
+      "retest": "路线或地标更动时从同档分别进两门、绕池、上台后转回，核实机与工程相对方向。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，详见 qa.json 与 schema.json。地图 21，22 章 before283 349f35e140e3b08b，盲基线 2bcba2be7ac703bf"
+    },
+    {
+      "status": "通过",
+      "evidence": "cast.json 的 gates、qa.json 的 walks、passage.json 的 traverse 与俯图。东廊 2.390 × 3.2265，侧室门 1.363 × 2.7805 米。四段 267 个站点，北沿另在 Y=31.86 取 122 个点。",
+      "issue": "无",
+      "retest": "改门、地面、池沿或墙体时核对两立挺内侧、实测地面至梁底，复测四段与池北窄道。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，详见 qa.json 与 schema.json。实走网格 5a1c129386a91521，工程对照 94abbe29425d08d3"
+    },
+    {
+      "status": "通过",
+      "evidence": "blender.json 的 anchors、objectsLocal，qa.json 的 anchors、cast，正反与俯视对照。北墙三组双层板，每层五瓶，30 瓶实查。单板 2.308 × 0.184 米，板顶高 1.280、1.798 米。铜镜移至两门间 (3.35216,26.547,1.491)，池北无第二镜。接戏瓶 .044 的使用空间见下。",
+      "issue": "无。此项核实体数量、方位和可达性，写实定装外形与图组连续性见第 4、5 项。",
+      "retest": "若动实体，重数并量取镜、池、踏面、花茎及当前状态可用道具，核净空及邻室界线。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，详见 qa.json 与 schema.json。cut_enter、cut_medicine、cut_outward 和 north.json"
+    },
+    {
+      "status": "未通过",
+      "evidence": "cut_clearwell 五向原件与同名工程对照，blender.json 的 materials 和 lights。水材质 IOR 1.333、透射 0.84，铜叶金属度 0.66、粗糙度 0.395。有材质节点与灯，仍须按实际画面核表面。",
+      "issue": "cut_clearwell_front、side 与 cut_medicine 对照，登记和原图的深褐药板在工程为浅白蜡木，深色支撑也外露。cut_clearwell_reverse 的铜镜从能反出墙窗的镜面变为暗褐圆片。两侧高窗照出的湿灰细砖与石沿，在工程为大块浅砂面，正向看不到对应的投光与石缝比例，影响同一处定装的明暗关系。",
+      "retest": "明确以实机浅砂地和所选定装的哪种分缝、镜材、表面为准，统一材质与定装。相同曝光、相同机位比正、侧、反打和近景，核镜面反射、石材纹理尺度及高窗明暗。另比板色与登记。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，cut_clearwell 五向 hd01。各文件完整 SHA-256 见本目录 schema.json 的 inventory 和 photos。用 36 毫米传感器的登记相机，光源与着色参数见 blender.json"
+    },
+    {
+      "status": "未通过",
+      "evidence": "cut_clearwell 的正反、侧、广角和俯图逐对检查，附 cut_medicine, cut_outward, cut_enter, +cut_clearwell_side。原图单幅水光、深浅层次可读，问题在变化机位后的陈设与近景。",
+      "issue": "cut_clearwell_front、side、wide 原图的药瓶为细长颈，cut_medicine 与工程为短颈木塞，镜头贴近后外形改变。反打镜框加大且出现四片饰件，工程直径约 0.626 米的镜面配细素框。方池反打原图窄门内是浅席、宽门远端有台阶，俯图及实机、工程对应窄门落地处是红毯，工程宽门为平廊。多视图无法作为同一布景连续使用。",
+      "retest": "固定门后地面、深处走廊、莲花色位、台阶轮廓和镜框，沿俯图换向核验。选一套药瓶及木塞形制，和实物细节图并排复核。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，cut_clearwell 五向 hd01。各文件完整 SHA-256 见本目录 schema.json 的 inventory 和 photos。以五向成组和细节图为准，原图、对照逐文件见 evidence.txt"
+    },
+    {
+      "status": "通过",
+      "evidence": "cast.json、qa.json、north.json、passage.json，及 +cut_clearwell_side。1.62 与 1.74 米替身脚底均落地。水阶取瓶点 (4.844,31.69) 采用 0.32 米半径转身无阻，后退贴墙会碰板。cut_clearwell_side 两人眉心归一化横坐标 0.384、0.695，视线无遮挡。反打仅作空景或蓝替身近景。",
+      "issue": "无阻断。限单人通过池北，禁止把窄道当作双人转身区。",
+      "retest": "几何或相机变化后重跑门、通道、踏面、替身视线、转身与虚拟反打，适用时复查接戏物件触及。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，详见 qa.json 与 schema.json。真人尺度静态检查，技术资料 dc155069fb094a43，手部动作和连续表演不计"
+    },
+    {
+      "status": "通过",
+      "evidence": "schema.json、qa.json、seen.json。登记、空间强模型及父子引用有效。5/5 张原图逐份校验 Codex 请求与原件，21 份清单材料均匹配。LOD0–3 摘要一致，机位、状态与现场实测分列。",
+      "issue": "无。当前签核另列。借药继承首访空间，environment_surveys 未另列该状态，临设以当前登记和实测判读。",
+      "retest": "更换任一指针、图像、工程或共同依赖后跑 navigation_registry、verify_file，核版本、主图、状态、坐标与四级摘要。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，cut_clearwell 五向 hd01。各文件完整 SHA-256 见本目录 schema.json 的 inventory 和 photos。清单 baa771a36753948c，LOD 校验 3521cb03434f2dd9"
+    },
+    {
+      "status": "通过",
+      "evidence": "web.json、links.json、zoom.json、local_media.json。8766 逐层进入，5/5 张大窗与源地址一致。实例下载 206254087 字节及布局 3953 字节，两份 SHA 与实测一致。Blender 5.2.3 LTS 只读打开，无丢失外链。",
+      "issue": "无。页面测试图按钮受复核状态控制，未将该按钮记作已测。",
+      "retest": "复核挂接后在正式机位卡实点模型与替身图大窗。工程变化时再下载核摘要，重查链接库、贴图、机位归属。",
+      "depends": "shuiyue_cut/dress02 工程 6ce7c17d54c02ac2、布局 f020cc4a83022bd2，cut_clearwell 五向 hd01。各文件完整 SHA-256 见本目录 schema.json 的 inventory 和 photos。127.0.0.1:8766，Chrome 无头 1440 × 900，Blender -b -t 3"
+    }
+  ]
+}

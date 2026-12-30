@@ -1,0 +1,62 @@
+{
+  "instance": "maze_six",
+  "space": "maze.mazepost",
+  "items": [
+    {
+      "status": "未通过",
+      "evidence": "route1/00000.png、00006、00015、00016、00019、00027，route2/00005.png、00007、00008、00049、00089，两路 walk.json 和 baseline.md，six_mazepost_plan、six_mazepost_wide，static_analysis.json 及本表图组。第一路 00000、00006 与第二路 00007 显示北侧接驳、局部短桩列、台心四格和来向细叶，三侧橙垫可见。工程 v=2…8 的七个轴点已有连续柱顶，台前 v=22 与中段 v=0 尚断。",
+      "issue": "俯视原图在台与叶之间留出一圈开水，三处贴台接驳和来路不见，台北另有实机该处没有的折角密桩。正反侧原图都无法把短桩、接驳和踏板放回同一方位。不能由这组图辨清从哪片叶回台。",
+      "retest": "按第一路 00000→00006 和 00015→00016 复核接驳两端，再按第二路 00007 核三侧橙垫、南向叶带、短桩列与未开缺口，五向不得提前贯通。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，基线@53ced70d897e38ec，存档@3a336a973cde，两路@c7b7f5d3999f/2d9868e79cce，mazepost@3802fa0c628b1599（hd01/hd01/hd01/hd01/hd01）。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 中 objects、grid、scans、ray，support.json 中 edge、aisle、allAxis。切角台 3.902×4.027 m，88/88 个格心有支承，轴上 20/45 个出水顶，实走和测网落点无阻挡冲突。接驳格 (90,21)、(90,10)、(90,11) 的承重点依次约 −0.070、−0.051、−0.057 m，双足完整支承方向为 13/24、13/24、14/24。实机跨段跳变按转运接口处理，不把中间水面当作可步行的桥。",
+      "issue": "无",
+      "retest": "工程或落点改变时，以实际支承面沿双列、台边及轴心重扫，量四砖、两端接缝、桥栏与替身。未开态应断开，开路态核 45 个顶面及桥口。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，空间@97ede5c12683bfa5，技术报告@c16563a1af92，测网@3ce5d040d8cd，评估@12b93b048d49，实测 geometry@a111a6a68fdaa846，双足 support@24cf6de1646592f5，场景射线 sight@1088d3076c6ecb41。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "contact.json 的 tileProperties，sight.json 的 ownership、near，static_analysis.json 及 six_mazepost_plan。当前工程守阵像部件为零，白衣像仍在，四块踏砖平齐，西、北、东接驳可见。相同格 (89,26) 的第二路 00007 和 00089 清楚显示三处橙垫在本态存在、进入图 19 后消失。本态的实物数量和相对位置有据。",
+      "issue": "无",
+      "retest": "若修改实物，查实际集合中守阵像、四砖正反朝向、三处接驳和台边净空，对照本存档可见范围，在对应状态复看俯视和侧面。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，基线@53ced70d897e38ec，存档@3a336a973cde，两路@c7b7f5d3999f/2d9868e79cce，contact@0151db5f25c91bcd，sight@1088d3076c6ecb41。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "geometry.json 的 material、sun 和 inspection.json 的 render，photometry.json。six_mazepost 各五向逐对打开，按同名原图和工程图比对。正向 Y′ 中位数 96.98 / 65.54，只作亮度描述。",
+      "issue": "原图偏冷湿，台面为密嵌石粒，石柱有苔边和暗水线。对照中台面为稀疏凸石覆盖大块棕底，桩顶色泽均平，水面与橙盘的反差远强于原图，同名机位间的亮部方向和粗细质感不一致。",
+      "retest": "以本表原图和同名机位作成对校准，固定几何、色彩管理和太阳方位，逐一核查卵石覆盖尺度、桩顶苔边、水线、薄叶厚度、反光及台心亮暗。改材质或灯光后重查受波及机位。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，mazepost@3802fa0c628b1599（hd01/hd01/hd01/hd01/hd01），geometry@a111a6a68fdaa846，photometry@caf19d494a161bcb。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "six_mazepost_reverse、six_mazepost_side 及本表五向、细节图。正反画面水平轴夹角 173.515°，正侧 85.483°。见 support.json 的 cameraDir、photometry.json 和报告图表。反向同一山口与实际回望叶带不可互换。",
+      "issue": "原图的薄雾与水面层次清楚，三种方向却反复出现同侧崖壁和相近山口。工程反打的草地截面和水上黑底、厚盘和细杆、近景中等距重复的切面石块都能直接进入成图，削弱实景尺度感。",
+      "retest": "以阵心、叶带、岸线和桥头作固定参照，先查正反侧是否同场绕行，再用广角和俯视查主次和连接。原生分辨率检查草坡底面、远山和近处叶杆、散石的尺度与接触。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，mazepost@3802fa0c628b1599（hd01/hd01/hd01/hd01/hd01），原件清点@d5a76b0c3e324f2f，详图 2 张。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 的 body、static、cameras，support.json 的 landing、angles、props，sight.json 的 views。替身高 1.740 m，转身外径 0.677 m，18/18 个实走本图落点可双足站立。坐卧按静态占位，six_mazepost_side 只作细部，其他四向可收全身。室外无门。北侧桥段两栏最窄 1.939 m，仅作远端衔接核对，不从当前缺口越水计通行。",
+      "issue": "无",
+      "retest": "改动支承或镜位时，在勘景替身父集合可见后按实测坐标复验双足、转身、坐卧占位与净空，再投影额胸踝核验广、中、近及反向。不要把裁头的侧向当作完整站姿。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，实测 geometry@a111a6a68fdaa846，双足 support@24cf6de1646592f5，场景射线 sight@1088d3076c6ecb41，静态复核@6d3af9e8623377f8。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "manifest_check.json、registration_check.json、version_check.json。清单 19/19 条原件相符，正式登记 15 处绑定，1 组五向共 5 原图加 5 对照及 2 细节，LOD0–3 和交接文件已验。送审横向扩展网格与本人同为 ch22/before247，图 18 重合 16/18。网格未列 (90,10)、(90,11)，本人按第一路原帧和 Blender 中对应支承补测，均非送审阻挡点。图 19 仅作切换边界。",
+      "issue": "无",
+      "retest": "仅在变更登记、清单或原件时重新校验目标状态、文件和图像回执，核对空间及机位指纹、网格来源、工程、布局、技术文件和四档 LOD。对本轮签名待补另走正式手续。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，空间@97ede5c12683bfa5，技术报告@c16563a1af92，测网@3ce5d040d8cd，评估@12b93b048d49，LOD@e69782bd5545，登记及清单复核@2f90824c7df4cea6。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    },
+    {
+      "status": "通过",
+      "evidence": "page_check.json 及 page_test.jsonl, refresh_test.jsonl, sidebar.jsonl，probe.log 与 inspection.json。左栏、实例层、区域和机位选择保持 maze_six，页面复开成功，5/5 张正式五向图、9/9 个对照区按钮均实际点开、解码并与路径和版本参数核对。下载 219255073 字节工程和 7066 字节布局吻合，Blender 5.2.3 LTS 打开，缺失依赖 0。",
+      "issue": "无",
+      "retest": "若版本或页面变化，从 8766 场景背景重进本实例，刷新石桩阵，左栏选每一机位，逐张点开五向和实测大窗。仅在实例层下两文件，核字节、SHA-256，再后台只读开工程。",
+      "depends": "maze_six / maze.mazepost · ch22/before247，banks01 maze_six.blend@11d8132a5734ba84，布局@fee1c9f38bdee157，maze_six_mazepost.json@a511eee0a5a7f8a2，mazepost@3802fa0c628b1599（hd01/hd01/hd01/hd01/hd01），页面实测@0028e5927831e656，开档@72a4cd74f4274997。全量摘要见 version_check.json、static_analysis.json 和 evidence.txt。"
+    }
+  ]
+}

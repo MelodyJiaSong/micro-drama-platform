@@ -1,0 +1,281 @@
+import sys,os,json,hashlib,math,collections,re,bpy
+from pathlib import Path
+from mathutils import Vector,Matrix
+from bpy_extras.object_utils import world_to_camera_view
+work=Path(sys.argv[-1])
+assert work.name in ('tomb04','buried04') and work.parent.name=='review'
+src=Path(bpy.data.filepath)
+s=bpy.context.scene
+assert src.stem==('tomb' if work.name=='tomb04' else 'tomb_after')
+def put(name,obj):
+ with (work/name).open('x',encoding='utf8') as f:json.dump(obj,f,ensure_ascii=False,indent=1,default=str)
+def xyz(a):return [round(float(c),6) for c in a]
+def get_bounds(o):
+ p=[o.matrix_world@Vector(c) for c in o.bound_box]
+ return [xyz([fn(c[k] for c in p) for k in range(3)]) for fn in (min,max)]
+def nm(o):return o.name if o else None
+def key(o):return re.sub(r'\.\d+$','',o.name)
+def info(o):
+ return dict(name=o.name,typ=o.type,origin=xyz(o.matrix_world.translation),bounds=get_bounds(o),dimensions=xyz(o.dimensions),hidden=[o.hide_viewport,o.hide_render,o.hide_get()],parent=nm(o.parent),collections=[c.name for c in o.users_collection],materials=[nm(m.material) for m in o.material_slots],properties={k:str(v)[:150] for k,v in o.items()},modifiers=[x.type for x in o.modifiers],points=len(o.data.vertices) if o.type=='MESH' else 0)
+layout=json.loads((src.parent/(src.stem+'_map.json')).read_bytes())['tomb']
+
+import numpy as np
+from mathutils.bvhtree import BVHTree
+dg=bpy.context.evaluated_depsgraph_get()
+def geom(o,base=False):
+ ev=o if base else o.evaluated_get(dg)
+ me=ev.data if ev.type=='MESH' else ev.to_mesh()
+ if me is None:return np.empty((0,3)),np.empty((0,3),dtype=np.int32)
+ p=np.empty(len(me.vertices)*3,dtype=np.float32)
+ me.vertices.foreach_get("co",p)
+ mat=np.array(o.matrix_basis if base and not o.parent else ev.matrix_world)
+ p=p.reshape(-1,3)@mat[:3,:3].T+mat[:3,3]
+ me.calc_loop_triangles()
+ f=np.empty(len(me.loop_triangles)*3,dtype=np.int32)
+ me.loop_triangles.foreach_get("vertices",f)
+ if ev.type!='MESH':ev.to_mesh_clear()
+ return p,f.reshape(-1,3)
+class Surfaces:
+ def __init__(self):
+  self.verts=[];self.faces=[];self.map=[];self.names=[];self.n=0;self.types=collections.Counter()
+ def add(self,o,p,f):
+  if len(f)==0:return
+  self.types[key(o)]+=len(f)
+  used,ids=np.unique(f.reshape(-1),return_inverse=True)
+  self.verts.append(p[used]);self.faces.append(ids.reshape(-1,3)+self.n);self.n+=len(used)
+  self.map.append(np.full(len(f),len(self.names),dtype=np.int32));self.names.append(o.name)
+ def build(self):
+  if not self.n:return
+  self.map=np.concatenate(self.map)
+  self.tree=BVHTree.FromPolygons(np.concatenate(self.verts).tolist(),np.concatenate(self.faces).tolist(),all_triangles=True)
+  self.verts=[];self.faces=[]
+ def cast(self,p,dr,lim):
+  a,n,j,dist=self.tree.ray_cast(Vector(p),Vector(dr),lim)
+  return [self.names[self.map[j]],xyz(a),round(dist,6)] if a is not None else None
+ def near(self,p,lim=2.5):
+  a,n,j,dist=self.tree.find_nearest(Vector(p),lim)
+  return [round(dist,6),self.names[self.map[j]],xyz(p),xyz(a)] if a is not None else [lim,'≥limit',xyz(p),None]
+ def stats(self):return dict(objects=len(self.names),triangles=len(self.map),group=self.types)
+ground=Surfaces();hard=Surfaces();leaves=Surfaces()
+proxies=bpy.data.collections['tomb · 墓道交接与祭奠']
+testers=list(proxies.objects);testnames={q.name for q in testers}
+rows=[]
+softwords=('林隙','林后细枝','叶片','蕨叶','林叶','稀疏树冠','冢草','草丛','草冢','野草','叶片','落叶','花朵')
+supportnames=('树下苔面','草甸与野径','殿周散水','墓园草地','西回转草径','东回转草径','墓道碎石','墓园草地北缘')
+for o in s.objects:
+ if o.type not in ('MESH','CURVE') or o.hide_render or o.hide_viewport or o.name in testnames:continue
+ part=o.get('part','')
+ a,b=get_bounds(o)
+ if b[1]<0 or a[1]>43.5 or a[0]>16 or b[0]<-16 or b[2]<-.1 or a[2]>3:continue
+ if a[1]<31.8 and b[1]<31.8 and a[0]>-11 and b[0]<11:continue
+ if '空气层' in o.name or '体积' in o.name or '雾气' in o.name or '外海及莲湖' in o.name:continue
+ if key(o) in supportnames:layer=ground
+ elif o.name.startswith(softwords) or part=='tomb.tuft':layer=leaves
+ else:layer=hard
+ if layer==leaves and b[2]<.10:continue
+ p,f=geom(o)
+ if len(f)==0:continue
+ if len(f)>800 or a[1]<32:
+  q=p[f]
+  low=q.min(axis=1);high=q.max(axis=1)
+  valid=(low[:,2]<3.15)&(high[:,2]>-.14)&(high[:,1]>0)&(low[:,1]<43.5)&(high[:,0]>-16)&(low[:,0]<16)
+  valid &= ((high[:,1]>31.75)|(low[:,0]<-11)|(high[:,0]>11))
+  f=f[valid]
+ layer.add(o,p,f)
+for t in (ground,hard,leaves):t.build()
+stats=dict(engine=bpy.app.version_string,scene=s.name,project=src.name,threads=s.render.threads,support=ground.stats(),solid=hard.stats(),foliage=leaves.stats())
+print('BVH', [(len(t.names),len(t.map))for t in (ground,hard,leaves)], flush=True)
+def support(x,y):
+ q=ground.cast((x,y,0.25),(0,0,-1),1.0)
+ return q[1][2] if q else None
+pbits=collections.defaultdict(list)
+castByName={}
+for o in testers:
+ p,f=geom(o,True)
+ if len(f)==0:continue
+ m=nm(o.active_material) or '-'
+ col='蓝' if o.name.endswith('.022') else '红' if o.name.endswith('.023') else m
+ pbits[col].append((o,p,f))
+ castByName[o.name]=dict(center=xyz((p.min(axis=0)+p.max(axis=0))/2),low=xyz(p.min(axis=0)),high=xyz(p.max(axis=0)),material=m,parent=nm(o.parent),props={k:str(v) for k,v in o.items()},hidden=[o.hide_viewport,o.hide_render],at=xyz(o.location))
+print('cast',[(n,len(v)) for n,v in pbits.items()],flush=True)
+assert len(testers)==46 and set(pbits)=={'蓝','红'}
+metrics={}
+people={}
+for label,parts in pbits.items():
+ proxy=Surfaces();touch={};joints={};allp=[]
+ for o,p,f in parts:
+  proxy.add(o,p,f);allp.append(p)
+  joints[key(o)]=xyz((p.min(axis=0)+p.max(axis=0))/2)
+  if '足' in o.name or '膝' in o.name:
+   probes=[]
+   for x,y,z in p:
+    h=support(x,y)
+    if h is not None:probes.append([round(float(z-h),6),[round(float(x),6),round(float(y),6),round(float(z),6)],h])
+   if probes:touch[o.name]=min(probes)
+ proxy.build()
+ people[label]=proxy
+ allp=np.vstack(allp)
+ pelvis=next((value for n,value in joints.items() if '胯' in n),joints.get('头部',xyz(allp.mean(axis=0))))
+ rad=np.linalg.norm(allp[:,:2]-np.asarray(pelvis[:2]),axis=1).max()
+ metrics[label]=dict(members=len(parts),low=xyz(allp.min(axis=0)),high=xyz(allp.max(axis=0)),size=xyz(np.ptp(allp,axis=0)),joints=joints,contact=touch,axis=pelvis,rotationRadius=round(float(rad),6),hardHits=len(proxy.tree.overlap(hard.tree)),floorHits=len(proxy.tree.overlap(ground.tree)),otherHits={n:len(proxy.tree.overlap(obj.tree))for n,obj in people.items() if label!=n})
+for name,m in metrics.items():
+ x,y,z=m['axis']
+ m['turnNearest']=min(hard.near((x,y,h*.02+.02))for h in range(95))
+ m['forearmToStone']={k:round(abs(37.2105-p[1]),5)for k,p in m['joints'].items() if '掌' in k}
+stats['people']=metrics
+stones=sorted([o for o in s.objects if key(o)=='矮碑'],key=lambda o:o.name)
+def queryBase(o):
+ a,b=get_bounds(o)
+ measures=[]
+ for j in range(13):
+  for k in range(7):
+   x=a[0]+(b[0]-a[0])*(.05+.9*j/12);y=a[1]+(b[1]-a[1])*(.05+.9*k/6)
+   z=support(x,y)
+   if z is not None:measures.append(round(a[2]-z,6))
+ return dict(bounds=[a,b],minGap=min(measures,default=None),maxGap=max(measures,default=None),samples=len(measures),front=xyz(o.matrix_world.to_quaternion()@Vector((0,-1,0))))
+stats['bases']={o.name:queryBase(o) for o in stones}
+stats['walls']={o.name:get_bounds(o)for o in s.objects if key(o) in ('北壁','池后石壁','丹房西墙','池东石壁') or o.name.startswith('北院埋石')}
+stats['anchors']={name:round((s.objects[val[0]].matrix_world.translation-Vector(val[1:])).length,7)for name,val in layout['anchors'].items()}
+stats['gridFit']=[]
+expected=[(72,-22)]+([(50,-23),(53,-26),(55,-22),(57,-26),(61,-26),(65,-26),(69,-22)] if src.stem=='tomb_after' else [])
+for st,(u,v) in zip(stones,expected):
+ x,y,_=st.matrix_world.translation
+ stats['gridFit'].append([st.name,[u,v],round(x,5),round(y,5),round(x-1-.61*(u-72),6),round(y-37.277+.65*(v+22),6)])
+put('body_refined.json',stats)
+print('body done',flush=True)
+
+
+def region(path,r=.285,dx=.045,dh=.055,height=1.82):
+ pts=[];length=0
+ for aa,bb in zip(path,path[1:]):
+  L=math.dist(aa,bb);n=max(1,math.ceil(L/dx))
+  pts.extend([(aa[0]+i*(bb[0]-aa[0])/n,aa[1]+i*(bb[1]-aa[1])/n) for i in range(n)])
+  length+=L
+ pts.append(path[-1])
+ elev=[];miss=[];near=[];hits=[];lighthits=[];over=[];foot=[]
+ for x,y in pts:
+  h=support(x,y)
+  if h is None:miss.append([x,y]);continue
+  elev.append(h)
+  for j in (0,1,2,3):
+   if support(x+math.cos(j*math.pi/2)*.21,y+math.sin(j*math.pi/2)*.21) is None:foot.append([x,y])
+  nearest=min(hard.near((x,y,h+.07+t*(height-.07)/math.ceil((height-.07)/dh)),1.45) for t in range(math.ceil((height-.07)/dh)+1))
+  near.append(nearest)
+  if nearest[0]<r:hits.append(nearest)
+  ov=hard.cast((x,y,h+.075),(0,0,1),2.55)
+  if ov:over.append(ov)
+  if any(leaves.near((x,y,h+t),r)[0]<r for t in [.55,.87,1.2,1.55,1.77]):lighthits.append([round(x,3),round(y,3)])
+ return dict(path=path,stepMax=dx,verticalStepMax=dh,radius=r,height=height,length=round(length,4),centerSamples=len(pts),centerNoSupport=len(miss),offsetNoSupport=len(foot),elevation=[min(elev,default=None),max(elev,default=None)],step=max([abs(t-v)for t,v in zip(elev,elev[1:])],default=0),nearest=min(near,default=None),collisions=len(hits),collisionNames=collections.Counter(p[1]for p in hits),lowestRay=min(over,key=lambda a:a[2]) if over else None,overheadRayLimit=2.55,foliageNear=len(lighthits))
+paths={
+'eastFromGate':[(14.05,1.5),(14.05,31.8),(13.8,34.18),(6.5,34.18),(2.21,35.916)],
+'westFromGate':[(-14.05,1.5),(-14.05,32.8),(-12.8,34.235),(-9.675,34.235),(-7.235,34.235),(-4,35),(0,35.9),(.897,36.153)],
+'westSouth':[(-9.675,34.235),(-7.235,34.235)],
+'westNorth':[(-9.675,35.165),(-7.235,35.165)],
+'westBlocked':[(-9.675,34.7),(-7.235,34.7)],
+'betweenRows':[(-13.44,39.38),(-11.4,39.21),(-8.6,39.21),(-5.5,39.21),(-2,39.21),(1.92,39.21)],
+'oldEast':[(2.21,35.916),(2.21,37.3),(2.21,39.5),(1,40.25)],
+'oldWest':[(.897,36.153),(.08,36.83),(.08,38.8),(.09,39.4),(1,40.25)],
+'oldApproach':[(1,33.18),(1,36.82)],
+'grassTurn':[(2.21,35.916),(2.21,35.916)],
+'clearSpace':[(.5,35.65),(2.8,35.65),(2.8,36.55),(.5,36.55),(.5,35.65)]
+}
+for o in stones:
+ x,y,_=o.matrix_world.translation
+ paths['access-'+o.name]=[(x,y-1.04),(x,y-.53)]
+paths['betweenBypass']=[(-13.44,39.83),(-12.42,39.83),(-11.7,39.64),(-11.38,39.32),(-10.8,39.18),(-8.25,39.18),(-5.5,39.18),(-2,39.18),(1.92,39.18)]
+paths['betweenBypassB']=[(-13.78,39.98),(-12.1,39.98),(-11.72,39.85),(-11.5,39.45),(-11.1,39.15),(-10,39.15),(-8,39.15),(-3.67,39.15),(-2.2,39.15),(-.3,39.15),(2,39.15)]
+paths['westFrontToGate']=[(-13.83,34.1),(-13.79,35.67),(-13.79,38.56),(-13.78,39.98)]
+paths['rightPair']=[(.08,36.71),(.08,38.78)]
+paths['oldPoseShift']=[(.897,36.153),(.897,36.793)]
+paths['crossInFront']=[(-13.8,35.62),(-7.68,35.66),(-6.88,35.62),(-5.4,35.62),(-2,35.62),(3.1,35.62)]
+flow={n:region(q,.285,.038,.04) for n,q in paths.items()}
+flow['samplesAtTrees']={}
+for n,x,y in [(0,-2.965,38.325),(1,4.965,36.095),(2,-8.455,34.70),(3,-6.015,36.56),(4,-.525,40.275),(5,3.745,39.625),(6,6.795,37.675),(7,7.405,37.025),(8,3.135,38.975)]:
+ flow['samplesAtTrees'][n]=min(hard.near((x,y,t))for t in (.12,.25,.45,.62))
+put('circulation_refined.json',flow)
+print('flow',[(n,v['collisions']) for n,v in flow.items()if 'collisions' in v],flush=True)
+
+
+res={}
+res['additionalSupport']={n:get_bounds(s.objects[n])for n in ground.names if key(s.objects[n]) in ('树下苔面','草甸与野径')}
+res['stone_seats']={}
+for k,o in enumerate(stones):
+ a,b=get_bounds(o)
+ mound=s.objects['覆土'+o.name[2:]]
+ p,f=geom(mound);q,t=geom(o)
+ peak=p[p[:,2].argmax()]
+ lo=Surfaces();lo.add(mound,p,f);lo.build()
+ so=Surfaces();so.add(o,q,t);so.build()
+ loMin=min(float(v[1])for v in p if v[2]>-.022 and v[2]<.1)
+ heights=[lo.cast((x,y,.6),(0,0,-1),1)for x in np.linspace(a[0],b[0],31) for y in np.linspace(a[1],b[1],16)]
+ h=[v[1][2] for v in heights if v]
+ res['stone_seats'][o.name]=dict(moundMinY=round(loMin,6),stoneBack=b[1],overlapFacePairs=len(so.tree.overlap(lo.tree)),supportUnderSamples=len(h),highestMoundUnderBack=max(h,default=None),moundPeak=xyz(peak),moundBox=get_bounds(mound))
+res['faceContacts']={}
+for col,parts in pbits.items():
+ hitPairs=collections.Counter()
+ t=people[col]
+ for i,j in t.tree.overlap(ground.tree):hitPairs[(t.names[t.map[i]],ground.names[ground.map[j]])]+=1
+ dense={}
+ for o,p,f in parts:
+  if p[:,2].min()>.16:continue
+  bodyPart=Surfaces();bodyPart.add(o,p,f);bodyPart.build()
+  vals=[];low=p.min(axis=0);high=p.max(axis=0)
+  for x in np.arange(low[0]+.0005,high[0],.0015):
+   for y in np.arange(low[1]+.0005,high[1],.0015):
+    h=bodyPart.cast((x,y,-.18),(0,0,1),.45)
+    if h is None:continue
+    floor=ground.cast((x,y,.25),(0,0,-1),1.0)
+    if floor:vals.append((round(h[1][2]-floor[1][2],6),round(float(x),5),round(float(y),5),floor[0]))
+  if vals:dense[o.name]=dict(n=len(vals),minimum=min(vals),under=sum(v[0]<0 for v in vals))
+ res['faceContacts'][col]=dict(meshPairs=[[a,b,n]for (a,b),n in hitPairs.items()],samples=dense)
+def combined(objlist,offset=(0,0,0),rotation=None,axis=None):
+ t=Surfaces()
+ for o,p,f in objlist:
+  if rotation is not None:
+   p=(p-axis)@rotation.T+axis
+  t.add(o,p+offset,f)
+ t.build()
+ return t
+redAxis=np.array(metrics['红']['axis'])
+res['rotation']=[]
+for deg in range(0,360,15):
+ v=np.array(Matrix.Rotation(math.radians(deg),3,'Z'))
+ q=combined(pbits['红'],rotation=v,axis=redAxis)
+ res['rotation'].append([deg,len(q.tree.overlap(hard.tree)),len(q.tree.overlap(people['蓝'].tree))])
+res['approach']=[]
+for shift in (.0,.32,.54,.64):
+ q=combined(pbits['蓝'],offset=np.array([0,shift,0]))
+ joint=np.array(metrics['蓝']['joints']['右掌'])+np.array([0,shift,0])
+ head=Vector(metrics['蓝']['joints']['眉心'])+Vector((0,shift,0))
+ mark=Vector((1,37.2103,.31))
+ res['approach'].append(dict(advance=shift,palm=xyz(joint),palmToFace=float(37.2105-joint[1]),rayToFace=hard.cast(joint,(0,1,0),2.),hardIntersections=len(q.tree.overlap(hard.tree)),redIntersections=len(q.tree.overlap(people['红'].tree)),eyeToText=hard.cast(head,(mark-head).normalized(),(mark-head).length-.002)))
+res['rest']={}
+for k,box in [('sit',(.3,1.13,35.54,36.4)),('lie',(.24,2.38,35.46,36.30))]:
+ x0,x1,y0,y1=box
+ test=[(x,y,support(x,y))for x in np.arange(x0,x1,.04)for y in np.arange(y0,y1,.04)]
+ test=[(x,y,h)for x,y,h in test if h is not None]
+ res['rest'][k]=dict(box=box,n=len(test),flatness=round(max(t[2]for t in test)-min(t[2]for t in test),6),upBlocked=sum(bool(hard.cast((x,y,h+.06),(0,0,1),1.82))for x,y,h in test))
+def medium(eye,look,lens):
+ z=Vector(look)-Vector(eye)
+ r=z.to_track_quat('-Z','Y').to_matrix()
+ m=np.array(r);data={}
+ for label,parts in pbits.items():
+  p=np.vstack([q for _,q,_ in parts])
+  view=(p-eye)@m
+  xy=.5+view[:,:2]/(-view[:,2:])*lens/np.array([36,20.25])
+  heads={}
+  for n in ('头部','左足','右足','双肩'):
+   q=np.array(metrics[label]['joints'][n])-eye
+   heads[n]=dict(hard=hard.cast(eye,q,np.linalg.norm(q)-.01),leaves=leaves.cast(eye,q,np.linalg.norm(q)-.01),other=people['红' if label=='蓝' else '蓝'].cast(eye,q,np.linalg.norm(q)-.01))
+  data[label]=dict(lo=xyz(xy.min(axis=0)),hi=xyz(xy.max(axis=0)),rays=heads)
+ return dict(eye=eye,target=look,lens=lens,sensor=36,ratio='16:9',subjects=data,clearance=hard.near(eye))
+res['medium']=[medium(*v) for v in [((1.48,33.30,1.21),(1.44,36.44,.85),23.),((1.42,33.53,1.3),(1.43,36.18,.88),25.),((1.58,40.47,1.55),(1.51,36.32,.82),33.)]]
+res['layoutFree']={}
+for y in (34.235,34.7,35.165,36.152,38,39.21):
+ vals=[];p0=(.08,y,.26)
+ for heading in ((1,0,0),(-1,0,0)):
+  vals.append(hard.cast(p0,heading,20))
+ res['layoutFree'][str(y)]=vals
+put('physical.json',res)
+print('contact test done',flush=True)
+

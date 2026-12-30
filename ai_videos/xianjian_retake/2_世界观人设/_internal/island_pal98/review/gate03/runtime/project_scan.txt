@@ -1,0 +1,58 @@
+import bpy,os,math,json,datetime,sys,collections,re,mathutils
+from pathlib import Path
+from mathutils import Vector
+targets=list(map(Path,json.loads(os.environ['PAL_MEASURE_DIRS'])))
+kits=[json.loads(Path(x).read_bytes()) for x in json.loads(os.environ["PAL_KITS"])]
+s=bpy.context.scene
+B=bpy.data
+def vec(a,d=5):return [round(float(v),d) for v in a]
+def box(o):
+ coords=[o.matrix_world@Vector(v)for v in o.bound_box]
+ return [vec(map(min,zip(*coords))),vec(map(max,zip(*coords)))]
+def save(i,d):
+ fn=targets[i]/(os.environ["PAL_MEASURE_KEY"]+'.json')
+ meta=dict(blender=bpy.app.version_string,sessionTime=datetime.datetime.now().astimezone().isoformat(),threads=s.render.threads,space=kits[i]['space'],instance=kits[i]['instance'],file=B.filepath,sha256=os.environ["PAL_SHA"],scene=s.name,unit=[s.unit_settings.system,s.unit_settings.scale_length],realFileVersion=list(B.version))
+ with fn.open('x',encoding='utf8') as f:json.dump({**meta,**d},f,ensure_ascii=False,indent=1)
+ print('SAVED',fn,flush=True)
+print('scene',s.name,len(B.objects),flush=True)
+paths=bpy.utils.blend_paths(absolute=True,packed=False,local=False) if hasattr(bpy.utils,'blend_paths') else [bpy.path.abspath(o.filepath) for g in (B.images,B.fonts,B.libraries,B.movieclips,B.sounds,B.volumes,B.cache_files) for o in g if o.filepath and not getattr(o,'packed_file',None) and not o.filepath.startswith('<')]
+missing=[p for p in paths if p and not Path(p).exists()]
+def pbr(m):
+ t=m.node_tree
+ if not t:return {'base':vec(m.diffuse_color)}
+ out={}
+ for n in t.nodes:
+  if n.type=='BSDF_PRINCIPLED':
+   for a in ['Base Color','Metallic','Roughness','IOR','Normal','Transmission Weight']:
+    v=n.inputs.get(a)
+    if v:out[a]=[l.from_node.name for l in v.links] or (vec(v.default_value)if hasattr(v.default_value,'__len__') else round(v.default_value,5))
+  elif n.type=='TEX_IMAGE' and n.image:out.setdefault("textures",[]).append([n.image.name,vec(n.image.size),n.image.colorspace_settings.name,bool(n.image.packed_file)])
+  elif n.type=='MAPPING':out.setdefault('mapping',[]).append([vec(n.inputs['Scale'].default_value),[x.from_socket.name for x in n.inputs['Vector'].links]])
+  elif n.type in ['NORMAL_MAP','BUMP']:out.setdefault("normals",[]).append([n.type,n.inputs['Strength'].default_value])
+ out['nodes']=dict(collections.Counter(n.type for n in t.nodes))
+ return out
+rg=[[],[]]; mat=[set(),set()]
+groups={}
+for c in B.collections:groups[c.name]=(len(c.objects),c.hide_viewport,c.hide_render)
+for o in s.objects:
+ if o.type in ['MESH','FONT','CURVE','SURFACE','EMPTY','ARMATURE']:
+  lo,hi=box(o)
+  if lo[0]>12 or hi[0]<-12 or hi[1]<-14 or lo[1]>12 or lo[2]>14:continue
+  ms=[a.material.name if a.material else None for a in o.material_slots]
+  row=[o.name,lo,hi,[c.name for c in o.users_collection],o.hide_viewport,o.hide_render,ms,o.type,len(o.data.polygons)if o.type=='MESH'else (o.data.body if o.type=='FONT'else None)]
+  if lo[1]<2.1:rg[0].append(row);mat[0].update(ms)
+  if hi[1]>-.75 and lo[0]<4.3 and hi[0]>-4.3:rg[1].append(row);mat[1].update(ms)
+lights={o.name:[o.data.type,vec(o.matrix_world.translation),vec(o.matrix_world.to_quaternion()@Vector((0,0,-1))),o.data.energy,vec(o.data.color),o.hide_render] for o in s.objects if o.type=='LIGHT'}
+for i,k in enumerate(kits):
+ layout=json.loads(Path(k['layout']['path']).read_bytes())
+ cams={}
+ for cn in k['cameras']:
+  for title,t in layout[cn]['views'].items():
+   nm=t['camera']
+   cam=s.objects.get(nm)
+   if cam is None:cams[nm]=False;continue
+   eye=cam.matrix_world.translation
+   look=cam.matrix_world.to_quaternion()@Vector((0,0,-1))
+   cams[nm]=dict(eye=vec(eye),look=vec(look),type=cam.data.type,lens=cam.data.lens,near=cam.data.clip_start,span=cam.data.ortho_scale,sensor=cam.data.sensor_width,shift=[cam.data.shift_x,cam.data.shift_y],deltaEye=(eye-Vector(t['eye'])).length,deltaLook=(look-(Vector(t['target'])-Vector(t['eye'])).normalized()).length,deltaLens=cam.data.lens-t['lens'],deltaClip=cam.data.clip_start-t['near'],deltaSpan=cam.data.ortho_scale-t['span'] if t['span'] else 0)
+ mats={m.name:pbr(m) for m in B.materials if m.name in mat[i]}
+ save(i,dict(objects=len(s.objects),collections=groups,world=[s.world.name,vec(s.world.color),[n.type for n in s.world.node_tree.nodes]if s.world.node_tree else []],render=[s.render.engine,s.view_settings.view_transform,s.view_settings.look,s.view_settings.exposure,s.view_settings.gamma,s.render.resolution_x,s.render.resolution_y],cameras=cams,geometryLegend="name,low,high,groups,disabledViewport,disabledRender,materials,type,polyCountOrText",region=rg[i],materials=mats,lights=lights,external=paths,missing=missing,libraries=[lib.filepath for lib in B.libraries],packedImages=sum(1 for im in B.images if im.packed_file),images=len(B.images),frames=[s.frame_start,s.frame_end,s.frame_current]))

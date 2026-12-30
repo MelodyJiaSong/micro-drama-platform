@@ -1,0 +1,42 @@
+import sys,os,json,hashlib,math,collections,re,bpy
+from pathlib import Path
+from mathutils import Vector,Matrix
+from bpy_extras.object_utils import world_to_camera_view
+work=Path(sys.argv[-1])
+assert work.name in ('tomb04','buried04') and work.parent.name=='review'
+src=Path(bpy.data.filepath)
+s=bpy.context.scene
+assert src.stem==('tomb' if work.name=='tomb04' else 'tomb_after')
+def put(name,obj):
+ with (work/name).open('x',encoding='utf8') as f:json.dump(obj,f,ensure_ascii=False,indent=1,default=str)
+def xyz(a):return [round(float(c),6) for c in a]
+def get_bounds(o):
+ p=[o.matrix_world@Vector(c) for c in o.bound_box]
+ return [xyz([fn(c[k] for c in p) for k in range(3)]) for fn in (min,max)]
+def nm(o):return o.name if o else None
+def key(o):return re.sub(r'\.\d+$','',o.name)
+def info(o):
+ return dict(name=o.name,typ=o.type,origin=xyz(o.matrix_world.translation),bounds=get_bounds(o),dimensions=xyz(o.dimensions),hidden=[o.hide_viewport,o.hide_render,o.hide_get()],parent=nm(o.parent),collections=[c.name for c in o.users_collection],materials=[nm(m.material) for m in o.material_slots],properties={k:str(v)[:150] for k,v in o.items()},modifiers=[x.type for x in o.modifiers],points=len(o.data.vertices) if o.type=='MESH' else 0)
+layout=json.loads((src.parent/(src.stem+'_map.json')).read_bytes())['tomb']
+
+print('Inventory',bpy.app.version_string,s.name,len(s.objects), flush=True)
+ls=dict(version=bpy.app.version_string,build=bpy.app.build_hash.decode(),project=src.name,projectSHA256=hashlib.sha256(src.read_bytes()).hexdigest(),scene=s.name,scenes=[(x.name,len(x.objects)) for x in bpy.data.scenes],users=[nm(x) for x in bpy.data.libraries],paths=sorted(set(bpy.utils.blend_paths(absolute=True,packed=False))),images=[(x.name,x.source,x.filepath,bool(x.packed_file)) for x in bpy.data.images],fonts=[(x.name,x.filepath,bool(x.packed_file)) for x in bpy.data.fonts],units=[s.unit_settings.system,s.unit_settings.scale_length],objects=len(s.objects),types=collections.Counter(o.type for o in s.objects),camera=nm(s.camera),threads=[s.render.threads,s.render.threads_mode],view=[s.view_settings.view_transform,s.view_settings.look,s.view_settings.exposure,s.view_settings.gamma],engine=s.render.engine,resolution=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],world=nm(s.world),props={k:str(v)[:140] for k,v in s.items()})
+ls['layers']=[(q.name,q.hide_render,q.hide_viewport,len(q.objects))for q in bpy.data.collections if re.search('tomb|墓|替身|测试|站位|校核|演练|比例',q.name)]
+ls['lights']=[(o.name,o.data.type,o.data.energy,xyz(o.data.color),xyz(o.location),xyz(o.rotation_euler),o.hide_render)for o in s.objects if o.type=='LIGHT' and (o.data.type=='SUN' or o.location.y>20)]
+ls['anchors']={t:info(s.objects[lsn[0]]) for t,lsn in layout['anchors'].items() if lsn[0] in s.objects}
+objs={};counts=collections.Counter()
+for o in s.objects:
+ if o.type not in {'MESH','FONT','CURVE','EMPTY'}:continue
+ a,b=get_bounds(o)
+ if a[1]>45 or b[1]<24 or a[0]>19 or b[0]<-20 or a[2]>8 or b[2]<-1: continue
+ n=key(o)
+ counts[n]+=1
+ if n not in objs:objs[n]=info(o)
+ls['nearby']=counts
+ls['cameras']={o.name:info(o) for o in s.objects if o.type=='CAMERA' and re.search('tomb|mounds',o.name)}
+ls['materials']=[m.name for m in bpy.data.materials]
+ls['world_nodes']=[n.type for n in s.world.node_tree.nodes] if s.world and s.world.node_tree else []
+put('inventory.json',ls)
+put('representatives.json',objs)
+print('OK',ls['projectSHA256'],ls['scene'],len(objs),ls['units'],ls['paths'][:3])
+

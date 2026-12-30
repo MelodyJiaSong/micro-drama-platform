@@ -1,0 +1,103 @@
+from roomlib import *
+from shell_room import architecture,hatch
+from courtyard import exterior
+from furniture import bedroom,west,scrolls
+from study import reading
+MODULE='卧房 · 逍遥 / G001'
+def construct():
+ bpy.ops.wm.read_factory_settings(use_empty=True)
+ s=bpy.context.scene;s.name="逍遥卧房 · 局部构件"
+ R=Room(s,MODULE);C=color_set()
+ for work in [architecture,bedroom,west,scrolls,reading,exterior]:
+  work(R,C);print(work.__name__,len(bpy.data.objects),flush=True)
+ bpy.context.view_layer.update()
+ return R
+def hatch_in(s):
+ # local articulated component. Pivot along back edge of the top surface, not centre of mass
+ R=Room(s,'卧房 · 可动暗板')
+ R.group('hatch','17 暗板 · 绕 X 开合')
+ def woodbank(m):return bpy.data.materials.get(m.name) or m
+ x1,y1,x2,y2=hatch
+ O=coords((2.75,y2-.005,0))
+ parts=[]
+ for i in range(5):
+  parts.append(R.box('暗板带纹',2.75,5.30+.2*i,-.024,.891,.199 if 0<i<4 else .192,.048,'地'+'BCABD'[i],.0015))
+ for j in [-1,1]:
+  parts.append(R.box('暗板短枋',2.75+.293*j,5.702,-.071,.066,.845,.046,'旧',.003))
+  parts.append(R.box('暗轴铜页',2.75+.298*j,6.133,-.049,.067,.12,.008,mat('铜页','71492C',.43,.57),.0005))
+ # join components into one local mesh without boolean interiors at opening
+ for o in list(bpy.context.selected_objects):o.select_set(False)
+ bpy.context.view_layer.update()
+ for o in parts:o.select_set(True)
+ bpy.context.view_layer.objects.active=parts[0]
+ bpy.ops.object.join()
+ o=parts[0];o.data.transform(Matrix.Translation(o.location-O));o.location=O
+ o.name='暗板 · 提起（X 轴 −88°）';o.lock_location=(True,True,True);o.lock_scale=(True,True,True);o.lock_rotation=(False,True,True)
+ o['用途']='沿 X 轴转 -88° 打开，回到 0° 合平。拍摄时先核验下层。'
+ mod=o.constraints.new('LIMIT_ROTATION');mod.owner_space='LOCAL';mod.use_limit_x=True;mod.min_x=radians(-89);mod.max_x=0;mod.use_transform_limit=True
+ R.pin('暗板',o)
+ return R,o
+cameras={
+'front':((2.416,.19,1.405),(2.554,6.28,1.156),17.19),
+'reverse':((2.838,6.086,1.496),(3.226,.068,1.174),17.8),
+'side':((6.973,3.556,1.406),(.128,3.231,1.15),23.3),
+'wide':((.845,.895,2.221),(3.825,4.596,1.069),15.6),
+'plan':((3.75,3.25,2.715),(3.75,3.25,0),26,12.484),
+'film':((2.279,3.570,1.185),(1.635,5.627,.962),25.5),
+'desk':((3.105,3.684,1.47),(5.91,5.631,1.106),28.7),
+'route':((6.816,3.831,1.727),(4.986,1.50,.98),19.7),
+'hinge':((3.998,4.301,1.346),(2.63,5.563,.304),27.7),
+'door':((2.756,-1.115,1.48),(2.58,4.21,1.157),18.7),
+'west':((2.869,1.57,1.347),(.427,3.4,1.1),27.3),
+'threshold':((.243,-.77,1.48),(2.874,.318,1.175),18.5),
+'under':((2.686,5.101,-1.318),(2.747,5.676,.123),25)
+}
+def view(s,key,name,folder):
+ a,b,l,*span=cameras[key]
+ obj=s.objects.get(name)
+ if not obj:
+  obj=bpy.data.objects.new(name,bpy.data.cameras.new(name));folder.objects.link(obj)
+ else:obj.data=obj.data.copy()
+ obj.location=coords(a);obj.rotation_euler=(V(b)-V(a)).to_track_quat('-Z','Y').to_euler()
+ obj.data.lens=l;obj.data.shift_x=obj.data.shift_y=0
+ obj.data.sensor_width=36;obj.data.sensor_fit='HORIZONTAL';obj.data.clip_start=.026;obj.data.clip_end=500
+ obj.data.show_passepartout=True;obj.data.passepartout_alpha=1
+ obj.data.type='ORTHO' if span else 'PERSP'
+ if span:obj.data.ortho_scale=span[0]
+ obj.data.dof.use_dof=False
+ obj.hide_render=False;obj.hide_viewport=False
+ return dict(camera=name,eye=list(coords(a)),target=list(coords(b)),lens=l,span=span[0] if span else None)
+def setup_views(s,after=False):
+ c=bpy.data.collections.new('卧房 · 巡看机位');s.collection.children.link(c)
+ prefix='after_bed' if after else 'bed'
+ out={n:view(s,n,prefix+'_'+n,c)for n in cameras}
+ view(s,'front',prefix,c)
+ return out
+def config(s):
+ s.render.engine='CYCLES';s.render.resolution_x=1672;s.render.resolution_y=940;s.render.resolution_percentage=100;s.render.film_transparent=False
+ s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB'
+ s.cycles.max_bounces=7;s.cycles.diffuse_bounces=4;s.cycles.glossy_bounces=3;s.cycles.samples=48;s.cycles.use_denoising=True;s.cycles.preview_samples=32;s.cycles.use_preview_denoising=True
+ s.cycles.sample_clamp_indirect=9
+ s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+def gpu(s):
+ cp=bpy.context.preferences.addons['cycles'].preferences
+ try:
+  cp.compute_device_type='OPTIX';cp.refresh_devices()
+  for dev in cp.devices:dev.use=dev.type=='OPTIX'
+  s.cycles.device='GPU' if any(d.use for d in cp.devices)else 'CPU'
+ except Exception as e:print(e,flush=True);s.cycles.device='CPU'
+ print('device',s.cycles.device,flush=True)
+def render(s,cam,folder,views,scale,spp):
+ folder.mkdir(exist_ok=True,parents=True)
+ gpu(s);s.render.resolution_percentage=100;s.cycles.samples=spp;s.cycles.use_denoising=True
+ for k in views:
+  s.camera=s.objects[cam[k.replace('_open','')]['camera']]
+  s.render.resolution_x=scale;s.render.resolution_y=round(scale*(.866666667 if k=='plan' else .5625))
+  if k=='plan':s.camera.data.ortho_scale=8.25
+  o=s.objects.get('暗板 · 提起（X 轴 −88°）')
+  if o:o.rotation_euler.x=radians(-88)if k.endswith('_open') else 0
+  s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=95;s.render.image_settings.color_mode='RGB';s.render.filepath=str(folder/(k+'.jpg'))
+  bpy.context.view_layer.update()
+  bpy.ops.render.render(write_still=True)
+  print('RENDERED',k,flush=True)
+

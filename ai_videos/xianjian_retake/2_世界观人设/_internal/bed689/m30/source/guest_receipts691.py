@@ -1,0 +1,100 @@
+"""复用同栋工程的跨门检测，每个房间另起独立实机路线和五向定装。"""
+from pathlib import Path
+
+extras={
+ 'sickbed':{'门外向内看':'threshold','床畔反向':'bedside','门槛等身排演':'blockdoor','绕椅等身排演':'blockturn','床边等身排演':'blockreach','床头长枕':'headboard','门外大堂':'exit','卧姿近景':'rest','卧姿全景':'couch','头颈贴枕侧面':'profile','揭被看双臂':'uncover'},
+ 'hall':{'柴房出门':'from_store','梯前两门':'from_stair','账台细节':'counter','东侧茶桌':'east','回看梯口':'return','梯口俯看全堂':'diagonal','柜后视角':'service','绕行 · 接近柜面':'register_approach','绕行 · 箱柜之间':'register_gap','绕行 · 柜后通道':'register_behind','绕行 · 转身':'register_pivot','探账 · 客人方向':'register_ledger','探账 · 掌柜方向':'register_reverse'},
+ 'loft':{'西侧梯口':'landing','东向卧房':'toward_bed','西廊':'west','回廊转角':'cross'},
+ 'west':{'西墙立轴':'scrolls','门廊望入':'entrance','西间茶桌':'desk'},
+ 'middle':{'西墙立轴':'scrolls','门廊望入':'entrance','中间茶桌':'desk'},
+ 'kitchen':{'砖廊入内':'walk','灶台与柴':'fire','菜案和碗架':'shelves','大堂端盘入廊':'corridor','廊内回望大堂':'return','转向后厨':'bend','持盘过门':'sill','桌旁转身':'turn','空手探至锅前':'reach'},
+ 'inn':{'门额与雨檐':'lintel','洗衣处':'wash','屋瓦搭接':'roof'},
+}
+angles=dict(zip(['正向','反向','侧向','广角空间总览','俯视布局'],['front','reverse','side','wide','plan']))
+dimensions=['比例与方位','陈设与用途','相邻空间','动作与机位','材质与光色','画面连续性']
+neighbours={
+ 'sickbed':{'楼梯与北墙两门':'hall_front','从梯脚望病房':'hall_from_stair'},
+ 'middle':{'北廊门序':'loft_reverse','廊口门序':'loft_front'},
+ 'west':{'楼梯上口':'loft_landing','向东望两间客房':'loft_toward_bed'},
+ 'kitchen':{'柜台和廊口':'hall_counter'},
+ 'hall':{'门外迎面':'inn_front','灶间望廊':'kitchen_reverse','楼上俯看':'loft_wide','近门西格架':'sickbed_reverse'},
+ 'loft':{'一楼楼梯':'hall_front','中客房门前':'middle_entrance','西客房门前':'west_entrance'},
+ 'inn':{'从屋内回拍前门':'hall_reverse'}
+}
+observations={
+ 'middle':[
+ '二楼中段。空间宽约七米半、进深六米半。桌与床靠右，入口在南侧偏西，北墙东端为帐床。',
+ '西墙两处盆栽之间仅三幅立轴，南北两端为竹，中央为折梅。方桌的椅在南、东两边。一壶三盏是影片补足。床用浅粉帐与灰蓝被。',
+ '从南门出来接二楼北廊，向西过西客房至梯口，向东过回廊去李逍遥卧房。拍反打时门外可见栏杆。',
+ '以门槛、桌角、两把椅背及帐床为约束核对实机落点。按门边进退路线排演穿衣替身，门外照和向内的反打成对核查。',
+ '地板用棕褐旧木，格扇旧朱色。窗上留白与床幔低饱和粉色供实景调色，夜景另控窗光。',
+ '根据游戏第三轮覆盖的完整西墙由四轴修为三轴。茶盏花纹、画芯笔法均为补足。朝桌拍时空出桌北和西侧，不借西客房的花瓶和第三把椅。'],
+ 'west':[
+ '二楼登梯后第一间可进的客房。入口靠南墙西侧，北墙右段是帐床。门内西北角与床边有柜、盆栽和立柜。',
+ '桌北、西、南各一把靠背椅，桌上另置一小瓶花。西墙两件开架间挂三轴，中间为墨竹，两侧为疏梅。米色床幔，暗红被。',
+ '南门外是楼梯口和折廊。出门往东先到中客房，再往最东卧房。门洞外栏杆不能作为室内陈设。',
+ '按门扇侧边、桌边座位和靠床一段走道复测转身。门外向内与室内反打互查。肩袖按一米七七的站立替身计算。',
+ '老杉木的明暗和北窗暖色用于定调。灯罩、格纸和苇席的花纹为影片细作，机位以工程为准。',
+ '分辨三处座位与一只插花瓶，避免与中间房混用。实机只有像素层次，瓶中花、杯纹和布料纤维按真人实景补足。'],
+ 'kitchen':[
+ '厨房在一楼西边。灶靠北墙，南墙格门偏西。中央木案前后留可站空间，门外接灰砖通道。',
+ '两座双眼灶共四口锅。西墙从北向南为带盖水缸、菜案、多格碗柜。柜顶由近门处起放深蓝、浅色、红褐三罐。东端为柴。',
+ '从大堂柜台旁西行穿过灰砖廊，抵厨房门口右转向北入内。廊西端木桶和北墙工具区分属门内外。上方承接另一侧的木梯。',
+ '端木盘从柜前穿过砖廊、转弯、过门、绕木案，另在放下托盘后空手靠近西灶。测量离散姿态及指尖下方的锅面，不模拟热源、平衡和抓握。',
+ '砖灶和灶灰有深浅变化，铁锅压暗，红褐木格透光。两组后窗及炉膛余光为影片补光，按写实定装控制明度。',
+ '不留遮挡炉灶的独立柱。复核案上菜序、容器和柜格。门扇收在两侧，不能让斜开的门扇占用走道。水缸比例为影片选物。'],
+ 'hall':[
+ '一层大堂宽约十八米半，主入口向南，梯在西北。三张桌分居东侧两席与中席，柜台靠近西南角。按可达位置和桌椅之间的通道确定比例。',
+ '平日营业态三席，北席黑陶壶、中席白壶四盏、南席净瓶。柜后置酒坛、碗，台面有账册与红果，梯下留木桶和盆栽。',
+ '门前接院子。北侧从西向东有一楼卧房、柴房门，西边经柜旁过道通厨房。木梯上去转入二楼回廊。',
+ '核对店门、梯脚、柜台内外以及沿茶桌绕行的通路。按梯前两门、南门反打、楼上俯拍三组方向比较遮挡。',
+ '灰砖地面留磨损，窗面引入自然天光，茶席暖色木面和暗朱格扇承接已拍片。明暗随开门方向变化。',
+ '已拍画面用于人物视线高度、茶席材质和南门光向连续性。营业态的凳与杯保持直立，事后翻凳、倒杯属于另一实例。'],
+ 'loft':[
+ '从西侧上梯，转过北廊，沿着中空大堂北面通至东端。楼板高于大堂约三米六。廊宽按转角与实机步幅推定。',
+ '木地板、朱色格扇、木栏、梯口和两端盆栽要同时保留。北廊靠房一侧作进出，靠栏一侧俯看大堂。',
+ '楼梯口邻西客房，向东经过中客房，尽头是李逍遥的房门。廊外与楼下三席使用同一座实体工程。',
+ '核对门槛、栏杆收口、转角、全身走位及向下取景。坡梯的位置由上下层相反方向互证，走位数据不证明快速下梯动作。',
+ '老木梁保留深浅边和磨亮扶手，朱红格扇与米色格纸交替。拍摄用从下层反射的暖光托起暗部。',
+ '从三处房门反打栏杆时，下层席位不反向。不同房门形制相似，依据楼梯、栏杆和盆栽定位。'],
+ 'inn':[
+ '客栈临街主入口朝南。实机覆盖门廊和前街石板路，街区远端未按一比一测绘。两层檐口、门柱和门槛用于对齐内外。',
+ '主门两侧纸格、门灯、瓦当和旧木门柱。院中保留井、木桶与洗衣用具，远处街景为影片补景。',
+ '由街上越过门槛进入大堂。院内朝北和大堂朝南取景互为反向。门柱与门槛从同一栋工程测量。',
+ '核对由街面到门槛的活动区域，井边转身、廊下行走与入店位置。不能以可达点推断全镇每条街都做过复原。',
+ '以已拍外景的旧青瓦、木檐、灰白墙和院中斜射日光约束实拍图。模型供放机位，透过屋檐的高光另做复查。',
+ '实机井在客栈东侧，本片接已拍画面改在西侧，不能用游戏的左右直接调度。院墙和远景采用影片空间，进出大堂以门的同一条轴线为准。'],
+ 'sickbed':[
+ '大娘的卧房在一楼，略宽于进深。桌、床、盆花都靠东，门内西侧的空场留给多人进出。模型范围约 9.08 × 7 米，尺寸由游戏格数、家具和门宽换算。',
+ '一张方桌，一把木椅，桌面留壶与碗。西墙近门为四列木架，中段留空，靠窗为两列木架。上层开格下层抽屉。床侧矮柜上是盆花，下方一盏低灯。按 EP02 特写做成一根横放长圆枕，浅驼布套和深色两端连在一起。灯罩编法及格窗纹样以近景定装为准。',
+ '南面两扇格门打开，门外是灰砖大堂。出门向东是柴房，往西到上楼的木梯。卧房在一楼，没有借用逍遥卧房的楼板和暗口。',
+ '等身替身高 1.77 米。检查跨门槛、绕过椅背、靠近床边、前倾探手及三处转身。另做五组卧姿，检查后脑与颈部同枕套的间隙、脚跟位置、侧面支撑、揭被后双臂的位置以及近景的脸部遮挡。门口斜向全身机位会被门扇遮挡，拍入室先在门外取正，再向东跟随。',
+ '保留灰砖、木梁和暗朱格扇。北边四扇窗透光，瓦面和树影入景。沿用 EP02 的棕红被面、淡米色帷帐和暗木色床框。连续拍摄按定装的窗影与桌边受光。',
+ '保留游戏的东北床区，按 EP02 已拍机位把床身沿东墙纵放。门口向东北取景能同时看见床和桌。反打时桌退到画左，门外露出大堂。实景灯笼罩材与模型有细微差别。'
+ ]
+}
+movies={'sickbed':'EP02 李大娘病榻','hall':'余杭客栈大堂 · 已拍片段','inn':'余杭客栈门前 · 已拍片段'}
+def assemble(card,meta,R,m,d,read,ref,er,tree):
+ home=meta.environments[card]
+ assert home.instance=='yuhang'
+ key='yuhang.'+card
+ root=m/'inspection'
+ def still(pose):
+  folder='plans_yuhang' if pose=='plan' else 'house_yuhang'
+  return ref(root/folder/(card+'_'+pose+'.jpg'))
+ comparisons={n:still(shot)for n,shot in angles.items()}
+ details={n:still(shot)for n,shot in extras.get(card,{}).items()}
+ game=R/'game'/('walkable_'+('apron' if card=='inn' else card)+'.json')
+ survey=read(game)
+ ckpt=ref(d/survey['checkpoint'])
+ assert ckpt['sha256']==survey['sha']
+ measurements=dict(survey=ref(game),evaluation=ref(m/('yuhang_survey_'+card+'.json')),traversal=ref(m/'yuhang_through.json'),visibility=ref(m/'yuhang_visibility.json'),envelope=ref(m/'yuhang_light_envelope.json'))
+ if card=='sickbed':measurements.update(blocking=ref(m/'yuhang_blocking_sickbed.json'),resting=ref(m/'yuhang_rest_sickbed.json'))
+ if card!='sickbed':measurements.update(rehearsal=ref(m/f'yuhang_actor_{card}.json'))
+ if card=='hall':measurements.update(counter=ref(m/'yuhang_counter.json'))
+ if card=='kitchen':measurements.update(carrying=ref(m/'yuhang_kitchen_carry.json'))
+ for title,source in neighbours.get(card,{}).items():details[title]=ref(root/'house_yuhang'/(source+'.jpg'))
+ footage=[]
+ if card in movies:footage.append(dict(**ref(R/'film'/(card+'.jpg')),title=movies[card],alignment=ref(R/'film'/(card+'.json'))))
+ return dict(schemaVersion=er.RULE,space=key,instance='yuhang',project=home.blender.sha256,layout=home.layout.sha256,spatial=er.spatial_fingerprint(tree,key),viewFiles={n:v.sha256 for n,v in home.views.items()},comparisons=comparisons,details=details,footage=footage,measurements=measurements,checkpoint=ckpt,observations=dict(zip(dimensions,observations[card],strict=True)),limits='依据实机、写实定装和整楼工程核对静态空间。真实尺寸和道具用法中无法辨明的部分为本片设定。采样不代表动态动作安全。正式取景另按镜头核对。')
+

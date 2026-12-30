@@ -1,0 +1,165 @@
+"""Codex 独立会话作出输入，PAL98 执行原始按键。只接受移动数字，绝不执行其他输出。"""
+import os,sys,re,datetime as dt,hashlib,json,tempfile,subprocess as sp,shutil
+from pathlib import Path
+from walk import run,w,g,p
+root=Path.cwd().resolve()
+sys.path.insert(0,str(root))
+from tools import review_runtime
+d=w.parents[2];ep=d/'episodes/ep01'
+def load(q):return json.loads(q.read_bytes())
+def sha(q):
+ with q.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def log(q,data):q.write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
+rev=sys.argv[1]
+assert re.fullmatch(r'[a-z0-9_]{3,40}',rev)
+source=w/rev
+store=rev.startswith('store')
+from pole import source as lower_save
+ckpt=lower_save if store else g/'1.rpg'
+location='yuhang.store' if store else 'yuhang.bed'
+review=root/'.audit/adhoc_agents'/dt.date.today().isoformat()/'room689/spawns'/rev
+resuming='--continue' in sys.argv
+if resuming:
+ review=next((root/'.audit/adhoc_agents').glob('*/room689/spawns/'+rev))
+ assert not (review/'output.md').is_file()
+else:review.mkdir(exist_ok=False,parents=True)
+print(review,flush=True)
+thread=None
+def turn(idx,text,imgs):
+ global thread
+ here=review/str(idx)
+ if resuming and (here/'output.md').exists():
+  ev=[json.loads(x) for x in (here/'events.jsonl').read_text('utf8').splitlines() if x.startswith('{')]
+  assert any(x['type']=='turn.completed' for x in ev)
+  sid=next(x['thread_id'] for x in ev if x['type']=='thread.started')
+  assert not thread or thread==sid
+  thread=sid
+  assert all(sha(root/i['path'])==i['sha256'] for i in load(here/'request.json')['images'])
+  return (here/'output.md').read_text('utf8').strip()
+ here.mkdir()
+ cmd=[review_runtime.executable('codex'),'--no-daemon','exec','--ignore-user-config','--skip-git-repo-check','--sandbox','read-only','--json','-C',str(t)]
+ if thread:cmd.extend(['resume',thread])
+ cmd.extend(['-o',str(here/'output.md')])
+ for q in imgs:cmd.extend(['-i',str(q.resolve())])
+ cmd.append('-')
+ (here/'prompt.md').write_text(text,'utf8')
+ with (review/'prompt.md').open('a',encoding='utf8') as f:f.write(f'\n## turn {idx}\n'+text+'\n')
+ rec=dict(runtime='codex',thread=thread,created=dt.datetime.now().isoformat(),images=[dict(path=str(q.resolve().relative_to(root)),sha256=sha(q))for q in imgs],command=cmd)
+ log(here/'request.json',rec)
+ with (here/'events.jsonl').open('wb') as out,(here/'stderr.txt').open('wb')as err:
+  r=sp.run(cmd,input=text.encode('utf8'),cwd=t,stdout=out,stderr=err,timeout=2300)
+ if r.returncode:raise RuntimeError((r.returncode,(here/'stderr.txt').read_text('utf8',errors='replace')[-500:]))
+ ev=[json.loads(x) for x in (here/'events.jsonl').read_text('utf8').splitlines() if x.startswith('{')]
+ sid=next(x['thread_id'] for x in ev if x['type']=='thread.started')
+ assert not thread or thread==sid
+ thread=sid
+ assert any(x['type']=='turn.completed' for x in ev)
+ assert all(sha(root/i['path'])==i['sha256'] for i in rec['images'])
+ res=(here/'output.md').read_text('utf8').strip()
+ print(idx,thread,res[:280],flush=True)
+ return res
+def play(index,raw):
+ for attempt in range(4):
+  a=re.search(r'^KEYS ([0123x ]+)$',raw,re.M)
+  actions=a.group(1).split() if a else []
+  if 4<=len(actions)<=12 and all(1<=len(z)<=10 for z in actions):break
+  if attempt==3:raise ValueError('无法识别方向序列')
+  raw=turn(f'{index}_keys_{attempt}','输入未执行。有些按键组不在规定格式或过长。每轮只有一次起点，组间连续走位并停下来取图，下一组从上一组所在位置接着走。例如 KEYS 222 222 333 111 00 2，表示先向右上 3 步，再向右上 3 步，再右下 3 步，再左上 3 步，再左下 2 步，最后右上 1 步。请按你的判断重写本轮 KEYS，空格分隔 6~10 组，每组 1 至 9 键。',[])
+ path='blind_'+rev+'_'+str(index);folder=w/'game'/path
+ if not(resuming and (folder/'walk.json').is_file()):
+  assert not folder.exists()
+  run(path,actions,checkpoint=ckpt,maps=(2,3,4,5) if str(index).startswith('4') else (2,))
+ states=load(folder/'walk.json')
+ if len(set((v['x'],v['y']) for v in states))<3:
+  if len(str(index))>4:raise ValueError('未取得三处不同位置')
+  comeback=turn(str(index)+'_back','这一路线连续遇阻，未到三个可辨别的新位置。请从起点换路，按 KEYS 约定输出。',[folder/q['frame']for q in states[:3]])
+  return play(str(index)+'r',comeback)
+ return '本轮实际返回按先后附图，编号/输入/所在地图/终点坐标为 '+str([(x['frame'][:2],x['seq'].strip('RG.\n'),x['map'],x['u'],x['v'])for x in states]),[folder/x['frame']for x in states]
+def bundle():
+ if rev.startswith('baseline'):
+  reg=load(d/'_internal/asset_registry.json');assets={a['id']:a for a in reg['assets']}
+  return [('旧工程相机画面',ep/'_internal/input_completion/bed_view_check.png')]+[('镜头资料 '+k,root/assets[v['id']]['path'])for k,v in reg['environments']['bed']['views'].items()]
+ return [(s,root/q)for s,q in load(source/'bundle.json')]
+def audit():
+ start='blind_'+rev+'_boot'
+ if resuming and (w/'game'/start/'walk.json').exists():pass
+ elif store:run(start,['22','2','222'],checkpoint=ckpt)
+ else:
+  inp=(g/'inputs.txt').read_text().splitlines()
+  run(start,['\n'.join(inp[:26]),*inp[26:-2]],0)
+ intro=w/'game'/start
+ if not(resuming and (w/'game'/('blind_'+rev+'_start')/'walk.json').exists()):run('blind_'+rev+'_start',[],checkpoint=ckpt)
+ door=w/'game'/('blind_'+rev+'_start')/'00.png'
+ controls="""这是独立 Codex 视觉审查，你是本轮唯一的验收员。请在不读取创作者思路或上轮审查的条件下，主动证伪余杭客栈李逍遥卧室的场景还原。先由你自己玩 PAL98 游戏，建立独立判断，再揭示候选。只通过本会话图片和方向键接口操作。勿用 shell、其他工具或其他代理。你输入按键，由本机无界面的原游戏进程执行，下一条返回真实状态和截图。每一轮从同一个门口存档开始，数字 0 左下 (v+)、1 左上 (u-)、2 右上 (v-)、3 右下 (u+)。每一轮只有一次起点，组与组连续走，后一组从前一组落点接着走。每个字符串按各数字逐格走，末尾抓帧；被阻挡会停下或沿其他轴继续。不要从门口退回室外。请单独一行输出 KEYS 加空格后跟 6 至 10 组以空格隔开的方向数字，每组 1 至 9 个按键。不要加代码围栏。附一两句说明你要验证的疑点。"""
+ if store:
+  controls=controls.replace('余杭客栈李逍遥卧室','余杭客栈 G065 一楼柴房').replace('数字 0','入口坐标 (66,32)，地图 2，数字 0')
+  controls+='第三轮会专门测试离房方式，前两轮分别验证左右两侧。第一轮请先探一侧。'
+ if rev.startswith('bedfinal04'):
+  controls+='起点(60,-14)，你可以自由规划三次走动。请至少一次实测房间北侧和一段墙边物件，另一次核对南侧被遮挡的物件。请区分游戏中可见的器物与额外设计。'
+ a=turn(0,controls+'以下是从存档与进入房间的实机画面，最后一张为当前起点。给出第一轮按键。',[intro/f'{i:02}.png'for i in ([0,1,2,3] if store else [0,7,16,24])]+[door])
+ text,frames=play(1,a)
+ b=turn(1,text+'。结合你实际看到的证据规划不同的第二条路线，验证另一侧、视线盲区或阻挡，不可复用第一条。按相同 KEYS 约定输出。',frames)
+ text,frames=play(2,b)
+ prompt='。再设计一次验证，专门寻找前两轮可能误解的物件、方位或比例，按相同 KEYS 约定输出。'
+ if store:
+  prompt='。第三轮从原起点出发，请自行设计分段按键，必须实测左侧物件的攀爬与出口。地图事件触发格 (65,20)，可从 (66,20) 向左上踏入，传送发生后最后一组单独输入小写 x 进行交互。遵守 KEYS 格式，x 只能是最后一组。'
+ c=turn(2,text+prompt,frames)
+ text,frames=play(3,c)
+ if store:
+  states=load(w/'game'/('blind_'+rev+'_3')/'walk.json')
+  if not any(v['u']==59 and v['v']==18 for v in states) or not any(v['u']==60 and v['v']==-24 for v in states):
+   more=turn('2x',text+'。实测未完成进房。请检验走法并重新分段直抵交互点。提示，存档 (66,32) 出发，在 u=66 沿 v 减方向连续走 12 步，抵达 v=20，再向 1 走一步，末尾独立一组 x。按 KEYS 格式。',frames)
+   text,frames=play('3b',more)
+ outside=turn('2y',text+'。加测第四轮。这次请从房门口存档真的走出门，验证与相邻空间的关系，不限室内。首组按一个 0，接着你自己安排 6 至 10 组方向键，检查切换地图后的周边、走位、障碍。不能混用交互键。请按同样 KEYS 格式。',frames)
+ text,frames=play(4,outside)
+ if not any(x['map']==4 for x in load(w/'game'/('blind_'+rev+'_4')/'walk.json')):
+  more=turn('2z',text+'。请实际走出门口，在切换地图以后去三个不同位置。重试第四次，第一组仅输入 0，之后自行设计至少五组按键，按同样 KEYS 格式。',frames)
+  text,frames=play('4b',more)
+ turn(3,text+'。请先用自己的帧号写出可证的布局、流线、物体数量和不确定处，之后才会看见送审品。无需再输入按键。',frames)
+ candidates=[('同场 PAL98 游戏原始剧情帧 G001 开口',g.parent/'line24.png'),('原始剧情帧 G001 闭合',g.parent/'shut.png')]+bundle()
+ files=[('EP01 098版试剪抽帧，按行从左到右共16格',ep/'_internal/input_completion/film689.jpg')]+candidates
+ if store:
+  base=g.parents[2]
+  files=[('PAL98 原始剧情触发前',base/'G065/r01/pole_3100.png'),('PAL98 同段',base/'G065/r01/take001.png'),('PAL98 楼上出口',base/'G067/r01/take002.png')]+bundle()
+ evidence=source/'evidence.txt'
+ info=evidence.read_text('utf-8-sig') if evidence.exists()else ''
+ report=f"""请挑战这一版送审品。附图按顺序为 {str([(i+1,q[0])for i,q in enumerate(files)])}。{info}
+第一张只用于影片材质色光与剧情动作，游戏按你实操判断。检查有无显著的空间缩水或错置、窗与床、门与暗板、书桌与书柜、低处物件、演员动线、可疑穿插或悬浮、材质光色、数量及不同机位是否自洽。区分原游戏事实、影片改编与不可判项。无法从图确认的真实米数、不可见细节不作通过证据，也不因缺少游戏实际米数作否决。只审材料列出的对象。不要盲信自评，逐个反向查错，有实质矛盾就判 FAIL 并给出具体证据和改法。次要的材质随机差异、改编设计请单列。缺失实际操作须标未审。只返回你自己的最终中文验收报告 600 至 1200 字，不调用工具。开头严格填写 YAML，worker_id 为 {rev}。状态 complete 代表完成审查，可判 FAIL；blockers 填写具体阻断理由字符串数组或 []；verdict 必须为 PASS、FAIL、INCOMPLETE 三者之一。
+---
+worker_id: {rev}
+stage: 1
+role: validator
+level: environment
+work_unit_id: {location}
+status: complete
+verdict: 选择一项 PASS / FAIL / INCOMPLETE
+blockers: 具体发现填成数组，无阻断填 []
+confidence: 选择 high / medium / low
+---
+正文请给每个维度的证据帧与判断，反映四次实操，其中一次是离开房间走到相邻空间。"""
+ if store:
+  report=report.replace('第一张只用于影片材质色光与剧情动作，游戏按你实操判断。','游戏按你实操判断。').replace('窗与床、门与暗板、书桌与书柜、低处物件','窗与格扇、酒坛与木桶、两堆木柴、攀爬顶端与上层开口关系')
+ idx=4;off=0;reviewed=[]
+ while off<len(files):
+  import time
+  begin=time.monotonic()
+  while any(not f.is_file() or f.stat().st_size<20 for _,f in files[off:]):
+   if time.monotonic()-begin>4100:raise FileNotFoundError([str(q)for _,q in files if not q.is_file()])
+   time.sleep(4)
+  nxt=off;total=0
+  while nxt<len(files) and total+files[nxt][1].stat().st_size<5200000 and nxt-off<9:
+   total+=files[nxt][1].stat().st_size;nxt+=1
+  assert nxt>off
+  names=str([(i+1,files[i][0]) for i in range(off,nxt)])
+  header=f"本次附图的全局编号和名称依次为 {names}。共 {len(files)} 张。"+info
+  task=header+('先逐一记录这些图可观察的依据与疑点，不要出最终结论，后续继续发图。' if nxt<len(files) else '所有图已发完，按本轮与前几轮所见给结论。'+report)
+  turn(idx,task,[q[1] for q in files[off:nxt]])
+  reviewed+=load(review/str(idx)/'request.json')['images']
+  idx+=1;off=nxt
+ shutil.copyfile(review/str(idx-1)/'output.md',review/'output.md')
+ source.mkdir(exist_ok=True,parents=True)
+ shutil.copyfile(review/'output.md',source/'independent.md')
+ log(source/'audit.json',dict(thread=thread,identity=location,checkpoint=sha(ckpt),game=sha(p/'pal_rec.exe'),bundle=sha(source/'bundle.json')if (source/'bundle.json').exists()else None,evidence=sha(source/'evidence.txt')if (source/'evidence.txt').exists()else None,review=str(review.relative_to(root)),report=sha(review/'output.md'),inputs=reviewed,walks=[sha(q)for q in sorted((w/'game').glob(f'blind_{rev}_[1234]*/walk.json'))if len({(e['map'],e['u'],e['v']) for e in load(q)})>=3]))
+with tempfile.TemporaryDirectory(prefix='pal98_blind_review_')as temp:
+ t=Path(temp);audit()
+

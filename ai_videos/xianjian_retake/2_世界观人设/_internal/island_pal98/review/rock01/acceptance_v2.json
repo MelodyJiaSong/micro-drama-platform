@@ -1,0 +1,62 @@
+{
+  "instance": "maze",
+  "space": "maze.guardianward",
+  "items": [
+    {
+      "status": "通过",
+      "evidence": "观察以 route1/00003.png、00016.png、00032.png 和 route2/00004.png、00041.png 为准。游戏地图 18 的八角台左上接窄桥，像有髻、分足、束腰。game_state_check.json 查到事件 238–243 均为精灵 66、脚本 5024、状态 2，242 在 (79,43)。geometry.json 的六组立像均落在相应四石台、两草台，作为整体核对的 arrays_east.jpg 仅覆盖东片。walk_projection.json 按六个事件坐标垂直投射，逐一命中 5、4、6、2、1、3 号像的发髻。",
+      "issue": "无。位点及阻挡由存档和网格核实，未声称徒步抵达全部六台。定装连续性另见第 3、5 项。",
+      "retest": "同存档核 242 号物件前后左右与西接桥，按 game_state_check.json 逐一对六个事件与工程落点。新版本若改变朝向或像位，连带重开本项。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['实走两路、事件表、俯视和接桥']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 1 项，依赖指纹 3897bfc5579f66cac1a5adcd9fd440f8d9dde283f944e3a6d68b399a8a25fac2。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 量得石阵心.005 的芯体 3.792×3.913 m，踏面 Z=0.027 m。五处横断面支承宽均约 0.845 m。西桥至像前折线 9.823 m，三轨 1,191 次采样均有支承。clearance.json 六台各四个站转点和内收路线均无阻挡。walk_projection.json 复投两次实走共 32 步、460 点，落面 0.027–0.036 m。",
+      "issue": "无。贴东南斜角的外线超出台缘 6 点，属于站位边界，内线成立。",
+      "retest": "同一米制工程复测 X=−47…−43 的五个桥截面，以两个 JSON 的路径坐标复测完整折线及东南角。更动桥、底座或台缘须重开。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['米制、五截面、六台四向、两条动线']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 2 项，依赖指纹 79157b1a1fba55fb09ae8ffdf63fe1fb3e039051f26447c7f842a6d236912a00。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "route1/00005.png 和 00032.png 见分足石人。正、反、侧、广、俯五图均见矩形凸座。geometry.json 的 24 根探针全命中石阵心.005 的 Z=0.027 m，六像足下界均 0.026 m。guardianward_side 的模型面向画右，侧向定装面向画左。",
+      "issue": "像座高度和侧向朝向有两套不相容的定装依据，影响接近距离和落脚位置。反向原图还有交领上衣，实渲为裸露石质上身。没有以画面偏好要求加座。",
+      "retest": "以原帧和核定的场地方向统一像座、足位、衣身与朝向。重核六像足下表面及同侧机位，保留持锤距离和绕行余量。仅改原图则复测受影响图和来源链。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['台面探测、足位和五向']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 3 项，依赖指纹 99ca7f54a81b8326a63be52b03e0895a7a02e457c28db309f95b5772fcbee0ba。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "visual_readings.json 的 statue_back 以原图 [801,162,880,240) 和实渲 [595,180,651,250) 取样，显示亮度中位数 63.6 与 22.2。反向胸部为 84.4 与 49.9。clearance.json 证实玄武岩有贴图、粗糙度和凹凸输入，inspection_mesh.json、geometry.json 记录 AgX 与太阳光。",
+      "issue": "原图可读的灰石斑驳、刻纹和衣纹在正反向实渲中变为大面积暗青平面。台心碎砾和湿石边缘在实渲里变成稀疏卵石与大块平面。问题在主要材质的辨识度和受光关系，未按像素等同或统一时辰判定。",
+      "retest": "按正向 29 mm、反向 26 mm 和俯视 18.288 m 同构图核验受光面、背光面、湿石和颗粒。核真实贴图尺度与法线、反射、补光，保留亮暗细节，联查共享材质。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['五向同名图、局部亮度和材质节点']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 4 项，依赖指纹 6a9a96193192d74bd0783fc57573a7676c1760eb5c889291ad4bf10088aaef6d。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "对读五向原图与 guardianward_* 实渲。侧向 32 mm 从东侧沿桥轴看，geometry.json 的 bridgeNear/bridgeFar 水平归一坐标约 0.500/0.440，桥应从台后通向相邻八角台。定装从画左横接。反向 26 mm 像顶投影 y=1.228，实渲切头，原图却全身入画。",
+      "issue": "五向图在单张上有水面层次和风化细节，换向后桥的纵深、相邻平台与雕像造型无法共同定位。正反向远山轮廓也高度雷同。局部特写可裁切，裁切本身不单独否决。",
+      "retest": "先标定桥端、邻台、足点三处固定参照，按登记机位核旋转方向、广角远近及反打。用一套连续空间校准五图，核侧向轮廓和近景细节。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['五向、侧向桥端投影与反向构图']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 5 项，依赖指纹 a3fb20b7b5c402341fbc99a7cdc4f9233c5c8385b136074a57a92fef0160bb34。"
+    },
+    {
+      "status": "通过",
+      "evidence": "geometry.json 与 practice_maze_1152/guardianward_front.jpg 对照。替身高 1.750 m，双足着台，人体与像、锤与像均无交面，锤头顶点至像最近约 0.337 m。clearance.json 内侧绕行、坐卧占地及西侧反打位置成立。walk_projection.json 独查西侧站位的反打，四个高度全可见。",
+      "issue": "无。默认反向遮两掌、髋及右足，可用西侧站位。仅证静态左掌接柄，右掌未握实。未把双手抓握、挥锤或破像动画列作环境阻塞。",
+      "retest": "从西桥沿复测内线到像前。以 Z=0.027 m 放置真人替身，复核持物、站转和地面摆位，再在 X=−41.85、Y=−109.15 取反打。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['1.75 m 替身、五台相机、地面占位']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 6 项，依赖指纹 9ea220580f32aee098436fcdd633f0803617f3b52a2fc7da02ec0b4f999b3b97。"
+    },
+    {
+      "status": "通过",
+      "evidence": "registry_check.json 对照两份正式 schema，限定本实例的 60 个字段、文件及来源检查均通过。图组正向 hd02，其余 hd01，版本和回执与现任登记一致。digests.json 的 19 个清单文件摘要一致，工程及 LOD0–3、布局、网格测量、技术与交接资料可定位。",
+      "issue": "无。本项按送审实体判定。pending 和本轮签名不作缺项。页面勘景索引的独立问题见第 8 项。",
+      "retest": "重读本实例登记、照片引用链、LOD 与清单哈希，核 5 张独立原图、6 个锚点及状态。源图、工程或布局变化时重验关联项。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['正式双 schema、19 件、LOD0–3 和来源']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 7 项，依赖指纹 ead49dbb9f6be17490116d77c157a9805f208d9f45ab48bd8a0f1cb1ab349aa4。"
+    },
+    {
+      "status": "未通过",
+      "evidence": "page_retry.jsonl 记录 8766 逐层点击、五次大窗、实例工程和 JSON 下载。下载 220125578 / 27021 字节，路径和哈希一致。inspection_mesh.json 记录 Blender 5.2.3 LTS 实开，依赖无缺失。图库只列五张定装。",
+      "issue": "模板十一要求本组测试素材可放大。现页无当版实渲、持锤替身或阵台细节入口。environment_surveys.json 的 maze/guardianward 仍绑 0ef39de4…，和当前 23097869… 不同。登记保护未把旧图冒充本版。待审字段本身不扣分。",
+      "retest": "在当前工程下提供与当版哈希一致的测试素材入口。新浏览器从左栏进入本机位，刷新，点开五向和本版校核素材，核相邻实例隔离，复核下载摘要。",
+      "depends": "maze@banks03 / maze.guardianward · rock01 · 工程 23097869f754，布局 26756613e0a6，guardianward_*，正向 hd02、其余 hd01。实测条件为['8766、Chrome 无头、放大、下载和 Blender 后台打开']。逐文件版本与 SHA-256 见 digests.json、registry_check.json 和 bindings.json 第 8 项，依赖指纹 e99d2ea390940b33ef6d70ed11c322ded806173f2760a66c40ed93b416f8bee8。"
+    }
+  ]
+}

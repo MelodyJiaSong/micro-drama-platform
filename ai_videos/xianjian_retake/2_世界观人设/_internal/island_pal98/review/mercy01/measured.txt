@@ -1,0 +1,447 @@
+from pathlib import Path
+import os,json,sys,bpy,math,collections,hashlib,datetime
+from mathutils import Vector,Matrix
+import numpy as np
+directory=Path(os.environ['REVIEWDIR'])
+repo=Path(os.environ['REPOSITORY'])
+def read(p):return json.loads(Path(p).read_bytes())
+kit=read(os.environ['KITPATH'])
+layout=read(repo/kit['layout']['path'])
+scene=bpy.context.scene
+who=kit['instance']
+cards=list(kit['cameras'])
+def J(v):
+ if isinstance(v,np.ndarray):return v.tolist()
+ if isinstance(v,np.generic):return v.item()
+ if isinstance(v,(Vector,Matrix)):return list(v)
+ if hasattr(v,'to_list'):return v.to_list()
+ return str(v)
+def save(name,data):
+ with (directory/('full_'+name)).open('x',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False,default=J,allow_nan=False,separators=(',',':'))
+def V(v,n=5):return [round(float(x),n) for x in v]
+def meta():
+ return dict(app=bpy.app.version_string,binary=bpy.app.binary_path,project=bpy.data.filepath,project_sha=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),threads=scene.render.threads,threadsMode=scene.render.threads_mode,scene=scene.name,units=scene.unit_settings.system,unitScale=scene.unit_settings.scale_length,loaded=datetime.datetime.now().astimezone().isoformat(),file_version=list(bpy.data.version),offline=not bpy.app.online_access)
+print(meta(),flush=True)
+assert bpy.app.version[:2]==(5,2) and Path(bpy.data.filepath).resolve()==(repo/kit['project']['path']).resolve()
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+inv=read(directory/'inventory.json')
+local=read(directory/'local_bounds.json')
+tech=read(repo/kit['technical']['path'])
+people=[p for p in tech['cast']['people'] if p['area'] in cards]
+dg=bpy.context.evaluated_depsgraph_get()
+cams={name:bpy.data.objects[name] for name in inv['cameras']}
+grids=read(repo/kit['measurements']['survey']['path'])
+def place(u,v):
+ a,b=(-28,74) if who=='mercy' else (0,0)
+ return np.array((3.54+(u+a-123)*.61,-43.184-(v+b-15.5)*.65))
+def uv(x,y):return V([(x-3.54)/.61+123+(28 if who=='mercy' else 0),(-43.184-y)/.65+15.5-(74 if who=='mercy' else 0)])
+def mesh(o,actual=False):
+ obj=o.evaluated_get(dg) if actual else o
+ conversion=(obj.type!='MESH')
+ me=obj.to_mesh() if conversion else obj.data
+ vertices=np.empty(len(me.vertices)*3,dtype=np.float32);me.vertices.foreach_get('co',vertices)
+ vertices=vertices.reshape((-1,3))
+ mat=np.asarray(obj.matrix_world if actual else (obj.matrix_basis if obj.parent is None else obj.matrix_world),dtype=np.float64)
+ xyz=vertices@mat[:3,:3].T+mat[:3,3]
+ faces=np.empty(3*len(me.loop_triangles),dtype=np.int32);me.loop_triangles.foreach_get('vertices',faces)
+ if conversion:obj.to_mesh_clear()
+ return xyz,faces.reshape((-1,3))
+def box(pts):return [V(pts.min(axis=0)),V(pts.max(axis=0))]
+def distance_2box(a,b,x,y,zmax=4.8):
+ return math.hypot(max(a[0]-x,x-b[0],0),max(a[1]-y,y-b[1],0)) if a[2]<zmax else math.inf
+# Local triangles in world space. Keep relief, treads, stems and the near crown geometry separately.
+tally=collections.Counter()
+out=meta()
+out.update(packed={im.name:[len(im.packed_file.data),hashlib.sha256(im.packed_file.data).hexdigest()] for im in bpy.data.images if im.packed_file},libraries=[lb.name for lb in bpy.data.libraries],missing=[p for p in bpy.utils.blend_paths(absolute=True,packed=False) if p and not Path(p).exists()])
+out['lighting']={o.name:dict(direction=V(o.matrix_world.to_quaternion()@Vector((0,0,-1))),energy=o.data.energy,angle=o.data.angle,color=V(o.data.color)) for o in scene.objects if o.type=='LIGHT' and o.data.type=='SUN'}
+out['sky']=[(n.name,n.image.name if n.type=='TEX_ENVIRONMENT' and n.image else '',n.inputs['Strength'].default_value if n.type=='BACKGROUND' else None) for n in scene.world.node_tree.nodes]
+out['materials']={}
+out['inscriptions']=[o.name for o in scene.objects if o.get('part')=='maze.mercy' and (o.type=='FONT' or any(v in o.name for v in ('字','刻','铭','文','题','经','海无','回头')))] if who=='mercy' else None
+out['actors']={};actorMeshes=[]
+for card in cards:
+ col=next(c for c in bpy.data.collections if c.name.startswith(card+' ·'))
+ data=dict(collection=col.name,linkedToScene=col.name in scene.collection.children_recursive.keys() if hasattr(scene.collection.children_recursive,'keys') else col.name in [x.name for x in scene.collection.children_recursive],objects={})
+ for ob in col.objects:
+  if ob.type!='MESH':continue
+  pts,faces=mesh(ob)
+  if not len(pts):continue
+  tag=ob.name; center=pts.mean(axis=0)
+  data['objects'][tag]=dict(box=box(pts),origin=V(ob.location),world=V(ob.matrix_world.translation),material=[v.name for v in ob.data.materials if v],parent=ob.parent.name if ob.parent else None)
+  actorMeshes.append((card,tag,pts,faces))
+ out['actors'][card]=data
+print('Cast vertices',[(n,len(v['objects'])) for n,v in out['actors'].items()],flush=True)
+save('actor_meshes.json',out['actors'])
+out['actors']=list(out['actors'])
+class Partition:
+ def __init__(self):
+  self.batches=[];self.ns=[];self.ts=[];self.vs=[];self.n=0
+ def push(self,name,verts,tris):
+  if not len(tris):return
+  self.vs.append(verts);self.ts.append(tris+self.n);self.n+=len(verts);self.ns.extend([name]*len(tris))
+  if len(self.ns)>170000:self.pack()
+ def pack(self):
+  if not self.ns:return
+  vtx=np.concatenate(self.vs);tri=np.concatenate(self.ts)
+  self.batches.append((BVHTree.FromPolygons(vtx.tolist(),tri.tolist(),all_triangles=True),self.ns))
+  self.ns=[];self.vs=[];self.ts=[];self.n=0
+ def cast(self,a,d,limit):
+  best=None
+  for tree,names in self.batches:
+   v,n,i,dist=tree.ray_cast(a,d,limit)
+   if v is not None and dist<=limit:best=(dist,names[i],v);limit=dist
+  return best
+ def nearest(self,p,limit):
+  best=None
+  for tree,names in self.batches:
+   v,n,i,dist=tree.find_nearest(p,limit)
+   if v is not None and dist<=limit:best=(dist,names[i],v);limit=dist
+  return best
+ def overlap(self,tree):
+  hits=collections.Counter()
+  for bvh,names in self.batches:
+   for x,y in bvh.overlap(tree):hits[names[x]]+=1
+  return hits
+bvh={k:Partition() for k in ['ground','wall','peach','detail','crown','water','actor']}
+boxes={};cells={};fruit=[];parts={};actorGroups={};matnames=set()
+def bounds_of_interest(x):
+ if who=='mercy':
+  return (x[:,0]>-76)&(x[:,0]<-54)&(x[:,1]>-86)&(x[:,1]<-68)
+ if who=='island':return (x[:,0]>-52)&(x[:,0]<28)&(x[:,1]>-88)&(x[:,1]<-16)
+
+def triangles_of_interest(x,t,category):
+ if not len(t):return x,t
+ if len(x)<200:return x,t
+ mask=bounds_of_interest(x)
+ if category=='crown':
+  mask &= (x[:,2]<4.75)&((((x[:,0]+35.2)**2+(x[:,1]+45.1)**2)<9**2)|(((x[:,0]+1.8)**2+(x[:,1]+65.1)**2)<7.8**2))
+ t=t[np.any(mask[t],axis=1)]
+ if not len(t):return x,t
+ used,idx=np.unique(t.ravel(),return_inverse=True)
+ return x[used],idx.reshape((-1,3))
+for name,row in local.items():
+ part=row[4].get('part','')
+ if row[5] or row[7] not in ('MESH','CURVE','FONT'):continue
+ cat=None
+ if name=='外海及莲湖':cat='water'
+ elif who=='mercy':
+  if part in ('maze.mercy','maze.platforms','maze.guard4','maze.green','maze.flora','maze.ferry','maze.pillar'):
+   if row[4].get('support')=='True':cat='ground'
+   elif part in ('maze.green','maze.flora','maze.ferry') and '根茎' in name:cat='detail'
+   else:cat='wall'
+ elif part.startswith('forest.'):
+  if part=='forest.bud' or name.startswith('叶片'):
+   if not name.startswith('叶片') and min(distance_2box(row[0],row[1],-35.2,-45.1),distance_2box(row[0],row[1],-1.8,-65.1))>10:continue
+   cat='crown'
+  elif '桃实' in str(row[2]):cat='peach'
+  elif name.startswith(('花径与落英','落英 · 池面')):cat='detail'
+  elif name in ('引桥','池岸地面','接埠长桥承层','接埠衬层') or part=='forest.revetment':cat='ground'
+  else:cat='wall'
+ if cat is None:continue
+ ob=bpy.data.objects[name]
+ if len(ob.modifiers) or ob.type!='MESH':pts,faces=mesh(ob,True)
+ else:pts,faces=mesh(ob)
+ if not len(pts) or not len(faces):continue
+ if cat=='peach' and len(pts)%88==0:
+  for piece in pts.reshape(-1,88,3):fruit.append((name,piece.mean(axis=0),box(piece)))
+ if 'cell' in ob:cells[name]=list(ob['cell'])
+ if cat!='crown':boxes[name]=dict(bounds=box(pts),part=part,layer=cat,triangles=len(faces),materials=row[2])
+ if cat=='crown' and not name.startswith('叶片'):tally['flowerClusterInspected']+=1
+ matnames.update(row[2])
+ parts[name]=part
+ xp,tp=triangles_of_interest(pts,faces,cat)
+ tally[cat]+=len(tp)
+ bvh[cat].push(name,xp,tp)
+for k,x in bvh.items():x.pack()
+print('Triangle counts',dict(tally),flush=True)
+out.update(layerTriangles=tally,objectBoxes=boxes,cellAssignments=cells)
+for n in sorted(matnames):
+ mat=bpy.data.materials.get(n)
+ if not mat or not mat.node_tree:continue
+ nodes=mat.node_tree.nodes
+ out['materials'][n]=dict(textures=[a.image.name for a in nodes if a.type=='TEX_IMAGE' and a.image],bump=[round(a.inputs['Distance'].default_value,6) for a in nodes if a.type=='BUMP'],noise=[a.inputs['Scale'].default_value for a in nodes if a.type=='TEX_NOISE'],shaders=[{q.name:(q.links[0].from_node.name if q.is_linked else str(q.default_value)) for q in a.inputs if q.name in ('Metallic','Roughness','Normal','Transmission Weight','IOR')} for a in nodes if a.type=='BSDF_PRINCIPLED'])
+save('physical.json',out)
+def ray(start,delta,which='ground wall',limit=999.0):
+ d=Vector(delta).normalized();a=Vector(start)
+ hit=None
+ for cat in which.split():
+  q=bvh[cat].cast(a,d,limit)
+  if q and q[0]<limit:hit=q;limit=q[0]
+ return (round(float(hit[0]),5),hit[1],V(hit[2])) if hit else None
+def clear(x,y,z,r=3.0,include='wall'):
+ best=None
+ for cat in include.split():
+  q=bvh[cat].nearest(Vector((x,y,z)),r)
+  if q and q[0]<r:best=q;r=q[0]
+ if best:return [round(float(best[0]),5),best[1],V(best[2])]
+ return [r,'>radius',None]
+def support(x,y,layers='ground',height=.20):
+ q=ray((x,y,height),(0,0,-1),layers,1.5)
+ return [q[2][2],q[1]] if q else [None,'void']
+def probe(x,y):
+ z,n=support(x,y)
+ if z is None:return dict(xy=V([x,y]),support=None,water=support(x,y,'water'))
+ h=[.12,.30,.50,.72,.93,1.15,1.35,1.50,1.65,1.76]
+ nearest=min([(clear(x,y,z+a),a) for a in h],key=lambda q:q[0][0])
+ sky=ray((x,y,z+.04),(0,0,1),'wall peach crown',8)
+ return dict(xy=V([x,y]),support=[z,n],near=nearest,up=sky)
+def line(points):
+ spots=[];last=None;jump=0
+ for a,b in zip(points,points[1:]):
+  if np.linalg.norm(b-a)<1e-6:continue
+  for loc in np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/.05)+1):
+   q=probe(*loc);spots.append(q)
+   z=q['support'][0] if q['support'] else None
+   if last is not None and z is not None:jump=max(jump,abs(z-last))
+   last=z
+ valid=[s for s in spots if s['support']]
+ return dict(start=V(points[0]),end=V(points[-1]),samples=len(spots),noFloor=len(spots)-len(valid),supports=collections.Counter(s['support'][1].split('.')[0] for s in valid),extremes=[min(s['support'][0] for s in valid),max(s['support'][0] for s in valid)] if valid else None,maxStep=round(jump,5),nearest=min(valid,key=lambda q:q['near'][0][0]) if valid else None,upTo1_8m=sum(1 for s in valid if s['up'] and s['up'][0]<1.76),firstGap=next((s for s in spots if not s['support']),None),profile=spots)
+def pathuv(uvs):return line([place(u,v) for u,v in uvs])
+probes={};testpaths={}
+for i in [1,2]:
+ steps=read(directory/('route'+str(i))/'walk.json')
+ q=[p['uv']for p in steps]
+ testpaths['trial'+str(i)]=pathuv(q)
+ for v in q:probes[str(v)]=probe(*place(*v))
+if who=='mercy':
+ testpaths['leafToViewingPoint']=pathuv([(45,-4),(45,-11),(41,-11)])
+ testpaths['fromViewingPointToEdge']=pathuv([(41,-11),(40,-11)])
+ center=place(38.5,-11)
+ testpaths['ring0.82']=line([center+.82*np.array([math.cos(t),math.sin(t)]) for t in np.linspace(0,2*math.pi,145)])
+ testpaths['fromLeafToCast']=line([place(41,-11),center+np.array([.82,0])]+[center+.82*np.array([math.cos(t),math.sin(t)]) for t in np.linspace(0,-.5*math.pi,37)]+[np.array(people[0]['origin'][:2])])
+else:
+ testpaths['bridgeAndRoute']=pathuv([(60,40),(61,40),(61,-4)])
+ testpaths['turnAtPond']=pathuv([(61,-4),(53,-4),(53,3)])
+ testpaths['sparkAtWater']=pathuv([(114,52),(114,48),(114,46)])
+ testpaths['sparkCast']=pathuv([(116,49),(119,49)])
+ testpaths['forestCast']=pathuv([(61,16),(63,16)])
+ for p in [(59,26),(54,3),(60,34),(61,35),(61,16),(64,16),(114,48),(114,46),(116,49),(119,49)]:probes[str(p)]=probe(*place(*p))
+def profile(c,d,a,b,increment):
+ ll=[]
+ for t in np.arange(a,b+increment/2,increment):
+  x,y=c+t*np.array(d)
+  q=support(x,y);z=support(x,y,'ground wall detail peach',3.6)
+  ll.append([round(t,5),q,z,support(x,y,'water'),clear(x,y,1.0,2)])
+ return ll
+sections={}
+if who=='mercy':
+ for name,z in [('X',[1,0]),('Y',[0,1]),('diagonal',[.70710678,.70710678])]:sections[name]=profile(center,z,-2.1,2.1,.01)
+else:
+ for v in [40,35.5,26,16,12,6,-4]:sections['u61_v'+str(v)]=profile(place(61,v),[1,0],-6,8,.02)
+ sections['sparkY']=profile(place(114,48),[1,0],-4,9,.02)
+ sections['stump']=profile(place(125,54),[1,0],-3,4,.02)
+routes=dict(points=probes,sections=sections,paths=testpaths)
+save('routes_3d.json',routes)
+def pose_xyz(index):
+ p=people[index];org=np.array(p['origin'])
+ raw=[]
+ for card,name,pts,faces in actorMeshes:
+  if card!=p['area']:continue
+  valid=[(np.linalg.norm(pts.mean(axis=0)[:2]-np.array(q['origin'][:2])),i) for i,q in enumerate(people) if q['area']==card]
+  if min(valid)[1]==index:raw.append((name,pts,faces))
+ return raw
+cast=[]
+for i,person in enumerate(people):
+ org=np.array(person['origin'])
+ body=pose_xyz(i)
+ if not body:cast.append({'empty':i});continue
+ points=np.concatenate([t[1] for t in body]);co=0;idx=[]
+ for name,pts,faces in body:idx.append(faces+co);co+=len(pts)
+ triangles=np.concatenate(idx).tolist()
+ phase=[]
+ for deg in range(0,360,15):
+  t=math.radians(deg)
+  rot=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]])
+  pts=(points-org)@rot.T+org
+  probeTree=BVHTree.FromPolygons(pts.tolist(),triangles,all_triangles=True)
+  hard=bvh['wall'].overlap(probeTree)
+  ground=bvh['ground'].overlap(probeTree)
+  detail=bvh['detail'].overlap(probeTree)
+  cran=bvh['crown'].overlap(probeTree)
+  low=pts[pts[:,2]<pts[:,2].min()+.018]
+  feet=[]
+  for x,y,z in low:
+   lev,obj=support(x,y);feet.append([round(z-lev,5) if lev is not None else None,obj,V([x,y,z])])
+  keep=[q for q in feet if q[0] is not None]
+  hit=dict(angle=deg,hard=hard,ground=ground,detail=detail,flowers=cran,lowSamples=len(feet),unsupported=len(feet)-len(keep),minDelta=min(keep,key=lambda r:r[0]) if keep else None,maxDelta=max(keep,key=lambda r:r[0]) if keep else None)
+  phase.append(hit)
+ actor=dict(card=person['area'],origin=V(org),action=person['action'],height_stated=person['height'],actualBox=box(points),objects=[f[0]for f in body],proportions=V(np.ptp(points,axis=0)),radius=round(float(np.linalg.norm((points-org)[:,:2],axis=1).max()),5),turn=phase,center=probe(*org[:2]))
+ actor['feet']={}
+ for n,x,f in body:
+  if x[:,2].min()>org[2]+.085:continue
+  leg=BVHTree.FromPolygons(x.tolist(),f.tolist(),all_triangles=True)
+  foot=[]
+  for vt in x[x[:,2]<=org[2]+.065]:
+   lv,on=support(*vt[:2]);proj,onto=support(*vt[:2],'ground detail')
+   foot.append(dict(p=V(vt),base=lv,obj=on,delta=round(float(vt[2]-lv),5) if lv is not None else None,actual=proj,contact=onto))
+  actor['feet'][n]=dict(box=box(x),low=foot,contact=bvh['ground'].overlap(leg),relief=bvh['detail'].overlap(leg))
+ cast.append(actor)
+ bvh['actor'].push('person'+str(i),points,np.array(triangles))
+bvh['actor'].pack()
+save('standing.json',cast)
+print('Geo paths',[(n,v['samples'],v['noFloor'])for n,v in testpaths.items()],'actors',[(q.get('card'),q.get('proportions')) for q in cast],flush=True)
+cameraData={}
+for name,cam in cams.items():
+ card,angle=name.split('_',1)
+ spec=layout[card]['views'][angle]
+ eye=cam.matrix_world.translation.copy()
+ axis=cam.matrix_world.to_quaternion()@Vector((0,0,-1))
+ delta=Vector(spec['target'])-eye;pos=Vector(spec['eye'])
+ frame=cam.data.view_frame(scene=scene);frame2=np.array([list(v) for v in frame])
+ def optical(sl,tx,ty):
+  corners=cam.data.view_frame(scene=scene)
+  v=np.array([list(x)for x in corners])
+  loc=Vector((v[:,0].min()+tx*np.ptp(v[:,0]),v[:,1].min()+ty*np.ptp(v[:,1]),v[0,2]))
+  if cam.data.type=='ORTHO':
+   p=cam.matrix_world@Vector((loc.x,loc.y,0));dl=axis
+  else:
+   p=eye;dl=(cam.matrix_world.to_3x3()@loc).normalized()
+  return ray(p+dl*cam.data.clip_start,dl,sl,cam.data.clip_end-cam.data.clip_start)
+ layers='ground wall crown water detail peach'
+ cells2=[];occ=collections.Counter()
+ for j in range(18):
+  for i in range(32):
+   q=optical(layers,(i+.5)/32,(j+.5)/18)
+   cells2.append([i,j,q])
+   if q:occ[q[1].split('.')[0]]+=1
+ result=dict(format=cam.data.type,lens=cam.data.lens,eye=V(eye),axis=V(axis),target=V(spec['target']),dist=delta.length,eyeError=(pos-eye).length,angleError=math.degrees(delta.angle(axis)),lensError=cam.data.lens-spec['lens'],sensorError=cam.data.sensor_width-spec['sensor'],spanError=(cam.data.ortho_scale-spec['span'])if spec['span'] else None,clip=cam.data.clip_start,firstHit=optical(layers,.5,.5),hits=occ,first1m=sum(1 for i,j,q in cells2 if q and q[0]+cam.data.clip_start<=1),first25cm=sum(1 for i,j,q in cells2 if q and q[0]+cam.data.clip_start<=.25),rays=cells2,targets={})
+ def trace(key,xyz):
+  a=Vector(xyz);framePos=world_to_camera_view(scene,cam,a)
+  vec=a-eye
+  if cam.data.type=='ORTHO':
+   vec=axis*vec.dot(axis)
+  start=a-vec
+  result['targets'][key]=dict(xyz=V(a),frame=V(framePos),inside=(0<framePos[0]<1 and 0<framePos[1]<1 and framePos[2]>0),obstacle=ray(start,vec,layers,max(.001,vec.length-.025)),cast=ray(start,vec,'actor',max(.001,vec.length-.025)))
+ for i,p in enumerate(people):
+  if p['area']!=card:continue
+  trace(str(i)+'sole',p['origin'])
+  for joint in ['头部','胯部','左足','右足','上身','眉心','双肩']:
+   if joint in p['joints']:trace(str(i)+joint,p['joints'][joint])
+  body=pose_xyz(i)
+  if body:
+   xyz=np.concatenate([u[1] for u in body])
+   trace(str(i)+'top',xyz[np.argmax(xyz[:,2])])
+ for key,val in layout[card]['anchors'].items():trace(key,val[1:])
+ if who=='mercy':
+  trace('顶珠',[-65.085,-74.092,2.712]);trace('面部',[-65.085,-74.20,2.31]);trace('底',[-65.085,-74.059,.027]);trace('近台叶',list(place(41,-11))+[-.04])
+ else:
+  trace('桥轴',list(place(60.5,35.5))+[.02]);trace('转身',list(place(61,16))+[1.46]);trace('雷落',list(place(114,48))+[1.4])
+ cameraData[name]=result
+save('sightlines.json',cameraData)
+reach={}
+if who=='island':
+ for k,(name,pt,bounds) in enumerate(fruit):
+  tests=[]
+  for dx in [.40,.52,.64]:
+   for a in np.arange(16)*math.pi/8:
+    x,y=pt[:2]+dx*np.array([math.cos(a),math.sin(a)])
+    z,on=support(x,y)
+    if z is None or abs(z)>.08:continue
+    arm=pt-np.array([x,y,z+1.43]);dist=np.linalg.norm(arm)
+    if dist>.74:continue
+    space=min(clear(x,y,z+hi,.75)[0] for hi in (.20,.48,.75,1.0,1.30,1.52,1.73))
+    if space<.26:continue
+    hit=ray((x,y,z+1.43),arm,'wall',float(dist))
+    if not hit:tests.append([round(dist,4),V([x,y,z]),space])
+  near=None
+  for i,(title,v,bds) in enumerate(fruit):
+   if i!=k:near=min(np.linalg.norm(pt-v),near if near is not None else 100)
+  reach[str(k)]=dict(mesh=name,center=V(pt),uv=uv(*pt[:2]),box=bounds,closestFruit=near,valid=len(tests),best=min(tests) if tests else None)
+else:
+ vp=place(41,-11)
+ reach['viewpoint']=dict(standing=probe(*vp),centerDistance=float(np.linalg.norm(vp-center)),baseGap=ray((*vp,.18),(-1,0,0),'wall',3),lineToRobe=ray((*vp,1.6),(-1,0,0),'wall',3),lineToFoot=ray((*vp,1.6),(-1.525,0,-1.34),'wall',3))
+ for d in [(1,0),(0,1),(-1,0),(0,-1)]:
+  v=center+.86*np.array(d)
+  reach[str(d)]={'axis':d,'base':ray((*v,.14),(-d[0],-d[1],0),'wall',2),'waist':ray((*v,1.10),(-d[0],-d[1],0),'wall',2),'head':ray((*v,1.68),(-d[0],-d[1],0),'wall',2)}
+save('reach.json',reach)
+extra={}
+def area(name,spot,w,l,h):
+ samples=[]
+ for x in np.linspace(-w/2,w/2,9):
+  for y in np.linspace(-l/2,l/2,23):
+   xx,yy=spot+np.array([x,y])
+   z,n=support(xx,yy)
+   top=None if z is None else ray((xx,yy,z+.04),(0,0,1),'wall peach',h)
+   samples.append([V([xx,yy]),z,n,top])
+ hi=[v[1] for v in samples if v[1] is not None]
+ extra[name]=dict(xy=V(spot),footprint=[w,l],vertical=h,n=len(samples),voids=len(samples)-len(hi),extrema=[min(hi),max(hi)]if hi else None,obstructions=sum(1 for v in samples if v[3]),example=next((v for v in samples if v[3]),None))
+if who=='mercy':
+ area('sitSouth',center+[0,-.82],.60,.62,1.15);area('reclineSouth',center+[0,-.83],1.85,.60,.55)
+ area('sitEast',center+[.81,0],.62,.60,1.15);area('reclineEast',center+[.82,0],.60,1.85,.55)
+else:
+ area('sitForest',place(61,16),.60,.65,1.15);area('reclineForest',place(61,16),.65,1.85,.55)
+ area('sitSpark',place(114,48),.60,.65,1.15);area('reclineSpark',place(114,48),.65,1.85,.55)
+ for sign in [-1,1]:
+  extra['handoff'+str(sign)]=[ray((*place(60.5,v),.55),(sign,0,0),'wall',2) for v in (35.38,36.5,38.4,40,42.5,45.75)]
+save('static_clearance.json',extra)
+print('Finished',len(cameraData),len(reach),'read only',flush=True)
+extraProof={}
+for card in cards:
+ center=np.array(layout[card]['views']['front']['target'][:2])
+ extraProof[card]={}
+ # Static eye-level tighter frame, local math only, no added cameras.
+ seed=layout[card]['views']['front']['eye']
+ if card=='mercy': seed=[-65.085,-77.259,1.6]
+ elif card=='forest':seed=[-34.28,-45.509,1.61]
+ else:seed=[.1,-67.30,1.6]
+ for i,v in enumerate(people):
+  if v['area']!=card:continue
+  target=Vector(v['joints']['眉心'])
+  linevec=target-Vector(seed)
+  extraProof[card]['close'+str(i)]={'eye':seed,'target':list(target),'distance':linevec.length,'frameWidth50mm36mm':linevec.length*.72,'block':ray(seed,linevec,'wall crown ground peach detail',linevec.length-.04),'actor':ray(seed,linevec,'actor',linevec.length-.02)}
+extraProof['inscriptionCandidates']=[[ob.name,ob.get('part'),V(ob.matrix_world.translation),ob.data.body[:90] if ob.type=='FONT' else ''] for ob in scene.objects if ob.get('part')=='maze.inscription' or (ob.get('part')=='maze.mercy' and any(s in ob.name for s in ('字','碑','刻','文','经','海','铭')))] if who=='mercy' else []
+if who=='mercy':
+ org=np.asarray(people[0]['origin'])
+ body=pose_xyz(0)
+ result=[]
+ for radius in [.80,.82,.84,.86,.90,.94,1.02,1.105]:
+  foot=0;edge=0;outside=0;hard=0;minsep=10.;minHeight=10.
+  for deg in range(0,360,15):
+   t=math.radians(deg);mm=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]])
+   origin=org+np.array([0,1.105-radius,0])
+   for name,pts,faces in body:
+    q=(pts-org)@mm.T+origin
+    tx=BVHTree.FromPolygons(q.tolist(),faces.tolist(),all_triangles=True)
+    if bvh['wall'].overlap(tx):hard+=1
+    if any(k.startswith('八边包石') for k in bvh['ground'].overlap(tx)):edge+=1
+    if '足' in name:
+     foot+=1
+     for pt in q[q[:,2]<.046]:
+      z,n=support(pt[0],pt[1])
+      if z is None:outside+=1
+      else:minHeight=min(minHeight,pt[2]-z)
+     minsep=min(minsep,float(np.linalg.norm(q[:,:2]-center,axis=1).min()))
+  result.append(dict(radius=radius,footPoses=foot,hard=hard,edges= edge,noSupport=outside,minFootLevel=minHeight,closestFootRadius=minsep))
+ extraProof['alternativeCentres']=result
+ print('radius sweep',result,flush=True)
+else:
+ extraProof['rayStudy']={}
+ for card,positions,subject in [('forest',[[-35.2,-50.2,1.9],[-34.28,-50.7,2.1],[-34.0,-49.8,2.4]],[-33.67,-43.509,1.25]),('spark',[[.1,-60.6,1.62],[.1,-61.6,1.68],[.1,-68.5,1.65],[.1,-68.0,1.61]],[.185,-64.959,1.25])]:
+  alt=[]
+  for eye in positions:
+   eye=Vector(eye);ax=(Vector(subject)-eye).normalized()
+   x=ax.cross(Vector((0,0,1))).normalized();y=x.cross(ax).normalized()
+   fl=21 if card=='forest' else 28
+   data={}
+   for i,v in enumerate(people):
+    if v['area']!=card:continue
+    for joint in ('头部','双肩','左足','右足'):
+     if joint not in v['joints']:continue
+     dest=Vector(v['joints'][joint]);dr=dest-eye
+     data[str(i)+joint]={'uv':V([.5+dr.dot(x)*fl/dr.dot(ax)/36,.5+dr.dot(y)*fl/dr.dot(ax)/20.25]),'surface':ray(eye,dr,'wall crown ground peach detail',dr.length-.03),'actor':ray(eye,dr,'actor',dr.length-.03)}
+   near=0
+   for j in range(18):
+    for i in range(32):
+     v=ax+x*(((i+.5)/32-.5)*36/fl)+y*(((j+.5)/18-.5)*20.25/fl)
+     if ray(eye,v,'wall crown ground peach detail',1.):near+=1
+   alt.append(dict(eye=V(eye),look=subject,lens=fl,central=ray(eye,ax,'wall crown ground peach detail',(Vector(subject)-eye).length-.035),near=near,targets=data))
+  extraProof['rayStudy'][card]=alt
+ extraProof['fruitClearance']={}
+ for i,(n,pt,bb) in enumerate(fruit):
+  hit=clear(*pt,.5)
+  extraProof['fruitClearance'][str(i)]=(hit,V(np.subtract(bb[1],bb[0])))
+ extraProof['crossCheck']={}
+ for uv0 in [(59,26),(54,3),(61,16),(60,40),(61,40),(63,27),(114,48),(119,49)]:
+  xy=place(*uv0)
+  extraProof['crossCheck'][str(uv0)]=[support(*xy),clear(*xy,.4,2),clear(*xy,1.3,2),ray((*xy,.07),(0,0,1),'wall crown peach',7)]
+save('additional.json',extraProof)

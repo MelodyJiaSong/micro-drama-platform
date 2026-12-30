@@ -1,0 +1,57 @@
+import bpy, json, sys, os, math, re, collections, hashlib
+from pathlib import Path
+from mathutils import Vector, Matrix
+b=Path(bpy.data.filepath); root=b.parent.parent
+def read(p):return json.loads(p.read_bytes())
+def digest(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def put(worker,filename,d):
+ out=root/'review'/worker/filename
+ assert worker in ('shore01','path01') and out.parent==root/'review'/worker
+ with out.open('x',encoding='utf-8',newline='\n')as f:json.dump(d,f,ensure_ascii=False,indent=1);f.write('\n')
+def pt(v):return [round(float(a),6)for a in v]
+def box(o):
+ p=[o.matrix_world@Vector(c)for c in o.bound_box]
+ return [pt(map(min,zip(*p))),pt(map(max,zip(*p)))]
+def local(o,ya,yb):
+ if o.type!='MESH':return False
+ (u,v,z),(a,c,h)=bounds[o.name]
+ return a>=-48 and u<=-19 and c>=ya and v<=yb
+def fmt(x):
+ try:return round(float(x),6)
+ except (ValueError,TypeError):
+  try:return pt(x)
+  except:return str(x)
+s=bpy.context.scene;DG=bpy.context.evaluated_depsgraph_get()
+targets=[('shore01','landing',-219,-176),('path01','path',-177,-109)]
+lay=read(b.parent/'island_map.json')
+fp=digest(b)
+meta=dict(file=b.name,sha256=fp,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),background=bpy.app.background,threads=s.render.threads,units=s.unit_settings.system,scale=s.unit_settings.scale_length,scene=s.name,objects=len(s.objects),engine=s.render.engine,view=s.view_settings.view_transform,exposure=s.view_settings.exposure,look=s.view_settings.look,resolution=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],samples=getattr(s.cycles,'samples',None))
+print('META',meta,flush=True)
+assert bpy.app.version[:2]==(5,2) and bpy.app.background and fp==read(root/'kits/v2/island_landing.json')['project']['sha256']==read(root/'kits/v2/island_path.json')['project']['sha256']
+bounds={o.name:box(o)for o in s.objects if o.type=='MESH'}
+print('meshes',len(bounds),'scenes',len(bpy.data.scenes),'images',len(bpy.data.images),'libs',len(bpy.data.libraries),'collections',len(bpy.data.collections),flush=True)
+deps=dict(paths=sorted(set(bpy.utils.blend_paths(absolute=True,packed=False,local=False))),libraries=[l.filepath for l in bpy.data.libraries],images=[[i.name,i.source,i.filepath,bool(i.packed_file),list(i.size)]for i in bpy.data.images],fonts=[i.filepath for i in bpy.data.fonts],linked=sum(bool(o.library)for o in s.objects),collections=[c.name for c in bpy.data.collections if re.search('人|演员|替身|体尺|模特|立姿|path|landing|坐姿|卧姿',c.name)])
+print('deps',str(deps)[:1300])
+lights=[dict(name=o.name,xyz=pt(o.matrix_world.translation),dir=pt(o.matrix_world.to_quaternion()@Vector((0,0,-1))),type=o.data.type,energy=fmt(o.data.energy),color=pt(o.data.color),angle=fmt(getattr(o.data,'angle',0)),visible=not o.hide_render)for o in s.objects if o.type=='LIGHT' and (o.data.type=='SUN' or o.location.y< -105)]
+world=[] if not s.world or not s.world.node_tree else [[n.name,n.type,{i.name:fmt(i.default_value)for i in n.inputs if not i.is_linked and hasattr(i,'default_value')}] for n in s.world.node_tree.nodes]
+for w,c,ya,yb in targets:
+ cams={}
+ for key,v in lay[c]['views'].items():
+  o=s.objects.get(v['camera']); assert o
+  forward=(o.matrix_world.to_quaternion()@Vector((0,0,-1))).normalized()
+  cams[key]=dict(name=o.name,type=o.data.type,eye=pt(o.matrix_world.translation),dir=pt(forward),lens=o.data.lens,shift=[o.data.shift_x,o.data.shift_y],ortho=o.data.ortho_scale,near=o.data.clip_start,far=o.data.clip_end,sensor=o.data.sensor_width,posErr=(o.matrix_world.translation-Vector(v['eye'])).length,angleErr=math.degrees(forward.angle((Vector(v['target'])-o.matrix_world.translation).normalized())),lensErr=abs(o.data.lens-v['lens']))
+ objs={}; mats=set()
+ for o in s.objects:
+  if not local(o,ya,yb):continue
+  obs=dict(b=bounds[o.name],p=pt(o.matrix_world.translation),collections=[t.name for t in o.users_collection],hidden=[o.hide_render,o.hide_viewport,o.hide_get()],materials=[sl.name for sl in o.material_slots],verts=len(o.data.vertices),faces=len(o.data.polygons),modifiers=[m.type for m in o.modifiers],parent=o.parent.name if o.parent else None)
+  mats.update(obs['materials']);objs[o.name]=obs
+ mt={}
+ for nm in sorted(mats):
+  m=bpy.data.materials.get(nm)
+  if not m:continue
+  mt[nm]=dict(color=pt(m.diffuse_color),roughness=m.roughness,nodes=[dict(name=n.name,type=n.type,inputs={i.name:fmt(i.default_value)for i in n.inputs if not i.is_linked and hasattr(i,'default_value') and i.name in ('Scale','Detail','Strength','Color','Base Color','Normal','Roughness','IOR','Metallic','Transmission Weight','Emission Strength','Distance')},links=[[i.name,i.links[0].from_node.name]for i in n.inputs if i.is_linked])for n in m.node_tree.nodes]if m.node_tree else [])
+ anchors={n:dict(name=t[0],declared=t[1:],measured=bounds.get(t[0]),origin=pt(s.objects[t[0]].matrix_world.translation)if t[0]in s.objects else None) for n,t in lay[c]['anchors'].items()}
+ print(w,'objects',len(objs),'materials',len(mt),'collections',collections.Counter(n for ob in objs.values()for n in ob['collections']).most_common(18),'classes',collections.Counter(re.sub(r'\.\d+$','',n) for n in objs).most_common(42),flush=True)
+ print('anchors',anchors)
+ put(w,'engineering.json',dict(meta=meta,space='island.'+c,cameras=cams,dependencies=deps,lights=lights,world=world,anchors=anchors,objects=objs,materials=mt))

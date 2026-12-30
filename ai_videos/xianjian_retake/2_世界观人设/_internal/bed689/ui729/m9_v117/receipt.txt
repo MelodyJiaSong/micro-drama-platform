@@ -1,0 +1,35 @@
+---
+worker_id: ui_audit
+stage: 8
+role: validator
+level: ui
+work_unit_id: yuhang-m9-v117
+status: complete
+blockers:
+  - "共享环境目录间歇返回 HTTP 500，官方脚本两次在刷新后超时"
+  - "m9 未登记院落、柜体、暗口专项图，未展示复核后的 Blender 机位图"
+confidence: high
+---
+
+余杭客栈，旧登记 m9 / v117，2026-12-29。仅独立核对模板 v2 第 8 项和第十一节。完成基线记录，严格结果未通过。此证据不适用于 m39、m40 或其他候选，不能用来签核美术、实机复审、整体终审或发布。
+
+从全新 Chrome 根页依次点击 AI Videos → 仙剑奇侠传 → 1_资产库 → 场景背景 · 120 空间 → 仙剑世界 → 余杭镇 → 余杭客栈。唯一左栏和选中项正常，进入环境库后刷新能恢复。首次点击至就绪约 92 秒，刷新约 96 秒。官方 check-navigation.mjs 两次均在刷新后等正文 10 秒超时。早期探查中环境目录和剧分支曾同时返回 500，原址复测恢复 200。全量 Playwright 测试中另录得 1 次 /api/environment-tree?drama=xianjian_retake 的 500。严格汇总 ok=false，未改共享服务，未替换路由，未改官方超时。
+
+13/13 机位入口、状态、预览和返回实例定位实际可用。基准 11 张机位卡，打斗后 2 张。每张主页 7/7 原件齐备，13/13 均为待验收，实机复核和正式验收各 0/13。另有 11 张提示空间校准或定装待签核，8 张提示通路待核验，6 张提示定位待测。打斗后实例顶部显示 11 张机位卡（含沿用区域），进度条以 2 张本状态机位计算，存在表述歧义。未观察到错版下载或错版图片。
+
+大窗实操 122 次，均从浏览器响应字节核对 SHA-256。65 张主图均为 1672×941 且摘要互异，分别绑定 v114 的 55 张及 v117 的 10 张。44 条勘景资料为 39 份不同图片，大堂与回廊在两个状态共享 4 份，卧房与柴房通口共享 1 份。另有 13 次本版广角重复入口。旧登记未提供院落、暗口、柜体专项图，场景复核未通过时也不展示模型机位图。这几类未测，不能据此记为通过。地点截图较早，未以封面空白判定文件损坏。
+
+两份工程和两份布局由实例主页实际下载，路径、版本和 SHA-256 均与原件一致。Blender 5.2.3 LTS 单后台、2 线程、离线、禁止自动脚本，两个实例分别在隔离目录只有单份下载工程时打开。基准 6824 个对象，打斗后 6819 个对象，均为米制，两个打包模块均匹配。13 个默认机位、65 个视角的眼位和焦距或正交宽度、175 个锚点 ID 通过。打斗后初检 raw_paths 中 2909 条 transfer.blend 已在原进程退出后单独复测，和已本地化且未缺失 ID 的 library_weak_reference 按路径和次数完全一致，额外运行时依赖为零。历史初检保留在 initial 目录。未据此推断锚点几何中心、动作可行或实机还原通过。
+
+证据目录 C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/_internal/bed689/ui729/m9_v117/
+摘要 summary.json 的 SHA-256 为 86fe4d297e8cc254891bd43361efcd24ff96c906bc976ad6e3dbe74dea71d5fe。
+66 个证据文件的清单 checksums.json 的 SHA-256 为 b18796c8c31c83550681c902b88a35979bb40a728f2475f4166cedef0a2f5a49。
+逐项证据在同目录内的注册快照、事件、逐机位 JSON、实例 download.json 和 blender.json。早期接口复测和首次官方脚本日志在上级目录 diagnostic.jsonl、navigation_initial.log。项目规定的配置、技能、工作流目录和 follow-up 四项检查均退出 0，其他会话未收尾提示见 repository_checks.log。主会话负责 follow-up 729。
+
+PowerShell 可复跑命令（均创建新运行目录）
+python "C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/_internal/bed689/ui729/audit_ui.py" --expect m9
+python "C:/workspace/micro-drama-platform/ai_videos/xianjian_retake/2_世界观人设/_internal/bed689/ui729/audit_ui.py" --expect m40
+
+仅运行与当前正式登记一致的指令。拒绝错版的保护已验证。较初版新增封面和专项样图留证、弱引用分类、模块原件核对，弱引用分类已实测，新增封面及专项截图逻辑尚未全程复跑。
+重复官方脚本时按当时左栏文字填写实际空间数。
+node "C:/workspace/micro-drama-platform/projects/ai_video_management/apps/ui/scripts/check-navigation.mjs" "http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background" --via "AI Videos > 仙剑奇侠传 > 1_资产库 > 场景背景 · 120 空间"

@@ -1,0 +1,158 @@
+环境分项验收 v2　独立实测记录
+palace02　shuiyue.palace　shuiyue　首访 · 宫内尚安　north05
+独立会话 01a2c360-784b-77e2-8577-52ad9597a1a3
+工作区根 C:/workspace/micro-drama-platform
+本文件相对路径指本复审目录，ai_videos、tools 与 Pal98 开头的路径指仓库根。
+仅复测 3、4、5、6、7、8。范围外不引用任何旧结论。环境静态证据与终审、发布分开。
+
+一　输入和盲测锁定
+清单 ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/kits/v2/shuiyue_palace_north05.json
+清单 SHA-256 929ceba7309ce3c6fb05fb7a8c53e2e5ab045f0745521edc6dba2328f4897721
+工程文件 ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue.blend
+.blend SHA-256 063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d
+可执行文件 Pal98/_capture/pal_rec.exe　76d6797bb90893444576bc3088ad8c864194b86a8235b0c1361f68c813e3746b
+第 22 章，before278.rpg。两条路线分别独立重载，第二条在回看第一条实机返回帧后选择。
+route1/walk.json　a61a94b76771756fb02af969835c4257c2f243f8bafa5f147946141b3d9fea6e　50 帧，45 处坐标，49 个不同画面，地图 21
+route2/walk.json　f670ac9a9f248585bb7cc7f08dc3fac4a00710b21b2dd4be19fd9971abeadc47　156 帧，79 处坐标，97 个不同画面，地图 21
+两路 walk.json 的逐帧摘要已逐个与本地 PNG 对比。基线锁定于 2026-12-30T04:05:38.239980+08:00，见 journal.json 的 turn 3。看图举例与可见事实、推断边界在 observations.md 和 report.md 中。全部原图、实渲、细节对应下列索引与 seen.json。
+M00　checkpoint　a3c4f9c78377e9064aabf51b4013692326282973de0fae1e45f278892c899633　ai_videos/xianjian_retake/0_research/game_capture/_internal/_internal/s020_s119/ch22/before278.rpg
+M01　project　063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue.blend
+M02　layout　0b17bb85ab8575ee42b754767b67cc07fadf2e1c58c36f9e09e1272a6b39404a　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_map.json
+M03　technical　57c30dcb50940ab356bd21606025bfdf2d49d647fc3873bc3dd3f63da74c60dd　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_technical.json
+M04　measurements.survey　f472cdaa17cd3fc9f7af5481ed335a33f245eeda17ef167d05cb1125cdabf983　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/traversal/altar278/survey.json
+M05　measurements.evaluation　b595b9b2361c479ea78901d2fc6f62236c6293694405a86fcfec21ae3f838a4a　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/shuiyue_evaluation.json
+M45　levels　180b80313dac0f3f0a6079785adff1b674abe10ab6c308dc66d86cade5f10ccb　ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/north05/lod/shuiyue/inspection.json
+
+二　Blender 取证条件与读取范围
+Blender 5.2.3 LTS --background --factory-startup --disable-autoexec --offline-mode -t 3，stdin 内存检查，未保存或渲染。
+场景 shuiyue　第 1 帧　米制 1.0　{"MESH":21370,"CURVE":126,"LIGHT":74,"CAMERA":145}
+Cycles / AgX - Medium High Contrast　曝光 -0.071　Gamma 1　输出设置 [1600,900,100,1,1]
+已打包图像 32，外链缺口 0，链接库 0。物体清单、材质图、相机参数、灯位在 blend_inventory.json，工程选择元数据在 blend_access.json 的 notes。
+工程自述（只用于释义）　米制换算　内部 0.56 m/格，门外取 0.61 × 0.65 m/格，按古装演员行动设计。
+工程自述（只用于释义）　方向　长桥沿 +Y 指向北，门洞中心为本地原点。非米制原作的比例和建筑背面属于勘景推断。
+工程自述（只用于释义）　状态说明　水月宫初访。宫后只有灵月旧墓，未逢袭击。
+工程自述（只用于释义）　高窗　游戏视角不展示完整墙高。窗槛、油纱、窗棂为采光与已有影片连续性推断。详见实测窗洞。
+场景几何按作用集合和高度筛选。取世界变换后的求值顶点和三角面，主检查 6923 个对象，2548149 个三角面。原始集合见 blend_measurements.json.geometry。局部复测另取边界和相关实物，集合见 blend_access.json.selected。隐藏替身只临时显示读取，未写回。
+
+三　实测净空、动作边界与手位（m）
+门口沿进深偏移 −0.12、0、0.12，宽度高度层 0.14、1.12、1.79，高度横移 −0.33、0、0.33。数值为采样最小、最大值。
+正门槛　宽 1.772 至 1.772　高 2.766 至 2.7814
+南廊进殿　宽 2.384 至 2.49　高 3.35 至 3.3565
+西廊去丹房　宽 2.372 至 2.39　高 3.22 至 3.226495
+东廊去清泉室　宽 2.369 至 2.39　高 3.22 至 3.226495
+二道梁　宽 2.384 至 2.414　高 2.9965 至 2.9965
+八条主路径共 1279 样点。步距 ≤0.055，人体半径 0.31、高 1.80，相对地面 0.07、0.23、0.42、0.70、1.05、1.32、1.54、1.775 共 8 层，周向 16 射线，轴心和四侧测上方。原始 nearest 的 100 是 1 m 内未命中时的初始值。最大高差为前后采样地面高度差。末三段另测贴近位置与东廊备选线路。
+路径　样点　侵入次数　缺地样点（上限8）　最近径向命中及对象　最大高差
+宫门进殿　289　0　0　0.886 正门槛 · 立挺.001　0.03134
+绕炉到垫　150　0　0　0.59692 跪垫　0.0165
+垫前横走　43　0　0　0.62692 跪垫　0
+案旁向箱　97　0　0　0.401501 座下压边　0.0165
+西廊　171　0　0　1 m 内无　0.0035
+东廊　226　0　0　0.6645 勒柱.520　0.00649
+北墙接近　70　0　0　1 m 内无　0.0009
+反向出殿　233　0　0　1 m 内无　0.0179
+铜环正对　5　0　0　0.324499 墙脚.020　0
+垫间向案　34　0　0　0.698212 朱烛.065　0.0165
+穿东廊靠右　65　0　0　0.5145 勒柱.520　0.00494
+转向半径 0.36，8 层，每 5° 发射。以下为最近采样距离、命中对象、半径内命中次数，2 表示截断距离。
+门后　1.437602　南廊进殿 · 立挺　0
+炉前　2　>2　0
+垫前　0.62692　跪垫　0
+箱前　0.659911　座下压边　0
+西廊　1.176　勒柱.396　0
+东廊　0.5945　勒柱.520　0
+反打前场　2　>2　0
+坐标和边界由实际求值网格核对。案面 Z=0.978，垫间距 2.260。炉原点 (−4.2,15.1984,0)，耳心沿 Y，炉口 Z≈0.603。箱座上面 Z=0.932。
+箱环 xyz [-8.637,20.774067,1.069997]，肩位至环心 0.49745 / 0.48035 / 0.56306，匣内选点自上而下射线 [0.409,"匣盖",[-8.82,20.774,1.191]]
+转轴 [-9.0025,20.774,1.121]。9 个盖件，按交付姿态逆解 0–90° 每 1° 的全部世界顶点，离西侧北壁基准面最小 0.033851，固定部件 29，碰到固定物件的角度数 91，接触对及角度数 {"匣盖 / 匣轴":91,"匣盖 / 匣轴.001":91}。
+正面至环前　56 位，最近表面 0.057962 铜环，半径 0.04 内命中 0，路径 [[-8.25,20.774,1.35],[-8.58,20.774,1.07]]
+供案前缘　62 位，最近表面 0.06 案面，半径 0.04 内命中 0，路径 [[-7.76,15.4,1.35],[-8.13,15.4,1.038]]
+供案中央　79 位，最近表面 0.072 案面，半径 0.04 内命中 0，路径 [[-7.76,15.4,1.35],[-8.304,15.4,1.05]]
+补取两根轴及邻近固定件共 29 件。九个盖件在 91 位均仅与匣轴、匣轴.001 有轴接触，未检出其他固定件相交。以 006 号站姿实测肩部中心高度 1.350 m 为参考，取 0.040 m 手位半径，采样间隔不超过 0.008 m。正对铜环的接近段及两垫间到案缘、案中段的最近表面距离依次为 0.058、0.060、0.072 m。正对环处到墙脚径向最近 0.3245 m，余量小，先在 (−8.06,20.21) 转身，再正面接近。从匣心上方向下探，先到闭合匣盖 Z = 1.191 m。本实例检查环、盖活动包络和接近面，未将穿过闭盖取物列为能力。
+
+四　替身与视线
+替身用第 18 组及适用的第 28 组分别测试。取每部件世界顶点，以竖向下探校核实际承托，三角面重叠同时核 Z 值。足底共面接触与穿入实体分开记录。侧间坐卧只区分承托位置，门外地形不在本表签收范围。
+替身　部件　包围盒尺寸　最小竖向距离/接触面　相交面对象对
+人004　23　0.750362 × 0.545208 × 1.257057　0.00018 绒面微鼓　{}
+人005　23　0.810207 × 0.588688 × 1.358379　0.00018 绒面微鼓.001　{}
+人006　23　0.382637 × 0.562851 × 1.68　0 整铺砂岩.084　{"右足.006 x 整铺砂岩.084":16,"左足.006 x 整铺砂岩.084":16}
+人007　23　0.443867 × 0.573713 × 1.75　0 整铺砂岩.055　{"左足.007 x 整铺砂岩.071":16,"右足.007 x 整铺砂岩.055":16}
+人008　23　0.386352 × 0.535675 × 1.61　0 整铺砂岩.072　{"右足.008 x 整铺砂岩.072":16,"左足.008 x 整铺砂岩.072":16}
+人009　23　0.558909 × 0.427476 × 1.68　0 整铺砂岩.088　{"右足.009 x 整铺砂岩.088":16,"左足.009 x 整铺砂岩.088":16}
+人014　23　0.57531 × 0.750334 × 1.439742　0.00024 席前红毯　{}
+人016　23　1.71 × 0.569622 × 0.397413　0.00035 横绳.013　{}
+第 18 组主殿替身间未检出重叠。主殿无床榻与专用座凳，坐卧按隔墙边界核对。人014 胯部到侧间竹篾最小 0.57 mm，双足至席前地毯均为 0.24 mm。独立卧姿人016 长 1.710 m，胯部到横绳最小 0.35 mm，头部到枕面 1.15 mm。该组不放入主殿，也不在本表签收相邻房间。门外另一个站姿人001 右足处有约 10 mm 砾石凸入，位置在宫门外，单列为范围外观察，不作本殿阻塞。
+
+机位原始参数见 M02、blend_inventory.json.cameraList。锚点共 36 条，最大原点偏差 0.000000。相机各参数最大差 {"positionDelta":0,"targetAngle":0,"lensDelta":0,"nearDelta":0,"sensorDelta":0,"shiftDelta":0,"spanDelta":0}。
+palace_front　机心最近实物 2.115 整铺砂岩.088　光轴命中 11.094482 雕 · 跏趺垂褶
+palace_reverse　机心最近实物 0.165585 雕 · 跏趺垂褶　光轴命中 12.486103 整铺砂岩.089
+palace_side　机心最近实物 1.255852 石棱.009　光轴命中 10.172942 背光
+palace_wide　机心最近实物 0.2465 东面底墙　光轴命中 20.796587 雕 · 左手印
+palace_plan　机心最近实物 3 m 查询范围外　光轴命中 2.3215 石地衬层
+palace　机心最近实物 2.115 整铺砂岩.088　光轴命中 11.094482 雕 · 跏趺垂褶
+palacereverse_front　机心最近实物 1.92 整铺砂岩.134　光轴命中 10.073099 雕 · 仰覆莲瓣
+palacereverse_reverse　机心最近实物 0.416091 石棱.045　光轴命中 10.489938 整铺砂岩.134
+palacereverse_side　机心最近实物 0.701 石棱.051　光轴命中 11.30397 南墙西段
+palacereverse_wide　机心最近实物 0.362001 石棱.056　光轴命中 8.51849 供案厚板
+palacereverse_plan　机心最近实物 3 m 查询范围外　光轴命中 3.361 整铺砂岩.080
+palacereverse　机心最近实物 1.92 整铺砂岩.134　光轴命中 11.936111 后龛
+palaceincense_front　机心最近实物 1.197 整铺砂岩.086　光轴命中 2.798532 敞口炉身
+palaceincense_reverse　机心最近实物 0.6635 绒毯　光轴命中 1.964499 勾云纹.025
+palaceincense_side　机心最近实物 0.883 整铺砂岩.051　光轴命中 4.998348 绒毯
+palaceincense_wide　机心最近实物 1.66 整铺砂岩.037　光轴命中 7.179758 绒毯
+palaceincense_plan　机心最近实物 3 m 查询范围外　光轴命中 3.4935 绒毯
+palaceincense　机心最近实物 1.197 整铺砂岩.086　光轴命中 2.798532 敞口炉身
+course_hall　机心最近实物 1.1495 石棱.105　光轴命中 14.340493 西侧北壁
+shrine_open　机心最近实物 3 m 查询范围外　光轴命中 2.653 整铺砂岩.087
+course_relic　机心最近实物 1.234264 石棱.051　光轴命中 1.729844 匣盖
+course_relic_side　机心最近实物 0.6665 西侧北壁　光轴命中 1.146962 匣盖
+course_bronze　机心最近实物 0.512 整铺砂岩.069　光轴命中 1.19521 敞口炉身
+course_claw　机心最近实物 0.209 整铺砂岩.068　光轴命中 0.620838 兽额.001
+course_shrine　机心最近实物 2.432348 炉耳.001　光轴命中 5.015782 雕 · 盘坐式宽袍
+course_hand　机心最近实物 2.425596 火心.063　光轴命中 3.057718 雕 · 层叠弧襟
+相机通路半径 0.12，步距 ≤0.035。样点、最小距离及最近物、侵入点数如下。
+殿内横移　263　0.764841 错铜线.004　0
+南廊推入　217　1.207 二道梁 · 立挺.001　0
+反打　62　0.165585 雕 · 跏趺垂褶　0
+主卡正向与侧向在框内可见 004、005、006 三个头部中心，反向和广角六个头部中心均入框。分别核对静物遮挡、同组首个命中对象，均未被其他替身抢先遮住。香炉侧向机位的炉口目标会被近耳遮挡，正向、反向可读。近部机位 course_claw 离地约 0.209 m。供案斜望广角有构图缺陷，详见第 5 项，其余广角及反向机位可用。
+环境遮挡从 near 平面发射，人体间遮挡另按同一组的头部中心及最先命中部件检查。机框投影见 blend_access.json.profile，相对坐标以左下为零。不同勘景组不假定同时在场。静态采样不涵盖动态表演或所有可能路线。
+
+五　正式资产与页面实测
+28 项绑定，46 件清单文件，定装 15、实渲 15、细节与替身 9。登记按范围投影到 registry_check.json。空间指纹 18a5d6d645458bb3c9cf22fcbff7ebbf3dbbf19d32e00af73a737e3c02b404ba
+tools/schemas/drama-assets.schema.json　835c697658e99dd3bc4f995edcff0b9ed0ca3eab601b2f6ee6f7515745034d93
+tools/schemas/environment-spaces.schema.json　948bc761dcc643bb6998bf1f2e59b6c987f745217ceeb7b5b135b5869f7a19b6
+tools/schemas/environment-review.schema.json　405300f7e5274f785e08dc4cf701dbc4e2f086aebaffc2288ea1b4728e3581aa
+palace　palace　登记 6c5f1c7b66560d5573529328b338c6b92db18cdbf1a99fa3becbeffa04adb82e　勘景记录 32ae825c9d5dbd8cffa532ab21a11dced57dcaa4be298fb4096818d4b7e22c49
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=palace&instance=shuiyue
+palacereverse　palacereverse　登记 c25c52c2f301ec0f0dd155cf0080d1dbc120a8ab8afba6bca2d236dde72b907b　勘景记录 66c22306b0f2b414dcd755898de917dc71f9deacea48ee7da1bc2ce81982e20c
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=palacereverse&instance=shuiyue
+palaceincense　palaceincense　登记 920a8d657acca3d5530452fdf7616bc140df52f984bc9e05bad89fb5129d2cba　勘景记录 2498318b32d23897b57b16a1f287f529a455f03d7ec8e0f25d011a076547d2b0
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=moon&id=palaceincense&instance=shuiyue
+材质提要 冷青拼石墙、浅砂色矿石地坪、旧铜坐像与兽足炉、两尊白石立像、金线朱毯与绒垫、深褐供案与朱蜡。交付图依据各自真实尺寸从原始 RGB 读值，统计定义和框在 image_checks.json，主观偏好不列硬门槛。
+Chrome 159.0.8154.113 / 1536 × 960 / headless，本机 127.0.0.1:8766。资产库 / 场景背景 / 仙剑世界 / 仙灵岛 / 水月宫 / 首访 · 宫内尚安 / 内殿 / 内殿地面层 / 主供殿
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background&space=shuiyue&instance=shuiyue
+http://127.0.0.1:8766/drama?drama=ai_videos%2Fxianjian_retake&deck=library&kind=background&space=shuiyue.palace&instance=shuiyue
+palace　点开 21 次，去重 20 张，含 19 件清单图、起点实机画面。
+palacereverse　点开 21 次，去重 20 张，含 19 件清单图、起点实机画面。
+palaceincense　点开 21 次，去重 20 张，含 19 件清单图、起点实机画面。
+shuiyue.blend　225709642 bytes　SHA-256 063a2552b9e315f0eda06ad3b6107cdce190f41d6d64ba560dddfdb8b66f019d　匹配
+shuiyue.json　36503 bytes　SHA-256 0b17bb85ab8575ee42b754767b67cc07fadf2e1c58c36f9e09e1272a6b39404a　匹配
+browser_01.jsonl 初测未展开正确摘要栏，browser_02.jsonl 明确点击工程路径与 SHA-256 后得到可见全摘要；两件实际下载另以字节哈希确认。
+导航、放大、下载、实开仅用于本表。未读历史评语、未向外请求、未验收视频或下游动作。
+
+六　自有原始证据 SHA-256
+ticket.json　97be84a9ef147852ca5879687b478df2ffaee018add3a96dea640541af382781
+observations.md　76b279156b91f9f1af19296dedaf26f7ea12434179cc41534dcffa8af5f549c4
+baseline.md　dca90695f6c5df7b35b75ee8b2f898d6a97b56a2a9dde1789fcaaff7a355bae3
+journal.json　8cca28398cb717a6e805a248b1f0a6bbbdc9100ef30fb2566feda20f2ec9806a
+manifest_verified.json　98d13683695468307872bc102bccfe9917b13f5549f3ef3475f4aac680647395
+blend_inventory.json　93c2c6cc811b4a0751876fa165f4ac4a99ee7f6b1fcbcf2feb0b30c6ebc875b0
+registry_check.json　06d2b687083fb2c199f68fbc75939ddeba73cc189b0f012783655ae29073f0f8
+image_checks.json　5f37882983cc4f4d8d480cb0eaf5b00f0617120efa9e02692885606f8c3bec7a
+browser_01.jsonl　9cf92261ca25e276116e4d9601ff3329040aac85b810d4d0561333e32e447a42
+browser_02.jsonl　0cdc77a1be3f3b928bfc15e863e7434db6eaa2db3cc9b5931bfc837e8d1fa04a
+blend_standins.json　55b6f02135a73a8572e0366d650d7d975ab7e68674964b02a3145d8dd3602fae
+blend_measurements.json　2626de13ddb5fa41517497c1d359264abebcddffc7461f906e9a948b821b7282
+blend_access.json　04931218377d61e97f7eac2c6d4a480ab8def3243322e2bfed6513496ff7bcdc
+结论与复测方法详见 report.md 和 acceptance_v2.json。当前签收范围只覆盖委托的增量项目。

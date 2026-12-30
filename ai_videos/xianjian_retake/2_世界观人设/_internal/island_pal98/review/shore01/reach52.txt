@@ -1,0 +1,72 @@
+import bpy, json, sys, os, math, re, collections, hashlib
+from pathlib import Path
+from mathutils import Vector, Matrix
+b=Path(bpy.data.filepath); root=b.parent.parent
+def read(p):return json.loads(p.read_bytes())
+def digest(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def put(worker,filename,d):
+ out=root/'review'/worker/filename
+ assert worker in ('shore01','path01') and out.parent==root/'review'/worker
+ with out.open('x',encoding='utf-8',newline='\n')as f:json.dump(d,f,ensure_ascii=False,indent=1);f.write('\n')
+def pt(v):return [round(float(a),6)for a in v]
+def box(o):
+ p=[o.matrix_world@Vector(c)for c in o.bound_box]
+ return [pt(map(min,zip(*p))),pt(map(max,zip(*p)))]
+def local(o,ya,yb):
+ if o.type!='MESH':return False
+ (u,v,z),(a,c,h)=bounds[o.name]
+ return a>=-48 and u<=-19 and c>=ya and v<=yb
+def fmt(x):
+ try:return round(float(x),6)
+ except (ValueError,TypeError):
+  try:return pt(x)
+  except:return str(x)
+s=bpy.context.scene;DG=bpy.context.evaluated_depsgraph_get()
+targets=[('shore01','landing',-219,-176),('path01','path',-177,-109)]
+lay=read(b.parent/'island_map.json')
+fp=digest(b)
+meta=dict(file=b.name,sha256=fp,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),background=bpy.app.background,threads=s.render.threads,units=s.unit_settings.system,scale=s.unit_settings.scale_length,scene=s.name,objects=len(s.objects),engine=s.render.engine,view=s.view_settings.view_transform,exposure=s.view_settings.exposure,look=s.view_settings.look,resolution=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],samples=getattr(s.cycles,'samples',None))
+
+assert bpy.app.version[:2]==(5,2) and bpy.app.background and fp==read(root/'kits/v2/island_landing.json')['project']['sha256']==read(root/'kits/v2/island_path.json')['project']['sha256']
+from mathutils.bvhtree import BVHTree as BV
+import numpy as np
+import math
+layout=read(root/'review'/'shore01'/'engineering.json')
+available=[n for n,o in layout['objects'].items()if o['b'][0][0]<-30.6 and o['b'][1][0]>-32.4 and o['b'][0][1]<-211.26 and o['b'][1][1]>-212.64 and o['b'][0][2]<1.1 and o['b'][1][2]>-.4 and n not in ('外海及莲湖','湖底')]
+def make(n):
+ v=s.objects[n].evaluated_get(DG)
+ m=v.data
+ return BV.FromPolygons([v.matrix_world@q.co for q in m.vertices],[p.vertices[:] for p in m.polygons])
+objects={n:make(n)for n in available}
+def closest(t,exclude=()):
+ rr=[]
+ for key,ob in objects.items():
+  if key not in exclude:
+   q=ob.find_nearest(Vector(t),3.)
+   if q[0]is not None:rr.append([round(q[-1],5),key,pt(q[0])])
+ return min(rr, default=None)
+def surf(x,y):
+ rec={}
+ for n,ob in objects.items():
+  pos=ob.ray_cast(Vector((x,y,1.)),Vector((0,0,-1)),1.6)[0]
+  if pos is not None:rec[n]=round(pos.z,6)
+ return rec
+benchCenter=(-31.235,-211.625)
+seatScan=[(round(x,4),round(y,4),surf(x,y))for x in np.linspace(-31.435,-31.035,9)for y in np.linspace(-211.75,-211.5,7)]
+z=surf(*benchCenter)['横座']
+p=np.array([-31.235,-211.625,z])
+shoulder=np.array([-31.435,-211.81,z+.52])
+tip=np.array([-31.865,-212.447,-.075])
+grasp=tip+np.array([.819,2.619,-.008])*.185
+dg=closest(grasp)
+nearArm=[closest(t,['木桨'])for t in np.linspace(shoulder,grasp,41)]
+body=[[round(X,4),round(Y,4),round(Z,4),closest([X,Y,Z],['横座'])]for X in np.linspace(p[0]-.2,p[0]+.2,9)for Y in np.linspace(p[1]-.125,p[1]+.125,7) for Z in np.linspace(p[2]+.025,p[2]+.935,16)]
+g=read(root/'review'/'shore01'/'static52.json')
+heights=[]
+for a in g['pose']:
+ j=a['joints'];o=Vector(j['双肩']);o.x=j['左肘'][0]+.04 if a['degrees']==0 else j['左肘'][0]-.04
+ heights.append(dict(height=a['height'],assumedShoulder=pt(o),viaElbow=round((o-Vector(j['左肘'])).length+(Vector(j['左肘'])-Vector(j['左掌'])).length,5)))
+summary=dict(sha256=fp,seatCenter=pt(p),seatTop=z,seatSamples=len(seatScan),allSupported=sum('横座' in q[-1] for q in seatScan),headCollisionProbes=len(body),otherMin=min(t[-1]for t in body),shoulder=pt(shoulder),targetApprox=pt(grasp),actualGrip=dg,span=round(float(np.linalg.norm(shoulder-grasp)),5),armClearance=min(nearArm),actorArmEst=heights)
+print('REACH',str(summary)[:750],flush=True)
+put('shore01','handle.json',dict(summary=summary,objects=available,armSamples=nearArm,bench=seatScan,method='Forward-lean static sample toward -Y. Torso envelope 0.400 by 0.250 by 0.935 m above seat. No animated limbs or oar release. 41 segment samples to approximate shaft axis. Shoulder offset 0.20 m from torso midline. Compare hand ray to the estimated length of the arm from shoulder via elbow to palm.'))

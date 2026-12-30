@@ -1,0 +1,190 @@
+import bpy,os,math,json,datetime,sys,collections,re,mathutils
+from pathlib import Path
+from mathutils import Vector
+targets=list(map(Path,json.loads(os.environ['PAL_MEASURE_DIRS'])))
+kits=[json.loads(Path(x).read_bytes()) for x in json.loads(os.environ["PAL_KITS"])]
+s=bpy.context.scene
+B=bpy.data
+def vec(a,d=5):return [round(float(v),d) for v in a]
+def box(o):
+ coords=[o.matrix_world@Vector(v)for v in o.bound_box]
+ return [vec(map(min,zip(*coords))),vec(map(max,zip(*coords)))]
+def save(i,d):
+ fn=targets[i]/(os.environ["PAL_MEASURE_KEY"]+'.json')
+ meta=dict(blender=bpy.app.version_string,sessionTime=datetime.datetime.now().astimezone().isoformat(),threads=s.render.threads,space=kits[i]['space'],instance=kits[i]['instance'],file=B.filepath,sha256=os.environ["PAL_SHA"],scene=s.name,unit=[s.unit_settings.system,s.unit_settings.scale_length],realFileVersion=list(B.version))
+ with fn.open('x',encoding='utf8') as f:json.dump({**meta,**d},f,ensure_ascii=False,indent=1)
+ print('SAVED',fn,flush=True)
+import numpy as np
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+casts=next(c for c in B.collections if '人体尺度与场面调度' in c.name)
+orig=[casts.name,casts.hide_viewport,casts.hide_render]
+casts.hide_viewport=False
+for c in casts.children_recursive:
+ if c.name.startswith(('stonegate ','hallway ')):c.hide_viewport=False
+bpy.context.view_layer.update()
+dg=bpy.context.evaluated_depsgraph_get()
+exclude={o.name for o in casts.all_objects}
+def verts(o):
+ mesh=o.data; v=np.empty(len(mesh.vertices)*3,np.float32)
+ mesh.vertices.foreach_get('co',v)
+ M=np.array(o.matrix_world)
+ return (v.reshape((-1,3))@M[:3,:3].T+M[:3,3]).astype(np.float32)
+def tri(o):
+ mesh=o.data
+ t=np.empty(len(mesh.loop_triangles)*3,np.int32)
+ mesh.loop_triangles.foreach_get("vertices",t)
+ return t.reshape((-1,3))
+class World:
+ def __init__(self):
+  self.v=[];self.t=[];self.n=[];self.sz=0;self.q=0
+ def add(self,v,t,n):
+  if not len(t):return
+  sel,idx=np.unique(t.reshape(-1),return_inverse=True)
+  self.v.append(v[sel]);self.t.append(idx.reshape((-1,3))+self.sz)
+  self.sz+=len(sel);self.q+=len(t);self.n.append([self.q,n])
+ def ready(self):
+  self.tree=BVHTree.FromPolygons(np.concatenate(self.v),np.concatenate(self.t),all_triangles=True)
+  self.end=[e[0] for e in self.n]
+  del self.v,self.t
+ def name(self,i):
+  import bisect
+  return self.n[bisect.bisect_right(self.end,i)][1]
+ def ray(self,pt,direc,dist=10):
+  a,b,i,t=self.tree.ray_cast(Vector(pt),Vector(direc).normalized(),dist)
+  return [round(t,5),self.name(i),vec(a)] if a is not None else [None,None,None]
+ def nearest(self,pt,dist=4):
+  a,b,i,t=self.tree.find_nearest(Vector(pt),dist)
+  return [round(t,5),self.name(i),vec(a)] if a is not None else [None,None,None]
+low=World();high=World()
+figures=[{},{}]
+anchors=[{},{}]
+focus=[set(),set()]
+for i,k in enumerate(kits):
+ lay=json.loads(Path(k['layout']['path']).read_bytes())
+ for card in k['cameras']:
+  for key,v in lay[card]['anchors'].items():
+   focus[i].add(v[0])
+paving=None
+selection=set()
+for d in targets:
+ for row in json.loads((d/'project_scan.json').read_bytes())['region']:
+  if row[7]=='MESH' and row[1][2]<3.82 and row[2][2]>-.135 and row[1][0]<6.5 and row[2][0]>-3:
+   selection.add(row[0])
+for o in s.objects:
+ if o.name not in selection:continue
+ if o.name in exclude:
+  group=next((c.name for c in o.users_collection if c.name.startswith(('stonegate ','hallway '))),None)
+  if not group:continue
+  i=int(group.startswith('hallway '))
+  ob=o.evaluated_get(dg);v=verts(ob); col=ob.active_material.name if ob.active_material else ''
+  figures[i][o.name]=dict(center=vec(ob.matrix_world.translation,6),lo=vec(v.min(0),6),hi=vec(v.max(0),6),material=col,collection=group,vertices=len(v))
+  continue
+ if re.match(r'^(?:叶片 · |叶丛|山花|蕨叶|落叶|叶落|散叶|枯叶|飘叶|残叶|草叶|草簇)',o.name) or any('落叶'in c.name for c in o.users_collection):continue
+ if o.hide_render or not o.visible_get() or any(c.hide_render for c in o.users_collection):continue
+ ob=o.evaluated_get(dg)
+ a,b=box(ob)
+ if b[0]<-4.7 or a[0]>9.5 or b[1]<-14.4 or a[1]>12 or b[2]<-.16 or a[2]>7.5:continue
+ v=verts(ob)
+ if not len(v):continue
+ if o.name=='石径褐土':paving=v
+ for i in range(2):
+  if o.name in focus[i] or (not i and (any(c.name.startswith(('莲台护像','水月宮 · 额刻'))for c in o.users_collection) or o.name.startswith('正门槛'))) or (i and (o.name.startswith(('南廊进殿','毯横边','毯竖边')) or any(c.name=='hallway · 门框与过梁'for c in o.users_collection))):
+   anchors[i][o.name]=dict(origin=vec(ob.matrix_world.translation),lo=vec(v.min(0)),hi=vec(v.max(0)),groups=[c.name for c in o.users_collection],mat=ob.active_material.name if ob.active_material else None,vertices=len(v))
+ t=tri(ob)
+ if not len(t):continue
+ if len(t)>600:
+  xyz=v[t];sel=((xyz.max(1)>=[-4.7,-14.4,-.16])&(xyz.min(1)<=[9.5,12,7.5])).all(1)
+  t=t[sel]
+ if len(t):
+  if a[2]<.26:low.add(v,t[v[t][:,:,2].min(1)<.26],o.name)
+  if b[2]>.067:high.add(v,t[v[t][:,:,2].max(1)>.067],o.name)
+print('triangles',low.q,high.q,flush=True)
+low.ready();high.ready()
+def floor(x,y):
+ return low.ray((x,y,.075),(0,0,-1),.35)
+def rd(a):
+ return None if a is None else round(float(a),5)
+def elev(x,y):
+ r=floor(x,y)
+ return rd(r[2][2]) if r[2]!=None else None
+def profile(x,y):
+ base=elev(x,y)
+ lh=high.ray((x,y,.1),(0,0,1),7.25)
+ clear=[]
+ for z in (.16,.75,1.28,1.7):
+  l=high.ray((x,y,z),(-1,0,0),6);r=high.ray((x,y,z),(1,0,0),6)
+  clear.append([z,l[:2],r[:2],rd(l[0]+r[0]) if None not in [l[0],r[0]] else None])
+ return dict(x=x,y=y,floor=base,roof=lh,headroom=rd(lh[2][2]-base) if lh[2] and base!=None else None,lateral=clear)
+def route(nodes):
+ rows=[]
+ for a,b in zip(nodes,nodes[1:]):
+  L=math.dist(a,b)
+  for x,y in np.linspace(a,b,max(1,math.ceil(L/.05)),endpoint=False):
+   f=floor(x,y);z=f[2][2] if f[2] else 0
+   near=min((high.nearest((x,y,h+z),6)for h in (.16,.44,.71,1.03,1.28,1.53,1.75)),key=lambda a:a[0] if a[0]!=None else 99)
+   rows.append([rd(x),rd(y),f[2][2] if f[2]else None,f[1],*near[:2]])
+ def delta(a,b):
+  return abs(a[2]-b[2])if a[2]!=None and b[2]!=None else -1
+ heights=[r[2]for r in rows if r[2]!=None]
+ return dict(nodes=nodes,stepMax=.05,count=len(rows),missing=sum(1 for r in rows if r[2]==None),minZ=min(heights),maxZ=max(heights),maxDelta=rd(max(delta(a,b)for a,b in zip(rows,rows[1:]))),minWall=min([r for r in rows if r[4]!=None],key=lambda r:r[4]),intersects_030=sum(1 for r in rows if r[4]!=None and r[4]<.30),samples=rows)
+def static(name,x,y,rx,ry,h):
+ hits=[];foots=[];missing=0
+ for X in np.linspace(x-rx,x+rx,13):
+  for Y in np.linspace(y-ry,y+ry,13):
+   if name.startswith('turn') and ((X-x)/rx)**2+((Y-y)/ry)**2>1.000001:continue
+   z=elev(X,Y)
+   if z is None:missing+=1;continue
+   foots.append(z)
+   hit=high.ray((X,Y,z+.068),(0,0,1),h-.068)
+   if hit[0]!=None:hits.append([rd(X),rd(Y),*hit])
+ return dict(pose=name,xy=[x,y],size=[2*rx,2*ry,h],groundCount=len(foots),missing=missing,heights=[min(foots),max(foots)]if foots else [],hits=len(hits),sample=hits[:3])
+xs=[]
+for Y in sorted(np.unique(paving[:,1])):
+ xx=paving[paving[:,1]==Y][:,0]
+ if len(xx)>=2:xs.append((rd((xx.max()+xx.min())/2),rd(Y),rd(xx.max()-xx.min())))
+assert len(xs)>3, len(xs)
+print("Road",len(xs),xs[0],xs[-1],flush=True)
+def handtest():
+ o=s.objects['手持小匣'].evaluated_get(dg)
+ v=verts(o);t=tri(o)
+ tree=BVHTree.FromPolygons(v,t,all_triangles=True)
+ out={}
+ for nm in ['左掌','右掌']:
+  u=s.objects[nm].evaluated_get(dg)
+  q=verts(u);pt=BVHTree.FromPolygons(q,tri(u),all_triangles=True)
+  out[nm]=dict(surface=rd(min(tree.find_nearest(a)[3]for a in q)),trianglePairs=len(tree.overlap(pt)),handCenter=vec(u.matrix_world.translation))
+ out['prop']=[vec(v.min(0)),vec(v.max(0))]
+ return out
+def camera_test(eye,p):
+ aim=Vector(p)-Vector(eye)
+ return dict(eye=eye,face=p,targetDistance=rd(aim.length),lens50VerticalCoverage=rd(aim.length*36*.5625/50),nearby=high.nearest(eye,5),blocked=high.ray(eye,aim,aim.length-.02)[:2])
+for i,k in enumerate(kits):
+ if not i:
+  rr=[route([(p[0],p[1])for p in xs]+[(0,0),(0,1.6)]),route([(-1.9,-.82),(1.52,-.82)])]
+  det=handtest()
+  stand=[(xs[t][0],xs[t][1])for t in (len(xs)//4,len(xs)//2,3*len(xs)//4)]+[(0,-.7),(0,0),(0,.9)]
+  face=figures[0]['头部']['center']
+  eyes=[(-.3,1.56,1.59),(-.3,-1.3,1.64)]
+ else:
+  rr=[route([(x,.25),(x,9.52)])for x in (0,-.41,.41)]
+  stand=[(0,.95),(.26,5.32),(0,8.95)]
+  det=None
+  face=figures[1]['头部.002']['center']
+  eyes=[(-.44,6.79,1.63),(-.44,4.13,1.56)]
+ mats={}
+ for m in B.materials:
+  if not m.node_tree:continue
+  if not re.search('(?:石青大板|半湿砾0|青苔与烟痕|黑青筒瓦|朱绒|捻金|砂岩|岛叶0|落叶|绣|湿痕|污)',m.name):continue
+  mm=[]
+  for n in m.node_tree.nodes:
+   if n.type not in ('BSDF_PRINCIPLED','MATH','MAPPING','VECT_MATH','VECTOR_MATH','TEX_IMAGE','TEX_COORD','TEX_NOISE','BUMP','NORMAL_MAP','TEX_VORONOI','NEW_GEOMETRY','MAP_RANGE'):continue
+   inp=[]
+   for t in n.inputs:
+    if not t.enabled:continue
+    if t.is_linked:inp.append([t.name,[(l.from_node.name,l.from_socket.name) for l in t.links]])
+    elif hasattr(t,'default_value') and t.type in ('VALUE','VECTOR','RGBA') and (n.type!='BSDF_PRINCIPLED' or t.name in ('Roughness','Metallic','Base Color')):inp.append([t.name,vec(t.default_value) if hasattr(t.default_value,"__len__")else rd(t.default_value)])
+   mm.append([n.name,n.type,getattr(n,'operation',''),getattr(n,'projection',''),inp])
+  mats[m.name]=mm
+ pose=[static('turn',x,y,.48,.48,1.8)for x,y in stand]
+ save(i,dict(method='Independent hard geometry follow-up at 0.05 m max spacing. Excludes small leaf/flower/grass meshes and fallen-leaf dressing, NOT trees, stems, walls, props, gravel. Real path centre from XY transverse sections of 石径褐土. Poses 13x13, diameter 0.96 m. 50 mm 36x20.25 mm near viewing positions are mathematical, no new cameras or renders. Hand laterality from object names.',sections=xs if not i else [],routes=rr,turns=pose,hand=det,closeUp=[camera_test(e,face)for e in eyes],materialNodes=mats,profiles=[profile(0,Y)for Y in (.0,.14,.3,.8,4.48,5.4,8.96)]))

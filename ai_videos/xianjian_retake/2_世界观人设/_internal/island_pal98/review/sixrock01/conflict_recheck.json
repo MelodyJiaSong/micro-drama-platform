@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-30T01:46:27.232999+08:00",
+  "scope": [
+    "maze.guardianward",
+    "maze_six"
+  ],
+  "purpose": "复核本次 HTTP 409 所涉的本项来源。针对本项的在册依赖核对，不替代全剧校验，不判定其他分项。",
+  "http": [
+    {
+      "at": "2026-12-30T01:38:48.417270+08:00",
+      "elapsed_s": 673.59,
+      "event": "http",
+      "path": "/api/environment-tree",
+      "status": 409,
+      "kind": "fetch",
+      "nav": null
+    },
+    {
+      "at": "2026-12-30T01:38:48.733867+08:00",
+      "elapsed_s": 673.91,
+      "event": "http",
+      "path": "/api/environment-home",
+      "status": 409,
+      "kind": "fetch",
+      "nav": null
+    },
+    {
+      "at": "2026-12-30T01:38:48.758772+08:00",
+      "elapsed_s": 673.94,
+      "event": "service_error",
+      "path": "/api/environment-tree",
+      "code": 409,
+      "err": "{\"detail\":\"资产登记未通过校验，请检查 asset_registry.json 与环境空间树\"}"
+    }
+  ],
+  "server": {
+    "file": "projects/ai_video_management/apps/api/routes/video_review__route.py",
+    "sha256": "041e0fd8a295203ef24819ca0fc653858386b5fb17cb7eb756903b40b5a88f60",
+    "lines": [
+      73,
+      79
+    ],
+    "interpretation": "服务同时将 ValueError 和 OSError 映射到这一返回，无法从该提示证明哪条数据有错。"
+  },
+  "checked": {
+    "ai_videos/xianjian_retake/_internal/asset_registry.json": "0c9aa6cdce1f348132cb24c0d67fb794a6efbbea0e60eabf80fc5401ae446f15",
+    "ai_videos/xianjian_retake/_internal/environment_spaces.json": "51d826ab654d9fffeae11e125fdac62e4e405d319b0e5a01c31145d8848ff6e2",
+    "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/kits/v2/maze_six_guardianward.json": "83c33b0577a06a38f0a3a7a2fc96a3d98e2bb66126badae8e4869179e597a742",
+    "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/review/sixrock01/registry_check.json": "49eccf2416635c5cf687fe2af75caa1f248caca94912e58c72c3bda1b3f4379b",
+    "ai_videos/xianjian_retake/2_世界观人设/_internal/island_pal98/review/sixrock01/digests.json": "2dd37f0471379cb0c90814bc752a8917c2b69e6ed0e95148c31e4837c91181fd"
+  },
+  "checks": {
+    "本轮已看清单字节未变": true,
+    "项目和布局的实际登记与送审版本相同": true,
+    "19 件送审材料未变": true,
+    "登记引用版本及 SHA 未变": true,
+    "本项状态、锚点、材质、限制未变": true,
+    "五张高分辨率图直接引用未变": true,
+    "空间链父节点、尺寸和变换未变": true,
+    "空间依据、对应集合及编号一致": true,
+    "两份正式 schema 文件未变": true,
+    "登记与树所属剧及版本正确": true,
+    "对应相机和开场状态": true,
+    "本项勘景索引仍未提供": true
+  }
+}

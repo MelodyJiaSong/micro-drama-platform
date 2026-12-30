@@ -1,0 +1,93 @@
+import sys,os,json,hashlib,math,collections,re,bpy
+from pathlib import Path
+from mathutils import Vector,Matrix
+from bpy_extras.object_utils import world_to_camera_view
+work=Path(sys.argv[-1])
+assert work.name in ('tomb04','buried04') and work.parent.name=='review'
+src=Path(bpy.data.filepath)
+s=bpy.context.scene
+assert src.stem==('tomb' if work.name=='tomb04' else 'tomb_after')
+def put(name,obj):
+ with (work/name).open('x',encoding='utf8') as f:json.dump(obj,f,ensure_ascii=False,indent=1,default=str)
+def xyz(a):return [round(float(c),6) for c in a]
+def get_bounds(o):
+ p=[o.matrix_world@Vector(c) for c in o.bound_box]
+ return [xyz([fn(c[k] for c in p) for k in range(3)]) for fn in (min,max)]
+def nm(o):return o.name if o else None
+def key(o):return re.sub(r'\.\d+$','',o.name)
+def info(o):
+ return dict(name=o.name,typ=o.type,origin=xyz(o.matrix_world.translation),bounds=get_bounds(o),dimensions=xyz(o.dimensions),hidden=[o.hide_viewport,o.hide_render,o.hide_get()],parent=nm(o.parent),collections=[c.name for c in o.users_collection],materials=[nm(m.material) for m in o.material_slots],properties={k:str(v)[:150] for k,v in o.items()},modifiers=[x.type for x in o.modifiers],points=len(o.data.vertices) if o.type=='MESH' else 0)
+layout=json.loads((src.parent/(src.stem+'_map.json')).read_bytes())['tomb']
+
+from mathutils.bvhtree import BVHTree
+import numpy as np
+dg=bpy.context.evaluated_depsgraph_get()
+old=s.objects['覆土']
+def make(o):
+ m=o.evaluated_get(dg)
+ pos=[m.matrix_world@p.co for p in m.data.vertices]
+ tree=BVHTree.FromPolygons(pos,[tuple(face.vertices) for face in m.data.polygons])
+ mat=[m.data.materials[face.material_index].name for face in m.data.polygons]
+ return tree,mat
+peels=['覆土','矮碑','碑心','墓碑阴文']
+if src.stem=='tomb_after':peels.extend(['覆土.007','矮碑.007','碑心.007'])
+shells={k:make(s.objects[k])for k in peels}
+grain=collections.defaultdict(list)
+for o in s.objects:
+ if o.type!='MESH' or not o.get('part','').startswith('tomb.'):continue
+ if not key(o).startswith(('冢草','草冢')):continue
+ a,b=get_bounds(o)
+ if not (.22<a[0]<1.81 and 37.2<a[1]<38.82):continue
+ data=o.evaluated_get(dg)
+ m=data.data
+ if not m.materials:continue
+ count=len(m.polygons)
+ grain[o.name]=[count,list({n.name for n in m.materials}),a,b]
+ if count>0:shells[o.name]=make(o)
+areas=collections.Counter();counts=collections.Counter()
+for p in old.data.polygons:
+ if (old.matrix_world@p.center).z>=-.0255:
+  label=old.data.materials[p.material_index].name
+  counts[label]+=1
+  verts=[old.matrix_world@old.data.vertices[k].co for k in p.vertices]
+  areas[label]+=sum((verts[k]-verts[0]).cross(verts[k+1]-verts[0]).length/2 for k in range(1,len(verts)-1))
+out=dict(aboveSurfaceFaceCounts=counts,aboveSurfaceAreas=areas,grain=grain,cameras={})
+for name,params in layout['views'].items():
+ if name=='default': continue
+ ob=s.objects.get(params['camera']);c=ob.data;loc=ob.matrix_world.translation
+ mat=ob.matrix_world.to_quaternion()
+ edge=c.view_frame(scene=s)
+ left=min(p.x for p in edge);right=max(p.x for p in edge)
+ bottom=min(p.y for p in edge);top=max(p.y for p in edge)
+ forward=mat@Vector((0,0,-1))
+ objBoxes={}
+ for item in ('覆土','矮碑','墓碑阴文'):
+  obj=s.objects[item]
+  pts=[world_to_camera_view(s,ob,obj.matrix_world@p.co) for p in obj.data.vertices if (obj.matrix_world@p.co).z>-.02551]
+  objBoxes[item]=[min(p.x for p in pts)*1152,min(1-p.y for p in pts)*648,max(p.x for p in pts)*1152,max(1-p.y for p in pts)*648]
+ limits=objBoxes['覆土']
+ def getPt(x,y):
+  u=left+(x+.5)/1152*(right-left);v=top-(y+.5)/648*(top-bottom)
+  ray=mat@Vector((u,v,edge[0].z))
+  if c.type=='ORTHO':origin=loc+ray;dr=forward
+  else:origin=loc;dr=ray.normalized()
+  hits=[]
+  for obj,(tree,sur) in shells.items():
+   q,n,k,dis=tree.ray_cast(origin,dr,80)
+   if q is not None and q.z>-.0255:hits.append((dis,obj,sur[k]))
+  if hits:return min(hits)[1:]
+  return None
+ points=collections.defaultdict(list)
+ stride=2 if name in ('wide','plan') else 5
+ for x in range(max(0,int(limits[0])),min(1152,int(limits[2])+1),stride):
+  for y in range(max(0,int(limits[1])),min(648,int(limits[3])+1),stride):
+   hit=getPt(x,y)
+   if hit is None:continue
+   obj,matName=hit
+   cat=matName if obj=='覆土' else ('草叶碎石' if obj.startswith(('草冢','冢草')) else '石碑或邻冢')
+   points[cat].append([x,y])
+ out['cameras'][name]=dict(boxes=objBoxes,stride=stride,samples=points)
+ print(name,{k:len(v)for k,v in points.items()},flush=True)
+put('surface_rays.json',out)
+print('moss area',dict(areas),flush=True)
+
