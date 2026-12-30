@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>射雕英雄传 · 动作复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4ec;color:#1f3534;font:15px/1.63 system-ui,"Microsoft Yahei";margin:auto;max-width:1530px;padding:2vw}header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;font-size:14px;border-bottom:1px solid #bfbeb1;margin-bottom:16px;padding-bottom:12px}main{display:grid;grid-template-columns:300px 1fr;gap:24px}aside{max-height:91vh;display:flex;flex-direction:column}article{min-width:0}button,select,input{background:transparent;color:inherit;border:1px solid #a9b5aa;cursor:pointer;font:inherit;border-radius:6px;padding:5px 11px}input{cursor:text}.bar{margin:9px 0;gap:7px}button:hover,button.active{background:#15564e;color:white}#catalog{overflow:auto;margin-top:8px}#catalog button{text-align:left;display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid #d7d5c9;padding:9px}small{opacity:.77}h1{font:700 30px/1.25 serif;margin:6px 0 12px}a{color:#135952}canvas{width:100%;display:block;touch-action:none;cursor:grab;border-radius:9px;background:#d7dfdb}#range{flex:auto;min-width:100px;cursor:pointer;accent-color:#16645b}#marks button{font-size:13px;padding:2px 7px}#notes{padding:8px 16px;background:#fffdf7;border-left:3px solid #ac582f;margin:14px 0}#notes p{margin:6px 0}#notes b{color:#944624}#status{color:#92451f}#fig img{width:24%;vertical-align:middle;margin-right:1%}#fig{margin-top:12px}#refs{margin:10px 0}#refs a{margin-right:18px}#play{background:#15564e;color:#fff}#catalog button span{float:right}summary{cursor:pointer}article small{font-size:13px}#frame{font-variant-numeric:tabular-nums} @media(max-width:800px){main{display:flex;flex-direction:column;gap:10px}aside{max-height:155px}#catalog button{padding:4px}body{padding:10px}button,select{font-size:13px}h1{font-size:24px}#fig img{width:49%}}
+</style>
+<header><b>射雕英雄传　/　招式复核　　150 段单人 · 1 座合阵</b><a href="资产图册.html">返回资产图册</a><span>24 fps · 中性人偶预演 · 未作镜头验收</span></header>
+<main><aside><input id="search" placeholder="查人物、招式、编号或回目" aria-label="筛选动作"><div id="catalog"></div></aside><article>
+<small id="subtitle"></small><h1 id="title"></h1>
+<div class="bar"><button id="all">全身</button><button id="left">左手 · 青</button><button id="right">右手 · 赭</button><button id="front">正面</button><button id="side">侧面</button><button id="back">背面</button><button id="in">＋</button><button id="out">－</button><small>拖动旋转 · 滚轮缩放</small></div>
+<canvas width="1000" height="540" id="view" aria-label="Blender 网格逐帧回放"></canvas>
+<div id="status"></div><div class="bar"><button id="play">播放</button><select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select><button id="prev">‹</button><input id="range" type="range" min="1" value="1" aria-label="帧"><button id="next">›</button><span id="frame"></span></div><div class="bar" id="marks"></div><div id="refs"></div><div id="notes"></div>
+<details><summary>读图、转用和检查边界</summary><p>回放逐帧读取同一工程的可见人偶与道具网格、世界矩阵。网页采用简易着色，省略地面、灯光和摄影机。短按方向键切帧。手部跟拍以腕掌位置为中心，可放大查看握持。预演使用独立骨段，指长及掌形允许缩放，掌板和腕部仍可能错开。采样正值表示间隙，负值表示穿入。未做全身碰撞、脚滑、解剖或力学验收。</p><p>在本批单人工程的副本中，用 Blender 文本编辑器打开<a href="__DIR__/转用.py">转用脚本</a>，将“编号”改为源动作编号后运行，按空格播放，另存新工程。脚本会替换当前动作、显隐、时间标记及摄影机，不自动保存。只适用本批 81 骨人偶。七人阵单独打开。详见<a href="招式核对.md">招式核对</a>。</p></details>
+<div id="fig"></div></article></main>
+<script>
+const $=id=>document.getElementById(id), lib=__DATA__, dir='__DIR__/',canvas=$('view'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,img=ctx.createImageData(W,H),pix=new Uint32Array(img.data.buffer),zbuf=new Float32Array(W*H);
+let current,data,meshes,poses,frame=1,yaw=1.06,tilt=.16,zoom=1,focusPart=-1,playing=false,start,initial,source;
+function filter(){let q=$('search').value.trim().toLowerCase();$('catalog').innerHTML=Object.values(lib).filter(r=>[r.k,r.title,r.ch,r.keywords].join(' ').toLowerCase().includes(q)).map(r=>'<button data-k="'+r.k+'" class="'+(current===r?'active':'')+'"><span><small>'+r.k+'</small></span>'+r.title+'</button>').join('')||'无匹配动作'}
+$('catalog').onclick=e=>{let k=e.target.closest('button')?.dataset.k;if(k)location.hash=k}
+$('search').oninput=filter;
+function stop(){playing=false;$('play').textContent='播放'}
+function openItem(){
+ stop();current=lib[location.hash.slice(1)]||lib.k001;let r=current;filter();document.querySelector('.active')?.scrollIntoView({block:'nearest'});
+ $('title').textContent=r.title;$('subtitle').textContent=r.k+'　·　'+r.ch+'　·　'+r.category;
+ $('notes').innerHTML=r.note;$('refs').innerHTML='<a href="'+r.file+'">打开 .blend ↗</a><a href="'+r.md+'">逐招记录</a><a href="'+dir+'初版/'+r.k+'.blend">原版工程</a>'+(r.near?'<a href="#'+r.near+'">对看 '+lib[r.near].title+'</a>':'');
+ $('fig').innerHTML=r.imgs.map(p=>'<a href="'+dir+p+'"><img loading="lazy" alt="'+p+'" src="'+dir+p+'"></a>').join('');
+ $('marks').innerHTML=r.marks.map(([name,i])=>'<button data-f="'+i+'">'+i+' '+name+'</button>').join('');
+ $('status').textContent='读取网格与动作…';ctx.clearRect(0,0,W,H);data=null;source?.remove();source=document.createElement('script');source.src=dir+'读回/'+r.k+'.js';source.onerror=()=>$('status').textContent='缺少逐帧数据，请打开原工程。';document.body.append(source)
+}
+function loadPose(r){
+ if(r.id!==current.k)return;
+ if(current.sha!==r.hash){$('status').textContent='工程指纹不一致，请重新导出。';return}
+ poses=new Float32Array(Uint8Array.from(atob(r.poses),s=>s.charCodeAt(0)).buffer);
+ meshes=r.parts.map(([name,id,c])=>{let [p,t]=r.bank[id];return {name,p:p.flat(),tri:t.flat(),rgb:c.map(x=>Math.sqrt(x)*255),v:new Float32Array(p.length*3)}});data=r;
+ $('range').max=r.frames;frame=current.open;$('status').textContent='';$('left').disabled=$('right').disabled=r.id==='k123';reset()
+}
+function reset(){focusPart=-1;zoom=1;tilt=.16;yaw=1.07;if(data?.id==='k123'){yaw=.1;tilt=1.12}draw()}
+function focus(s){if(!data)return;focusPart=meshes.findIndex(o=>o.name==='掌面.'+s);zoom=4.4;yaw=s==='R'?-1.22:1.22;tilt=.31;draw()}
+function draw(){
+ if(!data)return;
+ let co=Math.cos(yaw),si=Math.sin(yaw),a=Math.cos(tilt),b=Math.sin(tilt),group=data.id==='k123',scale=zoom*H/(group?5.3:2.47),cx=0,cy=group?0:-.2,cz=group?.7:1.03,idx=(frame-1)*meshes.length*12,m=poses;
+ if(focusPart>=0){let u=idx+12*focusPart;cx=m[u+3]+m[u+1]*.07;cy=m[u+7]+m[u+5]*.07;cz=m[u+11]+m[u+9]*.07}
+ zbuf.fill(-Infinity);pix.fill(0xffe6ebe8);
+ for(let obj of meshes){
+ let {p,v,tri,rgb}=obj,L=W,R=0,T=H,B=0;
+ for(let k=0;k<p.length;k+=3){
+ let x=p[k],y=p[k+1],z=p[k+2],X=m[idx]*x+m[idx+1]*y+m[idx+2]*z+m[idx+3]-cx,Y=m[idx+4]*x+m[idx+5]*y+m[idx+6]*z+m[idx+7]-cy,Z=m[idx+8]*x+m[idx+9]*y+m[idx+10]*z+m[idx+11]-cz,
+ dep=si*X-co*Y,u=W*.5+scale*(co*X+si*Y),w=H*.5-scale*(a*Z-b*dep);
+ v[k]=u;v[k+1]=w;v[k+2]=scale*(a*dep+b*Z);L=Math.min(L,u);R=Math.max(R,u);T=Math.min(T,w);B=Math.max(B,w)}
+ idx+=12;if(R<0||B<0||T>=H||L>=W)continue;
+ for(let t=0;t<tri.length;t+=3){
+ let i=3*tri[t],j=3*tri[t+1],k=3*tri[t+2],x=v[i],y=v[i+1],z=v[i+2],u=v[j]-x,w=v[j+1]-y,s=v[j+2]-z,l=v[k]-x,h=v[k+1]-y,g=v[k+2]-z,D=u*h-l*w;
+ if(Math.abs(D)<.00001)continue;
+ let xmin=Math.max(0,Math.ceil(Math.min(x,v[j],v[k]))),xmax=Math.min(W-1,Math.floor(Math.max(x,v[j],v[k]))),ymin=Math.max(0,Math.ceil(Math.min(y,v[j+1],v[k+1]))),ymax=Math.min(H-1,Math.floor(Math.max(y,v[j+1],v[k+1])));
+ let nx=(w*g-s*h)/D,ny=(s*l-u*g)/D,light=.55+.61*Math.max(0,(.66-.38*nx-.65*ny)/Math.sqrt(nx*nx+ny*ny+1)),color=(0xff000000|(Math.min(255,light*rgb[2])<<16)|(Math.min(255,light*rgb[1])<<8)|Math.min(255,light*rgb[0]))>>>0;
+ for(let row=ymin;row<=ymax;row++)for(let col=xmin;col<=xmax;col++){
+ let A=((col-x)*h-(row-y)*l)/D,B=((row-y)*u-(col-x)*w)/D;
+ if(A<-.00001||B<-.00001||A+B>1.00001)continue;
+ let n=row*W+col,d=z+A*s+B*g;if(d>zbuf[n]){pix[n]=color;zbuf[n]=d}
+ }
+ }}
+ ctx.putImageData(img,0,0);$('frame').textContent=frame+' / '+data.frames;$('range').value=frame
+}
+function seek(n){if(!data)return;stop();frame=(+n-1+data.frames)%data.frames+1;draw()}
+$('marks').onclick=e=>{if(e.target.dataset.f)seek(e.target.dataset.f)}
+$('range').oninput=e=>seek(e.target.value);$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('all').onclick=reset;$('left').onclick=()=>focus('L');$('right').onclick=()=>focus('R');
+for(let [k,y]of [['front',0],['side',Math.PI/2],['back',Math.PI]])$(k).onclick=()=>{yaw=y;tilt=0;draw()};
+function scaleBy(x){zoom=Math.max(.24,Math.min(18,zoom*x));draw()}
+$('in').onclick=()=>scaleBy(1.33);$('out').onclick=()=>scaleBy(.75);
+canvas.onwheel=e=>{e.preventDefault();scaleBy(e.deltaY<0?1.13:.885)};
+let drag;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt]};canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.57,Math.min(1.57,drag[3]+(e.clientY-drag[1])*.01));draw()};canvas.onlostpointercapture=()=>drag=null;
+function tick(t){if(!playing||!data)return;let next=(initial-1+Math.floor(Math.max(0,t-start)*.024*+$('speed').value))%data.frames+1;if(frame!==next){frame=next;draw()}requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(!data)return;if(playing)return stop();initial=frame;start=performance.now();playing=true;$('play').textContent='暂停';requestAnimationFrame(tick)};
+$('speed').onchange=()=>{initial=frame;start=performance.now()};
+document.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1))}};
+onhashchange=openItem;openItem()
+</script></html>
