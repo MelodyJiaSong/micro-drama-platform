@@ -1,0 +1,189 @@
+{
+ "voice": {
+  "voice_id": "7200262470802346557"
+ },
+ "items": [
+  {
+   "id": "l01",
+   "text": "One question from an official public dataset asks about business etiquette in Japan. The two answers stay exactly the same from start to finish.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "First, GPT-4 sees answer one, then answer two. It picks answer one, the one listed first.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Then we swap their positions. Now GPT-4 picks answer two—again, the answer listed first.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Nothing changed except the order, yet a different answer won. So the judge needs checking, too.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "LLM stands for large language model. LLM-as-a-Judge means asking that kind of AI to score answers, pick a winner, or give feedback, using the question and a set of rules.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "But a verdict like that still needs checking. It doesn’t automatically match what people prefer, and it isn’t necessarily true.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "We won’t run the models again. We’ll check existing judgments from MT-Bench, where the same answers were tested in both orders.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "We keep the test instructions the same and use only the first round. There are 50 questions, with 30 pairs of answers for each.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Each pair is judged in both orders. Across the whole set, that gives us 1,500 pairs and 3,000 judgments. We checked every record. The answers are identical both times. Only the positions change.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "A and B only mark where an answer appears. They don’t tell you which model wrote it. Before comparing verdicts, work out which model actually won each time.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "In the reversed order, three records have no readable winner. We leave those pairs out, but keep the raw records and report all three exclusions. That leaves 1,497 complete pairs.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "In 234 of them, the two verdicts differ once we compare models by name rather than position. That’s a conflict rate of 15.6 percent.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "The other 1,263 pairs give the same verdict. That’s 84.4 percent.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "If one verdict is a tie and the other is a win, that’s a conflict. Two ties count as consistent.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "But the conflict rate is not an error rate, and consistency does not mean accuracy. These records don’t tell us which answers people preferred, or which answers were actually right. So 84.4 percent is not an accuracy score.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Using those same complete pairs, let’s count individual judgments, not answer pairs. There are 2,844 judgments with a winner. A tie has no winner, so we leave those results out.",
+   "seeds": [
+    90
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "The first answer won 1,554 times, or 54.6 percent. The second answer won 1,290 times, or 45.4 percent.",
+   "seeds": [
+    2
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "That 54.6 percent is just how often the judge picked the first answer. It is not a measure of answer quality or accuracy. We don’t know what causes this pattern, whether chance explains the gap, or whether other models show it too.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Choosing the same answer twice can still mean choosing wrong twice. So don’t let the judge decide what passes on its own. Have people review cases, or use objective tests to check whether it is actually right.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Keep the judge model, prompt, and scoring rules fixed. Try both orders, and save both outputs with the model names attached.",
+   "seeds": [
+    90
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Count how often the verdict flips and how often the first answer wins. Always give the raw counts and explain what each percentage is based on.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "If the verdicts conflict, something goes wrong, or the output has no readable winner, mark that pair as undecided or send it to a human reviewer. Don’t approve it automatically.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "Customer-service replies may have no single right answer. When you build the judge, keep some realistic customer-service cases unused. Have people check whether it wrongly approved or rejected those replies. For math, check reference answers. For code, run tests.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "Repeat the audit whenever you change the model, prompt, or scoring rules, or when your questions or data differ from what you used before. Don’t reuse the old audit results.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "Don’t just ask the judge who won. Ask whether it makes the same choice when the answers trade places.",
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "If you already evaluate answers this way, run each pair in both orders today. First check whether the two verdicts agree, then separately check whether the judge is actually right.",
+   "seeds": [
+    1
+   ]
+  }
+ ]
+}

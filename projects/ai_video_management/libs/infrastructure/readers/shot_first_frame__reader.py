@@ -1,15 +1,9 @@
-"""每镜的首帧图（故事板审阅，follow-up 336）。
-
-单镜的故事板就是它的首帧图 `scenes/sN/shots/stN/planning/stN_first_frame.png`；重画前的旧版放在
-`planning/_r1/`、`_r2/`、`_v2_old/` 等子目录，旧镜组板与旧场故事板在 `_obsolete/` 下——这里只认 planning
-目录下这一个固定文件名，绝不往子目录里找。返回修改时间（毫秒），页面拿它做缓存版本号，图重画后刷新即见新图。
-"""
+"""逐镜读取当前首帧及其提示词，不从历史版本目录推测。"""
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from libs.common.production_key import shot_key
 
 PLANNING = "planning"
 
@@ -29,15 +23,14 @@ class ShotFirstFrameReader:
         out: dict[str, dict[str, Any]] = {}
         for scene in filming.get("scenes", []):
             for shot in scene.get("shots", []):
-                try:
-                    key = shot_key(episode_id, scene["id"], shot["id"])
-                except (KeyError, ValueError):
+                key = shot["productionKey"]
+                planning = episode / "scenes" / scene["id"] / "shots" / shot["id"] / PLANNING
+                if not planning.is_dir() or not planning.resolve().is_relative_to(episode.resolve()):
                     continue
-                planning = key.folder(episode) / PLANNING
                 image = planning / first_frame_name(shot["id"])
                 prompt = planning / f"{shot['id']}_first_frame_prompt.txt"
                 found = image.is_file() and not image.is_symlink()
-                out[key.value] = {
+                out[key] = {
                     "path": self._rel(image) if found else "",
                     "mtime": int(image.stat().st_mtime_ns // 1_000_000) if found else 0,
                     "prompt": self._rel(prompt) if prompt.is_file() and not prompt.is_symlink() else "",

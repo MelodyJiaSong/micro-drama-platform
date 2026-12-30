@@ -1,7 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
@@ -242,3 +241,93 @@ def test_http_origin_validation_and_full_snapshot(workspace):
         assert all(e['seq']<records[1]['seq'] for e in client.get('/api/events?before='+str(records[1]['seq'])).json()['events'])
         assert client.get('/api/requests?offset=0').json()['text']==''
         assert client.get('/api/requests?offset=-1').status_code==422
+
+
+@pytest.mark.parametrize("name", ["README.md", "workflow.json", "story.json"])
+def test_only_current_creation_documents_are_importable(workspace, name):
+    c = workspace
+    path = f"ai_videos/demo/episodes/ep01/{name}"
+    file = c.sources.root / path
+    file.parent.mkdir(parents=True)
+    file.write_text("# 试读" if name.endswith(".md") else "{}", encoding="utf-8")
+    c.import_source(path)
+    c.process_next()
+    doc = next(d for d in c.reader.all("documents") if d["path"] == path)
+    assert (doc["scope"], doc["status"]) == ("drama:demo", "current")
+
+
+@pytest.mark.parametrize("name", ["filming.json", "prompts.json"])
+def test_retired_import_cannot_reenter_from_saved_list(workspace, name):
+    c = workspace
+    path = f"ai_videos/demo/episodes/ep01/{name}"
+    file = c.sources.root / path
+    file.parent.mkdir(parents=True)
+    file.write_bytes(b"\xff\xff")  # A retired input must be rejected before decoding.
+    with pytest.raises(ValueError, match=r"README\.md、workflow\.json、story\.json"):
+        c.import_source(path)
+    manifest = c.sources.directory / "sources.json"
+    assert not manifest.exists()
+    manifest.write_text(json.dumps([path]), encoding="utf-8")
+    assert c.sources.read(path) == {"path": path, "status": "retired"}
+    c._sync()
+    assert next(d for d in c.reader.all("documents") if d["path"] == path)["status"] == "retired"
+    with pytest.raises(ValueError, match="尚未导入知识"):
+        c.enqueue("think", "本剧资料", "retired", "drama:demo")
+    assert not c.brain.calls
+
+
+def test_removed_import_expires_links_and_preserves_history_before_model_task(workspace):
+    c = workspace
+    path = "ai_videos/demo/README.md"
+    file = c.sources.root / path
+    file.parent.mkdir(parents=True)
+    file.write_text("# 试读\n[入口](../../AGENTS.md)", encoding="utf-8")
+    c.import_source(path)
+    c.process_next()
+    doc = next(d for d in c.reader.all("documents") if d["path"] == path)
+    link = next(e for e in c.reader.all("edges") if e["source"] == doc["id"])
+    run = c.enqueue("think", "检查旧资料", "queued", "drama:demo").data
+    (c.sources.directory / "sources.json").write_text("[]", encoding="utf-8")
+    c.process_next()
+    assert c.reader.get("runs", run["id"])["status"] == "failed"
+    assert not c.brain.calls
+    assert c.reader.get("documents", doc["id"])["status"] == "retired"
+    assert c.reader.get("edges", link["id"])["status"] == "expired"
+    assert c.reader.get("revisions", doc["id"] + "-1")["text"] == doc["text"]
+    assert c._sync()["changed"] == 0
+
+
+def test_failed_heartbeat_write_does_not_end_source_sync(workspace, monkeypatch, caplog):
+    import sqlite3
+    from projects.rsi_content_agent.libs.application.commands.worker__command import WorkerCommand
+
+    c = workspace
+    worker = WorkerCommand(c, lease=None)
+    source = c.sources.root / "AGENTS.md"
+    source.write_text("# 最新规则", encoding="utf-8")
+    c.enqueue("sync", "", "sync-after-lock")
+    connect = c.database.connect
+    attempts = []
+
+    def transient_lock(*args, **kwargs):
+        attempts.append(1)
+        if len(attempts) <= 2:
+            raise sqlite3.OperationalError("database is locked")
+        return connect(*args, **kwargs)
+
+    def tick():
+        if not attempts:
+            with c.database.connect(True):
+                pass
+        else:
+            worker.stop.set()
+
+    monkeypatch.setattr(c.database, "connect", transient_lock)
+    monkeypatch.setattr(c, "tick", tick)
+    monkeypatch.setattr(worker.stop, "wait", lambda seconds: False)
+    worker._run()
+    assert "状态写入失败" in caplog.text
+    doc = next(row for row in c.reader.all("documents") if row["path"] == source.name)
+    assert doc["text"] == "# 最新规则"
+    assert doc["revision"] == 2
+    assert not c.brain.calls

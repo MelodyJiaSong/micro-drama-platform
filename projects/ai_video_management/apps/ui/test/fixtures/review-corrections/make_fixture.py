@@ -1,33 +1,78 @@
-"""用 tools/review_run.py 在临时目录真跑一条两轮的链，导出修复页 fixture（test/review-corrections.test.tsx）。
+"""从当前审查工具生成修复页测试数据。仅使用临时测试剧和模拟报告。
 
-第 1 轮各类都报 s1_st1 物理重出 → fix 全部严重 / 主要（带 --file）→ 改分镜、重画首帧（旧图归档 _r1）→ 第 2 轮：物理仍报 s1_st1，
-其余各类干净 → 对第 1 轮跑 corrections。重生成（仓库根目录）：
-    python projects/ai_video_management/apps/ui/test/fixtures/review-corrections/make_fixture.py <临时目录> projects/ai_video_management/apps/ui/test/fixtures/review-corrections
+从仓库根运行 python projects/ai_video_management/apps/ui/test/fixtures/review-corrections/make_fixture.py
 """
-import json, re, shutil, sys
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
 from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+
 REPO = Path(__file__).resolve().parents[7]
 sys.path.insert(0, str(REPO))
-from tools import review_run as rr
-from tools.tests import test_review_run as t
 
-tmp = Path(sys.argv[1]); out = Path(sys.argv[2])
-shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
-out.mkdir(parents=True, exist_ok=True)
-ep, r1 = t.corrections_chain(tmp)
-rr.main(["new", str(ep), "--after", str(r1)])
-r2 = t.runs(ep)[-1]
-t.tick_r2(r2, tmp)
-rr.main(["corrections", str(r1)])
-pairs = [(r1 / "corrections.json", "r1_corrections.json"), (r1 / "checklist.json", "r1_checklist.json"), (r2 / "checklist.json", "r2_checklist.json")]
-root = tmp.resolve()
-for src, name in pairs:
-    s = src.read_text(encoding="utf-8")
-    for form in (root.as_posix(), str(root).replace("\\", "\\\\"), str(root)):
-        s = s.replace(form, "ai_videos")
-    s = re.sub(r"\bm([abj])/", lambda m: {"a": "claude-opus-5-5/", "b": "gpt-6-astra/", "j": "claude-opus-5-5/"}[m.group(1)], s)
-    d = json.loads(s)
-    if "materials" in d and isinstance(d["materials"], dict):
-        d["materials"] = {}
-    (out / name).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-print("ok")
+from tools import review_run as rr  # noqa: E402
+from tools.tests import test_review_run as examples  # noqa: E402
+
+
+class FixtureDate(dt.datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return cls(2026, 12, 1, 9, 0, 0, tzinfo=tz)
+
+
+def export(path: Path, root: Path) -> str:
+    raw = path.read_text(encoding="utf-8")
+    for form in (rr.rel(root), root.as_posix(), str(root).replace("\\", "\\\\"), str(root)):
+        raw = raw.replace(form, "ai_videos")
+    data = json.loads(raw)
+    if path.name == "checklist.json":
+        if not rr.current_review(data):
+            raise ValueError("测试样本必须符合当前审查单格式")
+        # The link tests need the result, never a duplicate set of review instructions.
+        data["materials"] = {}
+        for item in data["items"]:
+            item.update(checks="", how="")
+            for field in ("method", "must", "must_result", "rubric", "model_why", "what", "problem"):
+                item.pop(field, None)
+    else:
+        for shot in data["shots"]:
+            for stage in ("before", "after"):
+                image = shot["frame"].get(stage)
+                if image:
+                    image["mtime"] = FixtureDate.now().isoformat()
+                    image.pop("mtime_ms", None)
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+def generate() -> dict[str, str]:
+    clock = SimpleNamespace(datetime=FixtureDate, timedelta=dt.timedelta)
+    session = {"CODEX_THREAD_ID": "fixture", "KIMI_CODE_SESSION_ID": ""}
+    with tempfile.TemporaryDirectory(prefix="review-test-") as temp, \
+            patch.dict(os.environ, session), patch.object(rr, "dt", clock):
+        root = Path(temp).resolve()
+        episode, r1 = examples.corrections_chain(root)
+        if rr.main(["new", str(episode), "--after", str(r1)]) != 0:
+            raise RuntimeError("无法生成第二轮样本")
+        r2 = examples.runs(episode)[-1]
+        examples.tick_r2(r2, root)
+        if rr.main(["corrections", str(r1)]) != 0:
+            raise RuntimeError("无法生成修复记录")
+        return {
+            "r1_corrections.json": export(r1 / "corrections.json", root),
+            "r1_checklist.json": export(r1 / "checklist.json", root),
+            "r2_checklist.json": export(r2 / "checklist.json", root),
+        }
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 1:
+        raise SystemExit("此脚本只更新同目录的三份修复页测试样本")
+    for name, content in generate().items():
+        Path(__file__).with_name(name).write_text(content, encoding="utf-8", newline="\n")

@@ -49,4 +49,4 @@
 - 改图：条目 `image.version` 加一，写新 brief，出 `anchor_v2.png`，旧图保留。
 - 验收：独立审图结论用 `qc/review_tools.py merge` 写入 `qc/reviews.json`，绑定图片 SHA256；换图即回到待验收。
 - 已出图条目的 prompt 文件是请求记录，build 不覆盖；改出图描述必须升 `image.version` 重出（build 会报出描述已改但图未重出的条目）。
-- 管理 UI：左侧「西幻」系列 → 公用资产。
+- 这里保留历史设定、原图与引用。当前跨剧原型由[公共资产库](http://127.0.0.1:8766/public-assets)浏览。

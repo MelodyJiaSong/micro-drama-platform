@@ -44,7 +44,7 @@ powershell -NoProfile -File projects/rsi_content_agent/stop.ps1 -RemoveAutoStart
 
 ## 当前能力
 
-- 知识原文、SHA256、历史快照；显式文档引用图谱。有效短剧文件可在 UI 导入，创作任务可选剧级 scope。
+- 知识原文、SHA256、历史快照；显式文档引用图谱。可在 UI 显式导入有效短剧的 `README.md`、`workflow.json` 和 `story.json`。同步时复核原有清单，退出清单的资料保留历史版本。创作任务只使用仍有当前资料的剧级范围。
 - 中文关键词/英文词检索与图链接扩展；没有 embedding 服务。
 - Codex 形成带证据的短剧研究/创作建议，用户反馈供后续同 scope 任务读取。
 - 模型提出检索参数候选，固定开发/留出集比较，满足增益且无退化才晋升；保留失败和逐例结果。

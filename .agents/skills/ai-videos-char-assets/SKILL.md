@@ -1,53 +1,23 @@
 ---
 name: ai-videos-char-assets
-description: 短剧人物资产补齐：立绘、4 秒建立视频、三视图与声样；给剧目录名，跳过已有资产，每步看图验收。
+description: 短剧人物资产登记与补齐。按所选角色包核对定妆、三视图、三种表情、整卡、声样和验收证据。
 ---
 
 > Kimi / Codex 共用执行正文。执行前按根目录 `AGENTS.md` 路由，工具、提问、委派、参数与收尾遵 `CONVENTIONS.md` § Tool scoping and team coordination。路径相对仓库根；同目录资源相对本源文件。
 
-# 人物资产一条龙
+# 人物资产
 
-**调用前关卡**：独立补资产和旧剧续跑也遵 `CONVENTIONS.md` § 外部服务请求审计（全局必经）；先读 `.agents/references/project/paid_services.md`，由已接入的生成器先记录请求再调用服务，归属本剧/系列的 characters 日志。已有产物跳过不等于后续调用可免审计。
-新生成的声音资产统一调度 [media_generation_service](../../references/project/media_generation_service.md)，从当前目录选择非本地能力。服务缺能力时记缺口，不使用本地 GPU／模型或替代入口；已有真实声样与视频音轨可继续复用。
+先读[资产规则](../ai-videos-pipeline/resources/assets.md#人物)和[剧级契约](../../../tools/schemas/drama-assets.schema.json)。以剧级 `_internal/asset_registry.json` 的 `packages` 为准。每次定位到明确人物、阶段、服装和版本，保留既有版本及原件。
 
-Kimi 中用 `/skill:ai-videos-char-assets <剧目录名>`，Codex 中用 `$ai-videos-char-assets <剧目录名>`；也可自然语言指定本 skill。
+## 核对和补齐
 
-参数 ＝ 剧（`实际用户消息中的参数`）：`ai_videos/` 下的目录名，或带季的相对路径。
-底层是 `tools/char_assets.py`（status / run / sheet），它调 `gen_char_images.py`（立绘）、`gen_turntable_videos.py`（建立视频）、网页端 `apps.cli.extract_views`（三视图）。**已有的一律跳过**，中断后重跑同一条命令即续。
+1. 运行 `python tools/char_assets.py status <剧目录名> [--only 人物编号或包号]`。核对五项指针、归属、用途、文件摘要与验收。缺包单列，草稿可用 `pending` 记录待补。不得按目录或最新修改时间推定正式包。
+2. 定妆锁定身份和造型。完整三视图须正、侧、背一致，表情按开心、悲伤、愤怒排列。整卡核对人物、衣着与表情的同一性。声样按角色音色与表演回听。跨包复用同一声样须显式引用。使用[媒体服务](../../references/project/media_generation_service.md)，先落实[请求审计](../../references/project/paid_services.md)。
+3. 如需处理已存在的源材料，可用 `python tools/char_assets.py run <剧目录名> --only <卡号> --steps portrait,views --dry-run` 查看范围。去掉 `--dry-run` 后仅处理相应定妆素材或从已有视频提取视图。整卡、表情、声样和验收证据仍须分别补齐。已有建立视频不代表定妆齐全。生成任何新视频都要先走本批出片清单。
+4. 每项原件登记版本和摘要。记录复核人、证据和当前包指纹。身份、表情或回听不通过就保留待处理状态。不得用旧签核覆盖新内容。
+5. 运行 `python -m tools.asset_registry <剧目录>` 全量核对。到[逐镜选包](../../../tools/schemas/scene-assets.schema.json)选用通过验收的明确包号，人物入画传 `card`，有台词传 `voice`，画外音也要选包。定妆、三视图和表情原件用于验收，不能单独代替整卡上传。
+6. 按[左栏交付规则](../../../CONVENTIONS.md#页面交付与左侧导航)从人物节点逐项打开留存资料，核对人物编号、造型包和版本。其他人物与环境的独立资产留在各自的归属节点。
 
-## 按需上传的资产交接
+## 并行和失败
 
-**全剧命名规则**：所有剧（含旧剧续跑、系列共享资产）、所有character今后的新建/补齐/重生成/抽帧/导入三视图和声样，必须使用下述front/side/back/audio文件名。`{角色}`取角色目录名；历史文件只兼容读取，不作为新输出命名依据。生成器及导入器不得把新文件改回数字名或中文方向后缀。
-
-每个已入画人物交付当前造型三张PNG与实际声样MP3，文件统一为 `views/{角色}_front.png`、`{角色}_side.png`、`{角色}_back.png`、`{角色}_audio.mp3`；换装子目录用 `{造型键}_front/side/back.png`，复用本角色声样。不因文件数或新文件名宣称方向质量通过；不从建立视频的示例句推导当前剧情。编译时上传每个出场人物的三视图合图，声样只给本镜实际说话的人，见 [参考](../ai-videos-pipeline/modules/prompts-references.md) 与 [资产](../ai-videos-pipeline/resources/assets.md)；请求留痕沿用 paid_services.md。
-
-**三视图合图交接（2026-10-03，follow-up 102）**：所有剧、所有character今后的资产流程在三张源图齐备后，用 `python tools/character_sheet.py ai_videos/{剧}` 确定性拼接；左front、中side、右back，原像素保留，尺寸不同时等宽格内居中补边，不裁切/拉伸/重画。基础输出 `views/{角色目录名}_views.png`，换装输出 `{造型键}_views.png`；三张源图及 `_audio.mp3` 保留。合图内写源图SHA，源图改变须重建合图；每人只上传合图，不同时上传三张单图；只有本镜说话者另传声样；缺合图或源指纹过期即阻碍编译。合图三格代表同一角色三个角度；原图朝向质量问题仍须单独验收。
-
-## 流程
-
-人物卡有 `武器参考: p编号` 时，先按人物卡和原版核对资料制作、看图验收武器锚点，再生成／重生人物图。之后的人物图片、建立视频及技能视频同时挂独立武器图；不能只靠旧人物图里较小的武器锁形制。绑定与工具行为见 [资产](../ai-videos-pipeline/resources/assets.md)「固定武器」。
-
-| 步 | 命令 | 做什么 |
-|---|---|---|
-| 0 | `python tools/char_assets.py status <剧目录名>` | 报规模：缺立绘 / 缺视频（×80 分）/ 缺三视图；⚠ 列出缺立绘块、缺 turntable 块的卡 |
-| 1 | `… run <剧名> --steps portrait` | 出缺的立绘 |
-| 1b | `… sheet <剧名> --what portrait --only <本轮新出的>` → Read | 按各卡「验收」行看图 |
-| 2 | `… run <剧名> --steps video,views`（`run_in_background`） | 逐条出建立视频、落盘即抽三视图 |
-| 2a | `python tools/character_sheet.py ai_videos/{剧}` | 合成并排 `_views.png`，校验像素与源SHA；char_assets run抽帧后及换装生成器自动合成 |
-| 2b | `… sheet <剧名> --what views --only <本轮>` → Read | 逐行对立绘验收 |
-| 3 | 报告 + 记 `specs/ai_video/{剧}/changelog.md` | |
-
-- **剧名对不上**：用 `ai_videos/` 下的目录名；多季的剧给相对路径。
-- **缺块的卡**：按人物卡模板把块补进卡里（turntable 块：```text 首行 `{卡目录}_turntable`、`参考: \`{卡目录}(立绘·脸的唯一标准)=>@\``、末尾「比例：画幅 X:Y，时长 4 秒。」+ `负面词:`），读透人物卡再写，不编人设。本 skill 只跳过并在报告里点名。
-- **立绘没过不进第 2 步**：视频照立绘出，坏脸会被锁进资产。不过的删 png、改卡里立绘 prompt 重出。
-- **第一条提交时看 `priority` / `排第`**：priority 7、排第 0 ＝ 会员通道。排得很深就停下告诉用户——慢到不如网页手点就没有意义。
-- **2b 验收**：同一张脸；装束与随身物一致、没多东西；正→侧→背转到位；无字幕文字；有 `## 叫声设计` 的卡平均响度 ≥ −50 dB（工具已判）。不过的报给用户，不擅自重出（80 分一条）。
-
-## 纪律
-
-- **一部剧同时只一个进程**（`characters/.char_assets.lock`）。被拒 ＝ 别的会话在跑，等它，不删锁硬上（锁主进程死了会自动接管）。
-- **已有建立视频的卡不补立绘**：长相已由视频定，再出一张只会多一张不一样的脸。
-- **画幅读卡，不在命令行覆盖**：立绘读立绘块「比例:」，视频读 turntable 块「比例：画幅…」；人物 9:16、四足兽 16:9。要改就改卡或卡的生成器。
-- **超时 ≠ 没生成**：`python tools/gen_turntable_videos.py --drama <相对路径> --harvest` 收回。账里同卡还有在途任务时工具会等它、不重提。
-- 串行出片（即梦并发上限）；只停自己的 PID，不按进程名杀。
-- Seedance 2.5 在 CLI 帮助里没列，服务端收 `seedance2.5`（2026-09-30 实测：4–30 s、priority 7、80 分 / 条）。
+保留剧内任务锁，只处理本次点名的对象。遇到未知结果先查原任务，不重复生成。补齐后如影响分镜引用，重算受影响集的输入核验报告并说明尚未通过的项。

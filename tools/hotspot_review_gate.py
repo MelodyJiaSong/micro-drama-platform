@@ -67,7 +67,7 @@ class HotspotReviewGate:
                 if marker.is_file():
                     if self.load(marker).get('workflow') == 'hotspot-tracking':
                         return owner
-                if series == self.root / 'edu_videos/redian_xiangying':
+                if series == self.root / 'ai_videos/edu_videos/redian_xiangying':
                     return owner
         return None
 

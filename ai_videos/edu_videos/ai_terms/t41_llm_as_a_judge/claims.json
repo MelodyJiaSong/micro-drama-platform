@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "id": "cold_open",
+      "lines": ["l01", "l02", "l03", "l04"],
+      "source": "experiment",
+      "quote": "question_id=159; model_1=rwkv-4-raven-14b; model_2=gpt-3.5-turbo; g1/g2 原始判决均为 [[A]]，映射后分别选择 model_1/model_2。",
+      "note": "官方 MT-Bench gpt-4_pair.jsonl；答案内容未变，只交换位置。"
+    },
+    {
+      "id": "judge_definition",
+      "lines": ["l05", "l06", "l07"],
+      "source": "https://arxiv.org/html/2306.05685",
+      "quote": "We explore using strong LLMs as judges to evaluate these models on more open-ended questions.",
+      "note": "历史 GPT-4 判决由 MT-Bench 官方发布，本期未重跑模型。"
+    },
+    {
+      "id": "experiment_metrics",
+      "lines": ["l08", "l09", "l10", "l11", "l12", "l13", "l14", "l16", "l17", "l18"],
+      "source": "experiment",
+      "quote": "scenes/data.py：pair-v2 / turn=1；1500 组双顺序记录、3000 次评判、50 题、30 组配对；1497 完整配对；234 冲突；完整配对中首位 1554/2844。",
+      "note": "原始文件 SHA256 d662c0b7d1d297f0494fcb4cc09fe8f054fa22d75deb4754a483a921984bc585；1500/1500 行交换校验通过。"
+    },
+    {
+      "id": "correctness_boundary",
+      "lines": ["l06", "l15", "l19", "l23"],
+      "source": "https://arxiv.org/html/2410.12784",
+      "quote": "Existing benchmarks primarily focus on a judge’s alignment with human preferences, but often fail to account for more challenging tasks where crowdsourced human preference is a poor indicator of factual and logical correctness.",
+      "note": "本期没有人工或客观标签；稳定与位置指标不得解释为正确率。人工留出与客观检查是工程建议。"
+    },
+    {
+      "id": "audit_protocol",
+      "lines": ["l20", "l21", "l22", "l24", "l25", "l26"],
+      "source": "https://arxiv.org/html/2305.17926",
+      "quote": "Balanced Position Calibration, which aggregates results across various orders to determine the final score.",
+      "note": "双顺序、原始输出留痕与配置变化后复审是本期工程协议；冲突弃判及分母报告由本期实验设计规定。"
+    }
+  ]
+}

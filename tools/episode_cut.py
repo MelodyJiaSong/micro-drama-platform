@@ -4,7 +4,7 @@
     python tools/episode_cut.py menu                                  # 列出转场菜单（名称、ffmpeg 实现、用途、时长范围）
     python tools/episode_cut.py check   <集级剪辑决定.json>           # 只核对
     python tools/episode_cut.py join    <集级剪辑决定.json>           # 按决定把各场成片接起来，回读并与应有切点对账
-    python tools/episode_cut.py gallery <集级剪辑决定.json> s1 s2 [转场…]   # 在两场交界处把各种转场各出一段样片，接成一条供挑选
+    python tools/episode_cut.py gallery <集级剪辑决定.json> ep01_s1 ep01_s2 [转场…]   # 在两场交界处把各种转场各出一段样片，接成一条供挑选
 
 菜单是 `.agents/skills/ai-videos-pipeline/modules/edit-transitions.md`「剪辑可做」一栏的实现：只能从菜单里选、每次写理由；
 匹配剪辑、遮挡过渡、真正的甩镜要在分镜里设计、两镜各自生成，剪辑做不出来（菜单里的「模拟甩镜」只是近似）。
@@ -31,7 +31,8 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from projects.ai_video_management.libs.common.scene_cut import EDGES as EDGE_MENU, TRANSITIONS
-from tools.scene_cut import FONT, STAGES, ff, probe, sha256, take_dir, take_video
+from tools.scene_cut import FONT, STAGES, ff, load_cut, probe, sha256, take_dir, take_video
+from tools.episode_shots import scene_index
 
 MENU = TRANSITIONS          # 菜单只在 libs/common/scene_cut.py 维护一份，界面也读它
 EDGES = {k: color for k, (_, color) in EDGE_MENU.items()}
@@ -53,7 +54,11 @@ def load(path: Path) -> tuple[dict, Path]:
     stage = cut.get("stage")
     if stage not in STAGES or path.parent.name != stage or path.parent.parent.name != "edit":
         raise SystemExit("集级剪辑决定要放在 {集}/edit/draft/ 或 edit/final/，stage 与目录一致：%s" % path)
-    return cut, path.parent.parent.parent
+    ep = path.parents[2]
+    registered = scene_index(ep).scenes
+    if any(item.get("scene") not in registered for item in cut["scenes"]):
+        raise SystemExit("集级剪辑只允许引用本集已登记的场次")
+    return cut, ep
 
 
 def check(cut: dict) -> list[str]:
@@ -90,7 +95,7 @@ def transition_problems(t: dict) -> list[str]:
 def scene_render(ep: Path, stage: str, item: dict) -> tuple[Path, dict]:
     """场的干净版成片与它的剪辑决定；sha 须与集级决定里记的一致（场被重剪过就要重新决定）。"""
     sc_path = ep / "scenes" / item["scene"] / "edit" / stage / ("cut_v%s.json" % item["cut_version"])
-    sc = json.loads(sc_path.read_text(encoding="utf-8"))
+    sc, _ = load_cut(sc_path)
     out = (sc.get("output") or {}).get("files", {}).get("clean")
     if not out:
         raise SystemExit("%s 还没渲染：先跑 scene_cut.py render %s" % (item["scene"], sc_path))
@@ -109,6 +114,8 @@ def spill(ep: Path, sc: dict, stage: str, side: str, secs: float) -> tuple[Path,
     i = 0 if side == "j" else -1
     ev = evs[i]
     vid = take_video(take_dir(ep / "scenes" / sc["scene"], ev, stage))
+    if sha256(vid) != ev.get("sha256"):
+        raise SystemExit("场外原声与本镜所选原片不符")
     dur = float(probe(vid)["format"]["duration"])
     a, b = (ev.get("audio_in", ev["in"]) - secs, ev.get("audio_in", ev["in"])) if side == "j" \
         else (ev.get("audio_out", ev["out"]), ev.get("audio_out", ev["out"]) + secs)

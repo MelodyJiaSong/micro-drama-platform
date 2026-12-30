@@ -14,7 +14,7 @@ export type TakeStage = "draft" | "final";
 const isDraft = (take: ShotTake): boolean => take.generation.stage === "draft" || take.path.includes("/drafts/");
 const ofStage = (stage: TakeStage) => (take: ShotTake): boolean => stage === "draft" ? isDraft(take) : !isDraft(take);
 const NAME: Record<TakeStage, string> = { draft: "草稿", final: "正片" };
-const PASS: Record<TakeStage, string> = { draft: "通过，可出正式条", final: "通过" };
+const PASS: Record<TakeStage, string> = { draft: "通过草稿审核", final: "通过" };
 
 interface Tile { key: string; drafts: ShotTake[]; latest: ShotTake | null }
 

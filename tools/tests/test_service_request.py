@@ -41,13 +41,13 @@ def test_scope_shares_by_episode_or_asset_group(tmp_path, tail, expected):
     ("linear_algebra/cover.png", "linear_algebra/_internal/request_log.md"),
 ])
 def test_edu_scope_is_series_topic(tmp_path, tail, expected):
-    root = tmp_path / "edu_videos"
+    root = tmp_path / "ai_videos/edu_videos"
     assert RequestLog(root / tail).path == root / expected
 
 
 def test_edu_root_has_no_owner(tmp_path):
     with pytest.raises(ValueError):
-        RequestLog(tmp_path / "edu_videos" / "a.png")
+        RequestLog(tmp_path / "ai_videos/edu_videos" / "a.png")
 
 
 def test_complete_request_precedes_call_and_secrets_are_redacted(tmp_path, monkeypatch):

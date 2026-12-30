@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""教学视频统一包装：片头、本期内容、章节转场、片尾（中英文）。模板 edu_videos/_shared/package/template.html，HyperFrames 渲染。
+"""教学视频统一包装：片头、本期内容、章节转场、片尾（中英文）。模板 ai_videos/edu_videos/_shared/package/template.html，HyperFrames 渲染。
 
     python tools/edu_package.py render <知识点目录> --lang zh|en [--cards 卡 ...]   卡：intro agenda chapter:<id> outro（缺省全部）
     python tools/edu_package.py reel <知识点目录>                         全部卡按默认时长渲一遍并拼成样片 → renders/package/reel_{zh,en}.mp4
@@ -19,12 +19,12 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-TEMPLATE = REPO / "edu_videos" / "_shared" / "package" / "template.html"
+TEMPLATE = REPO / "ai_videos/edu_videos" / "_shared" / "package" / "template.html"
 NODE = REPO / ".cache" / "node" / "hyperframes" / "node_modules"
 HF = NODE / ".bin" / ("hyperframes.cmd" if os.name == "nt" else "hyperframes")
 FONT_DIR = REPO / ".cache" / "fonts" / "misans"
 ASSETS = {"gsap.min.js": NODE / "gsap" / "dist" / "gsap.min.js",
-          "tokens.css": REPO / "edu_videos" / "_shared" / "design" / "web" / "tokens.css",
+          "tokens.css": REPO / "ai_videos/edu_videos" / "_shared" / "design" / "web" / "tokens.css",
           **{f"fonts/MiSans-{w}.ttf": FONT_DIR / f"MiSans-{w}.ttf" for w in ("Regular", "Medium", "Semibold", "Bold")}}
 LANGS = ("zh", "en")
 FPS = 30

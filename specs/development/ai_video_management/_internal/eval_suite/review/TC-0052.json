@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0052",
+  "version": 1,
+  "title": "人物没挪动，怎么换了倚靠物？",
+  "defect": "support-contact",
+  "subject": "image",
+  "scope": {
+    "applies_when": "同一人物持续倚靠同一固定支撑，肩背与支撑轮廓可辨，能排除前后错层。",
+    "allowed_variation": "已起身换位、主动脱离或时间跳跃时不适用。支撑被裁掉、前后关系不清或落在定位误差内时不判。",
+    "image_use": "storyboard"
+  },
+  "problem": "人物没有移动，换个视角却靠住了旁边的另一件物体。",
+  "expectation": "改变机位或景别后，支撑物的身份和身体接触关系仍然成立。",
+  "references": [
+    {
+      "path": "ai_videos/_internal/eval_cases/support-contact/before/reference.png",
+      "sha256": "b9fe4ca535b4a3bea7833831b7932c88bb94f2f83241500595e2428b65bcefba"
+    },
+    {
+      "path": "ai_videos/_internal/eval_cases/support-contact/after/reference.png",
+      "sha256": "b9fe4ca535b4a3bea7833831b7932c88bb94f2f83241500595e2428b65bcefba"
+    }
+  ],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/support-contact/before/picture.png",
+          "sha256": "982813f7a3817b3711f132c0906eec57b67a263b3fd55f4f159ae36d55e9c245"
+        }
+      },
+      "locator": "两幅图中坐者肩背外沿、柱身两侧与下端，另看门环归属",
+      "fact": "肩背贴着带门环的门扇，与右侧独立圆柱分离。"
+    },
+    "positive": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/support-contact/after/picture.png",
+          "sha256": "0d28ee2c9054aeeac9b113be4e49a4885acf67868dd112b71d231de334b03082"
+        }
+      },
+      "locator": "两幅图中坐者肩背外沿、柱身两侧与下端，另看门环归属",
+      "fact": "全景中肩背仍贴着带石座的柱身。"
+    }
+  },
+  "measurement": {
+    "instruction": "记录相同输入的两轮执行结果，不向执行者透露对照标签。",
+    "categories": {
+      "structural": [],
+      "semantic": [],
+      "relational": [],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [
+        {
+          "id": "before0",
+          "question": "样本甲第1轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after0",
+          "question": "样本乙第1轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "before1",
+          "question": "样本甲第2轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after1",
+          "question": "样本乙第2轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        }
+      ],
+      "pragmatic": []
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "拦截 0 次",
+          "拦截 1 次",
+          "拦截 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "放行 0 次",
+          "放行 1 次",
+          "放行 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 个样本一致",
+          "1 个样本一致",
+          "2 个样本一致"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ]
+      }
+    ],
+    "decision": {
+      "negative": [
+        {
+          "item": "before0",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "item": "before1",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "positive": [
+        {
+          "item": "after0",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "item": "after1",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "paired-validator",
+    "version": "1",
+    "repetitions": 2,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "匿名逐份运行同一版本验证器两轮，逐轮保存实际放行状态及执行记录。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

@@ -59,7 +59,7 @@ projects/{name}/
 - `common` → imports from nothing inside `libs/`. Leaf.
 - `apps/*` → may import from `application` and `common`. **Never** imports `infrastructure` or `domain` directly.
 
-A cross-layer import that violates the arrows is a `blocker` at stage 5 validation.
+A cross-layer import that violates the arrows is a `blocker`.
 
 **Single Responsibility Principle — one concern per file.** A `.py` file does ONE thing well. If you find a file mixing two unrelated concerns (e.g., a writer that also defines its own exception classes; a reader that also defines DAO dataclasses; a command that also defines its input/output DTOs), extract the second concern to its proper file. Concrete extractions:
 
@@ -184,7 +184,7 @@ Intentional dark surfaces *inside* an otherwise-light UI are permitted when:
 
 Concrete `spec_driven` example: `<pre>` blocks inside `.regen-prompt-block`, `.markdown-view pre`, `.code-view pre` ship with a fixed dark palette regardless of OS theme — fine. NOT fine: wrapping `body { background: #fff; }` in `@media (prefers-color-scheme: light)` with a dark counterpart.
 
-**Severity:** generated frontend with `prefers-color-scheme: dark` overrides on `body` / sidebar / toolbar / panels / buttons = `blocker` at stage 5. Fix: delete the dark `@media` block, not add a user toggle.
+**Severity:** generated frontend with `prefers-color-scheme: dark` overrides on `body` / sidebar / toolbar / panels / buttons = `blocker`. Fix: delete the dark `@media` block, not add a user toggle.
 
 **v1 out of scope:** user-toggleable theme picker. If a future follow-up adds one, this rule will be revised here, not bypassed.
 

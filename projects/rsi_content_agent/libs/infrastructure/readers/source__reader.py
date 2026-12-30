@@ -1,7 +1,9 @@
 import hashlib
-import re
 import json
 from pathlib import Path
+
+from projects.rsi_content_agent.libs.common.config import CREATION_SOURCE_NAMES
+
 
 class SourceReader:
     def __init__(self, root: Path, paths: tuple[str, ...], directory: Path | None = None):
@@ -20,6 +22,12 @@ class SourceReader:
         if not target.is_relative_to(self.root) or target.is_symlink():
             raise ValueError('来源超出工作区')
         area = self.root / 'ai_videos'
+        # Revalidate persisted imports before reading their bytes. Keep a tombstone for revision history.
+        if path not in self.base_paths and (
+            not target.is_relative_to(area) or target.name not in CREATION_SOURCE_NAMES
+            or target.relative_to(self.root).as_posix() != path
+        ):
+            return {'path': path, 'status': 'retired'}
         if target.is_relative_to(area) and any((p / 'OBSOLETE.md').exists() for p in target.parents if p.is_relative_to(area)):
             return {'path': path, 'status': 'retired'}
         if not target.is_file():

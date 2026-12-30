@@ -32,14 +32,18 @@ def _write(path: Path, text: str = "# x\n") -> None:
 
 
 def _edu(root: Path) -> dict:
-    sections = TreeReader(ExposedTree(root)).build()["children"]
-    assert [s["name"] for s in sections] == ["AI Videos", "教学视频"]
-    return sections[1]
+    sections = TreeReader(ExposedTree(root)).index()["children"]
+    assert [s["name"] for s in sections] == ["AI Videos"]
+    edu = sections[0]["children"][0]
+    assert edu["name"] == "教学视频" and not edu.get("is_drama")
+    reader = TreeReader(ExposedTree(root))
+    edu["children"] = [reader.branch(child["path"]) for child in edu["children"]]
+    return edu
 
 
 def test_series_lists_seasons_and_episodes_from_the_syllabus(tmp_path: Path) -> None:
     (tmp_path / "ai_videos").mkdir()
-    series = tmp_path / "edu_videos/ai_terms"
+    series = tmp_path / "ai_videos/edu_videos/ai_terms"
     _write(series / "README.md", "# AI 高频词（ai_terms）\n")
     _write(series / "课程表.md", SYLLABUS)
     _write(series / "t00_what_is_ai/script.md")
@@ -48,25 +52,25 @@ def test_series_lists_seasons_and_episodes_from_the_syllabus(tmp_path: Path) -> 
     _write(series / "t00_what_is_ai/final/t00.mp4", "")
     _write(series / "t10_model_params/script.md")
     _write(series / "t99_extra/script.md")
-    _write(tmp_path / "edu_videos/_shared/style.md")
+    _write(tmp_path / "ai_videos/edu_videos/_shared/style.md")
 
     edu = _edu(tmp_path)
     assert [s["display_name"] for s in edu["children"]] == ["AI 高频词"]
     node = edu["children"][0]
-    assert node["navigation_href"] == "/file/edu_videos%2Fai_terms%2F%E8%AF%BE%E7%A8%8B%E8%A1%A8.md"
+    assert node["navigation_href"] == "/file/ai_videos%2Fedu_videos%2Fai_terms%2F%E8%AF%BE%E7%A8%8B%E8%A1%A8.md"
     labels = [c["display_name"] for c in node["children"]]
     assert labels == ["课程表", "系列说明", "第 1 季 · 机器怎么学（2 期）", "第 2 季 · 大模型（1 期）", "未排进课程表"]
     s1 = node["children"][2]["children"]
     assert [e["display_name"] for e in s1] == ["1-1 什么是 AI ✅", "1-2 模型与参数 · 制作中"]
-    assert s1[0]["navigation_href"] == "/episode-preview?path=edu_videos%2Fai_terms%2Ft00_what_is_ai"
+    assert s1[0]["navigation_href"] == "/episode-preview?path=ai_videos%2Fedu_videos%2Fai_terms%2Ft00_what_is_ai"
     storyboard = s1[0]["children"][0]
     assert storyboard["display_name"] == "故事板"
-    assert storyboard["navigation_href"] == "/storyboard-preview?path=edu_videos%2Fai_terms%2Ft00_what_is_ai"
-    assert [f["path"] for f in s1[0]["children"]] == ["edu_videos/ai_terms/syllabus/1-1/storyboard",
-                                                      "edu_videos/ai_terms/t00_what_is_ai/script.md",
-                                                      "edu_videos/ai_terms/t00_what_is_ai/_internal"]
+    assert storyboard["navigation_href"] == "/storyboard-preview?path=ai_videos%2Fedu_videos%2Fai_terms%2Ft00_what_is_ai"
+    assert [f["path"] for f in s1[0]["children"]] == ["ai_videos/edu_videos/ai_terms/syllabus/1-1/storyboard",
+                                                      "ai_videos/edu_videos/ai_terms/t00_what_is_ai/script.md",
+                                                      "ai_videos/edu_videos/ai_terms/t00_what_is_ai/_internal"]
     assert [f["path"] for f in s1[0]["children"][-1]["children"]] == [
-        "edu_videos/ai_terms/t00_what_is_ai/preview.json"]
+        "ai_videos/edu_videos/ai_terms/t00_what_is_ai/preview.json"]
     assert "navigation_href" not in s1[1]
     assert all(child["name"] != "storyboard" for child in s1[1]["children"])
     planned = node["children"][3]["children"][0]
@@ -79,8 +83,8 @@ def test_series_lists_seasons_and_episodes_from_the_syllabus(tmp_path: Path) -> 
 
 def test_series_without_syllabus_lists_topic_folders(tmp_path: Path) -> None:
     (tmp_path / "ai_videos").mkdir()
-    _write(tmp_path / "edu_videos/linear_algebra/README.md", "# 线性代数（linear_algebra）\n")
-    _write(tmp_path / "edu_videos/linear_algebra/t03_matrix/script.md")
+    _write(tmp_path / "ai_videos/edu_videos/linear_algebra/README.md", "# 线性代数（linear_algebra）\n")
+    _write(tmp_path / "ai_videos/edu_videos/linear_algebra/t03_matrix/script.md")
     node = _edu(tmp_path)["children"][0]
     assert node["display_name"] == "线性代数" and "navigation_href" not in node
     assert [c["display_name"] for c in node["children"]] == ["系列说明", "t03_matrix · 制作中"]
@@ -88,11 +92,11 @@ def test_series_without_syllabus_lists_topic_folders(tmp_path: Path) -> None:
 
 def test_no_edu_videos_no_section(tmp_path: Path) -> None:
     (tmp_path / "ai_videos").mkdir()
-    assert [s["name"] for s in TreeReader(ExposedTree(tmp_path)).build()["children"]] == ["AI Videos"]
+    assert [s["name"] for s in TreeReader(ExposedTree(tmp_path)).index()["children"]] == ["AI Videos"]
 
 
 def test_standalone_topics_have_titles_and_direct_document_links(tmp_path: Path) -> None:
-    series = tmp_path / "edu_videos/data_history"
+    series = tmp_path / "ai_videos/edu_videos/data_history"
     _write(series / "README.md", "# 数据如何记住变化\n")
     _write(series / "课程表.md", """# 主题列表
 | 主题 | 内容 |
@@ -107,12 +111,12 @@ def test_standalone_topics_have_titles_and_direct_document_links(tmp_path: Path)
     assert [c["display_name"] for c in node["children"]] == [
         "主题列表", "系列说明", "SCD1：直接覆盖", "SCD2：保留历史"]
     assert [c["path"] for c in node["children"][-2:]] == [
-        "edu_videos/data_history/scd1.md", "edu_videos/data_history/scd2.md"]
+        "ai_videos/edu_videos/data_history/scd1.md", "ai_videos/edu_videos/data_history/scd2.md"]
     assert all(c["type"] == "file" for c in node["children"])
 
 
 def test_standalone_topics_ignore_missing_or_nonlocal_documents(tmp_path: Path) -> None:
-    series = tmp_path / "edu_videos/data_history"
+    series = tmp_path / "ai_videos/edu_videos/data_history"
     _write(series / "README.md", "# 数据历史\n")
     _write(series / "课程表.md", """| 主题 | 内容 |
 | [越界](../private.md) | |
@@ -126,7 +130,7 @@ def test_standalone_topics_ignore_missing_or_nonlocal_documents(tmp_path: Path) 
 
 
 def test_standalone_production_topic_is_listed_once_without_internal_number(tmp_path: Path) -> None:
-    series = tmp_path / "edu_videos/data_history"
+    series = tmp_path / "ai_videos/edu_videos/data_history"
     _write(series / "README.md", "# 数据如何记住变化\n")
     _write(series / "课程表.md", "| [SCD1 与 SCD2](t01_scd_quant.md) | 模拟交易 |\n")
     _write(series / "t01_scd_quant.md")
@@ -140,11 +144,11 @@ def test_standalone_production_topic_is_listed_once_without_internal_number(tmp_
     _write(series / "t01_scd_quant/preview.json", "{}")
     topic = _edu(tmp_path)["children"][0]["children"][-1]
     assert topic["display_name"] == "SCD1 与 SCD2"
-    assert topic["navigation_href"] == "/episode-preview?path=edu_videos%2Fdata_history%2Ft01_scd_quant"
+    assert topic["navigation_href"] == "/episode-preview?path=ai_videos%2Fedu_videos%2Fdata_history%2Ft01_scd_quant"
 
 
 def test_film_scenes_and_shots_link_to_the_same_episode_positions(tmp_path: Path) -> None:
-    topic = tmp_path / "edu_videos/tansuo/t11_artery"
+    topic = tmp_path / "ai_videos/edu_videos/tansuo/t11_artery"
     _write(topic / "preview.json", json.dumps({
         "chapters": [{"id": "s1", "title": "医院", "t": 0}, {"id": "s2", "title": "血管", "t": 12}],
         "items": [{"t": 0, "end": 12, "title": "V01 · 提问", "chapter": "s1"},
@@ -152,7 +156,7 @@ def test_film_scenes_and_shots_link_to_the_same_episode_positions(tmp_path: Path
                   {"t": 20, "end": 30, "title": "V06 · 运输", "chapter": "s2"}],
     }))
     _write(topic / "storyboard/storyboard.json", json.dumps({"scenes": [{"shots": [
-        {"id": "V06", "image": {"path": "edu_videos/tansuo/t11_artery/frame.png"},
+        {"id": "V06", "image": {"path": "ai_videos/edu_videos/tansuo/t11_artery/frame.png"},
          "framePrompt": "../../private.txt"},
     ]}]}))
     _write(topic / "frame.png", "")
@@ -163,7 +167,7 @@ def test_film_scenes_and_shots_link_to_the_same_episode_positions(tmp_path: Path
     assert shot["display_name"] == "st2 · 运输"
     assert shot["path"].endswith("/scenes/s2/shots/st2")
     assert parse_qs(urlparse(shot["navigation_href"]).query) == {
-        "path": ["edu_videos/tansuo/t11_artery"], "scene": ["s2"], "shot": ["st2"],
+        "path": ["ai_videos/edu_videos/tansuo/t11_artery"], "scene": ["s2"], "shot": ["st2"],
     }
     assert [material["display_name"] for material in shot["children"]] == ["首帧"]
     assert shot["children"][0]["navigation_href"].endswith("%2Fframe.png")

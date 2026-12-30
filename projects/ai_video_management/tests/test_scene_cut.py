@@ -23,8 +23,8 @@ def shot(sid: str) -> dict:
 
 
 FILMING = {"scenes": [
-    {"id": "s1", "background": "bg1", "location": "门前", "time": "白天", "purpose": "p", "shots": [shot("st1"), shot("st2")]},
-    {"id": "s2", "background": "bg1", "location": "路上", "time": "清晨", "purpose": "p", "shots": [shot("st3")]},
+    {"id": "ep01_s1", "background": "bg1", "location": "门前", "time": "白天", "purpose": "p", "shots": [shot("st1"), shot("st2")]},
+    {"id": "ep01_s2", "background": "bg1", "location": "路上", "time": "清晨", "purpose": "p", "shots": [shot("st1")]},
 ]}
 
 
@@ -53,22 +53,22 @@ def cut(root: Path, scene: str, stage: str, version: int, rendered: bool = True,
 def repo(tmp_path: Path) -> Path:
     (tmp_path / EPISODE).mkdir(parents=True)
     (tmp_path / "ai_videos/demo/workflow.json").write_text(json.dumps({"workflow": WORKFLOW_ID}), encoding="utf-8")
-    (tmp_path / EPISODE / "filming.json").write_text(json.dumps({"content": FILMING, "source_revision": None, "approved_revision": None},
-                                                               ensure_ascii=False), encoding="utf-8")
-    cut(tmp_path, "s1", "draft", 1)
-    cut(tmp_path, "s1", "draft", 2, rendered=False)
+    from tools.tests.registered_episode import register_episode
+    register_episode(tmp_path / EPISODE, FILMING["scenes"])
+    cut(tmp_path, "ep01_s1", "draft", 1)
+    cut(tmp_path, "ep01_s1", "draft", 2, rendered=False)
     return tmp_path
 
 
 def test_reads_versions_newest_first_with_timeline(repo: Path) -> None:
     result = SceneCutQuery(SceneCutReader(repo)).read(EPISODE)
-    assert [s.scene for s in result.scenes] == ["s1", "s2"]
+    assert [s.scene for s in result.scenes] == ["ep01_s1", "ep01_s2"]
     s1, s2 = result.scenes
     assert s1.label == "门前 · 白天" and not s1.final and not s2.draft and not s2.final
     assert [v.version for v in s1.draft] == [2, 1]
     newest, older = s1.draft
-    assert newest.video == "" and newest.path == f"{EPISODE}/scenes/s1/edit/draft/cut_v2.json"   # 没渲染：没有视频
-    assert older.video == f"{EPISODE}/scenes/s1/edit/draft/s1_draft_v1.mp4" and older.labeled_video == ""   # 标注版文件不在
+    assert newest.video == "" and newest.path == f"{EPISODE}/scenes/ep01_s1/edit/draft/cut_v2.json"   # 没渲染：没有视频
+    assert older.video == f"{EPISODE}/scenes/ep01_s1/edit/draft/ep01_s1_draft_v1.mp4" and older.labeled_video == ""   # 标注版文件不在
     assert older.duration == 9.5 and older.shots == 2 and older.placeholders == 1
     first, card, reaction = older.events
     assert (first.start, first.duration, first.cut_in, first.cut_out, first.audio_in, first.audio_out) == (0.0, 3.0, 1.0, 4.0, 1.0, 4.5)
@@ -78,16 +78,16 @@ def test_reads_versions_newest_first_with_timeline(repo: Path) -> None:
 
 
 def test_draft_and_final_stay_apart_and_mismatch_is_flagged(repo: Path) -> None:
-    cut(repo, "s2", "final", 1, written_stage="draft")   # 放在 final/ 却写 stage=draft
-    (repo / EPISODE / "scenes/s1/edit/final").mkdir()
-    (repo / EPISODE / "scenes/s1/edit/final/cut_v3.json").write_text("{坏", encoding="utf-8")
+    cut(repo, "ep01_s2", "final", 1, written_stage="draft")   # 放在 final/ 却写 stage=draft
+    (repo / EPISODE / "scenes/ep01_s1/edit/final").mkdir()
+    (repo / EPISODE / "scenes/ep01_s1/edit/final/cut_v3.json").write_text("{坏", encoding="utf-8")
     s1, s2 = SceneCutQuery(SceneCutReader(repo)).read(EPISODE).scenes
     assert [v.version for v in s1.final] == [3] and s1.final[0].error.startswith("读不出")
     assert [v.stage for v in s2.final] == ["final"] and "不一致" in s2.final[0].error and not s2.draft
 
 
 def test_media_names_cannot_escape_the_cut_folder(repo: Path) -> None:
-    cut(repo, "s2", "draft", 1, output={"files": {"clean": {"path": "../../../../workflow.json"}}})
+    cut(repo, "ep01_s2", "draft", 1, output={"files": {"clean": {"path": "../../../../workflow.json"}}})
     assert SceneCutQuery(SceneCutReader(repo)).read(EPISODE).scenes[1].draft[0].video == ""
 
 
@@ -120,29 +120,29 @@ class _FakeExposed:
 
 
 def test_navigation_lists_scenes_with_cuts_under_edit(repo: Path) -> None:
-    cut(repo, "s2", "final", 4)
+    cut(repo, "ep01_s2", "final", 4)
     node = TreeReader(_FakeExposed(repo))._walk_project(repo / "ai_videos/demo")
     edit = next(child for child in node["children"] if child["name"] == "edit")
     episode = edit["children"][0]
     assert episode["type"] == "directory" and episode["navigation_href"].endswith("episode=ep01&module=edit")
     assert [(s["display_name"], [c["display_name"] for c in s["children"]]) for s in episode["children"]] == [
-        ("s1 · 门前", ["草稿剪辑 · v2"]), ("s2 · 路上", ["正片剪辑 · v4"])]
-    assert episode["children"][1]["children"][0]["navigation_href"].endswith("module=edit&scene=s2&cut=final")
+        ("ep01_s1 · 门前", ["草稿剪辑 · v2"]), ("ep01_s2 · 路上", ["正片剪辑 · v4"])]
+    assert episode["children"][1]["children"][0]["navigation_href"].endswith("module=edit&scene=ep01_s2&cut=final")
     sound = next(child for child in node["children"] if child["name"] == "sound")
     assert sound["children"][0]["type"] == "workflow"   # 其他占位阶段不变
 
 
 def joined(root: Path, version: int, **extra) -> Path:
-    """集级剪辑决定（follow-up 278）：s1 v1（9.5 秒）叠化 1 秒接 s2 v4（9.5 秒）。"""
+    """集级剪辑决定（follow-up 278）：ep01_s1 v1（9.5 秒）叠化 1 秒接 ep01_s2 v4（9.5 秒）。"""
     folder = root / EPISODE / "edit" / "final"
     folder.mkdir(parents=True, exist_ok=True)
     data = {"stage": "final", "phase": "锁片", "version": version, "base_version": None, "status": "草稿",
             "head": {"type": "fade_black", "duration": 1}, "tail": {"type": "cut"},
-            "scenes": [{"scene": "s1", "cut_version": 1}, {"scene": "s2", "cut_version": 4}],
-            "transitions": [{"from": "s1", "to": "s2", "type": "dissolve", "duration": 1.0, "reason": "过了一夜"}],
+            "scenes": [{"scene": "ep01_s1", "cut_version": 1}, {"scene": "ep01_s2", "cut_version": 4}],
+            "transitions": [{"from": "ep01_s1", "to": "ep01_s2", "type": "dissolve", "duration": 1.0, "reason": "过了一夜"}],
             "output": {"path": f"ep01_final_v{version}.mp4", "sha256": "aa", "duration_s": 18.0, "rendered_at": "2026-10-18T09:00:00"},
             "independent_review": {"sha256": "aa", "verdict": "可锁片", "open_items": ["调色压黑位"]},
-            "changes_from_base": ["s2 换条"]}
+            "changes_from_base": ["ep01_s2 换条"]}
     data.update(extra)
     (folder / f"cut_v{version}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (folder / f"ep01_final_v{version}.mp4").write_bytes(b"\x00" * 64)
@@ -150,34 +150,34 @@ def joined(root: Path, version: int, **extra) -> Path:
 
 
 def test_episode_join_places_scenes_and_names_transitions(repo: Path) -> None:
-    cut(repo, "s1", "final", 1)
-    cut(repo, "s2", "final", 4)
+    cut(repo, "ep01_s1", "final", 1)
+    cut(repo, "ep01_s2", "final", 4)
     folder = joined(repo, 1)
     joined(repo, 2, output={"path": "ep01_final_v2.mp4", "sha256": "bb"})   # 改过之后没重审：审稿结论作废
-    (folder / "转场样片_s1_s2.mp4").write_bytes(b"\x00" * 64)
-    (folder / "转场样片_s1_s2.txt").write_text("  0.0s  切 cut\n  5.5s  叠化 dissolve 1.0s\n", encoding="utf-8")
+    (folder / "转场样片_ep01_s1_ep01_s2.mp4").write_bytes(b"\x00" * 64)
+    (folder / "转场样片_ep01_s1_ep01_s2.txt").write_text("  0.0s  切 cut\n  5.5s  叠化 dissolve 1.0s\n", encoding="utf-8")
     result = SceneCutQuery(SceneCutReader(repo)).read(EPISODE)
     assert not result.joined["draft"] and [v.version for v in result.joined["final"]] == [2, 1]
     stale, first = result.joined["final"]
     assert first.video == f"{EPISODE}/edit/final/ep01_final_v1.mp4" and first.duration == 18.0 and first.head == "淡入 / 淡出（黑）"
-    assert [(s.scene, s.cut_version, s.start, s.duration) for s in first.segments] == [("s1", 1, 0.0, 9.5), ("s2", 4, 8.5, 9.5)]
+    assert [(s.scene, s.cut_version, s.start, s.duration) for s in first.segments] == [("ep01_s1", 1, 0.0, 9.5), ("ep01_s2", 4, 8.5, 9.5)]
     (tr,) = first.transitions
     assert (tr.name, tr.duration, tr.at, tr.reason) == ("叠化", 1.0, 8.5, "过了一夜")
     assert first.review_verdict == "可锁片" and first.review_items == ["调色压黑位"] and not first.review_stale
-    assert stale.review_stale and stale.review_verdict == "" and stale.changes == ["s2 换条"]
+    assert stale.review_stale and stale.review_verdict == "" and stale.changes == ["ep01_s2 换条"]
     (gallery,) = result.galleries["final"]
-    assert (gallery.from_scene, gallery.to_scene, gallery.video) == ("s1", "s2", f"{EPISODE}/edit/final/转场样片_s1_s2.mp4")
+    assert (gallery.from_scene, gallery.to_scene, gallery.video) == ("ep01_s1", "ep01_s2", f"{EPISODE}/edit/final/转场样片_ep01_s1_ep01_s2.mp4")
     assert [(e.start, e.label) for e in gallery.entries] == [(0.0, "切 cut"), (5.5, "叠化 dissolve 1.0s")]
 
 
 def test_episode_join_flags_missing_scene_cut(repo: Path) -> None:
     joined(repo, 1)
     first = SceneCutQuery(SceneCutReader(repo)).read(EPISODE).joined["final"][0]
-    assert "找不到场剪辑" in first.error and "s2 v4" in first.error
+    assert "找不到场剪辑" in first.error and "ep01_s2 v4" in first.error
 
 
 def test_navigation_puts_the_whole_episode_first(repo: Path) -> None:
-    cut(repo, "s1", "final", 1)
+    cut(repo, "ep01_s1", "final", 1)
     joined(repo, 3)
     node = TreeReader(_FakeExposed(repo))._walk_project(repo / "ai_videos/demo")
     episode = next(child for child in node["children"] if child["name"] == "edit")["children"][0]
@@ -190,9 +190,9 @@ def post(root: Path, version: int, rendered: bool = True, **extra) -> Path:
     folder = root / EPISODE / "post" / "trial"
     folder.mkdir(parents=True, exist_ok=True)
     data = {"episode": "ep01", "version": version, "status": "试做", "source_cut": "edit/final/cut_v1.json", "subtitle_lang": "en",
-            "sound": {"beds": {"s1": {"../audio/amb_s1_s12.wav": -2, "rain": -30}},
-                      "music": [{"path": "../audio/mus_s1_s101.wav", "scene": "s1", "db": -15}], "notes": ["本地生成"]},
-            "titles": [{"scene": "s1", "en": "ELWYNN FOREST"}], "subtitles": [{"en": "a"}, {"en": "b"}],
+            "sound": {"beds": {"ep01_s1": {"../audio/amb_s1_s12.wav": -2, "rain": -30}},
+                      "music": [{"path": "../audio/mus_s1_s101.wav", "scene": "ep01_s1", "db": -15}], "notes": ["本地生成"]},
+            "titles": [{"scene": "ep01_s1", "en": "ELWYNN FOREST"}], "subtitles": [{"en": "a"}, {"en": "b"}],
             "output": {"path": f"ep01_post_v{version}.mp4", "srt": f"ep01_post_v{version}.srt", "duration_s": 87.25,
                        "loudness_lufs": -16.0, "true_peak_db": -1.3, "subtitles": [{"start": 1, "end": 2, "text": "a"}]}}
     data.update(extra)

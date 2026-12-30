@@ -1,5 +1,4 @@
-"""The user's verdict on a take: a draft's 通过 lets `tools/shot_take.py submit --stage final` use it (follow-up 265);
-a final's 通过 marks it usable for the cut, judged on the scene's 正片 tab (follow-up 273)."""
+"""记录用户对条的判定，生成授权由当前批次视频清单单独核验。"""
 from __future__ import annotations
 
 import time
@@ -8,7 +7,7 @@ from collections.abc import Callable
 from libs.domain.errors.shot_take__error import ShotTakeError
 from libs.infrastructure.writers.shot_take__writer import ShotTakeWriter
 
-VERDICTS = {"draft": {"通过": "通过（用户 {now}，可出正式条）", "不通过": "不通过（用户 {now}）"},
+VERDICTS = {"draft": {"通过": "通过（用户 {now}，草稿审核通过）", "不通过": "不通过（用户 {now}）"},
             "final": {"通过": "通过（用户 {now}，正片可用）", "不通过": "不通过（用户 {now}）"}}
 
 

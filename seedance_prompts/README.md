@@ -1,12 +1,12 @@
 # Seedance 提示詞素材庫
 
-個人收集的 Seedance 視頻生成提示詞案例，按風格分類，方便複製試用。
+这里收录创作参考和镜头运动词汇。正式制作按[短剧共用流程](../.agents/skills/ai-videos-pipeline/SKILL.md)执行。每个生产镜头分别编译，输入遵循 [Prompt Schema](../tools/schemas/seedance-prompt.schema.json) 和[参考绑定 Schema](../tools/schemas/seedance-references.schema.json)。案例里的时长和分段标记只用于分析。
 
-## 通用公式
+## 案例中的描述方式
 
 > **主體 + 動作 + 環境 + 鏡頭運動 + 光線/氛圍 + 風格 (+ 排除項)**
 
-官方 6 步版本：`[Subject], [Action], in [Environment], camera [Camera Movement], style [Style], avoid [Constraints]`
+英文示例　`[Subject], [Action], in [Environment], camera [Camera Movement], style [Style], avoid [Constraints]`
 
 關鍵心法：
 - 把提示詞當「導演分鏡」寫，不是「情緒板」——用具體動作、構圖、物理運動詞，越直白越聽話。
@@ -14,7 +14,7 @@
 - **每個提示只給一個主要鏡頭運動**，多了會打架。
 - 引用現實風格錨點最有效：`Wes Anderson symmetry`、`Apple keynote style`、`Hans Zimmer-inspired scoring`。
 - 長度約 **50–100 字** 最甜。
-- 一個提示內做多鏡頭：用 `lens switch`（換鏡）表示一個剪切，模型會保持主體/風格連貫。
+- 人物和空间引用以本剧登记信息为准。镜头衔接见[剪辑模块](../.agents/skills/ai-videos-pipeline/modules/edit.md)。
 
 ## 8 種鏡頭運動詞
 
@@ -36,7 +36,7 @@
 - [UGC / 自拍 Vlog ugc.md](ugc.md)
 - [商業廣告 ads.md](ads.md)
 - [動作 / VFX action_vfx.md](action_vfx.md)
-- [長視頻工作流（1分鐘+，多段+拼接） long_form/](long_form/README.md)
+- [长片与分镜案例](long_form/README.md)
 
 ## 延伸資源
 

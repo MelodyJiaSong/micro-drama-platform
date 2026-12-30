@@ -34,7 +34,7 @@ def _touch(path: Path, payload: bytes = b"x") -> None:
 
 def _drama(tmp_path: Path) -> tuple[Path, Path, Path]:
     root = tmp_path / "repo"
-    scene = root / "ai_videos" / "d" / "2_世界观人设" / "scenes" / "demo_city"
+    scene = root / "ai_videos" / "d" / "2_世界观人设" / "background" / "demo_city"
     for sub in ("bg1_广场", "bg2_主街", "bg6_广场复原"):
         (scene / sub).mkdir(parents=True)
         _touch(scene / sub / (sub + ".md"), b"prompts")   # the md IS the subject marker
@@ -162,7 +162,7 @@ def test_subject_is_found_under_world_hierarchy_layout(tmp_path: Path) -> None:
     subject sits three levels below `scenes/`, and a `bg{N}-{M}` download must
     still route to it. Plates inside the subject are never mistaken for subjects."""
     root = tmp_path / "repo"
-    zone = root / "ai_videos" / "d" / "2_世界观人设" / "scenes" / "eastern_kingdoms" / "elwynn_forest"
+    zone = root / "ai_videos" / "d" / "2_世界观人设" / "background" / "eastern_kingdoms" / "elwynn_forest"
     subject = zone / "bg4_闪金镇"
     _touch(subject / "bg4_闪金镇.md", b"prompts")
     _touch(subject / "bg4-1_镇心_十字路口" / "bg4-1_镇心_十字路口.md", b"plate prompt")

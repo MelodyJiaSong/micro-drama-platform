@@ -70,6 +70,13 @@ export function resolveLink({ currentFile, href, isKnown }: ResolveLinkInput): R
   if (isKnown(joined)) {
     return { kind: "internal", path: joined, hash };
   }
+  // A frozen character review can cite an earlier report from the same
+  // reviewer. Only fall back for a bare Markdown filename inside this folder.
+  const review=/^(ai_videos\/xianjian_retake\/2_世界观人设\/characters\/c\d+_[^/]+\/_internal\/performance\/reviews\/[a-zA-Z0-9_-]+)\/_internal\/记录\/[0-9a-f]{64}\/output\.md$/.exec(currentFile);
+  if (review && /^[a-zA-Z0-9_-]+\.md$/.test(decoded)) {
+    const prior=review[1]+"/"+decoded;
+    if (isKnown(prior)) return {kind:"internal",path:prior,hash};
+  }
 
   return { kind: "broken", href, title: `Broken link: ${href} (target ${joined} not found)` };
 }

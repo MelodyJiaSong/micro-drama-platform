@@ -69,9 +69,9 @@ export function ProjectPage(): JSX.Element {
           {projectType} / {projectName}
         </h1>
       </header>
-      <p className="muted">
-        Build a regen prompt that walks any subset of the six pipeline stages.
-      </p>
+      {projectType === "development" && (
+        <p className="muted">Choose the development outputs you want to update.</p>
+      )}
       <RegeneratePanel
         projectType={projectType}
         projectName={projectName}

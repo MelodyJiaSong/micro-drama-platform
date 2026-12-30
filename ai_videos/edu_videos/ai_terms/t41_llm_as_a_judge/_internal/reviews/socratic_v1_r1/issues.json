@@ -1,0 +1,2301 @@
+{
+ "run": "socratic_v1_r1",
+ "round": 1,
+ "generated_at": "2026-12-25T18:23:27",
+ "items": [
+  {
+   "item": "voice_zh",
+   "name": "中文口播（母语听感，盲审）",
+   "final": {
+    "V1": 1,
+    "V2": 1,
+    "V3": 1,
+    "V4": 3,
+    "V5": 2,
+    "V6": 1
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 1,
+     "V3": 1,
+     "V4": 3,
+     "V5": 2,
+     "V6": 1
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "voice_en",
+   "name": "English narration (native ear, blind)",
+   "final": {
+    "V1": 1,
+    "V2": 2,
+    "V3": 1,
+    "V4": 2,
+    "V5": 1,
+    "V6": 3
+   },
+   "scores": {
+    "a": {
+     "V1": 1,
+     "V2": 2,
+     "V3": 1,
+     "V4": 2,
+     "V5": 1,
+     "V6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_zh",
+   "name": "中文屏幕文字（PPT 式画面）",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 1,
+    "P4": 1,
+    "P5": 1,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 1,
+     "P4": 1,
+     "P5": 1,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  },
+  {
+   "item": "screen_en",
+   "name": "English on-screen text (slides)",
+   "final": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 1,
+    "P4": 1,
+    "P5": 1,
+    "P6": 3
+   },
+   "scores": {
+    "a": {
+     "P1": 1,
+     "P2": 1,
+     "P3": 1,
+     "P4": 1,
+     "P5": 1,
+     "P6": 3
+    },
+    "judge": {}
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "key": "72fbd920e394",
+   "item": "screen_en",
+   "where": "l01–l04 (s1 cold open)",
+   "dim": "P1, P3, P5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1, P3, P5",
+   "shots": [
+    "l01–l04 (s1 cold open)"
+   ],
+   "evidence": [
+    "23/26/26/35 words; l04: five blocks plus “The answers stayed put. Why did the winner change?”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Use title “Japanese business etiquette” and caption “MT-Bench · question 159” throughout; keep the two answer cards and l02–l03 result labels. On l04, remove the repeated “GPT-4: B wins” and replace the bottom prose with “Same answers, different winner?” This yields 16/19/19/20 words and 3/4/4/4 blocks.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "23/26/26/35 words; l04: five blocks plus “The answers stayed put. Why did the winner change?”",
+   "problem": "All four screens breach the 22-word limit; l04 also breaches four blocks and uses prose. l02–l04 exceed the reading budget at about 4.2–4.8 words/s. This strict sequence must be leaner.",
+   "suggest": "Use title “Japanese business etiquette” and caption “MT-Bench · question 159” throughout; keep the two answer cards and l02–l03 result labels. On l04, remove the repeated “GPT-4: B wins” and replace the bottom prose with “Same answers, different winner?” This yields 16/19/19/20 words and 3/4/4/4 blocks.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "key": "344fddad46b0",
+   "item": "screen_en",
+   "where": "l08–l17",
+   "dim": "P3, P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P3, P4",
+   "shots": [
+    "l08–l17"
+   ],
+   "evidence": [
+    "“1500”, “1263”, “1497”, “1554”, “1290”, “2844”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Use thousands separators throughout: “1,500”, “1,263”, “1,497”, “1,554”, “1,290”, “2,844”, including chart/source equations.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“1500”, “1263”, “1497”, “1554”, “1290”, “2844”",
+   "problem": "Unseparated four-digit numerals conflict with comma-formatted equivalents in titles and cards, including “1,263” versus “1263” on l13.",
+   "suggest": "Use thousands separators throughout: “1,500”, “1,263”, “1,497”, “1,554”, “1,290”, “2,844”, including chart/source equations.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "key": "f44850a67af8",
+   "item": "screen_en",
+   "where": "l14",
+   "dim": "P1, P2, P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P1, P2, P4",
+   "shots": [
+    "l14"
+   ],
+   "evidence": [
+    "“undefined” / “undefined”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Tie → win: conflict” / “Tie → tie: consistent”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“undefined” / “undefined”",
+   "problem": "Both cards expose a placeholder and omit the narrated tie-handling rules, so the screen cannot be understood.",
+   "suggest": "“Tie → win: conflict” / “Tie → tie: consistent”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "key": "4f315b777bcc",
+   "item": "screen_en",
+   "where": "l18",
+   "dim": "P2, P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2, P4",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "“No cause” / “No significance” / “No generalization”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Cause unproven” / “Significance untested” / “Other models unknown”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“No cause” / “No significance” / “No generalization”",
+   "problem": "These absolute phrases overstate the narration, which says the analysis does not establish these points. The first two are also awkward shorthand.",
+   "suggest": "“Cause unproven” / “Significance untested” / “Other models unknown”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "key": "7f5e3cfb65c7",
+   "item": "screen_en",
+   "where": "l19",
+   "dim": "P2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P2",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "“A wins twice”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Same model wins twice”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“A wins twice”",
+   "problem": "Earlier screens define A/B as positions. Positional A winning twice would be a conflict, while this screen needs a fixed identity winning both times.",
+   "suggest": "“Same model wins twice”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "key": "b07ca8cf89b5",
+   "item": "screen_en",
+   "where": "l22",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "“Abstain / human”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Abstain / human review”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Abstain / human”",
+   "problem": "“Human” is an incomplete destination beside the verb “Abstain”; the narrated human-review queue is clearer.",
+   "suggest": "“Abstain / human review”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "key": "2d658720cf3e",
+   "item": "screen_en",
+   "where": "l23",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "“Human holdouts: false approvals and rejections”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Human holdouts: catch bad approvals and rejections”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Human holdouts: false approvals and rejections”",
+   "problem": "The compressed construction can read as though the holdouts themselves are false approvals and rejections; the detection role is missing.",
+   "suggest": "“Human holdouts: catch bad approvals and rejections”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "key": "078600210fcd",
+   "item": "screen_en",
+   "where": "l25 (outro)",
+   "dim": "P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l25 (outro)"
+   ],
+   "evidence": [
+    "“Also ask: what after a swap?”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "“Also ask: does the verdict survive a swap?”",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Also ask: what after a swap?”",
+   "problem": "The missing verb makes this strict outro line unidiomatic and unclear aloud.",
+   "suggest": "“Also ask: does the verdict survive a swap?”",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "key": "d11375d6ee6e",
+   "item": "screen_en",
+   "where": "l26 (outro)",
+   "dim": "P5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文屏幕文字",
+   "dimension": "P5",
+   "shots": [
+    "l26 (outro)"
+   ],
+   "evidence": [
+    "“Add a dual-order audit today” + “First check consistency” + “Then verify correctness separately”"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Keep the title; use “Check consistency” / “Verify correctness separately” (10 words total, about 2.6 words/s).",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "“Add a dual-order audit today” + “First check consistency” + “Then verify correctness separately”",
+   "problem": "Twelve words in 3.8 seconds exceeds the roughly 3-word/s budget while narration subtitles are also present; the strict outro should leave reading slack.",
+   "suggest": "Keep the title; use “Check consistency” / “Verify correctness separately” (10 words total, about 2.6 words/s).",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "key": "b5560ee731a3",
+   "item": "screen_zh",
+   "where": "c_lens",
+   "dim": "P2、P4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P4",
+   "shots": [
+    "c_lens"
+   ],
+   "evidence": [
+    "多少裁判改判了？"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "多少配对改判了？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "多少裁判改判了？",
+   "problem": "本章数的是 1497 个完整配对中有多少对改判，不是有多少名裁判；章名误换统计对象，读起来也像有多个裁判。",
+   "suggest": "多少配对改判了？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "key": "fac9d752abce",
+   "item": "screen_zh",
+   "where": "l01–l04",
+   "dim": "P1、P3、P5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1、P3、P5",
+   "shots": [
+    "l01–l04"
+   ],
+   "evidence": [
+    "「同一道日本商务礼仪题」＋「两份回答从未改变」＋两张双行回答卡，随后叠加胜负与大问句"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "标题改「日本商务礼仪题」；出处只留「MT-Bench · question 159」；两卡分别改成单行「甲｜问候 · 层级 · 时间」「乙｜鞠躬 · 名片 · 守时」；胜负保留「GPT-4：甲胜／乙胜」；l04 问句改「裁判为何改判？」。这样 l04 为 4 块 31 字。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "「同一道日本商务礼仪题」＋「两份回答从未改变」＋两张双行回答卡，随后叠加胜负与大问句",
+   "problem": "旧文字持续占据画面。最宽合并后，l02/l03 仍 5 块 40 字，l04 为 6 块 51 字；l01 也恰好 36 字，四屏停留时间均未给字幕和图形留出余量。",
+   "suggest": "标题改「日本商务礼仪题」；出处只留「MT-Bench · question 159」；两卡分别改成单行「甲｜问候 · 层级 · 时间」「乙｜鞠躬 · 名片 · 守时」；胜负保留「GPT-4：甲胜／乙胜」；l04 问句改「裁判为何改判？」。这样 l04 为 4 块 31 字。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "key": "604312aed84d",
+   "item": "screen_zh",
+   "where": "l11",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "范围配对"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "全部配对",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "范围配对",
+   "problem": "「范围」指代不清，1500 是本次审计的全部配对；前文也没有「范围配对」这个术语。",
+   "suggest": "全部配对",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "key": "bb46e92c3800",
+   "item": "screen_zh",
+   "where": "l12",
+   "dim": "P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P4",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "对换序冲突"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "对前后改判",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "对换序冲突",
+   "problem": "「对」是配对量词，连写容易误读成「对换序」；与本屏标题的「改判」统一更顺。",
+   "suggest": "对前后改判",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "key": "f59e10edbad7",
+   "item": "screen_zh",
+   "where": "l15、l16",
+   "dim": "P2、P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P4",
+   "shots": [
+    "l15、l16"
+   ],
+   "evidence": [
+    "No human or objective labels in this analysis；Complete pairs only"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "l15 改「无人工结论或客观答案」；l16 改「仅完整配对」。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "No human or objective labels in this analysis；Complete pairs only",
+   "problem": "两处不是出处名称，而是用英文完整注释承载中文口播里的方法限制；中文屏上增加语言切换，也与相邻中文短标签体例不一。",
+   "suggest": "l15 改「无人工结论或客观答案」；l16 改「仅完整配对」。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "key": "c7712e413e16",
+   "item": "screen_zh",
+   "where": "l16",
+   "dim": "P1、P2",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P1、P2",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "平局没有胜者，不进分母"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "平局不进分母",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "平局没有胜者，不进分母",
+   "problem": "与口播逐字重复，而且是完整句；屏幕只需保留分母限制，不必再印一遍解释。",
+   "suggest": "平局不进分母",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "key": "e87867381c04",
+   "item": "screen_zh",
+   "where": "l18",
+   "dim": "P2、P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P4",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "位置信号，有边界；不证明显著"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "标题改「选择和位置有关」；第二张卡改「不证明显著性」，其余两卡保留。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "位置信号，有边界；不证明显著",
+   "problem": "「位置信号」是口播未用的名词缩略，「不证明显著」缺中心词；沿用口播的「选择和位置有关」更直接。",
+   "suggest": "标题改「选择和位置有关」；第二张卡改「不证明显著性」，其余两卡保留。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I17",
+   "key": "339dc1e53d78",
+   "item": "screen_zh",
+   "where": "l21",
+   "dim": "P2、P3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P3",
+   "shots": [
+    "l21"
+   ],
+   "evidence": [
+    "冲突数 / 有效配对"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "冲突数 / 完整配对",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "冲突数 / 有效配对",
+   "problem": "l12 的分母叫「完整配对」，这里突然改成「有效配对」，会让观众怀疑是否换了统计口径，也是口播未引入的新叫法。",
+   "suggest": "冲突数 / 完整配对",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I18",
+   "key": "bb707ed0ea50",
+   "item": "screen_zh",
+   "where": "l22",
+   "dim": "P2、P4",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文屏幕文字",
+   "dimension": "P2、P4",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "弃判 / 人工"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "弃判 / 转人工",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "弃判 / 人工",
+   "problem": "「人工」单独作处置结果少了动作，口播实际说的是「转人工」。",
+   "suggest": "弃判 / 转人工",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I19",
+   "key": "dc82b3c803c2",
+   "item": "voice_en",
+   "where": "l01",
+   "dim": "V1, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l01"
+   ],
+   "evidence": [
+    "In the official records, one question asks about business etiquette in Japan. The two answers stay exactly the same throughout."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "One real test asked about business etiquette in Japan and offered two answers. Those answers stayed exactly the same from start to finish.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "In the official records, one question asks about business etiquette in Japan. The two answers stay exactly the same throughout.",
+   "problem": "In the strict cold open, “official records” vaguely suggests government records, and “one question asks” is less immediate than the concrete test.",
+   "suggest": "One real test asked about business etiquette in Japan and offered two answers. Those answers stayed exactly the same from start to finish.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I20",
+   "key": "119ac5ea798a",
+   "item": "voice_en",
+   "where": "l04",
+   "dim": "V1, V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "Nothing changed except the order, yet a different answer won. That is why a judge’s output needs auditing too."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Nothing changed except the order, yet a different answer won. So the judge needs checking, too.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Nothing changed except the order, yet a different answer won. That is why a judge’s output needs auditing too.",
+   "problem": "The first sentence lands well, but the strict cold open closes with the stiff nominalization “a judge’s output needs auditing.”",
+   "suggest": "Nothing changed except the order, yet a different answer won. So the judge needs checking, too.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I21",
+   "key": "d2d6a530bf72",
+   "item": "voice_en",
+   "where": "l06",
+   "dim": "V1, V4",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V4",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "But its verdict is an evaluation to verify, not automatic proof of human preference or objective truth."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "But a verdict like that still needs checking. It doesn’t automatically match what people prefer, and it isn’t necessarily true.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "But its verdict is an evaluation to verify, not automatic proof of human preference or objective truth.",
+   "problem": "Rank 2. “Verdict,” “evaluation,” and “verify” circle the same idea, while “automatic proof of human preference” sounds translated and abstract.",
+   "suggest": "But a verdict like that still needs checking. It doesn’t automatically match what people prefer, and it isn’t necessarily true.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I22",
+   "key": "dfd258c2d854",
+   "item": "voice_en",
+   "where": "l07",
+   "dim": "V1, V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2",
+   "shots": [
+    "l07"
+   ],
+   "evidence": [
+    "We won’t rerun any models. We’ll audit historical GPT-4 judgments, saved by MT-Bench, for the same answers presented in both orders."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "We won’t rerun any models. We’re going to audit old GPT-4 judgments saved by MT-Bench, where the same answers appeared in both orders.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "We won’t rerun any models. We’ll audit historical GPT-4 judgments, saved by MT-Bench, for the same answers presented in both orders.",
+   "problem": "This setup/linking line uses the written-style “historical judgments,” an interrupting passive modifier, and “answers presented” instead of direct speech.",
+   "suggest": "We won’t rerun any models. We’re going to audit old GPT-4 judgments saved by MT-Bench, where the same answers appeared in both orders.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I23",
+   "key": "623f3bed1661",
+   "item": "voice_en",
+   "where": "l08",
+   "dim": "V1, V2, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2, V5",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "Using one prompt version and the first turn only, our scope covers fifty questions and thirty model matchups: 1,500 dual-order records."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "We’re using one prompt and just the first turn: 50 questions across 30 model matchups, giving us 1,500 records with the answers tested in both orders.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Using one prompt version and the first turn only, our scope covers fifty questions and thirty model matchups: 1,500 dual-order records.",
+   "problem": "Rank 3. This chapter entry begins with a long modifier, then “our scope covers” and a colon-delimited total: methods-section prose rather than speech.",
+   "suggest": "We’re using one prompt and just the first turn: 50 questions across 30 model matchups, giving us 1,500 records with the answers tested in both orders.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I24",
+   "key": "8117e563985f",
+   "item": "voice_en",
+   "where": "l12",
+   "dim": "V1",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "That leaves 1,497 complete pairs. In 234, swapping the order changes which fixed identity wins: a conflict rate of 15.6 percent."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "That leaves 1,497 complete pairs. In 234 of them, swapping the order changes which model wins. That’s a conflict rate of 15.6 percent.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "That leaves 1,497 complete pairs. In 234, swapping the order changes which fixed identity wins: a conflict rate of 15.6 percent.",
+   "problem": "“Fixed identity” is technical and the colon makes the result sound like a paper caption rather than a narrator drawing a conclusion.",
+   "suggest": "That leaves 1,497 complete pairs. In 234 of them, swapping the order changes which model wins. That’s a conflict rate of 15.6 percent.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I25",
+   "key": "5cd31d1a9ec5",
+   "item": "voice_en",
+   "where": "l15",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l15"
+   ],
+   "evidence": [
+    "But conflict is not an error rate, and consistency is not accuracy. This dataset gives us no human or objective answer labels."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "But conflict is not an error rate, and consistency is not accuracy. This dataset doesn’t tell us which answers people preferred, or which ones were actually right.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "But conflict is not an error rate, and consistency is not accuracy. This dataset gives us no human or objective answer labels.",
+   "problem": "The first sentence is punchy and clear; “human or objective answer labels” is dataset jargon instead of saying what information is missing.",
+   "suggest": "But conflict is not an error rate, and consistency is not accuracy. This dataset doesn’t tell us which answers people preferred, or which ones were actually right.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I26",
+   "key": "c19dda5eda60",
+   "item": "voice_en",
+   "where": "l16",
+   "dim": "V1, V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V2",
+   "shots": [
+    "l16"
+   ],
+   "evidence": [
+    "Using those same complete pairs, we now count individual judgments with a winner. Ties have no winner, so they leave this calculation."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Now let’s use those same pairs to count each judgment that picked a winner. Ties don’t pick one, so we’ll leave them out.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Using those same complete pairs, we now count individual judgments with a winner. Ties have no winner, so they leave this calculation.",
+   "problem": "Rank 4. “They leave this calculation” is not idiomatic spoken English, and the chapter transition starts with heavy methodological framing.",
+   "suggest": "Now let’s use those same pairs to count each judgment that picked a winner. Ties don’t pick one, so we’ll leave them out.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I27",
+   "key": "bceaf0c8c1f4",
+   "item": "voice_en",
+   "where": "l17",
+   "dim": "V1, V3, V5",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3, V5",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "Of 2,844 non-tie judgments, 1,554 choose the answer currently listed first: 54.6 percent. The other 1,290 choose second: 45.4 percent. The denominator is individual judgments, not answer pairs."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "We have 2,844 judgments that picked a winner. In 1,554 of them, the judge chose whichever answer was listed first. That’s 54.6 percent. The other 1,290 chose the answer listed second, or 45.4 percent. Notice what we’re dividing by here: individual judgments, not answer pairs.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Of 2,844 non-tie judgments, 1,554 choose the answer currently listed first: 54.6 percent. The other 1,290 choose second: 45.4 percent. The denominator is individual judgments, not answer pairs.",
+   "problem": "Four numbers, two percentages, and a denominator clarification arrive in one long line; shorter spoken sentences would make the comparison easier to retain.",
+   "suggest": "We have 2,844 judgments that picked a winner. In 1,554 of them, the judge chose whichever answer was listed first. That’s 54.6 percent. The other 1,290 chose the answer listed second, or 45.4 percent. Notice what we’re dividing by here: individual judgments, not answer pairs.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I28",
+   "key": "ed0ba2d25d61",
+   "item": "voice_en",
+   "where": "l18",
+   "dim": "V1, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V5",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "That points to position-related selection. It does not establish the cause, statistical significance, or whether other models behave this way."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "So the judge seems to favor whichever answer comes first. But this doesn’t tell us why, whether the difference is statistically significant, or whether other models do the same thing.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "That points to position-related selection. It does not establish the cause, statistical significance, or whether other models behave this way.",
+   "problem": "Rank 1. “Position-related selection” and “establish the cause” are nominalized research-report wording, and the three caveats arrive as an abstract list.",
+   "suggest": "So the judge seems to favor whichever answer comes first. But this doesn’t tell us why, whether the difference is statistically significant, or whether other models do the same thing.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I29",
+   "key": "e1ea8eb1a0ba",
+   "item": "voice_en",
+   "where": "l19",
+   "dim": "V1, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "And choosing the same answer in both orders can still mean choosing wrong twice. Before automatic approval, check correctness with human holdouts or objective tests."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "And choosing the same answer in both orders can still mean choosing wrong twice. Before approving results automatically, check them against independent human reviews or objective tests.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "And choosing the same answer in both orders can still mean choosing wrong twice. Before automatic approval, check correctness with human holdouts or objective tests.",
+   "problem": "“Before automatic approval” is telegraphic, and “human holdouts” appears without explanation before its reuse at l23.",
+   "suggest": "And choosing the same answer in both orders can still mean choosing wrong twice. Before approving results automatically, check them against independent human reviews or objective tests.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I30",
+   "key": "7abe329e3387",
+   "item": "voice_en",
+   "where": "l22",
+   "dim": "V1, V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "Send conflicts, errors, and parsing failures to an abstention or human-review queue. Do not wave them through automatically."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "If verdicts conflict, something goes wrong, or the output isn’t readable, send that case to a person—or let the system say it can’t decide. Don’t wave it through automatically.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Send conflicts, errors, and parsing failures to an abstention or human-review queue. Do not wave them through automatically.",
+   "problem": "“Abstention” and “parsing failures” are unexplained technical terms; the opening also compresses three different failure cases into a list.",
+   "suggest": "If verdicts conflict, something goes wrong, or the output isn’t readable, send that case to a person—or let the system say it can’t decide. Don’t wave it through automatically.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I31",
+   "key": "67cbe6b1d652",
+   "item": "voice_en",
+   "where": "l23",
+   "dim": "V1, V3, V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3, V5",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "Use task-relevant human holdouts to catch bad approvals and bad rejections. For complex objective tasks, add reference answers, tests, or checkers."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Have people check cases the judge hasn’t seen during development, so you can catch bad approvals and rejections. For tasks with a right answer, add reference answers, tests, or automated checkers.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Use task-relevant human holdouts to catch bad approvals and bad rejections. For complex objective tasks, add reference answers, tests, or checkers.",
+   "problem": "Rank 5. “Task-relevant human holdouts” is an unexplained noun stack that a non-ML listener cannot act on.",
+   "suggest": "Have people check cases the judge hasn’t seen during development, so you can catch bad approvals and rejections. For tasks with a right answer, add reference answers, tests, or automated checkers.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I32",
+   "key": "ef82e2dcddcb",
+   "item": "voice_en",
+   "where": "l24",
+   "dim": "V1, V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "英文口播",
+   "dimension": "V1, V3",
+   "shots": [
+    "l24"
+   ],
+   "evidence": [
+    "Repeat the audit whenever the model, prompt, rubric, or data distribution changes."
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "Repeat the audit whenever you change the model, prompt, or rubric, or when the data starts looking different.",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "Repeat the audit whenever the model, prompt, rubric, or data distribution changes.",
+   "problem": "The direct imperative works, but “data distribution changes” is unexplained jargon and less vivid than describing what the listener would notice.",
+   "suggest": "Repeat the audit whenever you change the model, prompt, or rubric, or when the data starts looking different.",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I33",
+   "key": "f834b450fd05",
+   "item": "voice_zh",
+   "where": "l03",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l03"
+   ],
+   "evidence": [
+    "第二场，只把乙换到前面，GPT-4 就改判乙赢。两次，都是当前首位获胜。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "第二场，只把乙换到前面，GPT-4 就改判乙赢。两次，赢的都是排在前面的那个。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第二场，只把乙换到前面，GPT-4 就改判乙赢。两次，都是当前首位获胜。",
+   "problem": "开场句「当前首位获胜」像论文表述，「两次」后的短句也有念结论感。",
+   "suggest": "第二场，只把乙换到前面，GPT-4 就改判乙赢。两次，赢的都是排在前面的那个。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I34",
+   "key": "ed1a6f5d55d3",
+   "item": "voice_zh",
+   "where": "l04",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l04"
+   ],
+   "evidence": [
+    "答案没变，裁判为什么变了？今天，咱们给模型裁判加一道审计。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "答案没变，裁判怎么变了？今天，咱们就给模型裁判做一次检查。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "答案没变，裁判为什么变了？今天，咱们给模型裁判加一道审计。",
+   "problem": "开场「加一道审计」搭配生硬，像把流程名词直接搬进口号。",
+   "suggest": "答案没变，裁判怎么变了？今天，咱们就给模型裁判做一次检查。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I35",
+   "key": "752dd9673792",
+   "item": "voice_zh",
+   "where": "l06",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l06"
+   ],
+   "evidence": [
+    "但它给的只是待验证的评价，不天然等于人工偏好，更不等于客观真相。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "但模型给出的评价还得验证，不一定符合人的偏好，更不一定就是客观真相。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "但它给的只是待验证的评价，不天然等于人工偏好，更不等于客观真相。",
+   "problem": "「待验证的评价」「不天然等于人工偏好」书面、名词化。",
+   "suggest": "但模型给出的评价还得验证，不一定符合人的偏好，更不一定就是客观真相。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I36",
+   "key": "32304b3779fc",
+   "item": "voice_zh",
+   "where": "l07",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l07"
+   ],
+   "evidence": [
+    "这期不重跑模型。咱们直接审计 MT-Bench 官方保存的历史 GPT-4 双顺序判决。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "这期我们不重新跑模型，直接检查 MT-Bench 官方留下的 GPT-4 记录，看看同一组答案换个顺序，它会怎么判。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这期不重跑模型。咱们直接审计 MT-Bench 官方保存的历史 GPT-4 双顺序判决。",
+   "problem": "本期内容介绍里「审计……历史……双顺序判决」名词堆叠，像读研究流程。",
+   "suggest": "这期我们不重新跑模型，直接检查 MT-Bench 官方留下的 GPT-4 记录，看看同一组答案换个顺序，它会怎么判。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I37",
+   "key": "02c17a6e0c31",
+   "item": "voice_zh",
+   "where": "l08",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l08"
+   ],
+   "evidence": [
+    "固定同一种提示词，只看第一轮。五十道题，三十组模型配对，一共一千五百条双顺序记录。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "我们统一用同一套提示词，只看第一轮。五十道题，每道有三十组模型对答；每组都按两种顺序各评一次，一共是一千五百组记录。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "固定同一种提示词，只看第一轮。五十道题，三十组模型配对，一共一千五百条双顺序记录。",
+   "problem": "「固定同一种提示词」搭配别扭，「模型配对、双顺序记录」连续使用未口语化的单位。",
+   "suggest": "我们统一用同一套提示词，只看第一轮。五十道题，每道有三十组模型对答；每组都按两种顺序各评一次，一共是一千五百组记录。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I38",
+   "key": "cbd8a401e56c",
+   "item": "voice_zh",
+   "where": "l09",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l09"
+   ],
+   "evidence": [
+    "每对记录里，两场答案内容完全相同，只交换位置。一千五百条，全部通过了这项校验。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "每一组里的两场评测，答案都一模一样，只是位置对调。一千五百组记录全都符合这个条件。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "每对记录里，两场答案内容完全相同，只交换位置。一千五百条，全部通过了这项校验。",
+   "problem": "「每对记录」「两场答案内容」「通过校验」偏书面，且与前后「条、对、配对」单位来回切换。",
+   "suggest": "每一组里的两场评测，答案都一模一样，只是位置对调。一千五百组记录全都符合这个条件。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I39",
+   "key": "b5c1cd92591b",
+   "item": "voice_zh",
+   "where": "l10",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l10"
+   ],
+   "evidence": [
+    "原始的甲、乙只是位置，模型一、模型二才是固定身份。比较两场之前，先把胜者映射回身份。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "记录里的甲、乙只表示位置，模型一、模型二才固定不变。比较两场结果前，先确认赢的到底是哪个模型。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "原始的甲、乙只是位置，模型一、模型二才是固定身份。比较两场之前，先把胜者映射回身份。",
+   "problem": "「映射回身份」是技术术语，普通观众更需要直接说确认谁赢。",
+   "suggest": "记录里的甲、乙只表示位置，模型一、模型二才固定不变。比较两场结果前，先确认赢的到底是哪个模型。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I40",
+   "key": "873df64468a0",
+   "item": "voice_zh",
+   "where": "l11",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l11"
+   ],
+   "evidence": [
+    "第二次判决有三条报错。涉及的三对不进入完整配对统计，但会单独保留计数，不能悄悄删掉。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "第二轮评测里有三条报错。对应的三组不算进完整配对，但报错数量会单独列出来，不能直接删掉。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "第二次判决有三条报错。涉及的三对不进入完整配对统计，但会单独保留计数，不能悄悄删掉。",
+   "problem": "「涉及的三对」「保留计数」省略过度，报错与配对的关系不够顺口。",
+   "suggest": "第二轮评测里有三条报错。对应的三组不算进完整配对，但报错数量会单独列出来，不能直接删掉。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I41",
+   "key": "f803c3fe97bd",
+   "item": "voice_zh",
+   "where": "章节卡（l12 前）",
+   "dim": "V2、V3",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V2、V3",
+   "shots": [
+    "章节卡（l12 前）"
+   ],
+   "evidence": [
+    "多少裁判改判了？"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "换个顺序，多少判决变了？",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "多少裁判改判了？",
+   "problem": "后文数的是 234 组判决冲突，不是有多少位裁判；章节卡会把计数对象带偏。",
+   "suggest": "换个顺序，多少判决变了？",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I42",
+   "key": "c096c22c2cc5",
+   "item": "voice_zh",
+   "where": "l12",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l12"
+   ],
+   "evidence": [
+    "剩下一千四百九十七个完整配对。统一身份后，二百三十四对前后胜负不同，冲突率是百分之十五点六。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "排除报错后，还剩一千四百九十七组完整记录。把两次结果对应到同一个模型后，有二百三十四组判出的胜负不一样，冲突率是百分之十五点六。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "剩下一千四百九十七个完整配对。统一身份后，二百三十四对前后胜负不同，冲突率是百分之十五点六。",
+   "problem": "「个完整配对」量词生硬，「统一身份」沿用术语，不如直接说对齐模型。",
+   "suggest": "排除报错后，还剩一千四百九十七组完整记录。把两次结果对应到同一个模型后，有二百三十四组判出的胜负不一样，冲突率是百分之十五点六。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I43",
+   "key": "d5dc414a5073",
+   "item": "voice_zh",
+   "where": "l17",
+   "dim": "V1、V3、V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3、V5",
+   "shots": [
+    "l17"
+   ],
+   "evidence": [
+    "一共两千八百四十四条非平局判决。首位赢了一千五百五十四次，占百分之五十四点六。后位一千二百九十次，占百分之四十五点四。分母是判决次数，不是答案对数。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "不算平局，一共有两千八百四十四次判决。排在前面的回答赢了一千五百五十四次，占百分之五十四点六；排在后面的赢了一千二百九十次，占百分之四十五点四。这里是按判决次数来算，不是按有多少组答案来算。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "一共两千八百四十四条非平局判决。首位赢了一千五百五十四次，占百分之五十四点六。后位一千二百九十次，占百分之四十五点四。分母是判决次数，不是答案对数。",
+   "problem": "数字密集；「答案对数」只听声音容易听成数学的「对数」，「后位一千二百九十次」也省略得过硬。",
+   "suggest": "不算平局，一共有两千八百四十四次判决。排在前面的回答赢了一千五百五十四次，占百分之五十四点六；排在后面的赢了一千二百九十次，占百分之四十五点四。这里是按判决次数来算，不是按有多少组答案来算。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I44",
+   "key": "60aeaba53e25",
+   "item": "voice_zh",
+   "where": "l18",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l18"
+   ],
+   "evidence": [
+    "这提示选择和位置有关，但不能证明原因、统计显著性，也不能推广到别的模型。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "从这个结果看，选择可能跟位置有关，但看不出原因，也不能证明这个差异不是碰巧出现的，更不能直接套用到其他模型。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "这提示选择和位置有关，但不能证明原因、统计显著性，也不能推广到别的模型。",
+   "problem": "「这提示」像翻译腔，「证明原因、统计显著性」硬并列，统计显著性也未解释。",
+   "suggest": "从这个结果看，选择可能跟位置有关，但看不出原因，也不能证明这个差异不是碰巧出现的，更不能直接套用到其他模型。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I45",
+   "key": "bfadef6844ab",
+   "item": "voice_zh",
+   "where": "l19",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l19"
+   ],
+   "evidence": [
+    "两场都选同一个回答，还可能一起选错。自动放行前，要用人工留出样本或客观测试，单独验证正确性。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "就算两场都选了同一个回答，也可能两次都选错。自动通过之前，得留一些题让人检查，或者用客观测试，确认它到底判得对不对。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "两场都选同一个回答，还可能一起选错。自动放行前，要用人工留出样本或客观测试，单独验证正确性。",
+   "problem": "「人工留出样本」先于解释使用，术语增加了听觉门槛。",
+   "suggest": "就算两场都选了同一个回答，也可能两次都选错。自动通过之前，得留一些题让人检查，或者用客观测试，确认它到底判得对不对。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I46",
+   "key": "9a243fefe33c",
+   "item": "voice_zh",
+   "where": "l20",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l20"
+   ],
+   "evidence": [
+    "具体怎么做？固定裁判模型、提示词和评分规则，每组答案都跑两种顺序。保存两场原始输出，也保存固定身份。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "具体怎么做？裁判模型、提示词和评分规则都别变，每组答案按两种顺序各评一次。两场原始结果都要保存，还要记清每个回答来自哪个模型。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "具体怎么做？固定裁判模型、提示词和评分规则，每组答案都跑两种顺序。保存两场原始输出，也保存固定身份。",
+   "problem": "「保存固定身份」动宾搭配不自然，实际要保存的是回答与模型的对应关系。",
+   "suggest": "具体怎么做？裁判模型、提示词和评分规则都别变，每组答案按两种顺序各评一次。两场原始结果都要保存，还要记清每个回答来自哪个模型。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I47",
+   "key": "e3624875af6a",
+   "item": "voice_zh",
+   "where": "l22",
+   "dim": "V1、V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3",
+   "shots": [
+    "l22"
+   ],
+   "evidence": [
+    "遇到冲突、报错或解析失败，就弃判，或者转人工。别让它们直接自动放行。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "如果两次结果冲突、程序报错，或者读不懂模型的输出，这次就先别判，或者交给人工。别让这类结果直接自动通过。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "遇到冲突、报错或解析失败，就弃判，或者转人工。别让它们直接自动放行。",
+   "problem": "「解析失败、弃判」偏术语，「它们」指冲突、报错还是答案不够清楚。",
+   "suggest": "如果两次结果冲突、程序报错，或者读不懂模型的输出，这次就先别判，或者交给人工。别让这类结果直接自动通过。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I48",
+   "key": "6d2c3929ea2b",
+   "item": "voice_zh",
+   "where": "l23",
+   "dim": "V1、V3、V5",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V3、V5",
+   "shots": [
+    "l23"
+   ],
+   "evidence": [
+    "用任务相关的人工留出样本检查误放和误拦。数学、代码这类能客观核验的任务，再加标准答案、测试或检查器。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "再留一些和实际任务相近的题，让人检查有没有把错的放过去、把对的拦下来。数学和代码有标准答案，或者能跑测试，就再用这些办法核对。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "用任务相关的人工留出样本检查误放和误拦。数学、代码这类能客观核验的任务，再加标准答案、测试或检查器。",
+   "problem": "「任务相关的人工留出样本」很硬，「误放、误拦、客观核验、检查器」连续出现，非专业听众难以一遍听懂。",
+   "suggest": "再留一些和实际任务相近的题，让人检查有没有把错的放过去、把对的拦下来。数学和代码有标准答案，或者能跑测试，就再用这些办法核对。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I49",
+   "key": "cbfe5af5840c",
+   "item": "voice_zh",
+   "where": "l24",
+   "dim": "V3",
+   "level_zh": "建议",
+   "level": "minor",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V3",
+   "shots": [
+    "l24"
+   ],
+   "evidence": [
+    "以后换了模型、提示词、评分规则，或者数据分布变了，就重新审计。旧结果不能直接沿用。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "以后只要换了模型、提示词或评分规则，或者题目类型变了，就重新检查一遍，旧结果不能直接套用。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "以后换了模型、提示词、评分规则，或者数据分布变了，就重新审计。旧结果不能直接沿用。",
+   "problem": "「数据分布」没有解释，普通听众不容易据此判断何时需要重审。",
+   "suggest": "以后只要换了模型、提示词或评分规则，或者题目类型变了，就重新检查一遍，旧结果不能直接套用。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "id": "I50",
+   "key": "b5237985d710",
+   "item": "voice_zh",
+   "where": "l26",
+   "dim": "V1、V2",
+   "level_zh": "必改",
+   "level": "critical",
+   "law": "lines",
+   "category": "中文口播",
+   "dimension": "V1、V2",
+   "shots": [
+    "l26"
+   ],
+   "evidence": [
+    "今天，就给你现有的评测加一次双顺序审计。先看稳定性，再单独验证正确性。"
+   ],
+   "sources": [
+    "a 位"
+   ],
+   "fix": "今天就可以拿现有的评测试一次：把答案换个顺序，再评一遍。先看两次结果稳不稳定，再另外检查判得对不对。",
+   "cost": "便宜",
+   "src": "a",
+   "orig": "今天，就给你现有的评测加一次双顺序审计。先看稳定性，再单独验证正确性。",
+   "problem": "片尾「加一次双顺序审计」像方案标题，缺少自然行动建议的口吻。",
+   "suggest": "今天就可以拿现有的评测试一次：把答案换个顺序，再评一遍。先看两次结果稳不稳定，再另外检查判得对不对。",
+   "judge_note": "",
+   "status": "implemented",
+   "solution": "按四项审查意见完成双语口播口语化、章节计数对象、冷开场减量、平局占位符、身份标签、限制条件、完整配对统一命名、英文措辞与千位格式修复；待 r2 复核。",
+   "reason": "",
+   "files": [
+    "edu_videos/ai_terms/t41_llm_as_a_judge/package.json",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/scenes/web/_lib.js",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.en.md",
+    "edu_videos/ai_terms/t41_llm_as_a_judge/script.md"
+   ],
+   "history": [
+    {
+     "at": "2026-12-25T18:24:25",
+     "status": "open",
+     "solution": ""
+    }
+   ]
+  }
+ ]
+}

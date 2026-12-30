@@ -3,7 +3,7 @@ from voicefix import cast_audio
 def resolve(k):
  if take(k):return True
  f=cache/(k+'_el')/'status.json'
- if not f.exists():return False
+ if not recorded(f):return False
  q=read(f)
  if q.get('state')!='unknown' or 'Connection timed out'not in q.get('error',''):return False
  if not (f.parent/'manifest.json').exists():
@@ -25,7 +25,7 @@ def runcheck(k):
 if __name__=='__main__':
  HotspotReviewGate().check(cache,'pre_audio')
  for j in range(int(sys.argv[1])):
-  pending=[k for k in cases if int(k[:3])>=86 and not take(k) and (cache/(k+'_el')/'status.json').exists()and not(cache/k/'recut/manifest.json').exists()]
+  pending=[k for k in cases if int(k[:3])>=86 and not take(k) and recorded(cache/(k+'_el')/'status.json') and not(cache/k/'recut/manifest.json').exists()]
   if pending:
    print('check',pending,flush=True)
    with ThreadPoolExecutor(2)as pool:list(pool.map(runcheck,pending))

@@ -2,7 +2,7 @@
 
 Cross-cutting rules about the *outputs* of every spec-driven project (everything under `projects/{name}/`), independent of stage.
 
-Loading contract, precedence, and update protocol are in `CONVENTIONS.md` (§ Stage playbooks and reference docs). In short: required at every coordinated stage AND every stage-6 work unit; per-task-type sibling (`development.md`) overrides this file when present; per-project spec under `specs/{type}/{name}/` overrides this folder for that one project (with a divergence note).
+按 `CONVENTIONS.md` 的「Goal-driven execution」和「Stage playbooks and reference docs」按需读取。开发项目同时按 `development.md` 执行。项目特有要求和例外写入 `specs/{type}/{name}/` 并说明范围。
 
 ## Common principles
 

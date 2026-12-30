@@ -158,8 +158,8 @@ class RequestLog:
     def invoke(self, provider: str, operation: str, request: dict[str, Any], call: Callable[[], T]) -> T:
         op = operation.lower()
         if provider.lower() == "dreamina" and (op in {"text2image", "image2image", "imagegen", "generate_image"} or op.startswith("post ") and "image" in op):
-            from tools.image_engine import reject_dreamina_image   # 即梦只用于视频（follow-up 270）
-            reject_dreamina_image(self.target, str(request.get("prompt", "")))
+            from tools.image_engine import reject_dreamina_image
+            reject_dreamina_image()
         common = {"request_id": uuid.uuid4().hex, "provider": provider, "operation": operation,
                   "target": str(self.target), "pid": os.getpid()}
         clock = lambda: datetime.now(timezone.utc).isoformat(timespec="milliseconds")
@@ -227,8 +227,8 @@ class RequestLog:
 
     def cli(self, command: list[str], **kwargs: Any) -> subprocess.CompletedProcess:
         if len(command) > 1 and command[1] in {"text2image", "image2image"}:
-            from tools.image_engine import reject_dreamina_image   # 即梦只用于视频（follow-up 270）
-            reject_dreamina_image(self.target)
+            from tools.image_engine import reject_dreamina_image
+            reject_dreamina_image()
         files = []
         for i, arg in enumerate(command):
             flag, _, value = arg.partition("=")

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """剪辑（试行，follow-up 060）：按一场的剪辑决定文件把各镜的条接成一条片。
 
-    python tools/scene_cut.py annotate <集目录> <场> [镜头…]   # 每条写 annotation.json（逐词台词、内切、冻帧、黑帧、响度）
+    python tools/scene_cut.py annotate <集目录> <场> [镜头…]   # 每条写 annotation.json（内切、冻帧、黑帧及转写状态）
     python tools/scene_cut.py check    <剪辑决定.json>          # 只核对：条在不在、sha 对不对、入出点、切点离词、镜长统计
     python tools/scene_cut.py render   <剪辑决定.json>          # 照决定渲染（干净版 + 标注版），回读核对后把结果写回 output 段
 
@@ -14,8 +14,7 @@
     成片 `{场}_{draft|final}_v{N}.mp4` 与 `_标注` 版放在同一目录（不进 git）。
 剪辑决定：
     stage      draft / final，须与所在目录一致；phase 写剪到哪一步（初接 / 粗剪 / 精剪 / 锁片）
-    events[]   按播放顺序；镜头事件 {shot, take, sha256, in, out, reason, notes[]}；用镜组的条时加 group（条在 groups/gN/ 下，
-               同一条可拆成几个事件，各写它画的是哪一镜，入出点落在镜组条里的镜头切点上；chuanyue_yiri follow-up 020），入出点单位秒、对齐到帧；
+    events[]   按播放顺序；镜头事件 {shot, take, sha256, in, out, reason, notes[]}，单镜条按实际用段拆为事件，入出点单位秒、对齐到帧；
                可选 audio_in / audio_out（同一条的声音区间，缺省同画面）：声音与画面保持同步，区间比画面长的部分
                压到相邻镜头的画面上——J 剪辑（声音先进）用 audio_in < in，L 剪辑（声音拖后）用 audio_out > out；
                同一镜可拆成几个事件（如把一段反应挪到别处）；word_cut_ok（理由）放行识别器时间不准造成的「切在词中间」
@@ -24,8 +23,7 @@
     spec       输出规格（宽高、帧率、采样率、临时响度目标 LUFS）
     status     草稿 / 批准（批准只由用户写）；base_version 防并行会话互相覆盖
 场与场怎么接（转场菜单、J/L、片头片尾、转场样片）见 `tools/episode_cut.py`。
-标注 `annotation.json` 放在条目录里（与 review.md 同处）；台词用 faster-whisper（MIT 许可，需 `pip install faster-whisper`），
-不把剧本台词喂给识别器，免得把模型改掉的词「认」成剧本。
+标注 `annotation.json` 放在条目录里（与 review.md 同处）。逐词时间只使用媒体生成服务对本条的转写，没有远程 ASR 时明确记未做。
 """
 from __future__ import annotations
 
@@ -38,6 +36,13 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.episode_shots import scene_index
+
+ASR_MISSING = "未做（缺少媒体生成服务对当前视频的转写）"
 
 REPO = Path(__file__).resolve().parent.parent
 FONT = "C:/Windows/Fonts/msyh.ttc"
@@ -69,64 +74,95 @@ def probe(p: Path) -> dict:
 
 
 def take_video(take_dir: Path) -> Path:
-    return next(f for f in take_dir.glob("*.mp4"))
+    videos = [p for p in take_dir.glob("*.mp4") if p.is_file() and not p.is_symlink()]
+    if len(videos) != 1:
+        raise SystemExit(f"单镜条目录须恰有一条原片：{take_dir}")
+    return videos[0]
 
 
-# ---------- annotate ----------
+def registered_shots(ep: Path, scene: str) -> list[str]:
+    try:
+        entry = scene_index(ep).scenes[scene]
+    except (KeyError, OSError, ValueError) as exc:
+        raise SystemExit(f"无法核对已登记场次 {scene}：{exc}") from exc
+    return [shot.id for shot in entry.shots]
+
+
+def current_annotation(video: Path, digest: str) -> dict:
+    path = video.parent / "annotation.json"
+    ann = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if ann.get("sha256") != digest:
+        ann = {}
+    if ann.get("asr") != "media_generation_service" or not isinstance(ann.get("words"), list):
+        ann.update(asr=ASR_MISSING, transcript="", words=[])
+    return ann
+
 
 def annotate(ep: Path, scene: str, shots: list[str]) -> None:
-    from faster_whisper import WhisperModel  # 只有标注需要
-    model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    root = ep / "scenes" / scene / "shots"
-    dirs = sorted((d for d in root.glob("st*/drafts/2*") if d.is_dir()), key=lambda d: (int(d.parent.parent.name[2:]), d.name))
-    dirs += sorted((d for d in root.glob("st*/renders/2*") if d.is_dir()), key=lambda d: (int(d.parent.parent.name[2:]), d.name))
-    groups = ep / "scenes" / scene / "groups"     # 镜组的条也标注（镜组 id 也可以写进 shots 过滤）
-    dirs += sorted((d for d in groups.glob("g*/*/2*") if d.is_dir() and d.parent.name in ("drafts", "renders")),
-                   key=lambda d: (int(d.parent.parent.name[1:]), d.name))
-    for td in dirs:
-        if shots and td.parent.parent.name not in shots:
-            continue
-        out = td / "annotation.json"
-        vid = take_video(td)
-        digest = sha256(vid)
-        if out.is_file() and json.loads(out.read_text(encoding="utf-8")).get("sha256") == digest:
-            continue
-        segs, _ = model.transcribe(str(vid), language="en", word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
-        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 2)}
-                 for s in segs for w in (s.words or [])]
-        dur = float(probe(vid)["format"]["duration"])
-        sc = ff(["-i", str(vid), "-vf", "scdet=threshold=12", "-f", "null", "-"])
-        fr = ff(["-i", str(vid), "-vf", "freezedetect=n=0.003:d=0.4", "-map", "0:v", "-f", "null", "-"])
-        bl = ff(["-i", str(vid), "-vf", "blackdetect=d=0.05:pix_th=0.10", "-an", "-f", "null", "-"])
-        rec = {
-            "take": td.name, "video": vid.name, "sha256": digest, "duration": round(dur, 3),
-            "annotated_at": datetime.now().isoformat(timespec="seconds"), "asr": "faster-whisper small.en，未喂剧本",
-            "transcript": " ".join(w["w"] for w in words), "words": words,
-            "scene_changes": [[float(t), float(s)] for s, t in re.findall(r"lavfi\.scd\.score: ([\d.]+), lavfi\.scd\.time: ([\d.]+)", sc)],
-            "freezes": [[float(a), float(b)] for a, b in re.findall(r"freeze_start: ([\d.]+).*?freeze_end: ([\d.]+)", fr, re.S)],
-            "blacks": [[float(a), float(b)] for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bl)],
-        }
-        out.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-        print("标注", td.parent.parent.name, td.name, "|", rec["transcript"][:120])
+    registered = registered_shots(ep, scene)
+    if set(shots) - set(registered):
+        raise SystemExit("只能标注本场已登记的单镜")
+    scene_dir = ep / "scenes" / scene
+    for st in shots or registered:
+        for stage, folder in TAKE_DIR.items():
+            root = scene_dir / "shots" / st / folder
+            for entry in sorted(root.glob("2*")):
+                if entry.is_dir():
+                    annotate_take(take_dir(scene_dir, {"shot": st, "take": entry.name}, stage))
+
+
+def annotate_take(td: Path) -> None:
+    out = td / "annotation.json"
+    vid = take_video(td)
+    digest = sha256(vid)
+    existing = current_annotation(vid, digest)
+    if existing.get("sha256") == digest:
+        print("已有标注", td.parent.parent.name, td.name, "ASR", existing["asr"])
+        return
+    dur = float(probe(vid)["format"]["duration"])
+    sc = ff(["-i", str(vid), "-vf", "scdet=threshold=12", "-f", "null", "-"])
+    fr = ff(["-i", str(vid), "-vf", "freezedetect=n=0.003:d=0.4", "-map", "0:v", "-f", "null", "-"])
+    bl = ff(["-i", str(vid), "-vf", "blackdetect=d=0.05:pix_th=0.10", "-an", "-f", "null", "-"])
+    rec = {
+        "take": td.name, "video": vid.name, "sha256": digest, "duration": round(dur, 3),
+        "annotated_at": datetime.now().isoformat(timespec="seconds"), "asr": ASR_MISSING,
+        "transcript": "", "words": [],
+        "scene_changes": [[float(t), float(s)] for s, t in re.findall(r"lavfi\.scd\.score: ([\d.]+), lavfi\.scd\.time: ([\d.]+)", sc)],
+        "freezes": [[float(a), float(b)] for a, b in re.findall(r"freeze_start: ([\d.]+).*?freeze_end: ([\d.]+)", fr, re.S)],
+        "blacks": [[float(a), float(b)] for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bl)],
+    }
+    out.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("标注", td.parent.parent.name, td.name, "ASR", rec["asr"])
 
 
 # ---------- check ----------
 
-def load_cut(path: Path) -> tuple[dict, Path]:
+def load_cut(path: Path, *, registered: set[str] | None = None) -> tuple[dict, Path]:
     """(剪辑决定, 场目录)；文件须在 `{场}/edit/{draft|final}/`，且 stage 与目录一致。"""
     cut = json.loads(path.read_text(encoding="utf-8"))
     stage = cut.get("stage")
     if stage not in STAGES or path.parent.name != stage or path.parent.parent.name != "edit":
         raise SystemExit("剪辑决定要放在 {场}/edit/draft/ 或 edit/final/，stage 与目录一致：%s（stage=%s）" % (path, stage))
-    return cut, path.parent.parent.parent
+    scene = path.parents[2]
+    if scene.parent.name != "scenes":
+        raise SystemExit("剪辑决定不在本集场次目录中")
+    if registered is None:
+        registered = set(registered_shots(scene.parents[1], scene.name))
+    for ev in cut["events"]:
+        if "group" in ev or ev.get("shot") not in registered:
+            raise SystemExit(f"剪辑事件须引用 {scene.name} 已登记的单镜")
+    return cut, scene
 
 
 def take_dir(scene_dir: Path, ev: dict, stage: str) -> Path:
-    # 镜组的条（chuanyue_yiri follow-up 020）：事件写 group，条在 groups/gN/ 下；shot 仍写这一段画的是哪一镜
-    owner = ("groups", ev["group"]) if ev.get("group") else ("shots", ev["shot"])
-    d = scene_dir / owner[0] / owner[1] / TAKE_DIR[stage] / ev["take"]
-    if not d.is_dir():
-        raise SystemExit("找不到条：%s %s（%s剪辑只用 %s/ 里的条）" % (owner[1], ev["take"], "草稿" if stage == "draft" else "正片", TAKE_DIR[stage]))
+    shot, take = ev.get("shot"), ev.get("take")
+    if ("group" in ev or stage not in TAKE_DIR
+            or not isinstance(shot, str) or not re.fullmatch(r"st[1-9]\d*", shot)
+            or not isinstance(take, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", take)):
+        raise SystemExit("单镜条的镜号、阶段或条名不合法")
+    d = scene_dir / "shots" / shot / TAKE_DIR[stage] / take
+    if not d.is_dir() or d.resolve() != scene_dir.resolve() / d.relative_to(scene_dir):
+        raise SystemExit(f"找不到本镜的 {TAKE_DIR[stage]} 条：{shot} {take}")
     return d
 
 
@@ -141,9 +177,10 @@ def check(path: Path, quiet: bool = False) -> list[str]:
             t += ev["duration"]; lens.append(ev["duration"]); continue
         td = take_dir(scene_dir, ev, cut["stage"])
         vid = take_video(td)
-        if ev.get("sha256") and sha256(vid) != ev["sha256"]:
+        digest = sha256(vid)
+        if digest != ev.get("sha256"):
             problems.append("%s：视频 sha256 与决定里记的不符（条被换过）" % ev["shot"])
-        ann = json.loads((td / "annotation.json").read_text(encoding="utf-8")) if (td / "annotation.json").is_file() else {}
+        ann = current_annotation(vid, digest)
         dur = ann.get("duration") or float(probe(vid)["format"]["duration"])
         a, b = ev["in"], ev["out"]
         aa, ab = ev.get("audio_in", a), ev.get("audio_out", b)
@@ -177,7 +214,7 @@ def check(path: Path, quiet: bool = False) -> list[str]:
             problems.append("%s：可用段内检出内切 %s" % (ev["shot"], free))
         jl = (" 声%5.2f–%5.2f" % (aa, ab)) if (aa, ab) != (a, b) else ""
         lines.append("%6.2f  %-5s %s %5.2f–%5.2f (%4.1fs)%s  台词：%s%s" % (
-            t, ev["shot"], ev["take"][-8:], a, b, b - a, jl, " ".join(kept)[:90] or "—",
+            t, ev["shot"], ev["take"][-8:], a, b, b - a, jl, " ".join(kept)[:90] or (ASR_MISSING if ann["asr"] == ASR_MISSING else "—"),
             ("  | 剪掉：" + " ".join(dropped)) if dropped else ""))
         t += b - a; lens.append(b - a)
     for i, (s0, e0, sh0, w0) in enumerate(spans):
@@ -244,18 +281,15 @@ def gate_blocks(cut: dict, scene_dir: Path) -> list[str]:
     return out
 
 
-def render(path: Path, skip_gate: str | None = None) -> None:
+def render(path: Path) -> None:
     if check(path, quiet=True):
         check(path); raise SystemExit("先修好决定文件里的问题再渲染")
     cut, scene_dir = load_cut(path)
     blocks = gate_blocks(cut, scene_dir)
-    if blocks and not skip_gate:
+    if blocks:
         for b in blocks:
             print("  ✗ " + b)
-        raise SystemExit("有条没过自检闸门（先审核并 `python tools/qc.py record <条目录> --check …`，再 `qc.py gate`）；"
-                         "用户明确要求照样剪时加 --skip-gate \"用户原话\"")
-    if blocks:
-        print("  · %d 处闸门问题，按用户原话照样剪：%s" % (len(blocks), skip_gate))
+        raise SystemExit("有条没过自检闸门，请核对 qc.py gate 的结果并补齐检查。用户明确放行须通过 qc.py override 留痕。")
     sp = cut["spec"]; W, H, fps, ar = sp["width"], sp["height"], sp["fps"], sp["audio_rate"]
     target = sp.get("loudness_target_lufs", -20.0)
     stem = "%s_v%s" % (cut["stage"], cut["version"])
@@ -280,8 +314,8 @@ def render(path: Path, skip_gate: str | None = None) -> None:
         g = 0.0 if lu < -45 else max(-10.0, min(10.0, target - lu))
         # 无对白的段（标注里这一段没有词）只压不提：响度目标是给对白的，把环境声提到对白一样响，
         # 切进来会突然变吵（chuanyue_yiri EP1 s1 st5 独立审稿：+7.7 dB，比相邻镜头的环境声高约 15 dB）
-        ann_p = take_dir(scene_dir, ev, cut["stage"]) / "annotation.json"
-        words = json.loads(ann_p.read_text(encoding="utf-8")).get("words", []) if ann_p.is_file() else None
+        ann = current_annotation(vid, ev["sha256"])
+        words = None if ann["asr"] == ASR_MISSING else ann["words"]
         # 静音段上识别器常幻听出「词」：时长为 0 或拖好几秒（EP1 s7 st5：don't 0–4.34 秒），不算对白
         real = [w for w in (words or []) if 0.03 < w["e"] - w["s"] < 2.0]
         if words is not None and not any(w["e"] > aa and w["s"] < ab for w in real):
@@ -296,7 +330,7 @@ def render(path: Path, skip_gate: str | None = None) -> None:
         base = "scale=%d:%d:flags=lanczos,setsar=1,fps=%d" % (W, H, fps)
         if ev.get("grade"):          # 整段统一的一次调整（不逐帧重估，免得闪），对齐同场参考镜的亮度
             base += ",eq=" + ":".join("%s=%s" % (k, ev["grade"][k]) for k in GRADE_KEYS if k in ev["grade"])
-        label = "%s · %s%s · %.2f–%.2f" % (ev["shot"], (ev["group"] + " ") if ev.get("group") else "", ev["take"][-8:], a, b)
+        label = "%s · %s · %.2f–%.2f" % (ev["shot"], ev["take"][-8:], a, b)
         dt = ("drawtext=fontfile='%s':text='%s':x=10:y=10:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=4"
               % (FONT.replace(":", "\\:"), label.replace(":", "\\:")))
         for kind, vf in (("clean", base), ("label", base + "," + dt)):
@@ -353,14 +387,13 @@ def main() -> None:
     a = sub.add_parser("annotate"); a.add_argument("ep"); a.add_argument("scene"); a.add_argument("shots", nargs="*")
     c = sub.add_parser("check"); c.add_argument("cut")
     r = sub.add_parser("render"); r.add_argument("cut")
-    r.add_argument("--skip-gate", metavar="用户原话", help="有条没过自检闸门时，用户在对话里明确要求照样剪才用；写用户原话")
     args = ap.parse_args()
     if args.cmd == "annotate":
         annotate(Path(args.ep), args.scene, args.shots)
     elif args.cmd == "check":
         sys.exit(1 if check(Path(args.cut)) else 0)
     else:
-        render(Path(args.cut), args.skip_gate)
+        render(Path(args.cut))
 
 
 if __name__ == "__main__":

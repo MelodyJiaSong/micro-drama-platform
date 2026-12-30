@@ -8,6 +8,17 @@ from __future__ import annotations
 
 import pytest
 
+from libs.application.build_regen_prompt__query import BuildRegenPromptQuery
+from libs.common.exposed_tree import ExposedTree
+from libs.common.safe_resolve import SafeResolver
+
+
+def _sandbox_prompt(tmp_path, stage="interview"):
+    query = BuildRegenPromptQuery(ExposedTree(tmp_path), SafeResolver(root=tmp_path))
+    return query.execute(
+        project_type="development", project_name="demo", stages=[stage], modules={}, autonomous=False
+    )
+
 
 def _post(client, headers, **overrides):
     body = dict(
@@ -96,18 +107,29 @@ def test_follow_ups_in_numerical_order(client, good_headers, repo_root):
         pytest.skip("no follow_ups present")
     r = _post(client, good_headers, autonomous=False)
     prompt = r.json()["prompt"]
-    # Numerical-order assertion: each filename appears after the previous one.
-    indices: list[int] = []
-    for f in files:
-        idx = prompt.find(f.name)
-        if idx == -1:
-            # Filenames may be referenced by stem only; tolerate that.
-            stem = f.stem
-            idx = prompt.find(stem)
-        if idx == -1:
-            pytest.skip(f"follow-up {f.name} not present in assembled prompt")
-        indices.append(idx)
+    headers = [f"### Follow-up: `{f.name}`" for f in files]
+    indices = [prompt.index(header) for header in headers]
     assert indices == sorted(indices)
+
+
+@pytest.mark.parametrize("revised", [True, False])
+def test_monthly_input_is_included_once_and_preserves_missing_months(tmp_path, revised):
+    folder = tmp_path / "specs/development/demo/user_input"
+    months = folder / "follow_ups"
+    months.mkdir(parents=True)
+    first = "## 001 — 2026-11-16 14:30:00 — scope\n\n首条补充"
+    second = "## 002 — 2026-12-02 14:30:00 — correction\n\n修正范围"
+    (folder / "raw_prompt.md").write_text("最初要求\n", encoding="utf-8")
+    (months / "202612.md").write_text(second + "\n", encoding="utf-8")
+    (months / "202611.md").write_text(first + "\n", encoding="utf-8")
+    if revised:
+        (folder / "revised_prompt.md").write_text("最初要求\n\n" + first + "\n", encoding="utf-8")
+    result = _sandbox_prompt(tmp_path)
+    assert result.follow_ups_count == 2
+    assert result.prompt.count(first) == result.prompt.count(second) == 1
+    assert result.prompt.index("202611.md") < result.prompt.index("202612.md")
+    assert result.prompt.index(first) < result.prompt.index(second)
+    assert result.prompt.count("最初要求") == 1
 
 
 def test_follow_ups_count_in_response(client, good_headers, repo_root):
@@ -132,40 +154,15 @@ def test_follow_ups_count_in_response(client, good_headers, repo_root):
 # ---------------------------------------------------------------------------
 
 
-def test_promoted_md_inlined_when_present(client, good_headers, repo_root, scratch_dir):
-    """When `<stage>/promoted.md` is non-empty, its body is inlined under a
-    `Pinned items (MUST survive regeneration)` header."""
-    promoted = (
-        repo_root.path
-        / "specs"
-        / "development"
-        / "spec_driven"
-        / "validation"
-        / "promoted.md"
-    )
-    pin_text = "PINNED-ITEM-FIXTURE-XYZZY-12345 (testing pin inclusion)"
-    if not promoted.exists():
-        promoted.write_text(pin_text + "\n", encoding="utf-8")
-        cleanup = True
-    else:
-        original = promoted.read_text(encoding="utf-8")
-        promoted.write_text(original + "\n" + pin_text + "\n", encoding="utf-8")
-        cleanup = False
-    try:
-        r = _post(client, good_headers, stages=["validation"], modules={"validation": []})
-        assert r.status_code == 200
-        prompt = r.json()["prompt"]
-        assert "XYZZY-12345" in prompt
-        # Header text — accept either the canonical phrase or a close variant
-        assert (
-            "Pinned items (MUST survive regeneration)" in prompt
-            or "Pinned items" in prompt
-        )
-    finally:
-        if cleanup:
-            promoted.unlink(missing_ok=True)
-        else:
-            promoted.write_text(original, encoding="utf-8")
+def test_promoted_md_inlined_when_present(tmp_path):
+    promoted = tmp_path / "specs/development/demo/validation/promoted.md"
+    promoted.parent.mkdir(parents=True)
+    initial = "PINNED-ITEM-FIXTURE-XYZZY-12345\n"
+    promoted.write_text(initial, encoding="utf-8")
+    prompt = _sandbox_prompt(tmp_path, stage="validation").prompt
+    assert initial in prompt
+    assert "Pinned items (MUST survive regeneration)" in prompt
+    assert promoted.read_text(encoding="utf-8") == initial
 
 
 # ---------------------------------------------------------------------------
@@ -179,39 +176,46 @@ def test_constraints_section_present(client, good_headers):
     assert "### Constraints" in prompt
 
 
-def test_constraints_section_contains_read_zero_contract(client, good_headers):
-    r = _post(client, good_headers)
-    prompt = r.json()["prompt"]
-    # The read-zero contract sentence (verbatim or close paraphrase). One of
-    # these load-bearing phrases MUST appear:
-    assert (
-        "regeneration deletes prior outputs first" in prompt
-        or "delete prior outputs" in prompt
-        or "treated as deleted" in prompt
-        or "read-zero" in prompt.lower()
-    )
+def test_current_instructions_are_scoped_and_protect_existing_work(client, good_headers):
+    result = _post(client, good_headers, stages=["research", "validation", "execution"])
+    assert result.status_code == 200
+    prompt = result.json()["prompt"]
+    constraints = prompt.rsplit("### Constraints", 1)[1]
+    assert "Update only the selected development outputs" in constraints
+    assert "Preserve user edits" in constraints
+    assert "projects/spec_driven/" in prompt
+    generated = prompt.rsplit("## Stage ", 3)[-3:]
+    for part in (constraints, *(s.split("### Pinned items")[0] for s in generated)):
+        for obsolete in ("delete prior outputs", "read-zero", "rm -rf", "regen.delete.",
+                         "spawn researcher workers", "spawn level-specialist workers"):
+            assert obsolete not in part.lower()
 
 
-def test_constraints_section_contains_audit_event_protocol(client, good_headers):
-    r = _post(client, good_headers)
-    prompt = r.json()["prompt"]
-    # Per FR-38: three event names verbatim.
-    assert "regen.delete.planned" in prompt
-    assert "regen.delete.completed" in prompt
-    assert "regen.write.completed" in prompt
+@pytest.mark.parametrize("project_type", ["ai_video", "edu_video", "other"])
+def test_no_development_workflow_for_other_projects(client, good_headers, project_type):
+    stages = client.get("/api/stages", params={"project_type": project_type, "project_name": "demo"})
+    assert stages.json() == {"stages": []}
+    response = _post(client, good_headers, project_type=project_type)
+    assert response.status_code == 422
+    assert response.json()["detail"]["kind"] == "development_project_required"
 
 
-# ---------------------------------------------------------------------------
-# Size policy (FR-12, AC-19)
-# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("bad", [
+    {"project_name": "../ai_video/a"}, {"stages": []}, {"stages": ["retired"]},
+    {"modules": {"interview": ["unknown"]}}, {"modules": {"interview": []}},
+    {"modules": {"spec": ["spec"]}},
+])
+def test_invalid_selection_never_expands_to_other_work(client, good_headers, bad):
+    assert _post(client, good_headers, **bad).status_code == 422
 
 
-def test_size_under_50kb_warning_null(client, good_headers):
-    r = _post(client, good_headers, stages=["interview"], modules={})
-    body = r.json()
-    if body["bytes"] >= 50 * 1024:
-        pytest.skip("test repo's assembled prompt exceeds 50KB; warning won't be null")
-    assert body["warning"] is None
+def test_size_under_50kb_warning_null(tmp_path):
+    project = tmp_path / "specs/development/demo/user_input"
+    project.mkdir(parents=True)
+    (project / "raw_prompt.md").write_text("小项目\n", encoding="utf-8")
+    result = _sandbox_prompt(tmp_path)
+    assert len(result.prompt.encode("utf-8")) < 50 * 1024
+    assert result.warning is None
 
 
 def test_response_shape(client, good_headers):

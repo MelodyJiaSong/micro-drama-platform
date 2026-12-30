@@ -38,7 +38,7 @@ def test_scan_requires_report_and_hidden_observability(tmp_path: Path) -> None:
 
 
 def test_relocation_resolves_original_review_by_both_path_and_hash(tmp_path: Path) -> None:
-    topic = tmp_path / "edu_videos/hotspots/2026-11-29/02_topic/t05_news"
+    topic = tmp_path / "ai_videos/edu_videos/hotspots/2026-11-29/02_topic/t05_news"
     current = topic / "assets/index.md"
     original = topic / INTERNAL / "archive/assets_index.md"
     touch(current)

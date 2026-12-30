@@ -56,10 +56,8 @@ def test_resume_source_parses_only_actual_thread_started():
 
 
 def make_run(tmp_path):
-    ep = tmp_path / "demo/episodes/ep01"
-    ep.mkdir(parents=True)
-    (ep.parent.parent / "bible.md").write_text("bible", encoding="utf-8")
-    (ep / "filming.json").write_text(json.dumps({"content": {"scenes": [{"id": "s1", "shots": [{"id": "st1", "duration": 4}]}]}}), encoding="utf-8")
+    from tools.tests.test_review_run import make_episode
+    ep = make_episode(tmp_path)
     rr.main(["new", str(ep), "--stage", "filming", "--runner", "kimi", "--no-materials"])
     return next((ep.parent.parent / "_internal" / "reviews").iterdir())
 
@@ -91,7 +89,7 @@ def test_switch_only_unfinished_single_slot_and_keep_completed_source(tmp_path):
 def test_edu_dispatch_tick_then_check_preserves_codex_a_source(tmp_path, monkeypatch):
     monkeypatch.setattr(edu, "REPO", tmp_path)
     monkeypatch.setattr(rr, "REPO", tmp_path)
-    cfg = {"models": {"a": "auto", "judge": "auto"}, "max_rounds": 3,
+    cfg = {"models": {"a": "auto"}, "max_rounds": 3,
            "scoring": ["0：未查", "1：有问题", "2：小瑕疵", "3：无问题", "高分要证据", "单审"],
            "output": {"zh": "原报告格式", "en": "original"},
            "items": [{"id": "voice_zh", "name": "中文口播", "lang": "zh", "what": "自然度", "why": "观众听懂", "who": "母语观众", "material": "voice", "dims": [["V1", "自然度", "听得懂"]]}]}
@@ -117,4 +115,15 @@ def test_edu_dispatch_tick_then_check_preserves_codex_a_source(tmp_path, monkeyp
     assert (slot["runner"], slot["model"], slot["by"], slot["status"]) == ("codex", "codex", "codex/voice_zh__a", "done")
     assert slot["runtime_history"][0]["runner"] == "kimi"
     assert slot["report_sha"] == rr.sha(report)
+    report.write_text("改变报告", encoding="utf-8")
+    assert edu.cmd_check(run) == 1
+    with pytest.raises(SystemExit, match="报告缺失或打勾后已变化"):
+        edu.cmd_issues(run)
+    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    ros["models"]["b"] = "kimi"
+    (run / "roster.json").write_text(json.dumps(ros), encoding="utf-8")
+    frozen = (run / "checklist.json").read_bytes()
+    with pytest.raises(SystemExit, match="只读"):
+        edu.cmd_check(run)
+    assert (run / "checklist.json").read_bytes() == frozen
     assert edu.historical_runner("gpt-6-astra", "a") == "codex"

@@ -12,6 +12,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Breadcrumb } from "./Breadcrumb";
 import { ParseFallback } from "./ParseFallback";
 import { Renderer } from "../markdown/renderer";
+import { documentLinkBase, type Proof, type PublishedPerformance } from "../lib/characterDocuments";
+import PerformancePanel from "./PerformancePanel";
 import { CodeView } from "../markdown/CodeView";
 import { JsonlView } from "../markdown/JsonlView";
 import { SiblingMedia, isCharacterVideoPath } from "./SiblingMedia";
@@ -39,16 +41,19 @@ const PDF_EXTS = new Set([".pdf"]);
 const MODEL_EXTS = new Set([".glb", ".gltf"]);
 // Script-built scene files (`_blender/{bg}.blend`): no browser preview, served by
 // /api/media as a plain download (follow-up 173).
-const DOWNLOAD_EXTS = new Set([".blend"]);
+const DOWNLOAD_EXTS = new Set([".blend", ".zip"]);
 
 export interface ReaderProps {
+  proof?: Proof;
+  reviewBase?: string;
+  performance?: PublishedPerformance;
   knownPaths: string[];
   /** Folders not loaded yet (follow-up 280): links into them are not flagged broken. */
   unloadedDirs?: string[];
   onSaved: () => void;
 }
 
-export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.Element {
+export function Reader({ knownPaths, unloadedDirs, onSaved, proof, performance, reviewBase }: ReaderProps): JSX.Element {
   const location = useLocation();
   const navigate = useNavigate();
   const path = useMemo<string | null>(() => {
@@ -79,7 +84,9 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
     if (isMediaModel) void import("@google/model-viewer");
   }, [isMediaModel]);
 
+  const request = useRef(0);
   const load = useCallback(async () => {
+    const id = ++request.current;
     if (!path) return;
     if (isMediaOnly) {
       // Media files (video / non-png-jpg images) are streamed via /api/media —
@@ -89,20 +96,27 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
       return;
     }
     try {
-      const f = await fetchFile(path);
-      setFile(f);
+      const f = await fetchFile(proof?.path ?? path);
+      if (id !== request.current) return;
+      if (proof) {
+        const values = JSON.parse(f.content);
+        const content = values?.[proof.key];
+        if (typeof content !== "string") throw Error("当前记录未收入只读资料，请检查人物文档索引。");
+        setFile({...f,path,content});
+      } else setFile(f);
       setError(null);
     } catch (err) {
+      if (id !== request.current) return;
       setError(err instanceof Error ? err : new Error(String(err)));
     }
-  }, [path, isMediaOnly]);
+  }, [path, isMediaOnly, proof]);
 
   useEffect(() => {
     setFile(null); setError(null);
     void load();
   }, [load]);
   // Live updates (follow-up 280): the open text file changed on disk → show the new content.
-  useFileChanges(path && !isMediaOnly ? path : null, () => { void load(); });
+  useFileChanges(path && !isMediaOnly ? proof?.path ?? path : null, () => { void load(); });
 
   const onArchiveToggle = useCallback(async () => {
     if (!path) return;
@@ -272,7 +286,7 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
           </div>
         ) : isMediaDownload ? (
           <div className="media-view">
-            <p className="muted">浏览器里没法预览这个文件，下载后用 Blender 打开。</p>
+            <p className="muted">{ext === ".zip" ? "压缩包 · 下载后解压查看原件。" : "浏览器里没法预览这个文件，下载后用 Blender 打开。"}</p>
             <a href={mediaUrl(path)} download={filename}>⬇ 下载 {filename}</a>
           </div>
         ) : isMediaPdf ? (
@@ -296,7 +310,8 @@ export function Reader({ knownPaths, unloadedDirs, onSaved }: ReaderProps): JSX.
         ) : isMarkdown ? (
           <ParseFallback rawText={file.content} componentName="MarkdownView">
             {cardDir && <CharacterReelPanel dir={cardDir} />}
-            <Renderer content={file.content} currentPath={path} knownPaths={knownPaths} unloadedDirs={unloadedDirs} />
+            {performance && <PerformancePanel key={path} path={path} card={performance} known={knownPaths} />}
+            <Renderer content={file.content} currentPath={reviewBase ?? documentLinkBase(path)} knownPaths={knownPaths} unloadedDirs={unloadedDirs} />
             <SiblingMedia currentPath={path} knownPaths={knownPaths} onChange={onSaved} />
           </ParseFallback>
         ) : (

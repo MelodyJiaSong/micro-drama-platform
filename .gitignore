@@ -59,9 +59,20 @@ cover/
 
 # Django stuff:
 *.log
+*.log.[0-9]*
 local_settings.py
-db.sqlite3
-db.sqlite3-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-shm
+*.sqlite3-shm
+*.sqlite-wal
+*.sqlite3-wal
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
 
 # Flask stuff:
 instance/
@@ -138,6 +149,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 .envrc
 .venv
 env/
@@ -212,11 +227,9 @@ __marimo__/
 node_modules/
 
 # The Python-packaging `lib/` rule above (unanchored) also matches the frontend
-# source dir `apps/ui/src/lib/`, silently dropping real .ts source from the repo
-# (a fresh clone was missing it). Re-include those frontend lib dirs — the dir
-# itself first, then its contents (git can't re-include files under an excluded dir).
+# source dir `apps/ui/src/lib/`. Only re-include the directory so nested
+# logs, environments and dependency caches still follow the usual rules.
 !projects/**/apps/ui/src/lib/
-!projects/**/apps/ui/src/lib/**
 
 # Frontend build artifacts (vite output + bundle copied into FastAPI for prod)
 projects/spec_driven/frontend/dist/
@@ -235,39 +248,42 @@ CLAUDE.md
 .audit/
 projects/ai_video_management/apps/ui/test-results/
 
-# Media files generated under ai_videos/ (per follow-up 014, NFR-18)
-# Heavy binaries — user-rendered turntable mp4 / scene reference png / shot video output etc.
-# Prompt .md files (alongside in same folder) ARE tracked.
-ai_videos/**/*.mp4
+# 录屏、音视频和导出文件可能落在剧目录之外。保留下面的教学声样例外。
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4v
+*.mxf
+*.wmv
+*.flv
+*.m2ts
+*.wav
+*.m4a
+*.aif
+*.aiff
+*.wma
+*.aac
+*.ogg
+*.flac
+*.opus
+*.mp3
+*.MP3
 # 整集审片串联（ai_video_management follow-up 260）：串联、中间件、清单与进度都是本机按需重算的派生物
 ai_videos/**/review_reel/
-ai_videos/**/*.mov
-ai_videos/**/*.webm
-ai_videos/**/*.mkv
-ai_videos/**/*.avi
 ai_videos/**/*.png
 ai_videos/**/*.jpg
-
-# Exception: 原作考据一手参考图（用户提供 / 官方立绘截图），是可复查的项目资产而非渲染产物。
-!ai_videos/**/0_原作资料/_refs/**
 ai_videos/**/*.jpeg
 ai_videos/**/*.webp
 ai_videos/**/*.gif
 ai_videos/**/*.bmp
-ai_videos/**/*.m4v
+ai_videos/**/*.heic
+ai_videos/**/*.tga
+ai_videos/**/*.tif
+ai_videos/**/*.tiff
 ai_videos/**/*.pdf
 
-# Remaining audio + the rest of the media set — media stays local, never in git.
-ai_videos/**/*.wav
 ai_videos/**/shot*_tts_*.json
-ai_videos/**/*.m4a
-ai_videos/**/*.aac
-ai_videos/**/*.ogg
-ai_videos/**/*.flac
-
-# Audio — all mp3 are heavy binaries, never tracked (global).
-*.mp3
-*.MP3
 
 # Recycle bin — soft-deleted content awaiting hard purge. Nothing under it is
 # ever tracked (the webapp's "清空回收站" purge wipes it from disk anyway).
@@ -292,10 +308,25 @@ projects/*/apps/*/static/
 .vite/
 .codegraph/
 ai_videos/**/_build/
-edu_videos/**/_build/
+ai_videos/edu_videos/**/_build/
 
 # ---- Transient runtime files ----
 *.part
+*.part-Frag*
+*.ytdl
+*.crdownload
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+playwright_chromiumdev_profile-*/
+playwright_firefoxdev_profile-*/
+playwright_webkitdev_profile-*/
+playwright-artifacts-*/
+**/runtime/pw/cache/
 *.pid
 *.pids
 *.err
@@ -304,7 +335,9 @@ temp/
 
 # Agent-only runtime audits stay available locally without flooding Git.
 request_log.md
+request_log.jsonl
 archive.local.jsonl
+ai_videos/**/_internal/reviews/*/.lock
 
 # Generated geometry, downloaded archives and remaining production binaries.
 *.npz
@@ -324,8 +357,8 @@ frames.dat
 *.[aA][vV][iI]
 *.js.map
 ai_videos/**/ui_build/
-edu_videos/**/*.pdf
-edu_videos/**/*.ttf
+ai_videos/edu_videos/**/*.pdf
+ai_videos/edu_videos/**/*.ttf
 
 # ---- Downloaded novel content ----
 # Scraped novel corpus — data only (the downloader was removed 2026-10-11), not source.
@@ -342,7 +375,8 @@ test.txt
 
 # 3D / binary production assets - large binaries, not source.
 *.blend
-*.blend1
+*.blend[0-9]*
+*.blend@
 *.glb
 *.gltf
 *.fbx
@@ -351,9 +385,11 @@ test.txt
 *.exr
 *.hdr
 
-# Re-assert the 原作参考图 exception from above: gitignore is last-match-wins,
-# so it must be restated after the binary-asset rules to stay in effect.
-!ai_videos/**/0_原作资料/_refs/**
+# 原作一手参考图是项目资产。只放行图片，不能连带放行录屏、凭据和请求审计。
+!ai_videos/**/0_原作资料/_refs/**/*.png
+!ai_videos/**/0_原作资料/_refs/**/*.jpg
+!ai_videos/**/0_原作资料/_refs/**/*.jpeg
+!ai_videos/**/0_原作资料/_refs/**/*.webp
 
 
 # 98 柔情版剧情剪辑的逐场景参考帧库：旧剧（仙剑）的派生缓存，抽取工具已删除
@@ -368,8 +404,19 @@ ai_videos/**/refs_longplay/
 # 出片资料包：每镜 资料包/ 是派生缓存，由 tools/shot_pack.py 从 prompts.json 与参考资产重建
 ai_videos/**/资料包/
 
-# Oversized mocap checkpoints (exceed GitHub 100MB limit)
-ai_videos/_research/service_tests/**/*.pt
+# 本机模型权重和下载包
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.safetensors
+*.ckpt
+*.7z
+*.rar
+*.tar
+*.tar.xz
+*.tgz
+*.zst
 
 # 压缩包和 NumPy 数组仅保留在本地，不提交到远程
 *.zip
@@ -384,24 +431,88 @@ projects/rank_scroll/assets/fonts/NotoSansSC-Variable.ttf
 # 排行榜正式版目录：render 的硬链接 + 生成的预览页（_tools/release.py 重建）
 ai_videos/paihangbang/release/
 
-# 教学视频媒体只存本机（edu_videos/README.md）
-edu_videos/**/*.mp4
-edu_videos/**/*.mov
-edu_videos/**/*.webm
-edu_videos/**/*.gif
-edu_videos/**/*.png
-edu_videos/**/*.jpg
-edu_videos/**/*.jpeg
-edu_videos/**/*.webp
-edu_videos/**/*.wav
-!edu_videos/_shared/voice/*.wav
-edu_videos/**/*.mp3
-edu_videos/**/*.m4a
-edu_videos/**/*.flac
-edu_videos/**/*.blend
-edu_videos/**/*.blend[0-9]
-edu_videos/**/media/
-edu_videos/**/renders/
+# 教学视频媒体只存本机（ai_videos/edu_videos/README.md）
+ai_videos/edu_videos/**/*.gif
+ai_videos/edu_videos/**/*.png
+ai_videos/edu_videos/**/*.jpg
+ai_videos/edu_videos/**/*.jpeg
+ai_videos/edu_videos/**/*.webp
+!ai_videos/edu_videos/_shared/voice/*.wav
+ai_videos/edu_videos/**/*.blend
+ai_videos/edu_videos/**/*.blend[0-9]
+ai_videos/edu_videos/**/media/
+ai_videos/edu_videos/**/renders/
 
 # 本机隔离验证结果，原始回执位于 .audit。
 /ai_videos/_internal/eval_runs/isolated/
+
+# Local compatibility junction for pre-migration teaching links
+/edu_videos/
+
+/specs/development/ai_video_management/_internal/transient_pages.json
+
+# 下载器原始响应、内嵌位图的导出封面、渲染中间件与本机预览缓存
+ai_videos/**/*.info.json
+ai_videos/**/_internal/research/youtube_search_*.jsonl
+ai_videos/edu_videos/**/publishing/manual_*/cover_*.svg
+ai_videos/**/*.ffconcat
+ai_videos/**/previews/**/_internal/plates/*.sha
+ai_videos/**/_internal/blocking_*/cache/
+ai_videos/**/render/preview/**/ebur128_log.txt
+ai_videos/**/_internal/**/*.out
+ai_videos/**/_internal/**/_cache/
+ai_videos/**/*.usdc
+ai_videos/**/*.usdz
+ai_videos/**/_internal/**/bodies.bytes
+ai_videos/**/_internal/**/performance.bytes
+
+# 仙剑 98 本机安装、取材工具的编译输出及录制副本。保留脚本、源码、路线和操作记录。
+/Pal98/HomePage.PAL/
+/Pal98/Musics/
+/Pal98/Logo.ico
+/Pal98/PAL.Administrator.ini
+# 本机检出的第三方依赖没有在 .gitmodules 登记，避免误存为空的子模块。
+/Pal98/_capture/SDL2-src
+/Pal98/_capture/sdlpal
+/Pal98/_capture/sdlruntime/
+/Pal98/_capture/*.exp
+/Pal98/_capture/*.lib
+/Pal98/_capture/*.png
+/Pal98/_capture/*.jpg
+/Pal98/**/Word.dat
+/Pal98/**/M.msg
+/Pal98/**/screen.pal
+ai_videos/xianjian_retake/**/Word.dat
+ai_videos/xianjian_retake/**/M.msg
+ai_videos/xianjian_retake/**/screen.pal
+
+# Blender 和游戏场景导出的几何明细。保留登记表、脚本和验收结论。
+ai_videos/dota_yingxiong/**/m303_Gateway_Relics/model_3d/r06/authoring.json
+ai_videos/dota_yingxiong/**/model_3d/*/boundary_components.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/review/*/????????-????-????-????-????????????
+ai_videos/xianjian_retake/**/_internal/island_pal98/review/*/objects.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/*_objects.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/review/*/blender_inventory.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/review/*/inspection_live.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/**/*_inspect.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/reconciliation/*_index.json
+ai_videos/xianjian_retake/**/_internal/island_pal98/**/renders_*/*.json
+ai_videos/xianjian_retake/**/_internal/bed689/geometry*/**/*_mesh.json
+ai_videos/xianjian_retake/**/_internal/bed689/interiors*/*_observed.json
+ai_videos/xianjian_retake/**/_internal/bed689/*/yuhang_surfaces.json
+ai_videos/xianjian_retake/**/_internal/bed689/*/yuhang_after_surfaces.json
+ai_videos/xianjian_retake/**/_internal/island_v4/lotus*/anim.json
+# 本机提交进程的标准输出和错误输出。保留 sent.json、receipt.json、status.json 和 dispatch_error.txt。
+/ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/**/err.txt
+/ai_videos/xianjian_retake/episodes/ep01/_internal/island_v4/**/receipt.txt
+
+# 导航测试逐链接缓存，保留汇总回执、来源及复核脚本。
+ai_videos/**/_internal/motion/checks/observed/navigation*/**/visits/*.json
+ai_videos/**/_internal/motion/checks/observed/navigation*/grouped/*.json
+ai_videos/**/_internal/motion/checks/observed/navigation*/live/*.json
+# 导航实测导出的完整树可由 nav_qa.py 重建，左栏覆盖和归属结论继续保留。
+ai_videos/xianjian_retake/**/_internal/performance/web/nav*/实际展开路径.json
+
+# 射雕取材脚本下载的二进制片段，仅保留来源、回执和提取脚本。
+/ai_videos/shediao_yingxiong_zhuan/episodes/ep01/_internal/v3/source/central.tail
+/ai_videos/shediao_yingxiong_zhuan/episodes/ep01/_internal/v3/source/head.first

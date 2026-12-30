@@ -61,7 +61,7 @@ def project(folder, files, side):
     def read(key):
         return _read(folder, files, prefix + key)
 
-    if name in ("clean-plate", "st2_v2", "set-match", "gesture-aim", "prop-chroma", "fixed-aperture", "face-across-cut"):
+    if name in ("clean-plate", "st2_v2", "set-match", "gesture-aim", "prop-chroma", "fixed-aperture", "face-across-cut", "support-contact", "cue-lost", "cue-spill", "pulse-held", "appearance-slot", "grip-side", "bag-side", "relative-height", "fixed-pair", "debris-reset", "path-insert", "guide-spill"):
         if name == "st2_v2":
             raw = _read(folder, files, "B.png" if side == "before" else "A.png")
         else:
@@ -69,14 +69,14 @@ def project(folder, files, side):
         result = {"image": _image(raw)}
         if name == "clean-plate":
             result["use"] = "clean_plate"
-        if name in ("set-match", "prop-chroma", "fixed-aperture", "face-across-cut"):
+        if name in ("set-match", "prop-chroma", "fixed-aperture", "face-across-cut", "support-contact", "cue-lost", "cue-spill", "pulse-held", "appearance-slot", "grip-side", "bag-side", "relative-height", "fixed-pair", "debris-reset", "path-insert", "guide-spill"):
             result["reference"] = _image(read("reference.png"))
             if result["image"] == result["reference"]:
                 raise Blocked("待测图与基准图像素完全相同，不能验证独立画面的色彩连续性")
         return result
 
-    text_only = ("accident-logic", "target-side", "prop-description", "object-place", "address-cue", "look-target",
-                 "acting-exclusion", "occupied-view", "sky-continuity", "action-permission", "unanswered-decision")
+    text_only = ("accident-logic", "target-side", "prop-description", "object-place", "address-cue", "look-target", "pose-match",
+                 "acting-exclusion", "occupied-view", "sky-continuity", "action-permission", "unanswered-decision", "cue-before-reach", "effect-before-cause", "break-extent", "source-credit", "action-twice", "route-cut", "missing-transfer", "foley-hit")
     if name not in (*text_only, "take-order", "asset-origin", "board-disguise", "pack-files"):
         raise Blocked("该用例没有已审核的独立双侧输入")
     data = json.loads(read("input.json"), object_pairs_hook=unique_object, parse_constant=reject_constant)

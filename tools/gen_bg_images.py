@@ -12,7 +12,7 @@ bg 卡 `{dir}/{dir}.md` 里首行 ＝ 目录名的 ```text 块 → `{dir}/{dir}.
 · 送审稿 ＝ 卡 prompt 去掉 `参考:` 与画幅 / 参数行——参考图与画幅作参数传入，不该占字数。
 · **场景引用物件**（follow-up 013）：所属 bg 的 blocks.toml 里占地最大的前 3 件 prop 的正面图跟着世界基调图一起上传，
   送审稿末尾加一行「物件参考」说明它们是谁、只借长相——场景图里的物件与它的 GLB 才长得一样。场景图片保留完整合适物件参考，不通过缩字数退即梦。
-· 引擎按 `tools/image_engine.py`（follow-up 275）：所有世界 / bg / plate / 变体图片 auto ＝ 只用 Codex 内置出图（follow-up 341，ElevenLabs 须用户允许），
+· 引擎按 `tools/image_engine.py`：所有世界 / bg / plate / 变体图片 auto ＝ 只用 Codex 内置出图（follow-up 341，ElevenLabs 须用户允许），
   禁止即梦与回退到即梦；ElevenLabs 明确指定 gpt-image-2.5-sunburst，失败报告并保存任务记录，同一家不自动重交。
 · 骨架卡（正文不足 800 字）不出图。
 · 状态变体卡（正文有 `只改:` 行，rule 4f）照参考图的构图：参考说明换成 KEEP_IN，不加 KEEP_OUT。
@@ -42,8 +42,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from tools import gen_bg_assets as gba  # noqa: E402  即梦并发安全提交
-from tools import dreamina_image as dm  # noqa: E402
+from tools import gen_bg_assets as gba  # noqa: E402
 from tools import image_fetch as el  # noqa: E402
 from tools import codex_image as ci  # noqa: E402
 from tools import image_engine as ie  # noqa: E402
@@ -67,9 +66,6 @@ KEEP_OUT = ("参考用法补充: 参考图一只给材质、配色、光与胶�
 # 状态变体（rule 4f：同一块地只换时辰 / 天气 / 状态）要的正好相反——构图照参考图（shengji follow-up 048，bg808 照 bg805）
 VARIANT = re.compile(r"^只改[:：]", re.M)
 KEEP_IN = "参考用法补充: 构图、机位、焦段与裁切与参考图一致，只改上文「只改」列出的项。"
-UPLOAD_RETRIES = 3   # 即梦上传 / 连接阶段失败的重试次数（请求没发出去，不扣费）
-RETRYABLE = re.compile(r"^(?!.*(?:已扣|可能已提交|生成失败)).*(?:upload|上传).*?(?:fail|失败)", re.I | re.S)
-DM_WAIT_S = 900     # 即梦排队慢时（实测 2026-09-25 上午 >20 分钟）多等：提交即扣费，放弃就换引擎、基调会岔
 RATIOS = ("21:9", "16:9", "3:2", "4:3", "1:1", "3:4", "2:3", "9:16")
 PARAM_LINE = re.compile(r"^(参考:|比例:|参数:|\[参数\]|画幅)")
 REF_LINE = re.compile(r"^参考:\s*`([^`]+)`", re.M)
@@ -144,9 +140,9 @@ def find_jobs(paths: list[str]) -> list[Job]:
 
 def scenes_root(d: Path) -> Path:
     for p in d.parents:
-        if p.name in ("background", "scenes"):
+        if p.name == "background":
             return p
-    raise SystemExit(f"{d} 不在任何环境资产 background/（旧scenes/）目录下")
+    raise SystemExit(f"{d} 不在环境资产 background/ 目录下")
 
 
 class World:
@@ -255,17 +251,16 @@ def _frustum_props(cfg: dict, cam: dict) -> dict[str, float]:
 
 
 def prop_line(props: list[tuple[str, str, Path]]) -> str:
-    # 短：锚点卡正文本身就逼近即梦 1600 字（W4 下限 1500），这一行要挤进剩下的那点余量
+    # 参考行只写物件名和用途，完整描述取自卡片。
     names = "、".join(n for _, n, _ in props)
     return f"物件参考: 其后{len(props)}张依次是{names}，入画时照图的形制比例材质配色，不借构图机位光线。"
 
 
 def plan_for(j: Job, world: World, engine: str) -> tuple[str, str, list[Path]]:
     """所有 scene/bg 保留完整正文、负向及合适物件参考；禁即梦与静默删参考。"""
-    engine = ie.scene_choice(engine)[0]
+    engine = ie.resolve(engine)
     base = world.refs(j)
-    # 世界锚点守 rule 4e ② 零参考、纯文字：实测挂物件图的 bg1 两次都卡死在即梦「生成中」（>12 / >50 分钟），
-    # 同一时段别的带参考图任务照常出图；它的物件一致性交给挂它的 bg 锚点与 plate
+    # 世界锚点使用纯文字，具体物件在场景锚点与 plate 中绑定。
     props = [] if (j.out == world.anchor or NO_PROPS) else scene_props(j)
     body = j.send(with_neg=False)
     hit = CAMERA_WORDS.findall(body)
@@ -286,45 +281,17 @@ def log(j: Job, **kw: object) -> None:
 
 
 def _upload_copy(p: Path) -> Path:
-    """参考图的上传副本：长边 ≤ UPLOAD_EDGE 的 JPEG。即梦一次上传总量有上限——实测 4 张原图（世界锚点 6 MB +
-    3 张 4–5 MB 物件图，共 20 MB）每次都卡在 `upload phase`，2 张（10 MB）能过；参考图用不着原尺寸。
-    缓存在系统临时目录（可随时重建，不进仓库）。"""
+    """生成长边不超过 UPLOAD_EDGE 的 JPEG 上传副本，保留原件。"""
     from PIL import Image
     st = p.stat()
     key = hashlib.sha1(f"{p.resolve()}|{st.st_size}|{st.st_mtime_ns}".encode()).hexdigest()[:12]
-    out = Path(tempfile.gettempdir()) / "dm_refs" / f"{key}.jpg"
+    out = Path(tempfile.gettempdir()) / "scene_upload_refs" / f"{key}.jpg"
     if not out.is_file():
         out.parent.mkdir(parents=True, exist_ok=True)
         im = Image.open(p).convert("RGB")
         im.thumbnail((UPLOAD_EDGE, UPLOAD_EDGE))
         im.save(out, "JPEG", quality=90)
     return out
-
-
-def _fetch(url: str, dest: Path) -> None:
-    """先落 `.part` 再改名：别的进程在等这张图作参考，看见半截文件就会把半截图传上去（实测 bg20-2 上传失败）。"""
-    part = dest.with_name(dest.stem + ".part" + dest.suffix)
-    dm.download(url, part)
-    part.replace(dest)
-
-
-def _dreamina(j: Job, text: str, refs: list[Path], t0: float) -> bool:
-    ie.reject_dreamina_scene(j.out, text)
-    # 上传阶段失败没提交、不扣费（实测多进程同时传同一张 6 MB 大图就会撞上），先退避重试，别急着换引擎
-    for attempt in range(UPLOAD_RETRIES + 1):
-        try:
-            url, cost = gba._dm_submit(text, [_upload_copy(r) for r in refs], j.ratio, wait_s=DM_WAIT_S, target=j.out)
-            _fetch(url, j.out)
-            log(j, engine="dreamina", ratio=j.ratio, chars=len(text), ref=[r.name for r in refs], credits=cost)
-            print(f"  ✓ {j.name} 即梦 {len(text)} 字 {j.ratio} {time.time() - t0:.0f}s", flush=True)
-            return True
-        except Exception as e:     # noqa: BLE001 —— 上传失败重试；其余即梦失败交给调用方换引擎
-            msg = str(e)
-            print(f"  ! {j.name} 即梦失败（第 {attempt + 1} 次）：{msg[:400]}", flush=True)
-            if not RETRYABLE.search(msg) or attempt == UPLOAD_RETRIES:
-                return False
-            time.sleep(45 * (attempt + 1))
-    return False
 
 
 def _elevenlabs(j: Job, text: str, refs: list[Path], t0: float) -> None:
@@ -346,24 +313,16 @@ def _codex(j: Job, text: str, refs: list[Path], t0: float) -> None:
 
 def generate(j: Job, world: World, engine: str) -> None:
     j = Job(j.dir)      # 出图前重读卡：长批次里卡常被同时修（实测 bg19-5 进程启动后才压字数）
-    order = ie.scene_choice(engine)
-    eng, text, refs = plan_for(j, world, order[0])
+    selected = ie.resolve(engine)
+    _, text, refs = plan_for(j, world, selected)
     waited = 0
     while refs and not refs[0].is_file():      # 别的进程还在出上一层；等，不重交
         if waited >= REF_WAIT_S:
             raise RuntimeError(f"参考图 {refs[0].name} 等了 {REF_WAIT_S}s 仍未出")
         time.sleep(15)
         waited += 15
-    t0 = time.time()
-    errs = []
-    for eng in order:   # auto 只有 Codex（follow-up 341）；禁止退即梦。同一家不自动再次付费提交
-        try:
-            (_codex if eng == ie.CODEX else _elevenlabs)(j, text, refs, t0)
-            return
-        except (Exception, SystemExit) as e:   # noqa: BLE001 —— 不换引擎，不自动重提
-            errs.append(e)
-            print(f"  ! {j.name} {eng} 失败：{str(e)[:200]}", flush=True)
-    raise errs[-1]
+    generate_image = _codex if selected == ie.CODEX else _elevenlabs
+    generate_image(j, text, refs, time.time())
 
 
 def main() -> int:
@@ -374,13 +333,13 @@ def main() -> int:
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-props", action="store_true",
-                    help="不挂物件参考图（实测个别 prop 组合让即梦卡死在「生成中」时用；只挂世界 / 所属 bg 锚点图）")
+                    help="不挂物件参考图，只挂世界或所属场景锚点图")
     ap.add_argument("--quality", default="high", choices=("low", "medium", "high", "xhigh", "max"),
                     help="ElevenLabs gpt-image 质量档（默认 high）")
     ap.add_argument("--resolution", default="2K", choices=("1K", "2K", "4K"),
                     help="ElevenLabs 输出分辨率档（默认 2K）")
     args = ap.parse_args()
-    ie.scene_choice(args.engine)  # 即使文件已存在或范围为空，禁用选项仍明确报错
+    selected = ie.resolve(args.engine)
     global NO_PROPS, EL_QUALITY, EL_RESOLUTION
     NO_PROPS = args.no_props
     EL_QUALITY, EL_RESOLUTION = args.quality, args.resolution
@@ -396,7 +355,7 @@ def main() -> int:
     if args.step == "plan":
         c = collections.Counter()
         for j in todo:
-            eng, text, refs = plan_for(j, world, ie.scene_choice(args.engine)[0])
+            eng, text, refs = plan_for(j, world, selected)
             c[eng] += 1
             print(f"  {j.name:<24} {eng:<10} 正文 {cws.prompt_len(j.body):>5} · 送审 {len(text):>5} 字 {j.ratio:<5} "
                   f"参考={refs[0].parent.name if refs else '无（世界锚点）'}"
@@ -407,7 +366,7 @@ def main() -> int:
     skipped = []
     for j in todo:
         try:
-            generate(j, world, args.engine)
+            generate(j, world, selected)
         except (Exception, SystemExit) as e:   # noqa: BLE001 —— 一张卡住就跳过；image_fetch 超时抛 SystemExit（实测整个进程随之退出）
             print(f"  ⏭ {j.name}：{str(e)[:200]}", flush=True)
             skipped.append(j.name)

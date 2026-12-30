@@ -26,7 +26,7 @@ class ChecklistError(ValueError):
 
 class VideoSubmissionGate:
     VIDEO_MODES = {'video', 'digital_human', 'avatar', 'action', 'motion', 'motion_imitation'}
-    VIDEO_COMMANDS = {'text2video', 'image2video', 'multimodal2video', 'video2video'}
+    VIDEO_COMMANDS = {'text2video', 'image2video', 'multimodal2video', 'video2video', 'frames2video', 'multiframe2video', 'firstlastframe2video'}
 
     @staticmethod
     def require(target: str | Path | None = None) -> None:
@@ -34,6 +34,7 @@ class VideoSubmissionGate:
         if not target:
             raise ChecklistError('视频生成缺少production_target制作归属；未完成清单不能提交')
         ProductionChecklist().gate(target)
+        raise ChecklistError('视频须经 /video-review 清单授权，由本人明确要求「出片」或点击确认。不能从此入口直接生成。')
 
     @staticmethod
     def option(args: tuple[Any, ...] | list[Any], name: str) -> Any:
@@ -73,6 +74,11 @@ class VideoSubmissionGate:
         return not any(part in name for part in ('image', 'music', 'audio', 'voice', 'sound', 'tts'))
 
 
+def is_drama_path(relative: Path) -> bool:
+    parts = relative.parts
+    return len(parts) >= 2 and parts[0].lower() == 'ai_videos' and parts[1].lower() != 'edu_videos'
+
+
 class ProductionChecklist:
     def __init__(self, root: Path = ROOT, template: Path = TEMPLATE) -> None:
         self.root = root.resolve()
@@ -91,17 +97,17 @@ class ProductionChecklist:
 
     def owners(self) -> list[Path]:
         result = []
-        for kind in ('ai_videos', 'edu_videos'):
+        for kind in ('ai_videos', 'ai_videos/edu_videos'):
             base = self.root / kind
             if not base.exists():
                 continue
             for folder in sorted(base.iterdir()):
-                if not folder.is_dir() or folder.name.startswith('_') or folder.name == 'notes':
+                if not folder.is_dir() or folder.name.startswith('_') or folder.name in {'notes', 'edu_videos'}:
                     continue
                 if not any((folder / name).exists() for name in ('README.md', 'workflow.json', 'OBSOLETE.md')):
                     continue
                 result.append(folder)
-                if kind == 'edu_videos':
+                if kind == 'ai_videos/edu_videos':
                     result.extend(p for p in sorted(folder.iterdir()) if p.is_dir() and p.name.startswith('t') and p.name[1:3].isdigit())
                     result.extend(p for p in sorted(folder.glob('????-??-??/03_production/t*'))
                                   if p.is_dir() and re.fullmatch(r't\d+_.+', p.name))
@@ -110,15 +116,19 @@ class ProductionChecklist:
     def owner(self, target: str | Path) -> Path:
         target = self.path(target)
         parts = target.relative_to(self.root).parts
+        base = self.root
+        if parts[:2] == ('ai_videos', 'edu_videos'):
+            base /= 'ai_videos'
+            parts = parts[1:]
         if len(parts) < 2 or parts[0] not in ('ai_videos', 'edu_videos') or parts[1].startswith('_') or parts[1] == 'notes':
             raise ChecklistError('视频生成必须指定所属剧／教学期；独立资产或测试须先指定制作归属')
-        owner = self.root / parts[0] / parts[1]
+        owner = base / parts[0] / parts[1]
         if parts[0] == 'edu_videos' and len(parts) > 2 and parts[2].startswith('t') and parts[2][1:3].isdigit():
             owner /= parts[2]
         elif (parts[0] == 'edu_videos' and len(parts) > 4
               and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[2]) and parts[3] == '03_production'
               and re.fullmatch(r't\d+_.+', parts[4])):
-            owner = self.root.joinpath(*parts[:5])
+            owner = base.joinpath(*parts[:5])
         return owner
 
     def initialize(self, owner: Path) -> bool:
@@ -198,6 +208,33 @@ class ProductionChecklist:
                                'evidence': {p.relative_to(self.root).as_posix(): self.sha(p) for p in files}}
         self.save(owner, data)
 
+    def schema_checks(self, owner: Path, data: dict[str, Any], target=None):
+        """Automatic checks are recomputed, never human-ticked or copied from an old batch."""
+        if not is_drama_path(owner.relative_to(self.root)):
+            return {}
+        from tools.seedance_audit import audit_binding, failed
+        paths = set(data.get('inputs', {}))
+        if target:
+            paths.add(self.path(target).relative_to(self.root).as_posix())
+        checks = {}
+        for name in sorted(paths):
+            if Path(name).name not in ('preview.json', 'audio_preview.json'):
+                continue
+            source = self.path(name)
+            # Storyboard-only previews may be evidence. A submission target must bind a scene.
+            if not target or source != self.path(target):
+                try:
+                    document = json.loads(source.read_bytes())
+                except (ValueError, OSError):
+                    checks[name] = failed("预演材料不可读")
+                    continue
+                if isinstance(document, dict) and "seedance" not in document:
+                    continue
+            episode = next((p for p in source.parents if p.parent == owner / "episodes"), None)
+            checks[name] = (audit_binding(self.root, episode, source) if episode
+                            else failed("正式输入缺少本剧分集归属与逐场选包表"))
+        return checks
+
     def gate(self, target: str | Path) -> None:
         owner = self.owner(target)
         if (owner / 'OBSOLETE.md').exists():
@@ -210,6 +247,10 @@ class ProductionChecklist:
         if pending:
             raise ChecklistError('禁止生成视频，未完成：' + '、'.join(pending))
         self.current(owner, data)
+        for path, results in self.schema_checks(owner, data, target).items():
+            errors = [f"{r['label']}：{r['reason']}" for r in results if r['status'] != 'passed']
+            if errors:
+                raise ChecklistError(f"{path} 必验失败，" + "；".join(errors))
         for item in data['items'].values():
             if not item.get('by') or not item.get('note') or not item.get('at') or not item.get('evidence'):
                 raise ChecklistError('完成项缺少负责人／时间／结论／证据')
@@ -237,6 +278,15 @@ class ProductionChecklist:
         for spec in self.spec['items']:
             item = data['items'][spec['id']]
             lines.append(f"| {'☑' if item.get('status') == 'complete' else '☐'} | {spec['title']} | {spec['criterion']} |")
+        if is_drama_path(owner.relative_to(self.root)):
+            from tools.seedance_schema import CHECKS
+            checks = self.schema_checks(owner, data)
+            labels = dict.fromkeys(row['label'] for rows in checks.values() for row in rows)
+            for label in labels or [*CHECKS, "角色包与资产指针"]:
+                result = '待绑定出片包' if not checks else (
+                    '通过' if all(row['status'] == 'passed' for rows in checks.values()
+                                for row in rows if row['label'] == label) else '未通过')
+                lines.append(f'| 自动必验 | {label} | {result} |')
         lines += ['', '完成记录、负责人、证据与版本：[查看记录](production_checklist.json)。材料变化后旧勾选失效，以生成前检查为准。',
                   '逐项核实再标记；没有证据保持未完成。旧片保留不等于当前已通过。完成清单不替代出片后的成片审查。',
                   '维护：`python tools/production_checklist.py bind|complete|gate <作品目录>`；完整参数加 `--help`。', '']

@@ -3,13 +3,12 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it } from "vitest";
 import { ProductionCards } from "../src/components/ProductionCards";
 import { gameReviewHref, gameTree } from "../src/lib/reviewNavigation";
-import type { AssetOverview } from "../src/lib/assetOverview";
 import type { Capture } from "../src/lib/gameCapture";
-import { cardHref, hasPublishedCard, mergeInventory, legacyReview, readBook, selectedNode, withContinuity, type Continuity } from "../src/lib/continuity";
+import { cardHref, hasPublishedCard, type AssetCatalog, reviewRedirect, readBook, selectedNode, withContinuity, type Continuity } from "../src/lib/continuity";
 import type { TreeNode } from "../src/types";
 
 afterEach(cleanup);
-it("opens an annotated card without waiting for inventory, but keeps the inventory gate for other links", () => {
+it("recognizes only an explicit annotated card in the selected review group", () => {
   const target = new URLSearchParams({ deck: "cast", id: "c2" });
   expect(hasPublishedCard(doc, target)).toBe(true);
   expect(hasPublishedCard(undefined, target)).toBe(false);
@@ -55,7 +54,9 @@ const doc: Continuity = {
 const tree: TreeNode = { name: "test", path: drama, type: "directory", is_drama: true,
   children: [{ type: "file", name: "game_capture", path: drama + "/stages/game_capture" }] };
 
-it("follows a saved background link into its new location folder", async () => {
+const catalog: AssetCatalog = { schemaVersion: "drama-assets/v2", drama: "test", sites: [], tree: null,
+  categories: { "角色": [{id: "c2", title: "掌柜", packages: [{id:"pack2",stage:"青年", costume:"常服",version:"02"}]}] } };
+it("rejects a stale camera link instead of guessing a new deck", async () => {
   const photoCard = (id: string, name: string) => ({
     id, name, role: "外景", summary: "", evidence: "", images: [photo], sources: [], related: [], shots: [],
   });
@@ -66,7 +67,7 @@ it("follows a saved background link into its new location folder", async () => {
   render(<MemoryRouter initialEntries={[cardHref(drama, "street", "palace")]}>
     <ProductionCards drama={drama} book={book} />
   </MemoryRouter>);
-  expect(await screen.findByRole("heading", { level: 1, name: /^主供殿/ })).toBeTruthy();
+  expect(await screen.findByRole("alert")).toHaveTextContent("未找到匹配的实例和机位");
   expect(screen.queryByText("井边民居")).toBeNull();
 });
 
@@ -191,6 +192,16 @@ it("groups episode videos with their own scenes and keeps cross-episode previews
   expect(load).toThrow();
 });
 
+it("keeps a linked storyboard selected in either picture view, separate from the film", () => {
+  const path = film + "/previews/forest";
+  const scenePreviews = [{ id: "s2-s3", title: "林间", path, audio: true }];
+  const book = readBook(JSON.stringify({ ...doc, scenePreviews }), drama);
+  const item = withContinuity(tree, { [drama]: book }).children![2].children![1];
+  expect(selectedNode(item, "/episode-preview", "?path=" + path + "&audio=1&v=2")).toBe(true);
+  expect(selectedNode(item, "/episode-preview", "?view=references&audio=1&path=" + path)).toBe(true);
+  expect(selectedNode(item, "/episode-preview", "?path=" + path)).toBe(false);
+});
+
 it("links each scene under filming and selects only its video, including on a deep link", () => {
   const scenePreviews = ["s1", "s2", "s3", "s4"].map(id => ({
     id, title: id + " · 预览", path: film + "/previews/" + id + "_v1",
@@ -207,6 +218,18 @@ it("links each scene under filming and selects only its video, including on a de
   }
   expect(() => load([scenePreviews[0], scenePreviews[0]])).toThrow();
   expect(() => load([{ ...scenePreviews[0], path: film + "/previews/../other" }])).toThrow();
+});
+
+it("allows a second cut for the same range without hiding the original or weakening storyboard IDs", () => {
+  const original = { id: "s7-s9", title: "原剪", path: film + "/previews/old" };
+  const revised = { id: "s7-s9-v2", title: "修订试剪", path: film + "/previews/new" };
+  const read = (cuts: typeof original[], boards: typeof original[] = []) =>
+    readBook(JSON.stringify({ ...doc, scenePreviews: boards, sceneCuts: cuts }), drama);
+  expect(read([revised, original]).sceneCuts).toEqual([revised, original]);
+  expect(() => read([revised, { ...original, id: revised.id }])).toThrow();
+  expect(() => read([original], [revised])).toThrow();
+  expect(() => read([{ ...revised, id: "s7-s9-v0" }])).toThrow();
+  expect(() => read([{ ...revised, id: "s7-s9-v2/extra" }])).toThrow();
 });
 
 it("keeps S1's storyboard in filming and the rendered edit only in editing, preserving deep links", () => {
@@ -240,14 +263,14 @@ it("keeps S1's storyboard in filming and the rendered edit only in editing, pres
   expect(() => load([{ ...cut, path: film + "/previews/../escape" }])).toThrow();
 });
 
-it("adds nested project links only to the opted in drama and selects the reel at a shot", () => {
-  expect(withContinuity(tree, {})).toBe(tree);
-  const nav = withContinuity(tree, { [drama]: readBook(JSON.stringify(doc), drama) });
+it("provides the same library regardless of review availability and selects the review reel separately", () => {
+  expect(withContinuity(tree, {}, {}, {[drama]:catalog}).children![0].navigation_href).toBe("/asset-library?drama=test");
+  const nav = withContinuity(tree, { [drama]: readBook(JSON.stringify(doc), drama) }, {}, {[drama]:catalog});
   const menu = nav.children![2].children!;
   expect(menu[0].name).toBe("故事板与预览 · EP01");
   const card = nav.children![1].children![0].children![0];
-  expect(card.name).toBe(label);
-  expect(card.navigation_href).toEqual(cardHref(drama, "cast", "c2"));
+  expect(card.name).toBe(label + " · c2");
+  expect(card.navigation_href).toContain("subject=c2");
   const url = new URL(menu[0].navigation_href!, "http://test");
   expect(selectedNode(menu[0], url.pathname, url.search + "&scene=s2&shot=st1")).toBe(true);
   expect(selectedNode(card, url.pathname, url.search)).toBe(false);
@@ -255,11 +278,11 @@ it("adds nested project links only to the opted in drama and selects the reel at
 });
 it("keeps one review route for old game, board and audio links, without redirecting other episodes", () => {
   const books = { [drama]: doc };
-  expect(legacyReview("/storyboard-preview", "?path=" + film, books)).toBe(legacyReview("/episode-preview", "?path=" + doc.preview + "&audio=1&screen=1", books));
-  expect(legacyReview("/episode-preview", "?path=" + doc.preview + "&scene=s2&shot=st1", books)).toContain("deck=board&scene=s2&shot=st1");
-  expect(legacyReview("/episode-preview", "?path=" + film + "&audio=1", books)).toBeNull();
+  expect(reviewRedirect("/storyboard-preview", "?path=" + film, books)).toBe(reviewRedirect("/episode-preview", "?path=" + doc.preview + "&audio=1&screen=1", books));
+  expect(reviewRedirect("/episode-preview", "?path=" + doc.preview + "&scene=s2&shot=st1", books)).toContain("deck=board&scene=s2&shot=st1");
+  expect(reviewRedirect("/episode-preview", "?path=" + film + "&audio=1", books)).toBeNull();
   const source = "?drama=" + drama + "&scene=G002&category=motion&item=r01%2Fjump&at=700";
-  expect(legacyReview("/game-capture", source, books)).toBe(gameReviewHref("/game-capture" + source));
+  expect(reviewRedirect("/game-capture", source, books)).toBe(gameReviewHref("/game-capture" + source));
 });
 it("shows only the selected game leaf even when scene and category also match", () => {
   const data = { scene: { id: "G002" }, scenes: [{ id: "G002", title: "客栈" }],
@@ -288,13 +311,13 @@ it("nests individual lines under the speaker and keeps that filter while paging"
 it("preserves the numbered workflow with one board inside filming and a single asset library", () => {
   const alias = (name: string) => ({ name, path: drama + "/" + name, type: "directory" as const });
   const nav = withContinuity({ ...tree, children: [...tree.children!, ...["0_research","2_世界观人设","storyboards","story","filming","prompts","edit","sound","delivery"].map(alias)] },
-    { [drama]: doc });
+    { [drama]: doc }, {}, { [drama]: catalog });
   expect(nav.children!.map(n => n.name)).toEqual(["0_游戏素材与调研", "1_资产库", "story", "3_影视改编", "prompts", "edit", "sound", "delivery", "剧目管理"]);
   const library = nav.children![1], people = library.children![0];
   expect(people.name).toBe("人物资产 · 1");
   const selected = new URL(people.navigation_href!, "http://test").search;
-  expect(selectedNode(library, "/drama", selected)).toBe(false);
-  expect(selectedNode(people, "/drama", selected)).toBe(true);
+  expect(selectedNode(library, "/asset-library", selected)).toBe(false);
+  expect(selectedNode(people, "/asset-library", selected)).toBe(true);
   const board = nav.children![3].children![0];
   expect(selectedNode(board, "/drama", "?drama=" + drama)).toBe(true);
   expect(selectedNode(board, "/drama", "?drama=" + drama + "&manage=1")).toBe(false);
@@ -304,13 +327,6 @@ it("displays thumbnails, audition videos and scene-specific lines on the existin
   const card = book.groups[0].cards[0];
   card.audition = { path: drama + "/test.mp4", label: "人物试镜", seconds: 6, text: "请进" };
   card.lines = [{ scene: "s2", shot: "st1", text: "上楼" }];
-  const first = render(<MemoryRouter initialEntries={["/drama?drama=" + drama + "&deck=library"]}>
-    <ProductionCards drama={drama} book={book} />
-  </MemoryRouter>);
-  expect(screen.getByText(/6 秒/)).toBeTruthy();
-  fireEvent.change(screen.getByRole("searchbox"), {target: {value: "楼"}});
-  expect(screen.getByText(label)).toBeTruthy();
-  first.unmount();
   render(<MemoryRouter initialEntries={[cardHref(drama, "cast", "c2")]}>
     <ProductionCards drama={drama} book={book} />
   </MemoryRouter>);
@@ -373,44 +389,51 @@ it("starts comparison on the selected voice and keeps the separate original film
   card.lines[0].audio = "https://example.invalid/test.mp3";
   expect(() => readBook(JSON.stringify(book), drama)).toThrow();
 });
-it("keeps frame prompts separate from production compilation and disambiguates repeated shot numbers", () => {
-  const sub = (name: string, children?: TreeNode[]): TreeNode => ({ name, path: drama + "/stages/" + name,
-    type: "directory", children });
-  const scenes = ["s1", "s2"].map(scene => sub(scene, [sub("board"), sub("st1")]));
-  const nav = withContinuity({ ...tree, children: [sub("filming", [sub("ep01", scenes)]), sub("prompts", [sub("ep01")])] }, { [drama]: doc });
+it("keeps one registered prompts tree and distinguishes shots with the same local number", () => {
+  const scenes = ["ep01_s1", "ep02_s1"].map((scene): TreeNode => ({
+    type: "directory", name: scene, path: film + "/prompts/scenes/" + scene,
+    children: [{
+      type: "directory", name: "st1", path: film + "/prompts/scenes/" + scene + "/shots/st1",
+      navigation_href: `/drama?episode=ep01&module=prompts&scene=${scene}&shot=${scene}_st1`,
+    }],
+  }));
+  const episode: TreeNode = { type: "directory", name: "ep01", path: film + "/prompts", children: scenes };
+  const prompts: TreeNode = { type: "directory", name: "prompts", path: drama + "/prompts", children: [episode] };
+  const nav = withContinuity({ ...tree, children: [prompts] }, { [drama]: doc });
   const branch = nav.children!.find(n => n.name === "prompts")!.children!;
-  expect(branch.map(x => x.display_name || x.name)).toEqual(["EP01 · 画面提示词", "EP01 · 视频编译"]);
+  expect(branch).toEqual([episode]);
   const shots = branch[0].children!.map(scene => scene.children![0]);
   const link = new URL(shots[1].navigation_href!, "http://test");
-  expect(shots.map(n => selectedNode(n, link.pathname, link.search))).toEqual([false,true]);
-  expect(link.searchParams.get("scene")).toBe("s2");
+  expect(shots.map(n => selectedNode(n, link.pathname, link.search))).toEqual([false, true]);
+  expect(link.searchParams.get("shot")).toBe("ep02_s1_st1");
 });
-it("matches editorial parts in modules 3 and 4 without duplicating reels or moving compilation files", () => {
-  const sub = (name: string, children?: TreeNode[]): TreeNode => ({ name, type: "directory", path: drama + "/" + name, children });
-  const video = { ...sub("s1"), navigation_href: "/drama?episode=ep01&module=prompts&scene=s1" };
-  const leaf = (id: string, part?: string) => ({ id, part, title: id + " 标题", path: film + "/previews/" + id });
-  const book = { ...doc, scenePreviews: [leaf("s1-s2", "ep01"), leaf("s1", "ep01"), leaf("s2", "ep01"),
-    leaf("s3-s4", "ep02"), leaf("s3", "ep02"), leaf("s4", "ep02"), leaf("s2-s3")] };
-  const scenes = ["s1", "s2", "s3", "s4", "s5"].map(id => sub(id, [sub("board"), sub("st1")]));
-  const nav = withContinuity({ ...tree, children: [sub("filming", [sub("ep01", scenes)]),
-    sub("prompts", [sub("ep01", [video, sub("prompts.md")]), sub("ep03")])] }, { [drama]: book });
-  const entries = nav.children!.find(n => n.name === "prompts")!.children!;
-  expect(entries.map(n => n.display_name || n.name)).toEqual(["s1-s2 标题", "s3-s4 标题", "未分集 · 画面提示词", "其他编译资料", "ep03"]);
-  const first = entries[0].children!;
-  expect(first[0].children![0].navigation_href).toBe(video.navigation_href);
-  expect(first[1].display_name).toContain("待编译");
-  expect(entries[1].children!.map(s => s.name)).toEqual(["s3", "s4"]);
-  expect(entries[3].children!.map(s => s.name)).toEqual(["prompts.md"]);
-  const deep = new URL(entries[1].children![0].children![0].navigation_href!, "http://test");
-  expect(deep.searchParams.get("scene")).toBe("s3");
-  expect(deep.searchParams.get("shot")).toBe("st1");
-  expect(entries.filter(n => selectedNode(n, "/drama", "?drama=ai_videos/test&deck=frames&part=ep02"))).toEqual([entries[1]]);
+it("keeps the productionKey from the registered timeline when continuity mentions a local number", () => {
+  const scene = { type: "directory" as const, path: film + "/prompts/scenes/ep02_s1", name: "ep02_s1",
+    navigation_href: "/drama?episode=ep01&module=prompts&scene=ep02_s1" };
+  const branch = { type: "directory" as const, name: "prompts", path: drama + "/prompts", children: [scene] };
+  const nav = withContinuity({ ...tree, children: [branch] }, { [drama]: doc });
+  expect(nav.children!.find(n => n.name === "prompts")!.children).toEqual([scene]);
 });
 it("blocks references outside the project and ambiguous ids", () => {
   for (const path of ["../escape.mp3", "https://invalid/", "ai_videos/test2/t.mp3"]) {
     expect(() => readBook(JSON.stringify(doc).replace(sample.paired, path), drama)).toThrow();
   }
   expect(() => readBook(JSON.stringify({ ...doc, groups: [...doc.groups, ...doc.groups] }), drama)).toThrow();
+});
+it("keeps the cast and room navigation together when the registered camera has an underscore", () => {
+  const input = structuredClone(doc);
+  const hall = { ...input.groups[0].cards[0], id: "shrine_hall", name: "山神庙正殿" };
+  input.groups.push({ id: "hillroad", kind: "background", name: "十里坡", cards: [hall] });
+  const book = readBook(JSON.stringify(input), drama);
+  const library = withContinuity(tree, { [drama]: book }, {}, { [drama]: catalog }).children![1];
+  expect(library.children!.map(n => n.name)).toEqual(["人物资产 · 1"]);
+  expect(book.groups[1].cards[0].id).toBe("shrine_hall");
+  input.groups[1].id = "hill_road";
+  hall.id = "正殿_A.1";
+  expect(readBook(JSON.stringify(input), drama).groups[1].cards[0].id).toBe(hall.id);
+  for (const value of ["", ".", "..", "a/b", "room?x", "room#1", "room\\id", "bad id", null, 1]) {
+    expect(() => readBook(JSON.stringify(input).replace(JSON.stringify(hall.id), JSON.stringify(value)), drama)).toThrow();
+  }
 });
 it("switches images, auditions and paired dialogue without changing the main reel", () => {
   render(<MemoryRouter initialEntries={[cardHref(drama, "cast", "c2")]}>
@@ -425,20 +448,38 @@ it("switches images, auditions and paired dialogue without changing the main ree
   expect(screen.getByRole("link", { name: /初遇/ }).getAttribute("href")).toContain("&scene=s2&shot=st1");
 });
 
-it("keeps original folders on the same cards, routes legacy deep links, and includes new folders", () => {
-  const inventory = { sections: [{ kind: "characters", groups: [{ tiles: ["c2","c3"].map(key => ({
-    path: drama + "/2_世界观人设/characters/" + key, key, name: key, folder: key, images: [photo.path], videos: [],
-  })) }] }] } as unknown as AssetOverview;
-  const book = mergeInventory(doc, inventory);
-  expect(book.groups[0].cards).toHaveLength(2);
-  const origin = book.groups[0].cards[0].origins![0];
-  const nav = withContinuity({ ...tree, children: [...tree.children!, { name: "2_世界观人设", type: "directory", path: drama + "/2_世界观人设" }] }, { [drama]: book });
-  expect(nav.children![1].children!.map(n => n.name)).toEqual(["人物资产 · 2"]);
-  expect(legacyReview("/assets", "?drama=" + drama + "&open=" + origin, { [drama]: book })).toEqual(cardHref(drama, "cast", "c2"));
-  expect(legacyReview("/characters", "?drama=" + drama, { [drama]: book })).toContain("deck=library&kind=characters");
-  expect(legacyReview("/assets", "?drama=" + drama + "&library=shared", { [drama]: book })).toBeNull();
-  expect(doc.groups[0].cards[0].origins).toBeUndefined();
+it("only projects registered subjects and versions, even if source folders or review cards exist", () => {
+  const raw = {name:"2_世界观人设", type:"directory" as const, path: drama+"/2_世界观人设"};
+  const branch = {...tree, children: [...tree.children!,raw]};
+  const docs = structuredClone(doc);
+  docs.groups[0].cards.push({...docs.groups[0].cards[0],id:"c3",name:"仅参考"});
+  for (const books of [{[drama]:docs}, {}] as Record<string, Continuity>[]) {
+    const nav = withContinuity(branch, books, {}, {[drama]:catalog});
+    const library = nav.children!.filter(n => n.name === "1_资产库");
+    expect(library).toHaveLength(1);
+    expect(nav.children).not.toContain(raw);
+    expect(library[0].navigation_href).toBe("/asset-library?drama=test");
+    const rows = library[0].children![0].children!;
+    expect(rows).toHaveLength(1);
+    expect(rows[0].navigation_href).toContain("subject=c2");
+    expect(rows[0].children![0].navigation_href).toContain("subject=c2&pack=pack2");
+    expect(reviewRedirect("/assets", "?drama=" + drama, books)).toBeNull();
+    expect(reviewRedirect("/characters", "?drama=" + drama, books)).toBeNull();
+  }
 });
+it("仙剑资产库首项可直接打开制作指南，登记加载前也可访问", () => {
+  const path = "ai_videos/xianjian_retake";
+  for (const catalogs of [undefined, {[path]:catalog}]) {
+    const nav = withContinuity({...tree, path, is_drama:true}, {}, {}, catalogs);
+    const guides = nav.children!.find(n => n.name.startsWith("1_资产库"))!.children![0];
+    expect(guides.name).toBe("制作指南与模板");
+    expect(guides.children!.map(n => n.path)).toEqual([
+      path + "/2_世界观人设/环境资产并行制作_场景清单与会话模板.md",
+      path + "/2_世界观人设/人物资产并行制作_人物清单与会话模板.md",
+    ]);
+  }
+});
+
 it("pairs a fresh take with the same reply and keeps the baseline and previous auditions", () => {
   const book = structuredClone(doc);
   const take = { ...sample, code: "D1", duration: 4.2 };
@@ -460,4 +501,18 @@ it("独立测试样本不投影成剧目", () => {
   const node: TreeNode = {name:"AI Videos", path:"ai_videos", type:"directory", children};
   expect(withContinuity(node, {}).children?.map(x=>x.name)).toEqual(["xianjian_retake"]);
   expect(node.children).toHaveLength(2);
+});
+
+it("keeps a source review selected in the asset library while comparing shots", () => {
+  const links = { episode: doc.episode, scenePreviews: [], sceneCuts: [], fidelity: [
+    { id: "test", title: "取材对照", digest: "a".repeat(64), path: drama + "/_internal/report.json" },
+    { id: "away", title: "其他剧", digest: "b".repeat(64), path: "ai_videos/other/report.json" },
+  ] };
+  const book = readBook(JSON.stringify(doc), drama, JSON.stringify(links));
+  const library = withContinuity(tree, { [drama]:book }, {}, {[drama]:catalog}).children!.find(n=>n.name==="1_资产库")!;
+  const rows = library.children!.find(n=>n.name==="原作还原度")!.children!;
+  expect(rows.map(n=>n.name)).toEqual(["取材对照"]);
+  const search = new URL(rows[0].navigation_href!, "http://test").search;
+  expect(selectedNode(rows[0], "/drama", search+"&detail=item&angle=camera")).toBe(true);
+  expect(selectedNode(rows[0], "/drama", search.replace("audit=test","audit=other"))).toBe(false);
 });

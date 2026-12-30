@@ -8,7 +8,7 @@ from libs.domain.promotion__entity import Promotion
 from libs.infrastructure.promotion__reader import PromotionReader
 
 _PROMOTED_HEADER: str = (
-    "<!-- spec_driven promoted.md — INPUT to regeneration; pinned items survive read-zero regen. -->\n"
+    "<!-- spec_driven promoted.md — INPUT to regeneration; preserve pinned items during updates. -->\n"
 )
 
 

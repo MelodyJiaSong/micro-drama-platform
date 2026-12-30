@@ -118,7 +118,7 @@ class NativeVideoProduction:
         images = [self.first_frame(segment)]
         for speaker, asset in CAST.items():
             if speaker in self.shots[segment.shot].get('cast', []):
-                images.append(ROOT / 'edu_videos/tansuo/_shared/cast' / asset / 'turnaround.png')
+                images.append(ROOT / 'ai_videos/edu_videos/tansuo/_shared/cast' / asset / 'turnaround.png')
         shot = next(s for s in self.manifest['shots'] if s['id'] == segment.shot)
         available = shot['voice_references'][segment.lang]
         speakers = list(dict.fromkeys(line['speaker'] for line in segment.lines))

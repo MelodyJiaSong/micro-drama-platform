@@ -8,7 +8,7 @@
     ref/                真实世界照片（Wikimedia Commons，许可干净）+ refs.md 逐张记作者与许可
     {key}-1_正面.png …  三视图
     mesh/{key}.glb      Rodin 原始网格（build_scene.py 的 `asset` kind 读它）
-    gen_log.json        每一步花了多少（即梦积分 / Rodin credits）
+    gen_log.json        逐项出图记录与 Rodin 费用，集中后由所属 props / equipment 下的 _internal/archive.jsonl 读写
 块在 blocks.toml 里写 `kind = "asset"` + `asset = "p{N}"`（或 `parts`）引用它；**同一件东西全剧只出一份**（rule 4i ①）。
 一个物件 ＝ 一个 GLB ＝ 一个物体（2026-09-25）；剧情物件（p1–p14）的卡与 asset.toml 由 `tools/gen_props_szzl.py` 生成，同样走本工具出侧 / 背。
 
@@ -21,14 +21,13 @@
     python tools/gen_bg_assets.py images <目录…> [--engine auto|codex|elevenlabs]
     python tools/gen_bg_assets.py mesh   <目录…> [--tier Gen-2.5-Medium|Sketch|Regular]
     python tools/gen_bg_assets.py all    <目录…>
-    python tools/gen_bg_assets.py all    <目录…> --shard 0/4   # 四个进程各跑一份（即梦按 prompt 找回任务，并发安全）
+    python tools/gen_bg_assets.py all    <目录…> --shard 0/4   # 四个进程各跑一份，不重复提交
 每一步只补缺的产物（已存在即跳过，`--force` 覆盖），可中断可续跑。
 """
 from __future__ import annotations
 
 import argparse
 import html
-import io
 import json
 import re
 import sys
@@ -42,13 +41,14 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from tools import dreamina_image as dm  # noqa: E402  即梦 CLI 路径 / 回执解析 / 下载（提交即扣费，失败只重查不重交）
+
 from tools import hyper3d_fetch as rodin  # noqa: E402
 from tools import codex_image as ci  # noqa: E402
 from tools import image_engine as ie  # noqa: E402
 from tools import image_fetch as el  # noqa: E402
 from tools import check_world_scenes_szzl as gate  # noqa: E402
 from tools import props_lib  # noqa: E402
+from tools.internal_archive import InternalArchive
 from tools.service_request import RequestLog
 
 VIEWS = ("1_正面", "2_侧面", "3_背面")
@@ -66,7 +66,7 @@ MIN_BALANCE = 10.0    # Rodin 保底：低于它不再出模（实测 0.5 credit
 
 
 def neg_line(block: str) -> str:
-    """卡里的负面词块 → 送审稿末行。即梦与 ElevenLabs 都没有独立的负向参数，出图工具一律拼进 prompt 末行
+    """卡里的负面词块放在送审稿末行
     （gen_bg_images / gen_char_images 共用本函数）。"""
     return "负面词: " + re.sub(r"\s*\n\s*", "", block).strip()
 
@@ -120,9 +120,8 @@ class Asset:
         return self.prompts()[i] + ("\n" + n if n else "")
 
     def log(self, **kw) -> None:
-        d = json.loads(self.log_p.read_text(encoding="utf-8")) if self.log_p.is_file() else {}
-        d.update(kw)
-        self.log_p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        owner = next((p for p in self.log_p.parents if p.name in {"props", "equipment"}), None)
+        InternalArchive.update_json(self.log_p, kw, owner=owner)
 
 
 def used_keys(scope: Path) -> set[str]:
@@ -183,9 +182,6 @@ def check(a: Asset) -> list[str]:
         if not p:
             errs.append(f"缺 {a.key}-{VIEWS[i]} 的 ```text 块（首行必须是路由键）")
             continue
-        n = len(a.send(i))
-        if n > dm.PROMPT_MAX:
-            errs.append(f"{VIEWS[i]} 送审稿（prompt + 负面词）{n} 字，超即梦 {dm.PROMPT_MAX} 硬限")
         hit = [w for w in yw if w in p]
         if hit:
             errs.append(f"{VIEWS[i]} prompt 含黄级专名：{'、'.join(hit[:5])}")
@@ -278,92 +274,7 @@ def do_refs(a: Asset, force: bool) -> None:
     print(f"  ✓ {a.key} refs {len(picked)} 张")
 
 
-# ── images：即梦优先（rule 4l）；auto 失败退 ElevenLabs，显式 dreamina 只用即梦 ──────────
-DM_RETRIES = 3
-DM_RETRYABLE = re.compile(r"do request|connection|timeout|deadline|EOF|reset|没回 JSON|upload", re.I)
-
-
-def _dm_tasks(target: Path) -> list[dict]:
-    r = dm.RequestLog(target).cli([str(dm.DREAMINA), "list_task"], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", timeout=120)
-    try:
-        return json.loads(r.stdout)
-    except ValueError:
-        return []
-
-
-def _dm_submit(prompt: str, refs: list[Path], ratio: str = "1:1", wait_s: int = 240, *, target: Path) -> tuple[str | None, int]:
-    """即梦提交 + 取回，**可多进程并发**。
-
-    旧的仙剑出图器（已删）在 CLI 没回 JSON 时用「提交前后 list_task 差集」找回任务——
-    两个进程同时提交时差集里有别人的任务，会把 A 的图存成 B 的。这里改按 **prompt 全文**匹配
-    （每件资产每个视角的 prompt 都不同），于是并发安全。即梦提交即扣费：找回只重查、绝不重交。
-    """
-    cmd = [str(dm.DREAMINA)] + (["image2image", "--images", ",".join(str(r) for r in refs)] if refs else ["text2image"])
-    # 只提交、不让 CLI 自己轮询：它轮询时网络超时就整条报错、不吐 submit_id（实测 2026-09-25，三个任务其实都已成功扣费），
-    # 下面的 query_result 循环对单次超时是容忍的
-    cmd += [f"--prompt={prompt}", f"--ratio={ratio}", "--resolution_type=2k", "--model_version=5.0Pro", "--poll=0"]
-    res = dm.RequestLog(target).cli(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
-    payload = dm._payload(res.stdout)
-    if payload and payload.get("gen_status") == "success" and dm._url_of(payload):
-        return dm._url_of(payload), int(payload.get("credit_count") or 0)
-    if payload and payload.get("gen_status") == "fail":
-        raise RuntimeError(f"即梦生成失败（积分是否退还需核对）：{str(payload.get('fail_reason'))[:200]}")
-    sid = str(payload.get("submit_id")) if payload and payload.get("submit_id") else None
-    if not sid:
-        mine = [t for t in _dm_tasks(target) if (t.get("prompt") or "").strip() == prompt.strip()]
-        if not mine:
-            # list_task 对长 prompt（实测场景图 ~1500 字）不回 prompt 字段，找不到 ≠ 没提交：可能已扣费，别急着重交，
-            # 先用 `dreamina list_task` 看最近几条无 prompt 的任务、按尺寸认领（实测 bg1 世界锚点就是这样找回的）
-            raise RuntimeError(f"即梦没回 JSON、list_task 里也按 prompt 找不到（可能已提交扣费）：{res.stdout.strip()[:120]}")
-        sid = str(mine[0]["submit_id"])
-    for _ in range(max(1, wait_s // 20)):      # 默认再等 4 分钟；超时抛出 → 外层跳过 / 退 ElevenLabs（积分已扣，别急着放弃）
-        q = dm.RequestLog(target).cli([str(dm.DREAMINA), "query_result", f"--submit_id={sid}"], capture_output=True,
-                              text=True, encoding="utf-8", errors="replace", timeout=120)
-        got = dm._payload(q.stdout)
-        if got and got.get("gen_status") == "success" and dm._url_of(got):
-            return dm._url_of(got), int(got.get("credit_count") or 0)
-        if got and got.get("gen_status") == "fail":
-            raise RuntimeError(f"即梦生成失败（积分是否退还需核对）：{str(got.get('fail_reason'))[:200]}")
-        time.sleep(20)
-    raise RuntimeError(f"即梦 {sid} 等了 {wait_s // 60} 分钟仍未出图（积分已扣；稍后 dreamina query_result --submit_id={sid} 可取回）")
-
-
-class DownloadLost(RuntimeError):
-    """即梦已出图并扣费，但图下载不回来——再提交只会重复扣费（2026-10-11：VPN 下 byteimg 国内 CDN 握手全超时，
-    旧逻辑把下载失败当网络错误重提了 4 次）。"""
-
-
-DL_RETRIES = 3
-
-
-def _dreamina(a: Asset, i: int, prompt: str, refs: list[Path]) -> bool:
-    url, cost = _dm_submit(prompt, refs, wait_s=900, target=a.view(i))
-    for attempt in range(DL_RETRIES):
-        try:
-            dm.download(url, a.view(i))
-            break
-        except Exception as e:     # noqa: BLE001
-            if attempt == DL_RETRIES - 1:
-                raise DownloadLost(f"已出图并扣费（{cost} 积分），下载 {DL_RETRIES} 次都失败：{str(e)[:120]}") from e
-            time.sleep(20 * (attempt + 1))
-    a.log(**{f"dreamina_{VIEWS[i]}": cost})
-    return True
-
-
-def _dreamina_retrying(a: Asset, i: int, prompt: str, refs: list[Path]) -> bool:
-    """网络超时先退避重试（实测 2026-09-25 即梦接口 2–5s 才回头）；下载丢失与非网络错误不重试。"""
-    for attempt in range(DM_RETRIES + 1):
-        try:
-            return _dreamina(a, i, prompt, refs)
-        except Exception as e:     # noqa: BLE001
-            print(f"  ! {a.key}-{VIEWS[i]} 即梦失败（第 {attempt + 1} 次）：{str(e)[:160]}")
-            if isinstance(e, DownloadLost) or not DM_RETRYABLE.search(str(e)) or attempt == DM_RETRIES:
-                raise
-            time.sleep(45 * (attempt + 1))
-    return False
-
-
+# ── images ──────────────────────────────────────────────────────────
 def _codex(a: Asset, i: int, prompt: str, refs: list[Path]) -> bool:
     tag = ci.render(prompt, refs, a.view(i), "1:1")
     a.log(**{f"codex_{VIEWS[i]}": tag})
@@ -379,53 +290,38 @@ def _elevenlabs(a: Asset, i: int, prompt: str, refs: list[Path]) -> bool:
     return True
 
 
-def request(a: Asset, i: int, engine: str) -> tuple[str, list[Path]]:
-    """第 i 面交给 engine 的（送审稿, 参考图）——images 与 plan 共用。正面挂真实照片，只借材质与构造；
-    no_text 物件正面不挂（照片常带字：实测把卢恩手稿、手写信、纪念牌、书封的字带进了 ep02 物件图）；
-    侧 / 背只挂正面图（钉死同一件东西，只换机位）。即梦超 1600 字先丢负面词、不丢正文（同 gen_bg_images.plan_for；
-    props 的 check 已把送审稿压在限内，丢词只会落在不过 check 的装备卡上）。"""
+def request(a: Asset, i: int) -> tuple[str, list[Path]]:
+    """计划和提交使用同一份完整提示。正面参考照片，侧背沿用正面。"""
     refs = ([] if a.no_text else a.refs()[:N_REFS]) if i == 0 else [a.view(0)]
-    text = a.send(i)
-    return (a.prompts()[i] if engine == ie.DREAMINA and len(text) > dm.PROMPT_MAX else text), refs
+    return a.send(i), refs
 
 
 def do_plan(a: Asset, engine: str) -> None:
-    print(f"■ {a.key} {a.spec['name_zh']} · 出{'/'.join(VIEW_NAMES[i] for i in a.views)}"
+    selected = ie.resolve(engine)
+    print(f"■ {a.key} {a.spec['name_zh']} · {selected} · 出{'/'.join(VIEW_NAMES[i] for i in a.views)}"
           f"{' · ' + NO_TEXT if a.no_text else ''}")
     for i in a.views:
-        text, refs = request(a, i, engine)
+        text, refs = request(a, i)
         tail = text.rsplit("\n", 1)[-1]
         neg = (f"末行 {len(tail)} 字：{tail[:12]}…{tail[-36:]}" if text != a.prompts()[i]
-               else "负面词没进（即梦超字数丢了）" if a.neg() else "卡里没有「## 负面词」块")
+               else "卡里没有「## 负面词」块")
         print(f"  {VIEWS[i]} 送审 {len(text)} 字 · 参考 {[r.name for r in refs] or '无'}"
               f"{' · 已出图' if a.view(i).is_file() else ''}\n    {neg}")
 
 
 def do_images(a: Asset, engine: str, force: bool) -> None:
+    selected = ie.resolve(engine)
+    generate = _codex if selected == ie.CODEX else _elevenlabs
     for i in a.views:
         out = a.view(i)
         if out.is_file() and not force:
             continue
         if i and not a.view(0).is_file():
-            print(f"  ! {a.key} 没有正面图，侧 / 背无从参考")
-            return
+            raise RuntimeError(f"{a.key} 缺正面图，无法生成侧面和背面")
         t0 = time.time()
-        full, _ = request(a, i, ie.ELEVENLABS)
-        ok, errs = False, []
-        for eng in ie.order(engine, target=out, prompt=full):   # auto ＝ 只用 Codex（follow-up 341；图片不用即梦）
-            prompt, refs = request(a, i, eng)
-            try:
-                ok = _dreamina_retrying(a, i, prompt, refs) if eng == ie.DREAMINA else                     (_codex if eng == ie.CODEX else _elevenlabs)(a, i, prompt, refs)
-            except Exception as e:     # noqa: BLE001 —— 不换引擎
-                if isinstance(e, DownloadLost):
-                    raise              # 已出图扣费，只重下不重提
-                errs.append(f"{eng}：{str(e)[:160]}")
-                print(f"  ! {a.key}-{VIEWS[i]} {errs[-1]}")
-            if ok:
-                break
-        if not ok:
-            # 显式 --engine X ＝ 只用 X；auto 各家都失败——报出来，重跑同一条命令即续
-            raise RuntimeError(f"{a.key}-{VIEWS[i]} 出图失败：{' | '.join(errs)}")
+        prompt, refs = request(a, i)
+        if not generate(a, i, prompt, refs):
+            raise RuntimeError(f"{a.key}-{VIEWS[i]} {selected} 未取得结果")
         print(f"  ✓ {out.name}  {time.time() - t0:.0f}s")
 
 
@@ -493,9 +389,9 @@ def main() -> int:
         return 1 if bad else 0
     if args.step == "plan":
         for a in assets:
-            do_plan(a, ie.DREAMINA if args.engine == ie.DREAMINA else ie.ELEVENLABS)
+            do_plan(a, args.engine)
         return 0
-    # 一件资产卡住（即梦不回、Rodin 超时、网络断）就记下来跳过，接着做下一件——
+    # 一件资产卡住（服务超时或网络断开）就记下来跳过，接着做下一件——
     # 用户 2026-09-24：「哪一步太久没反应就跳过，继续做剩下的」。产物按文件落盘，下次重跑只补缺的。
     skipped: list[str] = []
     for a in assets:

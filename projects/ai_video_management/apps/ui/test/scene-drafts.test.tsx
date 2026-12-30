@@ -21,7 +21,7 @@ const fixture = {
   ].map(module => ({ ...module, status: "approved", etag: "e", revision: "r", input_revision: null, source_revision: null, can_edit: false })),
   renders: {
     // 最新在前：st1 有一条正式条和两条草稿，草稿 tab 只看最新一条草稿
-    ep1_s1_st1: [take("st1", "20261016-230000_ffff0003", "final"), take("st1", "20261016-220000_bbbb0002", "draft", "通过（用户 2026-10-16 22:30，可出正式条）"),
+    ep1_s1_st1: [take("st1", "20261016-230000_ffff0003", "final"), take("st1", "20261016-220000_bbbb0002", "draft", "通过（用户 2026-10-16 22:30，草稿审核通过）"),
       take("st1", "20261016-210000_aaaa0001", "draft")],
     ep1_s1_st3: [take("st3", "20261016-213000_cccc0003", "draft")],
   },

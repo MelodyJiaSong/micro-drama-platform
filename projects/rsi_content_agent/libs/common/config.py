@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parents[4]
 PROJECT = ROOT / 'projects/rsi_content_agent'
 STATE = Path(os.environ.get('RSI_STATE_DIR', str(ROOT / '.audit/rsi_content_agent'))).resolve()
 PORT = int(os.environ.get('RSI_PORT', '8790'))
+CREATION_SOURCE_NAMES = ('README.md', 'workflow.json', 'story.json')
 SOURCE_PATHS = (
     'AGENTS.md', 'CONVENTIONS.md',
     '.agents/skills/ai-videos-pipeline/modules/story-audience.md',

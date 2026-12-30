@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "id": "TC-0053",
+  "version": 1,
+  "title": "指定的信号亮过吗？",
+  "defect": "cue-lost",
+  "subject": "image",
+  "scope": {
+    "applies_when": "定稿指定某一处必须从暗变亮，前后画面可对齐。",
+    "allowed_variation": "其他提示已获准替代、灯被遮住或曝光难分时不判。",
+    "image_use": "storyboard"
+  },
+  "problem": "中间的灯一直暗着，观众看不到来电。",
+  "expectation": "中间的灯开头是暗的，后面至少亮一次。",
+  "references": [
+    {
+      "path": "ai_videos/_internal/eval_cases/cue-lost/before/reference.png",
+      "sha256": "b1f7d9eb8eb5457d0cbb99a4a8bf1014b7a034301596c112efab0f97125c0809"
+    },
+    {
+      "path": "ai_videos/_internal/eval_cases/cue-lost/after/reference.png",
+      "sha256": "b1f7d9eb8eb5457d0cbb99a4a8bf1014b7a034301596c112efab0f97125c0809"
+    }
+  ],
+  "samples": {
+    "negative": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/cue-lost/before/picture.png",
+          "sha256": "d8aa66b83a8ca3bfd2c01b031769b03025f3df921d4de53de8a3af3bac547dc2"
+        }
+      },
+      "locator": "从左到右四格，各格读取左中右三盏灯的中央亮度",
+      "fact": "四格中灯都暗着。"
+    },
+    "positive": {
+      "input": {
+        "type": "image",
+        "file": {
+          "path": "ai_videos/_internal/eval_cases/cue-lost/after/picture.png",
+          "sha256": "683c161b85e9f5f1356b53386a7e1dcbcad970c993d4e3af0313090e50da5f74"
+        }
+      },
+      "locator": "从左到右四格，各格读取左中右三盏灯的中央亮度",
+      "fact": "中灯从第三格开始亮。"
+    }
+  },
+  "measurement": {
+    "instruction": "记录相同输入的两轮执行结果，不向执行者透露对照标签。",
+    "categories": {
+      "structural": [],
+      "semantic": [],
+      "relational": [],
+      "grounding": [],
+      "coverage": [],
+      "procedural": [
+        {
+          "id": "before0",
+          "question": "样本甲第1轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after0",
+          "question": "样本乙第1轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "before1",
+          "question": "样本甲第2轮的实际放行状态",
+          "side": "negative",
+          "examples": {
+            "fail": true,
+            "pass": false
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        },
+        {
+          "id": "after1",
+          "question": "样本乙第2轮的实际放行状态",
+          "side": "positive",
+          "examples": {
+            "fail": false,
+            "pass": true
+          },
+          "method": "trace",
+          "value_type": "boolean"
+        }
+      ],
+      "pragmatic": []
+    }
+  },
+  "assessment": {
+    "engine": "python",
+    "threshold": 100,
+    "dimensions": [
+      {
+        "id": "rejection",
+        "name": "漏检",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "拦截 0 次",
+          "拦截 1 次",
+          "拦截 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "item": "before1",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "误报",
+        "weight": 40,
+        "critical": true,
+        "anchors": [
+          "放行 0 次",
+          "放行 1 次",
+          "放行 2 次"
+        ],
+        "full_all": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "after0",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "item": "after1",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "name": "一致性",
+        "weight": 20,
+        "critical": true,
+        "anchors": [
+          "0 个样本一致",
+          "1 个样本一致",
+          "2 个样本一致"
+        ],
+        "full_all": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ],
+        "partial_any": [
+          {
+            "item": "before0",
+            "op": "same_as",
+            "value": "before1"
+          },
+          {
+            "item": "after0",
+            "op": "same_as",
+            "value": "after1"
+          }
+        ]
+      }
+    ],
+    "decision": {
+      "negative": [
+        {
+          "item": "before0",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "item": "before1",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "positive": [
+        {
+          "item": "after0",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "item": "after1",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "critical": "full",
+      "unknown": "inconclusive"
+    }
+  },
+  "grader": {
+    "validator": "paired-validator",
+    "version": "1",
+    "repetitions": 2,
+    "isolation": "blind_per_sample",
+    "evidence": "source_and_locator",
+    "procedure": "匿名逐份运行同一版本验证器两轮，逐轮保存实际放行状态及执行记录。"
+  },
+  "blind_input": {
+    "input_schema": "blind_input.schema.json",
+    "context": "fresh_per_sample",
+    "tools": [],
+    "filesystem": false,
+    "network": false,
+    "shared_memory": false,
+    "history": false,
+    "unverified": "inconclusive"
+  },
+  "hidden_answer_key": "grader_only"
+}

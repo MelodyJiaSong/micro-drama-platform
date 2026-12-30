@@ -3,7 +3,7 @@
 The logical link path still looks like ``path/to/asset.png.link.json``, but its
 ``{target, note}`` record lives in ``ai_videos/{name}/_internal/asset_links.json``.
 The tree reader projects each record back into that logical folder, with the
-real target as its media path. Legacy sidecar files remain readable.
+real target as its media path. The logical suffix is reserved for indexed records.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ class AssetLink:
 
 
 def is_link_file(path: Path) -> bool:
-    return path.name.endswith(LINK_SUFFIX)
+    return path.name.lower().endswith(LINK_SUFFIX)
 
 
 @lru_cache(maxsize=8)
@@ -55,7 +55,7 @@ def _relative(root: Path, path: Path) -> str | None:
 def _index_file(root: Path, path: Path) -> Path | None:
     rel = _relative(root, path)
     parts = PurePosixPath(rel).parts if rel else ()
-    if len(parts) < 3 or parts[0] != AI_VIDEOS_DIR_NAME or parts[1].startswith("_"):
+    if len(parts) < 3 or ".." in parts or parts[0] != AI_VIDEOS_DIR_NAME or parts[1].startswith("_"):
         return None
     return _resolved_root(root) / parts[0] / parts[1] / "_internal" / INDEX_NAME
 
@@ -66,7 +66,7 @@ def _cached_index(index_file: Path, mtime_ns: int, size: int) -> dict[str, dict[
         data = json.loads(index_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return {}
-    links = data.get("links") if isinstance(data, dict) else None
+    links = data.get("links") if isinstance(data, dict) and data.get("schema_version") == 1 else None
     if not isinstance(links, dict):
         return {}
     return {key: value for key, value in links.items() if isinstance(key, str) and isinstance(value, dict)}
@@ -88,29 +88,24 @@ def _cached_by_directory(index_file: Path, mtime_ns: int, size: int) -> dict[str
     grouped: dict[str, list[str]] = {}
     for key in _cached_index(index_file, mtime_ns, size):
         path = PurePosixPath(key)
-        if ".." not in path.parts:
+        if ".." not in path.parts and path.name.endswith(LINK_SUFFIX):
             grouped.setdefault(path.parent.as_posix(), []).append(key)
     return {parent: tuple(keys) for parent, keys in grouped.items()}
 
 
 def _record(root: Path, link_file: Path) -> dict[str, Any] | None:
-    if link_file.is_file() and not link_file.is_symlink():
-        try:
-            data = json.loads(link_file.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
-            return None
-        return data if isinstance(data, dict) else None
+    if not is_link_file(link_file):
+        return None
     rel = _relative(root, link_file)
     return _index(root, link_file).get(rel) if rel else None
 
 
-def links_in_directory(root: Path, directory: Path, include_legacy: bool = True) -> list[Path]:
-    """Logical link paths directly inside one real directory, indexed or legacy."""
+def links_in_directory(root: Path, directory: Path) -> list[Path]:
+    """Logical link paths registered for this directory."""
     rel = _relative(root, directory)
     if rel is None:
         return []
-    paths = ({p for p in directory.glob(f"*{LINK_SUFFIX}") if p.is_file() and not p.is_symlink()}
-             if include_legacy else set())
+    paths: set[Path] = set()
     index_file = _index_file(root, directory)
     if index_file is not None:
         try:
@@ -154,11 +149,10 @@ def update(root: Path, links: Mapping[Path, Mapping[str, str]], remove_under: It
             raise ValueError(f"无效资产链接范围：{folder}")
         scopes.setdefault(index_file, []).append(rel.rstrip("/") + "/")
 
-    removed: list[Path] = []
     for index_file in set(desired) | set(scopes):
         if index_file.is_file():
             data = json.loads(index_file.read_text(encoding="utf-8"))
-            current = data.get("links") if isinstance(data, dict) else None
+            current = data.get("links") if isinstance(data, dict) and data.get("schema_version") == 1 else None
             if not isinstance(current, dict) or not all(isinstance(k, str) and isinstance(v, dict) for k, v in current.items()):
                 raise ValueError(f"资产链接索引格式无效：{index_file}")
         else:
@@ -166,16 +160,12 @@ def update(root: Path, links: Mapping[Path, Mapping[str, str]], remove_under: It
         prefixes = scopes.get(index_file, [])
         kept = {key: value for key, value in current.items()
                 if not any(key.startswith(prefix) for prefix in prefixes)}
-        removed.extend(root / key for key in current.keys() - kept.keys())
         kept.update(desired.get(index_file, {}))
         _write_index(index_file, kept)
 
     desired_paths = [root / rel for rels in desired.values() for rel in rels]
     for path in desired_paths:
         path.parent.mkdir(parents=True, exist_ok=True)
-    for path in removed + desired_paths:
-        if path.is_file() and not path.is_symlink():
-            path.unlink()
 
 
 def write(root: Path, link_file: Path, target: str, note: str = "") -> None:
@@ -187,8 +177,6 @@ def read_source(root: Path, link_file: Path) -> tuple[bytes, Path] | None:
     record = _record(root, link_file)
     if record is None:
         return None
-    if link_file.is_file() and not link_file.is_symlink():
-        return link_file.read_bytes(), link_file
     index_file = _index_file(root, link_file)
     if index_file is None:
         return None
@@ -196,7 +184,7 @@ def read_source(root: Path, link_file: Path) -> tuple[bytes, Path] | None:
 
 
 def read(root: Path, link_file: Path) -> AssetLink | None:
-    """Resolve an indexed or legacy link; broken targets and escapes return None."""
+    """Resolve one indexed record. Broken targets and escapes return None."""
     data = _record(root, link_file)
     if data is None:
         return None

@@ -278,5 +278,215 @@
       "借一把伞之前要看清物主的答复"
     ],
     "version_digest": "b11f10f452d33c50a17c9881b09ba9e1cd88a7df75b14f534f95a9c5026d979d"
+  },
+  "support-contact": {
+    "basis": "support-contact",
+    "invariant": "持续倚靠期间，改变景别不能让肩背从固定支撑转移到相邻物体。",
+    "contexts": [
+      "乘客持续倚靠座椅靠背",
+      "运动员持续背靠球门立柱"
+    ],
+    "allowed": "主动脱离或已移位不判，前后遮挡难以确认时弃判。",
+    "version_digest": "088cec8c78d863f113399941aaa52a4a001ccabfeaca7834dcfb0fc6985d5656"
+  },
+  "cue-lost": {
+    "basis": "signal-sequence",
+    "invariant": "只比较中灯首格与后面三格。暗区灰度不超过八十，亮区至少一百八十。",
+    "allowed": "其他提示已获准替代、灯被遮住或曝光难分时不判。",
+    "contexts": [
+      "急救床位呼叫灯",
+      "剧场开演提示灯"
+    ],
+    "version_digest": "a0a4ec73496f92d9eb4eca60118d88149c54de74067666863d82c3aa179b5a68"
+  },
+  "cue-spill": {
+    "basis": "signal-sequence",
+    "invariant": "中灯有一次从暗到亮才可测。左右两灯逐格都要与基准一致，暗区不超过八十，亮区至少一百八十。",
+    "allowed": "允许联动、镜面反射难以分清或邻位出画时不判。",
+    "contexts": [
+      "空座呼叫屏只提示一席",
+      "楼层控制盘只选一层"
+    ],
+    "version_digest": "9cd57546c79314fed94aee5e628ed04587a2e9b2fa885e9ddcf14ab6f332a009"
+  },
+  "cue-before-reach": {
+    "basis": "prompt-contract",
+    "invariant": "读取依据中的线索和动作，在镜头顺序里逐一定位。线索必须排在动作之前。",
+    "allowed": "角色本就知道位置、倒叙、靠听声行动或顺序未写清时不判。",
+    "contexts": [
+      "看路牌后转弯",
+      "看到座号后落座"
+    ],
+    "version_digest": "cccc596b8857a9c5bb4363112011a48c64f29ccbc5a81089b07450327753763b"
+  },
+  "effect-before-cause": {
+    "basis": "prompt-contract",
+    "invariant": "读取约定中的唯一触发和结果，结果必须排在触发之后。",
+    "allowed": "预先解锁、遥控、闪回、并发或缺少事件时不判。",
+    "contexts": [
+      "落币后售货机出货",
+      "点火后烟花升空"
+    ],
+    "version_digest": "cde813552bca948ae7e1b46dc6361d424bc62011562c371953ba062be2314821"
+  },
+  "pulse-held": {
+    "basis": "signal-sequence",
+    "invariant": "依次读取四格中灯，压缩连续同态后须出现亮、暗、亮。暗区不超过八十，亮区至少一百八十。",
+    "allowed": "单次点亮、频率不明、采样太稀或镜头曝光变化时不判。",
+    "contexts": [
+      "机器故障警报闪动",
+      "舞台节拍灯明灭"
+    ],
+    "version_digest": "e512faa6a6e479fc8ba54cbb2d8d0130a03371636225c6c767c151d3110be739"
+  },
+  "break-extent": {
+    "basis": "prompt-contract",
+    "invariant": "按物件清单逐件对照结果。每个指定部分都必须写为碎裂。",
+    "allowed": "约定只坏局部、未说明部件或结果不明时不判。",
+    "contexts": [
+      "陶制茶壶壶身和盖子摔碎",
+      "冰雕花瓣和花托破裂"
+    ],
+    "version_digest": "388958f330a4c18d802f984e7b5326b5281007c7b17171212f781931f63d88f7"
+  },
+  "source-credit": {
+    "basis": "prompt-contract",
+    "invariant": "逐字比较定稿摘录与引用栏。添加的句子只能进入演绎栏，两栏合起来必须恰好覆盖规定的两句。",
+    "allowed": "允许转述、原文不完整或存在其他来源时不判。",
+    "contexts": [
+      "传记中复述原信",
+      "展览里引用发掘记录"
+    ],
+    "version_digest": "5c4faf9358522c00ef0f631fe119b3c75573a16bcb284337a1f0d2f4d5cb521f"
+  },
+  "appearance-slot": {
+    "basis": "appearance-match",
+    "invariant": "只对照右栏和定稿图。尺寸以及每个像素都相同才放行，改文件名不影响结果。",
+    "allowed": "没有指定原图、允许重绘、裁切或重新压缩时不适用。此项不评判画面是否好看。",
+    "contexts": [
+      "室内戏需要指定房间的原图，另有家具位置图。",
+      "产品短片要求原样使用指定包装照片，另有展示台摆位图。"
+    ],
+    "version_digest": "90f5eb76b2ee3453553f3c949edae972f080bfcedf0e26c766ef393bd7bc5d1f"
+  },
+  "pose-match": {
+    "basis": "prompt-contract",
+    "invariant": "两个机位记录同一个可见瞬间，人物的双臂不能同时处于两种互斥的姿势。",
+    "contexts": [
+      "车站候车旅客的双机位切换",
+      "法庭证人作证时从正面切到侧面"
+    ],
+    "allowed": "时间跳跃、已说明的动作省略或不同人物不适用。动作阶段、身份、遮挡或姿态不明时补证，不把静止或正常反打判成错误。",
+    "version_digest": "242342f521ca6f94d0ea5a345a8b0cecbe5ef9a8819ff9b1b1eb4ac3443ef6b5"
+  },
+  "grip-side": {
+    "basis": "blocking-continuity",
+    "invariant": "比较杯子与臂章是否同处蓝色躯干的一侧。两镜关系一致才通过。",
+    "allowed": "允许明确的换手、遮挡或跳时。标记缺失时无法判断。",
+    "contexts": [
+      "服务员端杯转身。",
+      "运动员握拍转向看台。"
+    ],
+    "version_digest": "9cbec8ed3dc96b570c126731fec8bdc7f73e1a0ae24be9dddf6b19b368abcd67"
+  },
+  "bag-side": {
+    "basis": "blocking-continuity",
+    "invariant": "以蓝色躯干中心分左右，比较两图包和黄色标志的相对侧别。",
+    "allowed": "不评自由摆动的长肩带。换装、重新系包或被遮挡时排除。",
+    "contexts": [
+      "邮差把包系在右胯。",
+      "录音师固定腰间电池包。"
+    ],
+    "version_digest": "f7b8215a5bffe10e666243b646a6c1eeee5b514f508dd80e627288e201e82ec5"
+  },
+  "relative-height": {
+    "basis": "blocking-continuity",
+    "invariant": "比较人高除以柱高的比值，相对第一幅变化不超过5%才通过。",
+    "allowed": "不同景深、遮挡、坐下或有意变身均不按此项评分。",
+    "contexts": [
+      "站在招牌前接受采访。",
+      "旅客在站台钟旁等车。"
+    ],
+    "version_digest": "1cda7ba1761b5ee2c2b95e6f6e311a51562467256b6265c09b02a5c993f2e99a"
+  },
+  "fixed-pair": {
+    "basis": "blocking-continuity",
+    "invariant": "横向中心距除以柱高，前后绝对差不超过0.05才通过。",
+    "allowed": "斜拍透视、可移动隔断、柱子不完整时需要重新校准。",
+    "contexts": [
+      "客厅窗和承重柱。",
+      "舞台上的固定幕墙与灯槽。"
+    ],
+    "version_digest": "ced51b31142abdde11b540685ae0002ca87788363005894fc374b623a0071fc1"
+  },
+  "debris-reset": {
+    "basis": "blocking-continuity",
+    "invariant": "用橙色像素沿横向的连续区间计数。区间数量前后一致才通过。",
+    "allowed": "只检查横向有间隔的示意图，不评真实碎裂材质或重叠的碎片。",
+    "contexts": [
+      "跌落破碎的陶瓶。",
+      "模型展示中拆开的三段零件。"
+    ],
+    "version_digest": "d8b2b17122fc870b0fcbe155b9e6d1302d454bb50628882b17f16b7d04979178"
+  },
+  "path-insert": {
+    "basis": "blocking-continuity",
+    "invariant": "统计两岸间橙色像素沿横向分开的区间数，数量相同才通过。",
+    "allowed": "水位改变、遮挡、局部取景或实际拆除时不适用。",
+    "contexts": [
+      "溪上踏石的空镜替换。",
+      "运动场障碍跑的跳台补镜。"
+    ],
+    "version_digest": "2fd5bfacda762592bc2d6b2b363093ac1b0871799cc46865ed4b517fb0920fc9"
+  },
+  "guide-spill": {
+    "basis": "blocking-continuity",
+    "invariant": "在定位块的原坐标，若至少90%像素原色不变就拦截。",
+    "allowed": "只测原样泄漏。不能据此判定写实程度、近似材质或异位泄漏。",
+    "contexts": [
+      "展陈图遗留橙色商品占位块。",
+      "舞台合成保留临时站位块。"
+    ],
+    "version_digest": "3d31ff6ba58a1ef0893fcaddf0a16fa4da3d44b16b6ca42dbe1fe7691ffe997b"
+  },
+  "action-twice": {
+    "basis": "prompt-contract",
+    "invariant": "提取前镜已完成动作与后镜从头开始动作。动作名完全相同就拦截。",
+    "allowed": "只审动作名明确且相同的指令。合理的回放、循环不在范围内。",
+    "contexts": [
+      "办事大厅的旅客从窗口领取唯一一张纸票。",
+      "舞台上一次性揭开幕布。"
+    ],
+    "version_digest": "6df0a00e857da39b3dc04ad8d8f66f932294bf5f3a420f8d96c4ffc9706562c3"
+  },
+  "route-cut": {
+    "basis": "prompt-contract",
+    "invariant": "前镜落脚点和后镜起步点的标准名称必须相同。",
+    "allowed": "省略赶路、不同人物或存在别名时不作推断。",
+    "contexts": [
+      "演出中舞者跨越相邻的升降台。",
+      "攀岩者落脚后起步。"
+    ],
+    "version_digest": "e41610ddf102cdaeafdde4ccae26834c3cd37a4a5118d59a8c74411f1124d06e"
+  },
+  "missing-transfer": {
+    "basis": "prompt-contract",
+    "invariant": "约定的两个动作都要在拍摄列表中出现一次，先取得再使用。",
+    "allowed": "剧本允许省略或没有明示取得过程时不拦截。",
+    "contexts": [
+      "从柜子拿钥匙再开门。",
+      "拆封药盒后取药的产品演示。"
+    ],
+    "version_digest": "1782f908fc92ab6e51a47c7c7998b14420f2918b6fbb471e1f8ed786c34f3570"
+  },
+  "foley-hit": {
+    "basis": "prompt-contract",
+    "invariant": "动作写未碰到且同步声写碰撞声就拦截。只检查指令，不分析录音。",
+    "allowed": "配乐重音、画外声、主观想象和来源不明的声音均排除。",
+    "contexts": [
+      "争执时收住拍桌的手。",
+      "鼓槌停在鼓面之前。"
+    ],
+    "version_digest": "c3a9ce813304114c3565986b871e4c53d20767b945f8c3f24de4e1dacc32e201"
   }
 }

@@ -18,8 +18,8 @@ DEFINITION = {"id": "visual-mvp", "version": "1", "name": "检出", "focus_shot"
 
 
 def setup_run(root: Path, shot: str = "V11", code: str | None = "image_dominance_insufficient"):
-    folder = root / "edu_videos"
-    folder.mkdir()
+    folder = root / "ai_videos/edu_videos"
+    folder.mkdir(parents=True)
     photo = Image.new("RGB", (20, 20), "orange")
     photo.save(folder / "photo.png")
     canvas = Image.new("RGB", (90, 160), "white")
@@ -37,7 +37,7 @@ def setup_run(root: Path, shot: str = "V11", code: str | None = "image_dominance
     workspace = command.save(workspace)
     run = command.create("test", "starter", "test", "holdout", 1, 1, workspace["revision"])
     run = command.submit(run["id"], run["revision"], [{"trial_id": "shot-json:1", "output": text, "error": "", "trace": "", "artifacts": [], "latency_ms": None, "cost": None}])
-    sources = [{"id": key, "path": f"edu_videos/{name}", "sha256": sha256((folder / name).read_bytes()).hexdigest()} for key, name in [("output", "response.json"), ("photo", "photo.png"), ("canvas", "canvas.png")]]
+    sources = [{"id": key, "path": f"ai_videos/edu_videos/{name}", "sha256": sha256((folder / name).read_bytes()).hexdigest()} for key, name in [("output", "response.json"), ("photo", "photo.png"), ("canvas", "canvas.png")]]
     record = {"trial_id": "shot-json:1", "output_source_id": "output", "capture_mode": "retrospective", "sources": sources, "notes": ["测试"],
               "observations": [{"id": "o1", "shots": [shot], "statement": "照片偏小", "viewer_effect": "看不清", "issue_code": code, "source_id": "output", "pointer": "/issues/0", "observer": "fixture", "observed_at": None}],
               "measurements": [{"id": "area", "name": "照片面积", "value": 400 / 14400, "unit": "fraction", "status": "derived", "method": "像素复核", "formula": PHOTO_AREA_FORMULA, "inputs": {"canvas_source_id": "canvas", "photo_source_id": "photo", "canvas_size": [90,160], "rect_xyxy": [10,10,30,30]}, "source_ids": ["canvas","photo"], "limitations": []}]}
@@ -63,7 +63,7 @@ def test_changed_source_is_invalid_and_prior_assessment_survives(tmp_path):
     reader, command, run, record = setup_run(tmp_path, "V01")
     evidence = command.record_evidence(run["id"], record)
     first = command.assess_evidence(run["id"], evidence["id"], DEFINITION)
-    (tmp_path / "edu_videos/photo.png").write_bytes(b"changed")
+    (tmp_path / "ai_videos/edu_videos/photo.png").write_bytes(b"changed")
     second = command.assess_evidence(run["id"], evidence["id"], DEFINITION)
     assert first["status"] == "inconclusive" and second["status"] == "invalid"
     assert reader.assessments(run["id"])[0] == first
@@ -75,7 +75,7 @@ def test_evidence_cannot_invent_omit_or_substitute_output(tmp_path, mutation):
     if mutation == "quote": record["observations"][0]["statement"] = "编造的原文"
     elif mutation == "omit": record["observations"] = []
     else:
-        path = tmp_path / "edu_videos/response.json"
+        path = tmp_path / "ai_videos/edu_videos/response.json"
         path.write_text('{"issues":[]}', encoding="utf-8")
         record["sources"][0]["sha256"] = sha256(path.read_bytes()).hexdigest()
     with pytest.raises(EvalSuiteError): command.record_evidence(run["id"], record)

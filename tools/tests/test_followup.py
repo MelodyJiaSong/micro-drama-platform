@@ -1,8 +1,6 @@
 """follow-up 唯一写入口（2026-10-26 dota_yingxiong 日志复盘：漏记 25 条、撞号 7 个、条目串写）；
 2026-10-27 follow-up 280：各会话先各自记（_inbox）、周期性汇聚，只拦本会话自己，没有单点拦截。"""
 import datetime as dt
-import io
-import json
 from pathlib import Path
 
 import pytest
@@ -54,6 +52,17 @@ def central(spec: Path) -> tuple[str, str]:
 def later(monkeypatch: pytest.MonkeyPatch) -> None:
     t = dt.datetime.now() + dt.timedelta(hours=followup.STALE_HOURS + 1)
     monkeypatch.setattr(followup, "now", lambda: t.replace(microsecond=0))
+
+
+@pytest.mark.parametrize("args", [
+    ["check", "--all", "--hook"],
+    ["new", "demo", "--slug", "choice", "--instruction", "范围", "--summary", "选择目标", "--stage", "6"],
+])
+def test_retired_arguments_cannot_create_a_workflow(spec: Path, args: list[str]):
+    with pytest.raises(SystemExit) as error:
+        followup.main(args)
+    assert error.value.code == 2
+    assert not followup.headings(spec)
 
 
 def test_new_records_in_own_inbox_not_shared_logs(spec: Path):
@@ -149,15 +158,15 @@ def test_pending_word_in_prose_is_not_a_placeholder(spec: Path):
     assert problems(spec) == []                                # 「待补」出现在正文里不是未收尾
 
 
-def test_hook_merges_and_checks_as_the_stdin_session(spec: Path, monkeypatch: pytest.MonkeyPatch):
+def test_explicit_check_is_read_only_and_merge_is_separate(spec: Path, monkeypatch: pytest.MonkeyPatch):
     new("mine")
     new("theirs", owner=OTHER)
     e = next(e for e in followup.inbox_entries(spec)[0] if e.n == 2)
     e.cl = e.cl.replace(followup.PENDING_MARK, "（")
     e.save()
     later(monkeypatch)
-    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps({"session_id": OTHER})))
-    assert followup.main(["check", "--all", "--hook"]) == 0      # 我的 001 超时，但钩子是 OTHER 会话的：不拦它
-    assert "## 002 —" in central(spec)[0]                        # 顺手汇聚了已收尾的 002
-    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps({"session_id": ME})))
-    assert followup.main(["check", "--all", "--hook"]) == 2      # 轮到我自己收尾才拦我
+    assert followup.main(["check", "--all", "--owner", OTHER]) == 0
+    assert "## 002 —" not in central(spec)[0]
+    assert followup.main(["merge", "demo"]) == 0
+    assert "## 002 —" in central(spec)[0]
+    assert followup.main(["check", "--all", "--owner", ME]) == 1

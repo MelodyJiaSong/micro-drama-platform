@@ -40,9 +40,10 @@ def test_workflow_stages_expand_into_episode_outputs(tmp_path: Path) -> None:
     (project / "episodes/ep01" / STATE_CHANGES_FILE).write_text("# EP1状态变化", encoding="utf-8")
     node = _reader(tmp_path)._walk_project(project)
     assert [child["display_name"] for child in node["children"]] == ["0_research", "1_资产库", "故事板（按集）", *MODULE_NAV_LABELS.values()]
-    assert node["children"][1]["navigation_href"] == "/assets?drama=ai_videos%2Fdemo"
+    assert node["children"][1]["navigation_href"] == "/asset-library?drama=demo"
     assert "navigation_href" not in node["children"][0]
-    rules = next(child for child in node["children"][1]["children"] if child["name"] == WORLD_FACTS_FILE)
+    assert "children" not in node["children"][1]
+    rules = next(child for child in node["children"][0]["children"] if child["name"] == WORLD_FACTS_FILE)
     assert rules["display_name"] == "世界规则"
     storyboards = node["children"][2]
     assert [child["display_name"] for child in storyboards["children"]] == ["EP1", "EP2"]
@@ -51,7 +52,7 @@ def test_workflow_stages_expand_into_episode_outputs(tmp_path: Path) -> None:
         assert stage["type"] == "directory"
         assert [child["display_name"] for child in stage["children"]] == ["EP1", "EP2"]
         assert all(child["workflow_module"] == module for child in stage["children"])
-        assert stage["children"][1]["path"] == f"ai_videos/demo/episodes/ep02/{module}.json"
+        assert stage["children"][1]["path"] == f"ai_videos/demo/episodes/ep02/{module}"
     # Placeholder stages list every episode but point at no document yet.
     placeholders = node["children"][3 + len(MODULES):]
     assert [stage["name"] for stage in placeholders] == ["edit", "sound", "delivery"]
@@ -132,20 +133,20 @@ def test_decision_records_appear_under_episode_and_scene(tmp_path: Path) -> None
     project = tmp_path / "ai_videos/demo"
     episode = project / "episodes/ep01"
     (episode / "decisions").mkdir(parents=True)
-    (episode / "scenes/s1").mkdir(parents=True)
+    (episode / "scenes/ep01_s1").mkdir(parents=True)
     (project / "workflow.json").write_text(json.dumps({"workflow": WORKFLOW_ID}), encoding="utf-8")
     shot = {"id": "st1", "duration": 5, "action": "走进来", "camera": "远景", "dialogue": ""}
-    (episode / "filming.json").write_text(json.dumps({"content": {"scenes": [{"id": "s1", "background": "", "location": "隘口", "time": "清晨", "purpose": "进谷", "shots": [shot]}]},
-                                                       "source_revision": None, "approved_revision": None}), encoding="utf-8")
+    from tools.tests.registered_episode import register_episode
+    register_episode(episode, [{"id": "ep01_s1", "location": "隘口", "shots": [shot]}])
     (episode / "decisions/filming.md").write_text("# EP1 影视改编决策", encoding="utf-8")
     (episode / "decisions/story.md").write_text("# EP1 故事决策", encoding="utf-8")
-    (episode / "scenes/s1/decisions.md").write_text("# s1 决策", encoding="utf-8")
+    (episode / "scenes/ep01_s1/decisions.md").write_text("# s1 决策", encoding="utf-8")
     node = _reader(tmp_path)._walk_project(project)
     stages = {child["name"]: child for child in node["children"]}
     filming_ep = stages["filming"]["children"][0]
     assert filming_ep["children"][0] == {"type": "file", "name": "filming.md", "display_name": "决策记录（本集）", "path": "ai_videos/demo/episodes/ep01/decisions/filming.md"}
     scene = filming_ep["children"][1]
-    assert scene["children"][0]["display_name"] == "决策记录" and scene["children"][0]["path"].endswith("scenes/s1/decisions.md")
+    assert scene["children"][0]["display_name"] == "决策记录" and scene["children"][0]["path"].endswith("scenes/ep01_s1/decisions.md")
     story_ep = stages["story"]["children"][0]
     assert story_ep["type"] == "directory" and story_ep["children"][0]["path"].endswith("decisions/story.md")
 

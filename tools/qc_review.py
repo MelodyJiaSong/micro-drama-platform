@@ -103,14 +103,11 @@ def safe(fn: Callable[[], object], default: object) -> object:
 
 
 def shot_point(shot_dir: Path) -> str:
-    """六模块剧镜头目录 scenes/<场>/shots/<镜> → filming.json 里这一镜的 point；没有就空。"""
-    try:
-        ep = shot_dir.parents[3]
-        scenes = json.loads((ep / "filming.json").read_text(encoding="utf-8"))["content"]["scenes"]
-        sc = next(x for x in scenes if x["id"] == shot_dir.parents[1].name)
-        return str(next(x for x in sc["shots"] if x["id"] == shot_dir.name).get("point") or "")
-    except (OSError, ValueError, KeyError, StopIteration, IndexError):
+    """读取本镜主版的看点。独立技能目标不含短剧分集和镜头编号。"""
+    from tools.episode_shots import episode_shot, is_episode_shot
+    if not is_episode_shot(shot_dir):
         return ""
+    return str(episode_shot(shot_dir)["shot"].get("point") or "")
 
 
 def build_target(p: Path, pre: bool, a: argparse.Namespace) -> Target:

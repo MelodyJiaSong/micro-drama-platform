@@ -45,9 +45,7 @@ from libs.application.commands.media__command import MediaCommand
 from libs.application.commands.research__command import ResearchCommand
 from libs.application.commands.review_reel__command import ReviewReelCommand
 from libs.application.commands.shot_take__command import ShotTakeCommand
-from libs.application.queries.character__query import CharacterQuery
 from libs.application.queries.character_reel__query import CharacterReelQuery
-from libs.application.queries.asset_overview__query import AssetOverviewQuery
 from libs.application.queries.demo_status__query import DemoStatusQuery
 from libs.application.queries.shop_items__query import ShopItemsQuery
 from libs.application.queries.rank_preview__query import RankPreviewQuery
@@ -65,9 +63,7 @@ from libs.application.queries.tree__query import TreeQuery
 from libs.common.exposed_tree import ExposedTree
 from libs.common.origin import BoundOrigin
 from libs.common.safe_resolve import SafeResolver
-from libs.infrastructure.readers.character__reader import CharacterReader
 from libs.infrastructure.readers.character_reel__reader import CharacterReelReader
-from libs.infrastructure.readers.asset_overview__reader import AssetOverviewReader
 from libs.infrastructure.readers.demo_status__reader import DemoStatusReader
 from libs.infrastructure.readers.shop_items__reader import ShopItemsReader
 from libs.infrastructure.readers.rank_preview__reader import RankPreviewReader
@@ -84,7 +80,6 @@ from libs.infrastructure.readers.review_reel__reader import ReviewReelReader
 from libs.infrastructure.readers.scene_cut__reader import SceneCutReader
 from libs.infrastructure.readers.scene_registry__reader import SceneRegistryReader
 from libs.infrastructure.readers.scene_route__reader import SceneKeyRouter
-from libs.infrastructure.readers.shot_materials__reader import ShotMaterialsReader
 from libs.infrastructure.readers.tree__reader import TreeReader
 from libs.infrastructure.writers.character_video__writer import CharacterViewExtractor
 from libs.infrastructure.writers.downloads__writer import DownloadsImporter
@@ -121,13 +116,11 @@ class Container(containers.DeclarativeContainer):
     eval_suite_query = providers.Factory(EvalSuiteQuery, reader=eval_suite_reader)
     eval_suite_command = providers.Factory(EvalSuiteCommand, reader=eval_suite_reader, writer=eval_suite_writer)
 
-    # --- Episode workflow (three-module-v1) + global workflow catalog ---------
+    # --- Episode workflow and global workflow catalog ---------
     episode_workflow_reader = providers.Singleton(EpisodeWorkflowReader, repo_root=repo_root_path)
     episode_workflow_writer = providers.Singleton(EpisodeWorkflowWriter, repo_root=repo_root_path)
-    shot_materials_reader = providers.Singleton(ShotMaterialsReader, repo_root=repo_root_path)
     episode_workflow_query = providers.Factory(EpisodeWorkflowQuery, reader=episode_workflow_reader)
-    episode_workflow_command = providers.Factory(EpisodeWorkflowCommand, reader=episode_workflow_reader, writer=episode_workflow_writer,
-                                                 materials=shot_materials_reader)
+    episode_workflow_command = providers.Factory(EpisodeWorkflowCommand, reader=episode_workflow_reader, writer=episode_workflow_writer)
     # 整集审片串联（follow-up 260）：writer 是单例，记着正在拼的任务
     review_reel_reader = providers.Singleton(ReviewReelReader, repo_root=repo_root_path)
     review_reel_writer = providers.Singleton(ReviewReelWriter, repo_root=repo_root_path)
@@ -138,9 +131,6 @@ class Container(containers.DeclarativeContainer):
     # 人物卡的样片与正片（follow-up 286）
     character_reel_reader = providers.Singleton(CharacterReelReader, repo_root=repo_root_path)
     character_reel_query = providers.Factory(CharacterReelQuery, reader=character_reel_reader)
-    # 资产总览（follow-up 293）
-    asset_overview_reader = providers.Singleton(AssetOverviewReader, repo_root=repo_root_path)
-    asset_overview_query = providers.Factory(AssetOverviewQuery, reader=asset_overview_reader)
     # 英雄 demo 定版标记（follow-up 315）
     demo_status_reader = providers.Singleton(DemoStatusReader, repo_root=repo_root_path)
     demo_status_query = providers.Factory(DemoStatusQuery, reader=demo_status_reader)
@@ -209,9 +199,6 @@ class Container(containers.DeclarativeContainer):
     character_view_extractor: providers.Singleton[CharacterViewExtractor] = providers.Singleton(
         CharacterViewExtractor, exposed=exposed_tree, resolver=safe_resolver
     )
-    character_reader: providers.Singleton[CharacterReader] = providers.Singleton(
-        CharacterReader, exposed=exposed_tree, resolver=safe_resolver
-    )
     request_log_reader = providers.Singleton(RequestLogReader, exposed_tree=exposed_tree)
     review_run_reader = providers.Singleton(ReviewRunReader, exposed_tree=exposed_tree)
 
@@ -244,7 +231,4 @@ class Container(containers.DeclarativeContainer):
     )
     character_video_command: providers.Factory[CharacterVideoCommand] = providers.Factory(
         CharacterVideoCommand, extractor=character_view_extractor
-    )
-    character_query: providers.Factory[CharacterQuery] = providers.Factory(
-        CharacterQuery, reader=character_reader
     )

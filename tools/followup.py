@@ -3,11 +3,11 @@
 
 用法（仓库根目录；<项目> 可写 `dota_yingxiong` 或 `specs/ai_video/dota_yingxiong`）：
     python tools/followup.py new <项目> --slug <英文短名> --instruction "<用户指令>" --summary "<一行摘要>" \
-        [--stage 6] [--severity medium] [--artifact <路径> ...] [--owner <会话>]
+        [--severity medium] [--artifact <路径> ...] [--owner <会话>]
     python tools/followup.py done <项目> <NNN> --updated "<路径> — <改了什么>" ... --verified "<怎么验的 / 未审及原因>" \
         [--cost "<任务号 · 积分>"] [--no-conflict "<查过没冲突的范围>"]
-    python tools/followup.py merge [<项目> ...] [--all]          # 周期性汇聚（Stop 钩子每次先跑）
-    python tools/followup.py check [<项目> ...] [--all] [--hook] [--owner <会话>]
+    python tools/followup.py merge [<项目> ...] [--all]          # 周期性汇聚
+    python tools/followup.py check [<项目> ...] [--all] [--owner <会话>]
 
 为什么必须是工具（2026-10-26，dota_yingxiong 过去 7 天日志复盘）
 ---------------------------------------------------------------
@@ -21,27 +21,15 @@ CONVENTIONS「Follow-up prompt handling」原本只是一段文字，各会话�
 所以：`new` 加锁分配编号、一次写好 follow-up 与 changelog 骨架（不可能只写一边）；
 `done` 把执行结果写回**该编号自己的条目**；`check` 在收尾时机检。
 
-各自记、周期性汇聚（2026-10-27，dota_yingxiong follow-up 280）
--------------------------------------------------------------
-用户：「不要有 single point of blocker，你可以先各自记载 follow up 之后在周期性汇聚」。
-原先任何一个会话丢下一条「待补」超过 6 小时，全剧所有会话的 Stop 钩子和 `skill_pack submit` 都被拦
-（10-26/27 两次：另一会话的 267、269 挡住骷髅王出片）。现在：
-  · `new` 只在锁里领编号（锁只罩「读最大号 + 写一个新文件」，毫秒级，残留锁自动清），条目写进
-    `follow_ups/_inbox/NNN-slug.md`——一条一个文件，记归属会话；**不碰共用的月度文件与 changelog**；
-  · `done` 只改这条自己的文件，写完顺手汇聚；`merge` 把已收尾的条目按编号并进月度文件与 changelog，
-    Stop 钩子每次先跑一遍（这就是「周期性汇聚」）；还在做的条目留在 _inbox，`revised_prompt` 照样带上；
-  · **只拦自己**：钩子与出片前日志闸门只拦「本会话」超过 6 小时没收尾的条目；别的会话的、旧的、
-    格式不对的都只提示（·），由各自的会话或汇聚处理，不再挡别人。
-会话归属：`--owner`，否则环境变量 FOLLOWUP_OWNER / KIMI_CODE_SESSION_ID / CODEX_THREAD_ID，
-钩子模式还读 stdin 里的 session_id。认不出会话的条目不拦任何人（显式收尾时可传 --owner）。
-
-只对 ENFORCE_FROM 之后的条目生效（仓库惯例：规则不回溯旧产物）。
+各会话通过 `new` 在锁内领编号，写入自己的 follow_ups/_inbox/NNN-slug.md。
+`done` 收尾并汇聚已完成的条目，也可以用 `merge` 显式执行汇聚。
+`check` 只读，归属按 --owner 或当前会话环境变量判断，其他会话的问题只提示。
+日志完整性检查从 ENFORCE_FROM 启用，不补写启用前的历史日志。
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import os
 import re
 import sys
@@ -198,8 +186,6 @@ def cmd_new(a: argparse.Namespace) -> int:
         stamp = ts.strftime("%Y-%m-%d %H:%M:%S")
         month = f"{ts:%Y%m}"
         hint = []
-        if a.stage:
-            hint.append(f"> target_stage: {a.stage}")
         if a.artifact:
             hint += ["> target_artifacts:"] + [f">   - {p}" for p in a.artifact]
         if a.severity:
@@ -303,7 +289,6 @@ def check_one(spec: Path, me: str = "") -> list[Problem]:
     name, out = spec.name, []
     heads = headings(spec)
     entries, bad = inbox_entries(spec)
-    by_n = {e.n: e for e in entries}
     mine = {e.n for e in entries if me and e.owner == me}
     cl_text = (spec / "changelog.md").read_text(encoding="utf-8") if (spec / "changelog.md").exists() else ""
     canon = {int(n): stamp for n, stamp in CL_CANON.findall(cl_text)}
@@ -345,37 +330,20 @@ def check_one(spec: Path, me: str = "") -> list[Problem]:
 
 
 def cmd_check(a: argparse.Namespace) -> int:
-    me = a.owner or ""
-    if a.hook:
-        try:
-            payload = json.loads(sys.stdin.read() or "{}")
-        except json.JSONDecodeError:
-            payload = {}
-        if payload.get("stop_hook_active"):
-            return 0                                   # 同一次收尾只拦一回，避免死循环
-        me = me or str(payload.get("session_id") or "")
-    me = me or current_owner()
+    me = a.owner or current_owner()
     specs = [resolve(p) for p in a.project] if a.project else all_specs()
-    if a.hook:                                         # 周期性汇聚：每次收尾顺手把已收尾的条目并进去
-        for spec in specs:
-            try:
-                with Lock(spec, wait_s=2.0):
-                    _merge_locked(spec)
-            except SystemExit:
-                pass                                   # 别的会话正在写：这次不汇聚，下次再来，不拦人
     probs = [p for s in specs for p in check_one(s, me)]
     block = [p for p in probs if p.blocking]
     show = [p for p in probs if p.kind != "待汇聚"]
-    if show and not (a.hook and not block):
+    if show:
         for p in show:
             print(f"{'✗' if p.blocking else '·'} [{p.project}] {p.kind}：{p.detail}", file=sys.stderr)
     if block:
         print(f"\n本会话有 {len(block)} 处 follow-up 要收尾：用 `python tools/followup.py done` 写"
               f"（别的会话的条目只提示、不拦；CONVENTIONS §Follow-up prompt handling）。", file=sys.stderr)
-        return 2 if a.hook else 1
-    if not a.hook:
-        print(f"follow-up 日志检查通过：本会话没有要收尾的（{len(specs)} 个项目，{ENFORCE_FROM} 起；· 为其他会话或旧条目，只提示）",
-              file=sys.stderr)
+        return 1
+    print(f"follow-up 日志检查通过：本会话没有要收尾的（{len(specs)} 个项目，{ENFORCE_FROM} 起；· 为其他会话或旧条目，只提示）",
+          file=sys.stderr)
     return 0
 
 
@@ -387,7 +355,6 @@ def main(argv: list[str] | None = None) -> int:
     n.add_argument("--slug", required=True)
     n.add_argument("--instruction", required=True)
     n.add_argument("--summary", required=True)
-    n.add_argument("--stage", type=int)
     n.add_argument("--severity", choices=("low", "medium", "high"))
     n.add_argument("--artifact", action="append", default=[])
     n.add_argument("--owner", help="归属会话；缺省读 FOLLOWUP_OWNER / KIMI_CODE_SESSION_ID / CODEX_THREAD_ID 环境变量")
@@ -404,8 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("check")
     c.add_argument("project", nargs="*")
     c.add_argument("--all", action="store_true")
-    c.add_argument("--hook", action="store_true", help="Stop 钩子模式：先汇聚，再只在本会话有必须修的问题时输出并以 2 退出")
-    c.add_argument("--owner", help="以哪个会话的身份检查；缺省读钩子 stdin 的 session_id 或环境变量")
+    c.add_argument("--owner", help="以哪个会话的身份检查；缺省读环境变量")
     a = ap.parse_args(argv)
     return {"new": cmd_new, "done": cmd_done, "merge": cmd_merge, "check": cmd_check}[a.cmd](a)
 

@@ -15,6 +15,12 @@ from libs.common.eval_suite import EvalRun, EvalWorkspace, starter_workspace
 from libs.common.eval_evidence import EvalVisualGraderDefinition, EvalAssessment, EvalEvidence, PHOTO_AREA_FORMULA, BODY_OVERLAY_COUNT_FORMULA
 
 
+def _evidence_path(reference: str) -> Path:
+    """Resolve frozen evaluation references after the teaching archive moved."""
+    path = Path(reference)
+    return Path("ai_videos") / path if reference.startswith("edu_videos/") else path
+
+
 class EvalSuiteReader:
     def __init__(self, repo_root: Path) -> None:
         self.repo_root = repo_root.resolve()
@@ -134,8 +140,8 @@ class EvalSuiteReader:
         return [cast(EvalRun, self._read(path)) for path in sorted((self.runs_path / run_id / "history").glob("*.json"))]
 
     def artifact_exists(self, reference: str) -> bool:
-        path = Path(reference)
-        if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] not in {"ai_videos", "edu_videos"}:
+        path = _evidence_path(reference)
+        if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != "ai_videos":
             return False
         candidate = self.repo_root / path
         if not candidate.resolve().is_relative_to(self.repo_root / path.parts[0]):
@@ -161,8 +167,8 @@ class EvalSuiteReader:
         return sorted(items, key=lambda item: item.get("recorded_at", item.get("created_at", "")))
 
     def source(self, reference: str) -> Path:
-        relative = Path(reference)
-        if relative.is_absolute() or ".." in relative.parts or not relative.parts or relative.parts[0] not in {".audit", "specs", "edu_videos", "ai_videos", "projects"}:
+        relative = _evidence_path(reference)
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts or relative.parts[0] not in {".audit", "specs", "ai_videos", "projects"}:
             raise ValueError("证据来源必须是仓库允许范围内的相对路径")
         candidate = self.repo_root / relative
         if not candidate.resolve().is_relative_to(self.repo_root) or any(parent.is_symlink() or getattr(parent, "is_junction", lambda: False)() for parent in [candidate, *candidate.parents] if parent != self.repo_root):

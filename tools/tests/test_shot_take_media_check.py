@@ -55,6 +55,7 @@ def test_a_truncated_download_is_fetched_again_before_the_take_is_made(tmp_path:
     monkeypatch.setattr(shot_take, "make_take", fake_make_take)
     monkeypatch.setattr(shot_take, "pending_file", lambda ep_dir, key, sid: tmp_path / "pending.json")
     monkeypatch.setattr(shot_take.time, "sleep", lambda s: None)
-    rc = shot_take.wait_and_record(tmp_path, "ep1_s2_st1", "abcdef12", None, None, 0, 1, ("ep1_s2_st1\n时长：2秒\n", {}))
+    rc = shot_take.wait_and_record(tmp_path, "ep1_s2_st1", "abcdef12", None, None, 0, 1, ("ep1_s2_st1\n时长：2秒\n", {}),
+                                   meta={"stage": "draft"})
     assert rc == 0 and len(made) == 1
     assert shot_take.media_problem(made[0], 2) == ""

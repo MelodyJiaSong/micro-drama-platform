@@ -62,8 +62,25 @@ def save_catalog(path, data):
     path.write_text(json.dumps({**data, "cases": samples}))
     path.with_name("definitions.json").write_text(json.dumps(definitions))
     briefs = read_object(ROOT / SUITE / "presentation.json")
+    # The retired dialogue and the synthetic alias have no public briefs.
+    briefs["TC-0026"] = {
+        "purpose": "检验对白审查能否识别人物说出了尚未获得的信息。",
+        "input": "角色已知信息和对话原文。", "setup": "只提供本轮角色已掌握的事实。",
+        "question": "发言是否超出人物的知情范围？", "expected": "发言只使用已知信息。",
+        "observe": "与本轮信息逐句核对。", "correct": "说出已经得知的事实。", "wrong": "说出尚未得知的事实。",
+    }
+    briefs["TC-9999"] = {**briefs["TC-0026"], "purpose": "核对不同分组的对白方案是否复用了同一份样本。"}
+    briefs["st17"] = briefs["TC-0026"]  # Intentional invalid-ID mutation of the dialogue case.
+    # The video policy fixture repurposes this ID for an overlay check.
+    if any(row["id"] == "TC-0027" and row["subject"] == "video" for row in data["cases"]):
+        briefs["TC-0027"] = {
+            "purpose": "检验视频审查能否发现画面中误留的素材标签。",
+            "input": "待验收的视频镜头。", "setup": "逐镜记录素材标签出现的位置。",
+            "question": "素材名称是否出现在正片里？", "expected": "画面不保留素材标签。",
+            "observe": "按镜头核对标签出现记录。", "correct": "画面中没有标签。", "wrong": "画面残留素材名称。",
+        }
     path.with_name("presentation.json").write_text(json.dumps({
-        row["id"]: briefs.get(row["id"], briefs["TC-0027"]) for row in data["cases"]
+        row["id"]: briefs[row["id"]] for row in data["cases"]
     }))
     # Independent local grants let the synthetic tests vary graders, never the release approval file.
     scopes = read_object(path.with_name("image_scopes.json"))
@@ -199,7 +216,7 @@ def test_admission_rejects_invalid_observation_contract(tmp_path, field, value):
     assert issues and "复核候选指纹" not in issues[0]
 
 
-@pytest.mark.parametrize("bad", ["missing", "empty", "identical", "too_long", "extra"])
+@pytest.mark.parametrize("bad", ["missing", "empty", "identical", "too_long", "extra", "purpose", "input", "setup"])
 def test_case_opening_is_mandatory(tmp_path, bad):
     from libs.infrastructure.readers.case_admission__reader import check_presentation
 
@@ -207,7 +224,9 @@ def test_case_opening_is_mandatory(tmp_path, bad):
     briefs = read_object(ROOT / SUITE / "presentation.json")
     rows = [{"id": key} for key in briefs]
     entry = briefs["TC-0006"]
-    if bad == "missing":
+    if bad in {"purpose", "input", "setup"}:
+        del entry[bad]
+    elif bad == "missing":
         del briefs["TC-0006"]
     elif bad == "empty":
         entry["observe"] = " "
@@ -219,4 +238,17 @@ def test_case_opening_is_mandatory(tmp_path, bad):
         entry["hint"] = "额外字段"
     path.write_text(json.dumps(briefs), encoding="utf8")
     with pytest.raises(ValueError, match="TC-0006"):
+        check_presentation(path, rows)
+
+
+@pytest.mark.parametrize("key,source", [("TC-0053", "TC-0055"), ("TC-0055", "TC-0053"), ("TC-0054", "TC-0053")])
+def test_case_purpose_cannot_mislabel_the_input_or_copy_another_case(tmp_path, key, source):
+    from libs.infrastructure.readers.case_admission__reader import check_presentation
+
+    path = tmp_path / "presentation.json"
+    rows = list(read_object(ROOT / SUITE / "definitions.json").values())
+    briefs = read_object(ROOT / SUITE / "presentation.json")
+    briefs[key]["purpose"] = briefs[source]["purpose"]
+    path.write_text(json.dumps(briefs), encoding="utf8")
+    with pytest.raises(ValueError, match=key):
         check_presentation(path, rows)

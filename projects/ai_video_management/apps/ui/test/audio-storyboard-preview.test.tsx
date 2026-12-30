@@ -12,7 +12,7 @@ import { audioPreviewHref, previewFile, stillAt } from "../src/lib/episodePrevie
 vi.mock("../src/api", async importOriginal => ({ ...await importOriginal<typeof import("../src/api")>(), fetchFile: vi.fn() }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.restoreAllMocks(); });
 
-const TOPIC = "edu_videos/tansuo/t01_inside_a_chip";
+const TOPIC = "ai_videos/edu_videos/tansuo/t01_inside_a_chip";
 
 it.each([false, true])("shows internal episode navigation in a shared folder (source reel: %s)", async source => {
   const path = "ai_videos/test/episodes/ep01/previews/third";
@@ -325,8 +325,10 @@ it("keeps the audio clock and shows only model inputs in reference mode, includi
     ] },
     { title: "st2", image: "story2.jpg", t: 5, end: 10 },
   ] };
+  const requests = vi.spyOn(HTMLImageElement.prototype, "src", "set");
   const { container } = render(<StoryboardPlayer notes={notes} master={master} revision={4}
     seek={vi.fn()} positionTarget={vi.fn()} update={vi.fn()} />);
+  expect(requests).not.toHaveBeenCalledWith(expect.stringContaining("actor.jpg"));
   const audio = container.querySelector("audio")!;
   audio.currentTime = 3;
   fireEvent.seeked(audio);

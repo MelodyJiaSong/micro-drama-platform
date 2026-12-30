@@ -35,12 +35,12 @@ _EXCLUDED_DIRS: frozenset[str] = frozenset(
 )
 
 
-# Allowed top-level directories live in one place (follow-up 339 added `edu_videos/`).
+# Only the canonical media root is exposed.
 _ALLOWED_TOP_LEVEL: frozenset[str] = EXPOSED_TOP_LEVEL
 
 
 class ExposedTree:
-    """The webapp's read/write tree exposes ai_videos/** and edu_videos/** (libs.common.exposed_roots).
+    """The webapp's read/write tree exposes only ai_videos/** (libs.common.exposed_roots).
 
     Follow-ups 096 / 113 had added `downloaded_novels/` and `my_novel/` beside it;
     follow-up 233 took both out again with the novel browsing (their data stays
@@ -65,6 +65,8 @@ class ExposedTree:
 
     def is_inside(self, rel: str) -> bool:
         if not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel:
+            return False
+        if rel.split("/", 1)[0] not in _ALLOWED_TOP_LEVEL:
             return False
         candidate = (self._root / rel).resolve(strict=False)
         if not (candidate == self._root or self._root in candidate.parents):

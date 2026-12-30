@@ -1,6 +1,6 @@
 # Timeline Prompting 範例（時間軸提示法）
 
-在單一提示內用 `[Xs]` 時間戳分段，模型在一個 clip 內自動切鏡。每條都是可直接複製的完整提示。
+保留时间戳供分析动作节奏。正式输入见[逐镜 Schema](../../tools/schemas/seedance-prompt.schema.json)。
 
 ## 戲劇性角色登場（雨夜城市）
 ```
@@ -9,13 +9,4 @@
 [6s] Camera continues push in, now at medium shot. The figure turns their head slightly — profile barely visible. Tension holds.
 [8s] Rack focus: background city blur sharpens briefly, then returns to subject.
 Cinematic, 35mm film grain, desaturated with cold blue tones, anamorphic lens flare from streetlights.
-```
-
-## 四層結構模板（自己填）
-```
-[0s] [Shot type]: [subject + action], [camera movement], [lighting], [color/mood].
-[3s] [Shot type]: [what changes], [camera movement], [depth of field].
-[6s] [Shot type]: [next beat], [camera movement].
-[8s] [transition/rack focus/cut]: [final beat].
-[overall style line: film stock, grain, color grade, lens]
 ```

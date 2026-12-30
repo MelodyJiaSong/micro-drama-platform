@@ -1,4 +1,4 @@
-# prompt_lab — autonomous AI build prompts for Opus 4.8
+# Prompt Lab · Kimi / Codex
 
 A personal library of **copy-paste prompts** that turn Kimi / Codex into a one-shot builder.
 Every task is designed to:

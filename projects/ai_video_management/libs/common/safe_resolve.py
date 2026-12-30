@@ -12,7 +12,7 @@ _SHORT_NAME = re.compile(r"~\d")
 _EXCLUDED_TOP_LEVEL: frozenset[str] = frozenset(
     {"node_modules", ".git", ".audit", "__pycache__", ".pytest_cache", "dist", "build", ".vite"}
 )
-# Allowed top-level directories live in one place (follow-up 339 added `edu_videos/`).
+# Only the canonical media root is exposed.
 _ALLOWED_TOP_LEVEL: frozenset[str] = EXPOSED_TOP_LEVEL
 
 
@@ -24,7 +24,7 @@ class SafeResolver:
     def __init__(self, root: Path) -> None:
         self._root = root.resolve()
 
-    def resolve(self, rel: str) -> Path | None:
+    def resolve(self, rel: str, *, require_parent: bool = True) -> Path | None:
         if not isinstance(rel, str):
             return None
         if rel == "":
@@ -93,7 +93,7 @@ class SafeResolver:
         except OSError:
             return None
 
-        if not resolved.exists():
+        if require_parent and not resolved.exists():
             try:
                 parent = resolved.parent
             except (OSError, ValueError):

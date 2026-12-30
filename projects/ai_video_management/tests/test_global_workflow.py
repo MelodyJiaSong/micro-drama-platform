@@ -23,6 +23,67 @@ def setup_catalog(root: Path, sources: list[dict], discover: list[dict] | None =
     path.write_text(json.dumps({"groups": [{"id": "agents", "title": "代理"}], "sources": sources, "discover": discover or []}), encoding="utf-8")
 
 
+def test_direct_source_uses_current_registration_without_opening_unrelated_files(tmp_path: Path, monkeypatch) -> None:
+    schema = "tools/schemas/demo.schema.json"
+    entries = [{"path": schema, "group": "agents", "view": "schema"},
+               {"path": "unrelated.md", "group": "agents"}]
+    discovery = [{"glob": ".agents/*.md", "group": "agents"}]
+    setup_catalog(tmp_path, entries, discovery)
+    path = tmp_path / schema
+    path.parent.mkdir(parents=True)
+    path.write_text('{"type":"object","title":"A"}', encoding="utf-8")
+    reader = GlobalWorkflowReader(tmp_path)
+    original = reader._path
+
+    def checked(name, scope="repo"):
+        assert name != "unrelated.md"
+        return original(name, scope)
+
+    monkeypatch.setattr(reader, "_path", checked)
+    with monkeypatch.context() as local:
+        local.setattr(Path, "glob", lambda *_: pytest.fail("unrelated discovery on an explicit source"))
+        assert json.loads(reader.source("repo:" + schema)["content"])["title"] == "A"
+        path.write_text('{"type":"object","title":"B"}', encoding="utf-8")
+        assert json.loads(reader.source("repo:" + schema)["content"])["title"] == "B"
+    (tmp_path / ".agents/dynamic.md").write_text("Discovered", encoding="utf-8")
+    assert reader.source("repo:.agents/dynamic.md")["content"] == "Discovered"
+    setup_catalog(tmp_path, entries[1:], discovery)
+    with pytest.raises(FileNotFoundError):
+        reader.source("repo:" + schema)
+
+
+def test_registered_asset_schemas_match_their_original_definitions(tmp_path: Path) -> None:
+    reader = GlobalWorkflowReader(repo_root(), tmp_path)
+    sources = [s for s in reader.catalog()[1] if s.view == "schema"]
+    expected = {"drama-assets", "environment-spaces", "environment-review", "scene-assets",
+                "motion-record", "plate-receipt", "seedance-references", "seedance-compiled",
+                "seedance-prompt", "seedance-storyboard"}
+    assert {f"tools/schemas/{name}.schema.json" for name in expected} <= {s.path for s in sources}
+    for source in sources:
+        doc = reader.read_source(source)
+        assert doc["status"] == "available" and doc["format"] == "json"
+        assert json.loads(doc["content"]) == json.loads((repo_root() / source.path).read_text("utf-8"))
+
+
+def test_schema_names_do_not_unmask_configuration_values(tmp_path: Path) -> None:
+    schema = "tools/schemas/demo.schema.json"
+    config = "tools/settings.json"
+    setup_catalog(tmp_path, [{"path": path, "view": "schema", "group": "agents"} for path in (schema, config)])
+    (tmp_path / schema).parent.mkdir(parents=True)
+    for path in (schema, config):
+        (tmp_path / path).write_text(json.dumps({
+            "type": "object", "$defs": {"Environment": {"type": "object", "properties": {
+                "key": {"type": "string", "pattern": "^[a-z]+$", "default": "masked-value"},
+                "password": {"type": "string", "default": "masked-password"},
+            }}}, "environment": {"TOKEN": "masked-env"},
+        }), "utf-8")
+    reader = GlobalWorkflowReader(tmp_path)
+    for path in (schema, config):
+        text = reader.source("repo:" + path)["content"]
+        assert "masked-" not in text
+        assert ("^[a-z]+$" in text) == (path == schema)
+
+
 def test_credentials_are_hidden_in_nested_configs_and_urls() -> None:
     value = {"model": "declared-model", "mcp": {"api_key": "secret1", "auth": "secret2", "env": {"KEY": "secret3"},
         "headers": {"X-Custom": "secret4"}, "args": ["--custom", "secret5"], "command": "curl --data secret6",

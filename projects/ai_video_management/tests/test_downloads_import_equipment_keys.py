@@ -163,7 +163,7 @@ def test_leftmost_key_wins_across_equipment_prop_scene_and_character(tmp_path: P
     world = root / "ai_videos" / "d" / WORLD
     inn = world / "props" / "p15_两层石木旅店"
     _touch(inn / "asset.toml")
-    town = world / "scenes" / "bg4_闪金镇"
+    town = world / "background" / "bg4_闪金镇"
     _touch(town / "bg4_闪金镇.md", "# 闪金镇\n".encode("utf-8"))
     _drop(downloads, f"{GEN}e12-1_正面 参考 p15-1_正面.png", b"fist", age_s=50)
     _drop(downloads, f"{GEN}p15-2_侧面 参考 e12-2_侧面.png", b"inn side", age_s=40)
@@ -303,7 +303,9 @@ def test_items_are_found_by_name_at_any_depth(tmp_path: Path) -> None:
 
 def test_shot_render_quoting_an_equipment_key_stays_in_the_shot(tmp_path: Path, slot: Slot) -> None:
     root, _equipment, downloads = _drama(tmp_path, slot)
-    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "s1" / "shots" / "st3"
+    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "ep1_s1" / "shots" / "st3"
+    from tools.tests.registered_episode import register_episode
+    register_episode(shot.parents[3], [{"id": "ep1_s1", "shots": [{"id": "st1"}, {"id": "st2"}, {"id": "st3"}]}])
     _touch(shot / "prompt.txt", b"shot")
     _drop(downloads, "ep1_s1_st3 参考 e12-1_正面.mp4", b"render")
 
@@ -315,7 +317,7 @@ def test_shot_render_quoting_an_equipment_key_stays_in_the_shot(tmp_path: Path, 
 
 def test_flat_legacy_layout_routes_too(tmp_path: Path, slot: Slot) -> None:
     root = tmp_path / "repo"
-    cap = _item(slot(root / "ai_videos" / "d" / "equipment", "头") / "e2_灰_皮帽")
+    cap = _item(slot(root / "ai_videos" / "d" / "2_世界观人设" / "equipment", "头") / "e2_灰_皮帽")
     downloads = tmp_path / "Downloads"
     downloads.mkdir()
     _drop(downloads, f"{GEN}e2-1_正面.png", b"cap")

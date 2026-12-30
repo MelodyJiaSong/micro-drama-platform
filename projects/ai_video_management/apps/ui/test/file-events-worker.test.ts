@@ -27,8 +27,8 @@ it("fans out one stream to many tabs and releases it after the last tab leaves",
   const tabs = Array.from({ length: 8 }, subscriber);
   expect(Stream.instances).toHaveLength(1);
   const stream = Stream.instances[0];
-  stream.listener?.({ data: '{"paths":["edu_videos/example/script.md"]}' } as MessageEvent<string>);
-  for (const { port } of tabs) expect(port.postMessage).toHaveBeenCalledWith('{"paths":["edu_videos/example/script.md"]}');
+  stream.listener?.({ data: '{"paths":["ai_videos/edu_videos/example/script.md"]}' } as MessageEvent<string>);
+  for (const { port } of tabs) expect(port.postMessage).toHaveBeenCalledWith('{"paths":["ai_videos/edu_videos/example/script.md"]}');
   for (const tab of tabs.slice(0, -1)) tab.send("unsubscribe");
   expect(stream.closed).toBe(false);
   tabs.at(-1)!.send("unsubscribe");
@@ -53,8 +53,8 @@ it("releases a page's worker port on navigation and reconnects on return", () =>
   const b = subscribeFileChanges(() => undefined);
   expect(Shared.instances).toHaveLength(1);
   const first = Shared.instances[0].port;
-  first.onmessage?.({ data: '{"paths":["edu_videos/example/script.md"]}' } as MessageEvent<string>);
-  expect(seen).toEqual([["edu_videos/example/script.md"]]);
+  first.onmessage?.({ data: '{"paths":["ai_videos/edu_videos/example/script.md"]}' } as MessageEvent<string>);
+  expect(seen).toEqual([["ai_videos/edu_videos/example/script.md"]]);
   window.dispatchEvent(new Event("pagehide"));
   expect(first.postMessage).toHaveBeenLastCalledWith("unsubscribe");
   expect(first.close).toHaveBeenCalledOnce();

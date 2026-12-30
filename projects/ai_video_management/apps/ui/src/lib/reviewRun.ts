@@ -1,6 +1,6 @@
 // 审查单（tools/review_run.py 写的 checklist.json，存在 ai_videos/<剧>/_internal/reviews/）：每位独立审稿人一个勾，全部打勾才算审完；
-// 出片前最多循环 3 轮（chuanyue_yiri follow-up 034 / 035）；每轮收轮只记结论（已收轮），不等用户 review——用户只在出片时确认，
-// shot_take 出片前查（用户 2026-11-08）。本站只读：打勾只能由审稿人运行 `review_run.py tick`。
+// 当前独立审查默认两轮。提交视频另须核验本批清单与用户授权。
+// 本站只读，评分由审稿人本人签署。
 
 export const REVIEW_RUN_ROUTE = "/review-run";
 export const REVIEW_ITEM_ROUTE = "/review-run/item";
@@ -18,7 +18,7 @@ export interface AgentDispatch {
 }
 /** v5 一维评分：0–3 分＋证据（审稿人报告「## 评分表」，tools/review_run.py validate_scores）。 */
 export interface DimScore { score: number; evidence: string }
-/** v5 Kimi 单审的任务书、报告、派单记录与评分；旧双审记录也可读。 */
+/** v5 当前会话单审的任务书、报告、派单记录与评分；旧双审记录也可读。 */
 export interface ReviewSlot {
   slot: string; runner: string; model: string; status: "pending" | "done" | "failed"; report: string; prompt: string; agents?: AgentDispatch[];
   by?: string; ticked_at?: string; scores?: Record<string, DimScore>; findings?: Record<string, number>; rows?: number; clean?: boolean;
@@ -42,18 +42,18 @@ export interface ReviewItem {
   must?: MustCheck[]; must_result?: Record<string, string>;
   status: ItemStatus; report: string; prompt: string;
   ticked_at?: string; ticked_by?: string; agents?: (AgentDispatch & { slot?: string })[]; findings?: Record<string, number>; rows?: number; clean?: boolean; note?: string; failed_at?: string;
-  // —— v5 双审（没有 slots 的是 v2 单，照旧渲染） ——
+  // —— v5 审查记录，早期档案可能没有 slots ——
   slots?: Record<string, ReviewSlot>; rubric?: RubricDim[]; method?: string[]; model_why?: string; what?: string; problem?: string;
   ticked_by_list?: string[]; scores?: Record<string, ReconciledScore>; disputes?: string[]; audits?: string[]; judge?: ReviewJudge;
   final_scores?: Record<string, number | null>; reconciled_at?: string; done_at?: string;
 }
-/** 「待用户确认」是旧单的收轮状态，review_run.py migrate / status 会改成「已收轮」；页面也按「已收轮」显示。 */
+/** 历史状态只作展示映射。 */
 export type ReviewState = "进行中" | "已完成" | "已作废" | "已收轮" | "用户已确认出片" | "待用户确认";
 export const displayState = (s: string): string => (s === "待用户确认" ? "已收轮" : s);
 /** 收轮结论（review_run.py conclude）：可出片 / 不可出片＋理由。 */
 export interface ReviewVerdict { result: string; text: string; reasons?: string[] }
 export interface ReviewRun {
-  /** v5：名册的评分规则与裁决人（tools/review_run.py DEFAULT_SCORING / adjudicator）。 */
+  /** 评分规则及历史单据保存的审稿来源。 */
   scoring?: { scale?: Record<string, string>; evidence_rule?: string; disagreement?: string; audit?: string };
   adjudicator?: { runner: string; model: string };
   version: number; id: string; title: string; target: string; stage: string; stage_name: string; scenes: string[];
@@ -62,6 +62,12 @@ export interface ReviewRun {
   changes?: string; result?: string; concluded_at?: string; confirmed_at?: string; confirm_quote?: string;
   verdict?: ReviewVerdict; corrections?: string;
   log: { at: string; item?: string; slot?: string; event: string; by?: string; note?: string; quote?: string; log?: string }[];
+}
+
+/** Mirrors tools.review_run.current_review. Historical records are always read-only. */
+export function isCurrentReview(run: ReviewRun): boolean {
+  return run.version === 5 && run.items.length > 0 && run.items.every(({ slots, judge }) =>
+    !!slots?.a && Object.keys(slots).length === 1 && !judge && ["kimi", "codex"].includes(slots.a.runner));
 }
 
 export const CHECKLIST = "checklist.json";
@@ -95,7 +101,7 @@ export function byLaw(run: ReviewRun): [string, ReviewItem[]][] {
   return [...out.entries()];
 }
 
-/** 列表页按「集 → 一条循环链（第 1–3 轮）」分组，最新的链在前。 */
+/** 列表页按「集 → 审查链」分组，最新的链在前。 */
 export function chains(runs: { dir: string; run: ReviewRun }[]): { episode: string; chain: string; rounds: { dir: string; run: ReviewRun }[] }[] {
   const map = new Map<string, { dir: string; run: ReviewRun }[]>();
   for (const r of runs) {
@@ -109,16 +115,16 @@ export function chains(runs: { dir: string; run: ReviewRun }[]): { episode: stri
 
 export const STATE_TEXT: Record<string, string> = {
   进行中: "审查未完成：还有审稿人没打勾。全部打勾前，不能据此出片、进剪辑或交付。",
-  已完成: "本轮审完：所有审稿人都交了报告并打勾，被审材料没有变。便宜的改动改完后开下一轮（最多 3 轮），或收轮记下结论。",
+  已完成: "本轮审完。核对问题与修复证据后，按轮次上限复核或收轮。",
   已作废: "已作废：审查开始后被审材料变了，需要重开一张审查单。",
   已收轮: "已收轮：这一轮的结论已记下（见下）。",
-  用户已确认出片: "你已确认出片：这张单覆盖的场可以提交生成（材料再变会自动失效）。",
+  用户已确认出片: "已记录审查确认。生成视频仍须核验当前清单及本批授权。",
 };
 export const stateText = (s: string): string => STATE_TEXT[displayState(s)] ?? s;
 /** 出片前只需一句中性的提示：结论是可出片、又还没登记确认时才显示。 */
 export const needsShootConfirm = (run: ReviewRun): boolean =>
   displayState(run.state) === "已收轮" && run.verdict?.result === "可出片" && !run.confirm_quote;
-export const SHOOT_CONFIRM_NOTE = "出片前需用户在对话里确认（出片工具会检查）";
+export const SHOOT_CONFIRM_NOTE = "出片前须展示本批清单，由你在当前对话明确下令「出片」或本人点击清单。";
 
 export const fileHref = (path: string): string => `/file/${path.split("/").map(encodeURIComponent).join("/")}`;
 
@@ -144,7 +150,7 @@ export const itemStatusText = (i: ReviewItem): string => i.status === "done" ? "
 
 // —— 同一范围里哪张是最新的（用户 2026-11-08：「审查单我看不出来哪个是最新的」） ——
 
-/** 一张审查单的「范围」＝同一集、同一阶段、同一组场；同一范围可开几条审查链（第几次），每条链 1–3 轮。 */
+/** 一张审查单的「范围」＝同一集、同一阶段、同一组场；同一范围可开几条审查链（第几次）。 */
 export interface ScopeFields { dir: string; title: string; episode?: string; stage?: string; stage_name?: string; scenes?: string[]; created_at: string }
 export const scopeKey = (r: ScopeFields): string => [r.episode ?? "", r.stage ?? "", [...(r.scenes ?? [])].sort().join(",")].join("|");
 /** 范围的人话名：标题第二段（review_run.py scope_label：场一 / 场二到场八 / 全集）；标题不是这个格式时用场号。 */
@@ -213,12 +219,12 @@ export function navGroups(runs: NavInput[]): NavDrama[] {
 
 /** 出片前审查循环的步骤（详情页「审查流程」）。 */
 export const LOOP_STEPS = [
-  "出审查单：名册决定要哪几位审稿人、各审哪几场，每位有编号的必查项",
-  "独立审：每位审稿人在全新上下文里只看材料，报告逐条写必查项 ✓ / ✗",
-  "打勾：审稿人自己运行 review_run.py tick，作者不能代勾；失败的要记下、重派",
-  "全部打勾后看结果：便宜的改动（除 Seedance 积分外都算）直接改",
-  "开下一轮：写明改了什么，新一轮加必查项 R 复核上一轮，最多 3 轮",
-  "收轮：记下结论（可出片 / 不可出片＋理由），不等你 review；出片时你在对话里确认，出片工具会检查",
+  "按阶段和范围建单，冻结本轮材料。",
+  "每项一位独立审稿人，按维度评分并提供证据。",
+  "审稿人本人交报告并打勾，失败项保留未审状态。",
+  "汇总问题，逐项记录处理结果或不改的理由。",
+  "复核轮按 R 逐条检查上轮问题，默认最多两轮。",
+  "记录本轮结论。生成视频另行核验本批清单与授权。",
 ] as const;
 
 // —— 审稿 agent（follow-up 337）：每一步是哪个独立 agent 审的、用的什么指令和规则 ——

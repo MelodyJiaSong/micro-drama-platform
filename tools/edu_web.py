@@ -7,11 +7,11 @@
     python tools/edu_web.py check <知识点目录> [--lang en]            每句收口处截图前自检版式 → renders/[en/]web_check.log
 
 场景文件格式：一个 HTML 片段，可含 <style>、标签与 <script>。标签写 data-zh / data-en 双语；脚本用 window.EDU
-（edu_videos/_shared/design/web/runtime.js）按句排动画，最后不用自己调 done()；本期共用的构件放 scenes/web/_lib.js。数据来自 scenes/data.json
+（ai_videos/edu_videos/_shared/design/web/runtime.js）按句排动画，最后不用自己调 done()；本期共用的构件放 scenes/web/_lib.js。数据来自 scenes/data.json
 （由 scenes/data.py 算出，带断言）。图片放 assets/，在场景里写 src="img/xxx.png"。
 视频片段：<video id=… src="img/footage/x.mp4" data-start="{{t:l02}}" data-duration="{{d:l02>l03:1|6}}" data-track-index="1" muted>，
 句号时刻在搭工程时换成秒数（HyperFrames 只认写死在 HTML 里的时刻）。
-设计规范：edu_videos/_shared/design/design_system.md 与 tokens.json；字体 MiSans（免费商用，片尾 / 简介注明）。
+设计规范：ai_videos/edu_videos/_shared/design/design_system.md 与 tokens.json；字体 MiSans（免费商用，片尾 / 简介注明）。
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 import edu_video as ev  # noqa: E402
 
-DESIGN = REPO / "edu_videos" / "_shared" / "design"
+DESIGN = REPO / "ai_videos/edu_videos" / "_shared" / "design"
 WEB = DESIGN / "web"
 NODE = REPO / ".cache" / "node" / "hyperframes" / "node_modules"
 HF = NODE / ".bin" / ("hyperframes.cmd" if os.name == "nt" else "hyperframes")

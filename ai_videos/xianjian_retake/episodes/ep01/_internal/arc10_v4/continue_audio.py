@@ -2,7 +2,7 @@ from supply import *
 def job(k):
  f=cache/k/'ticket.json'
  if take(k):return True
- if f.exists():return resume(f)
+ if recorded(f):return resume(f)
  return run(k)
 if __name__=='__main__':
  HotspotReviewGate().check(cache,'pre_audio')
@@ -11,7 +11,7 @@ if __name__=='__main__':
  for k in cases:
   if take(k) or k in switch:continue
   t=cache/(k+'_el')/'ticket.json'
-  if t.exists():
+  if recorded(t):
    a=status(read(t)['request_id'])
    save(t.parent/'reconcile.json',a)
    if a['state']=='completed':replacement(k);continue

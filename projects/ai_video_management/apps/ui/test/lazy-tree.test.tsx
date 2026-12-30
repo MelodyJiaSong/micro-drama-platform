@@ -8,6 +8,9 @@ import { Sidebar } from "../src/components/Sidebar";
 import { GlobalWorkflowProvider } from "../src/components/GlobalWorkflowContext";
 import type { TreeNode } from "../src/types";
 
+// This suite exercises the project tree. Eval Suite loads its own data and has separate integration tests.
+vi.mock("../src/components/evals/EvalSuiteNav", () => ({ EvalSuiteNav: () => null }));
+
 const stub = (path: string): TreeNode => ({ type: "directory", name: path.split("/").pop()!, path, children: [], lazy: true });
 const file = (path: string): TreeNode => ({ type: "file", name: path.split("/").pop()!, path });
 
@@ -30,6 +33,17 @@ function base(): TreeNode {
 const RENDERS = "ai_videos/d/episodes/ep01/scenes/s1/shots/st1/renders";
 
 describe("lazyTree", () => {
+  it("侧栏只隐藏 AI Videos 的共享源目录", () => {
+    const tree: TreeNode = { type: "section", path: "", name: "root",
+      children: [stub("ai_videos/_shared"), stub("ai_videos/edu_videos/_shared")] };
+    const {container} = render(<MemoryRouter><GlobalWorkflowProvider>
+      <Sidebar tree={tree} currentPath="" onSelect={() => undefined} />
+    </GlobalWorkflowProvider></MemoryRouter>);
+    fireEvent.click(screen.getByText("AI Videos"));
+    expect(container.querySelector('[data-path="ai_videos/_shared"]')).toBeNull();
+    expect(container.querySelector('[data-path="ai_videos/edu_videos/_shared"]')).toBeInTheDocument();
+  });
+
   it("loads just the selected project and shares a physical shot between virtual paths", () => {
     const path = "ai_videos/d", other = "ai_videos/other", shot = RENDERS.slice(0, -8);
     const root: TreeNode = { type: "section", path: "", name: "root",
@@ -44,6 +58,10 @@ describe("lazyTree", () => {
     expect(lazyAncestors(open, RENDERS + "/v1/a.png")).toEqual([shot]);
     loaded.set(shot, { depth: 1, children: [stub(RENDERS)] });
     expect(staleAfter(root, loaded, [RENDERS + "/v1/take.mp4"])).toEqual({ base: false, dirs: [shot] });
+    const frames = path + "/2_世界观人设/_internal/render";
+    expect(staleAfter(root, loaded, [frames + "/001.png"])).toEqual({ base: false, dirs: [] });
+    const openedFrames = new Map(loaded).set(frames, {depth: 1, children: []});
+    expect(staleAfter(root, openedFrames, [frames + "/001.png"])).toEqual({ base: false, dirs: [frames] });
     expect(staleAfter(root, loaded, [other + "/episode.json"])).toEqual({ base: false, dirs: [] });
     expect(staleAfter(root, loaded, [other + "/README.md"]).base).toBe(true);
     const filled = applyLoaded(root, loaded);
@@ -52,7 +70,7 @@ describe("lazyTree", () => {
   });
 
   it("keeps parent-projected records when the physical internal folder loads", () => {
-    const path = "edu_videos/hotspots/2026-12-03/03_production/t01_topic/_internal";
+    const path = "ai_videos/edu_videos/hotspots/2026-12-03/03_production/t01_topic/_internal";
     const projected = file(`${path}/_runtime/claims.json`);
     const node = { ...stub(path), children: [projected] };
     const actual = file(`${path}/review.json`);
@@ -85,7 +103,7 @@ describe("lazyTree", () => {
   it("knows which part of the tree a batch of changes makes stale", () => {
     const loaded = new Map<string, LoadedDir>([[RENDERS, { depth: 1, children: [] }]]);
     expect(staleAfter(base(), loaded, [`${RENDERS}/take2/review.md`])).toEqual({ base: false, dirs: [RENDERS] });
-    expect(staleAfter(base(), loaded, ["ai_videos/d/episodes/ep01/filming.json"])).toEqual({ base: true, dirs: [] });
+    expect(staleAfter(base(), loaded, ["ai_videos/d/episodes/ep01/_internal/scene_shots/index.json"])).toEqual({ base: true, dirs: [] });
     expect(staleAfter(base(), loaded, ["*"])).toEqual({ base: true, dirs: [RENDERS] });
   });
 
@@ -131,6 +149,16 @@ describe("fileEvents", () => {
 });
 
 describe("Sidebar with lazy folders", () => {
+  it("shows Chinese labels but opens the original path", () => {
+    const onSelect = vi.fn();
+    const path = "ai_videos/xianjian_retake/background/yuhang/bg47_yuhang_st2.png";
+    const tree: TreeNode = { type: "section", path: "", name: "root", children: [file(path)] };
+    render(<MemoryRouter><GlobalWorkflowProvider><Sidebar tree={tree} currentPath="" onSelect={onSelect} /></GlobalWorkflowProvider></MemoryRouter>);
+    fireEvent.click(screen.getByText("AI Videos"));
+    fireEvent.click(screen.getByText("bg47_余杭_st2.png"));
+    expect(onSelect).toHaveBeenCalledWith(path);
+  });
+
   it("shows a lazy folder as expandable and asks for its contents when opened", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ groups: [], sources: [], categories: [] }), { status: 200 })));
     const onExpandLazy = vi.fn();
@@ -138,6 +166,7 @@ describe("Sidebar with lazy folders", () => {
       { type: "directory", name: "old", path: "ai_videos/old", children: [stub("ai_videos/old/assets")] }] }] };
     render(<MemoryRouter><GlobalWorkflowProvider><Sidebar tree={tree} currentPath="" onSelect={() => undefined} onExpandLazy={onExpandLazy} /></GlobalWorkflowProvider></MemoryRouter>);
     expect(fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("AI Videos"));
     await act(async () => { fireEvent.click(screen.getByText("old")); });
     const folder = screen.getByText("assets").closest('[role="treeitem"]')!;
     expect(folder.getAttribute("aria-expanded")).toBe("false");

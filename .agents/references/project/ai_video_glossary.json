@@ -191,7 +191,7 @@
       "module": "故事创作",
       "def_zh": "剧集中单独播出的一个单元，是一次观看的单位，也是本仓库文件的交付单位；开场钩住，结尾留钩子。",
       "def_en": "A single installment of a serialized work, related to the series as a chapter to a book; the unit watched in one sitting and the delivery unit of our files.",
-      "where": "episodes/epNN/（story.json、filming.json、prompts.json）",
+      "where": "episodes/epNN/（故事、_internal/scene_shots/、_internal/scene_assets.json、previews/）",
       "notes": [],
       "sources": [
         "https://en.wikipedia.org/wiki/Episode"
@@ -275,7 +275,7 @@
       "module": "影视改编",
       "def_zh": "同一地点、时间连续的一段戏。叙事树和交付树在这里相交：一场属于一集，也属于一个段落。McKee 的标准更严：一场要让人物至少一项价值发生可感知的转变。",
       "def_en": "Continuous action in one place and time. Here the narrative and delivery trees meet: a scene belongs to one episode and to a sequence. McKee adds that a scene must turn at least one value in a character's life.",
-      "where": "filming.json content.scenes[]，编号 s1、s2",
+      "where": "_internal/scene_assets.json 的 scenes，按分集标识和场号定位，如 ep01_s1",
       "notes": [
         "同一地点、不同时间算几场；平行动作通常拆成几场。",
         "场看被拍的动作是否连续，段落看叙事目标是否连续。",
@@ -295,9 +295,9 @@
       "zh_alt": "",
       "category": "asset",
       "module": "资产库",
-      "def_zh": "可复用的环境，如北郡修道院。多场可以用同一个；当场的时间、天气写在场里。",
-      "def_en": "A reusable environment such as Northshire Abbey. Many scenes may reuse one; each scene records its own time and weather.",
-      "where": "2_世界观人设/background/，编号 bg1、bg2-2",
+      "def_zh": "同一地点下的布景实例、房间或区域及其机位。跨场可复用实例，每镜登记实际空间、机位和背景。",
+      "def_en": "A site contains reusable set instances, spaces and cameras. Each shot binds its space, camera and background.",
+      "where": "_internal/asset_registry.json（环境实例与空间层级）",
       "notes": [],
       "sources": [],
       "in_graph": true,
@@ -356,9 +356,9 @@
       "zh_alt": "",
       "category": "delivery",
       "module": "影视改编",
-      "def_zh": "一段不间断的连续画面：拍摄时从开机到停机，剪辑时是两个剪切点之间的一段。本剧里默认一镜一次生成；连续几镜可以合成一个镜组一起生成（follow-up 331）。",
-      "def_en": "One uninterrupted run of footage — from camera start to stop when shooting, between two cuts when editing. In our pipeline a shot is generated on its own by default; consecutive shots may be generated together as a shot group (follow-up 331).",
-      "where": "filming.json scenes[].shots[]，编号 st1；scenes/sN/shots/stN/",
+      "def_zh": "从开机到停机，或剪辑时两个切点之间的一段连续画面。短剧按分集、场、镜定位，一镜一组。",
+      "def_en": "An uninterrupted run of footage between two cuts. Each drama shot has a unique part, scene and shot key and forms one generation group.",
+      "where": "_internal/scene_shots/ 主版与 _internal/scene_assets.json 的 shots[]，如 ep01_s1_st1",
       "notes": [
         "镜头是要拍的内容，条是这一镜拍的某一遍，机位是为拍它做的物理布置。",
         "「长焦镜」「远景」里的「镜头」指镜片或景别，与时长无关。"
@@ -377,13 +377,13 @@
       "zh_alt": "",
       "category": "delivery",
       "module": "影视改编",
-      "def_zh": "同一场内连续的一个或多个镜头，一次提交给视频模型生成，是视频生成的单位；一次生成的结果叫一条，剪辑时按镜头切点切开使用。没写镜组的镜头各自是单镜组。多镜组带一张镜组板：每个镜头一格；单镜组的镜组板每个拍点一格。",
-      "def_en": "One or more consecutive shots of a scene generated in a single call — the unit of video generation. One result is a take; the edit cuts it at the shot boundaries. Shots not listed in a group are single-shot groups. A multi-shot group carries a board with one panel per shot.",
-      "where": "filming.json scenes[].groups[]（{id: g2, shots: [st4…]}）；scenes/sN/groups/gN/（board.png、资料包、drafts、renders）；预览页 /group-preview",
+      "def_zh": "视频生成的单位。每组对应主版的一镜，含本镜的提示词、走位和实传参考。一个镜头可有多次试拍。",
+      "def_en": "The unit of video generation. Each group covers exactly one shot of the primary storyboard and records its prompt, staging and references.",
+      "where": "_internal/scene_reviews/<分集_场>/shot_inputs.json 绑定的正式输入 seedance.groups[]",
       "notes": [
-        "不跨场；总长不超过模型一次生成上限（Seedance 2.5 为 30 秒）；默认一镜一组。",
-        "「镜组」是本项目用语，不是通行影视术语；没有用「段落」（sequence，场之上的叙事单元）、「条」（take）与「分镜」（storyboard，指 filming.json）以免混淆。",
-        "dota_yingxiong 剧级先试（follow-up 331），工具支持对其他剧可选、默认不变。"
+        "组 id 与主版镜头的 productionKey 一致，分集、场号、镜号缺一不可。",
+        "试拍变体列在 alternatives 内，仍对应同一镜。每批实际生成须分别核验清单和授权。",
+        "每次生成的成品称为一条。每镜按镜头设计核对实际参考与相邻镜的接点。"
       ],
       "sources": [],
       "in_graph": true,
@@ -397,9 +397,9 @@
       "zh_alt": "次、生成版本",
       "category": "delivery",
       "module": "Prompt 编译与出片",
-      "def_zh": "同一镜头（或镜组）的某一遍：实拍时是从开机到喊「卡」的一次录制；本剧里是一次生成结果。一个镜头可以有多条，选一条进剪辑。",
+      "def_zh": "同一镜头的一次实拍或生成结果。一个镜头可以有多条，按剪辑需要选用。",
       "def_en": "One recorded attempt of a shot, from roll to cut; in our pipeline, one generated result. A shot may have several takes, and one is chosen for the edit.",
-      "where": "scenes/sN/shots/stN/{drafts,renders}/；镜组在 scenes/sN/groups/gN/{drafts,renders}/",
+      "where": "scenes/<分集_场>/shots/<镜号>/{drafts,renders}/",
       "notes": [
         "中文片场写法「X 场 X 镜 X 次（条）」，未找到权威辞典核实。"
       ],
@@ -459,9 +459,9 @@
       "zh_alt": "",
       "category": "asset",
       "module": "资产库",
-      "def_zh": "人物的立绘、三视图、识别标签与声样，跨集复用。",
-      "def_en": "A character's portrait, turnaround, identity tag and voice sample, reused across episodes.",
-      "where": "2_世界观人设/characters/c1_Aaron/",
+      "def_zh": "按人物与版本登记的角色包，包含人物整卡与声样，每镜明确选包。",
+      "def_en": "A versioned character package with a character card and voice sample, selected per shot.",
+      "where": "_internal/asset_registry.json（CharacterPackage）",
       "notes": [],
       "sources": [],
       "in_graph": true,
@@ -475,9 +475,9 @@
       "zh_alt": "",
       "category": "artifact",
       "module": "Prompt 编译与出片",
-      "def_zh": "镜头的完整身份，如 ep1_s2_st3：prompt 首行、下载文件归位都靠它。",
-      "def_en": "A shot's full identity, such as ep1_s2_st3; it is the prompt's first line and routes downloaded files.",
-      "where": "1.3.1.2 固定规则",
+      "def_zh": "镜头的完整身份，如 ep01_s2_st3，分集、场、镜三者共同确定。",
+      "def_en": "A shot identifier that includes its part, scene and local shot number, e.g. ep01_s2_st3.",
+      "where": "_internal/scene_assets.json（productionKey）",
       "notes": [],
       "sources": [],
       "in_graph": true,
@@ -493,7 +493,7 @@
       "module": "Prompt 编译与出片",
       "def_zh": "由一个镜头的分镜确定性编译出的生成指令，一镜一条。",
       "def_en": "The generation instruction deterministically compiled from one shot's filming entry; one per shot.",
-      "where": "prompts.json；scenes/sN/shots/stN/prompt.txt",
+      "where": "previews/ 中本场正式输入的 seedance.groups[].promptSpec 和 promptPath",
       "notes": [],
       "sources": [],
       "in_graph": true,
@@ -507,9 +507,9 @@
       "zh_alt": "机位设置",
       "category": "delivery",
       "module": "影视改编",
-      "def_zh": "拍一个镜头所需的物理布置：摄影机位置与运动、灯光、演员站位。重新架机或改灯算新机位。本剧没有实体机位，对应分镜 camera 里的机位描述。",
-      "def_en": "The physical arrangement needed to film a shot: camera position and movement, lighting, actor marks. Moving the camera or relighting makes a new setup. In AI generation it maps to the camera description in the filming entry.",
-      "where": "filming.json shots[].camera",
+      "def_zh": "拍摄一镜所需的布置，包括摄影机位置与运动、灯光和演员站位。重新架机或改灯算新机位。短剧以本镜选用的空间与机位为准。",
+      "def_en": "The camera, lighting and actor positions for a shot. Moving the camera or relighting creates a new setup. A drama shot references a specific space and camera.",
+      "where": "_internal/scene_assets.json 的 shots[].environment.production.camera 与正式输入 promptSpec.shots[0].camera",
       "notes": [
         "只改演员走位通常算新的一条，不算新机位；两台机器同时拍是两个镜头、一个机位。"
       ],
@@ -527,9 +527,9 @@
       "zh_alt": "分镜头脚本、镜头表",
       "category": "artifact",
       "module": "影视改编",
-      "def_zh": "把影片画面按镜头事先规划下来：分镜画出拍什么、为什么，镜头表列出每镜的角度、运动、景别与灯光。本剧的 filming.json 同时承担两者。",
-      "def_en": "Pre-visualization of the film shot by shot: a storyboard illustrates what and why, a shot list specifies each shot's angle, movement, size and lighting. Our filming.json plays both roles.",
-      "where": "episodes/epNN/filming.json",
+      "def_zh": "分镜说明每镜要拍的画面和目的，镜头表列出角度、运动、景别与灯光。以分集主版的镜序为准，并逐镜关联选包和机位。",
+      "def_en": "A storyboard illustrates the intended images. A shot list specifies angle, movement, framing and lighting. The primary storyboard determines shot order and links each shot to its selected assets and camera.",
+      "where": "episodes/epNN/_internal/scene_shots/ 与同级 scene_assets.json",
       "notes": [
         "「分镜头脚本」在国内常指表格式文字分镜，更接近镜头表。"
       ],
@@ -909,7 +909,7 @@
       "to": "background",
       "type": "references",
       "card": "N:1",
-      "zh": "多场复用同一环境；一场至多绑一个"
+      "zh": "多场可复用环境实例，场内转场显式绑定切换镜头"
     },
     {
       "from": "shot",
@@ -1013,15 +1013,15 @@
       "from": "shot_group",
       "to": "shot",
       "type": "contains",
-      "card": "1:N",
-      "zh": "一个镜组含本场连续的一个或多个镜头"
+      "card": "1:1",
+      "zh": "一个生成组对应分集主版的一镜"
     },
     {
       "from": "shot_group",
       "to": "take",
       "type": "contains",
       "card": "1:N",
-      "zh": "一个镜组可生成多条，按镜头切点切开进剪辑"
+      "zh": "一镜可以有多条，按实际剪辑选用"
     }
   ],
   "timelines": [

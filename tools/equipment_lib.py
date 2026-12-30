@@ -93,14 +93,6 @@ class Config:
     tiers: tuple[Tier, ...]
     categories: tuple[Category, ...] = ()
 
-    def engine_for(self, r: "Row") -> str:
-        """这件的三视图走哪家（equipment.toml [meta] elevenlabs_categories / elevenlabs_min_tier）；其余一律即梦。"""
-        cats = self.meta.get("elevenlabs_categories", [])
-        floor = self.meta.get("elevenlabs_min_tier")
-        if floor and r.category in cats and self.tier(r.tier).rank >= self.tier(floor).rank:
-            return "elevenlabs"
-        return "dreamina"
-
     @property
     def digits(self) -> tuple[int, ...]:
         """键的各段位数：有分类层是 (分类, 槽位, 序号)，没有是 (槽位, 序号)——[meta] key_digits。"""

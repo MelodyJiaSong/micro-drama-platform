@@ -1,3 +1,4 @@
+import { PageNavigation } from "./PageNavigation";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { mediaUrl } from "../api";
@@ -75,10 +76,10 @@ export function MapRegionsPage(): JSX.Element {
     </section>
     {data.navigation && <details><summary>整张地图 · 展开通行、高低地与树木研究</summary><MapNavigationPanel path={path} source={data.navigation} revision={revision} /></details>}
     <div className="map-regions-layout">
-      <nav className="map-regions-tree" aria-label="地图资产层级"><strong>整张地图</strong><label>查找区域或资产<input value={query} onChange={e => setQuery(e.target.value)} placeholder="泉水、bg25、R2…" /></label>
+      <PageNavigation><nav className="map-regions-tree" aria-label="地图资产层级"><strong>整张地图</strong><label>查找区域或资产<input value={query} onChange={e => setQuery(e.target.value)} placeholder="泉水、bg25、R2…" /></label>
         {data.groups.map(g => <details key={g.id} open><summary onClick={() => { const first = data.regions.find(r => r.parent === g.id); if (first) select(first.id); }}><span style={{ color: g.color }}>●</span> {g.id} {g.name}</summary>{filtered.filter(r => r.parent === g.id).map(r => <button key={r.id} aria-current={r.id === region.id ? "page" : undefined} onClick={() => select(r.id)}><b>{r.id}</b> {r.name}<small>{r.asset_id} · {r.views.filter(v => v.file).length}/{r.views.length} 图</small></button>)}</details>)}
         {!filtered.length && <p>没有匹配区域。</p>}
-      </nav>
+      </nav></PageNavigation>
       <main className="map-regions-content">
         <article ref={detail} className="map-region-detail" aria-label="区域详情">
           <p className="map-region-breadcrumb">整图 / {group.id} {group.name} / {region.id}</p><h2>{region.id} {region.name} <small>{region.asset_id}</small></h2><p>{region.note}</p>

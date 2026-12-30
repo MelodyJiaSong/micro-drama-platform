@@ -5,28 +5,26 @@
     python tools/gen_equipment.py build  <路径>        # 闸门 → 按 registry 建 / 搬目录 → 写卡、装备表 md、索引 → 回读
     python tools/gen_equipment.py lint   <路径> --item <暂存 item.toml> --name 名 --slot 槽 --tier 档 --category 类   # 没领号的卡先查
     python tools/gen_equipment.py check  <路径> [--only e5101,e5102]   # 只跑闸门，不写盘；--only 只查这几件（不看装备表）
-    python tools/gen_equipment.py images <条目目录或 equipment…> [--force] [--only e5110,e5111] [--shard 0/4] [--only-engine elevenlabs]   # 引擎逐件定（follow-up 027）
+    python tools/gen_equipment.py images <条目目录或 equipment…> [--force] [--only e5110,e5111] [--shard 0/4] [--engine auto|codex|elevenlabs]
 
 出处（rule 4i ①：一样东西只一个出处，这里只拼装不抄写）：
 - 名字 / 槽位 / 品质 ← `registry.toml`；形制与 prompt 素材 ← 各条目 `item.toml`；
 - 陈列方式、空槽反向声明、品质做工语法 ← `equipment.toml`；
-- 渲染串与负向基线 ← `equipment.toml [meta]` 指向的 style_guide 标题下第一个 ```text 围栏；
+- 渲染串与负向基线来自剧级 `workflow.json` 的 `prompt.style` 与 `prompt.negatives`。
 - 谁在哪一段穿 ← `loadouts/*.toml`（卡上的「谁穿」由它反推）。
 卡、`loadouts/*.md`、`equipment_index.md` 都是生成物，手改无效。
 
 prompt 纪律：**世界内专名（物品原名）不进 prompt**，prompt 只用 item.toml 的 `noun`（「一把双手锤」）——
 物品名多是 IP 专名（concept C3 黄级）；正面图纯文字自由生成、零参考图，侧 / 背只挂正面图（rule 4e ①）；
 出图 prompt 不写「相机 / 摄影机 / 镜头架」（W13）；装备本体不自发光，除非原典模型自带特效（item.toml `effect`）。
-出图沿用 props 的做法：正 / 侧 / 背三张、侧背挂正面图；引擎按 `tools/image_engine.py`（follow-up 238）：
-auto ＝ Codex 内置出图 → ElevenLabs，前一家明确失败才换下一家；图片不用即梦（follow-up 270，即梦只用于视频）；
-`Config.engine_for` 的旧分组（follow-up 027）只用于 `--only-engine` 分批与卡的字数检查。`--engine X` 显式点名时整批只用 X。
+出图使用 `tools/image_engine.py`。默认仅 Codex。ElevenLabs 需用户明确授权并显式点名。
+每个视角只提交一次，失败或结果不明时记录并继续处理其他条目。
 """
 from __future__ import annotations
 
 import argparse
 import importlib
 import json
-import time
 import io
 import re
 import shutil
@@ -35,7 +33,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import equipment_lib as el  # noqa: E402
-from tools import dreamina_image as dm  # noqa: E402  PROMPT_MAX 的唯一出处（即梦服务端硬限）
 from tools import image_engine as ie  # noqa: E402  出图引擎枚举的唯一出处（rule 4l）
 
 FENCE = "`" * 3
@@ -46,7 +43,7 @@ CAMERA_WORDS = ("相机", "摄影机", "镜头架")
 GAME_IMAGE_SOURCES = ("zamimg", "wowhead", "classicdb", "nfuwow", "twinhead", ".audit", "webthumbs")
 # 侧 / 背字段写死绝对方位，往往正好就是正面的朝向，于是派生图成了正面的复制（W21-QA r2 / r4 各踩了十几次）——只许写相对说法
 ABSOLUTE_POS = re.compile(r"画面(?:的)?(?:右上|左上|右下|左下|左侧|右侧|左边|右边)")
-# 即梦没有负向通道：「无护鼻 / 没有刻纹 / 没有裙甲」会把护鼻、刻纹、裙甲画出来（W21-QA r4）——正面只写有什么
+# 「无护鼻 / 没有刻纹 / 没有裙甲」会把护鼻、刻纹、裙甲画出来（W21-QA r4）——正面只写有什么
 NAMED_ABSENCE = re.compile(r"(?:没有|无)(?:护鼻|刻纹|花纹|纹饰带|裙甲|面甲|羽饰|护颈|第二|尖刺|宝石|文字|刻字|铭文|五官|手臂|手指|把手|臂带)")
 # 槽位陈列串进每一张正面 prompt，更严：连「没有衣服 / 人台 / 头」也不许（单卡的「空手套，里面没有手」是 rule 4m ⑦③ 的既定写法，不在此列）
 DISPLAY_ABSENCE = re.compile(r"(?:没有|无)(?:[^，。；、\s]{0,2})(?:五官|衣服|人台|头|手臂|手指|手|把手|臂带|护鼻|刻纹|花纹|宝石)")
@@ -55,9 +52,8 @@ BACKDROP = "纯中性灰无缝背景，无地面、无投影面、无环境元�
 DERIVED_CLOSE = ("纯中性灰无缝背景，无地面、无投影面、无环境元素；均匀柔和的散射光，物体下方没有投影，没有戏剧光；"
                  "保持与参考图相同的轻微俯角，单主体居中、完整入画不裁切；画面里没有任何人物、手、文字、水印。")
 NO_GLOW = "本体不发光，没有任何光效"
-EL_PROMPT_MAX = 3000        # ElevenLabs 那一路（蓝档及以上武器）的单块上限：没有即梦的 1600 字硬限，留足写细节的余地
 ERA = "中世纪手工缝制与手工锻打的制品，没有任何现代工业做法"
-# 侧 / 背挂正面图作参考时，即梦爱照搬参考图的构图（W21-QA r1：35 件里十几件侧背是正面的复制）——转角写成硬性要求
+# 侧 / 背挂正面图作参考时，常照搬参考图的构图（W21-QA r1：35 件里十几件侧背是正面的复制）——转角写成硬性要求
 TURN = {1: "画面必须和参考图明显不同：物体整体转过 90°，参考图里朝向画面的那一大面在这张里只剩侧棱与厚度，不得照搬参考图的角度与构图。",
         2: "画面必须和参考图明显不同：这是物体的另一面，整件与参考图左右对调，参考图朝左的部分这里朝右，不得照搬参考图的角度与构图。"}
 
@@ -71,14 +67,6 @@ def display(slot: el.Slot, sp: dict) -> str:
 
 # ─────────────────────────── 出处 ───────────────────────────
 
-def _fence_after(text: str, heading: str, src: Path) -> str:
-    i = text.find(heading)
-    if i < 0:
-        raise SystemExit(f"{src} 里找不到「{heading}」")
-    a = text.index(FENCE + "text\n", i) + len(FENCE + "text\n")
-    return "".join(text[a:text.index("\n" + FENCE, a)].split("\n"))
-
-
 class Drama:
     """一部剧的装备库：配置、编号、条目、装备表，外加渲染串 / 负向基线 / 专名闸门。"""
 
@@ -86,18 +74,12 @@ class Drama:
         self.root = el.equipment_root(anywhere)
         self.cfg = el.config(self.root)
         m = self.cfg.meta
-        sg = (self.root / m["style_guide"]).resolve() if m.get("style_guide") else None
-        if sg is not None and sg.is_file():
-            text = sg.read_text(encoding="utf-8")
-            self.style = _fence_after(text, m["style_heading"], sg)
-            self.neg_base = _fence_after(text, m["negative_heading"], sg)
-        else:     # 六模块剧（follow-up 229）：全剧画风与负面词唯一维护在剧的 workflow.json `prompt`
-            wf = next((d / "workflow.json" for d in self.root.parents if (d / "workflow.json").is_file()), None)
-            prompt = json.loads(wf.read_text(encoding="utf-8")).get("prompt", {}) if wf else {}
-            if not prompt.get("style") or not prompt.get("negatives"):
-                raise SystemExit(f"{sg} 不在，剧的 workflow.json 也没有 prompt.style / prompt.negatives：渲染串无出处")
-            self.style = prompt["style"]
-            self.neg_base = "画面文字，字幕，水印，logo，" + prompt["negatives"]   # 视频编译器自带这几项，图片 prompt 要自己写
+        wf = next((d / "workflow.json" for d in self.root.parents if (d / "workflow.json").is_file()), None)
+        prompt = json.loads(wf.read_text(encoding="utf-8")).get("prompt", {}) if wf else {}
+        if not prompt.get("style") or not prompt.get("negatives"):
+            raise SystemExit(f"{self.root} 所属剧缺少 workflow.json 的 prompt.style 或 prompt.negatives")
+        self.style = prompt["style"]
+        self.neg_base = "画面文字，字幕，水印，logo，" + prompt["negatives"]
         self.gate = importlib.import_module(m["gate"]) if m.get("gate") else None
         self.rows = el.registry(self.root)
         self.loadouts = [el.loadout(self.root, p.stem) for p in el.loadout_paths(self.root)]
@@ -198,7 +180,7 @@ def card(d: Drama, r: el.Row, sp: dict) -> str:
 | 来源 | {_clean(sp.get('source', '—'))} |{(chr(10) + '| 原典描述与传说 | ' + _clean(sp['lore']) + ' |') if sp.get('lore') else ''}
 | 谁穿 / 哪一段 | {'；'.join(who)} |
 | 事实 | {facts} |
-| 出图引擎 | Codex 内置出图 → ElevenLabs（auto，follow-up 270；图片不用即梦） |
+| 出图引擎 | 默认 Codex。经用户明确允许才可指定 ElevenLabs，失败不自动更换。 |
 | 外观依据 | {sp.get('basis', '—')}（{sp.get('confidence', '—')}） |{chr(10) + '| ⚠ 图的已知偏差 | ' + _clean(sp['known_issue']) + '（出图 3 次后仍在，待人工挑图或手修） |' if sp.get('known_issue') else ''}
 
 ## 锁定描述符
@@ -255,9 +237,6 @@ def card_errors(d: Drama, r: el.Row, body: str) -> list[str]:
     if heads != [f"{r.key}-{v}" for v in VIEWS]:
         errs.append(f"{r.key} 三块 prompt 的首行应是 {r.key}-1_正面 / -2_侧面 / -3_背面，实为 {heads}")
     for b in blocks:
-        n = len("\n".join(b.split("\n")[1:]).strip())
-        if n > (EL_PROMPT_MAX if d.cfg.engine_for(r) == "elevenlabs" else dm.PROMPT_MAX):
-            errs.append(f"{b.split(chr(10))[0]} prompt {n} 字 > {d.cfg.engine_for(r)} 上限")
         hit = d.banned(b)
         if hit:
             errs.append(f"{b.split(chr(10))[0]} prompt 含禁词：{'、'.join(sorted(set(hit))[:6])}")
@@ -270,7 +249,7 @@ def card_errors(d: Drama, r: el.Row, body: str) -> list[str]:
         if head.endswith(("2_侧面", "3_背面")) and ABSOLUTE_POS.search(b):
             errs.append(f"{head} 写死了绝对方位「{ABSOLUTE_POS.search(b).group(0)}」——派生图会照抄正面；改成「与参考图左右对调」一类相对说法")
         if head.endswith("1_正面") and NAMED_ABSENCE.search(b):
-            errs.append(f"{head} 点名了不该有的东西「{NAMED_ABSENCE.search(b).group(0)}」——即梦没有负向通道，会照画；改成正面写实际有什么，负向放负面词块")
+            errs.append(f"{head} 点名了不该有的东西「{NAMED_ABSENCE.search(b).group(0)}」——改成正面写实际有什么，负向放负面词块")
         if el.HEX.search(b) or "**" in b:
             errs.append(f"{b.split(chr(10))[0]} prompt 含 hex 或 markdown 粗体")
     return errs
@@ -366,7 +345,7 @@ def gates(d: Drama) -> list[str]:
     for s in d.cfg.slots:
         hit = DISPLAY_ABSENCE.search(s.display)
         if hit:
-            errs.append(f"equipment.toml 槽位「{s.name}」的 display 点名了「{hit.group(0)}」——即梦没有负向通道，只写实际有什么")
+            errs.append(f"equipment.toml 槽位「{s.name}」的 display 点名了「{hit.group(0)}」——只写实际有什么")
     # 做工串同理（029 验图：白档盾「铆钉规整，没有纹章」让素面钢盾满边长铆钉）：品质档的 positive 与各材质族串也逐字进正面
     for t in d.cfg.tiers:
         for label, text in [("positive", t.positive)] + [(f"family.{k}", v) for k, v in t.family.items()]:
@@ -440,131 +419,40 @@ def build(anywhere: str, write: bool) -> int:
     return 0
 
 
-# 三视图设定图（029 试验）：侧 / 背挂正面图作参考时，即梦照抄参考图构图（验图里一半以上的毛病）；
-# 一张横幅里并排画正 / 侧 / 背，模型同时画三个角度，侧面才真的转过去，三格也天然是同一件。
-# 试验三件里腰带、护肩有效、镐无效；但实战 18 件护甲第 3 次只过 1 件（成对装备只画一只——当时漏了陈列行，已补；
-# 裁图偶尔带进分隔线；背面仍有照抄）——不是默认路线，只作参考图路线的备选。
-SHEET_KEEP = ("主体", "尺寸", "配色", "材质", "纹饰", "使用痕迹", "辨识点", "光", "陈列", "渲染样式")
-SHEET_HEAD = ("同一件物品的三视图设定图，横幅画面从左到右并排三个等大的区域，三个区域之间各有一条细细的竖直分隔线，"
-              "三个区域里是同一件东西、同样的大小比例、配色、磨损与细节，成对的装备（靴、手套、护腕、护肩）每个区域都画完整的一对：\n"
-              "左边是正面，四分之三俯视；中间是整件绕竖直轴转过 90° 的正侧面，只看到它的侧棱与厚度；"
-              "右边是整件转过 180° 的背面，看到另一面的结构。三个视角的物件底边对齐、大小一致，彼此之间留出宽宽的灰色空隙；"
-              "纯中性灰无缝背景，均匀柔和的散射光，物体下方没有投影；画面里只有这件物品的三个视角。")
-
-
-def sheet_prompt(d: Drama, r: el.Row, sp: dict) -> str:
-    rows = [x for x in front_prompt(d, r, sp).split("\n\n")[1:] if re.split(r"[:（]", x, 1)[0] in SHEET_KEEP]
-    return SHEET_HEAD + "\n" + "\n".join(rows)
-
-
-def split_sheet(sheet: Path, outs: list[Path]) -> None:
-    """横幅设定图 → 三张方图：找两条竖分隔线（找不到按三等分），每格按背景色裁出物体、补成正方形。"""
-    import numpy as np
-    from PIL import Image
-    im = Image.open(sheet).convert("RGB")
-    a = np.asarray(im).astype(float)
-    g = a.mean(axis=2)
-    h, w = g.shape
-    col, sd = g.mean(axis=0), g.std(axis=0)
-    jump = np.zeros(w)
-    jump[8:-8] = np.abs(col[8:-8] - (col[:-16] + col[16:]) / 2)
-    jump[sd > 8] = 0
-    cuts = []
-    for lo, hi, dflt in ((0.2, 0.45, w / 3), (0.55, 0.8, 2 * w / 3)):
-        s, e = int(lo * w), int(hi * w)
-        c = s + int(np.argmax(jump[s:e]))
-        cuts.append(c if jump[c] > 3 else int(dflt))
-    edges = [0, *cuts, w]
-    for i, out in enumerate(outs):
-        x0, x1 = edges[i] + (50 if i else 0), edges[i + 1] - (50 if i < 2 else 0)   # 分隔带常有几十像素宽、带渐变
-        p = a[:, x0:x1]
-        mid = slice(p.shape[1] // 5, p.shape[1] * 4 // 5)          # 背景色取中段上下沿：两侧可能压着分隔带
-        bg = np.median(np.concatenate([p[:12, mid].reshape(-1, 3), p[-12:, mid].reshape(-1, 3)]), axis=0)
-        flat = p.mean(axis=2).std(axis=0) < 5                        # 整列一色的竖条＝分隔带或空背景，不是物体
-        p = p.copy()
-        p[:, flat & (np.abs(p.mean(axis=2).mean(axis=0) - bg.mean()) > 8)] = bg   # 分隔带涂成背景，免得裁进边上
-        mask = np.abs(p - bg).max(axis=2) > 22
-        mask[:, flat] = False
-        ys, xs = np.nonzero(mask)
-        if len(xs) == 0:
-            raise RuntimeError(f"{sheet.name} 第 {i + 1} 格里找不到物体")
-        pad = int(0.06 * max(ys.max() - ys.min(), xs.max() - xs.min()))
-        box = (max(0, xs.min() - pad), max(0, ys.min() - pad), min(p.shape[1], xs.max() + pad), min(h, ys.max() + pad))
-        crop = Image.fromarray(p.astype("uint8")).crop(box)
-        side = max(crop.size)
-        sq = Image.new("RGB", (side, side), tuple(int(v) for v in bg))
-        sq.paste(crop, ((side - crop.size[0]) // 2, (side - crop.size[1]) // 2))
-        sq.save(out)
-
-
-def do_sheet(a, force: bool) -> None:
-    """缺任何一张视图（或 --force）就出一张设定图、裁成三张，三张一起换——侧背与正面出自同一次生成，才是同一件。"""
+def images(paths: list[str], engine: str, force: bool, only: set[str], shard: tuple[int, int] = (0, 1)) -> int:
     from tools import gen_bg_assets as ba
-    views = [a.dir / f"{a.key}-{v}.png" for v in VIEWS]
-    if all(v.is_file() for v in views) and not force:
-        return
-    prompt = sheet_prompt(a.drama, a.row, a.drama.spec(a.row))
-    if len(prompt) > dm.PROMPT_MAX:
-        raise RuntimeError(f"{a.key} 设定图 prompt {len(prompt)} 字 > 即梦 {dm.PROMPT_MAX}")
-    t0 = time.time()
-    url, cost = ba._dm_submit(prompt, [], ratio="21:9", wait_s=900, target=a.dir / f"{a.key}-0_三视图.png")
-    sheet = a.dir / f"{a.key}-0_三视图.png"
-    dm.download(url, sheet)
-    split_sheet(sheet, views)
-    a.log(dreamina_sheet=cost)
-    print(f"  ✓ {sheet.name} → 三张  {time.time() - t0:.0f}s", flush=True)
 
-
-def images(paths: list[str], engine: str, force: bool, only: set[str], shard: tuple[int, int] = (0, 1), passes: int = 5,
-           only_engine: str = "", sheet: bool = False) -> int:
-    from tools import gen_bg_assets as ba   # 出图的唯一实现（即梦 / ElevenLabs、重试、日志）；这里只换「资产在哪」
+    selected = ie.resolve(engine)
+    k, n = shard
+    if not 0 <= k < n:
+        raise SystemExit(f"分片范围无效 {k}/{n}")
 
     class Item(ba.Asset):
         def __init__(self, dirp: Path, key: str) -> None:   # noqa: D401 — 不读 asset.toml
             self.dir, self.key, self.spec = dirp, key, {}
             self.card = dirp / f"{dirp.name}.md"
             self.log_p = dirp / "gen_log.json"
-            self.engine = ""
-            self.row: el.Row | None = None
-            self.drama: Drama | None = None
 
-    todo: list[Item] = []
-    for p in paths:
-        root = el.equipment_root(p)
-        cfg = el.config(root)
-        drama = Drama(p) if sheet else None
-        for r in el.registry(root):
-            dirp = el.find(root, r.key)
-            if dirp is None or (only and r.key not in only):
+    todo: dict[Path, Item] = {}
+    for path in paths:
+        root = el.equipment_root(path)
+        for row in el.registry(root):
+            if only and row.key not in only:
                 continue
-            eng = engine or ie.AUTO   # follow-up 341：auto ＝ 只用 Codex（ElevenLabs 须用户允许）；engine_for 只剩 --only-engine 分批用
-            if only_engine and cfg.engine_for(r) != only_engine:
-                continue
-            if Path(p).resolve() in (root, dirp, dirp.parent):
-                it = Item(dirp, r.key)
-                it.engine, it.row, it.drama = eng, r, drama
-                todo.append(it)
-    k, n = shard
-    todo = [a for i, a in enumerate(sorted(todo, key=lambda a: int(a.key[1:]))) if i % n == k]
-    # 一件失败（即梦 502 / 上传超时）只记下、接着出下一件；整轮出完隔一会儿再补跑失败的，已落盘的视图自动跳过
-    for n_pass in range(passes):
-        failed = []
-        for a in todo:
-            print(f"· {a.key} {a.dir.name}  [{a.engine}]", flush=True)
-            try:
-                if sheet and a.engine == ie.DREAMINA:
-                    do_sheet(a, force if n_pass == 0 else False)
-                else:
-                    ba.do_images(a, a.engine, force if n_pass == 0 else False)
-            except Exception as e:     # noqa: BLE001 — 服务端错误不该拖垮整个分片
-                print(f"  ✗ {a.key}：{str(e)[:200]}", flush=True)
-                failed.append(a)
-        if not failed:
-            return 0
-        todo = failed
-        print(f"— 第 {n_pass + 1} 轮后 {len(failed)} 件失败：{'、'.join(a.key for a in failed)}；90 秒后补跑", flush=True)
-        time.sleep(90)
-    return 1
+            folder = el.find(root, row.key)
+            if folder is not None and Path(path).resolve() in (root, folder, folder.parent):
+                todo[folder.resolve()] = Item(folder, row.key)
+    failed = []
+    for item in sorted(todo.values(), key=lambda a: int(a.key[1:]))[k::n]:
+        print(f"· {item.key} {item.dir.name}  [{selected}]", flush=True)
+        try:
+            ba.do_images(item, selected, force)
+        except (Exception, SystemExit) as exc:
+            print(f"  ✗ {item.key}：{str(exc)[:200]}", flush=True)
+            failed.append(item.key)
+    if failed:
+        print(f"未完成 {len(failed)} 件，核对请求记录与实际结果后再处理 {'、'.join(failed)}", flush=True)
+    return int(bool(failed))
 
 
 def main() -> int:
@@ -572,16 +460,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=("build", "check", "images", "lint"))
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--engine", default="", choices=("",) + ie.CHOICES,
+    ap.add_argument("--engine", default=ie.AUTO, choices=ie.CHOICES,
                     help="默认 auto ＝ 只用 Codex（follow-up 341；ElevenLabs 须用户允许；图片不用即梦）；显式点名则整批只用它")
-    ap.add_argument("--only-engine", default="", choices=("", ie.DREAMINA, ie.ELEVENLABS),
-                    help="只出 equipment.toml [meta] 旧分组判定为这一家的条目（分批并发时用；引擎本身仍按 --engine）")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="", help="只出这些键，逗号分隔")
     ap.add_argument("--shard", default="0/1", help="k/n：只做第 k 份（共 n 份），多进程并发时各拿不相交的一份")
-    ap.add_argument("--passes", type=int, default=5, help="失败件最多补跑几轮")
-    ap.add_argument("--sheet", action="store_true",
-                    help="（已停用：只对即梦生效，follow-up 270 起图片不用即梦）显式 --engine dreamina 时改走三视图设定图：一张横幅并排正 / 侧 / 背，裁成三张、三张一起换（029：护甲有效，扁长武器无效）")
     ap.add_argument("--item", default="", help="lint：暂存区 item.toml 路径")
     ap.add_argument("--name", default="")
     ap.add_argument("--slot", default="")
@@ -590,7 +473,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.step == "images":
         k, n = (int(x) for x in a.shard.split("/"))
-        return images(a.paths, a.engine, a.force, {k for k in a.only.split(",") if k}, (k, n), a.passes, a.only_engine, a.sheet)
+        return images(a.paths, a.engine, a.force, {k for k in a.only.split(",") if k}, (k, n))
     if a.step == "lint":
         return lint(a.paths[0], a.item, a.name, a.slot, a.tier, a.category)
     only = {k for k in a.only.split(",") if k}

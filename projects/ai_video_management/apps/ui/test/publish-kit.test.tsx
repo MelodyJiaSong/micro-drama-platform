@@ -6,20 +6,20 @@ import { PublishKitPage, type PublishKit } from '../src/components/PublishKitPag
 const data: PublishKit = {
   schema_version: 1, name: '血脂', version: '中文定版 v9', account: 'E世界', title: 'LDL偏高，血管里发生了什么？',
   description: '本视频仅为科普知识，不构成医疗建议。', topics: ['科普', '血脂'],
-  video: { path: 'edu_videos/a/t01/final/video.mp4', filename: 'video.mp4', duration: '6分47秒', resolution: '720p', size: '128.5MB' },
+  video: { path: 'ai_videos/edu_videos/a/t01/final/video.mp4', filename: 'video.mp4', duration: '6分47秒', resolution: '720p', size: '128.5MB' },
   covers: [
-    { label: '横版封面', ratio: '4:3', width: 1440, height: 1080, path: 'edu_videos/a/t01/h.png', filename: 'cover-4x3.png' },
-    { label: '竖版封面', ratio: '3:4', width: 1080, height: 1440, path: 'edu_videos/a/t01/v.png', filename: 'cover-3x4.png' },
+    { label: '横版封面', ratio: '4:3', width: 1440, height: 1080, path: 'ai_videos/edu_videos/a/t01/h.png', filename: 'cover-4x3.png' },
+    { label: '竖版封面', ratio: '3:4', width: 1080, height: 1440, path: 'ai_videos/edu_videos/a/t01/v.png', filename: 'cover-3x4.png' },
   ],
   settings: [{ label: '自主声明', value: '内容由AI生成' }], steps: ['下载并上传视频', '核对后手动点击发布'],
-  sources: [], chapters: '00:00 开场', text_file: 'edu_videos/a/t01/publishing/manual/publish.txt',
+  sources: [], chapters: '00:00 开场', text_file: 'ai_videos/edu_videos/a/t01/publishing/manual/publish.txt',
 };
-const show = (url = '/publish?path=edu_videos%2Fa%2Ft01'): void => { render(<MemoryRouter initialEntries={[url]}><PublishKitPage /></MemoryRouter>); };
+const show = (url = '/publish?path=ai_videos%2Fedu_videos%2Fa%2Ft01'): void => { render(<MemoryRouter initialEntries={[url]}><PublishKitPage /></MemoryRouter>); };
 const english: PublishKit = {
-  ...data, name: 'Inside an Artery', title: 'High LDL?', preview_url: '/episode-preview?path=edu_videos%2Fa%2Ft01&lang=en',
+  ...data, name: 'Inside an Artery', title: 'High LDL?', preview_url: '/episode-preview?path=ai_videos%2Fedu_videos%2Fa%2Ft01&lang=en',
   covers: [
-    { label: 'YouTube thumbnail', ratio: '16:9', width: 1280, height: 720, path: 'edu_videos/a/t01/y.jpg', filename: 'youtube.jpg' },
-    { label: 'TikTok cover', ratio: '9:16', width: 1080, height: 1920, path: 'edu_videos/a/t01/t.jpg', filename: 'tiktok.jpg' },
+    { label: 'YouTube thumbnail', ratio: '16:9', width: 1280, height: 720, path: 'ai_videos/edu_videos/a/t01/y.jpg', filename: 'youtube.jpg' },
+    { label: 'TikTok cover', ratio: '9:16', width: 1080, height: 1920, path: 'ai_videos/edu_videos/a/t01/t.jpg', filename: 'tiktok.jpg' },
   ],
   platforms: [
     { id: 'tiktok', name: 'TikTok', cover_ratio: '9:16', title: 'High LDL? Look inside.', description: 'Educational only. Not medical advice.', topics: ['LDL'], settings: [{ label: 'AI-generated content', value: 'On' }], steps: ['Upload manually'], chapters: '' },
@@ -65,7 +65,7 @@ describe('手动发布资料页', () => {
     const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: JSON.stringify(english) })));
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-    show('/publish?path=edu_videos%2Fa%2Ft01&lang=en');
+    show('/publish?path=ai_videos%2Fedu_videos%2Fa%2Ft01&lang=en');
     await screen.findByRole('heading', { name: 'Inside an Artery', level: 1 });
     expect(fetcher.mock.calls[0][0]).toContain('publishing%2Fmanual_en%2Fpackage.json');
     expect(screen.getByLabelText('标题')).toHaveValue(english.platforms![0].title);
@@ -85,13 +85,13 @@ describe('手动发布资料页', () => {
   });
   it('rejects a dual-platform package when the TikTok cover is missing', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: JSON.stringify({ ...english, covers: english.covers.slice(0, 1) }) })));
-    show('/publish?path=edu_videos%2Fa%2Ft01&lang=en');
+    show('/publish?path=ai_videos%2Fedu_videos%2Fa%2Ft01&lang=en');
     expect(await screen.findByRole('alert')).toHaveTextContent('9:16');
     expect(screen.queryByRole('link', { name: '下载定版视频' })).not.toBeInTheDocument();
   });
   it('opens the platform selected in a shared page URL', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: JSON.stringify(english) })));
-    show('/publish?path=edu_videos%2Fa%2Ft01&lang=en&platform=youtube');
+    show('/publish?path=ai_videos%2Fedu_videos%2Fa%2Ft01&lang=en&platform=youtube');
     await screen.findByRole('heading', { name: 'Inside an Artery', level: 1 });
     expect(screen.getByLabelText('标题')).toHaveValue(english.platforms![1].title);
     expect(screen.getByRole('button', { name: 'YouTube' })).toHaveAttribute('aria-pressed', 'true');

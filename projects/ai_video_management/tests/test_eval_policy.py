@@ -62,7 +62,7 @@ def test_reread_invalidates_drift_everywhere(tmp_path, fault, monkeypatch):
     query = EvalSuiteQuery(reader)
     assert query.run(rid).payload["report"]["gate"] == "pass"
     if fault == "source":
-        (tmp_path / "edu_videos/photo.png").write_bytes(b"changed")
+        (tmp_path / "ai_videos/edu_videos/photo.png").write_bytes(b"changed")
     elif fault == "evidence":
         path = reader.runs_path / rid / "evidence" / (evidence["id"] + ".json")
         path.write_text("{}", encoding="utf-8")
@@ -100,7 +100,7 @@ def test_retry_does_not_replace_failure_or_reuse_evidence(tmp_path):
 
 def test_square_canvas_not_applicable(tmp_path):
     reader, command, run, record = setup_run(tmp_path, "V01")
-    path = tmp_path / "edu_videos/canvas.png"
+    path = tmp_path / "ai_videos/edu_videos/canvas.png"
     with Image.open(path) as image:
         square = image.crop((0, 0, 90, 90))
     square.save(path)
@@ -125,12 +125,12 @@ def test_imported_perfect_score_never_overrides_video_evidence(tmp_path, count, 
     rid = run["id"]
     issues = [{"shot": f"V{i:02}", "observed": "label", "viewer_effect": "text", "issue_code": "material_identity_overlay", "exception_applicable": False} for i in range(1,count+1)]
     output = json.dumps({"issues": issues})
-    path = tmp_path / "edu_videos/new.json"
+    path = tmp_path / "ai_videos/edu_videos/new.json"
     path.write_bytes(output.encode())
     run = command.submit(rid, 1, [dict(trial_id=old["trial_id"], output=output, trace="", error="", cost=None, latency_ms=None, artifacts=[])])
     command.review(rid, run["revision"], old["trial_id"], case["grader_ids"][0], 1, "accepted", "fixture")
     record = deepcopy(old)
-    record["sources"] = [{"id": "output", "path": "edu_videos/new.json", "sha256": sha256(path.read_bytes()).hexdigest()}]
+    record["sources"] = [{"id": "output", "path": "ai_videos/edu_videos/new.json", "sha256": sha256(path.read_bytes()).hexdigest()}]
     record["observations"] = [dict(old["observations"][0], id=str(i), pointer=f"/issues/{i}", statement="label", viewer_effect="text", shots=[j["shot"]], issue_code=j["issue_code"]) for i,j in enumerate(issues)]
     definition = reader.diagnostic_rule("acceptance")
     record["measurements"] = [dict(old["measurements"][0], id=definition["measurement_id"], unit="镜头", value=count, source_ids=["output"], formula=BODY_OVERLAY_COUNT_FORMULA)]

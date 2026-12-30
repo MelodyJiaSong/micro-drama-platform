@@ -48,14 +48,14 @@ def _drama(tmp: Path, story=STORY, scene=SCENE, readme=README, review=None) -> P
     d = tmp / "drama"
     ep = d / "episodes" / "ep01"
     (ep / "decisions").mkdir(parents=True)
-    (ep / "scenes" / "s1").mkdir(parents=True)
+    (ep / "scenes" / "ep01_s1").mkdir(parents=True)
     (d / "README.md").write_text(readme, encoding="utf-8")
     (ep / "decisions" / "story.md").write_text(story, encoding="utf-8")
     (ep / "decisions" / "filming.md").write_text("# f\n\nVision：x\n", encoding="utf-8")
-    (ep / "scenes" / "s1" / "decisions.md").write_text(scene, encoding="utf-8")
+    (ep / "scenes" / "ep01_s1" / "decisions.md").write_text(scene, encoding="utf-8")
     if review is not None:
         for name, text in review.items():
-            r = ep / "scenes" / "s1" / "shots" / "st1" / "renders" / name
+            r = ep / "scenes" / "ep01_s1" / "shots" / "st1" / "renders" / name
             r.mkdir(parents=True)
             (r / "review.md").write_text(text, encoding="utf-8")
     return d
@@ -92,11 +92,13 @@ def test_scene_missing_audience_section_is_reported(tmp_path):
     assert len(issues) == 1 and "## 观众" in issues[0]
 
 
-def test_render_review_vision_only_required_after_cutoff(tmp_path):
+def test_render_review_vision_required_for_every_date(tmp_path):
     review = {"20261011-120000_aaaa": "对的：x", "20261012-090000_bbbb": "对的：x",
               "20261013-090000_cccc": "Vision：抵达的宏伟到位\n对的：x"}
     issues = audience_check.run(_drama(tmp_path, review=review), module="render")
-    assert len(issues) == 1 and "20261012-090000_bbbb" in issues[0]
+    assert len(issues) == 2
+    assert "20261011-120000_aaaa" in issues[0]
+    assert "20261012-090000_bbbb" in issues[1]
 
 
 def test_cli_exit_code(tmp_path):
@@ -120,8 +122,8 @@ def _filming(d: Path, durations: list[int], limits=(300, 600)) -> None:
     import json
     (d / "workflow.json").write_text(json.dumps({"episode_seconds": list(limits)}), encoding="utf-8")
     shots = [{"id": f"st{i}", "duration": s} for i, s in enumerate(durations, 1)]
-    doc = {"content": {"scenes": [{"id": "s1", "shots": shots}]}, "source_revision": None, "approved_revision": None}
-    (d / "episodes" / "ep01" / "filming.json").write_text(json.dumps(doc), encoding="utf-8")
+    from tools.tests.registered_episode import register_episode
+    register_episode(d / "episodes/ep01", [{"id": "ep01_s1", "shots": shots}])
 
 
 def test_episode_length_hard_rule(tmp_path):

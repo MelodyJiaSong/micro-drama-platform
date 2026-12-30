@@ -8,7 +8,7 @@ def describe(path):
   z-=z.mean()
   return z/np.linalg.norm(z)
 def diff(key):
- if not (out/(key+'.json')).exists():return []
+ if not recorded(out/(key+'.json')):return []
  vs=batches[key]
  src=[r['image']for r in vs]
  dest=[out/Path(f).name for f in src]

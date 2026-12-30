@@ -4,7 +4,28 @@ from __future__ import annotations
 import ast
 from typing import Any
 
-from libs.common.config_redaction import redact_config, redact_text
+from libs.common.config_redaction import HIDDEN, OPAQUE, SENSITIVE, redact_config, redact_text
+
+
+def project_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Environment 和 key 在生成的 Schema 中是类型名与字段名，配置值仍须脱敏。"""
+    projected = redact_config(schema)
+    for keyword in ("$defs", "properties"):
+        entries = schema.get(keyword)
+        if not isinstance(entries, dict):
+            continue
+        for name, entry in entries.items():
+            if not isinstance(entry, dict) or not {"type", "anyOf", "$ref"}.intersection(entry):
+                continue
+            if name.lower() in {"environment", "key"}:
+                structural = {"type", "title", "$ref", "properties", "additionalProperties", "required",
+                              "if", "then", "anyOf", "pattern"}
+                entry = {k: v if k in structural or v is None else HIDDEN
+                         for k, v in entry.items()}
+            elif SENSITIVE.search(name) or name.lower() in OPAQUE:
+                continue
+            projected[keyword][name] = project_schema(entry)
+    return projected
 
 
 def declaration(value: ast.expr) -> Any:

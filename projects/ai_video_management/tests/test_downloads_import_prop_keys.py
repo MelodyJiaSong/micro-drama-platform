@@ -156,7 +156,7 @@ def test_prop_key_beats_a_later_name_word_and_loses_to_an_earlier_scene_key(tmp_
     # the character's `霍格酋长` is the longest token hit, but it starts after the key
     _touch(world / "characters" / "c12_霍格酋长" / "c12_霍格酋长.md", b"card")
     _touch(props / "p16_营火" / "asset.toml")
-    town = world / "scenes" / "eastern_kingdoms" / "elwynn_forest" / "bg4_闪金镇"
+    town = world / "background" / "eastern_kingdoms" / "elwynn_forest" / "bg4_闪金镇"
     _touch(town / "bg4_闪金镇.md", b"prompts")
     _touch(downloads / "p16-1_正面 霍格酋长的营火.png", b"fire")
     _touch(downloads / "bg4-1_镇心 参考 p15-1_正面.png", b"town view")
@@ -171,7 +171,9 @@ def test_prop_key_beats_a_later_name_word_and_loses_to_an_earlier_scene_key(tmp_
 
 def test_shot_render_quoting_a_prop_key_stays_in_the_shot(tmp_path: Path) -> None:
     root, _props, downloads = _drama(tmp_path)
-    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "s1" / "shots" / "st3"
+    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "ep1_s1" / "shots" / "st3"
+    from tools.tests.registered_episode import register_episode
+    register_episode(shot.parents[3], [{"id": "ep1_s1", "shots": [{"id": "st1"}, {"id": "st2"}, {"id": "st3"}]}])
     _touch(shot / "prompt.txt", b"shot")
     _touch(downloads / "ep1_s1_st3 参考 p15-1_正面.mp4", b"render")
 

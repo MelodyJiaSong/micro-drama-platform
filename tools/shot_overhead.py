@@ -204,7 +204,7 @@ def _bg_dir(scenes: Path, bg: str) -> Path:
 
 
 def _shot_md(shot_dir: Path) -> tuple[str, float, str, set[str]]:
-    if es.is_episode_shot(shot_dir):        # 六模块剧：时长与出场人物从 filming.json 读，人物键换成人物卡目录名
+    if es.is_episode_shot(shot_dir):        # 六模块剧：从分集主版和逐镜选包读取时长与出场人物，人物键换成人物卡目录名
         try:
             info = es.episode_shot(shot_dir)
             drama = es.drama_root(shot_dir)
@@ -417,7 +417,7 @@ def previz_decision(cfg: dict, secs: float) -> tuple[bool, str]:
     meta = cfg.get("meta", {})
     if meta.get("previz"):
         why = meta.get("previz_why", "")
-        if not why:
+        if not isinstance(why, str) or not why.strip():
             raise Bad("[meta] previz = true 须写 previz_why（默认不做 previz，单独要时说明为什么）")
         return True, why
     if trig:
@@ -2028,7 +2028,7 @@ def _wrap(d: ImageDraw.ImageDraw, txt: str, f, width: int) -> list[str]:
 
 
 def run_all(ep_dir: Path, check_only: bool) -> int:
-    if (ep_dir / "filming.json").is_file():       # 六模块剧：按 filming.json 的播放顺序，每镜都必须有 overhead
+    if (ep_dir / "_internal/scene_assets.json").is_file():       # 六模块剧：按本集主版的播放顺序，每镜都必须有 overhead
         shots = es.episode_shot_dirs(ep_dir)
     else:
         shots = sorted(p for p in (ep_dir / "shots").iterdir() if p.is_dir())
@@ -2071,7 +2071,7 @@ def run_all(ep_dir: Path, check_only: bool) -> int:
                 name, st, "[%s](%s/planning/%s)" % (out.name, name, out.name) if out else "—",
                 "[%s](%s/planning/%s)" % (ref.name, name, ref.name) if out else "—", pv))
         (ep_dir / "overheads.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-        if (ep_dir / "filming.json").is_file():     # 六模块剧：每场的走位图跟着重画（follow-up 271）
+        if (ep_dir / "_internal/scene_assets.json").is_file():     # 六模块剧：每场的走位图跟着重画（follow-up 271）
             from tools import scene_blocking
             scene_blocking.render_episode(ep_dir)
     print("%d 镜 · blocker %d · warning %d · previz 要 %d" % (

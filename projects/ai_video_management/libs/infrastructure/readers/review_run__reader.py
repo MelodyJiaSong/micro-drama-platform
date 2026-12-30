@@ -1,6 +1,6 @@
 """审查单索引（follow-up 333）：左侧导航「审查单」一类要列出所有剧的审查单。
 
-审查单由 `tools/review_run.py`（短剧）与 `tools/edu_review.py`（教学视频 `edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/`）写在 `ai_videos/<剧>/_internal/reviews/<集>_<时间>_<阶段>_r<轮>/checklist.json`
+审查单由 `tools/review_run.py`（短剧）与 `tools/edu_review.py`（教学视频 `ai_videos/edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/`）写在 `ai_videos/<剧>/_internal/reviews/<集>_<时间>_<阶段>_r<轮>/checklist.json`
 （剧在系列下时多一层：`ai_videos/<系列>/<剧>/_internal/reviews/…`）。这里只读、只摘要：标题、状态、轮次、几位审稿人打了勾、
 各严重度的问题数；细节由页面再读 checklist.json 与报告。只扫这两层固定位置，不 rglob 整棵 ai_videos。
 """
@@ -16,10 +16,10 @@ from tools.internal_archive import InternalArchive
 
 SEVERITIES = ("重出", "可剪", "记录", "存疑")
 PATTERNS = ("ai_videos/*/_internal/reviews/*/checklist.json", "ai_videos/*/*/_internal/reviews/*/checklist.json",
-            "edu_videos/*/*/_internal/reviews/*/checklist.json", "edu_videos/*/*/*/*/_internal/reviews/*/checklist.json")
-# 一张审查单的目录（与 PATTERNS 同两层）。checklist.json 会超过通用 /api/file 的 1 MiB 上限（v5 双审单常到 1.5 MB），
+            "ai_videos/edu_videos/*/*/_internal/reviews/*/checklist.json", "ai_videos/edu_videos/*/*/*/*/_internal/reviews/*/checklist.json")
+# 一张审查单的目录（与 PATTERNS 同两层）。checklist.json 会超过通用 /api/file 的 1 MiB 上限（含历史报告与逐项证据的审查单常到 1.5 MB），
 # 审查页经 /api/review-runs/checklist 单独读，上限放宽到 16 MiB。
-RUN_DIR = re.compile(r"^(?:ai_videos/(?:[^/]+/){1,2}|edu_videos/(?:[^/]+/)+)_internal/reviews/[^/]+$")
+RUN_DIR = re.compile(r"^(?:ai_videos/(?:[^/]+/){1,2}|ai_videos/edu_videos/(?:[^/]+/)+)_internal/reviews/[^/]+$")
 CHECKLIST_MAX_BYTES = 16 * 1024 * 1024
 
 

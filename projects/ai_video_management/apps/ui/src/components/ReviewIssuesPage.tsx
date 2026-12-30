@@ -1,10 +1,10 @@
-// 问题清单页 /review-run/issues?path=<审查单>（v5，用户 2026-11-08）：由双审评分（最终分 ≤1 的维度）与问题表推出的分级问题，
+// 问题清单页 /review-run/issues?path=<审查单>（v5，用户 2026-11-08）：由独立审查评分（最终分 ≤1 的维度）与问题表推出的分级问题，
 // 严重在前；每条：级别、类别·维度、镜头、问题、两位审稿人的证据（展开）、建议改动、成本、状态、选定方案 / 不改理由、历史。
 // 只读：方案与状态由 `python tools/review_run.py fix <审查单> <I编号> …` 登记。
 import { Fragment, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { reviewLawHref } from "../lib/reviewLaw";
-import { fileHref, reviewItemHref, reviewRunHref, type ReviewRun } from "../lib/reviewRun";
+import { fileHref, isCurrentReview, reviewItemHref, reviewRunHref, type ReviewRun } from "../lib/reviewRun";
 import {
   FIX_STATUS, LEVELS, LEVEL_NAME, STATUS_NAME, filterIssues, issueCounts, issueScenes, scoreClass, slotWho,
   type Issue, type IssueFilter,
@@ -50,7 +50,7 @@ function IssuesView({ dir }: { dir: string }): JSX.Element {
       {doc ? <> · <Link to={fileHref(`${dir}/issues.md`)}>issues.md</Link> · <Link to={fileHref(`${dir}/issues.json`)}>issues.json</Link></> : null}</p>
     <FixLinks dir={dir} run={run} here="issues" />
     <LoopBar dir={dir} run={run} issues={doc ? issues : null} />
-    {!doc ? <p className="rr-empty">这张单还没有问题清单。全部审完（v5 还要对比、裁决完）后运行 <code>python tools/review_run.py issues {dir}</code>。</p> : <>
+    {!doc ? <p className="rr-empty">这张单还没有问题清单。{isCurrentReview(run) && <>完成独立审查后运行 <code>python tools/review_run.py issues {dir}</code>。</>}</p> : <>
       <div className="rv-filters" role="group" aria-label="筛选">
         <Select label="级别" value={filter.level ?? ""} onChange={v => set("level", v)}
           options={LEVELS.map(l => [l, `${LEVEL_NAME[l]}（${c.level[l] ?? 0}）`])} />
@@ -119,7 +119,7 @@ function evidenceWho(run: ReviewRun, issue: Issue, e: string): { who: string; te
 
 function IssueDetail({ run, issue }: { run: ReviewRun; issue: Issue }): JSX.Element {
   return <div className="rv-detail-grid">
-    <div><h4>证据（两位审稿人与裁决人）</h4>
+    <div><h4>审查证据</h4>
       <ul className="rv-evidence">{issue.evidence.filter(Boolean).map((e, n) => {
         const x = evidenceWho(run, issue, e);
         return <li key={n}>{x.who ? <b>{x.who}：</b> : null}<Inline text={x.text} /></li>;
@@ -131,7 +131,7 @@ function IssueDetail({ run, issue }: { run: ReviewRun; issue: Issue }): JSX.Elem
     <div><h4>历史</h4>
       {issue.history?.length ? <ol className="rv-history">{issue.history.map((h, n) => <li key={n}>
         <span className="rr-mini">{at(h.at)}</span> <StatusBadge status={h.status} /> {h.solution}{h.reason ? `（理由：${h.reason}）` : ""}</li>)}</ol>
-        : <p className="rr-mini">还没有登记方案。登记：<code>python tools/review_run.py fix &lt;审查单&gt; {issue.id} --solution "…" --status planned|implemented|wontfix</code></p>}
+        : <p className="rr-mini">还没有登记方案。{isCurrentReview(run) && <>登记时运行 <code>python tools/review_run.py fix &lt;审查单&gt; {issue.id} --solution "…" --status planned|implemented|wontfix</code></>}</p>}
     </div>
   </div>;
 }

@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-from libs.common.production_key import shot_key
 from libs.common.review_reel import REEL_DIR
 from libs.infrastructure.readers.episode_workflow__reader import EpisodeWorkflowReader
 from libs.infrastructure.readers.shot_renders__reader import ShotRendersReader
@@ -24,8 +23,7 @@ class ReviewReelReader:
 
     def candidates(self, episode_path: str, scenes: list[dict[str, Any]]) -> list[tuple[str, str, list[dict[str, Any]]]]:
         """[(场, 镜头 key, 有视频的生成条，新的在前)]，顺序同分镜。每条补上视频的大小与修改时间（纳秒）。"""
-        episode_id = episode_path.rsplit("/", 1)[-1]
-        keyed = [(scene["id"], shot_key(episode_id, scene["id"], shot["id"]).value) for scene in scenes for shot in scene["shots"]]
+        keyed = [(scene["id"], shot["productionKey"]) for scene in scenes for shot in scene["shots"]]
         takes = self.renders.read(episode_path, {"scenes": [{"id": sid, "shots": [{"id": key}]} for sid, key in keyed]})
         out = []
         for sid, key in keyed:

@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DetailLevels": {
+      "additionalProperties": false,
+      "properties": {
+        "LOD0": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "LOD1": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "LOD2": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "LOD3": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "LOD3"
+      ],
+      "title": "DetailLevels",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "Passage": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "End",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "门",
+            "楼梯",
+            "路",
+            "通道",
+            "窗"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "startPoint": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Startpoint"
+        },
+        "endPoint": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endpoint"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Height"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "kind",
+        "startPoint",
+        "endPoint",
+        "width",
+        "height",
+        "evidence"
+      ],
+      "title": "Passage",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "description": "父级局部米制坐标。绕 Z 轴旋转，东 X 北 Y 上 Z。",
+      "properties": {
+        "origin": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Origin",
+          "type": "array"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        },
+        "size": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Size",
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "yaw",
+        "size"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "SpaceNode": {
+      "additionalProperties": false,
+      "properties": {
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "世界",
+            "地域",
+            "城镇",
+            "街区",
+            "街道",
+            "庭院",
+            "建筑",
+            "楼层",
+            "房间",
+            "室外",
+            "通道",
+            "场地",
+            "洞穴"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Site"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Area"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collections": {
+          "patternProperties": {
+            "^[a-zA-Z0-9_一-龥.-]+$": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "title": "Collections",
+          "type": "object"
+        },
+        "modules": {
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "title": "Modules",
+          "type": "array"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "design": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Design"
+        },
+        "built": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Built"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        },
+        "states": {
+          "patternProperties": {
+            "^[a-zA-Z0-9_一-龥.-]+$": {
+              "$ref": "#/$defs/SpatialState"
+            }
+          },
+          "title": "States",
+          "type": "object"
+        }
+      },
+      "required": [
+        "parent",
+        "title",
+        "kind",
+        "site",
+        "area",
+        "placement"
+      ],
+      "title": "SpaceNode",
+      "type": "object"
+    },
+    "SpatialState": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/Link"
+        },
+        "inherits": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inherits"
+        },
+        "lod": {
+          "$ref": "#/$defs/DetailLevels"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "inherits",
+        "lod",
+        "evidence"
+      ],
+      "title": "SpatialState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "environment-spaces/v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "drama": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Drama",
+      "type": "string"
+    },
+    "units": {
+      "const": "m",
+      "title": "Units",
+      "type": "string"
+    },
+    "nodes": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z0-9_一-龥.-]+$": {
+          "$ref": "#/$defs/SpaceNode"
+        }
+      },
+      "title": "Nodes",
+      "type": "object"
+    },
+    "passages": {
+      "items": {
+        "$ref": "#/$defs/Passage"
+      },
+      "title": "Passages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "drama",
+    "units",
+    "nodes",
+    "passages"
+  ],
+  "title": "SpatialCatalog",
+  "type": "object"
+}

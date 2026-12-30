@@ -41,7 +41,7 @@ from libs.domain.prompt_lab__error import (
     PromptLabPathRejected,
 )
 from libs.domain.promotion__error import PromotionPathRejected, StageFolderRejected
-from libs.domain.regen_prompt__error import PromptTooLarge
+from libs.domain.regen_prompt__error import InvalidSelection, PromptTooLarge
 from libs.infrastructure.prompt_lab__executor import PromptLabExecutor
 from libs.infrastructure.prompt_lab__writer import PromptLabFileTooLarge
 from libs.infrastructure.file__reader import (
@@ -126,6 +126,8 @@ def get_stages(
     project_name: str | None = Query(default=None),
     query: GetStagesQuery = Depends(Provide[Container.get_stages_query]),
 ) -> dict[str, Any]:
+    if project_type != "development":
+        return {"stages": []}
     return query.execute().to_payload()
 
 
@@ -213,6 +215,8 @@ def post_regen_prompt(
             modules=body.modules,
             autonomous=body.autonomous,
         )
+    except InvalidSelection as exc:
+        return JSONResponse(status_code=422, content={"detail": {"kind": str(exc)}})
     except PromptTooLarge:
         return JSONResponse(status_code=413, content={"detail": {"kind": "too_large"}})
     return JSONResponse(status_code=200, content=qdto.to_payload())

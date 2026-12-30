@@ -46,6 +46,19 @@ def test_complete_current_evidence_allows_and_story_change_invalidates(work):
         c.gate(owner)
 
 
+def test_manual_ticks_do_not_override_schema_validation(work):
+    c, owner, evidence = work
+    path = owner / 'preview.json'
+    path.write_text('{"seedance":{"groups":[], "validation":"passed"}}', encoding='utf8')
+    c.bind(owner, [str(path)])
+    finish(work)
+    page = (owner / 'production_checklist.md').read_text('utf8')
+    assert 'Prompt Schema | 未通过' in page
+    assert '上传参考 Schema | 未通过' in page
+    with pytest.raises(ChecklistError, match='必验失败'):
+        c.gate(path)
+
+
 def test_new_episode_or_changed_evidence_invalidates(work):
     c, owner, evidence = work
     finish(work)
@@ -85,14 +98,14 @@ def test_hold_and_educational_topic_do_not_inherit_series_pass(work):
     finish(work)
     (owner / 'production_hold.json').write_text('{"active":true}', encoding='utf-8')
     with pytest.raises(ChecklistError, match='暂停'): c.gate(owner)
-    topic = c.root / 'edu_videos/tansuo/t01_chip'
+    topic = c.root / 'ai_videos/edu_videos/tansuo/t01_chip'
     assert c.owner(topic / 'renders/a.mp4') == topic
     with pytest.raises(ChecklistError): c.gate(topic)
 
 
 def test_dated_hotspot_production_has_own_gate_and_is_discovered(tmp_path):
     c = ProductionChecklist(tmp_path)
-    series = tmp_path / 'edu_videos/demo'
+    series = tmp_path / 'ai_videos/edu_videos/demo'
     topic = series / '2026-11-28/03_production/t04_car_ai'
     topic.mkdir(parents=True)
     (series / 'README.md').write_text('series', encoding='utf-8')
@@ -106,7 +119,7 @@ def test_dated_hotspot_production_has_own_gate_and_is_discovered(tmp_path):
 @pytest.mark.parametrize('module', ['02_topic', '03_production'])
 def test_dated_hotspot_request_log_stays_with_selected_topic(tmp_path, module):
     from tools.service_request import RequestLog
-    topic = tmp_path / 'edu_videos/demo/2026-11-28' / module / 't04_car_ai'
+    topic = tmp_path / 'ai_videos/edu_videos/demo/2026-11-28' / module / 't04_car_ai'
     assert RequestLog.resolve(topic / 'audio/preview/file.wav') == topic / '_internal' / 'request_log.md'
 
 

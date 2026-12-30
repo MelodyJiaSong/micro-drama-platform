@@ -6,52 +6,23 @@ from libs.application.regen_prompt__qdto import RegenPromptQdto
 from libs.common.exposed_tree import ExposedTree
 from libs.common.safe_resolve import SafeResolver
 from libs.common.stages import Stages
-from libs.domain.regen_prompt__error import PromptTooLarge
+from libs.domain.regen_prompt__error import InvalidSelection, PromptTooLarge
 
 SOFT_LIMIT_BYTES: int = 50 * 1024
 HARD_LIMIT_BYTES: int = 1_048_576
 
-_AUTONOMOUS_IMPERATIVE: str = """\
-This run is **AUTONOMOUS**. The following imperative is in force for the duration of this turn:
-
-- Do NOT ask the user or call any user-input tool. Not for clarification, not for "should I do A or B," not for confirmation. The user is not at the keyboard.
-- For anything ambiguous, use best judgment AND record the choice inline in the produced artifact (e.g., `*(judgment call — chose X because Y)*`) so the user has a self-explaining trail.
-- Produce every requested artifact in the same turn before stopping. Do not pause for confirmation between stages. Iteration bounds (3 revision rounds per unit, 30-minute wall clock) still apply — when a bound trips, halt cleanly with a `pipeline.halted` event and a summary of what was done and why you stopped.
-- Every other rule still applies (state surfaces, agent-spawning contract, follow-up procedure for new instructions arriving mid-run). Autonomous mode removes intermediate questioning; it does not supply required human approvals.
+_AUTONOMOUS_IMPERATIVE = """\
+Do NOT ask the user or call any user-input tool for intermediate choices.
+Record material assumptions, verify the result and report unresolved issues.
+Required human approvals, scope limits and audit obligations still apply.
 """
 
-_READ_ZERO_CONTRACT: str = """\
-A regeneration deletes prior outputs first and rewrites from scratch — the regenerated stage's prior outputs MUST be treated as deleted before the new generation runs. Surgical preservation of prior text is **forbidden** during regen — it makes the output a function of (input ∧ all previous runs) and defeats the workflow.
-
-Read `AGENTS.md` and the tool mapping in `CONVENTIONS.md` before execution. This legacy contract applies only to explicitly selected development regeneration, never to ordinary development. AI-video requests use the six-module `ai-videos-pipeline` skill (revise one module at a time, hand off once upstream is settled), never delete media (`renders/`, reference assets and their sources) as regen output, and do not execute the software deletion table.
-
-The regenerated stage reads ONLY:
-1. The current stage's *input* artifacts (canonical outputs of prior stages).
-2. `AGENTS.md` + `CONVENTIONS.md` and shared `.agents/` context (skill, playbooks, refs).
-3. The user-input layer (`raw_prompt.md` + every `user_input/follow_ups/*.md`).
-4. The current stage's `<stage>/promoted.md` sidecar, if present.
-
-Per-stage delete-then-regenerate contract:
-
-| Stage | Delete first | Preserve | Inputs |
-|---|---|---|---|
-| 1 — Intake | (none — `revised_prompt.md` rewritten in place from raw + follow-ups) | n/a | `user_input/raw_prompt.md`, `user_input/follow_ups/*.md` |
-| 2 — Interview | `interview/qa.md` | `interview/promoted.md` | `user_input/revised_prompt.md`, `interview/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{interview,project}/*.md` |
-| 3 — Research | `findings/*` except `promoted.md` | `findings/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{research,project}/*.md` |
-| 4 — Spec | `final_specs/spec.md` | `final_specs/promoted.md` | `revised_prompt.md`, `interview/qa.md`, `findings/dossier.md` (+ angles if useful), `final_specs/promoted.md` |
-| 5 — Validation | every file under `validation/` except `promoted.md` | `validation/promoted.md` | `final_specs/spec.md`, `validation/promoted.md`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/{validation,project}/*.md` |
-| 6 — Execution | the explicitly selected development outputs under `projects/{name}/` (respect user edits) | (no v1 promoted.md in stage 6) | `final_specs/spec.md`, every file under `validation/`, `AGENTS.md` + `CONVENTIONS.md`, `.agents/references/project/*.md` |
-
-Operational notes:
-
-- Delete is real `rm -rf`-equivalent, not logical "treat as missing." Stale bytes are how surgical-edit regen creeps back in. `<stage>/promoted.md` stays in Preserve, never Delete.
-- Multi-stage regen is sequential. Delete each stage's outputs the moment that stage runs (after inputs are confirmed), not all up-front; otherwise stage N+1 is missing its inputs.
-- Selective module regen. If the prompt selects only some stage modules (e.g., only `validation/security.md` + `performance.md`), delete only those files. Default copy-paste prompts select all.
-- `changelog.md` and `.audit/` are NEVER regen outputs. They are the audit log; they get appended to with a record of what was deleted/regenerated.
-
-Audit-event protocol for any regen: emit `regen.delete.planned` (one line per file before delete), `regen.delete.completed` (with count), `regen.write.completed` (path + size after write) into `events.jsonl`.
-
-Pinned items survive regeneration: `<stage>/promoted.md` is an INPUT, not an output. Every pin appears verbatim in the regenerated artifact at the natural insertion point. Orphaned pins (insertion point gone) go to a `## Pinned items (orphaned)` section at the end of the originally-pinned source file. NEVER silently dropped.
+_UPDATE_SCOPE = """\
+Read `AGENTS.md` and `CONVENTIONS.md`, including 更新与数据保护. Update only the selected development outputs.
+Choose the method and checks based on the current goal and evidence. No prescribed team or stage sequence is required.
+Project history is context. Superseded instructions in prior requests, examples and logs do not define the current workflow.
+Inspect the working tree first. Preserve user edits, other sessions' work, source material, fixed items in `promoted.md`, logs and audit evidence.
+A selection does not authorize deleting a directory or rebuilding unrelated outputs. Record the actual changes and verification.
 """
 
 
@@ -69,7 +40,22 @@ class BuildRegenPromptQuery:
         modules: dict[str, list[str]] | None,
         autonomous: bool,
     ) -> RegenPromptQdto:
+        if project_type != "development" or not project_name or project_name in {".", ".."} or any(
+            char in project_name for char in "/\\:"
+        ):
+            raise InvalidSelection("development_project_required")
         modules = modules or {}
+        if not stages or len(set(stages)) != len(stages) or set(modules).difference(stages):
+            raise InvalidSelection("invalid_stage_selection")
+        for stage_id in stages:
+            stage = Stages.by_id(stage_id)
+            if stage is None:
+                raise InvalidSelection("unknown_stage")
+            requested = modules.get(stage_id)
+            if requested is not None and (
+                not requested or set(requested).difference(m.id for m in stage.modules)
+            ):
+                raise InvalidSelection("invalid_module_selection")
         parts: list[str] = []
         header = "# EXECUTION MODE: AUTONOMOUS" if autonomous else "# EXECUTION MODE: INTERACTIVE"
         parts.append(header)
@@ -83,25 +69,23 @@ class BuildRegenPromptQuery:
         parts.append(f"- name: `{project_name}`")
         parts.append("")
 
-        revised_block, _ = self._inline_user_intent(project_type, project_name)
+        parts.append("Historical project input follows. Apply current repository rules and later corrections.\n")
+        revised_block, raw_only = self._inline_user_intent(project_type, project_name)
         parts.append(revised_block)
 
-        follow_ups_block, follow_ups_count = self._inline_follow_ups(project_type, project_name)
+        follow_ups_block, follow_ups_count = self._inline_follow_ups(
+            project_type, project_name, "" if raw_only else revised_block
+        )
         parts.append(follow_ups_block)
 
-        selected_stages: list[str] = []
         for stage_id in stages:
-            stage = Stages.by_id(stage_id)
-            if stage is None:
-                continue
-            selected_stages.append(stage_id)
             parts.append(
                 self._render_stage_section(
                     project_type, project_name, stage_id, modules.get(stage_id)
                 )
             )
 
-        parts.append(self._constraints_section(selected_stages))
+        parts.append(self._constraints_section(stages))
 
         prompt = "\n".join(parts).rstrip() + "\n"
         size = len(prompt.encode("utf-8"))
@@ -115,7 +99,7 @@ class BuildRegenPromptQuery:
         return RegenPromptQdto(
             prompt=prompt,
             warning=warning,
-            selected_stages_count=len(selected_stages),
+            selected_stages_count=len(stages),
             follow_ups_count=follow_ups_count,
             autonomous=autonomous,
             bytes_len=size,
@@ -140,34 +124,29 @@ class BuildRegenPromptQuery:
             )
         return ("## Revised prompt\n\n_(no user_input files found)_\n", False)
 
-    def _inline_follow_ups(self, project_type: str, project_name: str) -> tuple[str, int]:
+    def _inline_follow_ups(
+        self, project_type: str, project_name: str, revised_block: str
+    ) -> tuple[str, int]:
         rel_dir = f"specs/{project_type}/{project_name}/user_input/follow_ups"
         dir_path = self._safe_path(rel_dir)
         if dir_path is None or not dir_path.is_dir():
             return ("## Follow-ups\n\n_(no follow-ups present)_\n", 0)
-        files = sorted(
-            (p for p in dir_path.iterdir() if p.is_file() and p.suffix == ".md"),
-            key=self._follow_up_sort_key,
-        )
+        # tools/followup.py owns the monthly files and already merges them into revised_prompt.md.
+        files = sorted(p for p in dir_path.glob("*.md") if p.is_file() and not p.is_symlink())
         if not files:
             return ("## Follow-ups\n\n_(no follow-ups present)_\n", 0)
-        chunks: list[str] = ["## Follow-ups", "", f"_{len(files)} follow-up(s) inlined in numeric order._", ""]
+        chunks = ["## Follow-ups", ""]
         for f in files:
-            body = f.read_text(encoding="utf-8").rstrip()
+            body = f.read_text(encoding="utf-8").strip()
             chunks.append(f"### Follow-up: `{f.name}`")
             chunks.append("")
-            chunks.append(body)
+            # Only an exact, complete entry already included in the revised input can be elided.
+            if body and f"\n{body}\n" in revised_block:
+                chunks.append("Included in the revised project input above.")
+            else:
+                chunks.append(body)
             chunks.append("")
         return ("\n".join(chunks), len(files))
-
-    @staticmethod
-    def _follow_up_sort_key(p: Path) -> tuple[int, str]:
-        name = p.name
-        prefix = name.split("-", 1)[0]
-        try:
-            return (int(prefix), name)
-        except ValueError:
-            return (10**9, name)
 
     def _render_stage_section(
         self,
@@ -178,13 +157,14 @@ class BuildRegenPromptQuery:
     ) -> str:
         stage = Stages.by_id(stage_id)
         if stage is None:
-            return ""
+            raise InvalidSelection("unknown_stage")
         modules = list(stage.modules)
         if selected_modules is not None:
             sel = set(selected_modules)
             modules = [m for m in modules if m.id in sel]
         chunks: list[str] = [f"## Stage {stage.label}", ""]
-        chunks.append(f"_Folder:_ `{stage.folder}`")
+        target = f"projects/{project_name}/" if stage.id == "execution" else f"specs/{project_type}/{project_name}/{stage.folder}/"
+        chunks.append(f"_Folder:_ `{target}`")
         chunks.append("")
         chunks.append(f"_Invocation:_ {stage.invocation}")
         chunks.append("")
@@ -192,7 +172,8 @@ class BuildRegenPromptQuery:
         chunks.append("")
         if modules:
             for m in modules:
-                chunks.append(f"- `{m.relative_path}` — {m.label}: {m.description}")
+                path = target if stage.id == "execution" else m.relative_path
+                chunks.append(f"- `{path}` — {m.label}: {m.description}")
         else:
             chunks.append("- (no modules selected)")
         chunks.append("")
@@ -214,7 +195,7 @@ class BuildRegenPromptQuery:
 
     def _constraints_section(self, selected_stages: list[str]) -> str:
         chunks: list[str] = ["### Constraints", ""]
-        chunks.append(_READ_ZERO_CONTRACT)
+        chunks.append(_UPDATE_SCOPE)
         chunks.append("")
         if selected_stages:
             chunks.append(f"_Selected stages this run:_ {', '.join(selected_stages)}.")

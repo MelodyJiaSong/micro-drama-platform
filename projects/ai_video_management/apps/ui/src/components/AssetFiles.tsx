@@ -79,7 +79,7 @@ function Files({ path }: { path: string }) {
 export function AssetFiles({ card, onChange }: { card: AssetCard; onChange?: () => void }) {
   const [open, setOpen] = useState(false);
   if (!card.origins?.length) return null;
-  const video = card.latest || card.audition?.path;
+  const video = card.audition?.path;
   return <details className="pc-files-panel" onToggle={e => setOpen(e.currentTarget.open)}>
     <summary>原始文件{video ? "与三视图提取" : ""}</summary>
     {open && <>

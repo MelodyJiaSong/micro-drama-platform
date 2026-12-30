@@ -97,7 +97,14 @@ export function staleAfter(base: TreeNode | null, loaded: LoadedDirs, changed: r
     const branch = loaded.get(dir)?.branch;
     // A change below a shot or asset folder cannot affect the project navigation.
     const nested = branch ? lazyDirs(branch) : [];
-    return changed.some(p => p === "*" || (isUnder(p, dir) && !nested.some(child => isUnder(p, child))));
+    return changed.some(p => {
+      if (p === "*") return true;
+      if (!isUnder(p, dir)) return false;
+      // The workflow branch contains a registry link, never a listing of
+      // intermediate asset files. Independently opened folders still refresh.
+      if (branch?.is_drama && isUnder(p, dir + "/2_世界观人设")) return false;
+      return !nested.some(child => isUnder(p, child));
+    });
   });
   return { base: baseStale, dirs };
 }

@@ -37,7 +37,7 @@ def test_reviewed_result_uses_actual_independent_judgement(tmp_path, score, stat
 def test_reviewed_source_drift_is_invalid_even_if_manual_score_passes(tmp_path):
     _, command, run, evidence = reviewed_fixture(tmp_path)
     command.review(run["id"], run["revision"], "shot-json:1", "reviewed", 1, "核对通过", "fixture")
-    (tmp_path / "edu_videos/photo.png").write_bytes(b"changed")
+    (tmp_path / "ai_videos/edu_videos/photo.png").write_bytes(b"changed")
     assert command.assess_reviewed_evidence(run["id"], evidence["id"], DEFINITION)["status"] == "invalid"
 
 

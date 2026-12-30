@@ -32,7 +32,9 @@ def single_roster(roster: dict, runner: str) -> dict:
     for law in result.get("laws", {}).values():
         law["reviewers"] = [{"slot": "a", "runner": runner, "model": runner}]
         law.pop("prefer_model", None)
-    result["adjudicator"] = {"runner": runner, "model": runner}
+    result.pop("adjudicator", None)
+    for key in ("disagreement", "audit"):
+        result.get("scoring", {}).pop(key, None)
     return result
 
 

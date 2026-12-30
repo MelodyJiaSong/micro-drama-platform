@@ -50,10 +50,10 @@ DRAMA = "ai_videos/demo"
 README = f"{DRAMA}/README.md"
 NEW_README = "# changed\n"
 EPISODE = f"{DRAMA}/episodes/ep01"
-DRAFT = f"{EPISODE}/scenes/s1/shots/st1/drafts/20261016-200000_aaaa1111"
-HERO = f"{DRAMA}/characters/c1_hero"
-EXTRA = f"{DRAMA}/characters/c2_extra"
-LAMP = f"{DRAMA}/props/v1_lamp"
+DRAFT = f"{EPISODE}/scenes/ep01_s1/shots/st1/drafts/20261016-200000_aaaa1111"
+HERO = f"{DRAMA}/2_世界观人设/characters/c1_hero"
+EXTRA = f"{DRAMA}/2_世界观人设/characters/c2_extra"
+LAMP = f"{DRAMA}/2_世界观人设/props/v1_lamp"
 BIN = "ai_videos/_deleted/demo"
 DATASET = {
     "schema_version": 1,
@@ -107,7 +107,8 @@ def sandbox(tmp_path: Path, turntable: bytes, monkeypatch: pytest.MonkeyPatch) -
             path.write_bytes(content)
         else:
             path.write_text(content, encoding="utf-8")
-    (repo / EPISODE).mkdir(parents=True, exist_ok=True)
+    from tools.tests.registered_episode import register_episode
+    register_episode(repo / EPISODE, [dict(id="ep01_s1", shots=[dict(id="st1", duration=4)])])
     install_library(repo)
     install_music(repo)
     downloads.mkdir()
@@ -117,16 +118,18 @@ def sandbox(tmp_path: Path, turntable: bytes, monkeypatch: pytest.MonkeyPatch) -
 
 
 @pytest.fixture(autouse=True)
-def fake_media_gateway(monkeypatch):
+def fake_publisher(monkeypatch):
     import httpx
-    from apps.api.routes import tool__route
-    real_client=httpx.AsyncClient
-    transport=httpx.MockTransport(lambda request: httpx.Response(200,json={'forwarded':True}))
-    monkeypatch.setattr(tool__route.httpx,'AsyncClient',lambda **kwargs: real_client(**kwargs,transport=transport))
-    monkeypatch.setenv('PUBLISHER_TOKEN', 'test-publisher-token')
+
+    client = httpx.AsyncClient
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"forwarded": True}))
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: client(transport=transport, **kwargs))
+    monkeypatch.setenv("PUBLISHER_TOKEN", "test-publisher-token")
+
 
 def _client(sandbox: Sandbox) -> TestClient:
     app=make_app(RepoRoot(path=sandbox.repo), BoundOrigin(host='127.0.0.1',port=8766))
+    app.state.test_root = sandbox.repo
     return TestClient(app,base_url=BACKEND)
 
 
@@ -212,7 +215,7 @@ def _unarchived(sb: Sandbox, _client: TestClient, _body: dict[str, Any]) -> None
 
 
 def _binned(sb: Sandbox, _client: TestClient, _body: dict[str, Any]) -> None:
-    assert (sb.repo / "ai_videos/_deleted/demo/characters/c1_hero/c1_hero.png").is_file()
+    assert (sb.repo / "ai_videos/_deleted/demo/2_世界观人设/characters/c1_hero/c1_hero.png").is_file()
     assert not (sb.repo / HERO / "c1_hero.png").exists()
 
 
@@ -247,30 +250,17 @@ def _video_marked(_sb: Sandbox, client: TestClient, _body: dict[str, Any]) -> No
     assert _workspace(client)["videos"] == {"vid00000001": {"bookmarked": True}}
 
 
-def _tool_submission_body(client: TestClient) -> dict[str, Any]:
-    prepared = client.post("/api/tools/jimeng/prepare", json={
-        "mode": "video", "options": {"text": "固定镜头，人物挥手", "duration_s": 5},
-    }, headers=OWN)
-    assert prepared.status_code == 200, prepared.text
-    return {"submit_id": prepared.json()["submit_id"], "authorization": "我确认本次提交可能消耗即梦积分，并已审阅请求参数。"}
+def _eval_fixture(client: TestClient) -> dict[str, Any]:
+    from tests.test_eval_admission import register_fixture
 
-
-def _tool_prepared(_sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
-    assert body["sent"] is False and body["operation"] == "prepare"
-
-
-def _tool_submitted(sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
-    assert body["sent"] is True
-    task = sb.repo / ".audit/service_requests/ui_tool_tests" / body["submit_id"] / "task.json"
-    assert json.loads(task.read_text(encoding="utf-8"))["sent"] is True
-
-
-def _tool_queried(_sb: Sandbox, _client: TestClient, body: dict[str, Any]) -> None:
-    assert body["result"]["complete"] is True
+    workspace = client.get("/api/evals").json()["workspace"]
+    if not workspace["targets"]:
+        register_fixture(client.app.state.test_root, workspace)
+    return workspace
 
 
 def _eval_workspace(client: TestClient) -> dict[str, Any]:
-    workspace = client.get("/api/evals").json()["workspace"]
+    workspace = _eval_fixture(client)
     if not workspace["targets"]:
         workspace["targets"] = [{"id": "guard", "name": "guard", "version": "1", "provider": "test", "model": "test", "prompt": "", "tools": [], "parameters": {}, "notes": ""}]
         workspace = client.put("/api/evals/workspace", json=workspace, headers=OWN).json()
@@ -298,6 +288,11 @@ def _eval_run(client: TestClient, prepare: str = "") -> dict[str, Any]:
 def _eval_body(client: TestClient, kind: str) -> dict[str, Any]:
     record = _eval_run(client, "review" if kind == "reviews" else "fail" if kind == "regression" else "")
     base = {"revision": record["revision"]}
+    if kind == "measurements":
+        return {"trial_id": "dialogue:1", "observer": "test", "output_sha256": "a" * 64, "units": {}}
+    if kind == "rubrics":
+        return {**base, "trial_id": "dialogue:1", "reviewer": "test", "output_sha256": "a" * 64,
+                "definition_sha256": "b" * 64, "ratings": [dict(id="facts", score=1, quote="a", reason="test")]}
     if kind == "outputs":
         return {**base, "outputs": [{"trial_id": "dialogue:1", "output": "a\nb\nc\nd\ne\nf"}]}
     if kind == "actions":
@@ -305,6 +300,16 @@ def _eval_body(client: TestClient, kind: str) -> dict[str, Any]:
     if kind == "reviews":
         return {**base, "trial_id": "dialogue:1", "grader_id": "knowledge", "score": 1, "evidence": "实际证据", "reviewer": "测试"}
     return {"trial_id": "shot-json:1", "dataset_id": "starter", "workspace_revision": _eval_workspace(client)["revision"]}
+
+
+def _eval_policy_blocked(sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
+    # Same-origin requests reach the domain checks. No unregistered case or premature grading is allowed.
+    detail = str(body["detail"])
+    assert "未准入" in detail or "已完成" in detail
+    record = client.app.state.eval_guard_run
+    _eval_run_saved(sb, client, record)
+    workspace = client.get("/api/evals").json()["workspace"]
+    assert len(workspace["datasets"][0]["cases"]) == 2
 
 
 def _eval_saved(sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None:
@@ -362,17 +367,30 @@ def _music_saved(_sb: Sandbox, client: TestClient, body: dict[str, Any]) -> None
     assert client.get(CAPTURE_API + "/music", params={"drama": DRAMA}).json()["tracks"][0]["selected"] == "A"
 
 
+def _navigation_saved(_sb: Sandbox, client: TestClient, body: list[dict]) -> None:
+    assert body[0]["title"] == "试验"
+    assert client.get("/api/navigation/transient").json() == body
+
+
 CASES: list[Case] = [
     Case("POST", CAPTURE_API + "/music", CAPTURE_API + "/music", _music_request, _music_saved),
     Case("POST", CAPTURE_API, CAPTURE_API, _capture_request, _capture_saved),
-    Case("PUT", "/api/evals/workspace", "/api/evals/workspace", lambda client: client.get("/api/evals").json()["workspace"], _eval_saved),
+    Case("PUT", "/api/evals/workspace", "/api/evals/workspace", _eval_fixture, _eval_saved),
     Case("POST", "/api/evals/calibrate", "/api/evals/calibrate", _eval_calibration_body, _eval_calibrated),
     Case("POST", "/api/evals/runs", "/api/evals/runs", _eval_create_body, _eval_run_saved),
     *[Case("POST", f"/api/evals/runs/{{run_id}}/{kind}",
            lambda client, operation=kind: f"/api/evals/runs/{_eval_run(client)['id']}/{operation}",
            lambda client, operation=kind: _eval_body(client, operation),
-           _eval_saved if kind == "regression" else _eval_run_saved)
-      for kind in ("outputs", "reviews", "actions", "regression")],
+           _eval_run_saved)
+      for kind in ("outputs", "reviews", "actions")],
+    *[Case("POST", f"/api/evals/runs/{{run_id}}/{kind}",
+           lambda client, operation=kind: f"/api/evals/runs/{_eval_run(client)['id']}/{operation}",
+           lambda client, operation=kind: _eval_body(client, operation),
+           _eval_policy_blocked, expected_status=400)
+      for kind in ("regression", "measurements", "rubrics")],
+    Case("POST", "/api/navigation/transient", "/api/navigation/transient",
+         lambda _c: {"action": "register", "href": "/episode-preview?path=trial", "title": "试验"},
+         _navigation_saved),
     Case("POST", "/api/publisher/{path:path}", "/api/publisher/releases", lambda _c: {"fixture": True},
          lambda _sb, _c, body: body["forwarded"]),
     Case("PUT", "/api/file", "/api/file", lambda _c: {"path": README, "content": NEW_README}, _file_written,
@@ -391,14 +409,25 @@ CASES: list[Case] = [
     Case("POST", "/api/extract-character-views", "/api/extract-character-views",
          lambda _c: {"path": f"{HERO}/c1_hero.mp4"}, _views_extracted),
     Case("POST", "/api/extract-all-character-views", "/api/extract-all-character-views",
-         lambda _c: {"path": f"{DRAMA}/characters"}, _all_views_extracted),
+         lambda _c: {"path": f"{DRAMA}/2_世界观人设/characters"}, _all_views_extracted),
     Case("PUT", "/api/research/dataset/{dataset}/series/{slug}/mark", "/api/research/dataset/ds/series/alpha/mark",
          lambda _c: {"status": "shortlist"}, _series_marked),
     Case("PUT", "/api/research/dataset/{dataset}/video/{video_id}/mark", "/api/research/dataset/ds/video/vid00000001/mark",
          lambda _c: {"bookmarked": True}, _video_marked),
-    Case("POST", "/api/tools/{rest:path}", "/api/tools/generate", lambda _c: {"prompt":"fixture"},
-         lambda _sb,_c,body: body["forwarded"]),
 ]
+# Even same-origin JSON cannot replace browser activation or a one-use service ticket.
+def _review_requires_more_than_origin(_sb, _client, body):
+    assert isinstance(body["detail"], str)
+
+
+CASES.extend([
+    Case("POST", "/video-review/{batch}", "/video-review/mock", lambda _: {},
+         _review_requires_more_than_origin, expected_status=403),
+    Case("POST", "/api/video-review/chat/{batch}", "/api/video-review/chat/mock", lambda _: {},
+         _review_requires_more_than_origin, expected_status=403),
+    Case("POST", "/api/video-review/claim", "/api/video-review/claim", lambda _: {},
+         _review_requires_more_than_origin, expected_status=403),
+])
 CASE_IDS = [f"{case.method} {case.route}" for case in CASES]
 
 
@@ -483,7 +512,7 @@ def test_unknown_write_paths_are_gated_too(sandbox: Sandbox) -> None:
 
 @pytest.mark.parametrize(
     "method,url",
-    [("GET", "/api/tree"), ("GET", f"/api/file?path={README}"), ("HEAD", "/api/health"), ("OPTIONS", "/api/purge-deleted")],
+    [("GET", "/api/tree/index"), ("GET", f"/api/file?path={README}"), ("HEAD", "/api/health"), ("OPTIONS", "/api/purge-deleted")],
 )
 def test_reads_are_not_gated(sandbox: Sandbox, method: str, url: str) -> None:
     response = _client(sandbox).request(method, url, headers=FOREIGN)

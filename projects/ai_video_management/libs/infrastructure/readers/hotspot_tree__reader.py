@@ -15,11 +15,10 @@ from libs.common.hotspot_tracking import (
 
 class HotspotTreeReader:
     def __init__(self, exposed: ExposedTree, leaf: Callable[[Path], dict[str, Any]],
-                 episode: Callable[[str, str, Path | None], dict[str, Any]], lazy: bool = False) -> None:
+                 episode: Callable[[str, str, Path | None], dict[str, Any]]) -> None:
         self._exposed = exposed
         self._leaf = leaf
         self._episode = episode
-        self._lazy = lazy
 
     @staticmethod
     def _date(value: object) -> str | None:
@@ -43,6 +42,13 @@ class HotspotTreeReader:
     def subtree(self, path: Path, depth: int | None = 1) -> dict[str, Any]:
         return self._folder(path, None if depth is None else depth - 1)
 
+    def _stub(self, folder: Path) -> dict[str, Any]:
+        node: dict[str, Any] = {"type": "directory", "name": folder.name, "path": self._rel(folder),
+                                "children": [], "lazy": True}
+        if folder.name.startswith("_"):
+            node["display_name"] = f"{folder.name} · 内部资料（无需阅读）"
+        return node
+
     def _folder(self, path: Path, depth: int | None = None) -> dict[str, Any]:
         children = []
         for child in sorted(path.iterdir(), key=lambda item: (item.name.startswith("_"), item.name)):
@@ -50,10 +56,7 @@ class HotspotTreeReader:
                 continue
             if child.is_dir():
                 if depth is not None and depth <= 0:
-                    stub = {"type": "directory", "name": child.name, "path": self._rel(child), "children": [], "lazy": True}
-                    if child.name.startswith("_"):
-                        stub["display_name"] = f"{child.name} · 内部资料（无需阅读）"
-                    children.append(stub)
+                    children.append(self._stub(child))
                 else:
                     children.append(self._folder(child, None if depth is None else depth - 1))
             elif child.is_file() and child.suffix.lower() in TREE_VISIBLE_EXTENSIONS:
@@ -91,7 +94,7 @@ class HotspotTreeReader:
                         if (topic / name).is_file() and self.allowed(topic / name)]
             for folder in (topic / "research", topic / "assets" / "source"):
                 if folder.is_dir() and self.allowed(folder):
-                    children.append(self._folder(folder, 0 if self._lazy else None))
+                    children.append(self._stub(folder))
             machine = [child for child in children if child["type"] == "file"
                        and Path(child["name"]).suffix.lower() in {".json", ".jsonl", ".toml", ".yaml", ".yml", ".txt", ".log", ".err"}]
             children = [child for child in children if child not in machine]
@@ -107,7 +110,8 @@ class HotspotTreeReader:
                 child["navigation_href"] = "/file/" + quote(child["path"], safe="")
         for folder in sorted(topic.iterdir()):
             if folder.is_dir() and folder.name not in {"research", "assets"} and self.allowed(folder):
-                node["children"].append(self._folder(folder, 0 if self._lazy else None))
+                # Merge physical internal files with runtime files projected by the episode.
+                node["children"].append(self._folder(folder, 0) if folder.name == "_internal" else self._stub(folder))
         machine = [child for child in node["children"] if child["type"] == "file"
                    and Path(child["name"]).suffix.lower() in {".json", ".jsonl", ".toml", ".yaml", ".yml", ".txt", ".log", ".err"}]
         if machine:
@@ -151,7 +155,7 @@ class HotspotTreeReader:
             modules = []
             for module, label in HOTSPOT_MODULES:
                 folder = series / day / module
-                contents = self._folder(folder, 1 if self._lazy else None)["children"] if folder.is_dir() and self.allowed(folder) else []
+                contents = self._folder(folder, 1)["children"] if folder.is_dir() and self.allowed(folder) else []
                 if module != HOTSPOT_MODULES[0][0]:
                     contents.extend(self._topic(topic, f"{rel}/{day}/{module}/{topic.name}", module)
                                     for topic in sorted(dated_topics.get(day, [])))

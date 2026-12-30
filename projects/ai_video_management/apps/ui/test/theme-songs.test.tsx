@@ -2,8 +2,19 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import GameMusic from "../src/components/GameMusic";
+import { DramaPage } from "../src/components/DramaPage";
 
 afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals(); });
+
+it.each([true, false])("opens the music URL without a continuity book (booksReady=%s)", async booksReady => {
+  const path="ai_videos/xianjian_retake";
+  const content=JSON.stringify([{code:"op0", title:"回首是余杭", takes:[{version:"A",sha256:"a".repeat(64)}]}]);
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({content}))));
+  render(<MemoryRouter initialEntries={["/drama?drama="+path+"&deck=music&songs=1"]}>
+    <DramaPage books={{}} booksReady={booksReady} tree={{type:"directory",name:"仙剑奇侠传",path,is_drama:true}} onChange={vi.fn()} />
+  </MemoryRouter>);
+  expect(await screen.findByLabelText("回首是余杭 A")).toBeTruthy();
+});
 
 it("selects one take per role and drops a changed recording", async () => {
   const songs = ["op1","op2","ed1","ed2"].map((code,i) => ({

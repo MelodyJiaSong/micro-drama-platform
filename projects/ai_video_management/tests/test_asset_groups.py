@@ -17,8 +17,6 @@ import pytest
 from libs.common import asset_group, drama_layout, series_shared
 from libs.common.exposed_tree import ExposedTree
 from libs.common.safe_resolve import SafeResolver
-from libs.infrastructure.readers.character__reader import CharacterReader
-from libs.infrastructure.readers.shot_materials__reader import ShotMaterialsReader
 from libs.infrastructure.readers.tree__reader import TreeReader
 from libs.infrastructure.writers.character_video__writer import (
     CharacterViewExtractor,
@@ -77,14 +75,9 @@ def test_series_asset_dirs_expand_groups(drama: tuple[Path, str, str]) -> None:
     assert [d.name for d in series_shared.asset_dirs(drama_dir, drama_layout.props_dir)] == ["p1_极速神符"]
 
 
-def test_gallery_listing_and_extract_all_see_grouped_cards(drama: tuple[Path, str, str]) -> None:
+def test_extract_all_sees_grouped_cards(drama: tuple[Path, str, str]) -> None:
     root, char_group, _ = drama
     exposed, resolver = ExposedTree(repo_root=root), SafeResolver(root=root)
-    listing = CharacterReader(exposed, resolver).list_latest_videos(CHARS_REL)
-    assert [(item.folder, item.latest_video_rel) for item in listing] == [
-        ("c65_Axe", f"{CHARS_REL}/{char_group}c65_Axe/c65_Axe_turntable.mp4"),
-        ("m4_Ghoul", None),
-    ]
     batch = CharacterViewExtractor(exposed, resolver).extract_all(CHARS_REL)
     assert [(item.folder, item.status) for item in batch.items][1] == ("m4_Ghoul", "skipped")
     assert batch.items[0].folder == "c65_Axe"
@@ -109,15 +102,6 @@ def test_downloads_route_into_a_grouped_card(drama: tuple[Path, str, str], tmp_p
     assert result.errors == []
     assert (root / CHARS_REL / f"{char_group}c65_Axe" / "c65-1.png").read_bytes() == b"axe"
     assert not any((root / CHARS_REL / "近卫_sentinel").glob("*.png"))
-
-
-def test_shot_materials_find_grouped_cast_and_props(drama: tuple[Path, str, str]) -> None:
-    root, char_group, prop_group = drama
-    reader = ShotMaterialsReader(root)
-    assert reader._card(root / DRAMA_REL, "c65") == root / CHARS_REL / f"{char_group}c65_Axe"
-    errors: list[str] = []
-    [prop] = reader._props(root / DRAMA_REL, ["p1"], errors)
-    assert prop.image == f"{DRAMA_REL}/{WORLD}/props/{prop_group}p1_极速神符/p1_极速神符.png"
 
 
 def test_tree_shows_the_group_level(drama: tuple[Path, str, str]) -> None:

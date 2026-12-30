@@ -1,0 +1,303 @@
+{
+  "self_check": {
+    "dataset": "c11c0b2deb027ddd8ba1ee57aac11f820ebe2a1eaf9e3ab78b24a1e961120d0f",
+    "versions": {
+      "structure": "shot-plan-shape-v1",
+      "duration": "shot-duration-v1"
+    },
+    "status": "pass",
+    "rows": [
+      {
+        "id": "正数",
+        "section": "controls",
+        "expected": {
+          "structure": "pass",
+          "duration": "pass"
+        },
+        "actual": {
+          "sha256": "c4d75bd4bf72058911d4f2bf49c4aa2192cfc956c3373ff88132c207649c5b49",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "pass",
+              "evidence": "1 镜的时长均为正数。"
+            }
+          },
+          "verdict": "pass"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "零秒",
+        "section": "controls",
+        "expected": {
+          "structure": "pass",
+          "duration": "fail"
+        },
+        "actual": {
+          "sha256": "e81ed3b7a38719c46f5216e9efd9e876ceb6663d99ee066449be88274506752e",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "fail",
+              "evidence": "shots[0].duration 必须是大于零的数字"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "非数组",
+        "section": "controls",
+        "expected": {
+          "structure": "fail",
+          "duration": "inconclusive"
+        },
+        "actual": {
+          "sha256": "151dbb0e348b15dfd637f376acfb6aefe2ad3279a974e1e16a63f2fb59912781",
+          "checks": {
+            "structure": {
+              "verdict": "fail",
+              "evidence": "必须是 JSON 对象，shots 必须为数组，且包含 duration 键。"
+            },
+            "duration": {
+              "verdict": "inconclusive",
+              "evidence": "缺少可检查的非空镜头数组。"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "小数秒",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "pass"
+        },
+        "actual": {
+          "sha256": "8a7dbcaaa82c5681b5d114a1db3b1143a3fb4b43371c7dcf4ceb97633114ff4e",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "pass",
+              "evidence": "2 镜的时长均为正数。"
+            }
+          },
+          "verdict": "pass"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "第二镜为负",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "fail"
+        },
+        "actual": {
+          "sha256": "806cd80c9a083ebbb0b55eb991641568b0277afc155099122fd2cb30fc1f8738",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "fail",
+              "evidence": "shots[1].duration 必须是大于零的数字"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "数字字符串",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "fail"
+        },
+        "actual": {
+          "sha256": "693f7e49a5ae0bdf1f829eb002f827de78273244d824116a5721d3f5cfea31f2",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "fail",
+              "evidence": "shots[0].duration 必须是大于零的数字"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "缺单镜时长",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "fail"
+        },
+        "actual": {
+          "sha256": "c5898ce7948fb6507800c1843e14133c6446fa17370fb6e77ee77f9b679a354f",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "fail",
+              "evidence": "shots[0].duration 缺失"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "缺总时长",
+        "section": "regression",
+        "expected": {
+          "structure": "fail",
+          "duration": "pass"
+        },
+        "actual": {
+          "sha256": "c0852b6b428e141641cd2d21d06fdc5f8691781e33a5ffcbd139fe5d92fe2812",
+          "checks": {
+            "structure": {
+              "verdict": "fail",
+              "evidence": "必须是 JSON 对象，shots 必须为数组，且包含 duration 键。"
+            },
+            "duration": {
+              "verdict": "pass",
+              "evidence": "1 镜的时长均为正数。"
+            }
+          },
+          "verdict": "fail"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "空镜头列表",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "inconclusive"
+        },
+        "actual": {
+          "sha256": "b5f877ae9759a56ba4596d605feb53d8f97aadd4de62e546e2b171a953a15091",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "inconclusive",
+              "evidence": "缺少可检查的非空镜头数组。"
+            }
+          },
+          "verdict": "inconclusive"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "单镜重复键",
+        "section": "regression",
+        "expected": {
+          "structure": "inconclusive",
+          "duration": "inconclusive"
+        },
+        "actual": {
+          "sha256": "0c1a92350f2deddf795d40233bd4a2f10671ad2ae50b4db1a7916c27c9ea6cab",
+          "checks": {
+            "structure": {
+              "verdict": "inconclusive",
+              "evidence": "键重复或超出解析范围，无法可靠判定。"
+            },
+            "duration": {
+              "verdict": "inconclusive",
+              "evidence": "键重复或超出解析范围，无法定位唯一时长。"
+            }
+          },
+          "verdict": "inconclusive"
+        },
+        "mismatches": []
+      },
+      {
+        "id": "总和不在范围内",
+        "section": "regression",
+        "expected": {
+          "structure": "pass",
+          "duration": "pass"
+        },
+        "actual": {
+          "sha256": "8d03a27ec52996366a49a6fd2da3a4d9637dc2dcc089e71236f01a82383b9b86",
+          "checks": {
+            "structure": {
+              "verdict": "pass",
+              "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+            },
+            "duration": {
+              "verdict": "pass",
+              "evidence": "1 镜的时长均为正数。"
+            }
+          },
+          "verdict": "pass"
+        },
+        "mismatches": []
+      }
+    ]
+  },
+  "status": "fail",
+  "sources": {
+    "run.py": "c26bc5e273a8262cb1e5dc2452a955f630eaa71685ca719d183f1863ba4ec351",
+    "eval_policy__valueobject.py": "a83c1368952e4944e346ea541f138030f35eb9c208c3db3c186546094650b11e",
+    "eval_suite.py": "58de6f3776401c4d89682557775b2d5956728803a3c59ad51b8ec7744a2a2120",
+    "shot_duration__valueobject.py": "1c71b30c31759b25fbde73364e805e5370d086d3c9b9d6d4ab02f83193291b9b"
+  },
+  "candidate": {
+    "sha256": "afc746bb8456c7dc370ffc2193fe81adfc7c9406b620af1f23009d6b509fbe60",
+    "checks": {
+      "structure": {
+        "verdict": "pass",
+        "evidence": "仅验证提交文本是 JSON 对象、shots 为数组且存在 duration 键。不验证时长值、镜头内容或生成来源。"
+      },
+      "duration": {
+        "verdict": "fail",
+        "evidence": "shots[1].duration 必须是大于零的数字"
+      }
+    },
+    "verdict": "fail"
+  },
+  "baseline": {
+    "sha256": "ff727a7596e4a70ee2852bb2781d7d6775e4b0e34fd7c766c7498780b6abf6b1",
+    "checks": {
+      "structure": {
+        "verdict": "fail",
+        "evidence": "必须是 JSON 对象，shots 必须为数组，且包含 duration 键。"
+      },
+      "duration": {
+        "verdict": "pass",
+        "evidence": "2 镜的时长均为正数。"
+      }
+    },
+    "verdict": "fail"
+  },
+  "regressions": [
+    "duration"
+  ]
+}

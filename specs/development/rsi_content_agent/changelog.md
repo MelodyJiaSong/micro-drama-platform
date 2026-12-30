@@ -67,3 +67,17 @@ Auto-updated:
 
 No conflicts found in: （未单独核查）
 
+
+## Follow-up 006 — 2026-12-30 02:21:30
+Source: user_input/follow_ups/202612.md - section 006
+Summary: 接续 ai_video_management 719。清除内容智能体导入、再同步与提示中退役的全局规范入口。保留历史内容、用户反馈和单剧资料。
+
+Auto-updated:
+- projects/rsi_content_agent/libs、apps/ui、README.md 与 specs/development/rsi_content_agent/research.md — 导入和重新同步共用一份现行创作文件清单。旧来源只留版本证据，退出检索和模型上下文。已选范围失效后须显式改选，未发出任务。
+- projects/rsi_content_agent/libs/application/commands/worker__command.py、tests/test_runtime.py — 修复数据库繁忙且错误状态也写不进时同步线程退出，验证旧来源、排队任务、历史版本与检索边的处理。
+- 本机内容工作台 — 更新前备份 SQLite，使用项目内置同步方法仅更新六份共用文档，保留历史和原有配置。更新已构建前端，未触发调度或模型任务。
+
+验证: 53 项测试与前端构建通过。隔离浏览器验证已失效范围不能提交或偷偷切换。11 份当前来源逐份 SHA 对齐，51 个既有版本保留，排队任务、定时设置、用量和记忆记录未改。服务网页与前端文件一致。因会话采集和模型分析已到期，未擅自重启后台，新导入校验及同步线程修复随下次服务重载生效。
+
+No conflicts found in: 当前索引 11 份资料无退役命令或旧资产路由，本机无另存的剧级导入清单。
+

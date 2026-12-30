@@ -37,11 +37,11 @@ it("only accepts an episode folder (follow-up 326)", () => {
 });
 
 it("opens named audition and pilot previews with their original episode identity", () => {
-  const topic = "edu_videos/tansuo/t11_inside_an_artery";
-  expect(parseEpisodePath(`${topic}/previews/music174`)).toEqual({ dramaPath: "edu_videos/tansuo", episode: "t11_inside_an_artery" });
+  const topic = "ai_videos/edu_videos/tansuo/t11_inside_an_artery";
+  expect(parseEpisodePath(`${topic}/previews/music174`)).toEqual({ dramaPath: "ai_videos/edu_videos/tansuo", episode: "t11_inside_an_artery" });
   expect(parseEpisodePath(`${topic}/previews/pilot_zh/`)).toEqual(parseEpisodePath(topic));
   expect(parseEpisodePath(`${ep}/previews/rough-v2`)).toEqual(parseEpisodePath(ep));
-  const dated = "edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries";
+  const dated = "ai_videos/edu_videos/redian_xiangying/2026-11-28/03_production/t04_car_ai_boundaries";
   expect(parseEpisodePath(`${dated}/previews/native_zh`)).toEqual(parseEpisodePath(dated));
   for (const invalid of ["previews", "previews/../music174", "previews/music174/extra", "scenes/s1/previews/music174", "previews/a/previews/b"]) {
     expect(parseEpisodePath(`${topic}/${invalid}`)).toBeNull();
@@ -49,13 +49,13 @@ it("opens named audition and pilot previews with their original episode identity
 });
 
 it("opens dated hotspot production previews while rejecting research and invalid dates", () => {
-  const base = "edu_videos/redian_xiangying/2026-11-28";
+  const base = "ai_videos/edu_videos/redian_xiangying/2026-11-28";
   expect(parseEpisodePath(`${base}/03_production/t04_car_ai_boundaries/`)).toEqual({
-    dramaPath: "edu_videos/redian_xiangying", episode: "t04_car_ai_boundaries",
+    dramaPath: "ai_videos/edu_videos/redian_xiangying", episode: "t04_car_ai_boundaries",
   });
   expect(parseEpisodePath(`${base}/02_topic/t04_car_ai_boundaries`)).toBeNull();
   expect(parseEpisodePath(`${base}/03_production/t04_car_ai_boundaries/scenes/s1`)).toBeNull();
-  expect(parseEpisodePath("edu_videos/redian_xiangying/2026-02-30/03_production/t04_car_ai_boundaries")).toBeNull();
+  expect(parseEpisodePath("ai_videos/edu_videos/redian_xiangying/2026-02-30/03_production/t04_car_ai_boundaries")).toBeNull();
 });
 
 it("splits dialogue by speaker, marks Latin lines and attaches glosses", () => {
@@ -96,26 +96,24 @@ it("maps episode time to scene and shot through the scene cuts, dissolve overlap
   expect(shotAt(3, null, cuts)).toBeNull();
 });
 
-it("finds a shot's place inside its group take", async () => {
-  const { groupOf } = await import("../src/lib/episodePreview");
-  const scene = { id: "s1", shots: [{ id: "st1", duration: 8 }, { id: "st2", duration: 15 }, { id: "st4", duration: 10 }],
-    groups: [{ id: "g1", shots: ["st1", "st2"] }] };
-  expect(groupOf(scene, "st1")).toEqual({ id: "g1", offset: 0 });
-  expect(groupOf(scene, "st2")).toEqual({ id: "g1", offset: 8 });
-  expect(groupOf(scene, "st4")).toBeNull();
+it("keeps the part in the scene key when finding the shot start", () => {
+  const id = "part_with_underscores_s1";
+  const join = { segments: [{ scene: id, start: 3 }] } as unknown as Parameters<typeof shotStart>[1];
+  const cuts = { [id]: { events: [{ shot: "st1", start: 2 }] } } as unknown as Parameters<typeof shotStart>[2];
+  expect(shotStart(id + "_st1", join, cuts)).toBe(5);
 });
 
 it("accepts suffixed episode folders and finds the film segment at a time (follow-up 328)", async () => {
   const { episodeNumber, filmIndexAt } = await import("../src/lib/episodePreview");
   const sfx = "ai_videos/zhenshi_chidu/episodes/ep01_largest_land_animals";
   expect(parseEpisodePath(sfx)).toEqual({ dramaPath: "ai_videos/zhenshi_chidu", episode: "ep01_largest_land_animals" });
-  expect(parseEpisodePath("edu_videos/ai_terms/t01_overfitting")).toEqual({ dramaPath: "edu_videos/ai_terms", episode: "t01_overfitting" });
-  expect(parseEpisodePath("edu_videos/ai_terms/_shared")).toBeNull();
+  expect(parseEpisodePath("ai_videos/edu_videos/ai_terms/t01_overfitting")).toEqual({ dramaPath: "ai_videos/edu_videos/ai_terms", episode: "t01_overfitting" });
+  expect(parseEpisodePath("ai_videos/edu_videos/ai_terms/_shared")).toBeNull();
   const { previewFile } = await import("../src/lib/episodePreview");
-  expect(previewFile("edu_videos/ai_terms/t01_overfitting")).toBe("edu_videos/ai_terms/t01_overfitting/preview.json");
-  expect(previewFile("edu_videos/ai_terms/t01_overfitting", "zh")).toBe("edu_videos/ai_terms/t01_overfitting/preview.json");
-  expect(previewFile("edu_videos/ai_terms/t01_overfitting", "en")).toBe("edu_videos/ai_terms/t01_overfitting/preview.en.json");
-  expect(previewFile("edu_videos/ai_terms/t01_overfitting", "../x")).toBe("edu_videos/ai_terms/t01_overfitting/preview.json");
+  expect(previewFile("ai_videos/edu_videos/ai_terms/t01_overfitting")).toBe("ai_videos/edu_videos/ai_terms/t01_overfitting/preview.json");
+  expect(previewFile("ai_videos/edu_videos/ai_terms/t01_overfitting", "zh")).toBe("ai_videos/edu_videos/ai_terms/t01_overfitting/preview.json");
+  expect(previewFile("ai_videos/edu_videos/ai_terms/t01_overfitting", "en")).toBe("ai_videos/edu_videos/ai_terms/t01_overfitting/preview.en.json");
+  expect(previewFile("ai_videos/edu_videos/ai_terms/t01_overfitting", "../x")).toBe("ai_videos/edu_videos/ai_terms/t01_overfitting/preview.json");
   expect(episodeNumber("ep01_largest_land_animals")).toBe(1);
   expect(episodeNumber("ep12")).toBe(12);
   const items = [{ t: 0, end: 7, title: "hook" }, { t: 7, end: 14.5, title: "#30" }, { t: 14.5, end: 21, title: "#28" }];

@@ -81,7 +81,7 @@ export function ShotCard({ shot, scene, shotHref, lang = "en", label: given, pla
           <ZoomableImage src={mediaUrl(frame.path, shot.image?.mtime)} alt={label + " " + frame.label} loading="lazy" />
           <figcaption>{shot.reviewOnly && <b>仅供审看 · </b>}＋{frame.at} 秒{shot.reviewOnly && frame.label && !frame.label.endsWith("秒") && "　"+frame.label}</figcaption>
         </figure>)}</div> : null}
-      <ReferenceStrip shot={shot} />
+      {!brief && <ReferenceStrip shot={shot} />}
       {open ? <dl className="storyboard-full">
         {shot.adaptation && <><dt>原作与改编</dt><dd>{shot.adaptation}</dd></>}
         <dt>行动</dt><dd>{shot.action || "—"}</dd>
@@ -94,7 +94,7 @@ export function ShotCard({ shot, scene, shotHref, lang = "en", label: given, pla
         {shot.image ? <Link to={fileHref(shot.image.path)}>原图</Link> : null}
         {shot.framePrompt ? <Link to={fileHref(shot.framePrompt)}>出图 prompt</Link> : null}
       </p> : <p className="storyboard-links">
-        {shot.packPrompt ? <Link to={fileHref(shot.packPrompt)}>资料包/prompt.txt</Link> : <span className="storyboard-muted">资料包未建</span>}
+        {shot.packPrompt ? <Link to={fileHref(shot.packPrompt)}>正式提示词</Link> : <span className="storyboard-muted">正式输入待绑定</span>}
         {shot.image ? <Link to={fileHref(shot.image.path)} title="planning 目录：首帧图与同目录文件">planning/</Link> : null}
         {shot.framePrompt ? <Link to={fileHref(shot.framePrompt)}>首帧 prompt</Link> : null}
       </p>}

@@ -30,8 +30,8 @@ def shot(sid: str) -> dict:
 
 
 FILMING = {"scenes": [
-    {"id": "s1", "background": "bg1", "location": "门前", "time": "白天", "purpose": "p", "shots": [shot("st1"), shot("st2")]},
-    {"id": "s2", "background": "bg1", "location": "路上", "time": "清晨", "purpose": "p", "shots": [shot("st3")]},
+    {"id": "ep01_s1", "background": "bg1", "location": "门前", "time": "白天", "purpose": "p", "shots": [shot("st1"), shot("st2")]},
+    {"id": "ep01_s2", "background": "bg1", "location": "路上", "time": "清晨", "purpose": "p", "shots": [shot("st1")]},
 ]}
 
 
@@ -70,11 +70,11 @@ def probe(path: Path) -> str:
 def repo(tmp_path: Path) -> Path:
     (tmp_path / EPISODE).mkdir(parents=True)
     (tmp_path / "ai_videos/demo/workflow.json").write_text(json.dumps({"workflow": WORKFLOW_ID}), encoding="utf-8")
-    (tmp_path / EPISODE / "filming.json").write_text(json.dumps({"content": FILMING, "source_revision": None, "approved_revision": None},
-                                                               ensure_ascii=False), encoding="utf-8")
-    take(tmp_path, "s1", "st1", "20261015-100000_old", seconds=2.0, mtime=1_700_000_000)
-    take(tmp_path, "s1", "st1", "20261015-120000_new", seconds=1.0, status="候选", mtime=1_700_000_100)
-    take(tmp_path, "s2", "st3", "20261015-130000_only", seconds=1.0, size="320x240", rate=24, audio=False, status="建议重出")
+    from tools.tests.registered_episode import register_episode
+    register_episode(tmp_path / EPISODE, FILMING["scenes"])
+    take(tmp_path, "ep01_s1", "st1", "20261015-100000_old", seconds=2.0, mtime=1_700_000_000)
+    take(tmp_path, "ep01_s1", "st1", "20261015-120000_new", seconds=1.0, status="候选", mtime=1_700_000_100)
+    take(tmp_path, "ep01_s2", "st1", "20261015-130000_only", seconds=1.0, size="320x240", rate=24, audio=False, status="建议重出")
     return tmp_path
 
 
@@ -86,13 +86,13 @@ def build(root: Path, scene: str | None = None):
 
 
 def test_plan_chapters_follow_clip_order_and_durations() -> None:
-    clips = [ReelClip("s1", "ep1_s1_st1", "a/t1", "a/t1/v.mp4", 10, 1, "候选", ""),
-             ReelClip("s2", "ep1_s2_st3", "a/t3", "a/t3/v.mp4", 20, 2, "", "")]
-    plan = ReviewReelPlan("ep01_all", None, clips, [{"key": "ep1_s1_st2", "scene": "s1", "reason": "还没有生成"}])
+    clips = [ReelClip("ep01_s1", "ep01_s1_st1", "a/t1", "a/t1/v.mp4", 10, 1, "候选", ""),
+             ReelClip("ep01_s2", "ep01_s2_st1", "a/t3", "a/t3/v.mp4", 20, 2, "", "")]
+    plan = ReviewReelPlan("ep01_all", None, clips, [{"key": "ep01_s1_st2", "scene": "ep01_s1", "reason": "还没有生成"}])
     chapters = plan.chapters([2.0, 1.5])
-    assert [(c["key"], c["start"], c["end"]) for c in chapters] == [("ep1_s1_st1", 0.0, 2.0), ("ep1_s2_st3", 2.0, 3.5)]
+    assert [(c["key"], c["start"], c["end"]) for c in chapters] == [("ep01_s1_st1", 0.0, 2.0), ("ep01_s2_st1", 2.0, 3.5)]
     assert plan.fingerprint == ReviewReelPlan("ep01_all", None, list(clips), []).fingerprint
-    moved = [ReelClip("s1", "ep1_s1_st1", "a/t1", "a/t1/v.mp4", 11, 1, "候选", ""), clips[1]]
+    moved = [ReelClip("ep01_s1", "ep01_s1_st1", "a/t1", "a/t1/v.mp4", 11, 1, "候选", ""), clips[1]]
     assert plan.fingerprint != ReviewReelPlan("ep01_all", None, moved, []).fingerprint
 
 
@@ -102,12 +102,12 @@ def test_builds_reel_from_latest_take_in_filming_order(repo: Path) -> None:
     result = command.start(EPISODE, None)
     assert result.state == "done", result.error
     manifest = result.manifest
-    assert [c["key"] for c in manifest["chapters"]] == ["ep1_s1_st1", "ep1_s2_st3"]
+    assert [c["key"] for c in manifest["chapters"]] == ["ep01_s1_st1", "ep01_s2_st1"]
     first, second = manifest["chapters"]
     assert first["take"].endswith("20261015-120000_new") and first["review_status"] == "候选"
     assert second["review_status"] == "建议重出"
     assert first["start"] == 0 and abs(first["end"] - 1.0) < 0.1 and abs(second["start"] - first["end"]) < 1e-6
-    assert manifest["skipped"] == [{"key": "ep1_s1_st2", "scene": "s1", "reason": "还没有生成"}]
+    assert manifest["skipped"] == [{"key": "ep01_s1_st2", "scene": "ep01_s1", "reason": "还没有生成"}]
     out = repo / result.video_path
     assert result.video_path == f"{EPISODE}/review_reel/ep01_all.mp4" and out.is_file()
     info = probe(out)
@@ -124,21 +124,21 @@ def test_unchanged_inputs_reuse_and_new_take_marks_stale(repo: Path) -> None:
     again = command.start(EPISODE, None)
     assert again.state == "done" and out.stat().st_mtime_ns == stamp
     assert query.read(EPISODE, None).stale is False
-    take(repo, "s1", "st2", "20261015-140000_fresh", status="候选")
+    take(repo, "ep01_s1", "st2", "20261015-140000_fresh", status="候选")
     assert query.read(EPISODE, None).stale is True
     rebuilt = command.start(EPISODE, None)
-    assert [c["key"] for c in rebuilt.manifest["chapters"]] == ["ep1_s1_st1", "ep1_s1_st2", "ep1_s2_st3"]
+    assert [c["key"] for c in rebuilt.manifest["chapters"]] == ["ep01_s1_st1", "ep01_s1_st2", "ep01_s2_st1"]
     assert rebuilt.manifest["skipped"] == [] and query.read(EPISODE, None).stale is False
 
 
 def test_scene_filter_and_half_written_latest_falls_back(repo: Path) -> None:
-    take(repo, "s1", "st1", "20261015-150000_writing", broken=True, mtime=1_700_000_200)
+    take(repo, "ep01_s1", "st1", "20261015-150000_writing", broken=True, mtime=1_700_000_200)
     command, query = build(repo)
-    one = command.start(EPISODE, "s1")
-    assert one.state == "done" and one.video_path.endswith("review_reel/ep01_s1.mp4")
+    one = command.start(EPISODE, "ep01_s1")
+    assert one.state == "done" and one.video_path.endswith("review_reel/ep01_ep01_s1.mp4")
     chapter = one.manifest["chapters"][0]
     assert chapter["take"].endswith("20261015-120000_new") and "上一条" in chapter["note"]
-    assert [c["key"] for c in one.manifest["chapters"]] == ["ep1_s1_st1"]
+    assert [c["key"] for c in one.manifest["chapters"]] == ["ep01_s1_st1"]
     assert query.read(EPISODE, None).state == "none"   # 整集的串联是另一份
 
 
@@ -163,7 +163,7 @@ def test_api_starts_reel_and_media_serves_ranges(repo: Path) -> None:
     started = client.post("/api/review-reel", json={"episode_path": EPISODE, "scene": None}, headers={"Origin": "http://127.0.0.1:8765"})
     assert started.status_code == 200, started.text
     body = client.get("/api/review-reel", params={"episode_path": EPISODE}).json()
-    assert body["state"] == "done" and [s["id"] for s in body["scenes"]] == ["s1", "s2"]
+    assert body["state"] == "done" and [s["id"] for s in body["scenes"]] == ["ep01_s1", "ep01_s2"]
     ranged = client.get("/api/media", params={"path": body["video_path"]}, headers={"Range": "bytes=0-99"})
     assert ranged.status_code == 206 and len(ranged.content) == 100
     bad = client.get("/api/review-reel", params={"episode_path": EPISODE, "scene": "s9"})
@@ -171,8 +171,8 @@ def test_api_starts_reel_and_media_serves_ranges(repo: Path) -> None:
 
 
 def test_audio_longer_than_picture_is_cut_to_the_picture(repo: Path) -> None:
-    """真实素材里有音轨比画面长的条（s2 有 7 秒画面配 16–22 秒音轨）：每段必须按画面长度截断，串联总长才等于章节总长。"""
-    take(repo, "s1", "st2", "20261015-160000_long_audio", seconds=1.0, audio_seconds=4.0)
+    """真实素材里有音轨比画面长的条（ep01_s2 有 7 秒画面配 16–22 秒音轨）：每段必须按画面长度截断，串联总长才等于章节总长。"""
+    take(repo, "ep01_s1", "st2", "20261015-160000_long_audio", seconds=1.0, audio_seconds=4.0)
     command, _ = build(repo)
     reel = command.start(EPISODE, None)
     assert reel.state == "done", reel.error

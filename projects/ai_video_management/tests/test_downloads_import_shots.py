@@ -33,9 +33,14 @@ def _touch(path: Path) -> None:
 def test_scene_scoped_keys_route_exactly_and_preserve_unknown_downloads(tmp_path: Path) -> None:
     root = tmp_path / "repo"
     drama = root / "ai_videos/td"
+    from tools.tests.registered_episode import register_episode
     folders = {}
+    for part in ("ep1", "ep2"):
+        register_episode(drama / "episodes" / f"ep0{part[-1]}", [
+            dict(id=f"{part}_s{i}", shots=[{"id": f"st{n}"} for n in range(1, 11 if i == 1 else 2)])
+            for i in range(1, 11)])
     for ep, scene, shot in ((1, 1, 1), (1, 10, 1), (1, 1, 10), (2, 1, 1)):
-        folder = drama / f"episodes/ep{ep:02d}/scenes/s{scene}/shots/st{shot}"
+        folder = drama / f"episodes/ep{ep:02d}/scenes/ep{ep}_s{scene}/shots/st{shot}"
         folder.mkdir(parents=True)
         folders[f"ep{ep}_s{scene}_st{shot}"] = folder
     background = drama / "2_世界观人设/background/bg2_修道院"
@@ -62,7 +67,9 @@ def test_scene_scoped_keys_route_exactly_and_preserve_unknown_downloads(tmp_path
 def test_duplicate_episode_keys_are_reported_without_moving(tmp_path: Path) -> None:
     root = tmp_path / "repo"
     for ep in ("ep01", "ep1"):
-        (root / f"ai_videos/td/episodes/{ep}/scenes/s1/shots/st1").mkdir(parents=True)
+        from tools.tests.registered_episode import register_episode
+        register_episode(root / f"ai_videos/td/episodes/{ep}", [dict(id="ep1_s1", shots=[{"id": "st1"}])])
+        (root / f"ai_videos/td/episodes/{ep}/scenes/ep1_s1/shots/st1").mkdir(parents=True)
     downloads = tmp_path / "Downloads"
     _touch(downloads / "ep1_s1_st1.mp4")
     result = _make_importer(root, downloads).import_drama("ai_videos/td")
@@ -73,7 +80,7 @@ def test_duplicate_episode_keys_are_reported_without_moving(tmp_path: Path) -> N
 
 def test_prop_download_routes_to_prop_folder(tmp_path: Path) -> None:
     root = tmp_path / "repo"
-    prop = root / "ai_videos" / "td" / "props" / "玉佩"
+    prop = root / "ai_videos" / "td" / "2_世界观人设/props" / "玉佩"
     prop.mkdir(parents=True)
     _touch(prop / "玉佩.md")  # prop spec already present
     downloads = tmp_path / "Downloads"

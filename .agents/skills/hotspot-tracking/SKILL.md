@@ -5,7 +5,7 @@ description: 热点追踪：检索最近三天中英文网站及 YouTube、TikTo
 
 # 热点追踪
 
-用户说「热点追踪」时使用此入口。当前承接系列为 `edu_videos/redian_xiangying/`（热点相迎），对标 t03 APEC；这是热点解释类短视频流程，画幅以当期、语言的用户指定为准，不按短视频挑战、情绪短片或短剧流程执行。本技能只定义编排与交接；内容标准唯一源为[系列 README](../../../edu_videos/redian_xiangying/README.md)，制作规范见[教学视频入口](../../../edu_videos/README.md)。
+用户说「热点追踪」时使用此入口。当前承接系列为 `ai_videos/edu_videos/redian_xiangying/`（热点相迎），对标 t03 APEC；这是热点解释类短视频流程，画幅以当期、语言的用户指定为准，不按短视频挑战、情绪短片或短剧流程执行。本技能只定义编排与交接；内容标准唯一源为[系列 README](../../../ai_videos/edu_videos/redian_xiangying/README.md)，制作规范见[教学视频入口](../../../ai_videos/edu_videos/README.md)。
 
 ## 调用范围
 
@@ -24,7 +24,7 @@ description: 热点追踪：检索最近三天中英文网站及 YouTube、TikTo
 
 **当前采用模块2共同策划模式**（用户follow-up159）：分别给出多条内容路线与拍摄/特效选择，可混搭、来回修订；只有用户确认具体版本的详细方案，才进入模块3。详见[模块2的共同策划与定案](modules/02-topic.md#共同策划与定案当前默认)。只选一个方向不等于确认尚未写出的详细方案；今后用户明确改变模式时再按新指令处理。
 
-内容按系列的[热点—关联—认知策略](../../../edu_videos/redian_xiangying/README.md#内容策略热点关联认知follow-up160)：热点解释是共用底稿，候选的实质差异是有证据的关联路径及可迁移认知收获。先查关联和边界，再给方案，不把同一新闻的标题/视角替换当成多方案。
+内容按系列的[热点—关联—认知策略](../../../ai_videos/edu_videos/redian_xiangying/README.md#内容策略热点关联认知follow-up160)：热点解释是共用底稿，候选的实质差异是有证据的关联路径及可迁移认知收获。先查关联和边界，再给方案，不把同一新闻的标题/视角替换当成多方案。
 
 ## 三个独立模块
 
@@ -39,8 +39,8 @@ description: 热点追踪：检索最近三天中英文网站及 YouTube、TikTo
 ## 存放与接续合同
 
 - 系列左侧导航固定为「系列 → YYYY-MM-DD → 三个模块 → 产物/期」，完整位置和接续规则见[日期归档与左侧导航](references/storage-navigation.md)。
-- 模块 1：`edu_videos/redian_xiangying/YYYY-MM-DD/01_research/`，顶层只突出 `report.md`，五份机器记录放 `_internal/`；同日只有一份结果，每次先合并发现、来源与观测，再刷新候选及指标并覆盖当天文件，网页 URL 不变。状态保留实际运行记录；不创建时间批次或第二份报告。跨日续跑仍归原日期，指标与证据合同见模块 1 链接的 metrics 规范。
-- 新模块 2：`edu_videos/redian_xiangying/YYYY-MM-DD/02_topic/tNN_<slug>/`，每个选题一份独立研究与素材子文件夹；模块 3 输出另放同日 `03_production/tNN_<slug>/`，引用模块 2 的文件与散列。根目录旧期仍按日期映射展示，不搬迁媒体。新编号跨根目录和各日期模块2/3统一取最大之后的空闲编号。
+- 模块 1：`ai_videos/edu_videos/redian_xiangying/YYYY-MM-DD/01_research/`，顶层只突出 `report.md`，五份机器记录放 `_internal/`；同日只有一份结果，每次先合并发现、来源与观测，再刷新候选及指标并覆盖当天文件，网页 URL 不变。状态保留实际运行记录；不创建时间批次或第二份报告。跨日续跑仍归原日期，指标与证据合同见模块 1 链接的 metrics 规范。
+- 新模块 2：`ai_videos/edu_videos/redian_xiangying/YYYY-MM-DD/02_topic/tNN_<slug>/`，每个选题一份独立研究与素材子文件夹；模块 3 输出另放同日 `03_production/tNN_<slug>/`，引用模块 2 的文件与散列。根目录旧期仍按日期映射展示，不搬迁媒体。新编号跨根目录和各日期模块2/3统一取最大之后的空闲编号。
 - 模块1/2的当前状态为各自 `_internal/state.json`，模块3为该期 `production/state.json`。记录 `module`、`status`、`requested_modules`、`updated_at`、`inputs`（路径与 SHA256）、`outputs`（路径）、`review`（是否要求 review、实际结论与证据路径）、`blockers`、`next_action`。模块 1 另按归档规范记录日期版本和运行记录。散列实际输入文件，避免把状态文件自身纳入散列。
 - `status` 采用 `not_started / in_progress / partial / ready / blocked / stale / complete`。`ready` 表示本模块交付齐备但仍待要求的 review；`complete` 表示本模块范围已完成且要求的 review 已满足，不代表整片已通过。平台未能覆盖、素材未下载、审查未做均须明确记录，不能靠文件存在打勾。
 - 交付目录以[读者优先规范](references/storage-navigation.md)为准，模块1/2收尾必跑 `python tools/hotspot_layout.py check <目录>`；默认各模块结束交付少量精华Markdown与素材入口。当前模块2用户定案是明确的review边界；「让我看看」不算通过，保存实际选择、修改或批准及版本。其他没有review要求的模块可直接交接。

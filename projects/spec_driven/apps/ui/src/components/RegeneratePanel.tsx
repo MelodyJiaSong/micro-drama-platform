@@ -11,143 +11,15 @@ export interface RegeneratePanelProps {
   initiallyOpen?: boolean;
 }
 
-const DEFAULT_STAGES: Stage[] = [
-  {
-    id: "user_input",
-    label: "Intake",
-    folder: "user_input",
-    invocation: "Stage 1 — Intake",
-    modules: [
-      {
-        id: "revised_prompt",
-        label: "Revised prompt",
-        relative_path: "user_input/revised_prompt.md",
-        description: "Auto-regenerated raw + every follow-up",
-      },
-    ],
-  },
-  {
-    id: "interview",
-    label: "Interview",
-    folder: "interview",
-    invocation: "Stage 2 — Interview",
-    modules: [
-      {
-        id: "qa",
-        label: "qa.md",
-        relative_path: "interview/qa.md",
-        description: "Multi-choice question pool + answers",
-      },
-    ],
-  },
-  {
-    id: "findings",
-    label: "Research",
-    folder: "findings",
-    invocation: "Stage 3 — Research",
-    modules: [
-      {
-        id: "dossier",
-        label: "dossier.md",
-        relative_path: "findings/dossier.md",
-        description: "Synthesized cross-angle findings",
-      },
-      {
-        id: "angles",
-        label: "angle-*.md",
-        relative_path: "findings/angle-*.md",
-        description: "Per-angle research worker output",
-      },
-    ],
-  },
-  {
-    id: "final_specs",
-    label: "Spec compilation",
-    folder: "final_specs",
-    invocation: "Stage 4 — Spec compilation",
-    modules: [
-      {
-        id: "spec",
-        label: "spec.md",
-        relative_path: "final_specs/spec.md",
-        description: "Compiled specification",
-      },
-    ],
-  },
-  {
-    id: "validation",
-    label: "Validation strategy",
-    folder: "validation",
-    invocation: "Stage 5 — Validation strategy",
-    modules: [
-      {
-        id: "strategy",
-        label: "strategy.md",
-        relative_path: "validation/strategy.md",
-        description: "Master strategy",
-      },
-      {
-        id: "acceptance_criteria",
-        label: "acceptance_criteria.md",
-        relative_path: "validation/acceptance_criteria.md",
-        description: "ACs",
-      },
-      {
-        id: "bdd_scenarios",
-        label: "bdd_scenarios.md",
-        relative_path: "validation/bdd_scenarios.md",
-        description: "BDD scenarios",
-      },
-      {
-        id: "unit_tests",
-        label: "unit_tests.md",
-        relative_path: "validation/unit_tests.md",
-        description: "Unit-level plan",
-      },
-      {
-        id: "system_tests",
-        label: "system_tests.md",
-        relative_path: "validation/system_tests.md",
-        description: "System-level plan",
-      },
-      {
-        id: "security",
-        label: "security.md",
-        relative_path: "validation/security.md",
-        description: "Security plan",
-      },
-      {
-        id: "performance",
-        label: "performance.md",
-        relative_path: "validation/performance.md",
-        description: "Performance plan",
-      },
-      {
-        id: "accessibility",
-        label: "accessibility.md",
-        relative_path: "validation/accessibility.md",
-        description: "Accessibility plan",
-      },
-    ],
-  },
-  {
-    id: "execution",
-    label: "Execution",
-    folder: "projects",
-    invocation: "Stage 6 — Execution + streaming validation",
-    modules: [
-      {
-        id: "code",
-        label: "project code",
-        relative_path: "projects/{name}/",
-        description: "Output project under projects/",
-      },
-    ],
-  },
-];
+export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element | null {
+  if (props.projectType !== "development") return null;
+  return <DevelopmentPanel key={JSON.stringify([props.projectName, props.stageId])} {...props} />;
+}
 
-export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
-  const [stages, setStages] = useState<Stage[]>(DEFAULT_STAGES);
+function DevelopmentPanel(props: RegeneratePanelProps): JSX.Element {
+  const [stagesShown, setStagesShown] = useState<Stage[]>([]);
+  const [catalogError, setCatalogError] = useState(false);
+  const [revision, setRevision] = useState(0);
   const [open, setOpen] = useState<boolean>(props.initiallyOpen ?? false);
   const [autonomous, setAutonomous] = useAutonomousMode();
   const [selectedStageIds, setSelectedStageIds] = useState<Set<string>>(new Set());
@@ -158,41 +30,33 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
   const [softWrap, setSoftWrap] = useState<boolean>(true);
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Load stage definitions; default fallback already in place
   useEffect(() => {
     let alive = true;
+    setCatalogError(false);
     fetchStages(props.projectType, props.projectName)
-      .then((s) => {
-        if (alive && s.length > 0) setStages(s);
+      .then((stages) => {
+        if (!alive) return;
+        const shown = props.stageId === null ? stages : stages.filter(
+          (s) => s.id === props.stageId || s.folder === props.stageId,
+        );
+        if (!shown.length) throw new Error("No matching outputs");
+        const initial: Record<string, Set<string>> = {};
+        for (const stage of shown) initial[stage.id] = new Set(stage.modules.map((m) => m.id));
+        setStagesShown(shown);
+        setSelectedStageIds(new Set(shown.map((s) => s.id)));
+        setSelectedModules(initial);
       })
       .catch(() => {
-        // backend may not implement /api/stages — fall back to DEFAULT_STAGES
+        if (alive) setCatalogError(true);
       });
-    return () => {
-      alive = false;
-    };
-  }, [props.projectType, props.projectName]);
+    return () => { alive = false; };
+  }, [props.projectType, props.projectName, props.stageId, revision]);
 
-  // Initialize selections when stages load
-  useEffect(() => {
-    const stagesToShow = props.stageId
-      ? stages.filter((s) => s.id === props.stageId)
-      : stages;
-    const initialIds = new Set(stagesToShow.map((s) => s.id));
-    const initialMods: Record<string, Set<string>> = {};
-    for (const stage of stagesToShow) {
-      initialMods[stage.id] = new Set(stage.modules.map((m) => m.id));
-    }
-    setSelectedStageIds(initialIds);
-    setSelectedModules(initialMods);
-  }, [stages, props.stageId]);
-
-  const stagesShown = useMemo(
-    () => (props.stageId ? stages.filter((s) => s.id === props.stageId) : stages),
-    [stages, props.stageId],
-  );
+  const canBuild = selectedStageIds.size > 0 &&
+    [...selectedStageIds].every((id) => selectedModules[id]?.size > 0);
 
   const buildPrompt = useCallback(async () => {
+    if (!canBuild || building) return;
     setBuilding(true);
     setError(null);
     setResult(null);
@@ -218,9 +82,10 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
     } finally {
       setBuilding(false);
     }
-  }, [autonomous, props.projectName, props.projectType, selectedModules, selectedStageIds]);
+  }, [autonomous, building, canBuild, props.projectName, props.projectType, selectedModules, selectedStageIds]);
 
   const toggleStage = (stageId: string): void => {
+    setResult(null);
     setSelectedStageIds((prev) => {
       const next = new Set(prev);
       if (next.has(stageId)) next.delete(stageId);
@@ -230,6 +95,7 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
   };
 
   const toggleModule = (stageId: string, moduleId: string): void => {
+    setResult(null);
     setSelectedModules((prev) => {
       const set = new Set(prev[stageId] ?? []);
       if (set.has(moduleId)) set.delete(moduleId);
@@ -267,8 +133,14 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
         Regenerate {props.stageId ? `(stage: ${props.stageId})` : "(project-wide)"}
       </summary>
       <div className="regen-panel-body">
+        {catalogError ? (
+          <div role="alert">
+            Development outputs unavailable for this selection.{" "}
+            <button type="button" onClick={() => setRevision((n) => n + 1)}>Retry</button>
+          </div>
+        ) : !stagesShown.length ? <div role="status">Loading outputs…</div> : null}
         {stagesShown.map((stage) => (
-          <fieldset key={stage.id} className="regen-stage">
+          <fieldset key={stage.id} className="regen-stage" disabled={building}>
             <legend>
               {props.stageId === null ? (
                 <label>
@@ -304,7 +176,8 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
               role="switch"
               checked={autonomous}
               aria-checked={autonomous}
-              onChange={(e) => setAutonomous(e.target.checked)}
+              disabled={building}
+              onChange={(e) => { setResult(null); setAutonomous(e.target.checked); }}
             />{" "}
             Autonomous mode
           </label>
@@ -312,7 +185,7 @@ export function RegeneratePanel(props: RegeneratePanelProps): JSX.Element {
             type="button"
             className="regen-build"
             onClick={() => void buildPrompt()}
-            disabled={building || selectedStageIds.size === 0}
+            disabled={building || !canBuild}
           >
             {building ? "Building…" : "Build prompt"}
           </button>

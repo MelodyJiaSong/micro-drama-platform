@@ -35,7 +35,7 @@ import shutil
 import time
 from dataclasses import dataclass, field
 from libs.common import asset_key, drama_layout, equipment_key, prop_key, scene_key, series_shared
-from libs.common.production_key import SHOT_KEY_HINT_RE, first_shot_key, folder_shot_key
+from libs.common.production_key import SHOT_KEY_HINT_RE, folder_shot_key
 from pathlib import Path
 
 from libs.common.exposed_tree import MEDIA_EXTENSIONS, ExposedTree
@@ -207,14 +207,15 @@ class DownloadsImporter:
                 continue
             keyed_name: str | None = None
             chosen = self._classify(src.name, candidates)
-            production_key = first_shot_key(src.stem)
+            production_key = None
             if SHOT_KEY_HINT_RE.search(src.stem):
-                hits = [c for c in candidates if c.kind == "shot" and production_key is not None and production_key.value in c.tokens]
+                hits = self._shot_candidates(src.stem, candidates)
                 if len(hits) != 1:
                     result.unmatched.append({"from": self._display_src(src), "kind": "unmatched",
                                              "reason": "unknown_or_incomplete_shot_key" if not hits else "ambiguous_shot_key"})
                     continue
                 chosen = hits[0]
+                production_key = chosen.tokens[0]
             grammar = None if production_key is not None else self._leftmost_grammar(src.name, chosen)
             keyed = None if production_key is not None else self._keyed_route(src.name, grammar, drama_dir)
             if keyed is not None:
@@ -358,8 +359,7 @@ class DownloadsImporter:
             for ep in sorted(episodes_dir.iterdir()):
                 if not ep.is_dir() or ep.is_symlink():
                     continue
-                # Six-module shot folders `scenes/sN/shots/stN/`, keyed by their
-                # full `ep{N}_s{N}_st{N}` key.
+                # Match the productionKey verbatim. A single directory can contain many parts.
                 for shot in drama_layout.episode_shot_dirs(ep):
                     key = folder_shot_key(shot)
                     if key is not None:
@@ -381,14 +381,26 @@ class DownloadsImporter:
         return tuple(seen)
 
     @staticmethod
+    def _shot_candidates(filename: str, candidates: list[_Candidate]) -> list[_Candidate]:
+        hint = SHOT_KEY_HINT_RE.search(filename)
+        if not hint:
+            return []
+        hits = []
+        for candidate in candidates:
+            if candidate.kind != "shot":
+                continue
+            key = candidate.tokens[0]
+            match = re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", filename, re.I)
+            if match and match.start() <= hint.start() < match.end():
+                hits.append(candidate)
+        return hits
+
+    @staticmethod
     def _classify(filename: str, candidates: list[_Candidate]) -> _Candidate | None:
         name = filename.lower()
-        key = first_shot_key(name)
-        if key is not None:
-            hits = [c for c in candidates if c.kind == "shot" and key.value in c.tokens]
-            return hits[0] if len(hits) == 1 else None
         if SHOT_KEY_HINT_RE.search(name):
-            return None
+            hits = DownloadsImporter._shot_candidates(filename, candidates)
+            return hits[0] if len(hits) == 1 else None
         kind_priority = {"shot": 4, "prop": 3, "scene": 2, "character": 1}
         best: tuple[int, int, str, _Candidate] | None = None  # (score, kind_rank, folder_name_lex, candidate)
         for cand in candidates:

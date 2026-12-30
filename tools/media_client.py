@@ -4,7 +4,7 @@ import json
 import os
 import uuid
 import hashlib
-import inspect
+from io import BytesIO
 from pathlib import Path
 import urllib.request
 import urllib.error
@@ -83,7 +83,13 @@ class MediaClient:
             raise RuntimeError(f"Media service HTTP {response.status_code}: {response.text[:2000]}")
         return response.json()
 
-    def upload(self, path: Path) -> dict:
+    def upload(self, path: Path, *, expected_sha256: str | None = None) -> dict:
+        if expected_sha256 is not None:
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected_sha256:
+                raise ValueError('上传原件已变更，未发送')
+            with BytesIO(data) as stream:
+                return self.request("POST", "/v1/assets", files={"file": (path.name, stream)})
         with path.open("rb") as stream:
             return self.request("POST", "/v1/assets", files={"file": (path.name, stream)})
 
@@ -117,7 +123,7 @@ class MediaClient:
         output_names={'target','out','dest'}
         positional_outputs={('codex_image','generate'):{0},('codex_image','render'):{2},('image_fetch','download'):{1},
             ('image_fetch','wait_download'):{2},('hyper3d_fetch','download'):{2},
-            ('dreamina_image','download'):{1},('transport','download'):{2}}
+            ('transport','download'):{2}}
         def encode(value, output=False, base=None):
             nonlocal default_directory
             if isinstance(value,Path):

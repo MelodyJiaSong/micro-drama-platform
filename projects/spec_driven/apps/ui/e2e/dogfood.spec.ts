@@ -387,7 +387,7 @@ test.describe("SYS-9 — Regen-prompt assembly small", () => {
     const text = await body.innerText();
     expect(text.split("\n")[0]).toBe("# EXECUTION MODE: INTERACTIVE");
     expect(text).toContain("### Constraints");
-    expect(text).toMatch(/read-zero|Read-zero/);
+    expect(text).toContain("Update only the selected development outputs");
 
     const copyBtn = page.locator('[data-testid="copy-prompt"]');
     const beforeRect = await copyBtn.boundingBox();

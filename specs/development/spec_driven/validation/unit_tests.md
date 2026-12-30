@@ -1,8 +1,8 @@
 # Unit tests — `spec_driven`
 
-Run: `spec_driven-20260503-145859` (level-specialist-03-unit, parent-direct stage 5).
+按 `projects/spec_driven/` 的当前实现组织用例。
 
-This file enumerates **descriptions** of unit tests, not source code. Each test follows the shape `**N.M** test_name — inputs, expected, edge cases`. Severity for any failure follows the matrix in `validation/strategy.md` and `agent_refs/validation/development.md`. Tests originating from a numbered "Required validation move" cite that move inline (e.g., `[move 2]`).
+This file enumerates **descriptions** of unit tests, not source code. Each test follows the shape `**N.M** test_name — inputs, expected, edge cases`. Severity for any failure follows the matrix in `validation/strategy.md` and `.agents/references/validation/development.md`. Tests originating from a numbered "Required validation move" cite that move inline (e.g., `[move 2]`).
 
 **Targets covered:**
 
@@ -24,12 +24,12 @@ This file enumerates **descriptions** of unit tests, not source code. Each test 
 
 ## Group 1 — `safe_resolve` / path sandbox
 
-Module: `projects/spec_driven/backend/libs/safe_resolve.py`. Surface under test: the function (or class method) that takes a user-supplied relative path string and either returns an absolute `Path` inside `EXPOSED_TREE` or raises a sandbox-violation error that the API layer translates to a single 404. Spec anchors: FR-2, FR-4, NFR-5, NFR-10, NFR-11, NFR-12.
+Module: `projects/spec_driven/libs/common/safe_resolve.py`. Surface under test: the function (or class method) that takes a user-supplied relative path string and either returns an absolute `Path` inside `EXPOSED_TREE` or raises a sandbox-violation error that the API layer translates to a single 404. Spec anchors: FR-2, FR-4, NFR-5, NFR-10, NFR-11, NFR-12.
 
 **Severity rule:** any test in this group failing is a `critical` (path traversal / sandbox escape per general.md severity table). No revision rounds without explicit user approval.
 
 ### 1.1 test_resolves_known_good_relative_path
-- Inputs: `"CLAUDE.md"`, `"specs/development/spec_driven/final_specs/spec.md"`.
+- Inputs: `"AGENTS.md"`, `"specs/development/spec_driven/final_specs/spec.md"`.
 - Expected: returns an absolute `Path`; `path.is_file()` is true; the resolved path's `parents` chain contains `repo_root`.
 - Edge cases: forward slashes only; mixed-case (NTFS preserves but resolves case-insensitively — we accept the resolved canonical form).
 
@@ -44,7 +44,7 @@ Module: `projects/spec_driven/backend/libs/safe_resolve.py`. Surface under test:
 - Edge cases: mixed-case percent (`%2E` vs `%2e`), already-decoded vs raw.
 
 ### 1.4 test_rejects_alternate_data_streams
-- Inputs: `"CLAUDE.md:hidden"`, `"CLAUDE.md::$DATA"`, `"specs/foo.md:Zone.Identifier"`.
+- Inputs: `"AGENTS.md:hidden"`, `"AGENTS.md::$DATA"`, `"specs/foo.md:Zone.Identifier"`.
 - Expected: rejected (literal `:` in the relative segment is forbidden per NFR-12 Vite CVE-2025-62522 mitigation).
 - Edge cases: drive-letter colon at index 1 only acceptable for absolute paths the resolver constructs internally — never accepted from user input.
 
@@ -59,7 +59,7 @@ Module: `projects/spec_driven/backend/libs/safe_resolve.py`. Surface under test:
 - Edge cases: tilde + digit pattern; tilde without digit (allow — common in Linux usernames inside paths) — assert the rejection regex is anchored on `~\d`.
 
 ### 1.7 test_rejects_vite_cve_2025_62522_trailing_backslash [NFR-12]
-- Inputs: `"CLAUDE.md\\"`, `"specs\\..\\.."`, `"foo\\bar.md"`, `"\x00CLAUDE.md"` (NUL byte), `"foo:bar.md"`.
+- Inputs: `"AGENTS.md\\"`, `"specs\\..\\.."`, `"foo\\bar.md"`, `"\x00AGENTS.md"` (NUL byte), `"foo:bar.md"`.
 - Expected: rejected before any `realpath` call.
 - Edge cases: literal `\` anywhere (we never accept backslashes from user input — frontend always sends forward slashes); NUL byte at any position; literal `:` in any non-drive position.
 
@@ -94,7 +94,7 @@ Module: `projects/spec_driven/backend/libs/safe_resolve.py`. Surface under test:
 
 ## Group 2 — `file_reader` (extension allowlist, size cap, security headers)
 
-Module: `projects/spec_driven/backend/libs/file_reader.py`. Surface under test: the reader function/class consumed by `GET /api/file`. Spec anchors: FR-4, FR-5, NFR-9.
+Module: `projects/spec_driven/libs/infrastructure/file__reader.py`. Surface under test: the reader function/class consumed by `GET /api/file`. Spec anchors: FR-4, FR-5, NFR-9.
 
 ### 2.1 test_reads_allowed_text_extensions
 - Inputs: fixture files of every allowed text extension: `.md`, `.json`, `.yaml`, `.yml`, `.jsonl`, `.txt`.
@@ -124,15 +124,15 @@ Module: `projects/spec_driven/backend/libs/file_reader.py`. Surface under test: 
 - Inputs: `"../../etc/passwd"`, a path under `EXPOSED_TREE` that doesn't exist (`"specs/development/nope/missing.md"`), and a path outside `EXPOSED_TREE` that doesn't exist.
 - Expected: SAME 404 status, SAME error body shape for all three. No "found but outside" distinction.
 
-### 2.7 test_reads_under_dotclaude_subtrees [FR-2]
-- Inputs: `".claude/skills/agent_team/SKILL.md"`, `".claude/skills/agent_team/playbooks/research.md"`, `".claude/agent_refs/validation/general.md"`, `".claude/agent_refs/project/development.md"` (recursive subfolder discovery).
+### 2.7 test_reads_under_shared_agent_sources [FR-2]
+- Inputs: `AGENTS.md`, `CONVENTIONS.md`, `.agents/skills/ai-videos-pipeline/SKILL.md` and `.agents/references/validation/general.md`.
 - Expected: all read successfully. Verifies `EXPOSED_TREE` recursive discovery picks up future subfolders without code changes.
 
 ---
 
 ## Group 3 — `file_writer` (atomic write, body validation, stale-write 409)
 
-Module: `projects/spec_driven/backend/libs/file_writer.py`. Surface: `PUT /api/file` consumer. Spec anchors: FR-7, FR-7b, FR-8, NFR-6.
+Module: `projects/spec_driven/libs/infrastructure/file__writer.py`. Surface: `PUT /api/file` consumer. Spec anchors: FR-7, FR-7b, FR-8, NFR-6.
 
 ### 3.1 test_writes_atomic_via_temp_then_replace [FR-7]
 - Inputs: a path inside `EXPOSED_TREE`, a body of UTF-8 text.
@@ -176,7 +176,7 @@ Module: `projects/spec_driven/backend/libs/file_writer.py`. Surface: `PUT /api/f
 ### 3.7 test_concurrent_write_does_not_corrupt
 - Inputs: two writes interleaved (best-effort with threading/asyncio); the os.replace contract guarantees readers see one or the other but never a partial.
 - Expected: post-write file is exactly one of the two bodies, never a mix.
-- Skip marker on Windows? `os.replace` is atomic on NTFS for files in the same directory; no skip needed for v1. Mark `xfail` only if a flake is observed.
+- 在支持的系统上验证替换的原子性。出现间歇失败时保留重现条件，核对是否真的发生半写。
 
 ### 3.8 test_write_outside_tree_404 [NFR-5]
 - Inputs: `"../etc/hosts"`, `"/tmp/foo.md"`.
@@ -186,14 +186,14 @@ Module: `projects/spec_driven/backend/libs/file_writer.py`. Surface: `PUT /api/f
 
 ## Group 4 — `tree_walker` (uniform `children` field — consumer-walk regression) [move 2]
 
-Module: `projects/spec_driven/backend/libs/tree_walker.py`. Surface: `GET /api/tree`. Spec anchors: FR-3, FR-15.
+Module: `projects/spec_driven/libs/infrastructure/tree__reader.py`. Surface: `GET /api/tree`. Spec anchors: FR-3, FR-15.
 
-This group exists primarily to enforce the **consumer-walk contract** from `agent_refs/validation/development.md` move 2 — the field name `children` MUST appear on every non-leaf, NEVER `task_type.projects` / `project.stages`.
+This group exists primarily to enforce the **consumer-walk contract** from `.agents/references/validation/development.md` move 2 — the field name `children` MUST appear on every non-leaf, NEVER `task_type.projects` / `project.stages`.
 
 ### 4.1 test_root_shape_has_two_top_level_sections [FR-3]
 - Inputs: walk the live `EXPOSED_TREE`.
-- Expected: top-level returns a `children` array with exactly two entries whose `name` values are `"Claude Settings & Shared Context"` and `"Projects"` (in that order).
-- Edge cases: empty repo (no `projects/`) — both top-level sections still present; "Projects" has `children: []`.
+- Expected: top-level returns a `children` array with exactly two entries whose `name` values are `"Agent Conventions & Shared Context"` and `"Specs"` (in that order).
+- Edge cases: empty repo (no `projects/`) — both top-level sections still present; "Specs" has `children: []`.
 
 ### 4.2 test_every_non_leaf_has_children_field [move 2, FR-3]
 - Inputs: walk the tree recursively.
@@ -201,7 +201,7 @@ This group exists primarily to enforce the **consumer-walk contract** from `agen
 - Implementation: a recursive consumer walk that descends only via `node["children"]` and asserts it terminates at the expected leaf count.
 
 ### 4.3 test_every_leaf_has_no_children_field [FR-3]
-- Inputs: leaves under `specs/`, `projects/`, `.claude/`.
+- Inputs: leaves under `specs/`, `projects/` and the exposed areas of `.agents/`.
 - Expected: leaves have `type == "file"`, `name`, `path`, but NO `children` key (not even `children: []`). Leaves with an empty array would be "directory with no contents," a different shape.
 
 ### 4.4 test_consumer_walk_recursive_descent [move 2, FR-3]
@@ -213,9 +213,9 @@ This group exists primarily to enforce the **consumer-walk contract** from `agen
 - Inputs: a project under `projects/spec_driven/` with `user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/` populated.
 - Expected: walking from `Projects → development → spec_driven` descends through `children` into each stage subfolder; each stage subfolder has the expected leaf files.
 
-### 4.6 test_dotclaude_subtree_picks_up_recursive_agent_refs [FR-2]
-- Inputs: `.claude/agent_refs/interview/general.md`, `.claude/agent_refs/research/general.md`, `.claude/agent_refs/validation/general.md`, `.claude/agent_refs/project/development.md`.
-- Expected: every file appears as a leaf under the `Claude Settings & Shared Context → .claude → agent_refs → ...` chain via `children`.
+### 4.6 test_shared_context_includes_nested_references [FR-2]
+- Inputs: `.agents/references/interview/general.md`, `.agents/references/research/general.md`, `.agents/references/validation/general.md`, `.agents/references/project/development.md`.
+- Expected: these leaves appear under `Agent Conventions & Shared Context → .agents → references`.
 
 ### 4.7 test_tree_excludes_paths_outside_exposed_tree [FR-2, NFR-5]
 - Inputs: a file under `node_modules/`, a file under `.audit/`, a file under `.git/`.
@@ -230,7 +230,7 @@ This group exists primarily to enforce the **consumer-walk contract** from `agen
 
 ## Group 5 — `api_security` (Origin/Host allow-list, pre-rewrite vs post-rewrite shape) [move 11]
 
-Module: `projects/spec_driven/backend/libs/api_security.py`. Surface: the middleware/dependency that gates every state-changing route. Spec anchors: FR-9, NFR-7, AC-11.
+Module: `projects/spec_driven/libs/infrastructure/origin_host__middleware.py`. Surface: the middleware/dependency that gates every state-changing route. Spec anchors: FR-9, NFR-7, AC-11.
 
 **This is the regression-test group for run `spec_driven-006`.** Per `[move 11]`, the unit-test set MUST cover BOTH the pre-mutation shape (browser-Origin = dev-server origin) AND the post-mutation shape (Origin = backend bound origin). Missing the pre-rewrite case = `blocker`.
 
@@ -297,7 +297,7 @@ Module: `projects/spec_driven/backend/libs/api_security.py`. Surface: the middle
 
 ## Group 6 — `regen_prompt` (header verbatim, contract verbatim, size policy)
 
-Module: `projects/spec_driven/backend/libs/regen_prompt.py`. Surface: `POST /api/regen-prompt`. Spec anchors: FR-10, FR-11, FR-12, FR-37, AC-16..19.
+Module: `projects/spec_driven/libs/application/build_regen_prompt__query.py`. Surface: `POST /api/regen-prompt`. Spec anchors: FR-10, FR-11, FR-12, FR-37, AC-16..19.
 
 ### 6.1 test_interactive_header_first_line_verbatim [FR-11a, AC-16]
 - Inputs: `autonomous=False`, any stages.
@@ -312,7 +312,7 @@ Module: `projects/spec_driven/backend/libs/regen_prompt.py`. Surface: `POST /api
 
 ### 6.4 test_autonomous_imperative_block_present_when_autonomous [FR-11a]
 - Inputs: `autonomous=True`.
-- Expected: the prompt contains the literal imperative block from `CLAUDE.md` § Regeneration prompts & autonomous mode (no `AskUserQuestion`; record judgment calls inline; produce all artifacts in same turn; honor every other rule). Verbatim sub-string match against the canonical text in `CLAUDE.md`.
+- 对照 `CONVENTIONS.md` 的执行模式约定。自主模式要求记录重要取舍、复验和报告未解决项，并保留授权范围、审计和人工批准。
 - Edge cases: when `autonomous=False`, the imperative block MUST be absent (no leakage).
 
 ### 6.5 test_revised_prompt_inlined_verbatim [FR-11b, AC-16]
@@ -324,30 +324,29 @@ Module: `projects/spec_driven/backend/libs/regen_prompt.py`. Surface: `POST /api
 - Expected: the prompt inlines `raw_prompt.md` instead, with a header that reflects the fallback (e.g., `## Raw prompt (no revised yet)`).
 
 ### 6.7 test_follow_ups_inlined_in_numerical_order [FR-11c, AC-16]
-- Inputs: a project with `follow_ups/001-...md`, `follow_ups/002-...md`, `follow_ups/003-...md`.
-- Expected:
-  - all three filenames AND bodies appear in the prompt;
-  - they appear in numeric order 001 → 002 → 003 (NOT lexicographic if that diverges; NOT mtime order);
-  - each is preceded by a per-follow-up header citing the filename verbatim.
-- Edge cases: zero follow-ups → no follow-ups section emitted (or a "No follow-ups" stub — assert the documented behavior); follow-up with non-three-digit prefix (`010-...md`) sorts numerically (10) AFTER `009`, BEFORE `011`.
+- 给隔离的开发项目建立 `follow_ups/202611.md` 和 `follow_ups/202612.md`。分别测试完整、部分和没有 `revised_prompt.md` 的情况。
+- 月文件名按先后顺序列出，返回的文件数为 2。
+- 已完整包含的月度正文在提示中只出现一次。
+- 缺失月份的正文完整附上。
+- 当前项目输入与历史记录均保留，当前共用规则和后续更正优先。
+- 无补充记录时数量为 0。
 
 ### 6.8 test_promoted_md_inlined_verbatim_under_pinned_header [FR-11d, AC-18]
 - Inputs: a stage's `<stage>/promoted.md` with two pinned items.
-- Expected: under the per-stage section, a sub-header `### Pinned items (MUST survive regeneration)` (or the canonical header from `CLAUDE.md`) followed by the verbatim `promoted.md` body. NO whitespace reflow.
+- Expected: under the per-stage section, a sub-header `### Pinned items (MUST survive regeneration)` (or the canonical header from `AGENTS.md`) followed by the verbatim `promoted.md` body. NO whitespace reflow.
 
 ### 6.9 test_promoted_md_section_omitted_when_empty [FR-11d]
 - Inputs: a stage whose `promoted.md` is missing OR empty (only the boilerplate comment).
 - Expected: the pinned-items section is OMITTED (not a stub with "no pins"). Empty pinned-items section is noise — assert clean omission.
 
-### 6.10 test_read_zero_contract_section_verbatim [FR-11e, FR-37, AC-18]
-- Inputs: any stages, any modes.
-- Expected: a `### Constraints` section appears at the END of the prompt with the read-zero contract paragraph from `CLAUDE.md` § Regeneration prompts & autonomous mode (the per-stage delete-list table or the prose summary). Verbatim sub-string match.
-- Edge cases: when only one stage is selected, the constraint table MAY be filtered to that stage's row OR include the full table — assert the documented choice.
+### 6.10 选择范围与数据保护 [FR-11e, FR-37, AC-18]
 
-### 6.11 test_audit_event_protocol_section_present [FR-38]
-- Inputs: any prompt.
-- Expected: the prompt mentions the three event names: `regen.delete.planned`, `regen.delete.completed`, `regen.write.completed`. Verbatim string match for all three (no paraphrase).
+- 两种模式都只更新所选内容。输入的旧指令、未选择的产物和其他会话的修改不会被当作删除目标。
+- 只生成文本，组装提示不得改动项目或执行命令。
 
+### 6.11 项目隔离与未知输入 [FR-6, FR-38]
+
+- 非软件项目不提供开发目录或开发提示，显式空选、错组或未知模块被拒绝。有效文件夹从服务端清单映射到登记 ID。
 ### 6.12 test_size_policy_under_50kb_warning_null [FR-12, AC-19]
 - Inputs: a small project (revised prompt 1 KB, no follow-ups, one stage).
 - Expected: response includes `bytes < 50 * 1024` and `warning is None`.
@@ -362,15 +361,15 @@ Module: `projects/spec_driven/backend/libs/regen_prompt.py`. Surface: `POST /api
 
 ### 6.15 test_module_filtering_excludes_unselected [FR-32]
 - Inputs: a stage with three modules; `modules: {stage_id: ["module_a"]}` (only one selected).
-- Expected: the prompt's per-stage section includes ONLY `module_a`'s deletion entry / module reference; modules `module_b` and `module_c` are NOT mentioned.
+- 只在模块清单中列入选定的 `module_a`，其余模块保持原状。
 
 ### 6.16 test_default_modules_when_unspecified [FR-31]
 - Inputs: a stage selected without an explicit `modules` entry (the UI default = all modules).
-- Expected: assert the documented behavior — either the lib infers "all" from a missing key, or the API surface defaults the request before the lib sees it. Pin down which.
+- 未指定模块时列出该产物的全部模块。显式空选、未知 ID、跨产物选择均拒绝。
 
 ### 6.17 test_stage_invocation_hint_included_per_stage [FR-11d]
-- Inputs: stages 2 and 5 selected.
-- Expected: each stage's section includes the canonical invocation hint from `stages.py` (e.g., "Re-run interview stage" / "Re-run validation strategy stage"), the folder path, and the module list with `description` fields.
+- 选择 `interview` 和 `validation`。
+- 按 `libs/common/stages.py` 的目录逐项核对实际任务说明、目标位置和已选模块。
 
 ### 6.18 test_returns_response_shape [FR-10]
 - Inputs: any successful build.
@@ -384,7 +383,7 @@ Module: `projects/spec_driven/backend/libs/regen_prompt.py`. Surface: `POST /api
 
 ## Group 7 — `promotions` (parse_promoted_text, idempotent post/delete, stage_folder allowlist)
 
-Module: `projects/spec_driven/backend/libs/promotions.py`. Surface: `POST /api/promote`, `DELETE /api/promote`. Spec anchors: FR-13, FR-14, AC-24, plus `agent_refs/validation/general.md` § Pinned items survive regeneration.
+Module: `projects/spec_driven/libs/infrastructure/promotion__reader.py`. Surface: `POST /api/promote`, `DELETE /api/promote`. Spec anchors: FR-13, FR-14, AC-24, plus `.agents/references/validation/general.md` § Pinned items survive regeneration.
 
 ### 7.1 test_parse_promoted_text_round_trip [pinned-items contract]
 - Inputs: a synthesized `promoted.md` containing two pinned items, each with `source_file`, `item_id`, `item_text` metadata blocks.
@@ -423,32 +422,32 @@ Module: `projects/spec_driven/backend/libs/promotions.py`. Surface: `POST /api/p
 - Expected: allowed values write to the right path; rejected values return **400** (or 403 — assert spec).
 - Edge cases: case sensitivity (`Interview` should be rejected — strict allowlist).
 
-### 7.8 test_promote_to_stage_6_rejected [FR-13, NFR-15-adjacent]
-- Inputs: `POST /api/promote` with `stage_folder="execution"` or anything implying stage 6.
-- Expected: 400 (out-of-scope per FR-13: stage 6 does NOT support promotion in v1).
+### 7.8 test_project_code_does_not_accept_promotion [FR-13]
+- Inputs: `POST /api/promote` with `stage_folder="execution"`.
+- 属于代码的目录不在 FR-13 的清单中，返回 400。
 
 ### 7.9 test_promote_path_uses_safe_resolve [NFR-5]
 - Inputs: a `POST /api/promote` whose `stage_folder` is a valid allowlist value, but whose `project_name` contains `..` or other traversal markers.
 - Expected: rejected (the resolver runs over the constructed path before the appender opens it).
 
-### 7.10 test_promoted_md_preserves_through_simulated_regen
-- Inputs: a `promoted.md` written via `POST`, then a simulated regen-delete pass that walks the per-stage delete list.
-- Expected: `promoted.md` is in the Preserve column and remains on disk after the deletion pass. (Cross-listed in `system_tests.md` for the e2e form.)
+### 7.10 test_prompt_assembly_preserves_promoted_input
+- 在临时项目中放入带固定条目的 `validation/promoted.md`，只选择一项相关产物。
+- 检查提示完整包含固定条目，对照请求前后的目录与内容，确认所有文件保持原状。
 
 ---
 
 ## Group 8 — API routes (negative-status surface)
 
-Module: `projects/spec_driven/backend/libs/api.py`. Surface: the FastAPI route layer. Spec anchors: FR-4, FR-7..9, NFR-6.
+Module: `projects/spec_driven/apps/api/routes.py`. Surface: the FastAPI route layer. Spec anchors: FR-4, FR-7..9, NFR-6.
 
 These tests assert the HTTP-status surface, not handler internals (which Groups 2/3/5/6/7 cover). They use `httpx.AsyncClient` against the FastAPI app.
 
 ### 8.1 test_patch_on_api_file_returns_405 [NFR-6, AC-12]
-- Inputs: `PATCH /api/file?path=CLAUDE.md`.
+- Inputs: `PATCH /api/file?path=AGENTS.md`.
 - Expected: **405**. (The route handler MUST be explicit about allowed methods.)
 
 ### 8.2 test_delete_on_api_file_returns_405 [NFR-6, AC-12]
-- Inputs: `DELETE /api/file?path=CLAUDE.md`.
+- Inputs: `DELETE /api/file?path=AGENTS.md`.
 - Expected: **405**.
 
 ### 8.3 test_post_on_api_file_returns_405 [NFR-6, AC-12]
@@ -503,7 +502,7 @@ These tests assert the HTTP-status surface, not handler internals (which Groups 
 
 ## Group 9 — Frontend `qaParser` (interactive + autonomous-mode forms) [move 10]
 
-Module: `projects/spec_driven/frontend/src/lib/qaParser.ts`. Surface: the parser consumed by `QaView` to render `interview/qa.md`. Spec anchors: FR-20, AC-25.
+Module: `projects/spec_driven/apps/ui/src/lib/qaParser.ts`. Surface: the parser consumed by `QaView` to render `interview/qa.md`. Spec anchors: FR-20, AC-25.
 
 **Per `[move 10]`, the parser regex MUST be tested against real upstream output, not hand-written fixtures.** The fixture inventory rotates whenever the upstream interview stage emits a new variant. v1 must include at minimum:
 
@@ -568,7 +567,7 @@ Module: `projects/spec_driven/frontend/src/lib/qaParser.ts`. Surface: the parser
 
 ## Group 10 — Frontend `linkResolver` (relative resolution, broken-link detection)
 
-Module: `projects/spec_driven/frontend/src/lib/linkResolver.ts`. Surface: the link transformer used by `MarkdownView` (react-markdown plugin or `<a>` interceptor). Spec anchors: FR-19, AC-27.
+Module: `projects/spec_driven/apps/ui/src/lib/linkResolver.ts`. Surface: the link transformer used by `MarkdownView` (react-markdown plugin or `<a>` interceptor). Spec anchors: FR-19, AC-27.
 
 ### 10.1 test_resolves_relative_link_against_current_file_dir [FR-19]
 - Inputs: current file path `"specs/development/spec_driven/final_specs/spec.md"`, link href `"../validation/strategy.md"`.
@@ -612,7 +611,7 @@ Module: `projects/spec_driven/frontend/src/lib/linkResolver.ts`. Surface: the li
 
 ## Group 11 — Frontend `QaErrorBoundary` (real React class) [move 9]
 
-Module: `projects/spec_driven/frontend/src/components/QaErrorBoundary.tsx`. Surface: the boundary that wraps `<QaView />` and the generalized `<ParseFallback />` per FR-24. Spec anchors: FR-24, AC-25.
+Module: `projects/spec_driven/apps/ui/src/components/QaErrorBoundary.tsx`. Surface: the boundary that wraps `<QaView />` and the generalized `<ParseFallback />` per FR-24. Spec anchors: FR-24, AC-25.
 
 **Per `[move 9]`, the boundary MUST be a real class component with `componentDidCatch` / `getDerivedStateFromError`. A `try { return <QaView /> } catch` shape is a `blocker`.**
 
@@ -652,7 +651,7 @@ Module: `projects/spec_driven/frontend/src/components/QaErrorBoundary.tsx`. Surf
 - Expected: `<QaView />`, `<JsonlView />`, `<CodeView />`, `<MarkdownView />` (the four parse-then-render components per FR-19..22) are EACH wrapped by `<ParseFallback />` (the generalized boundary). Asserted by importing the Reader module and inspecting the JSX (or via a snapshot test of the component tree).
 
 ### 11.8 test_no_try_return_jsx_catch_pattern_in_codebase [move 9]
-- Inputs: a static analysis pass over `frontend/src/**/*.tsx` looking for the regex `try\s*\{\s*return\s*<`.
+- Inputs: a static analysis pass over `apps/ui/src/**/*.tsx` looking for the regex `try\s*\{\s*return\s*<`.
 - Expected: zero matches. Any match is the anti-pattern from `[move 9]` and a `blocker`.
 - Note: this test sits at the lint level rather than runtime; integrate via `npm run lint` (custom ESLint rule) and assert the lint pass.
 
@@ -660,7 +659,7 @@ Module: `projects/spec_driven/frontend/src/components/QaErrorBoundary.tsx`. Surf
 
 ## Group 12 — Frontend `autonomousMode` + `localStorage` cross-tab `storage` event
 
-Module: `projects/spec_driven/frontend/src/autonomousMode.ts` + `projects/spec_driven/frontend/src/localStorage.ts`. Surface: the hook/store that drives the autonomous toggle in `RegeneratePanel` and `ProjectPage`. Spec anchors: FR-34, AC-22..23.
+Module: `projects/spec_driven/apps/ui/src/lib/autonomousMode.ts` + `projects/spec_driven/apps/ui/src/localStorage.ts`. Surface: the hook/store that drives the autonomous toggle in `RegeneratePanel` and `ProjectPage`. Spec anchors: FR-34, AC-22..23.
 
 ### 12.1 test_default_off_when_no_localstorage_value [FR-34, AC-22]
 - Inputs: `localStorage.getItem("spec_driven.autonomous_mode.v1")` returns `null`.
@@ -714,25 +713,8 @@ Module: `projects/spec_driven/frontend/src/autonomousMode.ts` + `projects/spec_d
 
 ---
 
-## Cross-cutting test conventions
+## 共用测试约定
 
-- **Naming:** `test_<unit>_<expected>` for Python; `<unit> <expected>` `it()` strings for the frontend (Vitest).
-- **Layout:** Python unit tests under `projects/spec_driven/backend/tests/unit/test_<lib>.py`. Frontend unit tests under `projects/spec_driven/frontend/tests/unit/<lib>.test.ts(x)`. One test file per lib module; one `describe` block per group above.
-- **Fixtures:**
-  - Real `qa.md` rotating fixture lives at `projects/spec_driven/frontend/tests/fixtures/qa/<slug>.md`. Updated whenever the upstream interview stage produces a new annotation variant per `[move 10]`.
-  - Real `promoted.md` rotating fixture lives at `projects/spec_driven/backend/tests/fixtures/promotions/<slug>-promoted.md`.
-  - Synthetic large-file fixtures (1 MB, 1.5 MB) generated at test time via `tmp_path` to avoid bloating the repo.
-- **Path constants:** every test reads `repo_root` from `libs/repo_root.py`; never hardcodes `C:\workspace\spec_coding`.
-- **Skip markers:** every POSIX-only test carries `pytest.mark.skipif(sys.platform == "win32", reason="...")` per `[move 5]`. Same for the symlink/junction split (1.8 / 1.9).
-- **Severity mapping:** failures in Group 1 (path sandbox) and Group 5 sub-cases marked `[move 11]` are `critical` / halt immediately. Failures in Groups 4 (consumer-walk), 9 (`autonomous` form parser), 11 (real boundary class) are `blocker`. Other failures follow the standard severity table.
-
-## Outstanding questions for the parent
-
-- **OQ-A.** Should test 2.5 (security headers on read responses) live in `unit_tests.md` (this file) or `system_tests.md`? The header attachment is a route-layer concern, not strictly a `file_reader` lib concern. **Recommendation:** keep in this file, Group 8, since the route layer is in scope here.
-- **OQ-B.** `test_concurrent_write_does_not_corrupt` (3.7) is best-effort on NTFS per `[move 5]`. If a flake surfaces in CI, mark `xfail` rather than skipping silently.
-- **OQ-C.** The exact response status for 5.4 / 5.6 / 5.7 (foreign / missing / wrong-port `Origin`) is **403** per spec; double-check no spec section has drifted to **401** during regen.
-- **OQ-D.** The pinned-items contract's "modulo whitespace" assertion (general.md § 8) — pick a canonical normalizer (`re.sub(r"\s+", " ", x).strip()`) and use it consistently across this file's 7.1 and any system-test counterparts to avoid two definitions of "verbatim modulo whitespace."
-
-## Audit trail
-
-Spawn audit at `.audit/adhoc_agents/2026-05-03/spec_driven-20260503-145859/spawns/level-specialist-03-unit/` (`prompt.md` + `output.md`). Run id: `spec_driven-20260503-145859`.
+- 在 `projects/spec_driven/tests/unit/` 和 `projects/spec_driven/apps/ui/test/` 使用当前项目的测试入口。以服务端登记的目录、模块与返回结构为准。
+- 写入、删除和并发测试使用临时项目或临时副本。对固定内容、用户手工增补和未选中的目录核对原文。使用现有问答样本与有代表性的新输入验证解析。
+- 没有平台能力时写明跳过条件与影响，失败保留证据。严重度按[共用验证规则](../../../../.agents/references/validation/general.md)判断。

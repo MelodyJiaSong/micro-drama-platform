@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -62,14 +63,15 @@ def test_skill_check_requires_frontmatter(skill_repo: Path) -> None:
     assert result.returncode == 1 and "missing frontmatter" in result.stdout
 
 
-def test_kimi_mcp_and_hook_plugin_are_valid() -> None:
+def test_kimi_project_config_only_declares_mcp() -> None:
     mcp = json.loads((REPO / ".kimi-code" / "mcp.json").read_text(encoding="utf-8"))
     assert {"codegraph", "media-generation"} <= set(mcp["mcpServers"])
-    manifest = json.loads((REPO / ".kimi-code" / "plugin" / "kimi.plugin.json").read_text(encoding="utf-8"))
-    hooks = manifest["hooks"]
-    assert {hook["event"] for hook in hooks} == {"UserPromptSubmit", "Stop"}
-    assert all(set(hook) <= {"event", "matcher", "command", "timeout"} for hook in hooks)
-    assert all(hook["command"].startswith("python ./hooks/repo_hook.py ") for hook in hooks)
+    assert set(mcp) == {"mcpServers"}
+    assert not (REPO / ".kimi-code" / "plugin").exists()
+    assert not (REPO / ".kimi-code" / "hooks").exists()
+    assert not list((REPO / ".kimi-code").rglob("hooks.json"))
+    assert not list((REPO / ".kimi-code").rglob("kimi.plugin.json"))
+    assert not list((REPO / ".kimi-code").rglob("repo_hook.py"))
 
 
 def test_shared_mcp_matches_both_runtime_configs() -> None:
@@ -101,28 +103,101 @@ def test_config_sync_detects_drift_and_rejects_unknown_fields(tmp_path: Path) ->
         render(tmp_path)
 
 
-def test_triage_hook_uses_kimi_payload_and_ignores_unrelated_repos(tmp_path: Path) -> None:
-    for name in ("AGENTS.md", "CONVENTIONS.md"):
-        (tmp_path / name).write_text("rules", encoding="utf-8")
-    (tmp_path / "tools").mkdir()
-    (tmp_path / "specs" / "development" / "demo").mkdir(parents=True)
-    script = REPO / ".kimi-code" / "plugin" / "hooks" / "repo_hook.py"
-    payload = {"cwd": str(tmp_path), "prompt": "Continue spec-driven demo", "session_id": "s1"}
-    result = subprocess.run(
-        [sys.executable, str(script), "triage"], input=json.dumps(payload),
-        capture_output=True, text=True, encoding="utf-8", check=False,
+def test_shared_sources_do_not_instruct_retired_workflows() -> None:
+    """Scan active global sources only. Exclude individual works, audit trails and history."""
+    docs = [REPO / name for name in (
+        "AGENTS.md", "README.md", "CONVENTIONS.md", "projects/ai_video_management/README.md",
+        "ai_videos/edu_videos/README.md",
+        "specs/development/ai_video_management/final_specs/spec.md",
+        "projects/spec_driven/README.md", "specs/development/spec_driven/final_specs/spec.md",
+        "projects/spec_driven/libs/application/build_regen_prompt__query.py",
+        "projects/spec_driven/libs/common/stages.py",
+        "projects/spec_driven/apps/ui/src/components/RegeneratePanel.tsx",
+        "projects/rsi_content_agent/README.md", "specs/development/rsi_content_agent/research.md",
+        "projects/rsi_content_agent/libs/common/config.py",
+        "projects/rsi_content_agent/libs/infrastructure/readers/source__reader.py",
+        "projects/rsi_content_agent/libs/infrastructure/writers/source__writer.py",
+        "projects/rsi_content_agent/libs/application/commands/workspace__command.py",
+        "projects/rsi_content_agent/apps/ui/src/main.jsx",
+        "seedance_prompts/README.md", "seedance_prompts/long_form/README.md",
+        "seedance_prompts/long_form/multishot_sequences.md", "seedance_prompts/long_form/timeline_prompting.md",
+    )]
+    docs.extend(p for p in (REPO / ".agents").rglob("*") if p.suffix in {".md", ".json", ".toml"})
+    for project in ("ai_video_management", "spec_driven"):
+        validation = REPO / "specs/development" / project / "validation"
+        docs.extend(path for path in validation.glob("*.md") if path.name != "promoted.md")
+    retired = re.compile(
+        r"\.kimi-code[/\\]plugin|kimi\.plugin\.json|repo_hook\.py|\bfollowup\.py\s+--hook"
+        r"|/(?:assets|character-review)\?|\b(?:AssetOverviewPage|SharedAssetsPage|CharacterReviewPage)\b"
+        r"|/api/(?:asset-overview|character-videos)\b|tools/character_review\.py"
+        r"|\b(?:shot_take|skill_pack)\.py\s+submit\b|\bshot_pack\.py\s+(?:invalidate|upload)\b"
+        r"|\bskill_run\.py\b[^\n`]*(?:--auto-approve|--until\s+submit)\b"
+        r"|\breview_run\.py\s+(?:confirm|adjudicate|migrate|drop-slot)\b"
+        r"|--attest-log\b|drama-assets/v1\b|(?:filming|prompts)\.json\b|/(?:group|scene)-preview\b"
+        r"|faster[-_]whisper|scene_board\.py|--skip-gate\b|三模块系统契约"
+        r"|三模块 POC|工作流下的三模块|AI Video 三模块编排入口|管理应用里实现三模块|每模块(?:一个|独立)JSON|其他剧兼容旧 scenes|独立审稿继续使用 Kimi 单审"
+        r"|\.claude[/\\]|/api/concat-episode\b|/shared-assets\?"
+        r"|\bDEFAULT_STAGES\b|read-zero|spawn (?:researcher|level-specialist) workers"
+        r"|six-stage pipeline|max_iterations: 3|pipeline\.halted|playbooks/(?:interview|research|validation)\.md"
+        r"|3[- ]revision[- ]round|level-specialist-\d+|^ +role: researcher|stage 6 runtime validation"
+        r"|regen\.delete\.|regen-delete pass|deletion entry|followup\.py new[^\n`]*--stage\b"
+        r"|CUTOFF.?(?:` ?)?的豁免|规则只管新产物|2026-10-12 起的条|旧剧沿用旧导航"
+        r"|regeneration deletes prior outputs|claude --print|\bStop hook\b|/plugins install"
+        r"|一個提示內做多鏡頭|每條都是可直接複製的完整提示|完整實作流程（建議照這個跑）|specs/edu_video/ai_videos/",
+        re.I,
     )
-    assert result.returncode == 0
-    output = json.loads(result.stdout)
-    assert "followup.py new" in output["hookSpecificOutput"]["additionalContext"]
-    payload["prompt"] = "hello"
-    quiet = subprocess.run(
-        [sys.executable, str(script), "triage"], input=json.dumps(payload),
-        capture_output=True, text=True, encoding="utf-8", check=False,
+    # The spec_driven app still exposes these endpoints for development work.
+    management_only = re.compile(
+        r"/api/(?:regen-prompt|promote|actors/generate|voices/generate)\b|/workflow/filming/shot-sizes"
+        r"|/api/tree(?![/\w-])|FilmingKnowledgePage"
+        r"|\b(?:ShotPairView|ShotlistTableView|RegeneratePanel)\b|三大模块仍可使用", re.I,
     )
-    assert quiet.returncode == 0 and quiet.stdout == ""
-    payload["cwd"] = str(tmp_path / "tools")
-    assert subprocess.run(
-        [sys.executable, str(script), "triage"], input=json.dumps(payload),
-        capture_output=True, text=True, encoding="utf-8", check=False,
-    ).returncode == 0
+    found = []
+    for path in docs:
+        for line, content in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            match = retired.search(content)
+            if not match and "ai_video_management" in path.relative_to(REPO).parts:
+                match = management_only.search(content)
+            if match:
+                found.append(f"{path.relative_to(REPO)}:{line} {match.group()}")
+    assert not found, "\n".join(found)
+
+
+def test_retired_asset_endpoints_have_no_second_entry() -> None:
+    app = REPO / "projects/ai_video_management"
+    for name in (
+        "apps/ui/src/components/AssetOverviewPage.tsx", "apps/ui/src/components/SharedAssetsPage.tsx",
+        "apps/ui/src/components/GroupPreviewPage.tsx", "apps/ui/src/components/SceneBoardPage.tsx",
+        "apps/ui/src/components/SceneBoardView.tsx", "apps/ui/src/lib/groupPreview.ts", "apps/ui/src/lib/sceneBoard.ts",
+        "apps/ui/src/components/CharacterReviewPage.tsx", "apps/ui/src/lib/assetOverview.ts",
+        "apps/ui/src/components/FilmingKnowledgePage.tsx",
+        "apps/api/routes/asset_overview__route.py", "libs/infrastructure/readers/asset_overview__reader.py",
+    ):
+        assert not (app / name).exists()
+    for filename in ("character_review.py", "scene_board.py", "dreamina_image.py"):
+        assert not (REPO / "tools" / filename).exists()
+    for root, suffixes in (("apps/ui/src", {".tsx", ".ts"}), ("apps/api/routes", {".py"})):
+        for path in (app / root).rglob("*"):
+            if path.suffix not in suffixes or ".test." in path.name:
+                continue
+            content = path.read_text(encoding="utf-8")
+            for retired in ('"/api/tree"', "规则从今天起只管新出片", "/api/tree?lazy=", "FILMING_KNOWLEDGE_PATH", "/shot-sizes",
+                            ":storySection", "canonical_read_path", "三大模块仍可使用", "item.legacyPath", "const oldPaths:", '"/assets"', '"/character-review"', "/assets?drama=", "/api/asset-overview", "/api/character-videos",
+                            "/group-preview", "/scene-preview", "旧版资料库", "pa-archives", "GroupPreviewPage", "SceneBoardPage", "/filming.json", "/prompts.json"):
+                assert retired not in content, f"{path.relative_to(REPO)} restores {retired}"
+
+
+def test_global_tools_do_not_execute_retired_workflows() -> None:
+    banned = re.compile(
+        r"faster[-_]whisper|--skip-gate\b|--attest-log\b|(?<![\w-])(?:filming|prompts)\.json\b"
+        r"|\b(?:group|scene)-preview\?|\.kimi-code[/\\]plugin|repo_hook\.py|\bRENDER_CUTOFF\b"
+        r"|\\nstage: 6\\nrole: validator|(?:from .+import|import)\s+dreamina_image\b"
+        r"|\b_dm_submit\b|\bdreamina_ok\b|--only-engine\b|--engine dreamina\b|object_inventory\.toml\b"
+        r"|(?:即梦|Dreamina) ?只用于视频|Codex 内置出图 → ElevenLabs"
+    )
+    found = []
+    for path in (REPO / "tools").glob("*.py"):
+        for line, content in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if match := banned.search(content):
+                found.append(f"{path.name}:{line} {match.group()}")
+    assert not found, "\n".join(found)

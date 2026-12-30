@@ -9,7 +9,7 @@ import { reviewLawHref } from "../lib/reviewLaw";
 import { REVIEW_STRATEGY_PATH } from "../lib/reviewStrategy";
 import {
   LOOP_STEPS, SEVERITY_ORDER, SHOOT_CONFIRM_NOTE, agentShort, attemptsNewestFirst, displayState, episodeScopes, fileHref, isRunDir, itemStatusText,
-  latestInScope, lawRows, listScope, mustFailed, needsShootConfirm, progress, reviewItemHref, reviewRunHref, shownAttempt, skillPart, stateText, tickedAttempt, totals,
+  isCurrentReview, latestInScope, lawRows, listScope, mustFailed, needsShootConfirm, progress, reviewItemHref, reviewRunHref, shownAttempt, skillPart, stateText, tickedAttempt, totals,
   type AgentDispatch, type ReviewItem, type ReviewRun,
 } from "../lib/reviewRun";
 import { reviewCorrectionsHref } from "../lib/reviewCorrections";
@@ -121,15 +121,15 @@ function RunView({ dir }: { dir: string }): JSX.Element {
     <p className="rr-crumb"><Link to={reviewRunHref(drama)}>← 本剧全部审查单</Link></p>
     {fresh.newer ? <p className="rr-stale" role="note"><b>这不是最新的审查单</b> → 打开最新：<Link to={reviewRunHref(fresh.newer.dir)}>{fresh.newer.title}</Link></p> : null}
     <h1>{run.title} {fresh.latest ? <span className="rr-latest" title="同一集、同一阶段、同一组场里最新开的一张">最新</span> : null}<State s={run.state} /></h1>
-    <p className="rr-sub">{run.stage_name} · 第 {run.loop ?? 1} / {run.max_loops ?? 3} 轮 · {run.scenes.join("、")} · {run.created_at.replace("T", " ")}
+    <p className="rr-sub">{run.stage_name} · 第 {run.loop ?? 1} / {run.max_loops ?? 2} 轮 · {run.scenes.join("、")} · {run.created_at.replace("T", " ")}
       {run.parent ? <> · <Link to={reviewRunHref(run.parent)}>← 上一轮</Link></> : null}
       {run.child ? <> · <Link to={reviewRunHref(run.child)}>下一轮 →</Link></> : null}</p>
     <div className="rr-progress" aria-label={`进度 ${p.done}/${p.total}`}>
       <div className="rr-bar"><span style={{ width: `${pct}%` }} /></div>
-      <strong>{p.done} / {p.total}</strong> {v5 ? "项已审完（两位审稿人 + 对比 + 裁决）" : "位审稿人已打勾"}{judging ? <em className="rv-judging">{judging} 项待裁决</em> : null}{p.failed ? <em className="rr-bad">，{p.failed} {v5 ? "项" : "位"}失败</em> : null}
+      <strong>{p.done} / {p.total}</strong> {v5 ? "项已审完" : "位审稿人已打勾"}{judging ? <em className="rv-judging">{judging} 项待裁决</em> : null}{p.failed ? <em className="rr-bad">，{p.failed} {v5 ? "项" : "位"}失败</em> : null}
       <Counts f={t} empty="暂无问题" />
     </div>
-    <p className={`rr-gate rr-gate-${STATE_CLASS[displayState(run.state)] ?? ""}`}>{stateText(run.state)}
+    <p className={`rr-gate rr-gate-` + (STATE_CLASS[displayState(run.state)] ?? "")}>{isCurrentReview(run) ? stateText(run.state) : "历史审查记录，仅供查阅。"}
       {run.result ? <> · <Link to={fileHref(`${dir}/${run.result}`)}>审查结果</Link></> : null}
       {run.confirm_quote ? <> · 你的原话：「{run.confirm_quote}」</> : null}</p>
     <Verdict run={run} />
@@ -151,8 +151,7 @@ function RunView({ dir }: { dir: string }): JSX.Element {
         </tr>;
       })}</tbody>
     </table>
-    <p className="rr-foot">{v5 ? "点大类名看这一类是什么、rubric 每维两位审稿人的分与裁决、怎么查和用了哪些模型；点审稿项看两位审稿人并排的分、对比与裁决。"
-      : "点大类名看这一类是什么、想解决什么问题、分几个小类、怎么查和用了哪些 skill，再看合并的问题表；点审稿人看哪个 agent、发给它的指令、必查项和报告全文。"}<Link to={REVIEW_STRATEGY_PATH}>审查机制</Link></p>
+    <p className="rr-foot">点击大类查看评分依据和方法，点击审稿项查看所用材料、派单与报告。<Link to={REVIEW_STRATEGY_PATH}>审查机制</Link></p>
   </>;
 }
 
@@ -212,7 +211,7 @@ function ItemView({ dir, id }: { dir: string; id: string }): JSX.Element {
   </>;
 }
 
-/** v5 审稿项详情：两位审稿人并排（执行方式、模型、打勾 / 凭日志代登记、报告、按 rubric 的分），再是对比与裁决、怎么审、对比报告全文。 */
+/** 显示实际报告和派单。 */
 function ItemView5({ dir, run, item, report }: { dir: string; run: ReviewRun; item: ReviewItem; report: string | null }): JSX.Element {
   const siblings = run.items.filter(i => i.law === item.law);
   const rubric = item.rubric ?? [];
@@ -227,11 +226,11 @@ function ItemView5({ dir, run, item, report }: { dir: string; run: ReviewRun; it
     <dl className="rr-facts">
       <dt>范围</dt><dd>{item.scope.join("、") || "全部"}{item.blind ? "（不看规格，只看成片）" : ""}</dd>
       <dt>打勾</dt><dd>{item.ticked_by_list?.length ? item.ticked_by_list.join(" + ") : "还没有审稿人交报告"}</dd>
-      <dt>结果</dt><dd>{item.scores ? <><Counts f={item.findings} /> <span className="rr-mini">{item.rows ?? 0} 条（两位与裁决人的并集）</span>
+      <dt>结果</dt><dd>{item.scores ? <><Counts f={item.findings} /> <span className="rr-mini">{item.rows ?? 0} 条</span>
         {mustFailed(item) ? <span className="rr-sev rr-sev-重出">≤1 分维度 {mustFailed(item)}</span> : null}</> : "—"}</dd>
     </dl>
     <SlotCards dir={dir} item={item} rubric={rubric} />
-    <ReconcileSection dir={dir} item={item} />
+    {item.slots?.b || item.judge ? <ReconcileSection dir={dir} item={item} /> : null}
     <section className="rr-sec"><h2>怎么审</h2>
       <p>{item.what || item.checks}</p>
       {item.how ? <p className="rr-how">方法：{item.how}</p> : null}
@@ -243,11 +242,11 @@ function ItemView5({ dir, run, item, report }: { dir: string; run: ReviewRun; it
       <p className="rr-links">{Object.values(item.slots ?? {}).map(s => <span key={s.slot}><Link to={fileHref(`${dir}/${s.prompt}`)}>{s.slot} 位任务书</Link> · </span>)}
         <Link to={fileHref(`${dir}/BRIEF.md`)}>审稿说明</Link></p>
     </section>
-    <section className="rr-sec"><h2>审查流程</h2>
+    {isCurrentReview(run) ? <section className="rr-sec"><h2>审查流程</h2>
       <ol className="rr-steps">{LOOP_V5.map((s, i) => <li key={s} className={i < step ? "rr-step-done" : i === step ? "rr-step-now" : ""}>{s}</li>)}</ol>
-    </section>
-    <section className="rr-sec"><h2>对比报告全文</h2>
-      {!item.reconciled_at ? <p className="rr-mini">两位审稿人都打勾后生成 {item.report}。</p>
+    </section> : <p className="rr-mini">历史审查记录，仅供查阅。</p>}
+    <section className="rr-sec"><h2>审查报告全文</h2>
+      {item.status !== "done" && !item.reconciled_at ? <p className="rr-mini">本项尚未完成。</p>
         : report === null ? <p role="status">加载报告…</p>
         : report === "" ? <p role="alert">读不到报告 {item.report}</p>
         : <div className="markdown-view rr-report"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSanitize]}>{report}</ReactMarkdown></div>}

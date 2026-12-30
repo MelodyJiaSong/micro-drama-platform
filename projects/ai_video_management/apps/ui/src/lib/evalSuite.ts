@@ -22,33 +22,25 @@ export const SUBJECTS: Record<string, string> = {
   plan: "分镜与调度计划", video: "视频", timeline: "剪辑时间线", dialogue: "对白",
 };
 
-const oldPaths: Record<string, string[]> = {
-  "visual-dominance": ["image-proportion"], "material-disclosure": ["no-material-labels"],
-  "grip-direction": ["st17", "spatula-grip"], "occluded-limb": ["st2", "resting-arm"],
-  "wrist-axis": ["st13", "wrist-contour"],
-};
-
 export const CASE_CONTRACTS = registry.cases.map(binding => {
   const { dataset, defect } = binding;
   const rule = definitions[defect as keyof typeof definitions];
   const folder = "ai_videos/_internal/eval_cases/" + dataset;
-  const aliases = (oldPaths[defect] ?? (rule.grader === "paired" ? [dataset] : []))
-    .map(slug => EVAL_ROOT + "/dataset/" + slug);
   const basis = reviews[defect as keyof typeof reviews].basis;
   const category = rule.subject === "image" && imageCategories[basis]
     ? { id: basis, label: imageCategories[basis], path: EVAL_ROOT + "/dataset?subject=image&category=" + basis }
     : undefined;
   const brief = presentation[rule.id as keyof typeof presentation];
   return { ...rule, category, dataset, defect, case: binding.case, slug: dataset, folder, brief, summary: brief.question,
-    path: EVAL_ROOT + "/dataset/" + rule.id, aliases, legacyPath: aliases[0], definitionPath: folder + "/case.json" };
+    path: EVAL_ROOT + "/dataset/" + rule.id, definitionPath: folder + "/case.json" };
 }).sort((a, b) => a.id.localeCompare(b.id));
 export type PublicCase = typeof CASE_CONTRACTS[number];
 export function findCase(path: string) {
-  return CASE_CONTRACTS.find(item => item.path === path || item.aliases.includes(path));
+  return CASE_CONTRACTS.find(item => item.path === path);
 }
 export const FIRST_TEST_CASE = {
   ...CASE_CONTRACTS.find(c => c.defect === "visual-dominance")!,
-  resultPath: "edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/latest.json",
+  resultPath: "ai_videos/edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/_internal/eval_results/visual_first/latest.json",
 };
 export const MATERIAL_LABELS_CASE = CASE_CONTRACTS.find(c => c.defect === "material-disclosure")!;
 export const ST17_CASE = CASE_CONTRACTS.find(c => c.defect === "grip-direction")!;

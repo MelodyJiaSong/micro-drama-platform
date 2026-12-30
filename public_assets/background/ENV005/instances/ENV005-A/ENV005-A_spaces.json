@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "environment-spaces/v1",
+  "units": "m",
+  "axes": "X=east Y=north Z=up",
+  "site": "ENV005",
+  "instance": "ENV005-A",
+  "base": "380929ad5f58d1214f26b5d41b6c10a22f1b831a0f415ef6ae45e6685c97fd50",
+  "layout": "31b0ce11b0d656647bb3bae3cf55c482e3c1e1c0970165efcb1dd446bba2f707",
+  "assembly": "9c0c48c57465523d4222b60a5b0a919d1201bec5839723d44371bc6232d27f69",
+  "nodes": {
+    "ENV005": {
+      "title": "光井蓄水厅",
+      "parent": null,
+      "kind": "场地",
+      "site": "ENV005",
+      "area": null,
+      "placement": {
+        "origin": [
+          -1.5879,
+          14.6264,
+          11.2483
+        ],
+        "size": [
+          269.27,
+          269.5411,
+          29.5357
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "00 · 光井蓄水厅"
+      ],
+      "objects": 3497,
+      "ownObjects": 0,
+      "cameras": []
+    },
+    "ENV005-A": {
+      "title": "枯水期 · 午后",
+      "parent": "ENV005",
+      "kind": "实例",
+      "site": "ENV005",
+      "area": null,
+      "placement": {
+        "origin": [
+          -1.5879,
+          14.6264,
+          11.2483
+        ],
+        "size": [
+          269.27,
+          269.5411,
+          29.5357
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "01 · ENV005-A · 枯水期 · 午后"
+      ],
+      "objects": 3497,
+      "ownObjects": 1534,
+      "cameras": []
+    },
+    "forecourt": {
+      "title": "南坡与分水前庭",
+      "parent": "ENV005-A",
+      "kind": "庭院",
+      "site": "ENV005",
+      "area": "forecourt",
+      "placement": {
+        "origin": [
+          0.0,
+          -19.8992,
+          5.0377
+        ],
+        "size": [
+          66.0,
+          38.2015,
+          14.3155
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "02 · 南坡与分水前庭"
+      ],
+      "objects": 669,
+      "ownObjects": 669,
+      "cameras": [
+        "south",
+        "aerial"
+      ]
+    },
+    "reservoir": {
+      "title": "地下蓄水所",
+      "parent": "ENV005-A",
+      "kind": "建筑",
+      "site": "ENV005",
+      "area": null,
+      "placement": {
+        "origin": [
+          0.0,
+          28.7203,
+          5.3455
+        ],
+        "size": [
+          52.0,
+          60.5595,
+          16.851
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "03 · 地下蓄水所"
+      ],
+      "objects": 1294,
+      "ownObjects": 161,
+      "cameras": []
+    },
+    "cistern": {
+      "title": "双池与石柱厅",
+      "parent": "reservoir",
+      "kind": "房间",
+      "site": "ENV005",
+      "area": "cistern",
+      "placement": {
+        "origin": [
+          0.0,
+          15.0,
+          5.035
+        ],
+        "size": [
+          19.6766,
+          32.04,
+          16.23
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "04 · 双池与石柱厅"
+      ],
+      "objects": 573,
+      "ownObjects": 573,
+      "cameras": [
+        "front",
+        "reverse",
+        "side",
+        "wide",
+        "overhead"
+      ]
+    },
+    "ramp": {
+      "title": "北口检修路",
+      "parent": "reservoir",
+      "kind": "通道",
+      "site": "ENV005",
+      "area": "ramp",
+      "placement": {
+        "origin": [
+          0.0,
+          44.7912,
+          5.2932
+        ],
+        "size": [
+          52.0,
+          28.4175,
+          13.7465
+        ],
+        "yaw": 0
+      },
+      "states": {
+        "normal": {
+          "title": "正常",
+          "inherits": null
+        }
+      },
+      "collections": [
+        "05 · 北口检修路"
+      ],
+      "objects": 560,
+      "ownObjects": 560,
+      "cameras": [
+        "north"
+      ]
+    }
+  },
+  "passages": [
+    {
+      "name": "南拱口",
+      "fromRoom": "forecourt",
+      "toRoom": "cistern",
+      "xyz": [
+        0,
+        -0.51,
+        0.008
+      ],
+      "axis": "Y",
+      "width": 4.52,
+      "height": 3.828,
+      "depth": 1.381
+    },
+    {
+      "name": "北直口",
+      "fromRoom": "cistern",
+      "toRoom": "ramp",
+      "xyz": [
+        0,
+        30.412,
+        0.079
+      ],
+      "axis": "Y",
+      "width": 1.603,
+      "height": 3.638,
+      "depth": 0.986
+    }
+  ],
+  "variants": {},
+  "scenes": {
+    "normal": {
+      "scene": "00 · 正常 · 光井蓄水厅",
+      "inherited": [],
+      "added": 0,
+      "local": 0,
+      "geometry": 0
+    }
+  }
+}

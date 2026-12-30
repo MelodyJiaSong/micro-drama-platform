@@ -22,6 +22,13 @@ class ArchiveMediaBody(BaseModel):
     path: str
 
 
+class MediaResponse(FileResponse):
+    # FileResponse hands each disk read off to a worker. A larger bounded
+    # block cuts scheduling overhead on long tracks and most frame images.
+    # Starlette still clamps each read to the requested byte range.
+    chunk_size = 512 * 1024
+
+
 @router.get("/api/media")
 @inject
 def get_media(
@@ -29,7 +36,7 @@ def get_media(
     query: MediaQuery = Depends(Provide[Container.media_query]),
 ) -> Response:
     qdto = query.serve(path)
-    return FileResponse(
+    return MediaResponse(
         str(qdto.resolved_path),
         media_type=qdto.media_type,
         headers=file_security_headers(qdto.filename, qdto.disposition),

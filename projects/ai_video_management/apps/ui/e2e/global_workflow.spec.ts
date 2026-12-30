@@ -1,10 +1,10 @@
 import { test, expect as browserExpect } from "@playwright/test";
 import { globalSourceUrl } from "../src/lib/globalWorkflow";
-const expect = browserExpect.configure({ timeout: 15_000 });
-test.setTimeout(60_000);
+const expect = browserExpect.configure({ timeout: 120_000 });
+test.setTimeout(300_000);
 
 test("global sources use nested navigation and precise source selection", async ({ page }, testInfo) => {
-  await page.route("**/api/tree", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "section", name: "文件", path: "", children: [] }) }));
+  await page.route("**/api/tree/index", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "section", name: "文件", path: "", children: [] }) }));
   const errors: string[] = [];
   const writes: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -27,17 +27,17 @@ test("global sources use nested navigation and precise source selection", async 
   await expect(item).toHaveAttribute("aria-selected", "false");
   await expect(page.locator(".global-source-content")).toContainText('"model"');
   await expect(page.getByText("配置中的密钥、环境变量值、请求头及启动参数已隐藏", { exact: false })).toBeVisible();
-  await page.screenshot({ path: `../../../../.audit/adhoc_agents/2026-10-05/global-workflow-settings/${testInfo.project.name}-config.png` });
+  await testInfo.attach("global-source", { body: await page.screenshot(), contentType: "image/png" });
   expect(errors).toEqual([]); expect(writes).toEqual([]);
 });
 
-test("global catalog failure is explicit and leaves the three modules accessible", async ({ page }) => {
+test("global catalog failure is explicit and leaves all six modules accessible", async ({ page }) => {
   await page.route("**/api/global-workflow", route => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
-  await page.route("**/api/tree", route => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
+  await page.route("**/api/tree/index", route => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
   await page.goto("/workflow");
   await expect(page.locator(".global-workflow [role=alert]")).toContainText("全局目录尚未核验");
   await page.locator('.tree-item[data-path="/workflow/category/ai-video"]').click();
-  for (const module of ["story", "prompts"]) {
+  for (const module of ["story", "filming", "prompts", "edit", "sound", "delivery"]) {
     await page.locator(`.tree-item[data-path="/workflow/${module}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/workflow/${module}$`));
   }

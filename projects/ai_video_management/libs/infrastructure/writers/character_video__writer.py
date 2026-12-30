@@ -16,8 +16,8 @@ from pathlib import Path
 
 import imageio_ffmpeg
 
-from libs.common import drama_ref
-from libs.common.asset_group import character_dirs, is_character_name
+from libs.common import drama_layout, drama_ref
+from libs.common.asset_group import character_dirs
 from libs.common.exposed_tree import ExposedTree
 from libs.common.safe_resolve import SafeResolver
 from libs.domain.value_objects.character_video__valueobject import (
@@ -46,44 +46,11 @@ VIDEO_EXTENSIONS: frozenset[str] = frozenset(
 # character folder. Old folders may still hold one; it is never a turntable source.
 _LEGACY_REEL_NAME: str = "video.mp4"
 
-# Path shape: ai_videos / {drama} / characters / {cN_xxx} / {filename}.{ext}
-# (`{drama}` is one OR two segments — a series member is `{series}/{drama}`.)
-
 
 def is_under_character_folder(root: Path, rel: str) -> bool:
-    """True when `rel` points inside `…/characters/{cN_xxx}/`.
-
-    Needs `root` because the owning folder is **two or three** segments
-    depending on whether the second one is a series folder, and that question is
-    only answerable against the filesystem (`libs.common.drama_ref` — the single
-    place allowed to resolve it; CONVENTIONS.md forbids re-deriving it from depth).
-
-    `asset_root_depth`, not `drama_depth`: a character shared by several
-    episodes lives in `ai_videos/{series}/_series/characters/`, which is not a
-    drama, so `drama_depth` answers None for it and every extraction on a shared
-    character's turntable video came back `not_a_character_video`.
-
-    Module-level on purpose: the previous shape — a `@staticmethod` whose body
-    reached for `self._resolver.root` — raised `NameError: name 'self' is not
-    defined` on every call, which took out extract-views / extract-all for
-    **every** drama (regression in 8907992, the series-nesting refactor).
-    """
-    parts = rel.split("/")
-    depth = drama_ref.asset_root_depth(root, parts)
-    if depth is None:
-        return False
-    # `characters/` sits at the drama root (legacy) or under a stage folder
-    # (staged pipeline `2_世界观人设/characters/`) — so exactly `depth` or
-    # `depth + 1`. Anywhere deeper is some other folder that happens to be
-    # named `characters`, and must not pass.
-    # The card folder is `characters/`'s child, or one unkeyed group folder
-    # down (`characters/近卫_sentinel/c65_Axe/`, follow-up 284).
-    for ci in (depth, depth + 1):
-        if ci < len(parts) and parts[ci] == "characters":
-            if ci + 1 < len(parts) and is_character_name(parts[ci + 1]):
-                return True
-            return ci + 2 < len(parts) - 1 and is_character_name(parts[ci + 2])
-    return False
+    """An original directly under the canonical card, including a series-owned card."""
+    parent, _, name = rel.rpartition("/")
+    return bool(name and name != _LEGACY_REEL_NAME and drama_layout.character_card_owner(root, parent))
 
 
 # --- View + audio extraction (Feature 3, per follow-up 093) -----------------
@@ -403,7 +370,7 @@ class CharacterViewExtractor:
             raise NotCharacterVideoError("extension is not a video type")
         if not is_under_character_folder(self._resolver.root, rel):
             raise NotCharacterVideoError(
-                "path must be under ai_videos/{drama}/characters/{cN_xxx|mN_xxx}/"
+                "请选择本剧或系列共用人物目录内的转台原片"
             )
         resolved = self._resolver.resolve(rel)
         if resolved is None:
@@ -459,10 +426,8 @@ class CharacterViewExtractor:
         # `asset_root_depth`: a series' shared `_series/characters/` owns the
         # characters its episodes reuse, and is not a drama.
         depth = drama_ref.asset_root_depth(self._resolver.root, parts)
-        if depth is None or len(parts) < depth + 1:
-            raise InvalidCharactersDirError("path must be ai_videos/{drama}/.../characters/")
-        if parts[-1] != "characters":
-            raise InvalidCharactersDirError("path must end in characters/")
+        if depth is None or Path(rel) != drama_layout.characters_dir(Path(*parts[:depth])):
+            raise InvalidCharactersDirError("请选择本剧或系列共用的人物原件目录")
         resolved = self._resolver.resolve(rel)
         if resolved is None:
             raise InvalidCharactersDirError("path failed sandbox resolution")

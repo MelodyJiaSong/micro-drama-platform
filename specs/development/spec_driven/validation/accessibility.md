@@ -1,24 +1,22 @@
 # Validation — Accessibility
 
-Run: `spec_driven-20260503-145859` (stage 5, level-specialist-07-accessibility, parent-direct).
+Scope: every interactive surface produced by FR-15..FR-36 plus the cross-cutting theme contract from NFR-16 / `.agents/references/project/development.md`. Each check follows a fixed shape: **Surface** (which spec FR / region of the SPA the check inspects), **WCAG ref** (success-criterion identifier — 2.1 AA baseline), **Method** (how a validator proves the check passes — automated tool, scripted assertion, or scripted manual walkthrough), **Pass criterion** (what counts as green). Severity per `.agents/references/validation/general.md`: **Mandatory** ⇒ ARIA / a11y mandatory check fail = `blocker`; **Recommended** ⇒ a11y recommended gap = `warning` (logged, never halts).
 
-Scope: every interactive surface produced by FR-15..FR-36 plus the cross-cutting theme contract from NFR-16 / `agent_refs/project/development.md`. Each check follows a fixed shape: **Surface** (which spec FR / region of the SPA the check inspects), **WCAG ref** (success-criterion identifier — 2.1 AA baseline), **Method** (how a validator proves the check passes — automated tool, scripted assertion, or scripted manual walkthrough), **Pass criterion** (what counts as green). Severity per `agent_refs/validation/general.md`: **Mandatory** ⇒ ARIA / a11y mandatory check fail = `blocker`; **Recommended** ⇒ a11y recommended gap = `warning` (logged, never halts).
-
-Manual walkthrough is a real validation level (general.md principle 4). Visual contrast, focus visibility, motion, and keyboard ergonomics are surfaced via `validation.requires_manual_walkthrough` events so the parent prompts the user before stage-6 sign-off (A11Y-17).
+按受影响的界面选择视觉与键盘走查。实际结果和未能验证的项目分别记录。
 
 ## Tools assumed available to validators
 
-- `axe-core` (or `@axe-core/playwright`) for automated rule sweeps in stage-6 e2e validators.
+- 可使用 `axe-core` 或项目现有的无障碍检查工具。
 - Playwright keyboard / focus assertions for scripted keyboard checks.
-- A contrast helper (e.g., `wcag-contrast` npm package or a local computation against the foreground/background hex pairs declared in `frontend/src/styles.css`) for ratio assertions on the two themes.
-- Manual walkthrough script: a numbered list the user (or a stage-6 reviewer) follows on a real localhost build; the parent emits `validation.requires_manual_walkthrough` when a check is in the manual-walkthrough subset.
+- A contrast helper (e.g., `wcag-contrast` npm package or a local computation against the foreground/background hex pairs declared in `apps/ui/src/styles.css`) for ratio assertions on the two themes.
+- 手工走查记录路径、操作、预期与实测结果。
 
 ## Checks
 
 ### A11Y-1 — Sidebar tree exposes ARIA tree semantics
-- **Surface:** FR-15 recursive sidebar (`frontend/src/components/Sidebar.*` or equivalent).
+- **Surface:** FR-15 recursive sidebar (`apps/ui/src/components/Sidebar.tsx` or equivalent).
 - **WCAG ref:** 4.1.2 Name, Role, Value (Level A); ARIA Authoring Practices "Tree View" pattern.
-- **Method:** Automated DOM assertion via Playwright + axe-core. Query `[role="tree"]` for the sidebar root; query `[role="treeitem"]` for every node; assert non-leaf nodes carry `aria-expanded="true|false"` matching their visual state. Exempt the top-level "Claude Settings & Shared Context" / "Projects" headings only if they are non-interactive container labels (in which case they get `role="group"` with an `aria-labelledby`).
+- **Method:** Automated DOM assertion via Playwright + axe-core. Query `[role="tree"]` for the sidebar root; query `[role="treeitem"]` for every node; assert non-leaf nodes carry `aria-expanded="true|false"` matching their visual state. Exempt the top-level "Agent Conventions & Shared Context" / "Specs" headings only if they are non-interactive container labels (in which case they get `role="group"` with an `aria-labelledby`).
 - **Pass criterion:** every visible non-leaf node has `aria-expanded`; every leaf (file) has `role="treeitem"` without `aria-expanded`; `aria-selected` is set on the active node when one is open in the main pane.
 - **Severity:** Mandatory.
 
@@ -86,16 +84,16 @@ Manual walkthrough is a real validation level (general.md principle 4). Visual c
 - **Severity:** Mandatory.
 
 ### A11Y-11 — Dark `<pre>` carve-outs meet WCAG AA contrast
-- **Surface:** NFR-16 carve-outs — `.regen-prompt-block pre`, `.markdown-view pre`, `.code-view pre` (FR-19, FR-22, FR-33d/e). Per `agent_refs/project/development.md`, these dark surfaces are unconditional (NOT gated on `prefers-color-scheme: dark`) and MUST be validated for contrast.
+- **Surface:** NFR-16 carve-outs — `.regen-prompt-block pre`, `.markdown-view pre`, `.code-view pre` (FR-19, FR-22, FR-33d/e). Per `.agents/references/project/development.md`, these dark surfaces are unconditional (NOT gated on `prefers-color-scheme: dark`) and MUST be validated for contrast.
 - **WCAG ref:** 1.4.3 Contrast (Minimum) — 4.5:1 for body text, 3:1 for large text (Level AA).
-- **Method:** Compute the contrast ratio from the hex colors declared in `frontend/src/styles.css`. If the regen-prompt body is `color: #c9d1d9` on `background: #0d1117`, the ratio is ~12.6:1 — passes. The validator reads the active palette and asserts every text-on-background pair inside the dark `<pre>` reaches 4.5:1 minimum. Syntax-highlighted tokens (rehype-highlight default theme) get a separate sweep against the same background.
+- **Method:** Compute the contrast ratio from the hex colors declared in `apps/ui/src/styles.css`. If the regen-prompt body is `color: #c9d1d9` on `background: #0d1117`, the ratio is ~12.6:1 — passes. The validator reads the active palette and asserts every text-on-background pair inside the dark `<pre>` reaches 4.5:1 minimum. Syntax-highlighted tokens (rehype-highlight default theme) get a separate sweep against the same background.
 - **Pass criterion:** every foreground/background pair in dark carve-outs is ≥ 4.5:1 for body text and ≥ 3:1 for code-comment / muted tokens; if any token fails, raise the issue with the exact pair.
 - **Severity:** Mandatory.
 
 ### A11Y-12 — Light-theme app chrome contrast
 - **Surface:** NFR-16 light theme — `body`, sidebar text on sidebar background, toolbar buttons on toolbar background, breadcrumb link text, modal/banner text. Excludes the dark carve-outs from A11Y-11.
 - **WCAG ref:** 1.4.3 Contrast (Minimum) — 4.5:1 for body text, 3:1 for large text (Level AA); 1.4.11 Non-text Contrast — 3:1 for UI component boundaries (Level AA).
-- **Method:** Compute contrast for every chrome text/background pair declared in `frontend/src/styles.css`. Run axe-core `color-contrast` rule on a rendered page in CI.
+- **Method:** Compute contrast for every chrome text/background pair declared in `apps/ui/src/styles.css`. Run axe-core `color-contrast` rule on a rendered page in CI.
 - **Pass criterion:** every chrome pair ≥ 4.5:1 (body) / ≥ 3:1 (large or UI-component); axe-core reports zero `color-contrast` failures on the light theme.
 - **Severity:** Mandatory.
 
@@ -127,12 +125,11 @@ Manual walkthrough is a real validation level (general.md principle 4). Visual c
 - **Pass criterion:** forced-colors walkthrough completes the primary flows (browse, edit, build prompt, copy) without any unreadable surface.
 - **Severity:** Mandatory (forced-colors is a legal accessibility floor on Windows).
 
-### A11Y-17 — Manual walkthrough event surfaces visual-only checks
+### A11Y-17 — 可见交互的手工核验
 - **Surface:** A11Y-4 (focus visibility), A11Y-7 (dirty announcement), A11Y-13 (QaView non-color cue), A11Y-15 (reduced motion), A11Y-16 (forced colors), A11Y-20 (200% zoom).
-- **WCAG ref:** N/A (process check; flows from `agent_refs/validation/general.md` principle 4).
-- **Method:** The stage-6 validator emits a `validation.requires_manual_walkthrough` event into `events.jsonl` for each check in the manual subset, with a numbered checklist payload the user follows on the running localhost build. The event MUST surface BEFORE stage-6 sign-off; missing event ⇒ the validation level "didn't run" per general.md principle 5.
-- **Pass criterion:** every manual-subset check has a corresponding event with the user's pass/fail recorded; `validation.pass` for the level is only emitted after every walkthrough check is green.
-- **Severity:** Mandatory (a missing manual-walkthrough event is treated as a failed level run, not as "not yet checked").
+- **WCAG ref:** N/A (process check; flows from `.agents/references/validation/general.md` principle 4).
+- 核对本次修改的视觉层级、实际焦点顺序、读屏提示与窄屏布局。
+- 记录已核验项及结果。未获要求的人工批准时保持未验收状态。
 
 ### A11Y-18 — Headings hierarchy is in order
 - **Surface:** every page rendered by the SPA — `/file/<path>`, `/project/{type}/{name}`, root.
@@ -199,12 +196,6 @@ Manual walkthrough is a real validation level (general.md principle 4). Visual c
 
 Manual-walkthrough subset (per A11Y-17): A11Y-4, A11Y-7, A11Y-13, A11Y-15, A11Y-16, A11Y-20.
 
-## Audit hooks
+## 核验证据
 
-Per `agent_refs/validation/general.md` principle 5, every level run MUST emit:
-
-- `validation.started` with `level=accessibility` at the top of the run.
-- One `validation.issue.raised` per failed check (or `validation.requires_manual_walkthrough` for the manual subset awaiting user confirmation).
-- `validation.pass` only when (a) every Mandatory check is green AND (b) every manual-walkthrough check has a recorded user pass.
-
-A level run with no audit events is treated as if it didn't run.
+记录运行方式、页面、判定依据和仍待复核的项目。具体授权与签收要求以项目约定为准。

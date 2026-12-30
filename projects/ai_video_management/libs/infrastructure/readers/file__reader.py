@@ -18,6 +18,8 @@ from libs.domain.errors.file__error import (
 from tools.internal_archive import InternalArchive
 
 _IMAGE_EXTENSIONS: frozenset[str] = frozenset({".png", ".jpg"})
+_PREVIEW_MANIFESTS = frozenset({"storyboard.json", "audio_preview.json"})
+_MAX_MANIFEST_BYTES = 8 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -46,27 +48,35 @@ class FileReader:
         self._resolver = resolver
 
     def read(self, rel: str) -> ReadResult:
-        resolved = self._resolver.resolve(rel)
+        # Git 不会检出空目录，归档中的原始逻辑路径可能没有实体父目录。
+        resolved = self._resolver.resolve(rel, require_parent=False)
         if resolved is None:
             raise FileNotInSandboxError()
         ext = Path(rel).suffix.lower() if isinstance(rel, str) else ""
         if ext not in ALLOWED_EXTENSIONS:
             raise UnsupportedFileExtensionError(ext)
+        # Long episodes embed per-shot references. Keep the normal editor and upload limits.
+        limit = _MAX_MANIFEST_BYTES if resolved.name in _PREVIEW_MANIFESTS else MAX_FILE_BYTES
         try:
-            if resolved.is_file():
+            if asset_link.is_link_file(resolved):
+                linked = asset_link.read_source(self._exposed.root, resolved)
+                if linked is None:
+                    raise FileNotInSandboxError()
+                raw, index = linked
+                stat = index.stat()
+            elif resolved.is_file():
                 stat = resolved.stat()
-                if stat.st_size > MAX_FILE_BYTES:
+                if stat.st_size > limit:
                     raise FileTooLargeError(stat.st_size)
                 raw = resolved.read_bytes()
             else:
-                linked = asset_link.read_source(self._exposed.root, resolved) if asset_link.is_link_file(resolved) else None
-                location = InternalArchive.location(resolved) if linked is None else None
-                if linked is None and location is None:
+                location = InternalArchive.location(resolved, root=self._exposed.root)
+                if location is None:
                     raise FileNotInSandboxError()
-                raw = linked[0] if linked is not None else InternalArchive.read_bytes(resolved)
-                if len(raw) > MAX_FILE_BYTES:
-                    raise FileTooLargeError(len(raw))
-                stat = (linked[1] if linked is not None else location[0]).stat()
+                raw = InternalArchive.read_entry(*location)
+                stat = location[0].stat()
+            if len(raw) > limit:
+                raise FileTooLargeError(len(raw))
         except OSError as e:
             raise FileNotInSandboxError() from e
         if ext in _IMAGE_EXTENSIONS:

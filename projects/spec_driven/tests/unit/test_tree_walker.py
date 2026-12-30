@@ -125,5 +125,26 @@ def test_shared_context_includes_references_and_playbooks(tree):
     assert ".agents/skills/ai-videos-pipeline/modules/story-audience.md" in leaves
     assert ".agents/skills/ai-videos-pipeline/modules/filming.md" in leaves
     assert ".agents/agents/qc-reviewer.md" in leaves
-    assert not any(p.startswith(".kimi-code/plugin/") for p in leaves)
-    assert not any(p.startswith((".agents/private/", ".kimi-code/plugin/hooks/")) for p in leaves)
+    assert not any(p.startswith((".agents/private/", ".kimi-code/")) for p in leaves)
+
+
+def test_project_tree_marks_only_catalogued_development_outputs(tmp_path):
+    from libs.common.exposed_tree import ExposedTree
+    from libs.infrastructure.tree__reader import TreeReader
+
+    for kind, folder in [
+        ("development", "final_specs"), ("development", "other"),
+        ("ai_video", "final_specs"), ("edu_video", "interview"),
+    ]:
+        target = tmp_path / "specs" / kind / "demo" / folder / "note.md"
+        target.parent.mkdir(parents=True)
+        target.write_text("example", encoding="utf-8")
+
+    def collect(node):
+        if "stage_id" in node:
+            yield node["path"], node["stage_id"]
+        for child in node.get("children", []):
+            yield from collect(child)
+
+    root = TreeReader(ExposedTree(tmp_path)).build()
+    assert list(collect(root)) == [("specs/development/demo/final_specs", "spec")]

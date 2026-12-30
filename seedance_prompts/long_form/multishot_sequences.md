@@ -1,6 +1,6 @@
 # 多鏡頭序列提示（Multi-Shot Labeling）
 
-單一提示內用 `[Shot N: ...]`、`[Cut to: ...]`、`[Dissolve to: ...]` 標記最多約 5 個鏡頭；`@Character1`、`@ProductRef`、`@OutfitRef`、`@BuildingRef` 是參考標籤，對應你上傳的參考圖/影片，用來鎖定主體一致性。每條可直接複製。
+以下是外部案例的原始镜头标记，供分析叙事顺序。正式输入见[逐镜 Schema](../../tools/schemas/seedance-prompt.schema.json)。
 
 ### 1. 英雄旅程轉場
 ```

@@ -1,4 +1,3 @@
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -6,6 +5,12 @@ import pytest
 from tools import gen_bg_images as bg
 from tools import image_engine as engines
 from tools import service_request
+
+
+@pytest.fixture(autouse=True)
+def prevent_remote_access(monkeypatch):
+    from tools.media_client import MediaClient
+    monkeypatch.setattr(MediaClient, "provider", lambda *a, **kw: pytest.fail("unexpected live service"))
 
 
 @pytest.mark.parametrize('target,prompt', [
@@ -17,7 +22,7 @@ from tools import service_request
 ])
 def test_forbidden_cli_never_executes(tmp_path, monkeypatch, target, prompt):
     calls = []
-    monkeypatch.setattr(service_request.subprocess, 'run', lambda *a, **k: calls.append(a))
+    monkeypatch.setattr(service_request.RequestLog, "_remote_cli", lambda *a, **k: calls.append(a))
     with pytest.raises(ValueError, match='禁止 Dreamina'):
         service_request.RequestLog(tmp_path / target).cli(['dreamina', 'text2image', '--prompt', prompt])
     assert not calls
@@ -31,9 +36,9 @@ def test_forbidden_cli_never_executes(tmp_path, monkeypatch, target, prompt):
 ])
 @pytest.mark.parametrize('operation', ['text2image', 'image2image'])
 def test_dreamina_never_makes_any_image(tmp_path, monkeypatch, operation, target, prompt):
-    # follow-up 270：即梦只用于视频；人物、道具、镜头图、bgm 封面也一律拒绝，且不落请求日志、不执行
+    # 所有图片都应在发起外部调用之前拒绝。
     calls = []
-    monkeypatch.setattr(service_request.subprocess, 'run', lambda *a, **k: calls.append(a))
+    monkeypatch.setattr(service_request.RequestLog, "_remote_cli", lambda *a, **k: calls.append(a))
     log = service_request.RequestLog(tmp_path / target)
     with pytest.raises(ValueError, match='禁止 Dreamina'):
         log.cli(['dreamina', operation, '--prompt=' + prompt])
@@ -41,22 +46,34 @@ def test_dreamina_never_makes_any_image(tmp_path, monkeypatch, operation, target
     assert not log.path.exists()
 
 
-@pytest.mark.parametrize('operation,target', [
-    ('multimodal2video', 'ai_videos/demo/episodes/ep01/scenes/s1/shots/st1/take.mp4'),
-    ('query_result', 'ai_videos/demo/scenes/bg2/old.png'),
-    ('user_credit', 'ai_videos/demo/episodes/ep01/x'),
-])
-def test_dreamina_video_and_old_job_queries_stay_audited(tmp_path, monkeypatch, operation, target):
+@pytest.mark.parametrize("operation", ["query_result", "user_credit"])
+def test_old_job_queries_stay_audited_without_real_service(tmp_path, monkeypatch, operation):
+    from tools.media_client import MediaClient
     calls = []
-    def run(*args, **kwargs):
-        calls.append(args)
-        return {'ok': True}
-    monkeypatch.setattr(service_request.subprocess, 'run', run)
-    log = service_request.RequestLog(tmp_path / target)
-    log.cli(['dreamina', operation, '--prompt=x'])
-    assert len(calls) == 1
-    assert '"event": "request"' in log.path.read_text(encoding='utf-8')
-    assert '"event": "result"' in log.path.read_text(encoding='utf-8')
+    log = service_request.RequestLog(tmp_path / "ai_videos/demo/episodes/ep01/x")
+
+    def provider(self, module, method, args, kwargs):
+        assert '"event": "request"' in log.path.read_text(encoding="utf-8")
+        calls.append((module, method, args))
+        return {"returncode": 0, "stdout": "ok", "stderr": ""}
+
+    monkeypatch.setattr(MediaClient, "provider", provider)
+    log.cli(["dreamina", operation])
+    assert calls == [("transport", "dreamina", (operation,))]
+    assert '"event": "result"' in log.path.read_text(encoding="utf-8")
+
+
+def test_ungated_video_is_audited_and_never_calls_the_service(tmp_path, monkeypatch):
+    from tools.media_client import MediaClient
+    from tools.production_checklist import ChecklistError
+
+    monkeypatch.setattr(MediaClient, "provider", lambda *args: pytest.fail("unauthorized remote call"))
+    log = service_request.RequestLog(tmp_path / "ai_videos/demo/episodes/ep01/scenes/ep01_s1/shots/st1/take.mp4")
+    with pytest.raises(ChecklistError):
+        log.cli(["dreamina", "multimodal2video", "--prompt=x"])
+    audit = log.path.read_text(encoding="utf-8")
+    assert '"event": "request"' in audit and '"event": "error"' in audit
+    assert '"event": "result"' not in audit
 
 
 def _failing(calls, name, err):
@@ -74,7 +91,6 @@ def test_auto_never_calls_elevenlabs_and_fails_without_fallback(tmp_path, monkey
     monkeypatch.setattr(bg, 'plan_for', lambda *args: (engines.CODEX, 'court', []))
     monkeypatch.setattr(bg, '_elevenlabs', _failing(calls, 'elevenlabs', TimeoutError('should not be called')))
     monkeypatch.setattr(bg, '_codex', _failing(calls, 'codex', TimeoutError('outcome unknown')))
-    monkeypatch.setattr(bg, '_dreamina', lambda *args: calls.append('dreamina'))
     with pytest.raises(TimeoutError):
         bg.generate(job, None, engines.AUTO)
     assert calls == ['codex']   # 只用 Codex；失败就报出，不换 ElevenLabs、不退即梦
@@ -96,25 +112,24 @@ def test_explicit_dreamina_rejected_before_scene_planning(tmp_path, monkeypatch)
     monkeypatch.setattr(bg, 'Job', lambda _: job)
     monkeypatch.setattr(bg, 'plan_for', lambda *args: pytest.fail('should not plan a forbidden job'))
     with pytest.raises(ValueError, match='禁止 Dreamina'):
-        bg.generate(job, None, engines.DREAMINA)
+        bg.generate(job, None, "dreamina")
 
 
-def test_engine_order_codex_only_never_dreamina():
-    # 2026-11-08 用户：auto ＝ 只用 Codex；ElevenLabs 只在用户允许、显式点名时用（此前 follow-up 275 是 ElevenLabs → Codex）
+def test_engine_resolution_selects_exactly_one_provider():
     assert engines.CHOICES == (engines.AUTO, engines.CODEX, engines.ELEVENLABS)
-    assert engines.scene_choice() == [engines.CODEX]
-    for target in ('ai_videos/demo/2_世界观人设/characters/c1/c1.png', 'ai_videos/demo/background/bg2/bg2.png',
-                   'ai_videos/demo/props/p1/p1-1_正面.png', None):
-        assert engines.order(target=target) == [engines.CODEX]
-        assert engines.order(target=target, dreamina_ok=False) == [engines.CODEX]
-    # 显式 `--engine X` ＝ 只用 X；点名即梦一律报错
-    for e in (engines.CODEX, engines.ELEVENLABS):
-        assert engines.order(e, target='ai_videos/demo/props/p1/p1-1_正面.png') == [e]
-    for target in ('ai_videos/demo/background/bg2/bg2.png', 'ai_videos/demo/props/p1/p1-1_正面.png'):
-        with pytest.raises(ValueError, match='禁止 Dreamina'):
-            engines.order(engines.DREAMINA, target=target)
-    with pytest.raises(ValueError):
-        engines.order('kling')
+    assert engines.resolve() == engines.resolve(engines.AUTO) == engines.CODEX
+    assert engines.resolve(engines.CODEX) == engines.CODEX
+    assert engines.resolve(engines.ELEVENLABS) == engines.ELEVENLABS
+    with pytest.raises(ValueError, match="禁止 Dreamina"):
+        engines.resolve("dreamina")
+    with pytest.raises(ValueError, match="未知引擎"):
+        engines.resolve("kling")
+
+
+def test_episode_scene_cannot_be_used_as_background_root(tmp_path):
+    assert bg.scenes_root(tmp_path / "background" / "bg1") == tmp_path / "background"
+    with pytest.raises(SystemExit, match="background"):
+        bg.scenes_root(tmp_path / "episodes/ep01/scenes/s1")
 
 
 @pytest.mark.parametrize('target', ['ai_videos/demo/scenes/bg2/a.png', 'ai_videos/demo/props/p1/a.png'])

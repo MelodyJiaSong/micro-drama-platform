@@ -1,3 +1,4 @@
+import { navigationLabel } from "../lib/navigationLabel";
 /** 左侧导航「审查单」一类（follow-up 333）：剧 → 集 → 范围（场一 · 出片前）→ 每张审查单，新的在前。
  *
  * 同一范围里最新的一张标「最新」，其余变灰、悬停看「已被 <最新那张> 取代」（用户 2026-11-08：看不出哪个是最新的）。
@@ -19,13 +20,14 @@ const QUIET_STATES = new Set(["已完成", "已收轮"]);
 const rootKey = "review-nav";
 const indent = (depth: number): { paddingLeft: string } => ({ paddingLeft: `${8 + depth * 14}px` });
 
-export function ReviewNav(): JSX.Element | null {
+export function ReviewNav({ collapseVersion = 0 }: {collapseVersion?: number}): JSX.Element {
   const navigate = useNavigate();
   const location = useLocation();
   const [runs, setRuns] = useState<ReviewRunSummary[] | null>(null);
   const [closed, setClosed] = useState<Record<string, boolean>>({ [rootKey]: true });
   const onReviewPage = location.pathname.startsWith(REVIEW_RUN_ROUTE);
 
+  useEffect(() => { if (collapseVersion) setClosed({ [rootKey]: true }); }, [collapseVersion]);
   const requested = onReviewPage || !closed[rootKey];
   useEffect(() => {
     if (!requested) return;
@@ -36,26 +38,25 @@ export function ReviewNav(): JSX.Element | null {
   }, [onReviewPage, requested]);
 
   const groups = useMemo(() => navGroups(runs ?? []), [runs]);
-  if (onReviewPage && !runs) return null;
 
 
   const active = new URLSearchParams(location.search).get("path") ?? "";
   const isOpen = (key: string): boolean => closed[key] !== true;
   const toggle = (key: string): void => setClosed(c => ({ ...c, [key]: !c[key] }));
 
-  const row = (key: string, depth: number, label: JSX.Element | string, href: string,
+  const row = (key: string, depth: number, label: string, href: string,
     opts: { branch?: boolean; dot?: string; count?: string; fix?: { href: string; ready: boolean }; latest?: boolean; old?: boolean; tip?: string; noSelect?: boolean } = {}): JSX.Element => {
     const selected = !opts.noSelect && onReviewPage && active === new URLSearchParams(href.split("?")[1]).get("path");
     return (
       <div key={key} role="treeitem" tabIndex={-1} aria-level={depth + 1} aria-selected={selected}
         aria-expanded={opts.branch ? isOpen(key) : undefined}
         className={["tree-item", opts.branch ? "tree-branch" : "tree-leaf", selected ? "tree-active" : "", opts.old ? "rn-old" : ""].filter(Boolean).join(" ")}
-        style={indent(depth)} title={opts.tip} onClick={() => navigate(href)}>
+        style={indent(depth)} title={opts.tip && navigationLabel(opts.tip)} onClick={() => navigate(href)}>
         {opts.branch ? <button type="button" className="tree-disclosure" aria-label={isOpen(key) ? "Collapse" : "Expand"}
           onClick={e => { e.stopPropagation(); toggle(key); }}>{isOpen(key) ? "▾" : "▸"}</button>
           : <span className="tree-disclosure" aria-hidden="true" />}
         {opts.dot ? <i className={`rn-dot ${opts.dot}`} aria-hidden="true" /> : null}
-        <span className="tree-label">{label}</span>
+        <span className="tree-label">{navigationLabel(label)}</span>
         {opts.latest ? <span className="rn-latest">最新</span> : null}
         {opts.fix ? <button type="button" className="rn-fix" title={opts.fix.ready ? "这一轮的修复页" : "修复页（还没生成修复记录）"}
           style={opts.fix.ready ? undefined : { opacity: 0.55 }} onClick={e => { e.stopPropagation(); navigate(opts.fix!.href); }}>修复</button> : null}
@@ -67,11 +68,11 @@ export function ReviewNav(): JSX.Element | null {
   const all = groups.flatMap(g => g.episodes.flatMap(e => e.runs)).length;
   return (
     <div role="tree" aria-label="审查单" className="tree review-nav">
-      <div role="treeitem" tabIndex={-1} aria-level={1} aria-expanded={isOpen(rootKey)} className="tree-item tree-branch rn-root"
+      <div role="treeitem" data-nav-root="审查单" tabIndex={-1} aria-level={1} aria-expanded={isOpen(rootKey)} className="tree-item tree-branch rn-root"
         style={indent(0)} onClick={() => toggle(rootKey)}>
         <button type="button" className="tree-disclosure" aria-label={isOpen(rootKey) ? "Collapse" : "Expand"}
           onClick={e => { e.stopPropagation(); toggle(rootKey); }}>{isOpen(rootKey) ? "▾" : "▸"}</button>
-        <span className="tree-label">☑ 审查单</span>{runs && <small className="rn-count">{all}</small>}
+        <span className="tree-label">审查单</span>{runs && <small className="rn-count">{all}</small>}
       </div>
       {isOpen(rootKey) && !all && <div role="status">{runs ? "暂无审查单" : "正在读取审查单…"}</div>}
       {isOpen(rootKey) ? groups.map(g => {

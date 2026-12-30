@@ -1,10 +1,8 @@
 # Performance validation — `spec_driven`
 
-Run: `spec_driven-20260503-145859` · Level specialist: `level-specialist-06-performance`
-
 Hard performance budgets in the spec are NFR-1 (`GET /api/tree` p95 < 250 ms at canonical scale), NFR-2 (`GET /api/file` p95 < 100 ms for files <500 KB), and NFR-3 (initial app load p95 < 2 s on localhost). This level extends those budgets with a small set of derived budgets covering the other latency-sensitive surfaces (regen-prompt assembly, write round-trip, tree-walk degradation, sidebar mount) so the gate is end-to-end and not just a partial coverage of the three NFRs.
 
-Per `agent_refs/validation/general.md` § Standard severity policy, any "hard performance budget missed" is a `blocker` (3-revision-round cap). Per `agent_refs/validation/development.md`, every backend-side latency check should be implementable with plain `pip` + `.venv` (no `uv`) and Windows-friendly fixtures.
+Per `.agents/references/validation/general.md` § Standard severity policy, any "hard performance budget missed" is a `blocker`. Per `.agents/references/validation/development.md`, every backend-side latency check should be implementable with plain `pip` + `.venv` (no `uv`) and Windows-friendly fixtures.
 
 ## Scope and out-of-scope
 
@@ -34,7 +32,7 @@ Per `agent_refs/validation/general.md` § Standard severity policy, any "hard pe
 - **Pass criterion:** p95 ≤ stated budget. Fail emits `validation.issue.raised` with severity `blocker`.
 - **Fixture scale:** the canonical "50 projects × 200 files = 10 000 leaves" tree is materialized once into a tmp directory pointed at by `EXPOSED_TREE`, and reused for every PERF-NN that needs it. Files are 1 KB plain markdown unless a specific PERF-NN says otherwise.
 - **Isolation:** runs serialized; no other PERF-NN executes concurrently. Hardware variance is tolerated up to ± 15 % between repeat runs of the same PERF-NN; > 15 % between back-to-back runs flags the host as unsuitable (`validation.requires_manual_walkthrough`).
-- **Skip rule:** PERF-NN that depends on Playwright skips with a clear reason on hosts without browser binaries (per `agent_refs/general.md` § Skipping is a feature) — not silently passing.
+- **Skip rule:** PERF-NN that depends on Playwright skips with a clear reason on hosts without browser binaries (per `.agents/references/validation/general.md` § Skipping is a feature) — not silently passing.
 
 ## Methodology — frontend
 
@@ -46,7 +44,7 @@ Per `agent_refs/validation/general.md` § Standard severity policy, any "hard pe
 
 ## PERF-1 — `GET /api/tree` at canonical scale (NFR-1)
 
-**Workload.** `EXPOSED_TREE` materialized at the canonical scale: 50 project folders, each with 200 leaf files at varying nesting depths (1–4 levels). Total leaves = 10 000. Tree includes the full `.claude/` and `CLAUDE.md` surface so the response shape is realistic.
+**Workload.** `EXPOSED_TREE` materialized at the canonical scale: 50 project folders, each with 200 leaf files at varying nesting depths (1–4 levels). Total leaves = 10 000. Tree includes the full `.agents/` and `AGENTS.md` surface so the response shape is realistic.
 
 **Method.** `httpx.Client.get('/api/tree')`, 30 timed iterations after 1 warm-up. Re-used client. Each call serializes the full recursive `{type, name, path, children: []}` structure (per FR-3 — uniform `children` field).
 
@@ -80,7 +78,7 @@ Per `agent_refs/validation/general.md` § Standard severity policy, any "hard pe
 
 ## PERF-3 — Initial app load on localhost (NFR-3)
 
-**Workload.** Cold Playwright Chromium → `http://127.0.0.1:8765/` under `make run-prod` (single-process: backend serves SPA bundle from `backend/static/`). Tree is the canonical 10 000-leaf scale (PERF-1 fixture). The app loads, the sidebar walks `/api/tree`, the user-saved last-viewed file (or `CLAUDE.md` as the deterministic default) is fetched via `/api/file`, and the main pane renders it.
+**Workload.** Cold Playwright Chromium → `http://127.0.0.1:8765/` under `make run-prod` (single-process: backend serves SPA bundle from `apps/api/static/`). Tree is the canonical 10 000-leaf scale (PERF-1 fixture). The app loads, the sidebar walks `/api/tree`, the user-saved last-viewed file (or `AGENTS.md` as the deterministic default) is fetched via `/api/file`, and the main pane renders it.
 
 **Method.** "User-perceived ready" = `domContentLoadedEventEnd - navigationStart` + the wall-clock delta from `domContentLoadedEventEnd` to the moment the main pane's render component mounts. 10 timed cold loads after 1 warm-up (browser cache cleared between iterations via `context.clearCookies()` + `route.fulfill` interception of `/api/*` to bypass SW cache; v1 has no SW so this is a no-op safeguard).
 
@@ -130,7 +128,7 @@ Per `agent_refs/validation/general.md` § Standard severity policy, any "hard pe
 
 **Pass criterion.** Ratio ≤ 1.15. On fail: `blocker`.
 
-**Rationale.** The tree-walker (`projects/spec_driven/backend/libs/tree_walker.py`) is the single piece of backend code most likely to have hidden N² behavior in `EXPOSED_TREE` enumeration. PERF-1 alone passes a fixed-size budget but won't catch an `O(n²)` walker that happens to fall under 250 ms at exactly 10 000 leaves. PERF-6 adds the differential signal. Judgment call: 15 % is more permissive than e.g. 5 % because filesystem caching introduces real noise; the goal here is catching algorithmic regressions, not micro-optimizations.
+**Rationale.** The tree-walker (`projects/spec_driven/libs/infrastructure/tree__reader.py`) is the single piece of backend code most likely to have hidden N² behavior in `EXPOSED_TREE` enumeration. PERF-1 alone passes a fixed-size budget but won't catch an `O(n²)` walker that happens to fall under 250 ms at exactly 10 000 leaves. PERF-6 adds the differential signal. Judgment call: 15 % is more permissive than e.g. 5 % because filesystem caching introduces real noise; the goal here is catching algorithmic regressions, not micro-optimizations.
 
 ---
 
@@ -148,22 +146,9 @@ Per `agent_refs/validation/general.md` § Standard severity policy, any "hard pe
 
 ---
 
-## Audit & event protocol
+## 性能结果
 
-Each PERF-NN run emits the standard validation events into the run's `events.jsonl`:
-
-- `validation.started` with `{level: "performance", check: "PERF-NN"}` at the top of the iteration loop.
-- `validation.pass` with `{level: "performance", check: "PERF-NN", p50_ms, p95_ms, max_ms, budget_ms}` on pass.
-- `validation.issue.raised` with `{level: "performance", check: "PERF-NN", severity, p50_ms, p95_ms, max_ms, budget_ms, ratio (PERF-6 only)}` on fail.
-
-Per `agent_refs/validation/general.md` § The audit log is part of the validation artifact, a PERF-NN with no audit event line is treated as if it didn't run.
-
-## Failure escalation
-
-- Any single `blocker` PERF-NN failure on a clean canonical-scale tree → standard 3-revision-round cap.
-- Two consecutive runs of the same PERF-NN failing with the same metric (within 5 %) → `pipeline.halted` per § Iteration bounds.
-- PERF-7 failing → `warning` only, surface as `validation.requires_manual_walkthrough` so the user confirms whether to defer to v2 (virtualization) or invest now.
-
+记录运行模式、样本规模、测量方式、实际值和未满足的预算。对失败项定位原因并复测。需要人工验证的指标单独列出。
 ## Non-goals reiterated
 
 This file does NOT specify:
@@ -173,4 +158,4 @@ This file does NOT specify:
 - The actual Pytest / Playwright fixture setup code (drafted in `system_tests.md` and unit_tests.md as appropriate).
 - p99 / p99.9 — single-user localhost doesn't justify them.
 
-The performance gate is a small, sharp set of seven measurements covering the three explicit NFRs plus four derived hot paths. If any of the seven fails on a representative canonical-scale fixture, stage-6 acceptance is blocked until either the implementation or the budget is amended through a follow-up.
+以上预算对应声明的使用场景。使用不同环境或工作负载时一并报告条件。

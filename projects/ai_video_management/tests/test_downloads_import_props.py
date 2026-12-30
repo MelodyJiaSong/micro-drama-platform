@@ -30,7 +30,7 @@ def _touch(path: Path, payload: bytes = b"x") -> None:
 
 def _make_prop(tmp_path: Path) -> tuple[Path, Path, Path]:
     root = tmp_path / "repo"
-    prop = root / "ai_videos" / "td" / "props" / "玉佩"
+    prop = root / "ai_videos" / "td" / "2_世界观人设" / "props" / "玉佩"
     prop.mkdir(parents=True)
     _touch(prop / "玉佩.md")
     downloads = tmp_path / "Downloads"

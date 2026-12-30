@@ -1,0 +1,49 @@
+.seed-page { max-width: 1480px; margin: auto; container-type: inline-size; }
+.seed-page header,.seed-page nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px; justify-content:space-between }
+.seed-page h1,.seed-page h2 { margin:0; font-size:21px }
+.seed-page h2 { font-size:18px }
+.seed-page b { color:var(--accent-strong) }
+.seed-page select,.seed-page button { font:inherit; padding:5px 12px; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:7px; max-width:100%; cursor:pointer }
+.seed-page button:hover { background:var(--bg-active) }
+.seed-page nav { position:sticky; top:-16px; background:var(--bg); z-index:2; padding:10px 0; justify-content:start; flex-wrap:nowrap; overflow:auto }
+.seed-page section { scroll-margin-top:65px; padding:18px; background:var(--bg-panel); border:1px solid var(--border); border-radius:12px; margin-bottom:24px }
+.seed-page details { margin:14px 0; padding:12px 16px; background:var(--bg-sidebar); border-radius:8px; position:relative }
+.seed-page summary { cursor:pointer; font-weight:600; line-height:28px }
+.seed-page details > button { position:absolute; right:12px; top:10px; font-size:12px }
+.seed-page pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.8; margin:6px 0 0 }
+.seed-page pre mark { border-radius:4px; padding:1px 3px; font-weight:600 }
+.seed-page .seed-heading { color:#143b74; background:#dbeafe }
+.seed-page .seed-ref { color:#602497; background:#eee0ff; white-space:nowrap }
+.seed-page .seed-time { color:#045952; background:#cef2eb; font-variant-numeric:tabular-nums; white-space:nowrap }
+.seed-page .seed-speech { color:#783b05; background:#ffebbb }
+.seed-checks { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:14px 0; font-size:13px }
+.seed-checks span { padding:4px 9px; border-radius:6px; background:var(--warning-bg); color:var(--warning-text) }
+.seed-checks span[data-status=passed] { background:#dcf5e8; color:#14573b }
+.seed-checks span[data-status=failed] { background:var(--error-bg); color:var(--error-text) }
+.seed-files { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px }
+.seed-files figure { grid-column:span 2 }
+.seed-files figure[data-purpose="identity"] { grid-column:span 3 }
+.seed-files figure { margin:0; display:flex; flex-direction:column; gap:6px; justify-content:space-between; overflow-wrap:anywhere }
+.seed-files img,.seed-files video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; border-radius:6px; background:var(--bg-sidebar); cursor:zoom-in }
+.seed-files audio { width:100% }
+.seed-files a { color:var(--text-muted); font-size:12px; text-decoration:none }
+.seed-files a:hover { color:var(--accent) }
+@container (max-width:760px) { .seed-files { display:flex; flex-direction:column } .seed-page section { padding:10px } }
+
+.seed-files .seed-open { padding:0; min-height:48px; overflow:hidden; border:0; color:var(--accent-strong); background:var(--bg-sidebar) }
+.seed-open video { pointer-events:none }
+.seed-file-actions,.seed-viewer footer { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.seed-file-actions button { font-size:12px; text-align:left; padding:2px 0; border:0; color:var(--accent); overflow-wrap:anywhere; min-width:0 }
+.seed-file-actions a { flex:none }
+.seed-preview { width:94vw; height:94dvh; max-width:none; max-height:none; border:0; padding:0; border-radius:14px; background:#101319; color:white }
+.seed-preview::backdrop { background:#070b12cc }
+.seed-viewer { display:grid; height:100%; grid-template-rows:auto minmax(0,1fr) auto }
+.seed-viewer header,.seed-viewer footer { padding:12px 18px; background:#1c232f }
+.seed-viewer header { flex-wrap:nowrap }
+.seed-viewer button { background:#343f52; color:white; border-color:#66758b; flex:none }
+.seed-viewer button:hover { background:#43546d }
+.seed-viewer footer span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.seed-stage { display:grid; place-items:center; min-height:0; grid-template:100% / 100% }
+.seed-stage img,.seed-stage video { width:100%; height:100%; object-fit:contain }
+.seed-stage audio { width:min(90%,800px) }
+body:has(.seed-preview[open]) .main-pane { overflow:hidden }

@@ -12,25 +12,17 @@ export interface SidebarProps {
   onBackToProjects: () => void;
 }
 
-const STAGE_FOLDERS = new Set([
-  "user_input",
-  "interview",
-  "findings",
-  "final_specs",
-  "validation",
-]);
-
 function nodeKey(node: TreeNode): string {
   return node.path || `section:${node.name}`;
 }
 
-function classifySpecPath(path: string): { kind: "project"; type: string; name: string }
+function classifySpecPath(node: TreeNode): { kind: "project"; type: string; name: string }
   | { kind: "stage"; type: string; name: string; stage: string }
   | null {
-  const parts = path.split("/");
+  const parts = node.path.split("/");
   if (parts[0] !== "specs") return null;
   if (parts.length === 3) return { kind: "project", type: parts[1], name: parts[2] };
-  if (parts.length === 4 && STAGE_FOLDERS.has(parts[3])) {
+  if (parts.length === 4 && parts[1] === "development" && node.stage_id) {
     return { kind: "stage", type: parts[1], name: parts[2], stage: parts[3] };
   }
   return null;
@@ -85,8 +77,8 @@ export function Sidebar({
   );
 
   const navigateForNode = useCallback(
-    (path: string): boolean => {
-      const cls = classifySpecPath(path);
+    (node: TreeNode): boolean => {
+      const cls = classifySpecPath(node);
       if (cls?.kind === "project") {
         navigate(`/project/${encodeURIComponent(cls.type)}/${encodeURIComponent(cls.name)}`);
         return true;
@@ -193,7 +185,7 @@ export function Sidebar({
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       if (item.node.type === "file") onSelect(item.node.path);
-      else if (!navigateForNode(item.node.path)) toggle(itemKey);
+      else if (!navigateForNode(item.node)) toggle(itemKey);
     }
   };
 
@@ -272,7 +264,7 @@ export function Sidebar({
                   onSelect(item.node.path);
                   return;
                 }
-                if (navigateForNode(item.node.path)) return;
+                if (navigateForNode(item.node)) return;
                 if (hasChildren) toggle(itemKey);
               }}
             >

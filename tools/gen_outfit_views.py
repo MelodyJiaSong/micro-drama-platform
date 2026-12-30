@@ -16,10 +16,10 @@
 
 落盘：`characters/{人物}/{view.key}_{view.name}/` ＝ 同名 md（三个 ```text 块，首行路由键 `{key}_front / _side / _back`）
 + `{key}_front.png`、`{key}_side.png`、`{key}_back.png` + `gen_log.json`。
-星形派生：正面挂锚点正面 + 本套最多 3 件装备 / 道具的正面图；侧 / 背只挂本套正面（穿着以它为准）+ 锚点的侧 / 背（只借身形轮廓）。
-背面只给即梦喂本套正面的左右镜像（它照搬参考图的左右）；Codex / ElevenLabs 自己会转身，喂原图。
+星形派生：正面挂锚点正面 + 本套指定装备 / 道具的正面图；侧 / 背只挂本套正面（穿着以它为准）+ 锚点的侧 / 背（只借身形轮廓）。
+背面直接使用本套正面与对应锚点原图，保留方向，不做镜像。
 引擎按 `tools/image_engine.py`（follow-up 341：auto ＝ 只用 Codex；ElevenLabs 须用户允许，图片不用即梦）；`--engine X` 显式指定时只用 X。
-手部装备（露指 / 半指手套等）换装图锁不住（即梦三次都画成全指）：只锁身上其它部分，手由出片时另挂的装备正面图锁
+手部装备（露指 / 半指手套等）换装图锁不住：只锁身上其它部分，手由出片时另挂的装备正面图锁
 （`specs/ai_video/shengji_zhilu/lessons.md` L16）。
 
 用法（仓库根目录）：
@@ -44,10 +44,8 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 import equipment_lib  # noqa: E402
 from tools import check_world_scenes_szzl as cws  # noqa: E402  锁定串（角色识别标签）读法
-from tools import dreamina_image as dm  # noqa: E402
-from tools import gen_bg_assets as gba  # noqa: E402  即梦并发安全提交
-from tools import gen_bg_images as bgi  # noqa: E402  上传副本、可重试判据
-from tools import gen_char_images as gci  # noqa: E402  锚点帧在哪（新名 / 旧名 views{N}）
+from tools import gen_bg_images as bgi  # noqa: E402  上传副本
+from tools import gen_char_images as gci  # noqa: E402  带方向的锚点帧路径
 from tools import codex_image as ci  # noqa: E402
 from tools import image_engine as ie  # noqa: E402
 from tools import image_fetch as el  # noqa: E402
@@ -57,7 +55,6 @@ from projects.ai_video_management.libs.common.asset_group import find_character_
 VIEWS = (("1", "正面"), ("2", "侧面"), ("3", "背面"))
 ANCHOR = {"正面": "front", "侧面": "side", "背面": "back"}
 RATIO = "9:16"            # 跟锚点帧（views/*.png 720×1280）走
-MAX_EQUIP_REFS = 3        # 即梦一次上传总量有上限（gen_bg_images 实测 4 张），锚点 1 + 装备 3
 BG = "干净的浅灰无缝背景，阴天均匀散射光，脚下只有极淡的接触阴影"
 # 有兵器的阶段在 view.pose 写握法：只写「横挎在肩上」不写手，模型画出一把悬在肩上没人扶的锤（c1-1 首批实测）
 POSE = "双臂自然垂在身侧、两手空着"
@@ -112,8 +109,6 @@ def outfits(drama: str, only: list[str]) -> list[Outfit]:
             if only and v["key"] not in only:
                 continue
             refs = tuple(v.get("refs", []))
-            if len(refs) > MAX_EQUIP_REFS:
-                raise SystemExit(f"{v['key']}：refs {len(refs)} 件 > {MAX_EQUIP_REFS}（即梦一次上传总量有上限）")
             out.append(Outfit(lo.character, st, v["key"], v["name"], refs, v.get("look", ""),
                               tuple((c["key"], c["how"]) for c in v.get("carry", [])), v.get("pose", "")))
     keys = [o.key for o in out]
@@ -157,13 +152,13 @@ def label(drama: str, o: Outfit) -> str:
     return lab
 
 
-def gear(drama: str, o: Outfit, with_worn: bool) -> str:
+def gear(drama: str, o: Outfit) -> str:
     root = _root(drama)
     parts = []
     for k in o.stage.wear:
         it, row = equipment_lib.item(root, k), equipment_lib.row(root, k)
         held = o.pose and row.slot in ("主手", "副手")      # 手里怎么拿以 view.pose 为准，不再贴卡上的穿法（两处写法会打架）
-        parts.append(f"{row.slot}——{it['lock']}" + (f"（{it['worn']}）" if with_worn and it.get("worn") and not held else ""))
+        parts.append(f"{row.slot}——{it['lock']}" + (f"（{it['worn']}）" if it.get("worn") and not held else ""))
     for k, how in o.carry:
         parts.append(f"{how}——{equipment_lib.lock(root, k)}")
     return "；".join(parts)
@@ -174,9 +169,9 @@ def empty(drama: str, o: Outfit) -> str:
     return equipment_lib.empty_clause(root, equipment_lib.loadout(root, o.char), o.stage)
 
 
-def prompts(drama: str, o: Outfit, with_worn: bool = True) -> dict[str, tuple[str, list[str], list[Path]]]:
+def prompts(drama: str, o: Outfit) -> dict[str, tuple[str, list[str], list[Path]]]:
     """视图名 → (送审稿, 参考行句柄, 参考图路径)。首行路由键不进送审稿（它只给落盘与导入器用）。"""
-    lab, eq, emp = label(drama, o), gear(drama, o, with_worn), empty(drama, o)
+    lab, eq, emp = label(drama, o), gear(drama, o), empty(drama, o)
     look = ("本套状态：" + o.look + "。") if o.look else ""
     worn = (f"本套装备：{eq}。" if eq else "") + look       # 身上手上都没装备（状态变体）时不留空的「本套装备：。」
     eq_refs = [ref_image(drama, k) for k in o.refs]
@@ -227,8 +222,6 @@ def prompts(drama: str, o: Outfit, with_worn: bool = True) -> dict[str, tuple[st
             txt += "\n固定武器：" + "、".join(f"参考图{all_refs.index(p)+1}（{p.stem}）" for p in weapons)
             txt += "只锁兵器的形制、构件结构、材质与配色；持有数量、左右手及是否持有按本套状态和站姿，同款单件母版可按规定持有多件，不从旧人物图重画武器。"
             out[v] = (txt, handles + [f"`{p.stem}(固定武器)=>@`" for p in extra], all_refs)
-        if len(txt) > dm.PROMPT_MAX and with_worn:
-            return prompts(drama, o, with_worn=False)          # 超即梦硬限：先去掉各件的 `worn` 细节
     return out
 
 
@@ -267,39 +260,6 @@ def _log(d: Path, **kw: object) -> None:
     p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def _mirror(p: Path) -> Path:
-    """正面图的左右镜像副本（系统临时目录，可随时重建，不进仓库）。"""
-    import tempfile
-    from PIL import Image, ImageOps
-    out = Path(tempfile.gettempdir()) / "outfit_mirror" / f"{p.stem}_mirror.png"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    ImageOps.mirror(Image.open(p).convert("RGB")).save(out)
-    return out
-
-
-def _dreamina(text: str, refs: list[Path], out: Path) -> int:
-    for attempt in range(bgi.UPLOAD_RETRIES + 1):
-        try:
-            url, cost = gba._dm_submit(text, [bgi._upload_copy(r) for r in refs], RATIO, wait_s=900, target=out)
-            part = out.with_name(out.stem + ".part.png")
-            for i in range(4):        # 图已出、已扣费：下载断了只重下，不重交（实测 WinError 10054 连接被远端重置）
-                try:
-                    dm.download(url, part)
-                    break
-                except OSError:
-                    if i == 3:
-                        raise
-                    time.sleep(10 * (i + 1))
-            part.replace(out)
-            return cost
-        except RuntimeError as e:
-            if not bgi.RETRYABLE.search(str(e)) or attempt == bgi.UPLOAD_RETRIES:
-                raise
-            print(f"    ! 即梦网络失败（第 {attempt + 1} 次），重试：{str(e)[:120]}", flush=True)
-            time.sleep(45 * (attempt + 1))
-    raise RuntimeError("unreachable")
-
-
 def _eleven(text: str, refs: list[Path], out: Path) -> str:
     key = el.api_key()
     gid = el.create(key, text, model=el.DEFAULT_MODEL, quality="medium", aspect=RATIO, resolution="2K",
@@ -311,6 +271,7 @@ def _eleven(text: str, refs: list[Path], out: Path) -> str:
 
 
 def images(drama: str, os_: list[Outfit], engine: str, force: bool) -> list[str]:
+    selected = ie.resolve(engine)
     failed: list[str] = []
     for o in os_:
         d = card_dir(drama, o.char) / o.folder
@@ -327,27 +288,16 @@ def images(drama: str, os_: list[Outfit], engine: str, force: bool) -> list[str]
                 print(f"  ⏭ {out.name}：参考图还没有 {', '.join(m.name for m in missing)}", flush=True)
                 failed.append(out.name)
                 continue
-            # 即梦照搬参考图里东西在画面哪一边——背面要的恰好是左右对调，所以只给即梦喂本套正面的镜像
-            # （c2-1 首批实测：文字写明「左右对调」仍把盾画在画面右边、剑在左边）。Codex / ElevenLabs 是 GPT 图像，
-            # 自己会转身：喂镜像它再转一次，背面左右又反了（状态变体 c1-9 / c1-10 首批 Codex 实测，出图时编号写作 c1-2 / c1-3，follow-up 031）
-            flip = view == "背面"
-            dm_text = text.replace("与参考图一是同一个人、同一身穿着", "参考图一是本套正面左右翻转后的镜像，按它的左右位置画背面；与它是同一个人、同一身穿着", 1) if flip else text
-            order = ie.order(engine, target=out, dreamina_ok=len(dm_text) <= dm.PROMPT_MAX)
-            t0, errs, ok = time.time(), [], False
-            for eng in order:
-                t, rs = (dm_text, [_mirror(refs[0])] + refs[1:] if flip else refs) if eng == ie.DREAMINA else (text, refs)
-                try:
-                    tag = (f"credits={_dreamina(t, rs, out)}" if eng == ie.DREAMINA
-                           else ci.render(t, [bgi._upload_copy(r) for r in rs], out, RATIO) if eng == ie.CODEX
-                           else f"gid={_eleven(t, rs, out)}")
-                    _log(d, **{f"{o.key}-{n}": {"engine": eng, "chars": len(t), "refs": [r.name for r in rs], "tag": tag}})
-                    print(f"  ✓ {out.name} {eng} {len(t)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
-                    ok = True
-                    break
-                except (SystemExit, Exception) as e:  # noqa: BLE001 —— 记录失败；不换引擎
-                    errs.append(f"{eng}：{str(e)[:200]}")
-                    print(f"    ! {out.name} {errs[-1]}", flush=True)
-            if not ok:
+            t0 = time.time()
+            try:
+                if selected == ie.CODEX:
+                    tag = ci.render(text, [bgi._upload_copy(r) for r in refs], out, RATIO)
+                else:
+                    tag = f"gid={_eleven(text, refs, out)}"
+                _log(d, **{f"{o.key}-{n}": {"engine": selected, "chars": len(text), "refs": [r.name for r in refs], "tag": tag}})
+                print(f"  ✓ {out.name} {selected} {len(text)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
+            except (SystemExit, Exception) as exc:
+                print(f"  ✗ {out.name} {selected}：{str(exc)[:200]}", flush=True)
                 failed.append(out.name)
         if all(own(drama, o, n, view).is_file() for n, view in VIEWS):
             from tools.character_sheet import compose

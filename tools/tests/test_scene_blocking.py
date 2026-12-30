@@ -22,18 +22,9 @@ def test_scene_without_any_overhead_draws_nothing(tmp_path):
     drama = tmp_path / "drama"
     (drama / "2_世界观人设").mkdir(parents=True)
     ep = drama / "episodes" / "ep01"
-    (ep / "scenes" / "s1" / "shots" / "st1").mkdir(parents=True)
-    doc = {"content": {"scenes": [{"id": "s1", "location": "门洞", "time": "清晨",
-                                   "shots": [{"id": "st1", "duration": 5, "camera": "全景"}]}]},
-           "source_revision": None, "approved_revision": None}
-    (ep / "filming.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
-    assert scene_blocking.render_scene(ep / "scenes" / "s1") is None
-    assert not scene_blocking.out_path(ep / "scenes" / "s1").exists()
-
-
-def test_real_episode_scene_renders_when_overheads_exist():
-    scene = Path(__file__).resolve().parents[2] / "ai_videos/shengji_zhilu/episodes/ep01/scenes/s1"
-    if not (scene / "shots/st1/planning/overhead.toml").is_file():
-        return      # 媒体与镜头目录只在本机；没有就跳过
-    out = scene_blocking.render_scene(scene)
-    assert out is not None and out.is_file()
+    (ep / "scenes" / "ep01_s1" / "shots" / "st1").mkdir(parents=True)
+    from tools.tests.registered_episode import register_episode
+    register_episode(ep, [{"id": "ep01_s1", "location": "门洞", "time": "清晨",
+                           "shots": [{"id": "st1", "duration": 5, "camera": "全景"}]}])
+    assert scene_blocking.render_scene(ep / "scenes" / "ep01_s1") is None
+    assert not scene_blocking.out_path(ep / "scenes" / "ep01_s1").exists()

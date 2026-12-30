@@ -6,11 +6,11 @@ el=modeldb['review_fallback_voice_model']
 uid={q['name'].split()[0]:q['id'] for m in modeldb['models'] if m['id']==el for q in m['voices']}
 cases={k:(i,r['who'].split('（')[0],line)for n in range(1,11)for k,g,i,j,r,line in cueinfo(n)if i and (g>=48 or '暂用字幕'in r['who'])}
 styles={k:style for k,_,_,_,style in read(w/'speechplan.json')}
-switch={f.parent.name for f in cache.glob('*/ticket.json') if read(f)['model']==model}
+switch={f.parent.name for f in InternalArchive.glob(cache,'*/ticket.json') if read(f)['model']==model}
 castvoice={30:'Bill',31:'George',1:'Will',29:'Chris',34:'Jessica',42:'Liam',52:'Eric',49:'Liam',4:'Charlie',19:'Laura',5:'Roger',6:'Callum',2:'Sarah',3:'Harry',37:'Lily',35:'Alice',38:'Daniel',39:'Brian',24:'Liam',36:'Bella',8:'George'}
 def take(k):
  for f in (cache/(k+'_el'),cache/k):
-  if (f/'result.json').exists():
+  if recorded(f/'result.json'):
    meta=read(f/'result.json');return f/meta['path']
 def row(k):
  i,name,line=cases[k]
@@ -18,10 +18,10 @@ def row(k):
 def replacement(k):
  i,name,line=cases[k]
  folder=cache/(k+'_el');folder.mkdir(exist_ok=True)
- if (folder/'result.json').exists():return True
+ if recorded(folder/'result.json'):return True
  t=folder/'ticket.json'
  c=MediaClient()
- if t.exists():
+ if recorded(t):
   req=read(t);rid=req['request_id'];job=status(rid)
  else:
   opts=dict(voice_id=uid[castvoice[i]])
@@ -45,7 +45,7 @@ def run(k):
   if take(k):return True
   if k in switch or k.startswith(('019_','020_')):return replacement(k)
   with locks[cases[k][0]]:
-   if not (cache/k/'ticket.json').exists():asset(cases[k][0])
+   if not recorded(cache/k/'ticket.json'):asset(cases[k][0])
   sp.render(row(k))
   return bool(take(k))
  except Exception as e:print(k,type(e).__name__,str(e)[:180],flush=True);return False

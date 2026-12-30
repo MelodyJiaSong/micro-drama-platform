@@ -19,7 +19,7 @@ from fastapi.testclient import TestClient
 
 from libs.common.origin import BoundOrigin
 from libs.common.repo_root import RepoRoot
-from tests.conftest import make_app, repo_root
+from tests.conftest import make_app
 
 README = "ai_videos/demo/README.md"
 
@@ -90,14 +90,18 @@ def test_put_file_wrong_port_8765_403(sandbox: Path) -> None:
     assert r.status_code == 403, r.text
 
 
-def test_get_tree_unguarded() -> None:
+def test_get_tree_unguarded(sandbox: Path) -> None:
     """GET is never gated (only methods other than GET/HEAD/OPTIONS are) — no Origin/Host check."""
-    client = _client(repo_root())
-    r = client.get("/api/tree")
+    (sandbox / "ai_videos/edu_videos/course").mkdir(parents=True)
+    client = _client(sandbox)
+    r = client.get("/api/tree/index")
     assert r.status_code == 200
     payload = r.json()
     assert payload["type"] == "section"
-    assert [c["name"] for c in payload["children"]] == ["AI Videos", "教学视频"]
+    assert [c["name"] for c in payload["children"]] == ["AI Videos"]
+    projects = payload["children"][0]["children"]
+    assert [c["name"] for c in projects] == ["教学视频", "demo"]
+    assert projects[0]["children"][0]["path"] == "ai_videos/edu_videos/course"
 
 
 def test_put_file_extension_rejected_as_400(sandbox: Path) -> None:

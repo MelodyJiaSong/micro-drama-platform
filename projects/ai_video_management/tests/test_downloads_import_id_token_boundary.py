@@ -84,7 +84,7 @@ def test_id_token_still_matches_on_underscore_boundary(tmp_path: Path) -> None:
 
 def test_short_id_does_not_match_inside_longer_id(tmp_path: Path) -> None:
     root, _char, downloads = _make_drama(tmp_path)
-    scenes = root / "ai_videos" / "td" / "2_世界观人设" / "scenes"
+    scenes = root / "ai_videos" / "td" / "2_世界观人设" / "background"
     _touch(scenes / "s1_余杭客栈" / "s1_余杭客栈.md")
     _touch(scenes / "s10_扬州街市" / "s10_扬州街市.md")
     _touch(downloads / "s10_扬州街市 全景底图.png")

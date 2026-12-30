@@ -29,7 +29,7 @@ def _importer(root: Path, downloads: Path) -> DownloadsImporter:
 
 def _drama(tmp_path: Path) -> tuple[Path, Path, Path]:
     root = tmp_path / "repo"
-    zone = root / "ai_videos" / "d" / "2_世界观人设" / "scenes" / "eastern_kingdoms" / "elwynn_forest"
+    zone = root / "ai_videos" / "d" / "2_世界观人设" / "background" / "eastern_kingdoms" / "elwynn_forest"
     _touch(zone / "elwynn_forest.md", b"zone card")
     _touch(zone / "_plan" / "plan.toml", b"[meta]")
     for subject in ("bg4_闪金镇", "bg1_北郡山谷", "bg172_艾尔文森林全境"):
@@ -148,7 +148,9 @@ def test_scene_key_beats_a_name_word_that_comes_after_it(tmp_path: Path) -> None
 
 def test_shot_render_quoting_a_scene_key_stays_in_the_shot(tmp_path: Path) -> None:
     root, zone, downloads = _drama(tmp_path)
-    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "s1" / "shots" / "st3"
+    shot = root / "ai_videos" / "d" / "episodes" / "ep01" / "scenes" / "ep1_s1" / "shots" / "st3"
+    from tools.tests.registered_episode import register_episode
+    register_episode(shot.parents[3], [{"id": "ep1_s1", "shots": [{"id": "st1"}, {"id": "st2"}, {"id": "st3"}]}])
     _touch(shot / "prompt.txt", b"shot")
     _touch(downloads / "ep1_s1_st3 参考 bg4_闪金镇 全局.mp4", b"render")
 
@@ -162,7 +164,7 @@ def test_glb_never_lands_in_a_scene(tmp_path: Path) -> None:
     """A GLB holds one object (2026-09-25) and every object is a prop: a scene
     key or a scene-name token routes no model file."""
     root, zone, downloads = _drama(tmp_path)
-    flat_scene = root / "ai_videos" / "d" / "2_世界观人设" / "scenes" / "jishi_changjie"
+    flat_scene = root / "ai_videos" / "d" / "2_世界观人设" / "background" / "jishi_changjie"
     _touch(flat_scene / "jishi_changjie.md", b"scene")
     for name in ("bg4_闪金镇.glb", "bg1-1_谷心_北望修道院.glb", "jishi_changjie_rodin.glb"):
         _touch(downloads / name)

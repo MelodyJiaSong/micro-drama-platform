@@ -1,22 +1,23 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { hasPublishedCard, legacyReview, useContinuity } from "./lib/continuity";
-import { Sidebar } from "./components/Sidebar";
+import { assetCatalogTarget, assetPageDrama, hasPublishedCard, reviewRedirect, useContinuity } from "./lib/continuity";
+import { useCharacterFiles } from "./lib/characterDocuments";
+import { NavigationTarget } from "./components/PageNavigation";
+import { Sidebar, type PageLifetime } from "./components/Sidebar";
+import { PUBLIC_ASSETS_PATH } from "./lib/publicAssets";
 import { MAP_REGIONS_ROUTE } from "./lib/mapRegions";
 import { GAME_CAPTURE_ROUTE } from "./lib/gameCapture";
 import { SHOP_ITEMS_ROUTE } from "./lib/shopItems";
 import { BASE_LAYOUT_ROUTE } from "./lib/baseLayout";
-import { CHARACTER_REVIEW_ROUTE } from "./lib/characterReview";
+import { EDU_REVIEW_ROUTE } from "./lib/eduReview";
 
 import { HERO_PREVIEW_ROUTE } from "./lib/heroPreview";
 import { RANK_PREVIEW_ROUTE } from "./lib/rankPreview";
 import { DEV_PREVIEW_ROUTE } from "./lib/devPreview";
-import { GROUP_PREVIEW_ROUTE } from "./lib/groupPreview";
-import { EPISODE_PREVIEW_ROUTE, parseEpisodePath, STORYBOARD_PREVIEW_ROUTE } from "./lib/episodePreview";
-import { SCENE_PREVIEW_ROUTE } from "./lib/sceneBoard";
+import { EPISODE_PREVIEW_ROUTE, isEduPath, parseEpisodePath, STORYBOARD_PREVIEW_ROUTE } from "./lib/episodePreview";
 import { GlobalWorkflowProvider } from "./components/GlobalWorkflowContext";
 import { GLOBAL_SOURCE_PATH } from "./lib/globalWorkflow";
-import { FILMING_KNOWLEDGE_PATH, GLOSSARY_PATH, OVERVIEW_PATH, WORKFLOW_PATH } from "./lib/workflowData";
+import { GLOSSARY_PATH, OVERVIEW_PATH, WORKFLOW_PATH } from "./lib/workflowData";
 import { bumpMediaCacheBuster, fetchBranch, fetchSubtree, fetchTree } from "./api";
 import { collectFilePaths } from "./lib/linkResolver";
 import { applyLoaded, branchPaths, lazyAncestors, lazyDirs, staleAfter, type LoadedDir } from "./lib/lazyTree";
@@ -31,26 +32,24 @@ import { REVIEW_ISSUES_ROUTE } from "./lib/reviewV5";
 import { REVIEW_CORRECTIONS_ROUTE } from "./lib/reviewCorrections";
 import { TypedLocalStorage } from "./localStorage";
 
+const AssetLibrary = lazy(() => import("./components/AssetLibrary"));
+const PublicAssetsPage = lazy(() => import("./components/PublicAssetsPage"));
+const SeedanceInputsPage = lazy(() => import("./components/SeedanceInputsPage"));
 const Reader = lazy(() => import("./components/Reader").then(module => ({ default: module.Reader })));
 const Home = lazy(() => import("./components/Home").then(module => ({ default: module.Home })));
-const AssetOverviewPage = lazy(() => import("./components/AssetOverviewPage").then(module => ({ default: module.AssetOverviewPage })));
 const BaseLayoutPage = lazy(() => import("./components/BaseLayoutPage").then(module => ({ default: module.BaseLayoutPage })));
 const MapRegionsPage = lazy(() => import("./components/MapRegionsPage").then(module => ({ default: module.MapRegionsPage })));
 const GameCapturePage = lazy(() => import("./components/gameCapture/GameCapturePage"));
 const ShopItemsPage = lazy(() => import("./components/ShopItemsPage").then(module => ({ default: module.ShopItemsPage })));
 const HeroPreviewPage = lazy(() => import("./components/HeroPreviewPage").then(module => ({ default: module.HeroPreviewPage })));
 const RankPreviewPage = lazy(() => import("./components/RankPreviewPage").then(module => ({ default: module.RankPreviewPage })));
-const GroupPreviewPage = lazy(() => import("./components/GroupPreviewPage").then(module => ({ default: module.GroupPreviewPage })));
-const CharacterReviewPage = lazy(() => import("./components/CharacterReviewPage").then(module => ({ default: module.CharacterReviewPage })));
+const EduReviewPage = lazy(() => import("./components/EduReviewPage").then(module => ({ default: module.EduReviewPage })));
 const EpisodePreviewPage = lazy(() => import("./components/EpisodePreviewPage").then(module => ({ default: module.EpisodePreviewPage })));
 const StoryboardPreviewPage = lazy(() => import("./components/StoryboardPreviewPage").then(module => ({ default: module.StoryboardPreviewPage })));
-const SceneBoardPage = lazy(() => import("./components/SceneBoardPage").then(module => ({ default: module.SceneBoardPage })));
 const DevPreviewPage = lazy(() => import("./components/DevPreviewPage").then(module => ({ default: module.DevPreviewPage })));
-const CharacterGrid = lazy(() => import("./components/CharacterGrid").then(module => ({ default: module.CharacterGrid })));
 const DramaPage = lazy(() => import("./components/DramaPage").then(module => ({ default: module.DramaPage })));
 const DeletedView = lazy(() => import("./components/DeletedView").then(module => ({ default: module.DeletedView })));
 const WorkflowPage = lazy(() => import("./components/WorkflowPage").then(module => ({ default: module.WorkflowPage })));
-const FilmingKnowledgePage = lazy(() => import("./components/FilmingKnowledgePage").then(module => ({ default: module.FilmingKnowledgePage })));
 const GlossaryPage = lazy(() => import("./components/GlossaryPage").then(module => ({ default: module.GlossaryPage })));
 const WorkflowMapPage = lazy(() => import("./components/WorkflowMapPage").then(module => ({ default: module.WorkflowMapPage })));
 const GlobalWorkflowCategoryPage = lazy(() => import("./components/GlobalWorkflowPage").then(module => ({ default: module.GlobalWorkflowCategoryPage })));
@@ -60,7 +59,6 @@ const ResearchPage = lazy(() => import("./components/ResearchPage").then(module 
 const RequestLogsPage = lazy(() => import("./components/RequestLogsPage").then(module => ({ default: module.RequestLogsPage })));
 const PublisherPage = lazy(() => import("./components/PublisherPage").then(module => ({ default: module.PublisherPage })));
 const PublishKitPage = lazy(() => import("./components/PublishKitPage").then(module => ({ default: module.PublishKitPage })));
-const ToolsPage = lazy(() => import("./components/ToolsPage").then(module => ({ default: module.ToolsPage })));
 const EvalSuitePage = lazy(() => import("./components/evals/EvalSuitePage").then(module => ({ default: module.EvalSuitePage })));
 const ProcessQcDramaPage = lazy(() => import("./components/ProcessQcPage").then(module => ({ default: module.ProcessQcDramaPage })));
 const ProcessQcRepoPage = lazy(() => import("./components/ProcessQcPage").then(module => ({ default: module.ProcessQcRepoPage })));
@@ -73,22 +71,29 @@ const ReviewStrategyPage = lazy(() => import("./components/ReviewStrategyPage").
 
 const sidebarCollapsedStore = new TypedLocalStorage<boolean>("aivm.sidebarCollapsed", false);
 
-export default function App(): JSX.Element {
+export default function App({ host }: { host?: Location }): JSX.Element {
   // Keep the project index and opened branches separate across live refreshes.
   const [base, setBase] = useState<TreeNode | null>(null);
   const [loaded, setLoaded] = useState<ReadonlyMap<string, LoadedDir>>(() => new Map());
   const location = useLocation();
   const params = new URLSearchParams(location.search);
-  const target = params.get("drama") || parseEpisodePath(params.get("path") ?? "")?.dramaPath || params.get("path") || "";
+  const inputDrama = location.pathname === "/seedance-inputs"
+    ? params.get("scene")?.match(/^([\w-]+)\/ep\d+\/[\w-]+_s[1-9]\d*$/)?.[1] : undefined;
+  const target = location.pathname === "/asset-library" && params.get("drama") ? "ai_videos/" + params.get("drama") :
+    inputDrama ? "ai_videos/" + inputDrama :
+    params.get("drama") || parseEpisodePath(params.get("path") ?? "")?.dramaPath || params.get("path") || assetPageDrama(location.pathname);
   const tree = useMemo(() => base ? applyLoaded(base, loaded) : null, [base, loaded]);
   const branches = useMemo(() => branchPaths(tree), [tree]);
   const branchesRef = useRef(branches);
   branchesRef.current = branches;
   const pending = useMemo(() => [...branches].filter(dir => target === dir || target.startsWith(dir + "/")), [branches, target]);
   const preview = [EPISODE_PREVIEW_ROUTE, STORYBOARD_PREVIEW_ROUTE, GAME_CAPTURE_ROUTE].includes(location.pathname)
-    || (location.pathname === "/drama" && ["", "board", "game", "frames"].includes(params.get("deck") ?? ""));
-  const needsAssets = !preview && ["/assets", "/characters", "/drama"].includes(location.pathname);
-  const { navigation, books, ready, remember, explore } = useContinuity(tree, needsAssets ? target : "");
+    || (location.pathname === "/drama" && ["", "board", "game"].includes(params.get("deck") ?? ""));
+  const fullCatalogPath = assetCatalogTarget(location.pathname, params, target);
+  const { navigation, books, catalogs, catalogErrors, ready, remember, explore, issues, retry } =
+    useContinuity(tree, fullCatalogPath, preview ? target : "");
+  const catalogIssue = fullCatalogPath ? catalogErrors[fullCatalogPath] : undefined;
+  const assetIssue = catalogIssue || (location.pathname === "/asset-library" && catalogErrors[target]?.includes("尚未登记") === false ? catalogErrors[target] : undefined) || issues[target];
   const cardReady = location.pathname === "/drama" && hasPublishedCard(books[target], params);
   const booksReady = !pending.length && (ready || cardReady || (preview && !!books[target]));
   const baseRef = useRef(base);
@@ -99,17 +104,26 @@ export default function App(): JSX.Element {
   const [error, setError] = useState<string | null>(null);
   const [branchError, setBranchError] = useState("");
   const [refreshKey, setRefreshKey] = useState<number>(0);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => sidebarCollapsedStore.read());
+  const [targetRow, setTargetRow] = useState<HTMLDivElement | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => host ? window.parent.innerWidth <= 680 : sidebarCollapsedStore.read());
+  useEffect(() => {
+    if (!host) return;
+    const href = location.pathname + location.search + location.hash;
+    if (href !== host.pathname + host.search + host.hash && new URL(href, host.href).origin === host.origin) host.assign(href);
+  }, [host, location]);
+  useEffect(() => {
+    if (host) window.parent.document.documentElement.classList.toggle("nav-collapsed", sidebarCollapsed);
+  }, [host, sidebarCollapsed]);
+  const [pageLifetime, setPageLifetime] = useState<PageLifetime>("transient");
   const navigate = useNavigate();
-  const legacy = booksReady && legacyReview(location.pathname, location.search, books);
-  const libraryPage = (fallback: JSX.Element) => {
-    if (legacy) return <Navigate replace to={legacy} />;
+  const reviewDestination = booksReady && reviewRedirect(location.pathname, location.search, books);
+  const reviewPage = (page: JSX.Element) => {
+    if (reviewDestination) return <Navigate replace to={reviewDestination} />;
     if (!error && !booksReady && (location.pathname === GAME_CAPTURE_ROUTE ||
-      (["/assets", "/characters"].includes(location.pathname) && new URLSearchParams(location.search).has("drama")) ||
-      new URLSearchParams(location.search).get("path")?.startsWith("ai_videos/"))) {
+      (params.get("path")?.startsWith("ai_videos/") && !isEduPath(params.get("path")!)))) {
       return <p role="status">正在定位剧集…</p>;
     }
-    return fallback;
+    return page;
   };
 
   const loadTree = useCallback(async (bustMedia = true) => {
@@ -211,7 +225,6 @@ export default function App(): JSX.Element {
     },
   }), [loadDir]);
 
-  const knownPaths = useMemo(() => (tree ? collectFilePaths(tree) : []), [tree]);
   const unloadedDirs = useMemo(() => tree ? lazyDirs(tree) : ["ai_videos"], [tree]);
 
   const currentPath = useMemo<string>(() => {
@@ -223,6 +236,10 @@ export default function App(): JSX.Element {
       return "";
     }
   }, [location.pathname]);
+
+  const published = useCharacterFiles(navigation, currentPath);
+  const knownPaths = useMemo(() => [...new Set([...(tree ? collectFilePaths(tree) : []), ...published.files])],
+    [tree, published.files]);
 
   // Opening a file deep in the tree: load the lazy folders on the way to it, then
   // the file's own sub-folders (renders/, archive/, model folders) for the sibling panel.
@@ -253,10 +270,10 @@ export default function App(): JSX.Element {
 
   const onToggleSidebar = useCallback(() => {
     setSidebarCollapsed((prev) => {
-      sidebarCollapsedStore.write(!prev);
+      if (!host) sidebarCollapsedStore.write(!prev);
       return !prev;
     });
-  }, []);
+  }, [host]);
 
   const onSkipToMain = (e: React.MouseEvent<HTMLAnchorElement>): void => {
     e.preventDefault();
@@ -268,12 +285,14 @@ export default function App(): JSX.Element {
   };
 
   return (
-    <GlobalWorkflowProvider><TreeLoaderContext.Provider value={treeLoader}><div className={sidebarCollapsed ? "app-root app-root-sidebar-collapsed" : "app-root"}>
+    <GlobalWorkflowProvider><TreeLoaderContext.Provider value={treeLoader}><div className={host ? "app-root nav-only" : sidebarCollapsed ? "app-root app-root-sidebar-collapsed" : "app-root"}>
       <a className="skip-link" href="#main" onClick={onSkipToMain}>
         Skip to main content
       </a>
       <Sidebar
-        tree={navigation}
+        onNavigationTarget={setTargetRow}
+        onPageLifetime={setPageLifetime}
+        tree={published.navigation}
         currentPath={currentPath}
         onSelect={onSelect}
         loadError={error || (branchError ? "目录读取失败，请重新展开 " + branchError : null)}
@@ -282,53 +301,48 @@ export default function App(): JSX.Element {
         onExpandLazy={treeLoader.ensureLoaded}
         onExplore={explore}
       />
-      <main id="main" className="main-pane" aria-label="Main content">
+      <NavigationTarget.Provider value={targetRow}>{!host && <main id="main" className="main-pane" aria-label="Main content" data-page-lifetime={pageLifetime}>
         <div className="a11y-live-region" aria-live="polite" id="aria-live-toast" />
+        {assetIssue && <p role="alert">{assetIssue} <button onClick={retry}>重新读取资产导航</button></p>}
         {branchError && pending.includes(branchError) && <p role="alert">
           目录读取失败。<button onClick={() => void loadDir(branchError, 1, true)}>重试</button>
         </p>}
         <Suspense fallback={<p role="status">正在加载…</p>}><Routes>
-          <Route path="/tools" element={<ToolsPage />} />
           <Route path="/evals" element={<EvalSuitePage />} />
           <Route path="/evals/:module" element={<EvalSuitePage />} />
           <Route path="/evals/:module/:caseId" element={<EvalSuitePage />} />
           <Route path="/evals/*" element={<Navigate to="/evals" replace />} />
+          <Route path="/asset-library" element={<AssetLibrary publications={published.roles} books={books} onRetry={retry} />} />
+          <Route path={PUBLIC_ASSETS_PATH} element={<PublicAssetsPage />} />
+          <Route path="/seedance-inputs" element={<SeedanceInputsPage />} />
           <Route path="/publisher" element={<PublisherPage />} />
           <Route path="/publish" element={<PublishKitPage />} />
           <Route path="/request-logs" element={<RequestLogsPage />} />
           <Route path="/" element={<Home tree={tree} />} />
           <Route
             path="/file/*"
-            element={<Reader knownPaths={knownPaths} unloadedDirs={unloadedDirs} onSaved={() => setRefreshKey((k) => k + 1)} />}
+            element={published.pending ? <p role="status">正在定位人物资料…</p> :
+              <Reader performance={published.card} proof={published.proof} reviewBase={published.reviewBase} knownPaths={knownPaths} unloadedDirs={unloadedDirs} onSaved={() => setRefreshKey((k) => k + 1)} />}
           />
-          <Route path="/assets" element={libraryPage(<AssetOverviewPage />)} />
           <Route path={BASE_LAYOUT_ROUTE} element={<BaseLayoutPage />} />
           <Route path={MAP_REGIONS_ROUTE} element={<MapRegionsPage />} />
           <Route path={SHOP_ITEMS_ROUTE} element={<ShopItemsPage />} />
           <Route path={HERO_PREVIEW_ROUTE} element={<HeroPreviewPage />} />
           <Route path={RANK_PREVIEW_ROUTE} element={<RankPreviewPage />} />
           <Route path={DEV_PREVIEW_ROUTE} element={<DevPreviewPage />} />
-          <Route path={GROUP_PREVIEW_ROUTE} element={<GroupPreviewPage />} />
-          <Route path={CHARACTER_REVIEW_ROUTE} element={<CharacterReviewPage />} />
-          <Route path={GAME_CAPTURE_ROUTE} element={libraryPage(<GameCapturePage />)} />
-          <Route path={EPISODE_PREVIEW_ROUTE} element={libraryPage(<EpisodePreviewPage books={books} />)} />
-          <Route path={STORYBOARD_PREVIEW_ROUTE} element={libraryPage(<StoryboardPreviewPage />)} />
-          <Route path={SCENE_PREVIEW_ROUTE} element={<SceneBoardPage />} />
-          <Route
-            path="/characters"
-            element={libraryPage(<CharacterGrid tree={tree} onChange={() => setRefreshKey((k) => k + 1)} />)}
-          />
+          <Route path={EDU_REVIEW_ROUTE} element={<EduReviewPage />} />
+          <Route path={GAME_CAPTURE_ROUTE} element={reviewPage(<GameCapturePage />)} />
+          <Route path={EPISODE_PREVIEW_ROUTE} element={reviewPage(<EpisodePreviewPage books={books} />)} />
+          <Route path={STORYBOARD_PREVIEW_ROUTE} element={reviewPage(<StoryboardPreviewPage />)} />
           <Route
             path="/drama"
-            element={<DramaPage onCapture={remember} books={books} booksReady={booksReady} tree={tree} onChange={() => setRefreshKey((k) => k + 1)} />}
+            element={catalogIssue ? null : <DramaPage catalog={catalogs[target]} onCapture={remember} books={books} booksReady={booksReady} tree={tree} onChange={() => setRefreshKey((k) => k + 1)} />}
           />
           <Route path={WORKFLOW_PATH} element={<WorkflowPage />} />
           <Route path={GLOBAL_SOURCE_PATH} element={<GlobalWorkflowSourcePage />} />
           <Route path={`${WORKFLOW_PATH}/category/:category`} element={<GlobalWorkflowCategoryPage />} />
           <Route path={`${WORKFLOW_PATH}/settings/:group`} element={<GlobalWorkflowGroupPage />} />
           <Route path={`${WORKFLOW_PATH}/:module`} element={<WorkflowPage />} />
-          <Route path={`${WORKFLOW_PATH}/:module/:storySection`} element={<WorkflowPage />} />
-          <Route path={FILMING_KNOWLEDGE_PATH} element={<FilmingKnowledgePage />} />
           <Route path={GLOSSARY_PATH} element={<GlossaryPage />} />
           <Route path={OVERVIEW_PATH} element={<WorkflowMapPage />} />
           <Route path={PROCESS_QC_REPO_PATH} element={<ProcessQcRepoPage />} />
@@ -346,7 +360,7 @@ export default function App(): JSX.Element {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes></Suspense>
-      </main>
+      </main>}</NavigationTarget.Provider>
     </div></TreeLoaderContext.Provider></GlobalWorkflowProvider>
   );
 }

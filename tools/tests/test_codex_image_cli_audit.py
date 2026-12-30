@@ -8,7 +8,7 @@ from tools import codex_image
 
 
 def test_request_is_durable_with_prompt_and_refs_before_cli_network(tmp_path, monkeypatch):
-    owner = tmp_path / 'edu_videos/demo/2026-11-29/03_production/t01_case'
+    owner = tmp_path / 'ai_videos/edu_videos/demo/2026-11-29/03_production/t01_case'
     owner.mkdir(parents=True)
     prompt = owner / 'prompt.txt'
     prompt.write_text('双车型封面，不增加新车型。', encoding='utf-8')
@@ -33,7 +33,7 @@ def test_request_is_durable_with_prompt_and_refs_before_cli_network(tmp_path, mo
 
 
 def test_unwritable_audit_prevents_cli_network(tmp_path, monkeypatch):
-    output = tmp_path / 'edu_videos/demo/t01_case/cover.png'
+    output = tmp_path / 'ai_videos/edu_videos/demo/t01_case/cover.png'
     monkeypatch.setattr(codex_image.sys, 'argv', ['codex_image.py', '--out', str(output), '--prompt', '封面'])
 
     class BrokenLog:

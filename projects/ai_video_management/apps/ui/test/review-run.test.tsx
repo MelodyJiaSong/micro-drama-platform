@@ -5,9 +5,8 @@ import {
   agentShort, byLaw, chains, episodeScopes, isRunDir, latestInScope, lawRows, listScope, mustFailed, navGroups, navLabel, progress, reviewItemHref, reviewRunHref,
   scopeGroups, scopeKey, scopeLabel, shortTitle, shownAttempt, skillPart, tickedAttempt, totals, type AgentDispatch, type ReviewRun,
 } from "../src/lib/reviewRun";
-
-// 第一次动态 import 页面组件（含 react-markdown）在满并发下会超过默认 5 秒。
-vi.setConfig({ testTimeout: 30000 });
+import { ReviewRunPage, ReviewItemPage } from "../src/components/ReviewRunPage";
+import { ReviewNav } from "../src/components/ReviewNav";
 
 const dir = "ai_videos/demo/reviews/ep01_20261108-090000_pregen_r2";
 const SKILLS = ["审稿人名册 .agents/references/project/review_roster.json · 法则 physics（世界物理）", "审稿说明 BRIEF.md（材料、规则、报告格式）",
@@ -92,7 +91,6 @@ it("summarises ticks, failures, findings, must checks and rounds", () => {
 });
 
 it("keeps the checklist to one row per review category: reviewed or not, issue counts, reviewers (follow-up 333)", async () => {
-  const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewRunHref(dir)]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText(/1 \/ 3/)).toBeTruthy());
   const rows = container.querySelectorAll("tbody tr");
@@ -106,7 +104,7 @@ it("keeps the checklist to one row per review category: reviewed or not, issue c
   expect(rows[1].textContent).toContain("Codex · gpt-6-astra");             // 未打勾：显示最新一次派单
   expect(rows[1].textContent).not.toContain("↻");
   expect(rows[1].textContent).toContain("未审完");
-  expect(screen.getByText(/审查未完成/)).toBeTruthy();
+  expect(screen.getByText("历史审查记录，仅供查阅。")).toBeTruthy();
   expect(screen.getByText("← 上一轮")).toBeTruthy();
   expect(screen.queryByText("P1 ✗")).toBeNull();          // 必查项细节只在下一层
   expect(screen.queryByText("查什么")).toBeNull();
@@ -114,7 +112,6 @@ it("keeps the checklist to one row per review category: reviewed or not, issue c
 });
 
 it("opens one reviewer's detail: how it reviews, must results, the loop and the report", async () => {
-  const { ReviewItemPage } = await import("../src/components/ReviewRunPage");
   render(<MemoryRouter initialEntries={[reviewItemHref(dir, "physics_A")]}><ReviewItemPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText("物理 A")).toBeTruthy());
   expect(screen.getByText("手数")).toBeTruthy();
@@ -125,7 +122,6 @@ it("opens one reviewer's detail: how it reviews, must results, the loop and the 
 });
 
 it("shows a failed reviewer's failure on its detail page", async () => {
-  const { ReviewItemPage } = await import("../src/components/ReviewRunPage");
   render(<MemoryRouter initialEntries={[reviewItemHref(dir, "physics_B")]}><ReviewItemPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText(/网络 403/)).toBeTruthy());
   expect(screen.getByText(/审稿人交报告并打勾后/)).toBeTruthy();
@@ -137,11 +133,9 @@ it("lists review runs in the left nav as a category: drama → episode → round
   expect(g[0].episodes.map(e => e.episode)).toEqual(["ep01", "ep02"]);
   expect(g[0].episodes[0].runs.map(r => r.loop)).toEqual([2, 1]);
   expect(g[0].episodes[0].scopes).toHaveLength(1);          // 同一集、同一阶段、同一组场：一个范围
-  const { ReviewNav } = await import("../src/components/ReviewNav");
   render(<MemoryRouter initialEntries={[reviewRunHref(dir)]}><ReviewNav /></MemoryRouter>);
-  await waitFor(() => expect(screen.getByText("☑ 审查单")).toBeTruthy());
-  fireEvent.click(screen.getByText("☑ 审查单"));
-  expect(screen.getByText("ep02")).toBeTruthy();
+  fireEvent.click(screen.getByText("审查单"));
+  expect(await screen.findByText("ep02")).toBeTruthy();
   expect(screen.getByText("11-08 09:00 · 第 2 轮")).toBeTruthy();     // 时间在前（标题末段，没有就取开单时间）
   expect(navLabel({ dir: "x", title: "ep01 · 场一 · 出片前（第 2 次） 第 1 轮 · 11-08 15:32", episode: "ep01", created_at: "2026-11-08T15:32:08", loop: 1 }))
     .toBe("11-08 15:32 · 第 1 轮");
@@ -172,7 +166,6 @@ it("states: 已收轮 replaces 待用户确认, no wording that the review waits
   expect(needsShootConfirm({ ...closed, confirm_quote: "出吧", state: "用户已确认出片" })).toBe(false);
   expect(needsShootConfirm({ ...closed, verdict: { result: "不可出片", text: "x" } })).toBe(false);
   expect(needsShootConfirm({ ...closed, state: "待用户确认" })).toBe(true);
-  const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewRunHref(closedDir)]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelector(".rr-verdict")).toBeTruthy());
   expect(container.querySelector(".rr-verdict")!.textContent).toContain("结论：可出片");
@@ -184,7 +177,6 @@ it("states: 已收轮 replaces 待用户确认, no wording that the review waits
 });
 
 it("lists an episode's runs by scope, newest first, older ones marked as replaced (用户 2026-11-08)", async () => {
-  const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewRunHref("ai_videos/demo/episodes/ep01")]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelectorAll(".rr-runs li")).toHaveLength(2));
   expect(screen.getByText("2 张")).toBeTruthy();
@@ -221,7 +213,6 @@ it("groups runs by scope across chains and picks the newest (用户 2026-11-08�
 });
 
 it("checklist page: banner to the newest run when this one is replaced, 「最新」 badge when it is newest", async () => {
-  const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
   const old = render(<MemoryRouter initialEntries={[reviewRunHref("ai_videos/demo/reviews/ep01_20261108-080000_pregen_r1")]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(old.container.querySelector(".rr-stale")).toBeTruthy());
   const banner = old.container.querySelector(".rr-stale")!;
@@ -251,7 +242,6 @@ it("names the agent behind each tick: kind + short model, which attempt ticked, 
 });
 
 it("shows the review agents on the detail page: newest attempt first, runner, model, skills, full instruction, reply (follow-up 337)", async () => {
-  const { ReviewItemPage } = await import("../src/components/ReviewRunPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewItemHref(dir, "physics_A")]}><ReviewItemPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText("INSTRUCTION physics_A_2.md")).toBeTruthy());
   const section = container.querySelector("section.rr-agents")!;
@@ -280,7 +270,6 @@ it("shows the review agents on the detail page: newest attempt first, runner, mo
 });
 
 it("says there is no dispatch record for an item without agents", async () => {
-  const { ReviewItemPage } = await import("../src/components/ReviewRunPage");
   render(<MemoryRouter initialEntries={[reviewItemHref(dir, "physics_B")]}><ReviewItemPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText(/没有派单记录/)).toBeTruthy());
   expect(screen.getByText("审稿 agent")).toBeTruthy();

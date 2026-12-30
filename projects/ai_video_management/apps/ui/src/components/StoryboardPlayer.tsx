@@ -136,17 +136,18 @@ export function StoryboardPlayer({ notes, revision, master, update, positionTarg
     return () => cancelAnimationFrame(frame);
   }, [playing, master]);
   useEffect(() => {
-    // Keep the first image visible until switching to a locally preloaded still.
+    // Leave bandwidth for the active player. Hidden reference packs can contain dozens of originals.
+    if (motion) return;
     const upcoming = items.slice(Math.max(idx, 0), idx + 3);
-    const paths = new Set(upcoming.flatMap(x => x.frames?.map(f => f.image) ?? (x.image ? [x.image] : [])));
-    for (const item of upcoming) {
-      for (const ref of item.referencePacks?.[0]?.images ?? []) paths.add(ref.path);
-    }
+    const paths = new Set(upcoming.flatMap(x => referenceView
+      ? x.referencePacks?.[0]?.images.map(ref => ref.path) ?? []
+      : x.frames?.map(f => f.image) ?? (x.image ? [x.image] : [])));
     for (const path of paths) {
       const img = new Image();
+      img.fetchPriority = "low";
       img.src = mediaUrl(path, mediaRevision);
     }
-  }, [idx, items, mediaRevision]);
+  }, [idx, items, mediaRevision, motion, referenceView]);
 
   const shortcut = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (motion || event.altKey || event.ctrlKey || event.metaKey || /INPUT|SELECT/.test((event.target as HTMLElement).tagName)) return;

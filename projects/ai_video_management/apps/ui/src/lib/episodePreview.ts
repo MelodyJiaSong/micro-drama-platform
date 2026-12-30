@@ -1,18 +1,18 @@
 import type { TreeNode } from "../types";
 import type { CutVersion, EpisodeCuts, EpisodeJoin } from "./sceneCuts";
 
-/** 单集预览页（follow-up 326）：三模块剧一集的整集成片、各场剪辑、逐镜正式条与台词、审片结论、人物，一个链接看完。
- *  数据只读：filming.json、各镜 renders/ 的条与 review.md、/api/scene-cuts，以及可选的 `{集}/preview.json`。 */
+/** 单集预览页（follow-up 326）：短剧一集的整集成片、各场剪辑、逐镜正式条与台词、审片结论、人物，一个链接看完。
+ *  只读分集主版、各镜正式条与审核、/api/scene-cuts 以及可选的 `{集}/preview.json`。 */
 export const STORYBOARD_PREVIEW_ROUTE = "/storyboard-preview";
 export const EPISODE_PREVIEW_ROUTE = "/episode-preview";
 
 /** 集目录名 `ep01`，或带后缀的 `ep01_largest_land_animals`（非短剧系列，follow-up 328）。 */
 const EPISODE_PATH_RE = /^(ai_videos\/[^/]+)\/episodes\/(ep\d+(?:_[\w-]+)?)$/;
-/** 教学视频的一个知识点 `edu_videos/<系列>/tNN_<slug>`（follow-up 339），只走成片模式。 */
-const EDU_TOPIC_RE = /^(edu_videos\/[^/]+)\/(t\d+(?:_[\w-]+)?)$/;
-const EDU_DATED_TOPIC_RE = /^(edu_videos\/[^/]+)\/(\d{4}-\d{2}-\d{2})\/03_production\/(t\d+(?:_[\w-]+)?)$/;
+/** 教学视频的一个知识点 `ai_videos/edu_videos/<系列>/tNN_<slug>`（follow-up 339），只走成片模式。 */
+const EDU_TOPIC_RE = /^(ai_videos\/edu_videos\/[^/]+)\/(t\d+(?:_[\w-]+)?)$/;
+const EDU_DATED_TOPIC_RE = /^(ai_videos\/edu_videos\/[^/]+)\/(\d{4}-\d{2}-\d{2})\/03_production\/(t\d+(?:_[\w-]+)?)$/;
 
-export const isEduPath = (path: string): boolean => path.startsWith("edu_videos/");
+export const isEduPath = (path: string): boolean => path.startsWith("ai_videos/edu_videos/");
 
 export function episodePreviewHref(path: string): string {
   return `${EPISODE_PREVIEW_ROUTE}?${new URLSearchParams({ path })}`;
@@ -36,6 +36,13 @@ export function episodeNumber(episode: string): number {
 
 /** `{集}/preview.json`：这一集给人看的说明，全部可选。 */
 export interface PreviewNotes {
+  /** The review cut and its exact, pre-upload inputs are versioned together. */
+  sha256?: string;
+  seedance?: SeedancePlan;
+  /** Optional group-level checks bound to the complete prompt in the review cut. */
+  validation?: { id: string; sha256: string; checks: { label: string; status: string; reason?: string }[] }[];
+  /** 同一帧左右各存一张 16:9 画面。右侧为几何演示，仅供对照。 */
+  pairedPreview?: { path: string; sha256: string; cutSha256: string };
   /** 多集共用制作目录时，候选剪辑的展示集号。 */
   part?: string;
   /** 素材试片只需一条主音轨和有时码的静帧。未声明 kind 的预览沿用原行为。 */
@@ -63,7 +70,7 @@ export interface PreviewNotes {
   /** `s1_st1` → 审片结论；verdict 缺省时按 review.md 的「状态：」推 */
   shots?: Record<string, { verdict?: Verdict; note?: string }>;
   notes?: { title: string; items: string[] }[];
-  /** 成片模式（follow-up 328）：没有 filming.json 的系列（如真实尺度）给成片路径，页面按 items 时间线审片 */
+  /** 成片模式（follow-up 328）：独立成片系列（如真实尺度）给成片路径，页面按 items 时间线审片 */
   video?: string;
   duration?: number;
   chapters?: FilmChapter[];
@@ -106,6 +113,48 @@ export interface ReferencePack {
   kind: "main" | "cover" | "reuse";
   label?: string;
   images: Array<{ path: string; tag: string; name: string; role: string; mtime?: number }>;
+}
+export interface SeedanceInput {
+  tag: string;
+  name: string;
+  role: string;
+  kind: "image" | "video" | "audio";
+  path: string;
+  sha256: string;
+  bytes: number;
+  seconds?: number;
+  width?: number;
+  height?: number;
+}
+export interface SeedanceGroup {
+  alternatives?: SeedanceGroup[];
+  space?: { localReferences?: SeedanceInput[] };
+  id: string;
+  title: string;
+  seconds: number;
+  prefix: string;
+  /** One-based position in the edited timeline, including repeated takes. */
+  shots: { item: number; text: string; referenceTime?: number }[];
+  suffix: string;
+  promptPath: string;
+  promptSha256: string;
+  textOnly?: boolean;
+  inputs: SeedanceInput[];
+}
+export interface SeedancePlan {
+  visualUsage?: Record<string, {
+    kind: "image" | "video";
+    sha256: string;
+    referenceUse: "preview-only" | "generation-reference";
+    purpose: string;
+  }>;
+  cutSha256: string;
+  model: string;
+  format: string;
+  groups: SeedanceGroup[];
+}
+export function generationPrompt(group: SeedanceGroup): string {
+  return [group.prefix, ...group.shots.map(s => s.text), group.suffix].join("\n");
 }
 export interface FilmItem {
   t: number; end: number; title: string; subtitle?: string; badge?: string; chapter?: string;
@@ -161,7 +210,7 @@ export function verdictFromStatus(status: string): Verdict {
 
 export interface Line { who: string; how: string; text: string; foreign: boolean; gloss: string }
 
-/** filming.json 的对白：`Riley（美式英语）：… / Felix（拉丁语，洪亮）：…`。括号里不写英语的当外语。 */
+/** 主版的对白：`Riley（美式英语）：… / Felix（拉丁语，洪亮）：…`。括号里不写英语的当外语。 */
 export function parseDialogue(dialogue: string, glosses: Record<string, string> = {}): Line[] {
   const out: Line[] = [];
   for (const part of dialogue.split(" / ").map(p => p.trim()).filter(Boolean)) {
@@ -177,19 +226,6 @@ export function parseDialogue(dialogue: string, glosses: Record<string, string> 
 export interface FilmingShot { id: string; duration: number; dialogue?: string; action?: string }
 export interface FilmingScene {
   id: string; location?: string; time?: string; purpose?: string; shots: FilmingShot[];
-  groups?: { id: string; shots: string[] }[];
-}
-
-/** 镜组（follow-up 331）：这一镜在哪个镜组、在镜组条里从第几秒开始（前面成员镜头的时长之和）。 */
-export function groupOf(scene: FilmingScene, shot: string): { id: string; offset: number } | null {
-  const g = (scene.groups ?? []).find(x => x.shots.includes(shot));
-  if (!g) return null;
-  let offset = 0;
-  for (const id of g.shots) {
-    if (id === shot) break;
-    offset += scene.shots.find(x => x.id === id)?.duration ?? 0;
-  }
-  return { id: g.id, offset };
 }
 
 export interface TakeFiles { name: string; video: string | null; review: string | null }
@@ -253,7 +289,9 @@ export function shotAt(t: number, join: EpisodeJoin | null, sceneCuts: Record<st
 
 /** 某场某镜在整集成片里从第几秒开始（跳转用）。 */
 export function shotStart(key: string, join: EpisodeJoin | null, sceneCuts: Record<string, CutVersion | null>): number | null {
-  const [scene, shot] = key.split("_");
+  const boundary = key.lastIndexOf("_");
+  if (boundary < 1) return null;
+  const scene = key.slice(0, boundary), shot = key.slice(boundary + 1);
   const seg = join?.segments.find(s => s.scene === scene);
   const ev = sceneCuts[scene]?.events.find(e => e.shot === shot);
   return seg && ev ? seg.start + ev.start : null;

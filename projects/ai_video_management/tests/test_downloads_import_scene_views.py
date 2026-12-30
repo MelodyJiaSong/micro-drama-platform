@@ -31,7 +31,7 @@ def _touch(path: Path, payload: bytes = b"x") -> None:
 
 def _drama(tmp_path: Path) -> tuple[Path, Path, Path]:
     root = tmp_path / "repo"
-    scenes = root / "ai_videos" / "d" / "2_世界观人设" / "scenes"
+    scenes = root / "ai_videos" / "d" / "2_世界观人设" / "background"
     plaza = scenes / "bg1_广场"
     plaza.mkdir(parents=True)
     _touch(plaza / "bg1_广场.md", b"# prompts")

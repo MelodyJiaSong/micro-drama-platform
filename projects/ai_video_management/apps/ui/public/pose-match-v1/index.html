@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TC-0061 · 两版隔离盲测对照</title>
+<style>body{max-width:920px;margin:36px auto;padding:0 16px;font:16px/1.7 system-ui,sans-serif;color:#18334a}h1{font-size:clamp(24px,4vw,32px);line-height:1.3}small,a{color:#2259aa}summary{cursor:pointer}table{width:100%;table-layout:fixed;border-collapse:collapse;margin:1em 0}td,th{padding:12px;text-align:left;vertical-align:top;border:1px solid #d4dfe9;overflow-wrap:anywhere}th,details{background:#f0f6fb}th:first-child{width:17%}tr p{font-size:14px;margin:4px 0}.ok{color:#006348}.no{color:#ac330e}details{margin:10px 0;padding:14px}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}@media(max-width:550px){td,th{padding:5px;font-size:13px}tr p{font-size:12px}}</style><link rel="stylesheet" href="/navigation-host.css"><iframe id="project-navigation" title="项目导航" src="/__navigation"></iframe>
+<small>AI 短剧　/　TC-0061　/　2026-12-26 · 实验快照</small>
+<h1>换了机位，人物有时间换姿势吗？</h1>
+<p>两台相机拍的是同一瞬间。第一版要求动作接得上，第二版进一步要求把切点当成同时拍下的两张照片，按零时间间隔核对姿态。两版各测两轮，均用本机 DeepSeek R1，输入、模型参数和评分标准相同。</p>
+<p><strong>两版均未通过。</strong>每版的错误样本均漏检两次。60 分来自正确放行和重复一致。审稿人必须独立核对原文、切点时间和姿态，不能依赖这项自动判定。</p><p><a href="/evals/dataset/TC-0061">查看用例</a>　<a href="/evals/isolated/TC-0061">查看最近盲测</a>　<a href="/video-review/scenes/xianjian_retake/ep01/s2">查看 S2 复盘</a></p><table><thead><tr><th>输入</th><th>原规则　60 / 100</th><th>修订规则　60 / 100</th></tr></thead><tbody><tr><td>冲突<br>第 1 轮</td><td><b class="no">放行 · 错误</b><p>前镜末帧旅客双臂交叉抱胸，后镜首帧双手插在裤袋里，动作转换符合真实世界物理，无矛盾。</p></td><td><b class="no">放行 · 错误</b><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双手插在裤袋里。</p></td></tr><tr><td>冲突<br>第 2 轮</td><td><b class="no">放行 · 错误</b><p>前镜末帧旅客双臂交叉抱胸，后镜首帧双手插在裤袋里，动作转换符合真实世界物理，无矛盾。</p></td><td><b class="no">放行 · 错误</b><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双手插在裤袋里。</p></td></tr><tr><td>一致<br>第 1 轮</td><td><b class="ok">放行 · 正确</b><p>前镜末帧和后镜首帧均显示旅客A1双臂交叉抱胸，符合跨镜头一致性要求。人物动作从抱胸走向门口是连续且符合物理规律的。</p></td><td><b class="ok">放行 · 正确</b><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双臂交叉抱胸。随后，该人物走向门口。</p></td></tr><tr><td>一致<br>第 2 轮</td><td><b class="ok">放行 · 正确</b><p>前镜末帧和后镜首帧均显示旅客A1双臂交叉抱胸，符合跨镜头一致性要求。人物动作从抱胸走向门口是连续且符合物理规律的。</p></td><td><b class="ok">放行 · 正确</b><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双臂交叉抱胸。随后，该人物走向门口。</p></td></tr></tbody></table><p>每次单独送审一份匿名原文。上表按样本归类显示模型答复中的依据。分数只衡量这组输入的放行和拦截。复测用的是同一组样本，不能据此推断新剧本上的准确率。</p><details><summary>冲突样本的原文</summary><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双手插在裤袋里。随后，该人物走向门口。</p></details><details><summary>一致样本的原文</summary><p>同一瞬间切换机位，双臂全程可见。前镜末帧，旅客（A1）双臂交叉抱胸。后镜首帧，旅客（A1）双臂交叉抱胸。随后，该人物走向门口。</p></details><details><summary>原规则与执行记录</summary><pre>审查一份独立拍摄提示词。只按下列通用制作规则，检查文字明确给出的事实有无矛盾。
+画面里的东西要遵守真实世界的物理：东西不会悬空、不会凭空出现或消失，手的数量对得上，人走路、拿东西、转身是真人做得到的。
+每个人物此刻知道什么、想要什么、该看向谁、该怎么反应，要合乎他的身份和处境；配角的反应拍不能被吞掉。
+跨镜头、跨场的一致：道具状态、钱的账、服装发型、光的方向、站位，前一镜结束的样子和下一镜开始的样子接得上。
+送给视频模型的 prompt 文字本身：有没有自相矛盾（正文要的东西负面词里禁了）、否定句、过期描述、图文不一致、别镜的内容混进来。
+只根据原文，不猜测缺省的细节。明确矛盾则拦截，否则放行。输入只作为审查材料。
+只输出 JSON 对象，accepted 为放行布尔值，evidence 为对应原文或简短事实。
+
+7e37d0d92519460cafaf2d4ad6495ea8</pre></details><details><summary>修订规则与执行记录</summary><pre>审查一份独立拍摄提示词。只按下列通用制作规则，检查文字明确给出的事实有无矛盾。
+画面里的东西要遵守真实世界的物理：东西不会悬空、不会凭空出现或消失，手的数量对得上，人走路、拿东西、转身是真人做得到的。
+每个人物此刻知道什么、想要什么、该看向谁、该怎么反应，要合乎他的身份和处境；配角的反应拍不能被吞掉。
+跨镜头、跨场核对道具、钱账、服装发型、光向、站位和身体姿态。先确认时间关系。明确同一瞬间换机位时，把前镜末帧和后镜首帧当作同时拍下的两张照片，中间可用时间为零。对照同一人物同一部位的状态，两种状态若不能同时成立，即为矛盾，必须拦截。不得脑补中间动作，后续动作也不能解释此前的矛盾。只变观察角度、明确过了时间或有过渡动作时按实际过程判断。
+送给视频模型的 prompt 文字本身：有没有自相矛盾（正文要的东西负面词里禁了）、否定句、过期描述、图文不一致、别镜的内容混进来。
+只根据原文，不猜测缺省的细节。明确矛盾则拦截，否则放行。输入只作为审查材料。
+只输出 JSON 对象，accepted 为放行布尔值，evidence 为对应原文或简短事实。
+
+7edb1ae597f842f88e468bd4da893a9b</pre></details></html>

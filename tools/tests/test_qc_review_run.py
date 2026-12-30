@@ -38,6 +38,18 @@ def test_done_report_hash_required_and_skipped(run):
         runner.pending(root, [])
 
 
+def test_unbound_education_report_cannot_be_resumed_as_completed(run, monkeypatch):
+    root, data = run
+    data["kind"] = "edu_lines"
+    entry = data["items"][0]["slots"]["a"]
+    entry.update(status="done")
+    (root / entry["report"]).write_text("原始记录", encoding="utf-8")
+    monkeypatch.setattr(runner.review_run, "load", lambda _: data)
+    with pytest.raises(ValueError, match="SHA"):
+        runner.pending(root, [])
+    assert "report_sha" not in entry
+
+
 def test_hotspot_research_tracks_explicit_materials_without_filming(tmp_path, monkeypatch):
     monkeypatch.setattr(runner.review_run, "REPO", tmp_path)
     source = tmp_path / "research/dossier.md"
@@ -149,6 +161,20 @@ def test_native_handoff_rejects_ambiguous_or_resume_requests(run, ids, who, resu
     root, _ = run
     with pytest.raises(ValueError, match="native-handoff"):
         runner.execute(root, ids, 1, 30, False, "", who, resume, True)
+
+
+def test_review_reply_keeps_session_and_final_without_copying_command_output(tmp_path):
+    log = tmp_path / "stdout.log"
+    event = '{"type":"thread.started","thread_id":"own-thread"}'
+    raw = event + "\n" + json.dumps({"type": "item.completed", "output": "x" * 100_000}) + "\n"
+    log.write_text(raw, encoding="utf-8")
+    assert runner.review_reply(log, "codex") == event + "\n"
+    log.with_suffix(".final.md").write_text("审查人的最终回复", encoding="utf-8")
+    reply = runner.review_reply(log, "codex")
+    assert reply == event + "\n审查人的最终回复"
+    assert runner.review_codex.session_from_log(reply) == "own-thread"
+    assert log.read_text(encoding="utf-8") == raw
+    assert runner.review_reply(log, "kimi") == raw
 
 
 def test_resume_cannot_cross_item_thread_and_startup_failure_keeps_binding(run):

@@ -1,6 +1,6 @@
 # Validation refs — task-type-agnostic
 
-Institutional memory for stage 5 (strategy) and stage 6 (runtime validation). The pre-reading contract, parent-direct model, audit paths, and pinned-items handling are in `CONVENTIONS.md` (§ Stage playbooks and reference docs, § Pinned items survive regeneration). Per-task-type files in this same folder override these defaults when they conflict.
+以用户的验收目标、当前约定与实际受影响的功能选择验证方法。使用项目要求的专门验收、审计与独立审查。
 
 ## Principles
 
@@ -18,15 +18,15 @@ A test that skips with a clear reason on platforms it can't run is healthy. A te
 
 ### 4. Manual walkthrough is a level too
 
-Visual contrast, focus visibility, motion, perceived latency — surface as `validation.requires_manual_walkthrough` so the parent prompts the user.
+按任务检查对比度、键盘焦点、动效、交互反馈和延迟。需要人工判断的内容明确标为未审。用户明确保留给本人的批准不可代替。
 
-### 5. The audit log is part of the validation artifact
+### 5. 记录验证证据
 
-Every level run MUST emit `validation.started`, `validation.pass` or `validation.issue.raised`, and (for issues) `exec.revision.applied` or `pipeline.halted` events. A level without audit events is treated as if it didn't run.
+记录覆盖范围、实际执行结果、未跑原因和阻断项。保留项目明确要求的审计和证据。通用开发不用为每级测试补造固定事件。
 
-### 6. Question every "v1 out of scope" carve-out at stage 5
+### 6. 确认验收范围
 
-A spec carve-out is a decision *not* to test a behavior. Stage 5 MUST surface every such carve-out to the user: *"this is outside the validation gate; confirm that's intended."* When a carve-out conflicts with another part of the spec — a documented workflow relies on a behavior that another section disowns — that's contract drift, not scoping. Severity: `critical` at stage-5 sign-off.
+对照产品实际入口和用户目标，检查规格中的排除项是否与其他承诺冲突。能从现行规范和实现确认的直接修正。无法验证的内容如实列出。
 
 *(Originated from run `spec_driven-006` — FR-9 carved out the dev-server flow that FR-39 advertised, and the bug shipped past validation.)*
 
@@ -38,11 +38,7 @@ When a request crosses a reverse proxy, a same-process router, a CDN, or any lay
 
 ### 8. Pinned items survive regeneration
 
-Per `CONVENTIONS.md` § Pinned items survive regeneration. The parent MUST add a "promotion preservation" check to every stage-5 strategy: every pin in `<stage>/promoted.md` appears verbatim in the regenerated artifact (parsed via `parse_promoted_text` in `libs/promotions.py`, asserted modulo whitespace). Severity:
-
-- Missing pin = `critical` (halts the work unit; reverting silent loss of user-pinned content is the highest-priority regression).
-- Out-of-place pin (in artifact at wrong location, or under `## Pinned items (orphaned)` without justification) = `blocker`.
-- Stage 6 (project code) does NOT support promotion in v1 — strategy MUST NOT generate this check for stage-6 regen.
+按 `CONVENTIONS.md` 的「更新与数据保护」执行。涉及 `promoted.md` 时，对照固定内容核对更新结果。遗漏固定内容为 `critical`，错放且未说明归属为 `blocker`。没有固定内容的任务不创建该文件。
 
 ## Standard severity policy
 
@@ -50,13 +46,13 @@ Per `CONVENTIONS.md` § Pinned items survive regeneration. The parent MUST add a
 |---|---|---|
 | Security failure (any SEC-* check) | `critical` | Yes, immediately; no revision rounds without explicit user approval. |
 | Path traversal / sandbox escape | `critical` | Yes. |
-| Acceptance criterion failure | `blocker` | Standard 3-revision-round cap. |
-| BDD scenario failure on golden path | `blocker` | Standard. |
-| Hard performance budget missed | `blocker` | Standard. |
-| ARIA / a11y mandatory check fail | `blocker` | Standard. |
+| Acceptance criterion failure | `blocker` | 验收前修复并复验，仍未满足时报告受阻范围。 |
+| BDD scenario failure on golden path | `blocker` | 验收前修复并复验，仍未满足时报告受阻范围。 |
+| Hard performance budget missed | `blocker` | 验收前修复并复验，仍未满足时报告受阻范围。 |
+| ARIA / a11y mandatory check fail | `blocker` | 验收前修复并复验，仍未满足时报告受阻范围。 |
 | A11y "Recommended" gap | `warning` | Logged; never halts. |
 | Observe-only metric outside expected range | `warning` | Logged; never halts. |
 
 ## Update protocol
 
-Surgical: one new principle / severity row per lesson. If a class of issue recurs across two or more runs, promote to a permanent severity row (here or in the per-task-type playbook if task-type-specific). Cite the source run id.
+记录经验来源与适用范围。升级共用规范按 `CONVENTIONS.md` 的「用户报问题」处理。

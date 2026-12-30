@@ -8,6 +8,8 @@ prior behavior; only the place that produces it has moved.
 """
 from __future__ import annotations
 
+import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +19,7 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import Scope
+from starlette.concurrency import run_in_threadpool
 
 from apps.api.container import Container
 from apps.api.routes import router
@@ -184,6 +187,12 @@ def _register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(status_code=exc.status_code, content={"detail": str(exc.detail)})
 
 
+@lru_cache(maxsize=24)
+def _bundle_bytes(path: str, etag: str) -> bytes:
+    """Only for bounded Vite chunks after StaticFiles has validated the path."""
+    return Path(path).read_bytes()
+
+
 class SpaStaticFiles(StaticFiles):
     """Serve the built bundle, falling back to index.html for client-side routes.
 
@@ -198,13 +207,29 @@ class SpaStaticFiles(StaticFiles):
     """
 
     async def get_response(self, path: str, scope: Scope) -> Response:
+        # A deep link to the drama page always uses the SPA shell. Avoid a
+        # filesystem miss and keep the shell revalidatable across deployments.
+        if path == "drama":
+            path = "index.html"
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
         except StarletteHTTPException as exc:
             request_path = str(scope.get("path", ""))
             if exc.status_code != 404 or request_path.startswith("/api/"):
                 raise
             return await super().get_response("index.html", scope)
+        # A missing chunk may fall back to HTML above. Never mark that response,
+        # user media, or an unversioned URL immutable.
+        if re.fullmatch(r"assets/[\w.-]+-[\w-]{8}\.(?:js|css)", path.replace("\\", "/")):
+            response.headers["Cache-Control"] = "private, max-age=31536000, immutable"
+            if (scope["method"] == "GET" and response.status_code == 200
+                    and not any(k == b"range" for k, _ in scope["headers"])
+                    and int(response.headers.get("content-length", "0")) <= 2 * 1024 * 1024
+                    and hasattr(response, "path") and "etag" in response.headers):
+                # FileResponse otherwise schedules one thread-pool trip per 64 KiB.
+                body = await run_in_threadpool(_bundle_bytes, str(response.path), response.headers["etag"])
+                return Response(body, headers=dict(response.headers))
+        return response
 
 
 def create_app(container: Container, serve_static: bool = True) -> FastAPI:

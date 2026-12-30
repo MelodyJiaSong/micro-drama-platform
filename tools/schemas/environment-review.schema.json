@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "File": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "File",
+      "type": "object"
+    },
+    "Footage": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "alignment": {
+          "$ref": "#/$defs/File"
+        },
+        "palette": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "title",
+        "alignment"
+      ],
+      "title": "Footage",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "survey": {
+          "$ref": "#/$defs/File"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/File"
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fixtures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "traversal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "blocking": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resting": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "envelope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rehearsal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "insert": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "carrying": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "counter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dressing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gallery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "leaves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "middlePass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "northWall": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "anchorGeometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "middleEdge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kitchenDetail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exteriorWalk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "neighbourRoutes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/File"
+          },
+          "title": "Neighbourroutes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "survey",
+        "evaluation"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Round": {
+      "additionalProperties": false,
+      "properties": {
+        "audit": {
+          "$ref": "#/$defs/File"
+        },
+        "report": {
+          "$ref": "#/$defs/File"
+        },
+        "interaction": {
+          "$ref": "#/$defs/File"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/File"
+          },
+          "minItems": 2,
+          "title": "Routes",
+          "type": "array"
+        },
+        "response": {
+          "minLength": 1,
+          "title": "Response",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit",
+        "report",
+        "interaction",
+        "routes",
+        "response"
+      ],
+      "title": "Round",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "pal98-independent/v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "space": {
+      "minLength": 1,
+      "title": "Space",
+      "type": "string"
+    },
+    "instance": {
+      "minLength": 1,
+      "title": "Instance",
+      "type": "string"
+    },
+    "project": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Project",
+      "type": "string"
+    },
+    "layout": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Layout",
+      "type": "string"
+    },
+    "spatial": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Spatial",
+      "type": "string"
+    },
+    "viewFiles": {
+      "additionalProperties": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxProperties": 5,
+      "minProperties": 5,
+      "propertyNames": {
+        "enum": [
+          "正向",
+          "反向",
+          "侧向",
+          "广角空间总览",
+          "俯视布局"
+        ]
+      },
+      "title": "Viewfiles",
+      "type": "object"
+    },
+    "comparisons": {
+      "additionalProperties": {
+        "$ref": "#/$defs/File"
+      },
+      "maxProperties": 5,
+      "minProperties": 5,
+      "propertyNames": {
+        "enum": [
+          "正向",
+          "反向",
+          "侧向",
+          "广角空间总览",
+          "俯视布局"
+        ]
+      },
+      "title": "Comparisons",
+      "type": "object"
+    },
+    "details": {
+      "additionalProperties": {
+        "$ref": "#/$defs/File"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Details",
+      "type": "object"
+    },
+    "footage": {
+      "items": {
+        "$ref": "#/$defs/Footage"
+      },
+      "title": "Footage",
+      "type": "array"
+    },
+    "observations": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxProperties": 6,
+      "minProperties": 6,
+      "propertyNames": {
+        "enum": [
+          "比例与方位",
+          "陈设与用途",
+          "相邻空间",
+          "动作与机位",
+          "材质与光色",
+          "画面连续性"
+        ]
+      },
+      "title": "Observations",
+      "type": "object"
+    },
+    "limits": {
+      "minLength": 1,
+      "title": "Limits",
+      "type": "string"
+    },
+    "checkpoint": {
+      "$ref": "#/$defs/File"
+    },
+    "measurements": {
+      "$ref": "#/$defs/Measurement"
+    },
+    "rounds": {
+      "items": {
+        "$ref": "#/$defs/Round"
+      },
+      "minItems": 2,
+      "title": "Rounds",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "space",
+    "instance",
+    "project",
+    "layout",
+    "spatial",
+    "viewFiles",
+    "comparisons",
+    "observations",
+    "limits",
+    "checkpoint",
+    "measurements",
+    "rounds"
+  ],
+  "title": "Study",
+  "type": "object"
+}

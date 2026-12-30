@@ -183,6 +183,10 @@ BINDING_FIELDS = {"dataset", "case", "source", "locator", "seal"}
 # Closed set of measurable contracts. Registering a new example does not create a new
 # kind of check. In particular a generic text/pixel matcher is not a domain rule.
 COMMON_BASES = {
+    "blocking-continuity": ("image", {"pair"}),
+    "appearance-match": ("image", {"pair"}),
+    "signal-sequence": ("image", {"pair"}),
+    "support-contact": ("image", {"pair"}),
     "readability": ("image", {"inspection", "composition"}),
     "anatomy": ("image", {"grip-direction", "occluded-limb", "wrist-axis"}),
     "empty-plate": ("image", {"plate_people"}),
@@ -202,6 +206,27 @@ COMMON_BASES = {
 # Paired cases supply their own Python. A new matcher needs explicit review outside the
 # candidate data. Each pin covers the review, rule, scope, grader and sealed file tree.
 REVIEWED_MATCHERS = {
+    "grip-side": "cc4ee10d7359a4a754012404ce252ce35134801f7f19141e654d6aaa9524ebca",
+    "bag-side": "562c1ceb0e10f8bac903efc1fc3fc4e0cdae715f78d043d2a3ee875cc3579943",
+    "relative-height": "e344db71fcfffef2bc6c5cf5f8553224c7e19b5aa5f52766942b4ea6c5113c8b",
+    "fixed-pair": "90778dc830baac5fd0f2dbfab771bece4555de4924523a2c9b6dd64efeab91ab",
+    "debris-reset": "736f46674f623412286328a9d39affc93fbc5a08f243b2fecff6c214552fc5d7",
+    "path-insert": "edfb1587c2e3d10d2d96e7070b2040ba173900daee737e195e4e42ac3e5ee8ba",
+    "guide-spill": "3c82518c5beae900333b939c82e903bd4ba017b802ae78e4d4a3258bc18ce5ad",
+    "action-twice": "897740086979ebf80b022ccfc61eb2d130308fc6d01b1c2f08a2fb3423b8ee32",
+    "route-cut": "0d00cab92f202fb8967b919fba3dd0be96d978644162ff0d2a51a0ce69a25ca5",
+    "missing-transfer": "797ce89f775cffd3a5e2b82e381c0fcc9ab9e5bb295cff3ea9d74adb77b6f04c",
+    "foley-hit": "13f0e00da5b7d4f3132413ffb60aac5127f8c3bf09d4d4ce660a58ae24acd941",
+    "pose-match": "b06f5af4e12e2d9ff5aca1cce7120524793f80efa50d267234b07bd6cb3ce780",
+    "appearance-slot": "4da88672a4d3d7ba187638bde839a06dc3a59af075712ad66c28a6db69dc0205",
+    "cue-lost": "aeb0bffcf1fe54bd6a3cf5535a4758f359400429a8e10995153090fd0bfc137f",
+    "cue-spill": "c984a325c6b8a374b0e890063b6b64b79f094d9c5c05a31354c773beaaba5501",
+    "cue-before-reach": "68c02c872b56b4167ef95e69d9ace05ae527f3f6324e665b11dc44544f5be94c",
+    "effect-before-cause": "16d32cc46602291d32eb3ca532fa22f6d6aa3f4bed58ea87a25d34d0491cbb55",
+    "pulse-held": "d72eb95d8adb784c956a7132008acb31ab969485f518d6e7c2de08cfd07ec6e9",
+    "break-extent": "24051a6731584f6958526811d2f4d82a92d3d755a0eb8c4714bade1efebed53c",
+    "source-credit": "86bf47f11508843f88cb4e1a94bedcd128f02d3d16ad291162484ae2618c121c",
+    "support-contact": "8706406ce7cd17e8d82ca9baf2a8a5638a4d082ca1f5be453d7593f940993d63",
     "acting-exclusion": "494a133203eb318c29b68c4e41224a02dd862ed1ab146961341bcb0f4c9248d9",
     "occupied-view": "2ee9b9e9428c7a630d6bfe9ce6f04df0a86e1af274d988b86da5d1233313fc53",
     "sky-continuity": "1cfe506b2d89855faa51047279d1de7a0e5b04c74549e4297afe7f81f50f348d",
@@ -258,12 +283,23 @@ def check_presentation(path: Path, rows: list[dict]) -> None:
     expected = {row["id"] for row in rows}
     if set(briefs) != expected:
         raise ValueError(f"用例展示与上架编号不一致 {sorted(set(briefs) ^ expected)}")
+    fields = {"purpose", "input", "setup", "question", "expected", "observe", "correct", "wrong"}
+    subjects = {row["id"]: row.get("subject") for row in rows}
+    terms = {"image": "图片", "prompt": "Prompt", "package": "参考包", "plan": "方案|计划", "video": "视频"}
+    purposes = set()
     for key, brief in briefs.items():
-        if (not isinstance(brief, dict) or set(brief) != {"question", "expected", "observe", "correct", "wrong"}
+        if (not isinstance(brief, dict) or set(brief) != fields
                 or any(not isinstance(v, str) or not v.strip() or PLACEHOLDER.search(v)
                        or len(v) > 80 or "\n" in v for v in brief.values())
-                or len({normalized(v) for v in brief.values() if normalized(v)}) != 5):
-            raise ValueError(f"{key} 须提供三条简明测试要点和不同的正确、错误示例")
+                or len({normalized(v) for v in brief.values() if normalized(v)}) != len(fields)):
+            raise ValueError(f"{key} 须分别写明测试目的、输入、设置、具体问题、期望、检查方法及正反例")
+        subject = subjects[key]
+        purpose = normalized(brief["purpose"])
+        if subject in terms and not re.search(terms[subject], brief["purpose"], re.IGNORECASE):
+            raise ValueError(f"{key} 测试目的须明确本例实际检查的材料类型 {subject}")
+        if purpose in purposes or len(purpose) < 10:
+            raise ValueError(f"{key} 须单独说明本例要检出的具体问题")
+        purposes.add(purpose)
 
 
 def check_publication(path: Path, rows: list[dict], scopes: dict) -> None:

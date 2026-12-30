@@ -31,9 +31,9 @@ def render(row):
  key,who,voice,body,style=row
  folder=cache/key;folder.mkdir(exist_ok=True)
  ticket=folder/'ticket.json'
- if (folder/'result.json').exists():return
+ if recorded(folder/'result.json'):return
  c=MediaClient()
- if not ticket.exists():
+ if not recorded(ticket):
   if type(voice)==int:
    opts={'reference_asset_ids':[asset(voice)]}
    prompt=f'严格保持参考音色和年龄，标准普通话。{style}，自然有停顿、语气像真人对话。单人干声，没有环境声、音乐、音效或旁白，不读提示词和参考原话。只说一次引号内的台词。「{body}」'

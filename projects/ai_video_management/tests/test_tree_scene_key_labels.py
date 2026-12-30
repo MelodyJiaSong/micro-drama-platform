@@ -8,14 +8,19 @@ is hidden, and `.blend` / `.glb` are leaves.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from libs.application.queries.media__query import MediaQuery
 from libs.common import asset_link
 from libs.common.exposed_tree import ExposedTree
 from libs.common.safe_resolve import SafeResolver
+from libs.domain.errors.file__error import FileNotInSandboxError, UnsupportedFileExtensionError
 from libs.infrastructure.readers.file__reader import FileReader
+from libs.infrastructure.writers.file__writer import FileWriter
 from libs.infrastructure.readers.scene_registry__reader import SceneRegistryReader
 from libs.infrastructure.readers.tree__reader import TreeReader
 
@@ -177,6 +182,39 @@ def test_broken_indexed_link_remains_visible_and_readable(tmp_path: Path) -> Non
     assert _child(internal, link_file.name)["path"] == f"{WORLD_REL}/ref/missing.png.link.json"
     result = FileReader(ExposedTree(tmp_path), SafeResolver(tmp_path)).read(f"{WORLD_REL}/ref/missing.png.link.json")
     assert '"target"' in result.content and '"note": "目标尚未补齐"' in result.content
+
+
+def test_indexed_link_has_exclusive_ownership_even_with_a_loose_file(tmp_path: Path) -> None:
+    logical = f"{WORLD_REL}/ref/detail.png.link.json"
+    link = tmp_path / logical
+    link.parent.mkdir(parents=True)
+    old, current = f"{WORLD_REL}/wrong.png", f"{WORLD_REL}/right.png"
+    for target in (old, current):
+        (tmp_path / target).write_bytes(b"image")
+    loose = json.dumps({"target": old})
+    link.write_text(loose, encoding="utf-8")
+    exposed, resolver = ExposedTree(tmp_path), SafeResolver(tmp_path)
+    tree = TreeReader(exposed)
+    files = FileReader(exposed, resolver)
+    for registered in (False, True, False):
+        if registered:
+            asset_link.write(tmp_path, link, current, "当前登记")
+        else:
+            asset_link.update(tmp_path, {}, remove_under=[link.parent])
+        entries = tree._walk_filtered(link.parent, tree._is_allowed_leaf)
+        assert tree._has_visible(link.parent, tree._is_allowed_leaf) == registered
+        assert asset_link.links_in_directory(tmp_path, link.parent) == ([link] if registered else [])
+        if registered:
+            assert [(e["path"], e["link_at"]) for e in entries] == [(current, logical)]
+            assert json.loads(files.read(logical).content) == {"target": current, "note": "当前登记"}
+        else:
+            assert entries == []
+            assert asset_link.read(tmp_path, link) is None
+            with pytest.raises(FileNotInSandboxError):
+                files.read(logical)
+        with pytest.raises(UnsupportedFileExtensionError, match="asset_links.json"):
+            FileWriter(exposed, resolver).write(logical, "{}")
+        assert link.read_text(encoding="utf-8") == loose
 
 
 def test_zone_key_needs_a_matching_zone_whole_row(tmp_path: Path) -> None:

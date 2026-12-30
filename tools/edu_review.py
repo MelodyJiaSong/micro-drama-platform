@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""教学视频审查：第一层「程序检验」。约定见 edu_videos/README.md「审查」。
+"""教学视频审查：第一层「程序检验」。约定见 ai_videos/edu_videos/README.md「审查」。
 
     python tools/edu_review.py validate <知识点目录> [--lang zh|en|all]   程序检验 → _internal/reviews/validate.md（全绿才往下审）
     python tools/edu_review.py brief <知识点目录> --stage script|cut      开一轮审稿：材料 + 每个角色的任务书 → _internal/reviews/<阶段>_rN/
     python tools/edu_review.py merge <审稿目录>                          汇总各角色报告 → issues.md（按句号排，标出多人同指的问题）
     python tools/edu_review.py new <知识点目录> [--after <上一轮>] [--runner auto|kimi|codex]  台词审：每项一位当前会话运行时审稿人 → _internal/reviews/lines_rN/
-    python tools/edu_review.py check <lines_rN>                          校验报告格式与证据、定分（旧的双审轮次才对比、出裁决任务书）
+    python tools/edu_review.py check <lines_rN>                          校验报告格式与证据、定分
     python tools/edu_review.py issues <lines_rN>                         汇总 → issues.json / issues.md（编号 I1…、各项最终分、通过与否）
     python tools/edu_review.py fix <lines_rN> (--ids I3,I7 | --item screen_zh --where l47,agenda) --status implemented|wontfix --solution "…" [--reason …] [--file …]
     python tools/edu_review.py conclude <lines_rN> [--note …]          收轮 → 结果.md、状态「已收轮」；下一轮 new 自动带上一轮的处理复核
 
-审稿角色与必查项：edu_videos/_shared/review/roles.json；流程：edu_videos/README.md「审查」。
+审稿角色与必查项：ai_videos/edu_videos/_shared/review/roles.json；流程：ai_videos/edu_videos/README.md「审查」。
 
 查什么（每条都能机器判，不靠人看）：
   配音    每句回听错率、语速在范围内（读 tools/edu_video.py qa 存的 .words.json）
@@ -213,9 +213,9 @@ def cmd_validate(topic_dir: Path, langs: list[str]) -> int:
     return 1 if R.blockers else 0
 
 
-ROLES = REPO / "edu_videos" / "_shared" / "review" / "roles.json"
-DESIGN_DOCS = [REPO / "edu_videos" / "_shared" / "design" / "design_system.md", REPO / "edu_videos" / "_shared" / "design" / "tokens.json"]
-BENCH = REPO / "edu_videos" / "_shared" / "research" / "explainer_benchmark.md"
+ROLES = REPO / "ai_videos/edu_videos" / "_shared" / "review" / "roles.json"
+DESIGN_DOCS = [REPO / "ai_videos/edu_videos" / "_shared" / "design" / "design_system.md", REPO / "ai_videos/edu_videos" / "_shared" / "design" / "tokens.json"]
+BENCH = REPO / "ai_videos/edu_videos" / "_shared" / "research" / "explainer_benchmark.md"
 
 
 def lines_table(topic_dir: Path, langs: tuple[str, ...]) -> str:
@@ -332,8 +332,8 @@ def cmd_merge(run: Path) -> Path:
     return p
 
 
-# ───────────────────────── 台词审（当前会话运行时单审，旧双审轮次仍可读） ─────────────────────────
-LINE_REVIEW = REPO / "edu_videos" / "_shared" / "review" / "line_review.json"
+# ───────────────────────── 台词审（每项本人独立审稿并签署） ─────────────────────────
+LINE_REVIEW = REPO / "ai_videos/edu_videos" / "_shared" / "review" / "line_review.json"
 LEVELS = ("必改", "存疑", "建议", "记录")
 SCORE_RE = re.compile(r"^\s*-\s*\**\s*(V\d|P\d|R)\s*\**\s*[:：]?\s*([0-3])\s*分?\s*(证据|原因|理由)\s*[:：]\s*(.+?)\s*$", re.M)
 TABLE_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*\**(必改|存疑|建议|记录)[^|]*?\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|", re.M)   # 级别列允许带注释（「必改（片尾从严）」），只取开头的级别词
@@ -532,8 +532,49 @@ def screen_md(topic_dir: Path, lang: str, mat: Path, shots: dict | None = None) 
 
 
 def slots_of(models: dict) -> list[str]:
-    """新单只有 a 位；已保存 models 里有 b 则按历史双审格式读取。"""
-    return [s for s in ("a", "b") if s in models]
+    if set(models) != {"a"} or models["a"] not in ("kimi", "codex"):
+        raise SystemExit("历史教学审查单只读，请按当前材料新开单审。")
+    return ["a"]
+
+
+def current_roster(run: Path) -> dict:
+    roster = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    slots_of(roster.get("models") or {})
+    if (not isinstance(roster.get("materials"), dict) or not roster.get("items")
+            or any(set(it.get("runtime_slots", {})) - {"a"} for it in roster["items"])):
+        raise SystemExit("教学审查单缺当前材料或审稿归属，历史单只读。")
+    return roster
+
+
+def verify_reports(run: Path, ros: dict) -> list[str]:
+    import hashlib
+    problems = []
+    for item in ros["items"]:
+        entry = item.get("runtime_slots", {}).get("a", {})
+        key = item["id"]
+        path = run / "reports" / f"{key}__a.md"
+        if entry.get("status") != "done" or not entry.get("by"):
+            problems.append(f"{key} 尚未由本人 tick")
+            continue
+        try:
+            report = InternalArchive.read_bytes(path)
+        except (OSError, ValueError):
+            report = None
+        if report is None or entry.get("report_sha") != hashlib.sha256(report).hexdigest():
+            problems.append(f"{key} 报告缺失或打勾后已变化")
+        else:
+            _, _, errors = parse_report(report.decode("utf-8"), item["dims"], retell_min=item.get("retell_min", 0))
+            if errors:
+                problems.append(f"{key} " + "、".join(errors))
+    return problems
+
+
+def require_reports(run: Path) -> dict:
+    ros = current_roster(run)
+    errors = verify_reports(run, ros)
+    if errors:
+        raise SystemExit("教学审查未通过，" + "、".join(errors))
+    return ros
 
 
 def historical_runner(model: str, slot: str = "a") -> str:
@@ -548,16 +589,16 @@ def historical_runner(model: str, slot: str = "a") -> str:
 
 def material_fingerprint(run: Path, topic: Path) -> dict[str, str]:
     import hashlib
-    paths = [p for p in (run / "materials").rglob("*") if p.is_file()]
+    paths = InternalArchive.files_under(run, "materials")
     paths += [p for p in topic.glob("script*") if p.is_file()]
     paths += [topic / "learning.json"] if (topic / "learning.json").is_file() else []
-    return {rel(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    return {rel(p): hashlib.sha256(InternalArchive.read_bytes(p)).hexdigest() for p in paths}
 
 
 def persist_runtime(run: Path, data: dict) -> None:
     """review_run 持锁写入后，把实际派单与本人 tick 回存教学源，后续 check 不丢来源。"""
     p = run / "roster.json"
-    ros = json.loads(p.read_text(encoding="utf-8"))
+    ros = current_roster(run)
     by_id = {it["id"]: it for it in data["items"]}
     for item in ros["items"]:
         if item["id"] in by_id:
@@ -568,7 +609,7 @@ def persist_runtime(run: Path, data: dict) -> None:
 
 def refresh_runtime_prompt(run: Path, iid: str, slot: str, model: str) -> None:
     cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    ros = current_roster(run)
     cfg["models"] = {"a": model}
     item = next(it for it in cfg["items"] if it["id"] == iid)
     (run / "items" / f"{iid}__{slot}.md").write_text(slot_prompt(item, slot, run, cfg, ros["round"], run.parent.parent), encoding="utf-8")
@@ -579,19 +620,17 @@ def tick_slot(a, run: Path, data: dict, item: dict) -> int:
     import review_run as rr
     slot = a.slot or "a"
     if len(item["slots"]) != 1 or slot not in item["slots"]:
-        raise SystemExit("教学旧双审单请走原 check；此入口仅用于单审")
+        raise SystemExit("历史教学单只读，请按当前材料新开单审。")
     entry = item["slots"][slot]
     if entry.get("status") == "done":
         raise SystemExit("已完成报告不能重新打勾或改写来源；请开新轮")
     rr.check_identity(a.by, data, f"{item['id']}__{slot}")
     if a.by.split("/")[0] != entry["model"]:
         raise SystemExit("打勾身份与本次派单模型不一致")
-    if a.attest_log:
-        raise SystemExit("新教学单审须本人 tick，不接受代登记")
     path = rr.resolve(a.report)
     if not path.is_file() or path != (run / entry["report"]).resolve():
         raise SystemExit("必须提交本人指定路径的报告")
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    ros = current_roster(run)
     spec = next(it for it in ros["items"] if it["id"] == item["id"])
     text = path.read_text(encoding="utf-8")
     scores, rows, errors = parse_report(text, spec["dims"], retell_min=spec.get("retell_min", 0))
@@ -618,8 +657,7 @@ def slot_prompt(it: dict, slot: str, run: Path, cfg: dict, loop: int, topic_dir:
          it["who"], "", f"## 这一项查什么\n{it['what']}", "", f"为什么要查：{it['why']}", "",
          "## 规则",
          "- **只读**：不要修改仓库里的任何文件（你自己的报告除外）；不调用任何收费服务。",
-         ("- 同一项还有另一位审稿人（另一个模型）独立审；**不要读它的报告**，也不要读 `reconcile/` 与 `reports/` 下别人的文件。"
-          if len(slots_of(cfg["models"])) > 1 else "- 你是这一项唯一的审稿人，你的评分就是最终分；不要读 `reports/` 下别的文件。")]
+         "- 你是这一项唯一的审稿人，你的评分就是最终分。不要读其他审稿人的报告。"]
     if it["material"] == "voice":
         L += [f"- **盲审：只读 `{rel(mat / ('voice_' + it['lang'] + '.md'))}`**。不要读讲稿、画面、另一种语言的版本或任何别的文件——观众只能听。",
               "- 每句都出声在心里念一遍，用耳朵判断。"]
@@ -646,11 +684,8 @@ def slot_prompt(it: dict, slot: str, run: Path, cfg: dict, loop: int, topic_dir:
     if it.get("examples"):
         L += ["", "## 以前抓到过的同类问题（照这个水平找，别放过同类）"] + [f"- {e}" for e in it["examples"]]
     L += ["", "## 输出", cfg["output"]["zh" if zh else "en"], ""]
-    if slot == "b" and len(slots_of(cfg["models"])) > 1:
-        L.append("最终回复就是完整报告（Markdown），不要写文件。")
-    else:
-        L.append(f"把完整报告写到 `{rel(rp)}`（你唯一可以写的文件），然后只回复 200 字以内的摘要：最低分维度、最严重的 3 条。")
-        L.append(f'最后自己运行："{sys.executable}" "{REPO / "tools/review_run.py"}" tick "{run}" {it["id"]} --slot {slot} --report "{rp}" --by "{model}/{it["id"]}__{slot}"。看到已打勾才算完成。')
+    L.append(f"把完整报告写到 `{rel(rp)}`（你唯一可以写的文件），然后只回复 200 字以内的摘要：最低分维度、最严重的 3 条。")
+    L.append(f'最后自己运行："{sys.executable}" "{REPO / "tools/review_run.py"}" tick "{run}" {it["id"]} --slot {slot} --report "{rp}" --by "{model}/{it["id"]}__{slot}"。看到已打勾才算完成。')
     return "\n".join(L) + "\n"
 
 
@@ -668,6 +703,8 @@ def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines", runner: s
         raise SystemExit(f"台词审已到第 {cfg['max_rounds']} 轮上限")
     if n > 1 and not after:
         after = topic_dir / "_internal" / "reviews" / f"{chain}_r{n - 1}"
+    if after:
+        current_roster(after)
     run = topic_dir / "_internal" / "reviews" / f"{chain}_r{n}"
     mat = run / "materials"
     for d in (mat, run / "items", run / "reports", run / "reconcile"):
@@ -692,22 +729,17 @@ def cmd_new(topic_dir: Path, after: Path | None, chain: str = "lines", runner: s
                                                 "materials": material_fingerprint(run, topic_dir)}, ensure_ascii=False, indent=1), encoding="utf-8")
     (run / "BRIEF.md").write_text("# 教学台词审\n\n每项只有一位独立审稿人；以本人任务书的材料权限、评分维度和原评分规则为准。只写本人报告，报告完成后本人 tick。禁止收费服务，不读其他审稿人的报告。\n", encoding="utf-8")
     write_checklist(run)
-    if len(slots) > 1:
-        print(f"{rel(run)}：{len(items)} 项 × 2 位审稿 → items/<项>__a.md（Claude，自己写报告）/ __b.md（Codex，codex exec -o reports/<项>__b.md）")
-    else:
-        print(f"{rel(run)}：{len(items)} 项 × {runner} 单审 → items/<项>__a.md（自己写报告并 tick；单审不对比、不裁决）")
+    print(f"{rel(run)}：{len(items)} 项 × {runner} 独立单审 → items/<项>__a.md（本人写报告并 tick）")
     return run
 
 
-def parse_report(text: str, dims: list[str], judge: bool = False, retell_min: int = 0) -> tuple[dict, list[dict], list[str]]:
+def parse_report(text: str, dims: list[str], retell_min: int = 0) -> tuple[dict, list[dict], list[str]]:
     """返回（分数 {维: (分, 证据)}，问题行，格式错误）。"""
     errs, scores = [], {}
     for m in SCORE_RE.finditer(text):
         scores[m.group(1)] = (int(m.group(2)), m.group(4).strip(), m.group(3))
     rows = [{"where": m.group(1), "dim": m.group(2), "level": m.group(3), "orig": m.group(4), "issue": m.group(5), "fix": m.group(6)}
             for m in TABLE_ROW.finditer(text) if not m.group(1).startswith("位置") and not set(m.group(1)) <= set("-: ")]
-    if judge:
-        return scores, rows, errs
     for d in dims:
         if d not in scores:
             errs.append(f"缺维度 {d}")
@@ -729,90 +761,16 @@ def parse_report(text: str, dims: list[str], judge: bool = False, retell_min: in
     return scores, rows, errs
 
 
-def audit_pick(run: Path, iid: str, cands: list[str], k: int = 2) -> list[str]:
-    import hashlib
-    return sorted(cands, key=lambda d: hashlib.sha1(f"{run.name}/{iid}/{d}".encode()).hexdigest())[:k]
-
-
-def judge_prompt(run: Path, it: dict, cfg_it: dict, a_rep: Path, b_rep: Path, disagree: list[str], audit: list[str],
-                 sa: dict, sb: dict, topic_dir: Path) -> str:
-    mat = run / "materials"
-    fmt = lambda s, d: f"{s[d][0]} 分（{s[d][1][:300]}）" if d in s else "缺"
-    L = [f"你是裁决人 **{it['id']}__judge**（kimi），裁「{it['name']}」这一项两位审稿人的分歧，并抽查两人都判通过的维度。", "",
-         "## 材料",
-         f"- a 位报告：`{rel(a_rep)}`；b 位报告：`{rel(b_rep)}`",
-         f"- 被审材料：`{rel(mat / ('voice_' + cfg_it['lang'] + '.md' if cfg_it['material'] == 'voice' else 'screen_' + cfg_it['lang'] + '.md'))}`"
-         + (f"，截图 `{rel(mat / 'screen' / cfg_it['lang'])}/`" if cfg_it["material"] == "screen" else ""),
-         f"- 你可以另读讲稿 `{rel(topic_dir / ('script.md' if cfg_it['lang'] == 'zh' else 'script.en.md'))}` 与场景源文件 `{rel(topic_dir / 'scenes' / 'web')}/` 核对。",
-         f"- 本项标准：`{rel(run / 'items' / (it['id'] + '__a.md'))}`（评分维度、硬上限、示例）。", "",
-         "## 要裁的维度"]
-    for d in disagree:
-        L.append(f"- **{d}**（分歧）a {fmt(sa, d)}；b {fmt(sb, d)}")
-    for d in audit:
-        L.append(f"- **{d}**（抽查）a {fmt(sa, d)}；b {fmt(sb, d)}")
-    cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
-    L += ["", "## 规则",
-          "- " + cfg.get("strict", {}).get(cfg_it["lang"], ""),
-          "- 分歧维度：回到材料本身核两人的证据，谁站得住；抽查维度：专找两个模型**共同**漏掉的问题，不因两人都给高分就放过。",
-          "- 两人的问题表里，你认为不成立或改写反而更差的条目，在「## 驳回」里列出位置和理由。",
-          "- 只读，不改被审材料。", "",
-          "## 输出（写到 `" + rel(run / 'reports' / (it['id'] + '__judge.md')) + "`）",
-          "1. `## 裁决`：每个要裁的维度一行 `- <编号> <0–3> 理由：…`（理由至少 8 字，引用句号或屏号）。",
-          "2. `## 补充问题`（两人都漏的，可空）：同审稿报告的表头 `| 位置 | 维度 | 级别 | 原文 | 问题 | 改写 |`。",
-          "3. `## 驳回`：`- <位置>：<理由>`（可空）。",
-          "然后只回复 150 字以内的摘要。"]
-    return "\n".join(L) + "\n"
-
-
 def cmd_check(run: Path) -> int:
-    cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
-    by_id = {x["id"]: x for x in cfg["items"]}
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
-    topic_dir = run.parent.parent
-    todo = 0
-    slots = slots_of(ros.get("models", cfg["models"]))
-    for it in ros["items"]:
-        reps = {s: run / "reports" / f"{it['id']}__{s}.md" for s in slots}
-        parsed = {}
-        for s, p in reps.items():
-            recorded = it.get("runtime_slots", {}).get(s, {})
-            if (ros.get("materials") is not None or recorded) and recorded.get("status") != "done":
-                print(f"[待审] {it['id']}__{s} 尚未由本人 tick"); todo += 1; continue
-            if not p.exists():
-                print(f"[待审] {it['id']}__{s}"); todo += 1; continue
-            sc, rows, errs = parse_report(p.read_text(encoding="utf-8"), it["dims"], retell_min=it.get("retell_min", 0))
-            if errs:
-                print(f"[格式不合格] {it['id']}__{s}：" + "；".join(errs)); todo += 1; continue
-            parsed[s] = sc
-        if len(parsed) < len(slots):
-            continue
-        if len(slots) == 1:   # 单审：按 a 位定分，无对比、无裁决
-            it["disagree"], it["audit"] = [], []
-            print(f"[完成] {it['id']}（单审）")
-            continue
-        sa, sb = parsed["a"], parsed["b"]
-        dis = [d for d in it["dims"] if abs(sa[d][0] - sb[d][0]) >= 2 or (min(sa[d][0], sb[d][0]) <= 1 < max(sa[d][0], sb[d][0]))]
-        both_ok = [d for d in it["dims"] if sa[d][0] >= 2 and sb[d][0] >= 2]
-        aud = audit_pick(run, it["id"], both_ok)
-        it["disagree"], it["audit"] = dis, aud
-        rec = [f"# 对比：{it['id']}", "", "| 维度 | a | b | 处理 |", "|---|---|---|---|"]
-        rec += [f"| {d} | {sa[d][0]} | {sb[d][0]} | {'分歧→裁决' if d in dis else ('抽查→裁决' if d in aud else ('都 ≥2' if d in both_ok else '都 ≤1'))} |" for d in it["dims"]]
-        (run / "reconcile" / f"{it['id']}.md").write_text("\n".join(rec) + "\n", encoding="utf-8")
-        jp = run / "items" / f"{it['id']}__judge.md"
-        if not jp.exists():
-            jp.write_text(judge_prompt(run, it, by_id[it["id"]], reps["a"], reps["b"], dis, aud, sa, sb, topic_dir), encoding="utf-8")
-        jr = run / "reports" / f"{it['id']}__judge.md"
-        if not jr.exists():
-            print(f"[待裁决] {it['id']}：分歧 {dis or '无'}，抽查 {aud}"); todo += 1; continue
-        js, _, _ = parse_report(jr.read_text(encoding="utf-8"), [], judge=True)
-        miss = [d for d in dis + aud if d not in js]
-        if miss:
-            print(f"[裁决不全] {it['id']}：缺 {miss}"); todo += 1; continue
-        print(f"[完成] {it['id']}")
-    (run / "roster.json").write_text(json.dumps(ros, ensure_ascii=False, indent=1), encoding="utf-8")
+    ros = current_roster(run)
+    errors = verify_reports(run, ros)
+    if errors:
+        for error in errors:
+            print(f"[待审] {error}")
+        return len(errors)
     write_checklist(run)
-    print("全部审完，可以运行 issues" if not todo else f"还有 {todo} 处没完成")
-    return todo
+    print("全部审完，可以运行 issues")
+    return 0
 
 
 STATUS = {"open": "待处理", "implemented": "已改", "wontfix": "不改", "rejected": "驳回"}
@@ -822,13 +780,13 @@ ITEM_COLOR = {"voice_zh": "#c0502e", "voice_en": "#2e6fc0", "screen_zh": "#b8860
 
 
 def write_checklist(run: Path) -> None:
-    """把审查单写成管理站 /review-run 读的 checklist.json（与 Portal Travel v5 审查单同形），
-    审稿任务、两位审稿人的评分与证据、裁决、最终分、收轮结论都在站上看；问题清单页读 issues.json。"""
+    """向管理站投影本轮单审。评分绑定本人签署的报告和当前材料。"""
     cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
     by_id = {x["id"]: x for x in cfg["items"]}
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
-    topic_dir = run.parent.parent
-    issues = json.loads((run / "issues.json").read_text(encoding="utf-8")) if (run / "issues.json").exists() else None
+    ros = current_roster(run)
+    topic_dir = run.parents[2]
+    jp = run / "issues.json"
+    issues = json.loads(InternalArchive.read_text(jp)) if InternalArchive.exists(jp) else None
     items = []
     models = ros.get("models", cfg["models"])
     slot_ids = slots_of(models)
@@ -837,63 +795,52 @@ def write_checklist(run: Path) -> None:
         slots, parsed = {}, {}
         for sl in slot_ids:
             rp = run / "reports" / f"{it['id']}__{sl}.md"
-            sc = parse_report(rp.read_text(encoding="utf-8"), it["dims"])[0] if rp.exists() else {}
+            sc = parse_report(InternalArchive.read_text(rp), it["dims"])[0] if InternalArchive.exists(rp) else {}
             parsed[sl] = sc
             actual = it.get("runtime_slots", {}).get(sl, {})
             actual_model = actual.get("model", models[sl])
             slots[sl] = {"slot": sl, "runner": actual.get("runner") or historical_runner(actual_model, sl), "model": actual_model,
-                         "status": "done" if rp.exists() else "pending", "report": f"reports/{it['id']}__{sl}.md",
+                         "status": "pending", "report": f"reports/{it['id']}__{sl}.md",
                          "prompt": f"items/{it['id']}__{sl}.md",
                          "scores": {d: {"score": v[0], "evidence": v[1]} for d, v in sc.items()}}
             # 新执行器的派单/本人打勾是权威，check 不能凭文件存在覆盖来源或失败状态。
             slots[sl].update(actual)
-            if not actual and ros.get("materials") is not None:
-                slots[sl]["status"] = "pending"
-        jr = run / "reports" / f"{it['id']}__judge.md"
-        js = parse_report(jr.read_text(encoding="utf-8"), [], judge=True)[0] if jr.exists() else {}
-        dims = it["dims"]
-        dis, aud = it.get("disagree", []), it.get("audit", [])
         scores, final = {}, {}
-        for d in dims:
-            a, b = parsed["a"].get(d), parsed.get("b", {}).get(d)
+        for d in it["dims"]:
+            value = parsed["a"].get(d) if slots["a"]["status"] == "done" else None
             name = next((x[1] for x in c["dims"] if x[0] == d), "复核上一轮" if d == "R" else d)
-            fin = js[d][0] if d in js else (min(a[0], b[0]) if a and b else (a[0] if a and len(slot_ids) == 1 else None))
+            fin = value[0] if value else None
             final[d] = fin
-            scores[d] = {"name": name, "a": a[0] if a else -1, "a_ev": a[1] if a else "", "b": b[0] if b else -1, "b_ev": b[1] if b else "",
-                         "verdict": "分歧" if d in dis else ("抽查" if d in aud else "一致"), "agreed": None if d in dis else fin,
-                         "final": fin, "judge_reason": js[d][1] if d in js else ""}
+            scores[d] = {"name": name, "a": fin if value else -1, "a_ev": value[1] if value else "",
+                         "b": None, "b_ev": "", "verdict": "单审", "agreed": fin, "final": fin}
         cnt = {}
         if issues:
             for i in issues["issues"]:
                 if i["item"] == it["id"]:
                     cnt[i["level_zh"]] = cnt.get(i["level_zh"], 0) + 1
-        done = all(sv["status"] == "done" for sv in slots.values()) and (jr.exists() or not (dis or aud))
+        done = slots["a"]["status"] == "done" and None not in final.values()
         items.append({
             "id": it["id"], "law": "lines", "law_name": c["name"], "color": ITEM_COLOR.get(it["id"], "#888"),
             "scope": [], "checks": c["what"], "how": c.get("limits", "") or ("盲审：只听口播（按播放顺序）" if c.get("blind") else ""),
-            "blind": bool(c.get("blind")), "status": "done" if done else ("failed" if any(sv["status"] == "failed" for sv in slots.values()) else "adjudicating" if all(sv["status"] == "done" for sv in slots.values()) else "pending"),
-            "report": f"reconcile/{it['id']}.md", "prompt": f"items/{it['id']}__a.md",
-            "what": c["what"], "problem": c["why"], "model_why": ("历史双审：保留实际来源与裁决" if len(slot_ids) > 1 else "单审：a 位评分即最终分，不对比、不裁决"),
-            "rubric": [{"id": x[0], "name": x[1], "question": x[2]} for x in c["dims"]] + ([{"id": "R", "name": "复核上一轮", "question": "上一轮本项的问题逐条复核"}] if "R" in dims else []),
-            "slots": slots, "scores": scores, "disputes": dis, "audits": aud, "final_scores": final,
-            "judge": {"runner": historical_runner(models["judge"], "judge") if models.get("judge") else "", "model": models.get("judge", ""), "status": "done" if jr.exists() else ("pending" if len(slot_ids) > 1 else "skipped"),
-                      "dims": dis + aud, "prompt": f"items/{it['id']}__judge.md", "report": f"reports/{it['id']}__judge.md",
-                      "ruling": {d: {"score": v[0], "evidence": v[1]} for d, v in js.items()}},
+            "blind": bool(c.get("blind")), "status": "done" if done else ("failed" if slots["a"]["status"] == "failed" else "pending"),
+            "report": slots["a"]["report"], "prompt": slots["a"]["prompt"],
+            "what": c["what"], "problem": c["why"], "model_why": "独立单审，本人评分即最终分",
+            "rubric": [{"id": x[0], "name": x[1], "question": x[2]} for x in c["dims"]] + ([{"id": "R", "name": "复核上一轮", "question": "上一轮本项的问题逐条复核"}] if "R" in it["dims"] else []),
+            "slots": slots, "scores": scores, "disputes": [], "audits": [], "final_scores": final,
             "findings": {}, "rows": sum(cnt.values()), "ticked_by_list": [s.get("by") or f"{s['model']}/{it['id']}__{sl}" for sl, s in slots.items() if s["status"] == "done"],
         })
     verdict = ros.get("verdict", "")
     data = {
         "version": 5, "kind": "edu_lines",
         "scoring": {"scale": {str(k): v.split("：", 1)[1] for k, v in enumerate(cfg["scoring"][:4])},
-                    "evidence_rule": cfg["scoring"][4], "disagreement": cfg["scoring"][5]},
-        "adjudicator": {"runner": historical_runner(models["judge"], "judge") if models.get("judge") else "", "model": models.get("judge", "")},
+                    "evidence_rule": cfg["scoring"][4]},
         "id": run.name, "chain": f"{topic_dir.name}/lines", "loop": ros["round"], "max_loops": cfg["max_rounds"],
         "parent": ros.get("after") or "", "title": f"{topic_dir.name} · 台词审（口播＋屏幕文字）第 {ros['round']} 轮",
         "target": rel(topic_dir), "episode": topic_dir.name, "stage": "lines", "stage_name": "台词审（口播＋屏幕文字 × 中英）",
         "scenes": [], "created_at": ros.get("created_at", ""), "author": ros.get("author", "Kimi Code"), "known": "",
-        "changes": (run / "previous.md").read_text(encoding="utf-8")[:4000] if (run / "previous.md").exists() else "",
+        "changes": InternalArchive.read_text(run / "previous.md")[:4000] if InternalArchive.exists(run / "previous.md") else "",
         "items": items, "state": ros.get("state", "进行中"), "concluded_at": ros.get("concluded_at", ""),
-        "result": "结果.md" if (run / "结果.md").exists() else "",
+        "result": "结果.md" if InternalArchive.exists(run / "结果.md") else "",
         "verdict": {"result": "可以配音、渲染" if verdict.startswith("通过") else ("不通过" if verdict else ""), "text": verdict},
         "log": ros.get("log", []), "materials": ros.get("materials", {}),
     }
@@ -914,8 +861,8 @@ def now_iso() -> str:
 
 
 def cmd_issues(run: Path) -> Path:
-    """汇总三份报告 → issues.json（每条问题编号 I1…，带处理状态）＋ issues.md。已登记的处理按 key 保留。"""
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    """汇总已签署的独立审稿报告，已处理的问题按 key 保留。"""
+    ros = require_reports(run)
     rows, summary = [], []
     lvl = {k: i for i, k in enumerate(LEVELS)}
     cfg = json.loads(LINE_REVIEW.read_text(encoding="utf-8"))
@@ -923,37 +870,15 @@ def cmd_issues(run: Path) -> Path:
     for it in ros["items"]:
         sc = {}
         for s in slot_ids:
-            t = (run / "reports" / f"{it['id']}__{s}.md").read_text(encoding="utf-8")
+            t = InternalArchive.read_text(run / "reports" / f"{it['id']}__{s}.md")
             sc[s], rr, _ = parse_report(t, it["dims"])
             rows += [dict(r, item=it["id"], src=s) for r in rr]
-        jt = run / "reports" / f"{it['id']}__judge.md"
-        js, rejected = {}, set()
-        if jt.exists():
-            text = jt.read_text(encoding="utf-8")
-            js, jrows, _ = parse_report(text, [], judge=True)
-            rows += [dict(r, item=it["id"], src="judge") for r in jrows]
-            rej = text.split("## 驳回", 1)[1] if "## 驳回" in text else ""
-            # 驳回行如「- a · l39（…）：理由」「- b l03-l07 …：理由」：取开头的审稿位与位置
-            # 驳回行如「- a · l39（…）：理由」：可能驳回问题本身，也可能只驳回某个改写——不自动判驳回，
-            # 只把裁决人的话挂到对应条目上，由作者处理时决定（status=rejected 要用 fix 显式登记）
-            rejected = []
-            for m in re.finditer(r"^-\s*(?:\*\*)?\s*(?:([ab])\s*[·:]?\s*)?([^：:（(「]+)(.*)$", rej, re.M):
-                for tok in re.findall(r"l\d+(?:\s*[-–～~]\s*l?\d+)?|agenda|outro|c_\w+|s\d+", m.group(2)):
-                    rejected.append((m.group(1), tok.replace(" ", ""), (m.group(2) + m.group(3)).strip()))
-        final = {d: (js[d][0] if d in js else min(sc[s][d][0] for s in slot_ids)) for d in it["dims"]}
-        for r in rows:
-            if r["item"] == it["id"] and r["src"] != "judge":
-                notes = [txt for slot, tok, txt in rejected
-                         if slot in (None, r["src"]) and (tok == r["where"].replace(" ", "") or r["where"].startswith(tok))]
-                if notes:
-                    r["judge_note"] = "；".join(dict.fromkeys(notes))
-        summary.append({"item": it["id"], "name": it["name"], "final": final,
-                        "scores": {**{s: {d: sc[s][d][0] for d in it["dims"]} for s in slot_ids},
-                                   "judge": {d: v[0] for d, v in js.items()}}})
+        final = {d: sc["a"][d][0] for d in it["dims"]}
+        summary.append({"item": it["id"], "name": it["name"], "final": final, "scores": {"a": final}})
     num = lambda w: int(m.group(1)) if (m := re.search(r"l(\d+)", w)) else -1
     rows.sort(key=lambda r: (r["item"], num(r["where"]), lvl[r["level"]]))
     jp = run / "issues.json"
-    old = {x["key"]: x for x in json.loads(jp.read_text(encoding="utf-8"))["issues"]} if jp.exists() else {}
+    old = {x["key"]: x for x in json.loads(InternalArchive.read_text(jp))["issues"]} if InternalArchive.exists(jp) else {}
     issues = []
     for i, r in enumerate(rows, 1):
         k = issue_key(r)
@@ -961,14 +886,13 @@ def cmd_issues(run: Path) -> Path:
         issues.append({"id": f"I{i}", "key": k, "item": r["item"], "where": r["where"], "dim": r["dim"], "level_zh": r["level"],
                        "level": UI_LEVEL[r["level"]], "law": "lines", "category": ITEM_NAME.get(r["item"], r["item"]),
                        "dimension": r["dim"], "shots": [r["where"]], "evidence": [r["orig"]] if r["orig"] else [],
-                       "sources": [{"a": "a 位", "b": "b 位", "judge": "裁决人"}[r["src"]]],
+                       "sources": ["a 位"],
                        "fix": r["fix"], "cost": "便宜",
                        "src": r["src"], "orig": r["orig"], "problem": r["issue"], "suggest": r["fix"],
-                       "judge_note": r.get("judge_note", ""),
                        "status": prev.get("status") or "open", "solution": prev.get("solution", ""),
                        "reason": prev.get("reason", ""), "files": prev.get("files", []), "history": prev.get("history", [])})
     data = {"run": run.name, "round": ros["round"], "generated_at": now_iso(), "items": summary, "issues": issues}
-    jp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    InternalArchive.write_text(jp, json.dumps(data, ensure_ascii=False, indent=1))
     p = write_issues_md(run, data)
     write_checklist(run)
     for x in summary:
@@ -993,28 +917,29 @@ def write_issues_md(run: Path, data: dict) -> Path:
     out = [f"# 台词审汇总：{run.name}", "",
            "处理状态：" + " · ".join(f"{STATUS[k]} {v}" for k, v in cnt.items())
            + "（`python tools/edu_review.py fix` 登记；下一轮审稿人按「处理」列逐条复核）", "",
-           "## 各项结论（最终分：双审时裁决过的维度用裁决分，其余取两人较低分；单审即 a 位评分）", "",
+           "## 各项结论（独立审稿人评分）", "",
            "| 项 | 最终分 | 未处理的必改 | 结论 |", "|---|---|---|---|"]
     for x in data["items"]:
         must = sum(1 for i in issues if i["item"] == x["item"] and i["level_zh"] == "必改" and i["status"] == "open")
         out.append(f"| {x['item']} | " + " ".join(f"{d}={v}" for d, v in x["final"].items())
                    + f" | {must} | {'通过' if item_ok(x, issues) else '不通过'} |")
-    out += ["", "## 问题（来源 a；旧双审时 b、judge = 裁决补充）", "",
-            "| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 裁决人意见 | 处理 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    out += ["", "## 问题", "",
+            "| 编号 | 项 | 位置 | 维度 | 级别 | 来源 | 原文 | 问题 | 建议改写 | 处理 |", "|---|---|---|---|---|---|---|---|---|---|"]
     for i in issues:
         h = STATUS[i["status"]] + (f"：{i['solution']}" if i["solution"] else "") + (f"（理由：{i['reason']}）" if i["reason"] else "")
         out.append(f"| {i['id']} | {i['item']} | {i['where']} | {i['dim']} | {i['level_zh']} | {i['src']} | {esc(i['orig'])} | "
-                   f"{esc(i['problem'])} | {esc(i['suggest'])} | {esc(i.get('judge_note', ''))} | {esc(h)} |")
+                   f"{esc(i['problem'])} | {esc(i['suggest'])} | {esc(h)} |")
     p = run / "issues.md"
-    p.write_text("\n".join(out) + "\n", encoding="utf-8")
+    InternalArchive.write_text(p, "\n".join(out) + "\n")
     return p
 
 
 def cmd_fix(run: Path, ids: list[str], item: str | None, where: list[str], status: str, solution: str, reason: str,
             files: list[str]) -> None:
     """登记处理：按编号（--ids I3,I7）或按「项＋位置」（--item screen_zh --where l47）批量登记；驳回的条目只按编号改。"""
+    require_reports(run)
     jp = run / "issues.json"
-    data = json.loads(jp.read_text(encoding="utf-8"))
+    data = json.loads(InternalArchive.read_text(jp))
     hit = []
     for i in data["issues"]:
         by_id = i["id"] in ids
@@ -1026,7 +951,7 @@ def cmd_fix(run: Path, ids: list[str], item: str | None, where: list[str], statu
             hit.append(i["id"])
     if not hit:
         raise SystemExit("没有匹配的问题")
-    jp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    InternalArchive.write_text(jp, json.dumps(data, ensure_ascii=False, indent=1))
     write_issues_md(run, data)
     write_checklist(run)
     print(f"登记 {len(hit)} 条：{', '.join(hit[:40])}{' …' if len(hit) > 40 else ''}")
@@ -1034,8 +959,8 @@ def cmd_fix(run: Path, ids: list[str], item: str | None, where: list[str], statu
 
 def cmd_conclude(run: Path, note: str) -> Path:
     """收轮：结果.md（各项最终分、处理统计、还没处理的问题、结论）＋ roster 状态「已收轮」。"""
-    data = json.loads((run / "issues.json").read_text(encoding="utf-8"))
-    ros = json.loads((run / "roster.json").read_text(encoding="utf-8"))
+    data = json.loads(InternalArchive.read_text(run / "issues.json"))
+    ros = require_reports(run)
     issues = data["issues"]
     open_ = [i for i in issues if i["status"] == "open"]
     passed = [x["item"] for x in data["items"] if item_ok(x, issues) and all(v >= 2 for v in x["final"].values())]
@@ -1055,7 +980,7 @@ def cmd_conclude(run: Path, note: str) -> Path:
     if open_:
         out += ["## 还没处理的问题", ""] + [f"- {i['id']} {i['item']} {i['where']}（{i['level_zh']}）：{i['problem']}" for i in open_]
     p = run / "结果.md"
-    p.write_text("\n".join(out) + "\n", encoding="utf-8")
+    InternalArchive.write_text(p, "\n".join(out) + "\n")
     ros.update(state="已收轮", concluded_at=now_iso(), verdict=verdict)
     (run / "roster.json").write_text(json.dumps(ros, ensure_ascii=False, indent=1), encoding="utf-8")
     write_checklist(run)

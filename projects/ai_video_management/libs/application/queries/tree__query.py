@@ -11,9 +11,6 @@ class TreeQuery:
     def __init__(self, reader: TreeReader) -> None:
         self._reader = reader
 
-    def build(self, lazy: bool = False) -> TreeQdto:
-        return TreeQdto(root=self._reader.build(lazy=lazy))
-
     def index(self) -> TreeQdto:
         return TreeQdto(root=self._reader.index())
 

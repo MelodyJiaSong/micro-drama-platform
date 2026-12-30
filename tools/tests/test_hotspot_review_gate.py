@@ -14,7 +14,7 @@ def write(path, data):
 
 @pytest.fixture
 def packet(tmp_path):
-    series = tmp_path / 'edu_videos/demo'
+    series = tmp_path / 'ai_videos/edu_videos/demo'
     owner = series / '2026-11-28/03_production/t04_event'
     owner.mkdir(parents=True)
     write(series / 'hotspot_tracking.json', {'workflow': 'hotspot-tracking'})
@@ -253,7 +253,7 @@ def test_missing_hotspot_register_blocks_and_other_work_unchanged(packet, tmp_pa
     gate, owner, _, state, _ = packet
     state.unlink()
     with pytest.raises(HotspotReviewError, match='缺少'): gate.check(owner)
-    gate.check(tmp_path / 'edu_videos/math/t01_linear')
+    gate.check(tmp_path / 'ai_videos/edu_videos/math/t01_linear')
     gate.check(tmp_path.parent / 'unrelated/gen.json')
 
 

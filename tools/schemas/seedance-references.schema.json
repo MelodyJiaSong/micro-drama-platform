@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "assetVersion": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Assetversion",
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "plate",
+            "overhead",
+            "blocking",
+            "card",
+            "voice",
+            "firstFrame",
+            "prop",
+            "motion",
+            "continuity",
+            "style",
+            "ambience"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^\\r\\n@]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Character"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "tag": {
+          "pattern": "^@(图片|音频|视频)[1-9][0-9]*$",
+          "title": "Tag",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Role",
+          "type": "string"
+        },
+        "usage": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Usage",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "plate",
+            "layout",
+            "identity",
+            "voice",
+            "frame",
+            "prop",
+            "motion",
+            "continuity",
+            "style",
+            "ambience"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "referenceUse": {
+          "const": "generation-reference",
+          "title": "Referenceuse",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Path",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "emotions": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^\\r\\n@]+$",
+            "type": "string"
+          },
+          "title": "Emotions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset",
+        "assetVersion",
+        "slot",
+        "character",
+        "kind",
+        "tag",
+        "role",
+        "usage",
+        "purpose",
+        "referenceUse",
+        "path",
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "title": "Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inputs"
+  ],
+  "title": "Uploads",
+  "type": "object"
+}

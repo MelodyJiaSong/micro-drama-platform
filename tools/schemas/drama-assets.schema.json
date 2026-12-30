@@ -1,0 +1,959 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "photo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodexPhoto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "subject": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Subject",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "角色",
+            "背景",
+            "道具",
+            "声音",
+            "镜头",
+            "动作",
+            "其他"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video",
+            "geometry",
+            "plan",
+            "archive"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "card",
+            "portrait",
+            "views",
+            "expressions",
+            "voice",
+            "overhead",
+            "blocking",
+            "plate",
+            "prop",
+            "motion",
+            "style",
+            "continuity",
+            "ambience",
+            "firstFrame",
+            "geometry",
+            "plan",
+            "source",
+            "alternate"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "source",
+            "candidate",
+            "current",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "shot": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256",
+        "subject",
+        "category",
+        "title",
+        "kind",
+        "slot",
+        "status",
+        "path",
+        "sources"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Building": {
+      "additionalProperties": false,
+      "description": "一个地点状态一份独立的完整场地文件，区域与机位共用该实例。",
+      "properties": {
+        "site": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Site",
+          "type": "string"
+        },
+        "scene": {
+          "minLength": 1,
+          "title": "Scene",
+          "type": "string"
+        },
+        "state": {
+          "minLength": 1,
+          "title": "State",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "blender": {
+          "$ref": "#/$defs/Link"
+        },
+        "layout": {
+          "$ref": "#/$defs/Link"
+        },
+        "cameras": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-zA-Z0-9_一-龥.-]+$": {
+              "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+              "type": "string"
+            }
+          },
+          "title": "Cameras",
+          "type": "object"
+        }
+      },
+      "required": [
+        "site",
+        "scene",
+        "state",
+        "title",
+        "blender",
+        "layout",
+        "cameras"
+      ],
+      "title": "Building",
+      "type": "object"
+    },
+    "CharacterPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "characterId": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Characterid",
+          "type": "string"
+        },
+        "character": {
+          "minLength": 1,
+          "title": "Character",
+          "type": "string"
+        },
+        "stage": {
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "costume": {
+          "minLength": 1,
+          "title": "Costume",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "card": {
+          "$ref": "#/$defs/Link"
+        },
+        "voice": {
+          "$ref": "#/$defs/Link"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "candidate",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inspection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "portrait": {
+          "$ref": "#/$defs/Link"
+        },
+        "views": {
+          "$ref": "#/$defs/Link"
+        },
+        "expressions": {
+          "$ref": "#/$defs/Link"
+        },
+        "angles": {
+          "items": {
+            "enum": [
+              "正面",
+              "侧面",
+              "背面"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Angles",
+          "type": "array"
+        },
+        "emotions": {
+          "items": {
+            "enum": [
+              "开心",
+              "悲伤",
+              "愤怒"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Emotions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "characterId",
+        "character",
+        "stage",
+        "costume",
+        "version",
+        "card",
+        "voice",
+        "status",
+        "portrait",
+        "views",
+        "expressions",
+        "angles",
+        "emotions"
+      ],
+      "title": "CharacterPackage",
+      "type": "object"
+    },
+    "CodexPhoto": {
+      "additionalProperties": false,
+      "description": "原生高清横图。多轮改稿锚定本实例正向原图，状态变化逐角度追溯到同一空间的基准定装。",
+      "properties": {
+        "provider": {
+          "const": "codex_imagegen",
+          "title": "Provider",
+          "type": "string"
+        },
+        "operation": {
+          "const": "image_gen",
+          "title": "Operation",
+          "type": "string"
+        },
+        "requestId": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "instance": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Instance",
+          "type": "string"
+        },
+        "view": {
+          "enum": [
+            "正向",
+            "反向",
+            "侧向",
+            "广角空间总览",
+            "俯视布局"
+          ],
+          "title": "View",
+          "type": "string"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "多轮改稿的初始正向图。回执中的实际输入须全部按顺序登记在 sources。"
+        },
+        "stateSource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "仅同场地同空间的状态变化可用。须与基准实例当前同角度定装及生成回执首图完全一致。"
+        },
+        "cameraSource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "同实例、同一房间的其他机位首图，只能从主机位当前正向原图换角度，禁止另画一处空间。"
+        },
+        "width": {
+          "minimum": 1280,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 720,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "operation",
+        "requestId",
+        "instance",
+        "view",
+        "width",
+        "height"
+      ],
+      "title": "CodexPhoto",
+      "type": "object"
+    },
+    "DraftPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "characterId": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Characterid",
+          "type": "string"
+        },
+        "character": {
+          "minLength": 1,
+          "title": "Character",
+          "type": "string"
+        },
+        "stage": {
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "costume": {
+          "minLength": 1,
+          "title": "Costume",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "const": "pending",
+          "title": "Status",
+          "type": "string"
+        },
+        "portrait": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "views": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "characterId",
+        "character",
+        "stage",
+        "costume",
+        "version",
+        "status",
+        "portrait",
+        "views",
+        "voice"
+      ],
+      "title": "DraftPackage",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "current"
+          }
+        }
+      },
+      "properties": {
+        "instance": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Instance",
+          "type": "string"
+        },
+        "layout": {
+          "$ref": "#/$defs/Link"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inspection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deck": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Deck",
+          "type": "string"
+        },
+        "card": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Card",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "master": {
+          "$ref": "#/$defs/Link"
+        },
+        "views": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "五张独立高清 Codex 原图，禁止 Blender 截图、渲染和衍生图。待补项填 null，缺一禁止验收。",
+          "maxProperties": 5,
+          "minProperties": 5,
+          "propertyNames": {
+            "enum": [
+              "正向",
+              "反向",
+              "侧向",
+              "广角空间总览",
+              "俯视布局"
+            ]
+          },
+          "required": [
+            "正向",
+            "反向",
+            "侧向",
+            "广角空间总览",
+            "俯视布局"
+          ],
+          "title": "Views",
+          "type": "object"
+        },
+        "materials": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Materials",
+          "type": "array"
+        },
+        "anchors": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Anchors",
+          "type": "array"
+        },
+        "blender": {
+          "$ref": "#/$defs/Link"
+        },
+        "simulation": {
+          "enum": [
+            "待建",
+            "粗模",
+            "已校准",
+            "受限"
+          ],
+          "title": "Simulation",
+          "type": "string"
+        },
+        "limitations": {
+          "minLength": 1,
+          "title": "Limitations",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "current",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "area": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Area",
+          "type": "string"
+        },
+        "areaTitle": {
+          "minLength": 1,
+          "title": "Areatitle",
+          "type": "string"
+        },
+        "variants": {
+          "patternProperties": {
+            "^[a-zA-Z0-9_一-龥.-]+$": {
+              "$ref": "#/$defs/SpaceState"
+            }
+          },
+          "title": "Variants",
+          "type": "object"
+        }
+      },
+      "required": [
+        "instance",
+        "layout",
+        "deck",
+        "card",
+        "title",
+        "master",
+        "views",
+        "materials",
+        "anchors",
+        "blender",
+        "simulation",
+        "limitations",
+        "status",
+        "area",
+        "areaTitle"
+      ],
+      "then": {
+        "properties": {
+          "views": {
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "title": "Environment",
+      "type": "object"
+    },
+    "Inspection": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Link"
+        },
+        "fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reviewer",
+        "evidence",
+        "fingerprint"
+      ],
+      "title": "Inspection",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "SpaceState": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "current"
+          }
+        }
+      },
+      "properties": {
+        "instance": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Instance",
+          "type": "string"
+        },
+        "layout": {
+          "$ref": "#/$defs/Link"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inspection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deck": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Deck",
+          "type": "string"
+        },
+        "card": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Card",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "master": {
+          "$ref": "#/$defs/Link"
+        },
+        "views": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "五张独立高清 Codex 原图，禁止 Blender 截图、渲染和衍生图。待补项填 null，缺一禁止验收。",
+          "maxProperties": 5,
+          "minProperties": 5,
+          "propertyNames": {
+            "enum": [
+              "正向",
+              "反向",
+              "侧向",
+              "广角空间总览",
+              "俯视布局"
+            ]
+          },
+          "required": [
+            "正向",
+            "反向",
+            "侧向",
+            "广角空间总览",
+            "俯视布局"
+          ],
+          "title": "Views",
+          "type": "object"
+        },
+        "materials": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Materials",
+          "type": "array"
+        },
+        "anchors": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Anchors",
+          "type": "array"
+        },
+        "blender": {
+          "$ref": "#/$defs/Link"
+        },
+        "simulation": {
+          "enum": [
+            "待建",
+            "粗模",
+            "已校准",
+            "受限"
+          ],
+          "title": "Simulation",
+          "type": "string"
+        },
+        "limitations": {
+          "minLength": 1,
+          "title": "Limitations",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "current",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "instance",
+        "layout",
+        "deck",
+        "card",
+        "title",
+        "master",
+        "views",
+        "materials",
+        "anchors",
+        "blender",
+        "simulation",
+        "limitations",
+        "status"
+      ],
+      "then": {
+        "properties": {
+          "views": {
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "title": "SpaceState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "buildings": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_一-龥.-]+$": {
+          "$ref": "#/$defs/Building"
+        }
+      },
+      "title": "Buildings",
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": "drama-assets/v2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "environments": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_一-龥.-]+$": {
+          "$ref": "#/$defs/Environment"
+        }
+      },
+      "title": "Environments",
+      "type": "object"
+    },
+    "drama": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Drama",
+      "type": "string"
+    },
+    "packages": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CharacterPackage"
+          },
+          {
+            "$ref": "#/$defs/DraftPackage"
+          }
+        ]
+      },
+      "title": "Packages",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "drama",
+    "packages",
+    "assets"
+  ],
+  "title": "Registry",
+  "type": "object"
+}

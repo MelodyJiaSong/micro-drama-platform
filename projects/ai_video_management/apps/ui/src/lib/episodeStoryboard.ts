@@ -1,8 +1,8 @@
 /** 故事板审阅（follow-up 336）：剧页按场列出每镜最新的首帧图，给出片前最后一轮人工 review。
- *  图只认 `scenes/sN/shots/stN/planning/stN_first_frame.png`（后端 `first_frames` 给路径与修改时间）；
- *  `planning/_r1`、`_r2`、`_v2_old` 等旧版和 `_obsolete/` 下的旧镜组板、旧场故事板一律不当现行图。 */
+ *  图只认 `scenes/<分集_场>/shots/stN/planning/stN_first_frame.png`（后端 `first_frames` 给路径与修改时间）；
+ *  `planning/_r1`、`_r2`、`_v2_old` 等旧版和 `_obsolete/` 下的旧图一律不当现行图。 */
 import type { ReviewRunSummary } from "../api";
-import type { EpisodeWorkflow, FilmingScene } from "./episodeWorkflow";
+import type { EpisodeWorkflow, FilmingScene, PromptScene } from "./episodeWorkflow";
 
 export interface FirstFrame { path: string; mtime: number; prompt: string }
 export interface DialogueLine { speaker: string; direction: string; text: string }
@@ -39,10 +39,12 @@ export function dialogueLines(dialogue: string): DialogueLine[] {
   });
 }
 
-/** 场按分镜（filming.json）里的顺序——就是故事顺序（如 s1 s2 s3 s4 s8 s5 s6 s7），镜头按场内顺序。 */
+/** 场次和镜头按分集主版顺序展示。 */
 export function storyboardScenes(workflow: EpisodeWorkflow): StoryboardScene[] {
   const episodePath = workflow.episode_path;
   const filming = (workflow.modules.find(m => m.id === "filming")?.content.scenes || []) as FilmingScene[];
+  const inputs = (workflow.modules.find(m => m.id === "prompts")?.content.scenes || []) as PromptScene[];
+  const prompts = new Map(inputs.flatMap(scene => scene.shots.map(shot => [shot.id, shot.promptPath] as const)));
   return filming.map(scene => ({
     id: scene.id, location: scene.location, time: scene.time, purpose: scene.purpose,
     total: scene.shots.reduce((sum, shot) => sum + (Number(shot.duration) || 0), 0),
@@ -55,7 +57,7 @@ export function storyboardScenes(workflow: EpisodeWorkflow): StoryboardScene[] {
         id: shot.id, key, duration: shot.duration, cast: shot.cast || [], dialogue: dialogueLines(shot.dialogue),
         action: shot.action || "", beats: shot.beats || "", camera: shot.camera || "", blocking: shot.blocking || "",
         image: current ? { path: frame!.path, mtime: frame!.mtime } : null,
-        framePrompt: frame?.prompt || "", packPrompt: workflow.packs?.[key]?.prompt || "", shotDir,
+        framePrompt: frame?.prompt || "", packPrompt: prompts.get(key) || "", shotDir,
       };
     }),
   }));

@@ -1,16 +1,15 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { FILMING_KNOWLEDGE_PATH, WORKFLOW_MODULES, WORKFLOW_PATH, workflowGroups } from "../lib/workflowData";
-import { numberedTitle } from "../lib/globalWorkflow";
+import { FILMING_SHOTS_SOURCE, WORKFLOW_MODULES, WORKFLOW_PATH, workflowGroups } from "../lib/workflowData";
+import { globalSourceUrl, numberedTitle } from "../lib/globalWorkflow";
 import { useGlobalWorkflow } from "./GlobalWorkflowContext";
 import "./EpisodeWorkflowPage.css";
 import { GlobalWorkflowOverview } from "./GlobalWorkflowPage";
 
 export function WorkflowPage(): JSX.Element {
-  const { module: moduleId, storySection } = useParams();
+  const { module: moduleId } = useParams();
   const { catalog } = useGlobalWorkflow();
   const selected = WORKFLOW_MODULES.find(module => module.id === moduleId);
   if (moduleId && !selected) return <Navigate to={WORKFLOW_PATH} replace />;
-  if (storySection) return <Navigate to={`${WORKFLOW_PATH}/${moduleId}`} replace />;
   if (selected?.id === "story") return <div className="episode-workflow" aria-label="故事创作" />;
   const modules = selected ? [selected] : [];
   const title = (selected ? numberedTitle(workflowGroups(catalog).find(group => group.id === selected.id) || selected) : "全局工作流");
@@ -22,7 +21,7 @@ export function WorkflowPage(): JSX.Element {
         <span className="workflow-step">0{WORKFLOW_MODULES.indexOf(module) + 1}</span><h2>{module.title}</h2>
         {module.placeholder ? <span className="workflow-status empty">待设计</span> : null}<p>{module.purpose}</p>
         <dl><dt>输入</dt><dd>{module.input}</dd><dt>输出</dt><dd>{module.output}</dd></dl>
-        {module.id === "filming" ? <Link to={FILMING_KNOWLEDGE_PATH}>全局知识：镜头（shot） →</Link> : null}
+        {module.id === "filming" ? <Link to={globalSourceUrl(FILMING_SHOTS_SOURCE)}>全局知识：镜头（shot） →</Link> : null}
       </section>)}
     </div> : null}
     <p className="workflow-rule">{selected ? "先确定上游版本，再开始下游。上游改变，下游保留并标记待更新。" : "按目录编号识别全局输入；编号连续、改标题不变，实际使用版本以 run 保存的内容与指纹为准。"}</p>

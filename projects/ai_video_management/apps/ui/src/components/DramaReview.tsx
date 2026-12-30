@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { fetchFile, mediaUrl } from "../api";
 import type { Continuity } from "../lib/continuity";
 import type { Capture } from "../lib/gameCapture";
@@ -8,9 +8,10 @@ import { useFileChanges } from "../lib/fileEvents";
 import { EpisodeFilmPreview } from "./EpisodeFilmPreview";
 import { ShotCard } from "./EpisodeStoryboard";
 import type { Board } from "./StoryboardPreviewPage";
-import GameCapturePage from "./gameCapture/GameCapturePage";
 import "./EpisodePreviewPage.css";
 import "./DramaReview.css";
+
+const GameCapturePage = lazy(() => import("./gameCapture/GameCapturePage"));
 
 interface Props {
   book: Continuity;
@@ -39,7 +40,9 @@ export default function DramaReview({ book, drama, game, onCapture }: Props) {
     {visited && <div hidden={game} className="dr-board">
       <ReviewBoard book={book} drama={drama} player={player} visible={!game} />
     </div>}
-    {game && <GameCapturePage embedded onCapture={onCapture} />}
+    {game && <Suspense fallback={<p role="status">正在加载游戏素材…</p>}>
+      <GameCapturePage embedded onCapture={onCapture} />
+    </Suspense>}
   </div>;
 }
 
@@ -93,6 +96,30 @@ function ReviewBoard({ book, drama, player, visible }: Pick<Props, "book" | "dra
       }),
     }));
   }, [data]);
+  // Browser lazy loading can fetch dozens of full-size frames outside the
+  // scrolling rail. Share one observer and keep visited thumbnails on screen.
+  useEffect(() => {
+    const rail = list.current;
+    if (!rail || !visible || error) return;
+    const images = rail.querySelectorAll<HTMLImageElement>("img[data-frame]");
+    const load = (image: HTMLImageElement) => {
+      const src = image.dataset.frame;
+      if (src && image.getAttribute("src") !== src) image.src = src;
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      images.forEach(load);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        load(entry.target as HTMLImageElement);
+        observer.unobserve(entry.target);
+      }
+    }, {root: rail, rootMargin: "350px 0px"});
+    images.forEach(image => observer.observe(image));
+    return () => observer.disconnect();
+  }, [scenes, visible, error]);
   useEffect(() => {
     if (!visible) return;
     const box = list.current;
@@ -141,7 +168,7 @@ function ReviewBoard({ book, drama, player, visible }: Pick<Props, "book" | "dra
               className="dr-shot" aria-current={index === current ? "step" : undefined}
               aria-label={"从第 " + (n + 1) + " 场 " + shot.id + " 播放 · " + title}
               onClick={() => { if (cue) play(cue.t); }}>
-              <span className="dr-thumb">{shot.reviewOnly && <b className="sb-thumb-label">仅供审看</b>}{image && <img loading="lazy" alt="" src={mediaUrl(image, data.revision)} />}
+              <span className="dr-thumb">{shot.reviewOnly && <b className="sb-thumb-label">仅供审看</b>}{image && <img key={mediaUrl(image, data.revision)} decoding="async" alt="" data-frame={mediaUrl(image, data.revision)} />}
                 <small>{cue ? clock(cue.t) : "待补"}</small></span>
               <span className="dr-blurb"><strong><em>{shot.id}</em>{title}</strong>
                 <span>{shot.dialogue.map(line => line.text).join(" ") || shot.action}</span></span>

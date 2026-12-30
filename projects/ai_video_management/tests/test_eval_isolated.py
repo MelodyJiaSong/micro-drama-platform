@@ -31,6 +31,13 @@ def test_every_enabled_input_matches_reviewed_packet_only():
     assert len(prompts) == 1
 
 
+def test_blind_prompt_preserves_cut_timing_without_example_answers():
+    rule = isolate.text_rule()
+    assert "同一瞬间" in rule and "中间可用时间为零" in rule
+    assert "过渡动作" in rule
+    assert not any(hint in rule for hint in ("TC-0061", "旅客", "插袋", "抱胸", "裤袋"))
+
+
 def test_no_visual_or_unapproved_fallback():
     with pytest.raises(blind.Blocked):
         runner.prepare("TC-0004")

@@ -2,6 +2,8 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DramaPage } from "../src/components/DramaPage";
+// Resolve the real lazy page before testing the import and reload sequence.
+import "../src/components/EpisodeWorkflowPage";
 import { Home } from "../src/components/Home";
 import { Sidebar } from "../src/components/Sidebar";
 import { importFromDownloads } from "../src/api";
@@ -18,7 +20,8 @@ const tree: TreeNode = {
   type: "section", name: "root", path: "", children: [{
     type: "section", name: "AI Videos", path: "", children: [
       { type: "directory", name: "new_drama", path: "ai_videos/new_drama", is_drama: true, workflow: "three-module-v1", display_name: "新剧",
-        children: [{ type: "directory", name: "2_世界观人设", path: "ai_videos/new_drama/2_世界观人设", display_name: "1_资产库", children: [] }] },
+        children: [{ type: "file", name: "asset_library", path: "ai_videos/new_drama/stages/continuity/library",
+          display_name: "1_资产库", navigation_href: "/asset-library?drama=new_drama" }] },
       { type: "directory", name: "old_drama", path: "ai_videos/old_drama", is_drama: true, obsolete: true, obsolete_note: OLD_NOTE, display_name: "旧剧",
         children: [{ type: "file", name: "OBSOLETE.md", path: OLD_NOTE }] },
       { type: "series", name: "old_series", path: "ai_videos/old_series", obsolete: true, obsolete_note: SERIES_NOTE, display_name: "旧系列",
@@ -59,12 +62,22 @@ function row(container: HTMLElement, path: string): HTMLElement {
 describe("obsolete badge in the sidebar", () => {
   it("marks obsolete dramas, series and inherited members, and nothing else", () => {
     const { container } = render(<MemoryRouter><Sidebar tree={tree} currentPath="" onSelect={() => {}} /></MemoryRouter>);
+    fireEvent.click(screen.getByText("AI Videos"));
     expect(within(row(container, "ai_videos/old_drama")).getByText("已过时")).toHaveAttribute("title", `已过时 — 说明见 ${OLD_NOTE}`);
     expect(within(row(container, "ai_videos/old_series")).getByText("已过时")).toBeInTheDocument();
     expect(within(row(container, "ai_videos/new_drama")).queryByText("已过时")).toBeNull();
     // A series member inherits its series' mark.
     fireEvent.click(within(row(container, "ai_videos/old_series")).getByRole("button", { name: "Expand" }));
     expect(within(row(container, "ai_videos/old_series/ep1")).getByText("已过时")).toHaveAttribute("title", `已过时 — 说明见 ${SERIES_NOTE}`);
+  });
+
+  it.each([false, true])("keeps project shortcuts out of the global sidebar (collapsed=%s)", collapsed => {
+    render(<MemoryRouter><Sidebar tree={tree} currentPath="" onSelect={() => {}} collapsed={collapsed} /></MemoryRouter>);
+    expect(screen.queryByRole("button", { name: /返回首页|打开发布中心|请求日志|视频生成清单|查看选题调研/ })).toBeNull();
+    expect(screen.queryByTitle("资产库")).toBeNull();
+    expect(screen.queryByRole("button", { name: /^资产库/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Seedance 输入" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "公共资产库" })).toBeNull();
   });
 
   it("drops the old library and project-type affordances", () => {
@@ -75,7 +88,7 @@ describe("obsolete badge in the sidebar", () => {
 });
 
 describe("drama page", () => {
-  it("keeps 导入 and 角色画廊 on a six-module drama's landing page", async () => {
+  it("keeps 导入 and the single asset library on a six-module drama's landing page", async () => {
     vi.mocked(importFromDownloads).mockResolvedValue(importResult);
     const onChange = vi.fn();
     dramaPage("drama=ai_videos%2Fnew_drama", onChange);
@@ -84,17 +97,18 @@ describe("drama page", () => {
     fireEvent.click(screen.getByRole("button", { name: "📥 导入" }));
     await waitFor(() => expect(onChange).toHaveBeenCalled());
     expect(importFromDownloads).toHaveBeenCalledWith("ai_videos/new_drama");
-    fireEvent.click(screen.getByRole("button", { name: "🎭 角色画廊" }));
-    expect(screen.getByTestId("location")).toHaveTextContent("/characters?drama=ai_videos%2Fnew_drama");
+    fireEvent.click(screen.getByRole("button", { name: "资产库" }));
+    expect(screen.queryByText(/角色画廊|资产总览/)).toBeNull();
+    expect(screen.getByTestId("location")).toHaveTextContent("/asset-library?drama=new_drama");
   });
 
   it("keeps both entries above the episode workflow and reloads it after an import", async () => {
     vi.mocked(loadWorkflow).mockResolvedValue({ episode_path: "ai_videos/new_drama/episodes/ep01", shot_keys: {}, modules: [] } as unknown as EpisodeWorkflow);
     vi.mocked(importFromDownloads).mockResolvedValue(importResult);
     dramaPage("drama=ai_videos%2Fnew_drama&module=prompts&episode=ep01");
-    expect(await screen.findByText(/创作工作台/)).toBeInTheDocument();
-    expect(loadWorkflow).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: "🎭 角色画廊" })).toBeInTheDocument();
+    expect(await screen.findByText(/单集制作/)).toBeInTheDocument();
+    await waitFor(() => expect(loadWorkflow).toHaveBeenCalledTimes(1));
+    expect(screen.getByRole("button", { name: "资产库" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "📥 导入" }));
     await waitFor(() => expect(loadWorkflow).toHaveBeenCalledTimes(2));
     expect(importFromDownloads).toHaveBeenCalledWith("ai_videos/new_drama");

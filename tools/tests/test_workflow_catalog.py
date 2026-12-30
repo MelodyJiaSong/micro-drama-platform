@@ -5,6 +5,19 @@ from pathlib import Path
 from tools.workflow_catalog import metadata_problems, plan
 
 
+def test_every_shared_schema_is_listed_once_under_its_validator():
+    import json
+
+    root = Path(__file__).resolve().parents[2]
+    data = json.loads((root / ".agents/references/project/workflow_catalog.json").read_bytes())
+    files = {p.relative_to(root).as_posix() for p in (root / "tools/schemas").glob("*.schema.json")}
+    rows = [row for row in data["sources"] if row.get("view") == "schema"]
+    assert len(rows) == len(files) and {row["path"] for row in rows} == files
+    sources = {row["path"] for row in data["sources"]}
+    for row in rows:
+        assert row["parent"] in sources and (root / row["parent"]).is_file(), row["path"]
+
+
 def catalog() -> dict:
     return {
         "categories": [{"id": "ai", "number": "1"}],

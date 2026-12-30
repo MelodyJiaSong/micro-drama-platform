@@ -1,16 +1,13 @@
 # -*- coding: utf-8 -*-
-"""六模块剧（workflow.json: three-module-v1）的镜头查询：镜头目录 ↔ filming.json 的场与镜、出场人物 ↔ 人物卡、人偶颜色。
+"""分集、场和镜的唯一读取入口。以主版镜序、逐镜选包和正式输入绑定为准。
 
-不 import bpy，overhead / previz / 资料包工具与 Blender 侧共用（一个名字只在这里定义一次）。
-
-镜头目录：`{剧}/episodes/epNN/scenes/sN/shots/stN/`；镜头 key：`ep1_s4_st2`（集号不补零）。
-出场人物 `cast` 写资产键：换装阶段 `c1-1`（人物卡 c1_Aaron 下的 c1-1_*）或人物卡本身 `c14`；怪物 `m7`。
-人偶颜色：剧 `workflow.json` 的 `figure_colors`（人物卡号 → 颜色名，如 {"c1": "蓝"}）；overhead 图、previz 人偶与 prompt 的
-颜色说明都读这一张表，所以同一个人在所有镜、所有参考里颜色一样。没登记的按卡号从 FALLBACK 里顺延。
+分镜文件归档于 _internal/scene_shots，选包表给出 productionKey。
+实拍条和本机走位资料放在 scenes/<分集_场>/shots/<镜号>/。
 """
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -39,45 +36,179 @@ class ShotError(Exception):
 
 def drama_root(path: Path) -> Path:
     for d in (path, *path.parents):
-        if (d / WORKFLOW).is_file() and (d / SETTINGS).is_dir():
+        if d.parent.name == "episodes" and (d / "_internal/scene_assets.json").is_file():
+            return d.parent.parent
+        if (d / "_internal/asset_registry.json").is_file():
             return d
-    raise ShotError("%s 往上找不到六模块剧目录（没有 workflow.json + 2_世界观人设/）" % path)
+    raise ShotError(f"{path} 找不到已登记的分集或剧级资产库")
 
 
 def is_episode_shot(shot_dir: Path) -> bool:
-    """新布局：…/episodes/epNN/scenes/sN/shots/stN。"""
+    """新布局：…/episodes/epNN/scenes/<分集_场>/shots/stN。"""
     p = shot_dir.resolve()
     return (re.fullmatch(r"st\d+", p.name) is not None and p.parent.name == "shots"
-            and re.fullmatch(r"s\d+", p.parent.parent.name) is not None and p.parents[2].name == "scenes"
+            and re.fullmatch(r"[A-Za-z0-9_-]+_s[1-9]\d*", p.parent.parent.name) is not None and p.parents[2].name == "scenes"
             and re.fullmatch(r"ep\d+", p.parents[3].name) is not None)
 
 
 def settings(drama: Path) -> dict:
+    if not (drama / WORKFLOW).is_file():
+        return {}
     data = json.loads((drama / WORKFLOW).read_text(encoding="utf-8"))
     return data if isinstance(data, dict) else {}
 
 
+def _formal_inputs(ep: Path, key: str, scene, root: Path, *, navigation: bool) -> tuple[dict, list[Path]]:
+    """Project the same bound file as seedance_audit. An unbound draft cannot grant a release."""
+    def original(path, expected):
+        blob = path.read_bytes()
+        if hashlib.sha256(blob).hexdigest() != expected:
+            raise ValueError(f"{key} 正式输入文件或提示词版本已变化")
+        return blob
+
+    binding = ep / "_internal/scene_reviews" / key / "shot_inputs.json"
+    if not binding.resolve().is_relative_to(ep):
+        raise ValueError(f"{key} 正式输入绑定越界")
+    if not binding.exists():
+        return {}, []
+    link = json.loads(binding.read_bytes())
+    source = (root / link["source"]).resolve()
+    if (not source.is_relative_to(ep) or not source.is_relative_to((ep / "previews").resolve())
+            or source.name not in {"preview.json", "audio_preview.json"}):
+        raise ValueError(f"{key} 正式输入文件或版本不符")
+    inputs = json.loads(original(source, link["sha256"]))
+    groups = inputs["seedance"]["groups"]
+    expected = [shot.productionKey for shot in scene.shots]
+    if ([g["id"] for g in groups] != expected or
+            [(i["chapter"], i["shot"]) for i in inputs["items"]] !=
+            [(key.removeprefix(scene.part + "_"), shot.id) for shot in scene.shots]):
+        raise ValueError(f"{key} 正式输入与主版镜序不一致")
+    files = [binding, source]
+    mapped = {}
+    for pos, group in enumerate(groups, 1):
+        for entry in [group, *group.get("alternatives", [])]:
+            prompt = (root / entry["promptPath"]).resolve()
+            if (not prompt.is_relative_to(source.parent) or prompt.suffix.lower() != ".txt"
+                    or len(entry["shots"]) != 1 or entry["shots"][0]["part"] != scene.part
+                    or entry["shots"][0]["item"] != pos or len(entry["promptSpec"]["shots"]) != 1):
+                raise ValueError(f"{key} Prompt 原文或分集不符")
+            content = original(prompt, entry["promptSha256"])
+            if navigation and entry is group:
+                group = {**group, "originalText": content.decode("utf-8"),
+                         "promptPath": prompt.relative_to(root).as_posix()}
+            files.append(prompt)
+        mapped[group["id"]] = group
+    return mapped, files
+
+
+def _selected_shot(row, selection, by_package, assets, group, fps):
+    """Read the primary storyboard and enrich it with the exact selected package and prompt."""
+    spec = dict(row)
+    cast, cards = {}, {}
+    for name, pack_id in selection.characterPackages.items():
+        pack = by_package.get(pack_id)
+        if not pack or pack.character != name:
+            raise ValueError(f"{selection.productionKey} 人物与选包不符：{name} {pack_id}")
+        cast[pack.characterId] = name
+        card = getattr(pack, "card", None)
+        cards[pack.characterId] = dict(package=pack.id, version=pack.version,
+                                       path=assets[card.id].path if card else None,
+                                       sha256=card.sha256 if card else None)
+    spec.update(id=selection.id, cast=list(cast), cast_names=cast, cast_cards=cards,
+                characterPackages=selection.characterPackages,
+                environment=selection.environment.home, productionKey=selection.productionKey)
+    spec.setdefault("action", row.get("detail") or row.get("title", ""))
+    spec.setdefault("dialogue", row.get("subtitle", ""))
+    if fps and "start" in row and "end" in row:
+        spec.setdefault("duration", round((row["end"] - row["start"]) / fps, 3))
+    if group:
+        if "originalText" in group:
+            spec["promptText"] = group["originalText"]
+        shot = group["promptSpec"]["shots"][0]
+        beats = "\n".join(f"{b['startMs'] / 1000:g}–{b['endMs'] / 1000:g}秒 {b['movement']} {b['action']}"
+                          for b in shot["beats"])
+        spec.update(duration=group["seconds"], promptPath=group["promptPath"], inputs=group["inputs"],
+                    alternatives=group.get("alternatives", []), blocking=shot["positions"], beats=beats,
+                    camera=shot["camera"], lighting=shot["light"],
+                    promptDialogue=[f"{r['speaker']}：{r['words']}" for r in shot["dialogue"]])
+    return spec
+
+
+def scene_index(ep: Path):
+    from tools import scene_assets
+
+    ep = ep.resolve()
+    for path in [ep / scene_assets.FILE, ep / "_internal/scene_shots",
+                 ep / "_internal/scene_shots/index.json", ep / "_internal/scene_shots/series.json"]:
+        if not path.resolve().is_relative_to(ep):
+            raise ValueError("分集索引超出本集目录")
+    doc = scene_assets.load(ep)
+    scene_assets.check_coverage(ep, doc)
+    return doc
+
+
+def read_episode(ep: Path, selected: list[str] | None = None, *, root: Path = REPO,
+                 navigation: bool = False, include_inputs: bool = True) -> dict:
+    """Return the primary timeline with exact bindings. Navigation never grants production approval."""
+    from tools import asset_registry, scene_assets
+
+    ep = ep.resolve()
+    doc = scene_index(ep)
+    order = list(doc.scenes)
+    scenes, files, problems = {}, {}, {}
+    wanted = set(order if selected is None else selected)
+    if not wanted or wanted - doc.scenes.keys():
+        raise ValueError("审查范围必须是已登记的分集场号：" + "、".join(sorted(wanted - doc.scenes.keys())))
+    packages, assets = {}, {}
+    if any(shot.characterPackages for key in wanted for shot in doc.scenes[key].shots):
+        read_registry = asset_registry.navigation_registry if navigation else asset_registry.registry
+        owner = ep.parent.parent
+        if not (owner / asset_registry.CATALOG).resolve().is_relative_to(owner):
+            raise ValueError("资产登记越界")
+        reg = read_registry(owner)
+        packages = {p.id: p for p in reg.packages}
+        assets = {a.id: a for a in reg.assets}
+    series_file = ep / "_internal/scene_shots/series.json"
+    series_index = json.loads(series_file.read_bytes()) if series_file.is_file() else None
+    for key in order:
+        if key not in wanted:
+            continue
+        scene = doc.scenes[key]
+        sheet = scene_assets.check_sheet(ep, key, scene, series_index=series_index)
+        primary = sheet.get("variants", [sheet])[0]
+        groups, sources = {}, []
+        if include_inputs:
+            try:
+                groups, sources = _formal_inputs(ep, key, scene, root, navigation=navigation)
+            except (OSError, KeyError, IndexError, TypeError, ValueError) as exc:
+                if not navigation:
+                    raise
+                problems[key] = f"正式输入不可用。{exc}"
+        files[key] = [ep / "_internal/scene_shots" / scene.sheet, *sources]
+        shots = [_selected_shot(row, shot, packages, assets, groups.get(shot.productionKey), sheet.get("fps"))
+                 for row, shot in zip(primary["shots"], scene.shots, strict=True)]
+        scenes[key] = dict(id=key, title=scene.title, location=primary.get("location", scene.stage.instance),
+                           time=primary.get("time", ""), purpose=primary.get("purpose", scene.title),
+                           selection=scene.model_dump(mode="json"), shots=shots)
+    return {"scenes": scenes, "order": order, "sources": files, "problems": problems}
+
+
 def episode_shot(shot_dir: Path) -> dict:
-    """{key, ep_dir, scene, shot}：scene / shot 是 filming.json 里那一场、那一镜的原样字典。"""
     p = shot_dir.resolve()
     if not is_episode_shot(p):
-        raise ShotError("%s 不是 episodes/epNN/scenes/sN/shots/stN 镜头目录" % p)
-    ep_dir = p.parents[3]
-    doc = json.loads((ep_dir / "filming.json").read_text(encoding="utf-8"))
-    for scene in doc["content"]["scenes"]:
-        if scene["id"] != p.parent.parent.name:
-            continue
-        for shot in scene["shots"]:
-            if shot["id"] == p.name:
-                key = "ep%d_%s_%s" % (int(ep_dir.name[2:]), scene["id"], shot["id"])
-                return {"key": key, "ep_dir": ep_dir, "scene": scene, "shot": shot}
-    raise ShotError("filming.json 里没有 %s/%s" % (p.parent.parent.name, p.name))
+        raise ShotError(f"{p} 缺分集、场号或镜号")
+    ep, sid = p.parents[3], p.parent.parent.name
+    scene = read_episode(ep, [sid])["scenes"][sid]
+    for shot in scene["shots"]:
+        if shot["id"] == p.name:
+            return dict(key=shot["productionKey"], ep_dir=ep, scene=scene, shot=shot)
+    raise ShotError(f"未登记镜头 {sid}/{p.name}")
 
 
 def episode_shot_dirs(ep_dir: Path) -> list[Path]:
-    """按 filming.json 的播放顺序列出本集每个镜头目录（目录不存在也列出，由调用方报缺）。"""
-    doc = json.loads((ep_dir / "filming.json").read_text(encoding="utf-8"))
-    return [ep_dir / "scenes" / sc["id"] / "shots" / st["id"] for sc in doc["content"]["scenes"] for st in sc["shots"]]
+    """按主版顺序列出所有已登记镜头，尚未创建的目录也列出。"""
+    return [ep_dir / "scenes" / key / "shots" / shot.id
+            for key, scene in scene_index(ep_dir).scenes.items() for shot in scene.shots]
 
 
 def _child(parent: Path, prefix: str) -> Path | None:

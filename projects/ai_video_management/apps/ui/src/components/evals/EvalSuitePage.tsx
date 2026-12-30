@@ -34,23 +34,19 @@ export function EvalSuitePage(): JSX.Element {
   const module = EVAL_MODULES.find(item => item.id === moduleId);
   if (moduleId === "isolated") return <EvalIsolated id={caseId} />;
   if (pathname === "/evals/flow") return <EvalFlow />;
-  if (moduleId === "target") return <Navigate to={`${EVAL_ROOT}/runner`} replace />;
-  if (moduleId === "grader") return <Navigate to={FIRST_TEST_CASE.path} replace />;
   if (moduleId && !module) return <Navigate to={EVAL_ROOT} replace />;
   if (moduleId === "runner") return <article className="test-case-page">
     <header className="eval-run-heading"><h1>Runner</h1><Link className="eval-flow-link" to="/evals/flow">测试执行流程图</Link><Link className="eval-flow-link" to="/evals/isolated">隔离盲测</Link></header>
     {caseId ? <EvalDetailsPanel key={caseId} /> : <p className="test-case-note">从左侧日期文件夹选择一次运行，查看被测配置、原始输出、观察、测量和评分记录。日期与时间按北京时间显示。</p>}
   </article>;
   const current = findCase(pathname);
-  if (current && current.path !== pathname) return <Navigate to={current.path} replace />;
   if (current?.dataset === "starter") return <article className="test-case-page"><CaseContract row={current} examples={{
     correct: <pre className="case-json">{JSON.stringify({shots: [], duration: 0}, null, 2)}</pre>,
     wrong: <pre className="case-json">{JSON.stringify({shots: null, duration: 0}, null, 2)}</pre>,
   }} /></article>;
   const fixture = INDEPENDENT_CASES.find(c => c.path === pathname);
   if (fixture) return <EvalBlockingCase key={fixture.slug} item={fixture} />;
-  const imageCase = [ST17_CASE, ...IMAGE_CASES].find(item => item.path === pathname || item.legacyPath === pathname);
-  if (imageCase?.legacyPath === pathname) return <Navigate to={imageCase.path} replace />;
+  const imageCase = [ST17_CASE, ...IMAGE_CASES].find(item => item.path === pathname);
   if (imageCase) return <EvalImageCase key={pathname} item={imageCase} />;
   if (pathname === MATERIAL_LABELS_CASE.path) return <EvalMaterialLabelsCase />;
   if (caseId && current?.dataset !== FIRST_TEST_CASE.dataset) return <Navigate to={`${EVAL_ROOT}/${moduleId}`} replace />;

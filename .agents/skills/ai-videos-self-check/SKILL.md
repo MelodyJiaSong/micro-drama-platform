@@ -7,7 +7,7 @@ description: 技能出片前后的自检与自我进化：出片前先过闸门�
 
 # 出片自检与自我进化
 
-**只对剧目录里有 `qc_checks.toml`（剧级登记表）的剧生效**；没有的剧照原流程。查什么＝仓库级 `.agents/references/project/qc_checks.toml` ＋ 剧级 `ai_videos/{剧}/qc_checks.toml`，`tools/qc.py` 自动合并。
+**只对剧目录里有 `qc_checks.toml`（剧级登记表）的剧生效**；未登记的剧仍执行全局审查和逐批授权，不得宣称已通过剧级自检。查什么＝仓库级 `.agents/references/project/qc_checks.toml` ＋ 剧级 `ai_videos/{剧}/qc_checks.toml`，`tools/qc.py` 自动合并。
 
 ## 执行方式
 
@@ -15,8 +15,8 @@ description: 技能出片前后的自检与自我进化：出片前先过闸门�
 |---|---|
 | 机检 | 跑 `tools/motion_check.py` 等工具，结论用 `qc.py record --by machine` 记 |
 | 独立审稿 | `python tools/qc_review.py <出片目录>`：随当前主会话另起独立 Kimi 或 Codex，每项只用一位、不双审，只看本视角允许的拼图与规格；失败记「未审」，不用作者自判、不自动换家 |
-| 日志 | 只用 `tools/followup.py new / done`：各会话先记在自己的 `_inbox` 条目，`merge` 周期性汇聚；`skill_pack.py submit` 提交前只查**本会话**的条目 |
-| 收尾 | 安装仓库 Kimi 插件后由 Stop hook 拦截；每回合仍显式运行 `python tools/followup.py check --all` |
+| 日志 | 使用 `tools/followup.py new / done` 记录本次变更，`merge` 用于显式汇聚 |
+| 收尾 | 显式运行 `python tools/followup.py check --all` |
 
 ## 两层、三种结论（2026-11-14，用户定，dota_yingxiong follow-up 354）
 
@@ -30,18 +30,18 @@ description: 技能出片前后的自检与自我进化：出片前先过闸门�
 
 不按出片日期豁免；「拿不准就判 fail」已取消，旧规则下审稿给的 fail 闸门会要求重审。
 
-## 出片前（`skill_pack.py submit` 会自动拦，不过不提交）
+## 出片前
 
 1. **体型**：身高只写在人物卡「体型 / 年龄 / 种族」一行，`python tools/scale_table.py <剧>` 派生对照表与图（`ai_videos/{剧}/scale_table.{md,png}`）；缺身高先补卡，**改体型＝改卡**。
 2. **机检**：`python tools/qc_pre.py machine <技能目录>`——出场角色卡里有身高、该英雄四条合计 ≥ 53 s、审核敏感词。
 3. **多视角独立审稿**：`python tools/qc_review.py <技能目录> --pre`——每个出场角色各开一个审稿人代入自己的立场审动作逻辑与视线，导演审规格必答项 / 开场图比例 / 锁定特征（附身份立绘），原版还原对照 DotA 1 原版截帧与模型图审参考（我们的设计稿本就是真人质感，不拿来判版本）。
-4. 结论在技能目录 `qc_pre.json`，绑定资料包的 prompt 与参考 sha；规格或参考一改就作废、重审。
+4. 结论在技能目录 `qc_pre.json`，绑定本地索引的原文与参考摘要；规格或参考一改就作废、重审。
 
 ## 片子落地后（`skill_pack.py poll` 会打印这几条）
 
 1. **机检**：`python tools/motion_check.py <片> --action <起势结束>-<收势开始> --sheet <出片目录>/sheet_4fps.jpg`，看拼图判定，`python tools/qc.py record <出片目录> --check video.slowmo=pass|fail --by machine --evidence "…"`；规格要求一镜到底时同记 `video.onetake_cuts`。
 2. **多视角独立审稿**：`python tools/qc_review.py <出片目录> [--when 一镜到底]`——每个角色各一个审稿人看拼图判立场与眼神，导演判时间轴 / 人数 / 体型 / 起势收势，观众**不看规格**只看画面说出发生了什么，原版还原对照峰值图与原版截帧；各视角用全新独立上下文，每项只用与主会话相同的运行时（Kimi 或 Codex），不轮流双审，任一视角不过即不过，结论自动写进 `qc.json`。
-3. **闸门**：`python tools/qc.py gate <出片目录> [--when 一镜到底]`。不过就改 prompt 重出，**每镜最多重出两次**（用户 2026-11-09），第二次重出仍不过就停，带审稿证据找用户（见出片「重试与搁置」）。
+3. **闸门**：`python tools/qc.py gate <出片目录> [--when 一镜到底]`。未过先处理原因，每次重出都须重新展示清单并取得本批授权，**每镜最多重出两次**（用户 2026-11-09），第二次重出仍不过就停，带审稿证据找用户（见出片「重试与搁置」）。
 4. 理由照写进 `review.md`（给人看）；`qc.json` 给闸门与统计读。
 
 ## 用户的反馈怎么变成进化

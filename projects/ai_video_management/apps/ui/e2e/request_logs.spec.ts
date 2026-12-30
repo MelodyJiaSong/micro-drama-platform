@@ -8,7 +8,7 @@ test("请求日志页按范围审查完整请求，不提交生成", async ({ pa
   const calls: string[] = [];
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.route("**/api/tree", route => route.fulfill({ json: { type: "directory", name: "fixture", path: "", children: [] } }));
+  await page.route("**/api/tree/index", route => route.fulfill({ json: { type: "directory", name: "fixture", path: "", children: [] } }));
   await page.route("**/api/request-log*", async route => {
     const request = route.request();
     expect(request.method()).toBe("GET");
@@ -23,7 +23,8 @@ test("请求日志页按范围审查完整请求，不提交生成", async ({ pa
     await route.fulfill({ json: body });
   });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /请求日志/ })).toBeVisible();
+  await expect(page.locator("nav.sidebar")).toBeVisible();
+  await expect(page.getByRole("button", { name: /请求日志/ })).toHaveCount(0);
   const baselineErrors = new Set(errors);
   if (baselineErrors.size) test.info().annotations.push({ type: "existing-home-page-errors", description: [...baselineErrors].join("\n") });
   errors.length = 0;

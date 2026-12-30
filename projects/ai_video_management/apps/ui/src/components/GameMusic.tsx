@@ -1,3 +1,4 @@
+import { PageNavigation } from "./PageNavigation";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { mediaUrl } from "../api";
@@ -138,7 +139,7 @@ function ScoreLibrary({ drama }: { drama: string }) {
     {error && retry}
     {!data.current && <p role="alert">分镜或分集资料已变化，以下为旧版对应。重新核对前暂停剪辑取用。</p>}
     <div className="gm-columns">
-      <aside><input type="search" placeholder="搜索曲号、地点、G032、S32" aria-label="搜索曲目" value={search} onChange={e => find(e.target.value)} />
+      <PageNavigation><div className="gm"><input type="search" placeholder="搜索曲号、地点、G032、S32" aria-label="搜索曲目" value={search} onChange={e => find(e.target.value)} />
         <div className="gm-filter"><select aria-label="筛选分集" value={part} onChange={e => filter(e.target.value)}>
           <option value="">全部集数</option>{Array.from(new Set(data.scenes.map(s => s.episode).filter(Boolean))).map(p =>
             <option key={p} value={p}>第 {Number(p?.slice(2))} 集</option>)}
@@ -147,7 +148,7 @@ function ScoreLibrary({ drama }: { drama: string }) {
           <b>{code(t.id)}</b><span>{t.uses.find(s => s.episode)?.place ?? t.uses[0]?.place ?? "实机片段"}<small>{t.uses.length} 段记录 · {((t.end-t.start)/1000).toFixed(1)} 秒</small></span>
           <small>{t.selected ? "✓ " + names[t.selected] : "待选"}</small>
         </button>)}</div>
-      </aside>
+      </div></PageNavigation>
       {track ? <article>
         <header><div><small>曲号 {code(track.id)}　/　{track.loop ? "已截取一轮" : "实录片段 · 无循环标记"}</small>
           <h2>{uses[0]?.title ?? "未归入场景的实机片段"}</h2></div>

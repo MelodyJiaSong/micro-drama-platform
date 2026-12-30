@@ -45,11 +45,7 @@ def out_path(scene_dir: Path) -> Path:
 
 def _scene(scene_dir: Path) -> dict:
     ep_dir = scene_dir.parent.parent
-    doc = json.loads((ep_dir / "filming.json").read_text(encoding="utf-8"))
-    for sc in doc["content"]["scenes"]:
-        if sc["id"] == scene_dir.name:
-            return sc
-    raise so.Bad("filming.json 里没有场次 %s" % scene_dir.name)
+    return so.es.read_episode(ep_dir, [scene_dir.name])["scenes"][scene_dir.name]
 
 
 def _entity_ids(cfg: dict) -> list[str]:
@@ -282,10 +278,10 @@ def render_scene(scene_dir: Path) -> Path | None:
 
 
 def render_episode(ep_dir: Path) -> list[Path]:
-    doc = json.loads((ep_dir / "filming.json").read_text(encoding="utf-8"))
+    doc = so.es.scene_index(ep_dir)
     outs = []
-    for sc in doc["content"]["scenes"]:
-        out = render_scene(ep_dir / "scenes" / sc["id"])
+    for sid in doc.scenes:
+        out = render_scene(ep_dir / "scenes" / sid)
         if out:
             outs.append(out)
     return outs

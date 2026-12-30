@@ -7,7 +7,6 @@ import { REVIEW_STRATEGY_PATH } from "./reviewStrategy";
 
 export const WORKFLOW_PATH = "/workflow";
 export const workflowModulePath = (id: StageId): string => `${WORKFLOW_PATH}/${id}`;
-export const FILMING_KNOWLEDGE_PATH = `${workflowModulePath("filming")}/shot-sizes`;
 export const GLOSSARY_PATH = `${WORKFLOW_PATH}/glossary`;
 export const OVERVIEW_PATH = `${WORKFLOW_PATH}/overview`;
 export const DECISIONS_SOURCE = "repo:.agents/skills/ai-videos-pipeline/modules/decisions.md";
@@ -31,6 +30,10 @@ export function workflowNavigation(catalog: GlobalCatalog | null): TreeNode {
   return buildNavigation(catalog);
 }
 
+function sourceLink(id: string) {
+  return { path: `/workflow/source/${encodeURIComponent(id)}`, navigation_href: globalSourceUrl(id) };
+}
+
 function sourceNodes(sources: GlobalSource[], parent?: string): TreeNode[] {
   const ids = new Set(sources.map(source => source.id));
   return sources.filter(source => parent ? source.parent === parent : !source.parent || !ids.has(source.parent)).map(source => {
@@ -38,7 +41,7 @@ function sourceNodes(sources: GlobalSource[], parent?: string): TreeNode[] {
     return {
       type: children.length ? "directory" as const : "file" as const,
       name: `${sourceTitle(source)}${source.scope === "user" ? " · 用户" : ""}${source.historical ? " · 历史参考" : ""}`,
-      path: `/workflow/source/${encodeURIComponent(source.id)}`, navigation_href: globalSourceUrl(source.id),
+      ...sourceLink(source.id),
       ...(children.length ? { children } : {}),
     };
   });
@@ -61,18 +64,18 @@ function buildNavigation(catalog: GlobalCatalog | null): TreeNode {
   const groups = workflowGroups(catalog);
   const children: TreeNode[] = workflowCategories(catalog).map(category => ({
     type: "directory", name: numberedTitle(category), path: categoryUrl(category.id), navigation_href: categoryUrl(category.id),
-    children: [...groups.filter(group => group.category === category.id).map((group): TreeNode => {
-    const module = WORKFLOW_MODULES.find(entry => entry.id === group.id);
-    const href = module ? workflowModulePath(module.id) : group.id === "overview" ? OVERVIEW_PATH : globalGroupUrl(group.id);
-    // 总览 is a pure grouping row: its pages own the URLs, so the row itself must not share one (duplicate key / double highlight).
-    if (group.id === "overview") return { type: "directory", name: numberedTitle(group), path: globalGroupUrl(group.id), children: OVERVIEW_PAGES };
-    return { type: "directory", name: numberedTitle(group), path: href, navigation_href: href,
-      children: [...(group.id === "filming" && !catalog ? [{
-        type: "file" as const, name: sourceTitle({ title: "镜头（shot）", number: (registry.source_numbers as Record<string, string>)[FILMING_SHOTS_SOURCE] }),
-        path: FILMING_KNOWLEDGE_PATH, navigation_href: FILMING_KNOWLEDGE_PATH,
-      }] : []), ...(group.id === "overview" ? OVERVIEW_PAGES : sourceNodes((catalog?.sources || []).filter(source => source.group === group.id)))],
-    };
-  })],
+    children: groups.filter(group => group.category === category.id).map((group): TreeNode => {
+      const module = WORKFLOW_MODULES.find(entry => entry.id === group.id);
+      const href = module ? workflowModulePath(module.id) : group.id === "overview" ? OVERVIEW_PATH : globalGroupUrl(group.id);
+      // 总览 is a pure grouping row: its pages own the URLs, so the row itself must not share one (duplicate key / double highlight).
+      if (group.id === "overview") return { type: "directory", name: numberedTitle(group), path: globalGroupUrl(group.id), children: OVERVIEW_PAGES };
+      return { type: "directory", name: numberedTitle(group), path: href, navigation_href: href,
+        children: group.id === "filming" && !catalog ? [{
+          type: "file" as const, name: sourceTitle({ title: "镜头（shot）", number: (registry.source_numbers as Record<string, string>)[FILMING_SHOTS_SOURCE] }),
+          ...sourceLink(FILMING_SHOTS_SOURCE),
+        }] : sourceNodes((catalog?.sources || []).filter(source => source.group === group.id)),
+      };
+    }),
   }));
   return { type: "directory", name: "工作流", path: WORKFLOW_PATH, navigation_href: WORKFLOW_PATH, children };
 }

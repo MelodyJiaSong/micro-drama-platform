@@ -9,7 +9,7 @@
 读不到用 KINDS 的缺省；命令行 `--aspect` 显式给了才覆盖（2026-09-30：m7 / m9 写 16:9，工具写死 9:16 出成竖幅）。
 
 引擎按 `tools/image_engine.py`：auto ＝ 只用 Codex 内置出图（follow-up 341，ElevenLabs 须用户允许）；
-图片不用即梦（即梦只用于视频）。显式 `--engine X` 只用 X。
+禁止即梦出图。显式 `--engine X` 只用 X。
 
 用法（仓库根目录）：
     python tools/gen_char_images.py plan --drama shengji_zhilu
@@ -28,9 +28,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from tools import gen_bg_assets as gba  # noqa: E402  即梦并发安全提交
-from tools import gen_bg_images as bgi  # noqa: E402  即梦可重试错误的判据
-from tools import dreamina_image as dm  # noqa: E402
+from tools import gen_bg_assets as gba  # noqa: E402
+from tools import gen_bg_images as bgi  # noqa: E402
 from tools import codex_image as ci  # noqa: E402
 from tools import image_engine as ie  # noqa: E402
 from tools import image_fetch as el  # noqa: E402
@@ -47,20 +46,15 @@ ASPECT = re.compile(r"^比例[:：][^\n]*?(\d+:\d+)", re.M)
 # rule 22.1：中文相貌词自带东亚默认值，人物立绘第一句必须写死人种 / 地域（实测 shengji c14 / c16 漏写即塌成东亚脸）。
 # 只查写没写、不查写的哪一种——仙侠剧写「中国」同样合格。m 键（怪物）豁免。
 ETHNIC = re.compile(r"白人|欧洲|西欧|北欧|东亚|中国|华人|汉族|亚洲|黑人|非洲|拉丁|南亚|中东|阿拉伯|西方奇幻|人种|族裔")
-# 建立视频抽的锚点三面帧：webapp `CharacterViewExtractor` 写 `views/{卡目录}_{front|side|back}.png`
-# （projects/ai_video_management/libs/domain/value_objects/character_video__valueobject.py）。
+# 视图原件的文件名明确标注角色与方向。
 VIEWS_DIR = "views"
-# 旧名：导入器的改名 pass 曾把 views/ 按文件名排序改成 views1/2/3.png（back < front < side；
-# shengji_zhilu follow-up 048，c2_Duke 看图核实）。旧剧保留回读；魔兽世界2026-10-03按用户要求迁移为英文方向后缀。
-LEGACY_VIEW_INDEX: dict[str, int] = {"back": 1, "front": 2, "side": 3}
 
 
 def anchor_frame(char_dir: Path, role: str) -> Path:
-    """人物锚点帧（role ∈ front / side / back）：新名优先，没有退旧名 `views{N}.png`；都没有返回新名，由调用方报缺。"""
-    d = char_dir / VIEWS_DIR
-    new = d / f"{char_dir.name}_{role}.png"
-    old = d / f"{VIEWS_DIR}{LEGACY_VIEW_INDEX[role]}.png"
-    return old if not new.is_file() and old.is_file() else new
+    """只使用带方向的三视图原件，缺图由调用方报缺。"""
+    if role not in {"front", "side", "back"}:
+        raise ValueError(f"未知人物锚点方向 {role}")
+    return char_dir / VIEWS_DIR / f"{char_dir.name}_{role}.png"
 
 
 class Job:
@@ -112,23 +106,9 @@ def neg_section(text: str) -> str:
 
 
 def run_one(j: Job, engine: str, args: argparse.Namespace) -> str:
-    part = j.out.with_name(j.out.stem + ".part.png")
-    if engine == ie.CODEX:
+    if ie.resolve(engine) == ie.CODEX:
         return ci.render(j.prompt, j.refs, j.out, j.aspect)
-    if engine == ie.DREAMINA:
-        # 网络超时先退避重试，别一失败就退贵的 ElevenLabs（实测 2026-09-25 即梦接口 2–5s 才回头，CLI 频繁超时）
-        for attempt in range(bgi.UPLOAD_RETRIES + 1):
-            try:
-                url, cost = gba._dm_submit(j.prompt, [], j.aspect, wait_s=900, target=j.out)
-                break
-            except RuntimeError as e:
-                if not bgi.RETRYABLE.search(str(e)) or attempt == bgi.UPLOAD_RETRIES:
-                    raise
-                print(f"  ! {j.name} 即梦网络失败（第 {attempt + 1} 次），重试：{str(e)[:120]}", flush=True)
-                time.sleep(45 * (attempt + 1))
-        dm.download(url, part)
-        part.replace(j.out)
-        return f"credits={cost}"
+    part = j.out.with_name(j.out.stem + ".part.png")
     key = el.api_key()
     gid = el.create(key, j.prompt, model=args.model, quality=args.quality,
                     aspect=j.aspect, resolution=args.resolution, target=j.out,
@@ -179,19 +159,12 @@ def main() -> int:
     failed = []
     for j in todo:
         t0 = time.time()
-        order = ie.order(args.engine, target=j.out, dreamina_ok=len(j.prompt) <= dm.PROMPT_MAX)
-        errs, ok = [], False
-        for eng in order:
-            try:
-                tag = run_one(j, eng, args)
-                print(f"  ✓ {j.name} {eng} {len(j.prompt)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
-                ok = True
-                break
-            except (SystemExit, Exception) as e:  # noqa: BLE001 —— 记录失败并继续其他资产；不换引擎
-                errs.append(f"{eng}：{str(e)[:200]}")
-                print(f"  ! {j.name} {errs[-1]}", flush=True)
-        if not ok:
-            print(f"  ✗ {j.name}：{' | '.join(errs)}", flush=True)
+        engine = ie.resolve(args.engine)
+        try:
+            tag = run_one(j, engine, args)
+            print(f"  ✓ {j.name} {engine} {len(j.prompt)} 字 {time.time() - t0:.0f}s {tag}", flush=True)
+        except (SystemExit, Exception) as exc:
+            print(f"  ✗ {j.name} {engine}：{str(exc)[:200]}", flush=True)
             failed.append(j.name)
     if failed:
         print(f"失败 {len(failed)}：{', '.join(failed)}（重跑同一条命令即可续）")

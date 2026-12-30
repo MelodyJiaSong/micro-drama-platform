@@ -9,8 +9,12 @@ ep=w.parents[1]
 d=w.parents[3]
 p=ep/'previews'
 chars=next(d.glob('2_*/characters'))
-def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
-def save(path,a):path.write_text(json.dumps(a,ensure_ascii=False,indent=1),encoding='utf8')
+from tools.internal_archive import InternalArchive
+
+# 已结束的批次按原路径读取。损坏的回执必须报错，以免按缺失任务重提。
+def recorded(path):return InternalArchive.exists(path,strict=True)
+def read(path):return json.loads(InternalArchive.read_text(path,encoding='utf-8-sig'))
+def save(path,a):InternalArchive.write_text(path,json.dumps(a,ensure_ascii=False,indent=1))
 from tools.media_client import MediaClient
 from tools.service_request import RequestLog
 if __name__=='__main__':

@@ -71,18 +71,18 @@ def test_checklist_endpoint_reads_runs_over_the_file_size_cap(tmp_path):
 
 
 def test_lists_and_reads_edu_video_line_reviews(tmp_path):
-    """教学视频台词审（tools/edu_review.py）的审查单在 edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/（用户 2026-11-08：审查结果记录在审查单下面）。"""
-    d = tmp_path / "edu_videos" / "ai_terms" / "t01_overfitting" / "_internal" / "reviews" / "lines_r1"
+    """教学视频台词审（tools/edu_review.py）的审查单在 ai_videos/edu_videos/<系列>/<知识点>/_internal/reviews/lines_rN/（用户 2026-11-08：审查结果记录在审查单下面）。"""
+    d = tmp_path / "ai_videos/edu_videos" / "ai_terms" / "t01_overfitting" / "_internal" / "reviews" / "lines_r1"
     d.mkdir(parents=True)
     run = {"id": "lines_r1", "title": "t01 · 台词审 第 1 轮", "episode": "t01_overfitting", "loop": 1, "stage": "lines",
            "state": "已收轮", "created_at": "2026-11-08T22:28:00", "items": [{"status": "done"}]}
     (d / "checklist.json").write_text(json.dumps(run, ensure_ascii=False), encoding="utf-8")
     reader = ReviewRunReader(ExposedTree(tmp_path))
     runs = reader.list().runs
-    assert [r["dir"] for r in runs] == ["edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1"]
+    assert [r["dir"] for r in runs] == ["ai_videos/edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1"]
     assert runs[0]["drama_name"] == "t01_overfitting" and runs[0]["stage"] == "lines"
-    assert reader.checklist("edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1")["title"] == "t01 · 台词审 第 1 轮"
-    assert reader.checklist("edu_videos/ai_terms/_internal/reviews/lines_r1") is None
+    assert reader.checklist("ai_videos/edu_videos/ai_terms/t01_overfitting/_internal/reviews/lines_r1")["title"] == "t01 · 台词审 第 1 轮"
+    assert reader.checklist("ai_videos/edu_videos/ai_terms/_internal/reviews/lines_r1") is None
 
 
 def test_archived_reports_and_corrections_remain_readable(tmp_path):

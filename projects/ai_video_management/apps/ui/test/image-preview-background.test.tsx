@@ -13,7 +13,7 @@ vi.mock("../src/markdown/renderer", () => ({ Renderer: () => null }));
 vi.mock("../src/components/CharacterReelPanel", () => ({ CharacterReelPanel: () => null }));
 
 it("switches the preview background without changing the original image source", async () => {
-  const path = "edu_videos/hotspots/assets/white-labels.png";
+  const path = "ai_videos/edu_videos/hotspots/assets/white-labels.png";
   render(<MemoryRouter initialEntries={[`/file/${encodeURIComponent(path)}`]}>
     <Reader knownPaths={[path]} onSaved={vi.fn()} />
   </MemoryRouter>);

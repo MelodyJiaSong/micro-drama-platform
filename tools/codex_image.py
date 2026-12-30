@@ -37,10 +37,15 @@ def main():
     if options.out:
         prompt = (Path(options.prompt_file).read_text(encoding='utf-8')
                   if options.prompt_file else options.prompt)
+        def generate():
+            reply = MediaClient().provider_cli(_MODULE, argv)
+            if reply.get("returncode") == 0 and Path(options.out).is_file():
+                reply = {**reply, "localArtifact": RequestLog.file(Path(options.out))}
+            return reply
         result = RequestLog(Path(options.out)).invoke(PROVIDER, OPERATION, {
             'argv': argv, 'prompt': prompt, 'references': [Path(p) for p in options.ref],
             'output': options.out, 'transport': 'media_generation_service provider CLI',
-        }, lambda: MediaClient().provider_cli(_MODULE, argv))
+        }, generate)
     else:
         result = MediaClient().provider_cli(_MODULE, argv)
     print(result.get('stdout',''),end='')

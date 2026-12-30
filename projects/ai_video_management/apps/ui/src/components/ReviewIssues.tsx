@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchFile } from "../api";
-import { fileHref, reviewRunHref, type ReviewRun } from "../lib/reviewRun";
+import { fileHref, isCurrentReview, reviewRunHref, type ReviewRun } from "../lib/reviewRun";
 import {
   FIX_STATUS, ISSUES_JSON, LEVELS, LEVEL_NAME, LOOP_V5, STATUS_NAME, issueCounts, loopPosition, reviewIssuesHref,
   type Issue, type IssuesDoc,
@@ -34,6 +34,7 @@ export const CostBadge = ({ cost }: { cost: string }): JSX.Element =>
 /** 本轮 → 问题 → 方案 → 实施 → 下一轮复核，标出现在到哪一步、什么挡着下一轮。 */
 export function LoopBar({ dir, run, issues }: { dir: string; run: ReviewRun; issues: Issue[] | null }): JSX.Element {
   const pos = loopPosition(run, issues);
+  if (!isCurrentReview(run)) return <p className="rv-loop-note">{pos.note}</p>;
   const crit = pos.blockers.filter(i => i.level === "critical").length;
   return <div className="rv-loopbox" aria-label="审查循环">
     <ol className="rv-loop">{LOOP_V5.map((s, n) => <li key={s} data-step={n}
@@ -53,13 +54,13 @@ export function IssueSummaryCard({ dir, run }: { dir: string; run: ReviewRun }):
   const pos = loopPosition(run, doc.issues);
   return <section className="rv-summary" aria-label="问题清单">
     <h2><Link to={reviewIssuesHref(dir)}>问题清单</Link> <span className="rr-count">{c.total} 条</span>
-      <span className="rv-summary-step">现在：{LOOP_V5[pos.step]}</span></h2>
+      <span className="rv-summary-step">{isCurrentReview(run) ? `现在：${LOOP_V5[pos.step]}` : "历史记录"}</span></h2>
     <div className="rv-summary-row"><span className="rv-summary-k">级别</span>
       {LEVELS.map(l => <Link key={l} to={reviewIssuesHref(dir, { level: l })} className="rv-chip"><LevelBadge level={l} /> {c.level[l] ?? 0}</Link>)}</div>
     <div className="rv-summary-row"><span className="rv-summary-k">状态</span>
       {FIX_STATUS.map(s => <Link key={s} to={reviewIssuesHref(dir, { status: s })} className="rv-chip"><StatusBadge status={s} /> {c.status[s] ?? 0}</Link>)}</div>
-    <p className={c.blocking ? "rv-loop-blocked rv-summary-note" : "rv-summary-note"}>
-      {c.blocking ? <>挡着下一轮：严重 / 主要还有 <b>{c.blocking}</b> 个未实施（或不改但没写理由）。</> : "严重与主要问题都已处理，可以开下一轮复核。"}
+    <p className={pos.blockers.length ? "rv-loop-blocked rv-summary-note" : "rv-summary-note"}>
+      {pos.note}
       {" "}<Link to={reviewIssuesHref(dir)}>看问题清单 →</Link>
       {" · "}<Link to={fileHref(`${dir}/issues.md`)}>issues.md</Link></p>
   </section>;

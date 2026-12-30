@@ -44,14 +44,12 @@ def pending(run: Path, ids: list[str]) -> list[dict]:
             continue
         slots = it.get("slots", {})
         if len(slots) != 1:
-            raise ValueError(f"{it['id']} 不是单审；旧双审须按现行流程迁移")
+            raise ValueError(f"{it['id']} 不是单审，请按当前材料重新开单")
         slot, entry = next(iter(slots.items()))
         report = inside(run, entry["report"])
         if entry.get("status") == "done":
-            legacy_edu = data.get("kind") == "edu_lines" and not entry.get("report_sha")
-            if not report.is_file() or (not legacy_edu and review_run.sha(report) != entry.get("report_sha")):
+            if not report.is_file() or review_run.sha(report) != entry.get("report_sha"):
                 raise ValueError(f"已打勾报告缺失或 SHA 改变：{it['id']}")
-            # 历史教学 check 没有 SHA：保留已完成记录，不补造绑定或重新分配运行时。
             continue
         if not re.fullmatch(r"[A-Za-z0-9_-]+", it["id"]) or slot != "a":
             raise ValueError("只支持合法代号的单审 a 位")
@@ -116,6 +114,21 @@ def invoke(prompt_file: Path, work: Path, output: Path, errors: Path, timeout: i
             raise RuntimeError(f"{runner} 审查超时（{timeout} 秒），本次 PID {proc.pid} 已终止")
 
 
+def review_reply(output: Path, runner: str) -> str:
+    """Codex 的 JSON 事件含命令输出和图片，留在本机审计。清单只需原线程标识和最终回复。"""
+    if runner != "codex":
+        return output.read_text(encoding="utf-8", errors="replace") if output.exists() else ""
+    binding = ""
+    if output.is_file():
+        with output.open(encoding="utf-8", errors="replace") as stream:
+            for line in stream:
+                if review_codex.session_from_log(line):
+                    binding = line.strip() + "\n"
+                    break
+    final = output.with_suffix(".final.md")
+    return binding + (final.read_text(encoding="utf-8") if final.is_file() else "")
+
+
 def run_item(run: Path, item: dict, audit: Path, timeout: int, runner: str = "auto", resume_id: str = "") -> dict:
     runner = review_runtime.resolve(runner)
     name = item["id"]
@@ -162,10 +175,10 @@ def run_item(run: Path, item: dict, audit: Path, timeout: int, runner: str = "au
             review_run.main(["fail", str(run), name, "--slot", "a", "--note", str(exc)])
     finally:
         (directory / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        raw = (directory / "stdout.log").read_text(encoding="utf-8", errors="replace") if (directory / "stdout.log").exists() else ""
+        reply = review_reply(directory / "stdout.log", runner)
         output = directory / "output.md"
-        output.write_text(f"---\nworker_id: {name}__a\nstage: 6\nrole: validator\nstatus: {'complete' if result['status'] == 'done' else 'partial'}\n---\n\n"
-                          + raw + "\n\n执行核验：" + json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        output.write_text(f"---\nworker_id: {name}__a\nstatus: {'complete' if result['status'] == 'done' else 'partial'}\n---\n\n"
+                          + reply + "\n\n执行核验：" + json.dumps(result, ensure_ascii=False), encoding="utf-8")
         if dispatched:
             review_run.main(["dispatch", str(run), name, "--slot", "a", "--reply-file", str(output)])
     print(json.dumps(result, ensure_ascii=False), flush=True)

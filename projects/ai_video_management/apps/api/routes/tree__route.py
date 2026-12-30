@@ -1,4 +1,4 @@
-"""Tree-aggregate routes: GET /api/tree, GET /api/tree/subtree, GET /api/events."""
+"""Navigation index, project branches, folder contents and file change events."""
 from __future__ import annotations
 
 import asyncio
@@ -15,15 +15,6 @@ from libs.infrastructure.watchers.file_change__watcher import FileChangeWatcher,
 
 router = APIRouter()
 HEARTBEAT_S = 15.0
-
-
-@router.get("/api/tree")
-@inject
-def get_tree(lazy: bool = Query(False),
-             query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
-    """`lazy=1` (follow-up 280): navigation skeleton plus the first folder levels;
-    deeper folders come as `lazy` stubs, fetched with /api/tree/subtree."""
-    return JSONResponse(query.build(lazy=lazy).to_payload())
 
 
 @router.get("/api/tree/index")
@@ -43,7 +34,7 @@ def get_branch(path: str = Query(...),
 @inject
 def get_subtree(path: str = Query(...), depth: int = Query(1, ge=0), shallow: bool = Query(False),
                 query: TreeQuery = Depends(Provide[Container.tree_query])) -> JSONResponse:
-    """One folder under ai_videos/ or edu_videos/; `depth=0` walks everything below it."""
+    """One folder under ai_videos/ (including teaching series); `depth=0` walks everything below it."""
     return JSONResponse(query.subtree(path, depth or None, shallow=shallow and depth == 1).to_payload())
 
 

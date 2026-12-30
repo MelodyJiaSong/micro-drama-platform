@@ -63,7 +63,9 @@ class WorkspaceCommand:
             raise ValueError('只有对照实验可以选择假设')
         if holdout and (not method or not prompt.strip()):
             raise ValueError('新题验证需要题目与已冻结的假设')
-        known_scopes = {'repository'} | {d.get('scope', 'repository') for d in self.reader.all('documents')}
+        known_scopes = {'repository'} | {
+            d.get('scope', 'repository') for d in self.reader.all('documents') if d['status'] == 'current'
+        }
         if scope not in known_scopes:
             raise ValueError('所选剧尚未导入知识')
         if len(key) > 100:
@@ -192,9 +194,14 @@ class WorkspaceCommand:
         return True
 
     def _sync(self) -> dict:
-        incoming = [self.sources.read(p) for p in self.sources.paths]
+        paths = self.sources.paths
+        incoming = [self.sources.read(p) for p in paths]
         changed = 0
         with self.database.connect(True) as db:
+            # A removed source is history even if it vanished from the import list entirely.
+            incoming.extend({'path': old['path'], 'status': 'retired'}
+                            for old in self.reader.all('documents', db)
+                            if old['path'] not in paths and old['status'] != 'retired')
             for doc in incoming:
                 doc['id'] = hashlib.sha256(doc['path'].encode()).hexdigest()[:16]
                 old = self.reader.get('documents', doc['id'], db)
@@ -245,14 +252,16 @@ class WorkspaceCommand:
     def _model_task(self, run: dict) -> dict:
         self._sync()
         docs, edges = self.reader.all('documents'), self.reader.all('edges')
-        docs = [d for d in docs if d.get('scope', 'repository') in ('repository', run.get('scope', 'repository'))]
+        scope = run.get('scope', 'repository')
+        docs = [d for d in docs if d['status'] == 'current' and d.get('scope', 'repository') in ('repository', scope)]
+        if scope != 'repository' and not any(d.get('scope') == scope for d in docs):
+            raise ValueError('所选剧已无有效知识来源，任务未发送')
         version = next(v for v in self.reader.all('versions') if v['active'])
         before = self.sources.fingerprint()
         if run['kind'] == 'evolve':
             return self._evolve(run, docs, edges, version, before)
         plan = None
         if run['kind'] == 'explore':
-            scope = run.get('scope', 'repository')
             scheduled = not run['prompt'] and run.get('key','').startswith('schedule-explore-')
             if scheduled:
                 day = datetime.now(timezone(timedelta(hours=8))).date().isoformat()

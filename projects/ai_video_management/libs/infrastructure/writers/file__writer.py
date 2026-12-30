@@ -8,6 +8,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
+from libs.common import asset_link
 from libs.common.exposed_tree import ALLOWED_EXTENSIONS, MAX_FILE_BYTES, TEXT_EXTENSIONS, ExposedTree
 from libs.common.safe_resolve import SafeResolver
 from libs.domain.errors.file__error import (
@@ -49,6 +50,8 @@ class FileWriter:
         content: str,
         if_unmodified_since: str | None = None,
     ) -> WriteResult:
+        if asset_link.is_link_file(Path(rel)):
+            raise UnsupportedFileExtensionError("资产复用链接只读，请修改所属剧的 _internal/asset_links.json")
         if Path(rel).name.lower() == "request_log.md":
             raise UnsupportedFileExtensionError("request_log.md 是只追加的审计日志，不能通过编辑器覆盖")
         resolved = self._resolver.resolve(rel)

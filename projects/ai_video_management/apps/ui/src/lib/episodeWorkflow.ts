@@ -12,14 +12,13 @@ export interface Shot {
   action: string;
   camera: string;
   dialogue: string;
-  /** Asset keys of the people in frame (`c1-1`, `c14`), plus blocking, timed beats and light (follow-up 227). */
+  characterPackages?: Record<string, string>;
   cast: string[];
   blocking: string;
   beats: string;
   lighting: string;
   /** Story props in frame by prop key (`p475`); each prop's anchor image joins the 参考 line (follow-up 231). */
   props?: string[];
-  /** Background view for this shot only (`bg1-13`), when it faces away from the scene's background (follow-up 261). */
   background?: string;
 }
 export interface FilmingScene {
@@ -30,25 +29,19 @@ export interface FilmingScene {
   purpose: string;
   shots: Shot[];
 }
-/** One referenced file, in upload order. v7 names it by key id (`key=>@` on the 参考 line); v5/v6 used tag. */
+/** An original reference bound to the selected shot, in actual upload order. */
 export interface PromptRef {
-  key?: string;
-  tag?: string;
+  asset: string;
+  assetVersion: string;
+  tag: string;
   kind: "image" | "video" | "audio";
   role: string;
   path: string;
-}
-/** A shot's 资料包: copies of every referenced file, kept in sync with the sources (follow-up 229). */
-export interface ShotPack {
-  status: "ok" | "stale" | "invalid" | "missing";
-  path: string;
-  prompt: string;
-  reason: string;
-  files: { tag: string; key: string; kind: "image" | "video" | "audio"; role: string; path: string; src: string }[];
+  sha256: string;
 }
 export interface PromptScene {
   id: string;
-  shots: { id: string; text: string; refs?: PromptRef[] }[];
+  shots: { id: string; text: string; promptPath?: string; problem?: string; refs?: PromptRef[] }[];
 }
 export interface ModuleContent {
   brief?: string;
@@ -58,19 +51,19 @@ export interface ModuleContent {
 export interface WorkflowModule {
   id: ModuleId;
   label: string;
-  status: "empty" | "draft" | "approved" | "stale" | "blocked";
+  status: "empty" | "draft" | "approved" | "stale" | "blocked" | "registered";
   etag: string;
   revision: string;
   input_revision: string | null;
   source_revision: string | null;
   can_edit: boolean;
+  problem?: string;
   content: ModuleContent;
 }
 export interface EpisodeWorkflow {
   episode_path: string;
   modules: WorkflowModule[];
   shot_keys: Record<string, Record<string, string>>;
-  packs?: Record<string, ShotPack>;
   renders?: Record<string, ShotTake[]>;
   /** 每镜现行首帧图（故事板审阅，follow-up 336）：path 为空＝还没出；mtime（毫秒）做图片缓存版本号。 */
   first_frames?: Record<string, { path: string; mtime: number; prompt: string }>;
@@ -83,7 +76,7 @@ export interface ShotTake {
   review: string;
   review_path: string;
   review_status: string;
-  /** stage: draft＝低价草稿（用户审过才能出正式条），final＝正式条，from_take＝它出自哪条草稿（follow-up 265） */
+  /** stage: draft＝低价草稿（仅记录用户审看结论），final＝正式条，from_take＝它出自哪条草稿（follow-up 265） */
   generation: { submit_id?: string; model?: string; stage?: "draft" | "final"; duration_s?: number; ratio?: string; resolution?: string;
     credits?: number; downloaded_at?: string; from_take?: string };
   prompt_path: string;
@@ -99,16 +92,9 @@ export async function loadWorkflow(path: string): Promise<EpisodeWorkflow> {
   return read(await fetch(`/api/episode-workflow?episode_path=${encodeURIComponent(path)}`, { cache: "no-store" }));
 }
 
-/** 用户对草稿条的结论（follow-up 265）：「通过」后才能用它出正式条。 */
+/** 记录条的审看结论。生成仍按当前批次单独授权。 */
 export async function judgeTake(takePath: string, verdict: "通过" | "不通过"): Promise<{ review_status: string }> {
   return read(await fetch("/api/shot-take/verdict", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ take_path: takePath, verdict }),
-  }));
-}
-
-export async function changeWorkflow(path: string, module: WorkflowModule, operation: "save" | "approve" | "compile", content?: ModuleContent): Promise<void> {
-  await read(await fetch("/api/episode-workflow", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ episode_path: path, module: module.id, operation, expected: module.etag, source: module.input_revision, content }),
   }));
 }

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""教学视频（edu_videos）的配音、时间轴、字幕与合成。约定见 edu_videos/README.md。
+"""教学视频（edu_videos）的配音、时间轴、字幕与合成。约定见 ai_videos/edu_videos/README.md。
 
     python tools/edu_video.py tts <知识点目录> [lNN ...]   讲稿 → 媒体服务远程配音（系列或频道 _shared/voice.json 定 voice_id）
-    python tools/edu_video.py qa <知识点目录> [lNN ...]     faster-whisper 回听：逐句错率（中文拼音音节 / 英文单词）、语速，存字级时间戳
+    python tools/edu_video.py qa <知识点目录> [lNN ...]     回听须用远程 ASR，服务未提供时记未做
     python tools/edu_video.py timeline <知识点目录>         去头尾静音、按段拼接 → audio/sN.wav 与 timeline.json（含包装卡）
                                        [--estimate]      配音没出时按语速估算时间轴，供画面草稿（不写音频）
     python tools/edu_video.py render <知识点目录> [SN ...]  跑 scenes/*.py 的 Manim 场景 → renders/[en/]sN.mp4（--draft 出 960×540）
@@ -12,7 +12,7 @@
     python tools/edu_video.py mux <知识点目录> [--bgm x]    拼各段画面 + 配音（+配乐）+ 烧录字幕 → final/
 每条命令都可加 `--lang en` 做英文版（缺省 zh）。
 
-依赖：faster-whisper、pypinyin、soundfile、Pillow（系统 Python）；所有配音经 tools/media_audio.py 调用独立 media_generation_service。
+依赖：pypinyin、soundfile、Pillow（系统 Python）；所有配音经 tools/media_audio.py 调用独立 media_generation_service。
 
 讲稿格式：`## sN 标题` 为画面段，`- lNN: 文本` 为一句，句末可加 `[停N]`（英文稿 `[pause N]`）留 N 秒停顿。
 字幕与念法不同时写 `{显示|念法}`，如 `{2011|二零一一}`、`{108|one hundred and eight}`：字幕显示前者，配音念后者。
@@ -96,7 +96,7 @@ class Topic:
     def __init__(self, path: Path, lang: str = "zh") -> None:
         self.dir = path.resolve()
         if "edu_videos" not in self.dir.parts:
-            raise SystemExit("知识点目录须在 edu_videos/<系列>/ 下")
+            raise SystemExit("知识点目录须在 ai_videos/edu_videos/<系列>/ 下")
         if lang not in LANGS:
             raise SystemExit(f"语言只支持 {LANGS}")
         self.lang = lang
@@ -155,7 +155,7 @@ class Topic:
 
 
 def voice_config(topic: Topic) -> dict[str, str]:
-    """系列 _shared/voice.json 优先，其次频道 edu_videos/_shared/voice.json。"""
+    """系列 _shared/voice.json 优先，其次频道 ai_videos/edu_videos/_shared/voice.json。"""
     p = next((q for q in (topic.dir / "voice.json", topic.series / "_shared" / "voice.json", topic.series.parent / "_shared" / "voice.json")
               if q.exists()), None)
     if p is None:

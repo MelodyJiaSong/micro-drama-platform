@@ -7,7 +7,7 @@ import {
   type Finding, type Roster, type RosterLaw,
 } from "../lib/reviewLaw";
 import {
-  LOOP_STEPS, agentShort, byLaw, fileHref, itemStatusText, mustFailed, reviewItemHref, reviewRunHref, tickedAttempt,
+  LOOP_STEPS, agentShort, byLaw, isCurrentReview, fileHref, itemStatusText, mustFailed, reviewItemHref, reviewRunHref, tickedAttempt,
   type ReviewItem, type ReviewRun,
 } from "../lib/reviewRun";
 import { Counts, useRun } from "./ReviewRunPage";
@@ -110,7 +110,7 @@ function MustSection({ run, items, r }: { run: ReviewRun; items: ReviewItem[]; r
   </section>;
 }
 
-/** v5：小类＝rubric 维度，一维一行，默认显示 Kimi a 分 / 最终；旧双审记录显示 a / b / 最终，悬停或展开看证据，标分歧与抽查。 */
+/** 评分和证据按审查单保存的审稿人展示。 */
 function RubricSection({ dir, run, items, r }: { dir: string; run: ReviewRun; items: ReviewItem[]; r?: RosterLaw }): JSX.Element {
   const dims = items.find(i => i.rubric?.length)?.rubric ?? r?.rubric ?? [];
   const disputes = items.reduce((n, i) => n + (i.disputes?.length ?? 0), 0);
@@ -119,8 +119,8 @@ function RubricSection({ dir, run, items, r }: { dir: string; run: ReviewRun; it
   const loop = run.loop ?? 1;
   return <section className="rr-sec rl-sec" data-sec="must"><h2>细分成几个小类 <span className="rr-count">评分维度（rubric）</span></h2>
     {!dims.length ? <p className="rr-mini">这一类没有评分维度。</p> : <>
-      <p>共 <strong>{dims.length}</strong> 个维度，每维两位审稿人各打 0–3 分{items.length > 1 ? `，分 ${items.length} 段审（${items.map(i => i.id).join("、")}）` : ""}；
-        分歧 <strong>{disputes}</strong> 处、抽查 <strong>{audits}</strong> 处{judging ? <>，<span className="rv-judging">{judging} 项待裁决</span></> : null}。
+      <p>共 <strong>{dims.length}</strong> 个维度，每维 0–3 分{items.length > 1 ? `，分 ${items.length} 段审（${items.map(i => i.id).join("、")}）` : ""}。
+        {items.some(i => i.slots?.b) ? <>历史记录中有 {disputes} 处分歧、{audits} 处抽查、{judging} 项待裁决。</> : null}
         {loop >= 2 ? <>这是第 {loop} 轮，每位审稿人另写一行 <b>R</b>「复核上一轮」。</> : null}</p>
       <RubricTable dir={dir} run={run} items={items} roster={r?.rubric} /></>}
   </section>;
@@ -133,8 +133,6 @@ function FlowSection({ run, items, r }: { run: ReviewRun; items: ReviewItem[]; r
   const blind = r?.blind ?? first.blind;
   const part = r?.partition ? PARTITION_TEXT[r.partition] : "";
   const method = r?.method ?? first.method ?? [];
-  const v5 = items.some(isV5Item);
-  const reviewers = lawReviewers(items, r?.reviewers);
   return <section className="rr-sec rl-sec" data-sec="flow"><h2>检查流程</h2>
     <ol className="rl-flow">
       <li><b>分工</b>：{part ? `${part}。` : ""}本轮审 {run.scenes.join("、")}，共 {items.length} 位：{items.map(i => `${i.id}（${i.scope.join("、") || "全部"}）`).join("、")}。</li>
@@ -143,13 +141,11 @@ function FlowSection({ run, items, r }: { run: ReviewRun; items: ReviewItem[]; r
       <li><b>要查什么</b>：<Inline text={r?.checks ?? first.checks} /></li>
       <li><b>怎么查</b>：<Inline text={r?.how ?? (first.how || "—")} /></li>
       {method.length ? <li><b>审法</b>（名册 method）：<ol className="rl-method">{method.map(m => <li key={m}><Inline text={m} /></li>)}</ol></li> : null}
-      {v5 ? <li><b>双审、对比、裁决</b>：两位审稿人（{reviewers.map(x => `${x.slot} 位 ${slotWho(x)}`).join("、")}）各拿自己的任务书独立审，互不读对方报告，
-        按 rubric 每维 0–3 打分（≥2 要证据、1 要在问题表里有行、0 要写原因），自己运行 <code>review_run.py tick --slot a|b</code> 打勾（Codex 沙箱跑不了 python 时由调用方凭运行日志代登记）。
-        两位都勾后自动对比：分数差 ≥2 或一高一低是<b>分歧</b>，两人都 ≥2 的维度随机<b>抽查</b> 2 维，交裁决人定最终分；全部完成后推出问题清单。</li>
-        : <li><b>交报告、打勾</b>：报告逐条写每个小类 ✓ / ✗，问题表按严重度排（重出 / 可剪 / 记录 / 存疑）；审稿人自己运行 <code>review_run.py tick</code> 打勾，作者不能代勾。</li>}
-      {v5 ? <li><b>循环</b>：本轮双审 → 由评分推出问题（严重 / 主要 / 待核实 / 记录）→ 逐条定方案 → 实施 → 下一轮复核（最多 {run.max_loops ?? 3} 轮）；
-        严重与主要都实施或写明理由不改后才能开下一轮。本单是第 {run.loop ?? 1} / {run.max_loops ?? 3} 轮。</li> : <li><b>循环</b>：出审查单 → 独立审 → 打勾 → 便宜的改动直接改 → 下一轮（最多 {run.max_loops ?? 3} 轮）→ 收轮记结论（出片时你在对话里确认）。本单是第 {run.loop ?? 1} / {run.max_loops ?? 3} 轮。
-        <details className="rl-loop"><summary>六步细节</summary><ol>{LOOP_STEPS.map(s => <li key={s}>{s}</li>)}</ol></details></li>}
+      {isCurrentReview(run)
+        ? <li><b>独立单审</b>　每项由一位独立审稿人本人评分并打勾。2 或 3 分写明证据，1 分须有问题记录，0 分说明原因。</li>
+        : <li>历史审查记录只读。审稿人和报告按当次记录展示。</li>}
+      <li><b>本轮进度</b>　第 {run.loop ?? 1} / {run.max_loops ?? 2} 轮。
+        <details className="rl-loop"><summary>当前审查流程</summary><ol>{LOOP_STEPS.map(s => <li key={s}>{s}</li>)}</ol></details></li>
     </ol>
   </section>;
 }
@@ -184,24 +180,24 @@ function SkillSection({ dir, law, run, items, r, adjudicator }: { dir: string; l
   </section>;
 }
 
-/** v5：为什么用这两个模型、两位审稿人与裁决人、照着做的文件、实际跑的 agent（按位）。 */
+/** 本单实际使用的运行时、派单和依据。 */
 function SkillSection5({ dir, law, run, items, r, adjudicator }: { dir: string; law: string; run: ReviewRun; items: ReviewItem[]; r?: RosterLaw;
   adjudicator?: { runner: string; model: string } }): JSX.Element {
   const reviewers = lawReviewers(items, r?.reviewers);
-  const judge = run.adjudicator ?? adjudicator;
+  const judge = items.some(i => i.judge) ? run.adjudicator ?? adjudicator : undefined;
   const tally = slotTally(items);
   const off = items.flatMap(i => Object.values(i.slots ?? {}).filter(s => s.by && s.by.split("/")[0] !== s.model).map(s => `${i.id} ${s.slot} 位署名 ${s.by}`));
   return <section className="rr-sec rl-sec" data-sec="skills"><h2>用了哪些 skill / 规则</h2>
     <dl className="rr-facts">
-      <dt>审稿人</dt><dd><ul className="rl-plain">{reviewers.map(x => <li key={x.slot}><b>{x.slot} 位</b> {slotWho(x)} <span className="rr-mini">（{x.runner} · {x.model}）</span></li>)}
-        {judge ? <li><b>裁决人</b> {slotWho(judge)} <span className="rr-mini">（只裁分歧与抽查的维度，不能是这一项的审稿人）</span></li> : null}</ul></dd>
-      <dt>为什么用这两个模型</dt><dd>{r?.model_why ?? items.find(i => i.model_why)?.model_why ?? <span className="rr-mini">名册里还没有写。</span>}</dd>
+      <dt>审稿人</dt><dd><ul className="rl-plain">{reviewers.map(x => <li key={[x.slot, x.runner, x.model].join("|")}><b>{x.slot} 位</b> {slotWho(x)} <span className="rr-mini">（{x.runner} · {x.model}）</span></li>)}
+        {judge ? <li><b>裁决人</b> {slotWho(judge)} <span className="rr-mini">（历史记录）</span></li> : null}</ul></dd>
+      <dt>审稿侧重点</dt><dd>{r?.model_why ?? items.find(i => i.model_why)?.model_why ?? <span className="rr-mini">名册里还没有写。</span>}</dd>
       <dt>审查机制</dt><dd>{r?.mechanisms?.length ? <ul className="rl-plain">{r.mechanisms.map(m => <li key={m}>{m}</li>)}</ul> : "—"}</dd>
       <dt>照着做的文件</dt><dd><ul className="rl-plain">
         <li>名册 <Link to={globalSourceUrl(`repo:${ROSTER_PATH}`)}><code>review_roster.json</code></Link> · 法则 <code>{law}</code>（是什么、rubric、审法、审稿人）</li>
         <li>审稿说明 <Link to={fileHref(`${dir}/BRIEF.md`)}><code>BRIEF.md</code></Link>（材料、评分规则、报告格式）</li>
         <li>任务书 {items.flatMap(i => Object.values(i.slots ?? {}).map(s => s.prompt).concat(i.judge ? [i.judge.prompt] : []))
-          .map((p, n) => <span key={p}>{n ? "、" : ""}<Link to={fileHref(`${dir}/${p}`)}><code>{p}</code></Link></span>)}（每位审稿人一份，裁决人另一份）</li>
+          .map((p, n) => <span key={p}>{n ? "、" : ""}<Link to={fileHref(`${dir}/${p}`)}><code>{p}</code></Link></span>)}</li>
       </ul></dd>
       <dt>实际跑的 agent</dt><dd>{tally.length ? tally.map((t, n) => <span key={`${t.slot}|${t.who}`}>{n ? "，" : ""}{t.slot === "裁决" ? "裁决" : `${t.slot} 位`} {t.who} ×{t.count}
         <span className="rr-mini">（{t.ticked === 0 ? "没打勾" : t.ticked === t.count ? "打勾" : `打勾 ${t.ticked}/${t.count}`}）</span></span>)
@@ -253,7 +249,7 @@ function ReviewerCard5({ dir, item }: { dir: string; item: ReviewItem }): JSX.El
     {item.judge ? <span className={`rv-slotline rv-slot-${item.judge.status}`}><b>裁</b> {item.judge.status === "done" ? "✓" : "⚖"} {slotWho(item.judge)} · {item.judge.dims.join("、")}</span> : null}
     <span>{item.status === "done" ? <Counts f={item.findings} /> : <span className="rr-mini">—</span>}
       {low ? <span className="rr-sev rr-sev-重出">≤1 分 {low} 维</span> : null}</span>
-    <span className="rl-card-go">看双审详情 →</span>
+    <span className="rl-card-go">看审查详情 →</span>
   </Link>;
 }
 

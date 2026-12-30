@@ -469,3 +469,19 @@ Code (stage-6 implementation, this turn):
 - tests/unit/test_prompt_lab.py — updated for folder layout + execute/run endpoint tests (11 pass). Verified end-to-end: a trivial item ran autonomously, logged a decision, produced its file, reported succeeded.
 
 No conflicts found in: interview/qa.md, findings/, validation/* (additive feature; new endpoints; existing routes/JSON shapes unchanged).
+
+## Follow-up 021 — 2026-12-29 21:20:23
+Source: user_input/follow_ups/202612.md - section 021
+Summary: 全局清理延伸到软件工具生成的提示。按当前 AGENTS 与 CONVENTIONS 选择要更新的范围，移除先删后写、指定团队和前端备用流程表。软件界面不给创作项目生成开发流程。
+
+Auto-updated:
+- projects/spec_driven/libs、apps — 组装提示和阶段目录只服务显式选择的软件开发范围，删除按阶段先删后写、固定角色与前端备用表，栏目按服务端 ID 和目录映射。未登记的选择、读取失败及非开发请求不能拼出另一套流程。
+- projects/spec_driven/README.md、specs/development/spec_driven/final_specs/spec.md、共用规范 — 统一当前入口、数据保护和按需选择，保留既有项目输入与历史记录。
+- projects/spec_driven/tests、apps/ui/test、tools/tests/test_agent_compat.py — 覆盖损坏目录、跨项目、空选、来源和删除指令回流。
+- projects/spec_driven/libs/application/build_regen_prompt__query.py、tests/unit/test_regen_prompt.py — 按当前输入合并月度文件，避免把汇总的历史指令重复插入。原始历史仅作背景，隔离用例验证保留用户固定条目与来源。
+- specs/development/spec_driven/validation、projects/spec_driven 的项目说明 — 移除固定角色、旧阶段契约和先删后写的验收指令，按当前选择验证。
+
+验证: 后端全量 289 项通过，Windows 的 POSIX 符号链接和真实项目超长度的用例各跳过 1 项。补充隔离用例后，提示生成、输入、选择、来源与固定条目相关 35 项通过。前端 60 项与生产构建通过。未执行生成提示或删除项目材料。
+
+No conflicts found in: 软件界面不再维护第二份阶段表，退役安装指令和旧执行模板已清除。
+

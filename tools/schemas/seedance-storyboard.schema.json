@@ -1,0 +1,1011 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "marker": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Marker",
+          "type": "string"
+        },
+        "appearance": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Appearance",
+          "type": "string"
+        },
+        "performance": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Performance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "marker",
+        "appearance",
+        "performance"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "startMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "movement": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Movement",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs",
+        "movement",
+        "action"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "BoardChapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "t"
+      ],
+      "title": "BoardChapter",
+      "type": "object"
+    },
+    "BoardFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "image": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Image",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "startFrame": {
+          "minimum": 0,
+          "title": "Startframe",
+          "type": "integer"
+        },
+        "endFrame": {
+          "exclusiveMinimum": 0,
+          "title": "Endframe",
+          "type": "integer"
+        },
+        "referenceUse": {
+          "const": "preview-only",
+          "title": "Referenceuse",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "image",
+        "sha256",
+        "startFrame",
+        "endFrame",
+        "referenceUse"
+      ],
+      "title": "BoardFrame",
+      "type": "object"
+    },
+    "BoardItem": {
+      "additionalProperties": false,
+      "properties": {
+        "chapter": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Chapter",
+          "type": "string"
+        },
+        "shot": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Shot",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Key",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Detail",
+          "type": "string"
+        },
+        "image": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Image",
+          "type": "string"
+        },
+        "subtitle": {
+          "title": "Subtitle",
+          "type": "string"
+        },
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/BoardFrame"
+          },
+          "minItems": 1,
+          "title": "Frames",
+          "type": "array"
+        },
+        "referenceUse": {
+          "const": "preview-only",
+          "title": "Referenceuse",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chapter",
+        "shot",
+        "key",
+        "title",
+        "detail",
+        "image",
+        "subtitle",
+        "t",
+        "end",
+        "frames",
+        "referenceUse"
+      ],
+      "title": "BoardItem",
+      "type": "object"
+    },
+    "BoundGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "seconds": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Seconds",
+          "type": "integer"
+        },
+        "prefix": {
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "title": "Suffix",
+          "type": "string"
+        },
+        "promptSpec": {
+          "$ref": "#/$defs/Prompt"
+        },
+        "promptPath": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Promptpath",
+          "type": "string"
+        },
+        "promptSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Promptsha256",
+          "type": "string"
+        },
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/BoundShot"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Shots",
+          "type": "array"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "space": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Space"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/BoundGroup"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "textOnly": {
+          "default": false,
+          "title": "Textonly",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "seconds",
+        "prefix",
+        "suffix",
+        "promptSpec",
+        "promptPath",
+        "promptSha256",
+        "shots",
+        "inputs"
+      ],
+      "title": "BoundGroup",
+      "type": "object"
+    },
+    "BoundShot": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "exclusiveMinimum": 0,
+          "title": "Item",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "staging": {
+          "$ref": "#/$defs/Staging"
+        },
+        "characterPackages": {
+          "patternProperties": {
+            "^[^\\r\\n@]+$": {
+              "pattern": "^[A-Za-z0-9_一-龥-]+$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Characterpackages",
+          "type": "object"
+        },
+        "inputViews": {
+          "additionalProperties": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "plate",
+              "camera",
+              "figures"
+            ]
+          },
+          "title": "Inputviews",
+          "type": "object"
+        },
+        "overhead": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overhead"
+        },
+        "part": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Part",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "text",
+        "staging",
+        "characterPackages",
+        "part"
+      ],
+      "title": "BoundShot",
+      "type": "object"
+    },
+    "CompiledPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "seedance-inputs/v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "pattern": "(?i)^seedance\\s*2\\.[56]$",
+          "title": "Model",
+          "type": "string"
+        },
+        "format": {
+          "minLength": 1,
+          "pattern": "\\b(480p|720p|1080p)\\b",
+          "title": "Format",
+          "type": "string"
+        },
+        "cutSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Cutsha256",
+          "type": "string"
+        },
+        "visualUsage": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Visualusage",
+          "type": "object"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/BoundGroup"
+          },
+          "minItems": 1,
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "model",
+        "format",
+        "cutSha256",
+        "visualUsage",
+        "groups"
+      ],
+      "title": "CompiledPlan",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "startMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "speaker": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Speaker",
+          "type": "string"
+        },
+        "delivery": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Delivery",
+          "type": "string"
+        },
+        "words": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Words",
+          "type": "string"
+        },
+        "voiceOver": {
+          "default": false,
+          "title": "Voiceover",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs",
+        "speaker",
+        "delivery",
+        "words"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Prompt": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "scene",
+            "insert",
+            "textOnly"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "seconds": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Seconds",
+          "type": "integer"
+        },
+        "ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "3:4",
+            "4:3",
+            "21:9"
+          ],
+          "title": "Ratio",
+          "type": "string"
+        },
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/Shot"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Shots",
+          "type": "array"
+        },
+        "style": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Style",
+          "type": "string"
+        },
+        "negatives": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^\\r\\n@]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Negatives",
+          "type": "array"
+        },
+        "requirements": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Requirements",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mode",
+        "seconds",
+        "ratio",
+        "shots",
+        "style",
+        "negatives",
+        "requirements"
+      ],
+      "title": "Prompt",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "assetVersion": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Assetversion",
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "plate",
+            "overhead",
+            "blocking",
+            "card",
+            "voice",
+            "firstFrame",
+            "prop",
+            "motion",
+            "continuity",
+            "style",
+            "ambience"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^\\r\\n@]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Character"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "tag": {
+          "pattern": "^@(图片|音频|视频)[1-9][0-9]*$",
+          "title": "Tag",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Role",
+          "type": "string"
+        },
+        "usage": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Usage",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "plate",
+            "layout",
+            "identity",
+            "voice",
+            "frame",
+            "prop",
+            "motion",
+            "continuity",
+            "style",
+            "ambience"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "referenceUse": {
+          "const": "generation-reference",
+          "title": "Referenceuse",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Path",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "emotions": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^\\r\\n@]+$",
+            "type": "string"
+          },
+          "title": "Emotions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset",
+        "assetVersion",
+        "slot",
+        "character",
+        "kind",
+        "tag",
+        "role",
+        "usage",
+        "purpose",
+        "referenceUse",
+        "path",
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Key",
+          "type": "string"
+        },
+        "positionReference": {
+          "anyOf": [
+            {
+              "pattern": "^@(图片|视频)[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positionreference"
+        },
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/Actor"
+          },
+          "title": "Actors",
+          "type": "array"
+        },
+        "scene": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Scene",
+          "type": "string"
+        },
+        "frameZero": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Framezero",
+          "type": "string"
+        },
+        "positions": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Positions",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "minItems": 1,
+          "title": "Beats",
+          "type": "array"
+        },
+        "camera": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Camera",
+          "type": "string"
+        },
+        "light": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Light",
+          "type": "string"
+        },
+        "sound": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Sound",
+          "type": "string"
+        },
+        "dialogue": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Dialogue",
+          "type": "array"
+        },
+        "endFrame": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Endframe",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "actors",
+        "scene",
+        "frameZero",
+        "positions",
+        "beats",
+        "camera",
+        "light",
+        "sound",
+        "dialogue",
+        "endFrame"
+      ],
+      "title": "Shot",
+      "type": "object"
+    },
+    "Staging": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Key",
+          "type": "string"
+        },
+        "camera": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Camera",
+          "type": "string"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^\\r\\n@]+$",
+              "type": "string"
+            },
+            {
+              "pattern": "^@(图片|视频)[1-9][0-9]*$",
+              "type": "string"
+            }
+          ],
+          "title": "View"
+        },
+        "positions": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Positions",
+          "type": "string"
+        },
+        "contacts": {
+          "patternProperties": {
+            "^[^\\r\\n@]+$": {
+              "minLength": 1,
+              "pattern": "^[^\\r\\n@]+$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Contacts",
+          "type": "object"
+        },
+        "changes": {
+          "patternProperties": {
+            "^[^\\r\\n@]+$": {
+              "minLength": 8,
+              "pattern": "^[^\\r\\n@]+$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Changes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "key",
+        "camera",
+        "view",
+        "positions",
+        "contacts"
+      ],
+      "title": "Staging",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "storyboardSchema": {
+      "const": "seedance-storyboard/v1",
+      "title": "Storyboardschema",
+      "type": "string"
+    },
+    "version": {
+      "const": 3,
+      "title": "Version",
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "^[^\\r\\n@]+$",
+      "title": "Title",
+      "type": "string"
+    },
+    "part": {
+      "pattern": "^[A-Za-z0-9_一-龥-]+$",
+      "title": "Part",
+      "type": "string"
+    },
+    "lang": {
+      "minLength": 1,
+      "pattern": "^[^\\r\\n@]+$",
+      "title": "Lang",
+      "type": "string"
+    },
+    "tagline": {
+      "minLength": 1,
+      "pattern": "^[^\\r\\n@]+$",
+      "title": "Tagline",
+      "type": "string"
+    },
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/BoardChapter"
+      },
+      "minItems": 1,
+      "title": "Chapters",
+      "type": "array"
+    },
+    "video": {
+      "minLength": 1,
+      "pattern": "\\.mp4$",
+      "title": "Video",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "editVersion": {
+      "pattern": "^[A-Za-z0-9_一-龥-]+$",
+      "title": "Editversion",
+      "type": "string"
+    },
+    "duration": {
+      "exclusiveMinimum": 0,
+      "title": "Duration",
+      "type": "number"
+    },
+    "fps": {
+      "exclusiveMinimum": 0,
+      "maximum": 120,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "referenceUse": {
+      "const": "preview-only",
+      "title": "Referenceuse",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/BoardItem"
+      },
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    },
+    "seedance": {
+      "$ref": "#/$defs/CompiledPlan"
+    }
+  },
+  "required": [
+    "storyboardSchema",
+    "version",
+    "title",
+    "part",
+    "lang",
+    "tagline",
+    "chapters",
+    "video",
+    "sha256",
+    "editVersion",
+    "duration",
+    "fps",
+    "referenceUse",
+    "items",
+    "seedance"
+  ],
+  "title": "StoryboardPreview",
+  "type": "object"
+}

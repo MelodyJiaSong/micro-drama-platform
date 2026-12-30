@@ -64,7 +64,7 @@ def test_resolves_shared_agent_context(resolver, rel):
 @pytest.mark.parametrize("rel", [
     ".agents/settings.json", ".agents/private/SKILL.md", ".agents/../.env",
     ".kimi-code/local.toml", ".kimi-code/mcp.json",
-    ".kimi-code/plugin/kimi.plugin.json",
+    ".kimi-code/private.json",
 ])
 def test_shared_agent_context_does_not_expose_runtime_config(resolver, rel):
     assert resolver.resolve(rel) is None

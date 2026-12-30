@@ -5,6 +5,7 @@ export interface TreeNode {
   name: string;
   path: string;
   children?: TreeNode[];
+  stage_id?: string;
 }
 
 export interface FileResult {

@@ -20,7 +20,8 @@ def make(tmp: Path, registry: str, point: bool) -> Path:
     ep = d / "episodes" / "ep01"; ep.mkdir(parents=True)
     shots = [dict(SHOT, point="看懂街就是排水沟")] if point else [dict(SHOT)]
     shots.append(dict(SHOT, id="st2", point="另一镜"))
-    (ep / "filming.json").write_text(json.dumps({"content": {"scenes": [{"id": "s1", "shots": shots}]}}, ensure_ascii=False), encoding="utf-8")
+    from tools.tests.registered_episode import register_episode
+    register_episode(ep, [{"id": "ep1_s1", "shots": shots}])
     return ep
 
 

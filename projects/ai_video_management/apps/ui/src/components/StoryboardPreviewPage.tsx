@@ -8,9 +8,9 @@ import { ShotCard } from "./EpisodeStoryboard";
 import "./EpisodeWorkflowPage.css";
 import "./EpisodeStoryboard.css";
 
-/** 故事板预览（follow-up 359）：没有 filming.json 的系列（教学视频等）用 `<path>/storyboard/storyboard.json`，
+/** 故事板预览（follow-up 359）：独立预览系列（教学视频等）用 `<path>/storyboard/storyboard.json`，
  *  与短剧「影视改编」故事板同样式：每场一节（场名、比例尺 / 时间、本场目的、总秒数、镜数），每镜一张卡（图、时长、人物、台词、展开全文）。
- *  数据由各系列的适配脚本写（如 edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py）。 */
+ *  数据由各系列的适配脚本写（如 ai_videos/edu_videos/tansuo/t01_inside_a_chip/storyboard/build_preview.py）。 */
 export { STORYBOARD_PREVIEW_ROUTE } from "../lib/episodePreview";
 
 interface BoardScene extends StoryboardScene { question?: string }
@@ -33,7 +33,7 @@ export function StoryboardPreviewPage(): JSX.Element {
   useFileChanges(path ? `${path}/storyboard` : null, () => setTick(n => n + 1));
   useEffect(() => {
     let cancelled = false;
-    if (!path) { setError("链接形如 /storyboard-preview?path=edu_videos/<系列>/t01_<主题>"); return undefined; }
+    if (!path) { setError("链接形如 /storyboard-preview?path=ai_videos/edu_videos/<系列>/t01_<主题>"); return undefined; }
     fetchFile(file).then(r => { if (!cancelled) { setBoard(JSON.parse(r.content) as Board); setError(""); } })
       .catch(err => { if (!cancelled) setError(`读不到 ${file}：${String(err)}`); });
     return () => { cancelled = true; };

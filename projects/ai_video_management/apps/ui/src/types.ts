@@ -23,7 +23,8 @@ export interface TreeNode {
    *  `ai_videos/{series}/{drama}` inside a series, so path depth is NOT a
    *  reliable test — always use this flag. */
   is_drama?: boolean;
-  workflow?: "three-module-v1";
+  workflow?: string;
+  workflow_problem?: string;
   /** True when this folder — or, for a drama, its series folder — holds an
    *  `OBSOLETE.md`: made with or only serving the removed old pipeline, kept for
    *  reference (follow-up 233). Rendered as the「已过时」badge. */
@@ -50,6 +51,8 @@ export interface TreeNode {
   lazy?: boolean;
   /** A projected project/series, as opposed to a physical folder. */
   branch?: boolean;
+  /** A registered game capture allows loading the review before all shots are listed. */
+  review_hint?: boolean;
   /** Shared physical folder behind a virtual workflow shot. */
   lazy_path?: string;
 }

@@ -1,39 +1,26 @@
 # Specification — spec_driven
 
-Run: spec_driven-20260503-145859 (autonomous full-pipeline regen, stage 4 parent-direct from `user_input/revised_prompt.md` + `interview/qa.md` + `findings/dossier.md`)
-
-> **Follow-up 014 amendment (2026-05-13):** wherever this spec says `backend/`, read `apps/api/`. Wherever it says `frontend/`, read `apps/ui/`. Wherever it says `backend/libs/`, read `libs/{infrastructure,domain,application,common}/` per the DDD+CQRS layering in `.claude/agent_refs/project/development.md` §1–6. Wherever it says `backend/static/`, read `apps/api/static/`. HTTP routes, JSON request/response shapes, and externally observable behavior are unchanged.
->
-> **Follow-up 015 amendment (2026-05-17):** the standard the project follows is the **evolved** form of §1–6 — the one `.claude/agent_refs/project/development.md` currently encodes after ai_video_management follow-ups 056 / 060 / 061 / 065 / 068. Concretely, on top of the 014 layout:
-> 1. **Per-role sub-bucketing.** Each non-`common/` layer is broken out by role: `libs/infrastructure/{readers,writers,clients,daos,middleware,errors}/`, `libs/domain/{entities,value_objects,errors,repositories}/`, `libs/application/{queries,commands,dtos,mappers}/`. Files live in their role sub-folder, never flat at the layer root. Empty role folders are allowed and document the convention.
-> 2. **One file per aggregate per role: `{aggregate}__{role}.py`.** All operations of an aggregate's role live in one file (`libs/application/commands/promotion__command.py` with methods `add(...)` + `remove(...)` — not separate `add_promotion__command.py` + `remove_promotion__command.py` files).
-> 3. **ONE class per file in `commands/` + `queries/`, method-per-operation.** The class name is `{Aggregate}Command` / `{Aggregate}Query`; the operation name lives on the method, not on the class or filename. The legacy `class XxxCommand: def execute(...)` shape is retired.
-> 4. **DTOs consolidated.** A single `libs/application/dtos/{aggregate}__dto.py` holds both Qdtos and Cdtos for that aggregate (the class-name `Qdto`/`Cdto` suffix disambiguates). The split-by-side `*__qdto.py` + `*__cdto.py` files collapse into one per aggregate.
-> 5. **Routes split per aggregate.** `apps/api/routes/{aggregate}__route.py` — each with its own `APIRouter()`. `apps/api/routes/__init__.py` combines them into a single `router` that `app_factory.py` mounts. The single-file `apps/api/routes.py` shape is retired.
-> 6. **SRP — one concern per file.** Exception classes don't live in writer/reader files (extract to `libs/infrastructure/errors/{aggregate}__error.py`); DAO dataclasses go in `libs/infrastructure/daos/{aggregate}__dao.py`; DTOs go in `libs/application/dtos/{aggregate}__dto.py`; Pydantic request bodies stay with the route handler (`apps/api/routes/{aggregate}__route.py`).
-> 7. **File-size guideline.** Prefer `< 100` lines. Past that, split by sub-concern using the layer's role taxonomy. `> 1000` lines without a clear sub-concern boundary is a stage-5 `warning`.
->
-> HTTP routes, JSON request/response shapes, and externally observable behavior remain byte-identical to v1. Only internal organization changes. NFR-4's `backend/libs/` reference is read as `libs/{infrastructure,domain,application,common}/`.
+共用开发约定见 `.agents/references/project/development.md`。当前工程入口是 `apps/api/` 和 `apps/ui/`，共用代码在 `libs/`，生产静态文件在 `apps/api/static/`。
 
 ## Goal
 
-Build `spec_driven`, an interactive viewer/editor SPA for the artifacts produced by the spec-driven workflow (`specs/{task_type}/{task_name}/`) plus the cross-cutting context the workflow reads (`CLAUDE.md`, `.claude/skills/**/*.md`, `.claude/agent_refs/**/*.md`). The webapp lets the user browse, edit, pin atomic items, and emit copy-paste regeneration prompts that drive any subset of the six stages back through Claude Code, in either INTERACTIVE or AUTONOMOUS mode.
+项目资料浏览器服务于 `specs/{task_type}/{task_name}/` 和共用约定。用户可以浏览、编辑、固定条目，并为选中的软件开发产物组装更新提示。
 
 ## Out of scope (v1)
 
 - Authentication, multi-user access, deployment beyond `localhost`.
 - Live event-feed of pipeline runs / file watchers / auto-refresh.
 - Search across artifacts.
-- Running Claude inline from the webapp (regen prompts are still copy-paste into Claude Code CLI).
+- 代替用户在网页内执行开发项目的更新提示。
 - Diff / version history beyond what `git` already provides.
 - IPv6 (`[::1]`) — uvicorn binds IPv4-only.
 - Cross-port LAN binding (`0.0.0.0`).
-- A user-toggleable theme picker (light-only per `agent_refs/project/development.md`).
+- A user-toggleable theme picker (light-only per `.agents/references/project/development.md`).
 - Server-side persistence of UI preferences (autonomous toggle is per-tab in `localStorage`; soft-wrap toggle is per-render).
 
 ## User roles & primary flows
 
-Single role: **the spec author** (the user running Claude Code locally on the same machine). Primary flows:
+使用者为本机项目作者。
 
 1. **Browse:** open the SPA at `http://127.0.0.1:8765/` (single-process) or `http://127.0.0.1:5173/` (Vite dev), navigate the recursive sidebar, click a file, see it render in the main pane.
 2. **Edit a whole file:** click ✎ Edit in the toolbar, modify the textarea, Save (Ctrl+S) or Discard.
@@ -46,21 +33,21 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 ### Backend — read path
 
-**FR-1.** FastAPI backend at `127.0.0.1:8765` (IPv4 loopback only — never `0.0.0.0`). Single-process mode also serves the SPA bundle from `backend/static/`.
+**FR-1.** FastAPI backend at `127.0.0.1:8765` (IPv4 loopback only — never `0.0.0.0`). Single-process mode also serves the SPA bundle from `apps/api/static/`.
 
 **FR-2.** `EXPOSED_TREE` definition (the union of paths the backend will serve and let the SPA edit):
-- `CLAUDE.md` (root file).
-- `.claude/skills/**/SKILL.md` and `.claude/skills/agent_team/playbooks/*.md` (skill defs + stage playbooks).
-- `.claude/agent_refs/**/*.md` (recursive — picks up `interview/`, `research/`, `validation/`, `project/`, and any future subfolder).
+- `AGENTS.md` 与 `CONVENTIONS.md`。
+- 共用 `.agents/skills/`、`.agents/agents/` 和 `.agents/references/`。
+
 - `specs/**` and `projects/**` (under repo root).
 
-**FR-3.** `GET /api/tree` returns a recursive JSON shape `{type: "section", name, path, children: [...]}`. Every non-leaf has a `children: []` field; leaves have `type: "file"` and no `children`. Top-level sections: "Claude Settings & Shared Context" and "Specs". *(Lesson from run `spec_driven-20260502-clean` consumer-walk: uniform `children` field, never `task_type.projects` / `project.stages`.)*
+**FR-3.** `GET /api/tree` returns a recursive JSON shape `{type: "section", name, path, children: [...]}`. Every non-leaf has a `children: []` field; leaves have `type: "file"` and no `children`. Top-level sections: "Agent Conventions & Shared Context" and "Specs". *(Lesson from run `spec_driven-20260502-clean` consumer-walk: uniform `children` field, never `task_type.projects` / `project.stages`.)*
 
 **FR-4.** `GET /api/file?path=<rel>` returns `{path, content, mtime, bytes}` for a file inside `EXPOSED_TREE`. Allowed extensions: `.md`, `.json`, `.yaml`, `.yml`, `.jsonl`, `.txt`, `.png`, `.jpg`. Disallowed extensions return **415**. Files >1 MB return **413**. Path outside `EXPOSED_TREE` returns **404** (single status — no enumeration side-channel).
 
 **FR-5.** Every successful `GET /api/file` carries headers `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment` (defense-in-depth against content-sniffing exploits per OWASP).
 
-**FR-6.** `GET /api/stages?project_type=&project_name=` returns the canonical six-stage definition with each stage's `{id, label, folder, invocation, modules: [{id, label, relative_path, description}]}`. Hard-coded server-side from a single source of truth.
+**FR-6.** `GET /api/stages?project_type=&project_name=` 只对 `development` 返回 `libs/common/stages.py` 的可选产物目录。每项含 `id, label, folder, invocation, modules`。前端按 `folder` 或 `id` 识别同一项。其他项目返回空表，读取失败时允许重试。
 
 ### Backend — write path
 
@@ -70,7 +57,7 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 **FR-8.** `PUT /api/file` validates the body's first 16 bytes as plain text (no NUL bytes, valid UTF-8) for the text extensions. Image extensions (`.png`/`.jpg`) are NOT writable — `PUT` to an image path returns **415**. SVG is NOT in the allowlist (treated as code-execution vector).
 
-**FR-9.** Every state-changing endpoint (`PUT /api/file`, `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote`) validates `Origin` and `Host` headers. Allow-list at the bound port: `{http://127.0.0.1:<port>, http://localhost:<port>}` for `Origin` and `{127.0.0.1:<port>, localhost:<port>}` for `Host`. Anything else (missing, foreign, wrong port, IPv6) → **403** (CSRF / DNS-rebind defense). Loopback aliases admit because they resolve to the same socket.
+**FR-9.** Every state-changing endpoint listed in NFR-6 validates `Origin` and `Host` headers. Allow-list at the bound port: `{http://127.0.0.1:<port>, http://localhost:<port>}` for `Origin` and `{127.0.0.1:<port>, localhost:<port>}` for `Host`. Anything else (missing, foreign, wrong port, IPv6) → **403** (CSRF / DNS-rebind defense). Loopback aliases admit because they resolve to the same socket.
 
 **Dev-server proxy contract:** under `make run-frontend`, the Vite proxy MUST rewrite `Origin` to `http://127.0.0.1:8765` (and `changeOrigin: true` rewrites `Host` to the target) so the backend gate sees a same-shape request in both runtime modes. The backend allow-list is NOT widened to the dev-server port; the rewrite happens at the proxy boundary.
 
@@ -78,12 +65,14 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 **FR-10.** `POST /api/regen-prompt` accepts `{project_type, project_name, stages: string[], modules: {stage_id: string[]}, autonomous: bool}` and returns `{prompt, warning, selected_stages_count, follow_ups_count, autonomous, bytes}`.
 
+只允许 `development`，选择的项目名、产物和模块必须有效，显式空选或未知项返回 422。未传模块时使用所选项的完整模块集合。
+
 **FR-11.** The assembled prompt MUST:
 - (a) Open with the literal first line `# EXECUTION MODE: AUTONOMOUS` or `# EXECUTION MODE: INTERACTIVE`. No header → INTERACTIVE.
 - (b) Inline `revised_prompt.md` (or `raw_prompt.md` if no revised yet) verbatim.
-- (c) List every `user_input/follow_ups/*.md` filename in numerical order, each with its full body inlined.
+- (c) 按月列出 `user_input/follow_ups/*.md` 的文件名。已完整收入 `revised_prompt.md` 的当月内容只出现一次，缺少的原文按月附上。`follow_ups_count` 与月文件数量一致。
 - (d) For each selected stage, include the stage's invocation hint + module list + any non-empty `<stage>/promoted.md` inlined verbatim under "Pinned items (MUST survive regeneration)".
-- (e) Close with a `### Constraints` section restating the read-zero contract verbatim from `CLAUDE.md` + the audit-event protocol.
+- (e) 以 `### Constraints` 标明当前更新范围、`AGENTS.md` 和 `CONVENTIONS.md`。项目历史保留供核对，已失效指令不作为执行依据。
 
 **FR-12.** Size policy: warn-don't-truncate. `bytes <= 50 KB` → `warning: null`. `50 KB < bytes < 1 MB` → `warning: {kind: "approaching_ceiling", bytes, soft_limit: 51200}`. `bytes >= 1 MB` → **413** with `{detail: {kind: "too_large"}}`. *(Dossier: convergent — never silently truncate.)*
 
@@ -95,7 +84,7 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 ### Frontend — sidebar & navigation
 
-**FR-15.** Recursive sidebar walks `node.children` uniformly (no `task_type.projects` / `project.stages` branches). Tree section names: "Claude Settings & Shared Context" + "Specs". The `Specs/{type}/{name}/` subtree shows per-stage subfolders (`user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/`). When an active project is set (FR-42), the Specs section is filtered client-side to ONLY the active `{type}/{name}` subtree — every other project under `specs/` is hidden from the sidebar. When no active project is set, the Specs section's children are an empty list. The Claude Settings & Shared Context section is unchanged in either mode (cross-project context, never filtered). The wire shape from `GET /api/tree` is unchanged; filtering is purely a frontend concern. Both top-level sections are collapsible — clicking the disclosure caret or pressing Enter/Space on the section row toggles its open/closed state, ArrowRight expands a collapsed section, ArrowLeft collapses an expanded section. Default on first render is expanded; collapse state is component-local React state, not persisted to `localStorage` in v1.
+**FR-15.** 左栏统一遍历 `node.children`。顶层为 “Agent Conventions & Shared Context” 和 “Specs”。只有 `specs/development/{name}/` 下由 FR-6 识别的目录有 `stage_id`，其余目录正常展开，不能从同名目录推导其他项目的工作流。
 
 **FR-16.** Breadcrumb above the main pane (NOT inside the sidebar). Current crumb rendered as plain text with `aria-current="page"`. *(Convergent prior-art pattern.)*
 
@@ -111,7 +100,7 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 **FR-21.** `JsonlView`: each line parsed independently and rendered as a collapsible JSON object. Parse failures show the raw line + an inline parse-error badge.
 
-**FR-22.** `CodeView`: `.json`, `.yaml`, `.yml` rendered in a monospace block with syntax highlighting. Dark fixed palette (intentional carve-out from the light-theme rule per `agent_refs/project/development.md`).
+**FR-22.** `CodeView`: `.json`, `.yaml`, `.yml` rendered in a monospace block with syntax highlighting. Dark fixed palette (intentional carve-out from the light-theme rule per `.agents/references/project/development.md`).
 
 **FR-23.** `ImagePlaceholder`: `.png`/`.jpg` rendered as a placeholder card showing filename + size + "binary content not previewed."
 
@@ -133,9 +122,9 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 ### Frontend — regenerate panels
 
-**FR-31.** Per-stage Regenerate `<details>` panel above any file under a stage subfolder. Default closed. Contents: module checkboxes (default all checked), autonomous-mode toggle, "Build prompt" button.
+**FR-31.** 开发项目文件页显示所属产物的更新面板。模块默认全选，允许取消。目录无法读取或所选模块为空时禁用组装。
 
-**FR-32.** Project parent route `/project/{type}/{name}` renders the stage map with a master Regenerate panel: stage selectors + per-stage module checkboxes + autonomous toggle + Build prompt. Single combined prompt walks chosen stages in order.
+**FR-32.** `/project/development/{name}` 提供多项选择。其他项目仅浏览资料，禁止提供软件更新提示。
 
 **FR-33.** Build prompt UI:
 - (a) Section-breakdown summary line beside the "Build prompt" button: `{N} stages selected, {K} follow-ups inlined, autonomous={…}, {bytes} KB`.
@@ -154,21 +143,21 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 ### Cross-cutting
 
-**FR-37.** Read-zero regeneration contract: regenerating any stage deletes that stage's prior outputs (per CLAUDE.md per-stage table) and reads ONLY the inputs (current stage's input artifacts + `CLAUDE.md` + shared `.claude/` + user-input layer + `<stage>/promoted.md`). Surgical preservation of prior text is forbidden during regen. The webapp's `regen_prompt.py` includes this contract verbatim in every assembled prompt's `### Constraints` section.
+**FR-37.** 按 `CONVENTIONS.md` 的「更新与数据保护」执行。只处理所选范围，保留用户输入、手工修改、其他会话的工作、固定内容、共享源、变更记录和审计。方法与验证取决于任务和证据。
 
-**FR-38.** Audit event protocol on every regen: emit `regen.delete.planned` (one per file) → `regen.delete.completed` (with count) → `regen.write.completed` (path + bytes) into `events.jsonl`.
+**FR-38.** 记录实际变更和验证结果。选择产物不会授予清空目录的权限。
 
 **FR-39.** `Makefile` targets: `install` / `install-backend` / `install-frontend` / `run-backend` / `run-frontend` / `run-prod` / `run` (alias for `run-backend`) / `build-frontend` / `test-backend` / `test-frontend` / `e2e` / `boot-smoke` / `clean`. Every target binds `127.0.0.1` (NEVER `0.0.0.0`).
 
-**FR-40.** Cross-cutting project-output rules from `.claude/agent_refs/project/development.md` apply: light-theme app chrome (no `prefers-color-scheme: dark` overrides), dark `<pre>` carve-outs allowed for code/regen-prompt blocks.
+**FR-40.** Cross-cutting project-output rules from `.agents/references/project/development.md` apply: light-theme app chrome (no `prefers-color-scheme: dark` overrides), dark `<pre>` carve-outs allowed for code/regen-prompt blocks.
 
-**FR-41.** AGENTS.md / Codex CLI precedent for the `# EXECUTION MODE` H1 directive: the convention is a parser-free Markdown directive (vs Cursor's YAML frontmatter or Junie's UI toggle) — appropriate for copy-paste prompts that have no parser. Document the rationale in `CLAUDE.md` § Regeneration prompts & autonomous mode.
+**FR-41.** 执行模式的含义见 `CONVENTIONS.md` 的「Regeneration prompts & autonomous mode」。
 
-**FR-42.** Landing project picker at route `/`. Renders WITHOUT the sidebar — full-width main pane. Lists every `{task_type, task_name}` pair derived from the tree's "Specs" section's first two child levels (e.g., `development/spec_driven`, `development/ai_video_management`, `ai_video/<name>`). Each row is a clickable link. Clicking a project (a) sets `activeProject = "{type}/{name}"` in `localStorage` under the key `spec_driven.active_project.v1`, and (b) navigates to `/project/{type}/{name}` (FR-32). On any non-landing route the sidebar mounts and a "← Back to projects" link in the sidebar header (above the tree, NOT a treeitem so it does not interfere with the FR-18 keyboard contract) clears `activeProject` and navigates back to `/`. Active-project state is also re-derived from URL parameters whenever a project-scoped route loads directly: `/project/:projectType/:projectName`, `/stage/:projectType/:projectName/:stage`, and `/file/specs/{type}/{name}/...` all repopulate `activeProject` so deep-links and bookmarks survive a fresh browser. Routes that do not name a project (`/file/CLAUDE.md`, `/file/.claude/...`) read `activeProject` from `localStorage`; if unset, the sidebar still renders but the Specs section is empty. (Added by follow-up 012; supersedes the prior behavior where `/` rendered both the sidebar and an inline project list.)
+**FR-42.** Landing project picker at route `/`. Renders WITHOUT the sidebar — full-width main pane. Lists every `{task_type, task_name}` pair derived from the tree's "Specs" section's first two child levels (e.g., `development/spec_driven`, `development/ai_video_management`, `ai_video/<name>`). Each row is a clickable link. Clicking a project (a) sets `activeProject = "{type}/{name}"` in `localStorage` under the key `spec_driven.active_project.v1`, and (b) navigates to `/project/{type}/{name}` (FR-32). On any non-landing route the sidebar mounts and a "← Back to projects" link in the sidebar header (above the tree, NOT a treeitem so it does not interfere with the FR-18 keyboard contract) clears `activeProject` and navigates back to `/`. Active-project state is also re-derived from URL parameters whenever a project-scoped route loads directly: `/project/:projectType/:projectName`, `/stage/:projectType/:projectName/:stage`, and `/file/specs/{type}/{name}/...` all repopulate `activeProject` so deep-links and bookmarks survive a fresh browser. Routes that do not name a project (`/file/AGENTS.md`, `/file/.agents/...`) read `activeProject` from `localStorage`; if unset, the sidebar still renders but the Specs section is empty. (Added by follow-up 012; supersedes the prior behavior where `/` rendered both the sidebar and an inline project list.)
 
 ### Prompt Lab (added by follow-up 016)
 
-**FR-43.** A **Prompt Lab** surface exposes the repo-root `prompt_lab/` library — category subfolders (`prompt_lab/{category}/{task}.md`) of copy-paste, autonomous "Ralph-loop" build prompts — as a top-level section parallel to Specs. It does NOT require an active spec project.
+**FR-43.** Prompt Lab 独立展示 `prompt_lab/{category}/{task}/prompt.md`，不依赖已选项目。
 
 - **Sandbox.** `prompt_lab/` is added as an allowed top-level root in `safe_resolve` and `exposed_tree.is_inside`, so the generic `GET/PUT /api/file` serve read + update + create-in-existing-category for `prompt_lab/*.md`. The generic `DELETE /api/file` stays 405 (verb whitelist unchanged); file deletion is exposed only through the `prompt_lab/`-scoped endpoint below. `specs/`/`projects/` deletion is NOT opened up.
 - **Overview.** `GET /api/prompt-lab` returns `{categories: [{name, entries: [{path, name, title, meta, source, expected, prompt}]}]}`, parsed from each md: `title` = first H1; `meta` = the `Stack / Est / Output` line; `source` / `expected` = the `**Source:**` / `**Expected result:**` link lines; `prompt` = the first fenced code block (the copy-paste prompt).
@@ -182,7 +171,7 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 
 **FR-44.** Each Prompt Lab item is its own workspace folder `prompt_lab/{category}/{task}/` containing `prompt.md`; the overview parser walks `{category}/*/prompt.md`, create makes `{cat}/{slug}/prompt.md`, delete removes the whole item folder.
 
-- **Execute.** `POST /api/prompt-lab/execute {path}` spawns `claude --print --permission-mode bypassPermissions` as a background process with cwd = the item's `workspace/`, fed (stdin) the item's copy-paste prompt prefixed with a `# EXECUTION MODE: AUTONOMOUS` header + an autonomy contract: never wait for input; for any setup question / choice / ambiguity pick the most sensible default and proceed; log every decision as one JSON line (`{ts, question, decision, why}`) to `decisions.jsonl`; build to completion. Returns `{state, run_id, path}`. 409 if a run is already in progress; 503 if the `claude` CLI is unavailable. Strictly `prompt_lab/`-scoped.
+- **Execute.** `POST /api/prompt-lab/execute {path}` 在对应条目的 `workspace/` 运行 `PROMPT_LAB_RUNTIME` 所选的 Kimi / Codex，并在 `decisions.jsonl` 记录关键决定。默认 Kimi。返回 `{state, run_id, path}`，重复执行返回 409，运行时不可用返回 503。
 - **Run state.** `GET /api/prompt-lab/run?path=...` → `{state (idle|running|succeeded|failed|stopped), run_id, started_at, ended_at, exit_code, output, decisions[], files[]}`. Run state persists in `status.json`; pid-liveness reconciles a stale "running".
 - **Stop.** `POST /api/prompt-lab/stop {path}` best-effort kills the process tree.
 - **UI portal.** The item detail has a ▶ Execute / ⏹ Stop button and a run panel that polls while running and shows the status badge, the **autonomous decisions** the session made (question → decision + why), the live session output, and the generated files. The overview also carries a per-item `run_state`.
@@ -192,9 +181,9 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 - **NFR-1.** `GET /api/tree` returns within 250 ms for the canonical scale (50 projects × 200 files = 10 000 leaves).
 - **NFR-2.** `GET /api/file` returns within 100 ms for files <500 KB.
 - **NFR-3.** Initial app load (HTML + JS + first `/api/tree` + first `/api/file`) < 2 s on localhost.
-- **NFR-4.** All Python in `backend/libs/` is strongly typed, OOP-modeled, with `@dataclass(frozen=True)` for immutable containers. `str | None`, never `Optional[str]`.
+- **NFR-4.** All Python in `libs/` is strongly typed, OOP-modeled, with `@dataclass(frozen=True)` for immutable containers. `str | None`, never `Optional[str]`.
 - **NFR-5.** `EXPOSED_TREE` is the only path-resolution surface. No file-read or file-write code path bypasses it.
-- **NFR-6.** Mutation surface is exactly four endpoints (`PUT /api/file`, `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote`). No DELETE on file, no upload, no create-new-file. `PATCH/DELETE` on `/api/file` → **405**.
+- **NFR-6.** 本机写入范围仅含文件编辑、更新提示请求、固定条目、项目删除与 Prompt Lab 对应的文件、执行和停止接口，见项目 README。
 - **NFR-7.** `Origin` and `Host` validation on every state-changing route. Foreign / missing / wrong-port → **403**.
 - **NFR-8.** No raw HTML in markdown render path. `rehype-sanitize` default schema; raw HTML dropped.
 - **NFR-9.** SVG NOT in extension allowlist (code-execution vector).
@@ -202,9 +191,9 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 - **NFR-11.** Path traversal probes (`..`, percent-encoded, ADS, Windows reserved names, 8.3 short names, mixed slashes) all collapse to **single 404** (no existence oracle).
 - **NFR-12.** **Vite CVE-2025-62522** (trailing-backslash bypass) explicitly defended: reject literal `\`, `:`, NUL byte before `realpath` resolution.
 - **NFR-13.** Markdown XSS via raw `<script>` AND via event-handler / `javascript:` URIs — both stripped by sanitizer.
-- **NFR-14.** Single-process mode (`make run-prod`) serves the SPA bundle from `backend/static/`. No second process required.
-- **NFR-15.** Per-stage promoted.md is INPUT, not output. Read-zero regen preserves it.
-- **NFR-16.** Light-theme app chrome per `agent_refs/project/development.md`. `:root { color-scheme: light; }` only; no `@media (prefers-color-scheme: dark)` on chrome. Dark `<pre>` palettes inside `.regen-prompt-block`, `.markdown-view pre`, `.code-view pre` are intentional carve-outs (validated WCAG AA).
+- **NFR-14.** Single-process mode (`make run-prod`) serves the SPA bundle from `apps/api/static/`. No second process required.
+- **NFR-15.** 固定条目 `promoted.md` 是须保留的输入。
+- **NFR-16.** Light-theme app chrome per `.agents/references/project/development.md`. `:root { color-scheme: light; }` only; no `@media (prefers-color-scheme: dark)` on chrome. Dark `<pre>` palettes inside `.regen-prompt-block`, `.markdown-view pre`, `.code-view pre` are intentional carve-outs (validated WCAG AA).
 
 ## Acceptance criteria summary
 
@@ -220,7 +209,7 @@ Single role: **the spec author** (the user running Claude Code locally on the sa
 - **AC-11:** Origin/Host validation: foreign → 403; loopback aliases (`localhost` ↔ `127.0.0.1`) → 200; raw `localhost:5173` direct-to-backend → 403; proxied `make run-frontend` flow → 200.
 - **AC-12:** PATCH/DELETE on `/api/file` → 405.
 - **AC-13..15:** Stale-write conflict (PUT with stale `If-Unmodified-Since` → 409 + reload banner).
-- **AC-16..18:** Regen-prompt assembly (interactive header, autonomous header, follow-ups inlined, pinned items inlined, read-zero contract present).
+- **AC-16..18:** 验证开发项目更新提示的模式、后续修订、固定条目、范围与保护规则。非开发项目不能取得这类提示。
 - **AC-19:** Regen-prompt size policy (50 KB warn, 1 MB → 413).
 - **AC-20..21:** Build-prompt UI (inline visible block, header-bar Copy, soft-wrap toggle, breakdown line, warning banner).
 - **AC-22..23:** Autonomous toggle persistence + cross-tab `storage` event sync.

@@ -2,6 +2,33 @@
 
 ## 当前分集审看
 
+**[EP04《既不回头》有声分镜试剪 09](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep04_promise09&v=2447da162bc9)**　4 分 12 秒，S44 至 S52。沿用 v8 配乐，补录两句对白，新增逐句字幕。可切换查看 52 组拍摄提示词与原件，待审看，未出片。
+
+**十集故事板 · 51 分 35 秒**　[EP03、04 赵灵儿 v8 对照](http://127.0.0.1:8779/linger15/compare.html) · 其余八集沿用 v7。　十集共 119 场、660 镜、604 句有声对白。另有 12 条破阵提示、碑文、包袱清单和书信等画面文字。每集可以按场或按镜跳转。
+
+[按集查找 68 位说话人物](http://127.0.0.1:8779/) · [下载三视图和试镜视频](http://127.0.0.1:8766/api/media?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep07_arc_v7/cast_v7.zip)。解压后打开 index.html 可离线审看人物。EP07 页面同时提供场景、道具与实机考据。
+
+| 整集审看 | 时长 | 镜头 | 有声对白 | 情节 |
+| --- | ---: | ---: | ---: | --- |
+| [EP01 · 三更之约](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep01_arc_v7&audio=1) | 5:47 | 93 | 84 | 一杯掺水的酒，换来三更赴约。 |
+| [EP02 · 我也会去](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep02_arc_v7&audio=1) | 8:53 | 132 | 111 | 逍遥答应去帮别人，回家却听见婶婶病倒。 |
+| [EP03 · 仙灵岛](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_arc_v8&audio=1) | 8:10 | 140 | 77 | 从求药、破阵一路到相识。丹药已拿到，两个人却还在约下一次见面。 |
+| [EP04 · 既不回头](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep04_arc_v8&audio=1) | 4:12 | 52 | 50 | 刚刚答应不忘，回到客栈却连灵药都不记得。 |
+| [EP05 · 御剑乘风来](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep05_arc_v7&audio=1) | 3:18 | 36 | 35 | 赴约学剑，回家第一次用上。救出的姑娘认得他，他却不记得她。 |
+| [EP06 · 答应我](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep06_arc_v7&audio=1) | 3:21 | 36 | 35 | 她唯一能投奔的地方，是他家那间客栈。 |
+| [EP07 · 回家](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep07_arc_v7&audio=1) | 4:16 | 45 | 45 | 大娘一掌护住一家人。等孩子真要走了，她把一直收着的旧剑交了出去。 |
+| [EP08 · 这回是真的](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep08_arc_v7&audio=1) | 4:29 | 45 | 52 | 两次呼救，灵儿两次回头。这回她要救的是逍遥。 |
+| [EP09 · 一支银钗](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep09_arc_v7&audio=1) | 4:05 | 36 | 50 | 买钗、借钱、帮人。两个人逛了一天苏州，结交了明天会在擂台边重遇的书生。 |
+| [EP10 · 比武招亲](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep10_arc_v7&audio=1) | 5:03 | 45 | 65 | 他赌的是一笔勾销，她争的是一口气。打赢之后，两个人才第一次认真谈婚事。 |
+
+**赵灵儿 · LY45**　[人物卡](http://127.0.0.1:8779/linger15/) · [十集目录与逐镜看图](http://127.0.0.1:8779/linger15/episodes.html) · [下载定妆包](http://127.0.0.1:8779/linger15/LY45.zip) · [下载 117 张出镜分镜和时间表](http://127.0.0.1:8779/linger15/LY45-boards.zip)
+
+灵儿从 EP03 登场。EP03–10 的 130 个画面位置使用 117 张新版分镜，130 个镜头的参考栏收录 LY45 正面与双侧面、全身三视图。旧转身视频作为历史试镜，原有声轨保留。EP03 另有[风咒与初遇](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_breeze_ly45)与[原时长连看](http://127.0.0.1:8766/episode-preview?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep03_island_ly45)，两版按自己的剪辑时间定位。
+
+**核对范围**　十集已在浏览器逐个定位并解码 808 个画面，检查场镜跳转、音频起播、字幕显示和分镜下载包。逐集核对声轨文件、字幕与时间点，和 v6 一致。没有重新逐句听审。仅供审看。
+
+## 旧版对照 · v6
+
 **故事板 v6 · 51 分 35 秒**　十集共 119 场、660 镜、604 句有声对白。另有 12 条破阵提示、碑文、包袱清单和书信等画面文字。每集可以按场或按镜跳转。
 
 [按集查找 68 位说话人物](http://127.0.0.1:8779/) · [下载三视图和试镜视频](http://127.0.0.1:8766/api/media?path=ai_videos/xianjian_retake/episodes/ep01/previews/ep07_arc_v6/cast_v6.zip)。解压后打开 index.html 可离线审看人物。EP07 页面同时提供场景、道具与实机考据。

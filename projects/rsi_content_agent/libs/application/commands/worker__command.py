@@ -1,7 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
+import logging
 import threading
-import os
+
 from projects.rsi_content_agent.libs.application.commands.workspace__command import now
+
+logger = logging.getLogger(__name__)
+
 
 class WorkerCommand:
     def __init__(self, workspace, lease):
@@ -32,8 +36,16 @@ class WorkerCommand:
                             finished.result()
                         future = executor.submit(self.workspace.process_next)
                 except Exception as error:
-                    with self.workspace.database.connect(True) as db:
-                        self.workspace.writer.put('runtime', {'id': 'worker', 'heartbeat': now(), 'state': 'error', 'error': str(error)[:500]}, db)
+                    # A locked database may block both the tick and its error receipt.
+                    # Keep the next tick alive without replaying the interrupted call.
+                    try:
+                        with self.workspace.database.connect(True) as db:
+                            self.workspace.writer.put('runtime', {
+                                'id': 'worker', 'heartbeat': now(), 'state': 'error', 'error': str(error)[:500]
+                            }, db)
+                    except Exception as receipt_error:
+                        logger.error("工作台轮询失败（%s），状态写入失败（%s），下轮继续检查队列",
+                                     type(error).__name__, type(receipt_error).__name__)
                 self.stop.wait(2)
 
     def shutdown(self):

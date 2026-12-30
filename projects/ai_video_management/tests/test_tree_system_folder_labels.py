@@ -11,7 +11,7 @@ from libs.infrastructure.readers.tree__reader import TreeReader
 
 
 def _ai_videos_children(root: Path) -> dict[str, dict]:
-    tree = TreeReader(ExposedTree(root)).build()
+    tree = TreeReader(ExposedTree(root)).index()
     section = next(s for s in tree["children"] if s["name"] == "AI Videos")
     return {c["name"]: c for c in section["children"]}
 

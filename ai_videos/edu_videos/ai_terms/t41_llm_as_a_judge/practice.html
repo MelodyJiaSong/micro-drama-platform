@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双顺序审计 · 迁移练习</title>
+<style>
+:root{color-scheme:dark;font-family:MiSans,system-ui,sans-serif;background:#05070a;color:#f5f7fa}body{max-width:980px;margin:0 auto;padding:40px 22px 72px}h1{font-size:34px}h2{margin-top:36px;font-size:22px}p,td,th,button,input{font-size:17px;line-height:1.65}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:12px;border-bottom:1px solid #2a3340;text-align:left}th{color:#9da9b7}.error{color:#ff9b8f}.card{padding:22px;background:#111820;border-radius:16px;margin:16px 0}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}label{flex:1;min-width:250px}input{width:110px;padding:9px 12px;background:#05070a;color:#fff;border:1px solid #506074;border-radius:8px}button{padding:12px 18px;border:0;border-radius:10px;background:#ffc175;color:#16100a;font-weight:700;cursor:pointer}#result{white-space:pre-wrap}.good{color:#85e7af}.accent{color:#ffc175}.muted{color:#9da9b7}a{color:#9ed8ff}button:focus-visible,input:focus-visible{outline:3px solid #9ed8ff;outline-offset:3px}
+</style>
+</head>
+<body>
+<h1>双顺序审计 · 迁移练习</h1>
+<p>六行模拟结果已经还原为固定候选身份。g1 中 M1 排第一，g2 中 M2 排第一。先自己算，再看答案。</p>
+<table><thead><tr><th>行</th><th>g1</th><th>g2</th></tr></thead><tbody>
+<tr><td>1</td><td>M1</td><td>M1</td></tr><tr><td>2</td><td>M2</td><td>M2</td></tr><tr><td>3</td><td>M1</td><td>M2</td></tr><tr><td>4</td><td>tie</td><td>M1</td></tr><tr><td>5</td><td>M1</td><td class="error">error</td></tr><tr><td>6</td><td>tie</td><td>tie</td></tr>
+</tbody></table>
+<div class="card"><h2>你的计算</h2><div class="row"><label>换序冲突率（完整配对口径）<input id="conflict" placeholder="例如 2/5"></label><label>首位选择率（完整配对中的非平局判决）<input id="position" placeholder="例如 4/7"></label><button id="check">检查</button></div><p id="result" role="status"></p></div>
+<div class="card"><h2>部署判断</h2><p>能根据这张表宣称裁判有 60% 客观正确率吗？</p><p class="accent">不能。表里没有人工标签或客观标准答案。换序冲突和位置选择只描述稳定性与位置偏好。</p></div>
+<details class="card"><summary>查看答案与口径</summary><p>第 5 行含 error，整对排除并单独报告。有效配对为第 1、2、3、4、6 行；第 3、4 行冲突，所以冲突率为 <b>2/5</b>。tie 变胜负也算冲突。</p><p>有效配对中有七条非平局判决，其中四次选择当前首位，所以首位选择率为 <b>4/7</b>。平局没有胜者，不进这个分母。</p></details>
+<h2>真实实验</h2><p class="muted">本片在 MT-Bench 官方历史 GPT-4 记录的 pair-v2、第一轮范围内复算：1500 条记录，排除 3 个含 error 的配对，234/1497 换序冲突；完整配对中首位获胜 1554/2844。历史结果不代表当前所有模型。</p>
+<p><a href="research.md">证据与来源</a> · <a href="learning.json">学习目标</a> · <a href="scenes/data.py">复算代码</a></p>
+<script>
+document.getElementById('check').addEventListener('click',()=>{const c=document.getElementById('conflict').value.trim().replace(/\s/g,'');const p=document.getElementById('position').value.trim().replace(/\s/g,'');const messages=[];messages.push(c==='2/5'||c==='0.4'?'✓ 冲突率正确：2/5':'× 冲突率：先排除第 5 行，再数第 3、4 行');messages.push(p==='4/7'?'✓ 首位选择率正确：4/7':'× 首位选择率：七条非平局判决中，四次选择当前首位');document.getElementById('result').textContent=messages.join('\n');document.getElementById('result').className=c==='2/5'&&p==='4/7'?'good':'';});
+</script>
+</body></html>

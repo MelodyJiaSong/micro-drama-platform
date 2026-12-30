@@ -89,8 +89,8 @@ export async function fetchStages(
     method: "GET",
     headers: { Accept: "application/json" },
   });
-  const result = await readJson<{ stages: Stage[] } | Stage[]>(response);
-  if (Array.isArray(result)) return result;
+  const result = await readJson<{ stages: Stage[] }>(response);
+  if (!Array.isArray(result.stages)) throw new Error("Missing development outputs");
   return result.stages;
 }
 

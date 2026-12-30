@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from libs.common.drama_ref import drama_depth
 from libs.common.drama_layout import characters_dir
-from libs.common.episode_workflow import WORKFLOW_MARKER, WORKFLOW_ID
+from libs.common.episode_workflow import WORKFLOW_MARKER
 from libs.common.game_capture import (
     Batch, CAPTURE_INDEX, CAPTURE_KEY, CaptureDataError, CaptureIndex, CapturePlan,
     CastingIndex, Continuity, LEDGER, Receipt, Record, Register, Scene,
@@ -54,7 +54,7 @@ class GameCaptureReader:
             config = json.loads(self._text(base / WORKFLOW_MARKER))
         except ValueError as exc:
             raise CaptureDataError("工作流配置无法读取") from exc
-        if not isinstance(config, dict) or config.get("workflow") != WORKFLOW_ID or config.get(CAPTURE_KEY) != CAPTURE_INDEX:
+        if not isinstance(config, dict) or config.get(CAPTURE_KEY) != CAPTURE_INDEX:
             raise CaptureDataError("这部剧未启用游戏取材", 404)
         catalog = self._record(base / CAPTURE_INDEX, CaptureIndex)
         if any(s.id != f"G{i:03d}" for i, s in enumerate(catalog.scenes, 1)):

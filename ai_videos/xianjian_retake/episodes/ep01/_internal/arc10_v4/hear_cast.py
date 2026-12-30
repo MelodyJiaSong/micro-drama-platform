@@ -21,7 +21,7 @@ def compile_audio(indices,tag):
   save(folder/f'actor{i}.json',dict(id=i,sha=h,text=''.join(v['text']for v in words),words=words))
  print(tag,len(indices),flush=True)
 if __name__=='__main__':
- missing=[i for i in sorted(map(int,read(w/'people.json'))) if not (folder/f'actor{i}.json').exists()and actual(i)]
+ missing=[i for i in sorted(map(int,read(w/'people.json'))) if not recorded(folder/f'actor{i}.json') and actual(i)]
  for j in range(0,len(missing),24):
   g=missing[j:j+24]
   compile_audio(g,'voice_'+'_'.join(map(str,g)))

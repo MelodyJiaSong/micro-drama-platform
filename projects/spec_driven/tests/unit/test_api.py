@@ -44,7 +44,7 @@ def test_get_file_happy_path_includes_security_headers(client):
     assert r.headers.get("x-content-type-options") == "nosniff"
     assert "attachment" in r.headers.get("content-disposition", "").lower()
     body = r.json()
-    assert "# Kimi Code 工作入口" in body["content"]
+    assert body["content"].splitlines()[0] == "# Kimi / Codex 共用工作入口"
     assert body["bytes"] > 0
 
 
@@ -321,16 +321,8 @@ def test_post_regen_prompt_constraints_section(client, good_headers):
     )
     body = r.json()
     assert "### Constraints" in body["prompt"]
-    # one of the load-bearing read-zero phrasings
-    assert (
-        "regeneration deletes prior outputs first" in body["prompt"]
-        or "delete prior outputs" in body["prompt"]
-        or "treated as deleted" in body["prompt"]
-    )
-    # audit-event protocol verbatim per FR-38
-    assert "regen.delete.planned" in body["prompt"]
-    assert "regen.delete.completed" in body["prompt"]
-    assert "regen.write.completed" in body["prompt"]
+    assert "Update only the selected development outputs" in body["prompt"]
+    assert "`AGENTS.md`" in body["prompt"] and "`CONVENTIONS.md`" in body["prompt"]
 
 
 def test_post_regen_prompt_foreign_origin_403(client):

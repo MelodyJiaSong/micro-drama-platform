@@ -1,8 +1,6 @@
-// 审查单 v5（tools/review_run.py，用户 2026-11-08）：每个审稿项默认一位 Kimi 按该类 rubric 每维 0–3 打分；旧双审记录仍可显示，
-// 旧双审两位都勾后自动对比（reconcile/<代号>.md），分歧与抽查交裁决人；全部完成后推出分级问题清单（issues.json），逐条记方案、实施，
-// 严重与主要都处理完才开下一轮复核。本站只读：打勾、裁决、fix 都由 review_run.py 写。没有 slots 的 v2 单不走这里。
+// 当前审查使用一位独立审稿人。历史分数、署名与来源按保存的报告展示。
 import {
-  agentKind, modelShort, type AgentDispatch, type ReviewItem, type ReviewRun, type ReviewSlot, type RubricDim,
+  agentKind, isCurrentReview, modelShort, type AgentDispatch, type ReviewItem, type ReviewRun, type ReviewSlot, type RubricDim,
 } from "./reviewRun";
 
 export const REVIEW_ISSUES_ROUTE = "/review-run/issues";
@@ -60,11 +58,13 @@ export function rubricRows(items: ReviewItem[], roster?: RubricDim[]): RubricRow
   });
 }
 
-/** 这一类的两位审稿人：名册 reviewers 为准，其次审查单里第一项的 slots。 */
+/** 以本轮实际审稿人与模型为准，名册的 auto 不覆盖实际记录。 */
 export function lawReviewers(items: ReviewItem[], roster?: { slot: string; runner: string; model: string }[]): { slot: string; runner: string; model: string }[] {
-  if (roster?.length) return roster;
-  const first = items.find(isV5Item);
-  return first ? slotsOf(first).map(s => ({ slot: s.slot, runner: s.runner, model: s.model })) : [];
+  const reviewers = new Map<string, { slot: string; runner: string; model: string }>();
+  for (const { slot, runner, model } of items.flatMap(slotsOf)) {
+    reviewers.set(`${slot}|${runner}|${model}`, { slot, runner, model });
+  }
+  return reviewers.size ? [...reviewers.values()] : roster ?? [];
 }
 
 /** v5 实际跑的 agent：按位（a / b / 裁决）× 模型合并，打勾的那位算一次「打勾」。 */
@@ -137,14 +137,17 @@ export function filterIssues(issues: Issue[], f: IssueFilter, run?: ReviewRun | 
 export const LOOP_V5 = ["本轮审查", "问题", "方案", "实施", "下一轮复核"] as const;
 export interface LoopPos { step: number; blockers: Issue[]; note: string }
 export function loopPosition(run: ReviewRun, issues: Issue[] | null): LoopPos {
+  if (!isCurrentReview(run))
+    return { step: 0, blockers: [], note: "历史审查记录只读，复审需要根据当前材料重新开单。" };
   const notDone = run.items.filter(i => i.status !== "done");
   if (notDone.length) {
-    const judging = notDone.filter(i => i.status === "adjudicating").length;
-    return { step: 0, blockers: [], note: `还有 ${notDone.length} 项没审完${judging ? `（其中 ${judging} 项待裁决）` : ""}；全部双审、对比、裁决完才能推出问题清单。` };
+    return { step: 0, blockers: [], note: `还有 ${notDone.length} 项没审完。全部审完后汇总问题清单。` };
   }
   if (!issues) return { step: 1, blockers: [], note: "本轮审完，还没推出问题清单：运行 python tools/review_run.py issues <审查单>。" };
   const blockers = sortIssues(issues.filter(blocksNextRound));
   if (run.child) return { step: 4, blockers, note: "下一轮已开：新一轮审稿人用 R 逐条复核这里的方案。" };
+  if ((run.loop ?? 1) >= (run.max_loops ?? 2))
+    return { step: 3, blockers, note: "已到本轮上限，记录遗留问题和实际结论。" };
   if (!blockers.length) return { step: 4, blockers, note: "严重与主要问题都已实施或写明理由不改：可以 new --after 开下一轮复核。" };
   const open = blockers.filter(i => i.status === "open").length;
   const planned = blockers.filter(i => i.status === "planned").length;

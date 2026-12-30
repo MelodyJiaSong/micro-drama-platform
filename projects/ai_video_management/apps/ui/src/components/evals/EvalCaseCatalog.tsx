@@ -20,7 +20,7 @@ export function EvalCaseCatalog(): JSX.Element {
           {category && <h3><Link to={category.path}>{category.label}</Link> <small>{cases.length}</small></h3>}
           {cases.map(item => <div key={item.id} className="test-case-finding">
             <Link to={item.path} aria-label={item.label}><code>{item.id}</code> {item.label}</Link>
-            <p>{item.summary}{item.defect === "visual-dominance" && <strong> 仅适用于 9:16 竖屏内容。</strong>}</p>
+            <p>{item.brief.purpose}{item.defect === "visual-dominance" && <strong> 仅适用于 9:16 竖屏内容。</strong>}</p>
           </div>)}
         </section>)}
     </section>)}

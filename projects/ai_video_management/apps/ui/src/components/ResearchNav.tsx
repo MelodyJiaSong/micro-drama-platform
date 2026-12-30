@@ -1,3 +1,4 @@
+import { navigationLabel } from "../lib/navigationLabel";
 /** The 选题调研 subtree in the sidebar: 调研结果 › {月份} › {10 大分类}.
  *
  * Driven by the research API rather than the file tree, because the categories
@@ -83,7 +84,7 @@ export function ResearchNav({ depth }: ResearchNavProps): JSX.Element | null {
             >
               {isOpen(group) ? "▾" : "▸"}
             </button>
-            <span className="tree-name">{group}</span>
+            <span className="tree-name">{navigationLabel(group)}</span>
           </div>
 
           {isOpen(group)
@@ -105,7 +106,7 @@ export function ResearchNav({ depth }: ResearchNavProps): JSX.Element | null {
                       aria-expanded={monthOpen}
                       aria-selected={monthActive}
                       tabIndex={-1}
-                      title={`${d.title} · ${d.series_count} 个分类`}
+                      title={`${navigationLabel(d.title)} · ${d.series_count} 个分类`}
                       onClick={(e) => {
                         e.stopPropagation();
                         navigate(`/research?dataset=${encodeURIComponent(d.dataset)}`);
@@ -122,7 +123,7 @@ export function ResearchNav({ depth }: ResearchNavProps): JSX.Element | null {
                       >
                         {monthOpen ? "▾" : "▸"}
                       </button>
-                      <span className="tree-name">{d.month ?? d.dataset}</span>
+                      <span className="tree-name">{navigationLabel(d.month ?? d.dataset)}</span>
                       <span className="research-nav-count">{d.series_count}</span>
                     </div>
 
@@ -142,7 +143,7 @@ export function ResearchNav({ depth }: ResearchNavProps): JSX.Element | null {
                               aria-level={depth + 4}
                               aria-selected={active}
                               tabIndex={-1}
-                              title={s.name_zh}
+                              title={navigationLabel(s.name_zh)}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 navigate(
@@ -151,7 +152,7 @@ export function ResearchNav({ depth }: ResearchNavProps): JSX.Element | null {
                               }}
                             >
                               <span className="research-nav-rank">#{s.rank}</span>
-                              <span className="tree-name research-nav-name">{s.name_zh}</span>
+                              <span className="tree-name research-nav-name">{navigationLabel(s.name_zh)}</span>
                             </div>
                           );
                         })

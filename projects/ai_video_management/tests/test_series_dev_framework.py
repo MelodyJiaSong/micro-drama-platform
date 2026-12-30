@@ -24,7 +24,7 @@ def test_framework_folder_becomes_one_dev_node_with_examples_and_drama_dev_docs(
     (drama / "README.md").write_text("# 《银誓》\n", encoding="utf-8")
     (drama / "0_开发/01_主题.md").write_text("# 01 主题\n", encoding="utf-8")
 
-    node = TreeReader(ExposedTree(tmp_path))._walk_series(series, lazy=True)
+    node = TreeReader(ExposedTree(tmp_path))._walk_series(series)
     dev = next(c for c in node["children"] if c["name"] == "framework")
     assert dev["display_name"] == "新剧开发框架"
     assert dev["navigation_href"] == "/dev-preview?path=ai_videos%2Fxihuan%2Fframework"
@@ -39,6 +39,6 @@ def test_a_folder_named_framework_without_templates_stays_an_ordinary_member(tmp
     (series / "framework").mkdir(parents=True)
     (series / "framework/README.md").write_text("# 一部叫 framework 的剧", encoding="utf-8")
     (series / "series.json").write_text(json.dumps({"name_zh": "西幻"}), encoding="utf-8")
-    node = TreeReader(ExposedTree(tmp_path))._walk_series(series, lazy=True)
+    node = TreeReader(ExposedTree(tmp_path))._walk_series(series)
     member = next(c for c in node["children"] if c["name"] == "framework")
     assert member.get("is_drama")

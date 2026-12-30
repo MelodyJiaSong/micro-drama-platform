@@ -2,9 +2,11 @@
 
 个人 AI 短剧制作仓库：多部短剧、共用资产库、制作 skills，以及 FastAPI + React 管理应用。Kimi 与 Codex 共用规范、制作流程、管理界面和审计；Claude 已停用，历史记录保留。
 
-短剧创作走六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后期完整流程逐步设计/试行）。Research 与人物、场景等资产独立支持；先在魔兽世界 EP1 开始小型 POC。旧流程已于 2026-10-11 删除，旧剧目录只作数据保留（根目录有 `OBSOLETE.md`）。软件任务按目标、证据和当前模型能力选择方法，不强制预定义阶段。
+短剧创作走六个模块：故事创作 → 影视改编 → Prompt 编译与出片 → 剪辑 → 声音与音乐 → 成片交付（后期完整流程逐步设计/试行）。Research 与人物、场景等资产独立支持。旧流程已于 2026-10-11 删除，旧剧目录只作数据保留（根目录有 `OBSOLETE.md`）。软件任务按目标、证据和当前模型能力选择方法，不强制预定义阶段。
 
 软件项目的意图与决策保存在 `specs/`，实现保存在 `projects/`，验证与运行审计可追溯。
+
+在这台 Windows 电脑上试 Unity，先看 [Unity 本机环境与会话接力](#unity-local)。独立试验请用 `UnityAgentLab`。
 
 ## Repo layout
 
@@ -13,22 +15,25 @@
 | `AGENTS.md` / `CONVENTIONS.md` | Kimi / Codex 共用入口与详细约定。 |
 | `.agents/mcp.json` | 项目 MCP 唯一源；生成 `.kimi-code/mcp.json` 与 `.codex/config.toml`。 |
 | `.agents/skills/` / `.agents/references/` | 唯一 skill 正文、playbooks 与参考规则，Kimi / Codex 直接读取。 |
-| `.agents/agents/` / `.kimi-code/plugin/` | 自定义 Kimi agents 与可安装的 hooks 插件。 |
+| `.agents/agents/` | 自定义 Kimi agents。 |
 | `pyproject.toml`                           | Canonical Python deps. `uv sync` reads this. |
 | `requirements.txt`                         | Mirror of the above, kept for the pip fallback path. |
-| `.agents/references/{interview,research,validation}/*.md` | Accumulated institutional memory per stage. |
+| `.agents/references/{interview,research,validation,project}/` | 按任务选用的共用参考。 |
 | `specs/`                                   | Persistence layer for the spec-driven workflow (`user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/`). |
 | `projects/`                                | All projects, including the platform itself. User code outputs land here. |
-| `projects/spec_driven/`                    | The FastAPI + React platform that drives the pipeline. Run backend + frontend in two terminals. |
+| `projects/spec_driven/` | 查看软件项目资料、固定内容，按所选产物组装更新提示。 |
 | `ai_videos/`                               | User AI-video task outputs. |
 | 各剧/知识点/资产组的 `_internal/` | 代理状态、机器数据、完整审稿与请求日志；普通导航标为「内部资料（无需阅读）」。 |
-| `.audit/adhoc_agents/`                     | Local-only audit trail for worker subagents and stage events (gitignored). |
+| `.audit/adhoc_agents/` | 本地运行证据和实际委派记录，不入 Git。 |
 | `.venv/`                                   | Local Python virtualenv (gitignored). |
 
-## Two ways to drive the pipeline
+用 `python tools/git_hygiene.py` 检查暂存内容。新克隆可运行一次 `python tools/git_hygiene.py --install`，在本仓库启用推送前检查。文件取舍与归档恢复见[读者优先与 Git 卫生](CONVENTIONS.md#读者优先与-git-卫生)。
 
-1. **From Kimi Code / Codex** — 直接描述软件目标；代理根据证据自主选择方法。短剧可按需使用现有制作技能。
-2. **From the browser** — run `spec_driven` (FastAPI backend + React frontend) and drive the same phases through a UI with a live event log. 保留旧项目的显式重建与历史资料查看能力；不作为新任务的强制入口。
+## 工作入口
+
+- 在 Kimi 或 Codex 描述目标。按 [AGENTS.md](AGENTS.md) 选择相关规则和工具。共用标准更新后，未完成登记的项目按当前规则补齐。
+- 制作资料与工作流通过 [AI Video 管理应用](projects/ai_video_management/README.md) 查看。资产按[剧级登记](tools/schemas/drama-assets.schema.json)、[环境空间](tools/schemas/environment-spaces.schema.json)和[逐镜选包](tools/schemas/scene-assets.schema.json)组织。导航见 [FR-111](specs/development/ai_video_management/final_specs/spec.md#fr-111)。
+- 软件开发方式由目标、当前输入和验收证据决定。需要复制更新提示时，可在 [软件项目工作台](projects/spec_driven/README.md) 选择产物和模块。项目历史只提供背景，当前执行范围由用户要求和共用约定确定。
 
 ## 共用 skill 命令
 
@@ -48,9 +53,9 @@
 
 「生长」提供可查看的知识库、来源图谱、决策依据、用户反馈、检索策略实验与后台调度。入口 [http://127.0.0.1:8790](http://127.0.0.1:8790)，启动与能力范围见 [项目 README](projects/rsi_content_agent/README.md)，研究依据见 [执行设计](specs/development/rsi_content_agent/research.md)。
 
-### 媒体生成服务与创作工作台
+### 媒体生成服务
 
-生成后端独立维护在 `C:\workspace\media_generation_service`，本仓库保留前端和制作编排。先运行新仓库 `start.ps1`，再运行本仓库 `start.ps1`，打开 [创作工作台](http://127.0.0.1:8766/tools)。
+生成后端独立维护在 `C:\workspace\media_generation_service`，本仓库保留 HTTP 客户端和制作编排。先运行新仓库 `start.ps1`，再运行本仓库 `start.ps1`。
 
 **启动、API / MCP / CLI / Python 用法及排障见 [媒体生成服务接入说明](.agents/references/project/media_generation_service.md)。** Kimi / Codex 后续调用和新增模型接入也从该说明开始。
 
@@ -82,79 +87,83 @@ npm install
 npm run build
 ```
 
-### Spec-driven workflow platform
+### 软件项目工作台
 
-Two terminals.
+按[项目启动说明](projects/spec_driven/README.md)设置独立环境、安装依赖并运行该应用。单进程入口为 [本机 8765](http://127.0.0.1:8765/)，开发服务器入口为 [本机 5173](http://127.0.0.1:5173/)。更新项目时按[补充要求记录](CONVENTIONS.md#follow-up-prompt-handling)处理，选择产物不会自动执行命令、重建目录或更改未选内容。
 
-```bash
-# one-time install (from repo root)
-uv sync                                                       # install Python deps
-( cd projects/spec_driven/apps/ui && npm install )
+<a id="unity-local"></a>
 
-# terminal 1 — backend (FastAPI on http://127.0.0.1:8765)
-cd projects/spec_driven && python -m apps.api.main
+## Unity 本机环境与会话接力
 
-# terminal 2 — frontend (Vite dev on http://127.0.0.1:5173)
-cd projects/spec_driven/apps/ui && npm run dev
+2026-12-28 在 Windows x64 用户 `light` 下核对。Unity 安装、插件和两个工程均在本仓库外。共用这台机器的会话可直接使用，单独克隆仓库不会带上这些文件。
+
+### 给新会话的第一条指令
+
+> 请读 C:\workspace\micro-drama-platform\README.md 的「Unity 本机环境与会话接力」。使用本机 Unity CLI，在 C:\workspace\UnityAgentLab 检查编辑器连接、版本和控制台错误数，回报实际结果。不要操作 Rainbell。
+
+| 工程绝对路径 | 用途 |
+| --- | --- |
+| `C:\workspace\UnityAgentLab` | 独立试验工程。开始前确认没有其他会话正在改同一工程。 |
+| `C:\workspace\Rainbell` | 《风起仙灵岛》制作工程。只有明确接续该项目时才操作。脚本在 `Assets\Rainbell\Scripts`，编辑器工具在 `Assets\Rainbell\Editor`。 |
+
+两边的 `ProjectSettings\ProjectVersion.txt` 都指定 **6000.7.1f1**，`Packages\manifest.json` 均包含 Unity Pipeline 1.2.0（`com.unity.pipeline`，连接编辑器命令）、URP 17.7.0、Input System 6.7.0 和 Version Control 2.13.6。
+
+### PowerShell 快速验证
+
+先运行以下只读检查。即使终端的 PATH 尚未刷新，也能用绝对路径找到 CLI。
+
+```powershell
+$u = "$env:LOCALAPPDATA\Unity\bin\unity.exe"
+$project = 'C:\workspace\UnityAgentLab'
+& $u --version
+(& $u plugins --format json | ConvertFrom-Json).data.components |
+    Format-Table id, installed, resolvedVersion, state
+Get-Content "$project\ProjectSettings\ProjectVersion.txt"
+Select-String -Path "$project\Packages\manifest.json" -Pattern 'com.unity.pipeline'
 ```
 
-Open the UI at `http://127.0.0.1:5173`. Vite proxies `/api` → `http://127.0.0.1:8765`.
+要实际连编辑器，若试验工程尚未打开，先运行第一行。已打开时从第二行开始。首次导入可能需要几分钟。
 
-If you don't have `uv` yet: install it from https://docs.astral.sh/uv/ — fastest. Or fall back to `python -m venv .venv && .venv/bin/pip install -r requirements.txt`.
-
-### Configurable env vars
-
-Override before running either entry. CLI flags on `npm run ui` (e.g. `-- --port 3000`) also work.
-
-| Var               | Default                                | Used by              |
-|-------------------|----------------------------------------|----------------------|
-| `BACKEND_HOST`    | `127.0.0.1`                            | backend              |
-| `BACKEND_PORT`    | `8000`                                 | backend, vite proxy  |
-| `BACKEND_RELOAD`  | empty (false)                          | backend (dev reload) |
-| `BACKEND_URL`     | `http://$BACKEND_HOST:$BACKEND_PORT`   | vite proxy override  |
-| `FRONTEND_HOST`   | `127.0.0.1`                            | vite                 |
-| `FRONTEND_PORT`   | `5173`                                 | vite                 |
-
-### Production build (optional sanity check)
-
-```bash
-python -m compileall projects/spec_driven/apps projects/spec_driven/libs
-( cd projects/spec_driven/apps/ui && npm run build )
+```powershell
+& $u projects open $project --until-ready --timeout 720 --non-interactive
+& $u command --project-path $project console status --json
+& $u command --project-path $project script recompile_status --json
 ```
 
-## What's a "task" and how does it produce output
+确认控制台返回了目标工程的状态，记录错误数和游标。没有编译记录时可直接在工程根目录查 `& $u command --project-path $project --json` 的命令列表。若连不上，先检查 Hub 登录、许可证、工程路径和 Pipeline 包，等待编译结束。多开编辑器时每次都传 `--project-path`，避免自动选错。不要强关其他会话的编辑器或删除工程锁。
 
-A new spec-driven **development** task is one trip through the six-stage pipeline. Give it a `task_name` and raw prompt; the parent coordinates applicable work. AI dramas use their dedicated pipeline above; existing-project fixes remain scoped follow-up edits.
+### 安装位置与插件能力
 
-| # | Stage                          | Parent reads                                                                                              | Workers it spawns                                                       | Output |
-|---|--------------------------------|-----------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|--------|
-| 1 | Intake                         | (raw prompt)                                                                                              | none                                                                    | `user_input/{raw_prompt.md, revised_prompt.md}` |
-| 2 | Interview                      | `playbooks/interview.md` + `.agents/references/interview/*.md`                                                    | optional category workers (parallel) when categories diverge            | `interview/qa.md` |
-| 3 | Research                       | `playbooks/research.md` + `.agents/references/research/*.md`                                                      | one researcher per angle (3–6, all parallel)                            | `findings/{angle-*.md, dossier.md}` |
-| 4 | Spec compilation               | revised_prompt + qa.md + dossier.md                                                                       | none                                                                    | `final_specs/spec.md` |
-| 5 | Validation strategy            | `playbooks/validation.md` (strategy mode) + `.agents/references/validation/*.md`                                  | one level-specialist per validation level (all parallel)                | `validation/{strategy.md, acceptance_criteria.md, bdd_scenarios.md, system_tests.md, unit_tests.md, ...}` |
-| 6 | Execution + streaming validation | `playbooks/validation.md` (runtime mode) + `.agents/references/validation/*.md`                                  | per work unit: applicable validators when available           | `projects/{name}/...` + `events.jsonl` |
+| 组件 | 本机核对结果 |
+| --- | --- |
+| Unity Hub 4.0.4 | Windows 应用包安装，从开始菜单启动。安装时已激活 Unity Personal。 |
+| Unity Editor 6000.7.1f1 | `C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe` |
+| Unity CLI 1.4.0 | `%LOCALAPPDATA%\Unity\bin\unity.exe`。用 `& $u self-update --check --format json` 查版本。 |
+| [Unity 官方 Agent 插件](https://github.com/Unity-Technologies/unity-agent-plugin/tree/c2eab5c) | Codex 插件 `unity@unity-agent-plugin` 0.1.12-beta，提交 `c2eab5c`。入口 `unity:using-unity` 索引 38 个专题，其中 `unity-cli` 覆盖命令行。 |
+| Unity MCP | 用户级 `unity` 启动命令为 `unity.exe mcp --tool-groups --cli-tools`。安装时已跑通本地编辑器命令。能运行 PowerShell 时优先用 CLI。 |
+| Unity Issue Tracker MCP | 用户级 `unity-issue-tracker` 指向 `https://issuetracker-mcp.unity.com/mcp`，用于查询公开问题。 |
 
-Worker subagents are traced to `.audit/adhoc_agents/{date}/{task_id}/spawns/{worker_id}/{prompt.md, output.md}` — every dynamic spawn is replayable and inspectable. Stage-start events with `pre_reading_consulted` arrays land in `.audit/adhoc_agents/{date}/{task_id}/events.jsonl` alongside execution + validation events.
+Codex 插件入口文件在 `%USERPROFILE%\.codex\plugins\cache\unity-agent-plugin\unity\0.1.12-beta\skills\using-unity\SKILL.md`。用户级配置在 `%USERPROFILE%\.codex\config.toml`，无需向仓库复制配置或凭据。旧会话看不到插件时，新开会话核对工具列表，也可以直接用上述 CLI。
 
-## Iteration bounds and circuit-breaker
+下表是 `unity plugins --format json` 返回的六个已安装组件。全部显示 `resolved`，云服务和商业功能仍有各自的权限要求。
 
-- Default `max_iterations: 3` per work-unit.
-- Halt + emit `pipeline.halted` when (a) the same issue id repeats across two iterations, (b) more than five issues stay open after iteration 2, or (c) wall-clock exceeds 30 minutes on a single unit.
-- After halt, the SKILL escalates to the user. There are no silent retries past the cap.
+| CLI 组件 | 解析版本 | 用途及限制 |
+| --- | --- | --- |
+| `plastic` | 11.0.16+10784 | Unity Version Control 客户端，通过 `unity cm` 调用。 |
+| `licensingClient` | 1.19.0 | Hub 管理的许可证运行时。 |
+| `ugs` | 2.1.0 | Unity Gaming Services 命令行，云端操作取决于项目授权。 |
+| `assetlibrary` | 0.1.0-beta.1 | 已获用户同意条款并安装。资产使用范围按对应许可核对。 |
+| `ai` | 0.4.0-beta.1 | 安装时账号缺少 Unity AI 订阅。未配置独立 AI MCP。 |
+| `transform` | 0.1.0-beta.2 | SDK 已安装，安装时缺少所需商业许可。 |
+
+对应的附加技能为 `unity-assetlibrary`、`unity-ai`、`transform-cli`。本机基础编辑、编译和渲染可独立于后两项付费能力运行。
 
 ## Conventions
 
-从 [AGENTS.md](AGENTS.md) 开始，按任务读取 [CONVENTIONS.md](CONVENTIONS.md) 和对应 refs / skills。`.agents/skills/`、`.agents/agents/` 与 `.agents/references/` 是唯一维护位置；MCP 唯一源在 `.agents/mcp.json`，两端配置由 `python tools/sync_agent_config.py --fix` 生成，hooks 插件源在 `.kimi-code/plugin/`。
+从 [AGENTS.md](AGENTS.md) 开始，按任务读取 [CONVENTIONS.md](CONVENTIONS.md) 和对应 refs / skills。`.agents/skills/`、`.agents/agents/` 与 `.agents/references/` 是唯一维护位置；MCP 唯一源在 `.agents/mcp.json`，两端配置由 `python tools/sync_agent_config.py --fix` 生成。
 
-维护源 skill 的 name / description 后运行：
+修改共用内容后按 [AGENTS.md 的工具与收尾](AGENTS.md#工具与收尾)执行相应的同步与检查。
 
-```powershell
-python tools/check_agent_skills.py
-```
-
-正文直接维护在 `.agents/skills/`，Kimi / Codex 自动发现；自定义 agent 放在 `.agents/agents/`。修改 name、description、type 或新增 skill 后运行 `python tools/check_agent_skills.py`。改分镜、overhead 或参考资产后，显式运行 `python tools/shot_pack.py sync <集目录>`（只报告用 `check`）；工作流目录或共用源增删迁移后运行 `python tools/workflow_catalog.py --fix` 再 `--check`。两边都运行 `python tools/sync_agent_config.py --check` 核对配置。Kimi hooks 插件首次使用执行 `/plugins install .kimi-code/plugin` 并 `/reload`；未安装时也必须显式完成上述检查。
-
-配置依据：[Kimi Agent Skills](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html)、[Agents](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/agents.html)、[MCP](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html) 与 [Hooks](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/hooks.html) 官方文档。Prompt Lab 通过服务端环境变量 `PROMPT_LAB_RUNTIME=kimi|codex` 选择执行器，默认 Kimi；运行记录保存实际执行器，Codex 使用 `workspace-write`。
+配置依据：[Kimi Agent Skills](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html)、[Agents](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/agents.html)、[MCP](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html) 官方文档。Prompt Lab 通过服务端环境变量 `PROMPT_LAB_RUNTIME=kimi|codex` 选择执行器，默认 Kimi；运行记录保存实际执行器，Codex 使用 `workspace-write`。
 
 Codex 配置依据：[项目配置](https://learn.chatgpt.com/docs/config-file/config-basic)、[MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)、[共用 skills 发现](https://learn.chatgpt.com/docs/build-skills)。项目配置仅在受信任的项目中加载；重启会话后核对实际工具。仓库不改写用户级权限、凭据或信任设置。

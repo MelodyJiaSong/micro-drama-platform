@@ -1,11 +1,11 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { ReviewLawPage } from "../src/components/ReviewLawPage";
 import { expect, it, vi } from "vitest";
 import { agentTally, lawMust, mergeFindings, mustMatrix, parseFindings, reviewLawHref, severityOf } from "../src/lib/reviewLaw";
 import { reviewRunHref, type ReviewRun } from "../src/lib/reviewRun";
 
 // 审查大类页（follow-up 338）：先讲这一类是什么、想解决什么、几个小类、怎么查、用了哪些 skill，最后给结果。
-vi.setConfig({ testTimeout: 30000 });
 
 const NL = String.fromCharCode(10);
 const dir = "ai_videos/demo/reviews/ep01_20261108-090000_pregen_r2";
@@ -89,7 +89,6 @@ it("builds the sub-check matrix per reviewer and tallies the agents that ran", (
 
 it("explains the category first (what, problem, sub-checks, process, skills) and only then the results", async () => {
   state.rosterFails = false;
-  const { ReviewLawPage } = await import("../src/components/ReviewLawPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewLawHref(dir, "physics")]}><ReviewLawPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelectorAll(".rl-findings tbody tr")).toHaveLength(4));
   const secs = [...container.querySelectorAll("section[data-sec]")];
@@ -108,7 +107,7 @@ it("explains the category first (what, problem, sub-checks, process, skills) and
   expect(secs[3].textContent).toContain("每两场一位审稿人");
   expect(secs[3].textContent).toContain("physics_A（s1、s2）");
   expect(secs[3].textContent).toContain("逐镜看 sheet4.jpg");
-  expect(secs[3].textContent).toContain("本单是第 2 / 3 轮");
+  expect(secs[3].textContent).toContain("第 2 / 3 轮");
   expect(secs[4].textContent).toContain("物理审稿人（逐镜规格）");
   expect(secs[4].textContent).toContain("Claude 子代理 · claude-opus-5-5 ×2");
   expect(secs[4].textContent).toContain("Codex · gpt-6-astra ×1（没打勾）");
@@ -130,7 +129,6 @@ it("explains the category first (what, problem, sub-checks, process, skills) and
 
 it("notes blind review and a preferred model that the ticking agent did not use", async () => {
   state.rosterFails = false;
-  const { ReviewLawPage } = await import("../src/components/ReviewLawPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewLawHref(dir, "native_ear")]}><ReviewLawPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelector("[data-sec=flow]")).toBeTruthy());
   expect(container.querySelector("[data-sec=flow]")?.textContent).toContain("盲审");
@@ -142,7 +140,6 @@ it("notes blind review and a preferred model that the ticking agent did not use"
 
 it("degrades for an old run without sub-check results or dispatch records", async () => {
   state.rosterFails = false;
-  const { ReviewLawPage } = await import("../src/components/ReviewLawPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewLawHref(oldDir, "physics")]}><ReviewLawPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelectorAll(".rl-findings tbody tr")).toHaveLength(4));
   const must = container.querySelector("[data-sec=must]")!;
@@ -154,7 +151,6 @@ it("degrades for an old run without sub-check results or dispatch records", asyn
 
 it("falls back to the checklist snapshot when the roster cannot be read", async () => {
   state.rosterFails = true;
-  const { ReviewLawPage } = await import("../src/components/ReviewLawPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewLawHref(dir, "physics")]}><ReviewLawPage /></MemoryRouter>);
   await waitFor(() => expect(screen.getByText(/读不到，下面只按这张审查单里的快照显示/)).toBeTruthy());
   expect(container.querySelector("[data-sec=what]")?.textContent).toContain("快照：重力");

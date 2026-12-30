@@ -57,7 +57,7 @@ def drama_dirs(root: Path) -> list[Path]:
         return []
     out: list[Path] = []
     for entry in sorted(p for p in ai_videos.iterdir() if p.is_dir()):
-        if entry.is_symlink() or entry.name.startswith("_"):
+        if entry.is_symlink() or entry.name.startswith("_") or entry.name == "edu_videos":
             continue
         if is_series_dir(entry):
             out.extend(
@@ -80,7 +80,7 @@ def drama_depth(root: Path, parts: Sequence[str]) -> int | None:
     """
     if len(parts) < 2 or parts[0] != AI_VIDEOS_DIR_NAME:
         return None
-    if not parts[1] or parts[1].startswith("_"):
+    if not parts[1] or parts[1].startswith("_") or parts[1] == "edu_videos":
         return None
     if not is_series_dir(root / AI_VIDEOS_DIR_NAME / parts[1]):
         return 2

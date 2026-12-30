@@ -1,3 +1,4 @@
+import { navigationLabel } from "../../lib/navigationLabel";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { EVAL_ROOT, evalRunTime, groupEvalRuns, type EvalRunSummary } from "../../lib/evalSuite";
@@ -20,8 +21,8 @@ export function EvalRunNav(): JSX.Element {
     {error ? <li role="alert">{error}</li> : runs === null ? <li role="status">正在读取运行列表…</li> : runs.length === 0 ? <li>尚无运行记录</li> :
       groupEvalRuns(runs).map(group => <li key={group.date}><details open>
         <summary>{group.date}</summary>
-        <ul>{group.runs.map(run => <li key={run.id}><NavLink to={`${EVAL_ROOT}/runner/${encodeURIComponent(run.id)}`} title={run.id}>
-          <span>{evalRunTime(run.created_at)} · {run.name}</span><small>{run.id.slice(0, 8)}</small>
+        <ul>{group.runs.map(run => <li key={run.id}><NavLink to={`${EVAL_ROOT}/runner/${encodeURIComponent(run.id)}`} title={navigationLabel(run.id)}>
+          <span>{evalRunTime(run.created_at)} · {navigationLabel(run.name)}</span><small>{run.id.slice(0, 8)}</small>
         </NavLink></li>)}</ul>
       </details></li>)}
   </ul>;

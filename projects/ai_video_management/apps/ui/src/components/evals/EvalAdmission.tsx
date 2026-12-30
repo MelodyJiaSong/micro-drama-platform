@@ -20,7 +20,7 @@ export function AdmissionStandard() {
   return <section className="eval-standard" aria-label="准入标准">
     <strong>用例准入标准 · v{ADMISSION_VERSION}　{EVAL_TEST_CASES.length} 条用例</strong>
     <p><b>只收跨作品成立的判据。</b>换一个故事或换一种合理拍法，缺陷仍须成立。依赖剧情、揭晓顺序、镜头偏好或某一版剪辑的要求留在项目内。</p>
-    <p>评的是验证器能否发现问题、放过正常样本。一个 ID 只测一个问题。冻结证据，写清期望、正反例和边界，跨项目去重。</p>
+    <p>一个 ID 只测一个问题。先写清测试目的、实际输入和测试设置，再列出期望、正反例和判断边界。各例按实际评分对象区分验证流程、程序校准和制作结果。</p>
     <ol>
       <li><b>隔离</b>每次只交付一份匿名输入。禁止读取用例、同组样本和历史。无隔离证明的结果只作诊断。<a href="/eval-review/index.html#blind">查看隔离契约</a></li>
       <li><b>阶段一 · 测量</b>图片先核对用途。程序能查的先查，视觉事实由模型分步盲审。</li>
@@ -37,15 +37,31 @@ const tasks: Record<string, string> = {
 
 export type CaseExamples = { correct: React.ReactNode; wrong: React.ReactNode; note?: string };
 
+function passRule(row: PublicCase) {
+  const policy = scoring[row.scoring as keyof typeof scoring];
+  if (policy.mode === "pair") {
+    const scope = row.subject === "prompt" ? "本地脚本只核对本例约定的句式。"
+      : row.subject === "image" ? "本地脚本只验证这组图片的判定规则。" : "本地复跑只验证本例规则。";
+    return "正确版和错误版分别检查两轮。每轮都要拦截错误版、放行正确版，漏判或误报一次就不通过。" + scope;
+  }
+  const target = row.task === "production" ? "给竖屏成图评分" : policy.mode === "structure" ? "给方案结构评分"
+    : policy.mode === "count" ? "给图片分类、计数和放行结果评分" : "给审查意见评分";
+  return target + "。总分至少 " + policy.threshold + " 分，关键项全部满分。证据不足时不下结论。";
+}
+
 function CaseOpening({row, examples}: {row: PublicCase; examples: CaseExamples}) {
   const brief = row.brief;
   return <div className="case-opening">
     <section className="case-brief" aria-label="测试要点">
-      <h2><span aria-hidden="true">01</span>测试要点</h2>
+      <h2><span aria-hidden="true">01</span>测试目的</h2>
+      <p className="case-purpose">{brief.purpose}</p>
       <dl className="case-focus">
-        <dt>测什么</dt><dd>{brief.question}</dd>
-        <dt>期望</dt><dd>{brief.expected}</dd>
-        <dt>观察什么</dt><dd>{brief.observe}</dd>
+        <dt>具体问题</dt><dd>{brief.question}</dd>
+        <dt>测试输入</dt><dd>{brief.input}</dd>
+        <dt>测试设置</dt><dd>{brief.setup}</dd>
+        <dt>样本要求</dt><dd>{brief.expected}</dd>
+        <dt>检查方法</dt><dd>{brief.observe}</dd>
+        <dt>通过标准</dt><dd>{passRule(row)}</dd>
       </dl>
       <div className="cf-brief-links">
         <CaseRefs at="brief" />

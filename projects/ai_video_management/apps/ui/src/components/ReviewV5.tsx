@@ -1,5 +1,4 @@
-// v5 双审的页面部件（用户 2026-11-08）：审查单页的双审标签、大类页的 rubric 评分表、审稿项详情页的两位审稿人并排卡与对比 / 裁决。
-// 没有 slots 的 v2 单不用这些，照旧渲染。
+// 当前单审和留存的审查报告，按实际记录显示。
 import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { fileHref, reviewItemHref, type ReviewItem, type ReviewRun, type ReviewSlot, type RubricDim } from "../lib/reviewRun";
@@ -42,10 +41,10 @@ export function Score({ n, ev, label }: { n?: number | null; ev?: string; label?
 }
 
 const verdictBadge = (c: DimCell): JSX.Element | null =>
-  c.verdict === "分歧" ? <em className="rv-verdict rv-verdict-dispute" title="两位分数差 ≥2，或一人 ≤1 一人 ≥2：交裁决人">分歧</em>
-    : c.verdict === "抽查" ? <em className="rv-verdict rv-verdict-audit" title="两人都 ≥2：裁决人随机抽查证据">抽查</em> : null;
+  c.verdict === "分歧" ? <em className="rv-verdict rv-verdict-dispute" title="历史报告中记录的分歧">分歧</em>
+    : c.verdict === "抽查" ? <em className="rv-verdict rv-verdict-audit" title="历史报告中记录的抽查">抽查</em> : null;
 
-/** 大类页「细分成几个小类」的 v5 版：一维一行，默认显示 Kimi a 分 / 最终；旧双审记录显示 a / b / 最终；点「证据」展开两位的证据与裁决。 */
+/** 当前审稿人和最终分共用一份证据，历史报告展示原始署名。 */
 export function RubricTable({ dir, run, items, roster }: { dir: string; run: ReviewRun; items: ReviewItem[]; roster?: RubricDim[] }): JSX.Element {
   const rows = rubricRows(items, roster);
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -53,11 +52,11 @@ export function RubricTable({ dir, run, items, roster }: { dir: string; run: Rev
   const multi = items.length > 1;
   const slotHead = (i: ReviewItem, k: "a" | "b"): string => { const s = i.slots?.[k]; return s ? `${s.runner === "kimi" ? "Kimi" : s.runner === "codex" ? "Codex" : s.runner === "claude" ? "Claude" : s.runner} ${k} 分` : `${k} 分`; };
   const anyR = items.some(i => slotsOf(i).some(s => s.r_check));
-  const hasB = items.some(i => Boolean(i.slots?.b));   // Kimi 单审没有 b 位：不画空列
+  const hasB = items.some(i => Boolean(i.slots?.b));   // 当前会话单审没有 b 位：不画空列
   const per = hasB ? 3 : 2;
   return <>
     <p className="rv-legend">评分 0–3：{[0, 1, 2, 3].map(n => <span key={n}><span className={`rv-score ${scoreClass(n)}`}>{n}</span> {scale[String(n)] ?? SCORE_TEXT[n]} </span>)}
-      · <em className="rv-verdict rv-verdict-dispute">分歧</em> 交裁决 · <em className="rv-verdict rv-verdict-audit">抽查</em> 裁决人复核证据</p>
+      {hasB ? <> · 历史审查包含分歧和抽查记录</> : null}</p>
     <div className="rl-scroll"><table className="rr-table rv-rubric">
       <thead>
         {multi ? <tr><th colSpan={2} />{items.map(i => <th key={i.id} colSpan={per} className="rv-grp" title={i.scope.join("、")}>
@@ -87,7 +86,7 @@ export function RubricTable({ dir, run, items, roster }: { dir: string; run: Rev
             {r.cells.map(c => <div key={c.item} className="rv-ev-block">{multi ? <b className="rv-ev-item">{c.item}</b> : null}
               <p><span className="rv-ev-who">a 位 · {slotHead(items.find(i => i.id === c.item)!, "a")}</span> {c.a ?? "—"} 分：{c.a_ev ? <Inline text={c.a_ev} /> : <span className="rr-mini">还没交</span>}</p>
               {hasB ? <p><span className="rv-ev-who">b 位 · {slotHead(items.find(i => i.id === c.item)!, "b")}</span> {c.b ?? "—"} 分：{c.b_ev ? <Inline text={c.b_ev} /> : <span className="rr-mini">还没交</span>}</p> : null}
-              {c.verdict ? <p><span className="rv-ev-who">裁决</span> {c.verdict}{c.awaitingJudge ? "，等裁决人"
+              {hasB && c.verdict ? <p><span className="rv-ev-who">裁决</span> {c.verdict}{c.awaitingJudge ? "，等裁决人"
                 : c.judge_reason ? <>，最终 {c.final} 分：<Inline text={c.judge_reason} /></> : typeof c.final === "number" ? `，取 ${c.final} 分` : ""}</p> : null}
             </div>)}
           </td></tr> : null}
@@ -98,10 +97,11 @@ export function RubricTable({ dir, run, items, roster }: { dir: string; run: Rev
   </>;
 }
 
-/** 详情页：两位审稿人并排。 */
+/** 展示提交报告的审稿人。 */
 export function SlotCards({ dir, item, rubric }: { dir: string; item: ReviewItem; rubric: RubricDim[] }): JSX.Element {
-  return <section className="rr-sec rv-slots-sec" aria-label="双审"><h2>双审 <span className="rr-count">两位独立审稿人，互不读对方报告</span></h2>
-    <div className="rv-slots">{slotsOf(item).map(s => <SlotCard key={s.slot} dir={dir} s={s} rubric={rubric} />)}</div>
+  const label = item.slots?.b || item.judge ? "历史审稿记录" : "独立单审";
+  return <section className="rr-sec rv-slots-sec" aria-label={label}><h2>{label}</h2>
+    <div className="rv-slots" style={item.slots?.b ? undefined : { gridTemplateColumns: "1fr" }}>{slotsOf(item).map(s => <SlotCard key={s.slot} dir={dir} s={s} rubric={rubric} />)}</div>
   </section>;
 }
 
@@ -133,14 +133,14 @@ function SlotCard({ dir, s, rubric }: { dir: string; s: ReviewSlot; rubric: Rubr
   </article>;
 }
 
-/** 详情页：两位都勾后的对比，与裁决人的裁决。 */
+/** 仅供回查的历史对比记录。 */
 export function ReconcileSection({ dir, item }: { dir: string; item: ReviewItem }): JSX.Element {
   const j = item.judge;
   const dims = item.rubric ?? [];
   return <section className="rr-sec" aria-label="对比与裁决"><h2>对比与裁决
     {item.disputes?.length ? <span className="rv-verdict rv-verdict-dispute">分歧 {item.disputes.length}</span> : null}
     {item.audits?.length ? <span className="rv-verdict rv-verdict-audit">抽查 {item.audits.length}</span> : null}</h2>
-    {!item.scores ? <p className="rr-mini">两位审稿人都交报告并打勾后自动对比（分数差 ≥2 或一高一低是分歧，两人都 ≥2 的维度抽 2 维复核），分歧与抽查交裁决人。</p> : <>
+    {!item.scores ? <p className="rr-mini">本次历史记录未保存对比结果。</p> : <>
       <dl className="rr-facts">
         <dt>裁决人</dt><dd>{j ? <>{slotWho(j)} · {j.status === "done" ? <>已裁决（{j.by} · {at(j.at)}）</> : j.status === "failed" ? <span className="rr-bad">失败：{j.note ?? "—"}</span> : "待裁决"}
           {" · "}要裁的维度：{j.dims.join("、")} · <Link to={fileHref(`${dir}/${j.prompt}`)}>裁决任务书</Link>

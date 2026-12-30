@@ -27,7 +27,7 @@ const fixture = {
 
 it("labels drafts and finals and lets the user pass a draft (follow-up 265)", async () => {
   vi.mocked(loadWorkflow).mockResolvedValue(fixture);
-  vi.mocked(judgeTake).mockResolvedValue({ review_status: "通过（用户 2026-10-16 21:00，可出正式条）" });
+  vi.mocked(judgeTake).mockResolvedValue({ review_status: "通过（用户 2026-10-16 21:00，草稿审核通过）" });
   render(<MemoryRouter initialEntries={["/drama?episode=ep01&module=prompts&scene=s1&shot=ep1_s1_st1"]}>
     <EpisodeWorkflowPage dramaPath="ai_videos/demo" title="示例" /></MemoryRouter>);
   const panel = await screen.findByRole("region", { name: "生成记录" });
@@ -35,7 +35,7 @@ it("labels drafts and finals and lets the user pass a draft (follow-up 265)", as
   expect(within(panel).getByText("正式条")).toBeInTheDocument();
   expect(within(panel).getByText("出自草稿 20261016-200000_aaaa1111")).toBeInTheDocument();
   expect(within(panel).getAllByRole("group")).toHaveLength(1);   // 只有草稿能审
-  fireEvent.click(within(panel).getByRole("button", { name: "通过，可出正式条" }));
+  fireEvent.click(within(panel).getByRole("button", { name: "通过草稿审核" }));
   expect(vi.mocked(judgeTake)).toHaveBeenCalledWith(`${SHOT}/20261016-200000_aaaa1111`, "通过");
   await waitFor(() => expect(vi.mocked(loadWorkflow)).toHaveBeenCalledTimes(2));   // 审完重新读，状态跟着变
 });

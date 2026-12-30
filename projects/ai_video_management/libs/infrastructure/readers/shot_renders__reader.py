@@ -13,7 +13,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-from libs.common.production_key import first_shot_key
 
 RENDERS = "renders"
 DRAFTS = "drafts"
@@ -31,10 +30,13 @@ class ShotRendersReader:
         out: dict[str, list[dict[str, Any]]] = {}
         for scene in prompts.get("scenes", []):
             for shot in scene["shots"]:
-                key = first_shot_key(shot["id"])
-                if key is not None:
-                    folder = key.folder(episode)
-                    out[shot["id"]] = self.takes(folder / DRAFTS, folder / RENDERS)
+                key = shot["id"]
+                sid, _, st = key.rpartition("_")
+                if sid != scene["id"] or not re.fullmatch(r"[A-Za-z0-9_-]+_s[1-9]\d*", sid) or not re.fullmatch(r"st[1-9]\d*", st):
+                    raise ValueError("未登记的分集场镜号")
+                folder = episode / "scenes" / sid / "shots" / st
+                if folder.is_dir() and folder.resolve().is_relative_to(episode.resolve()):
+                    out[key] = self.takes(folder / DRAFTS, folder / RENDERS)
         return out
 
     def takes(self, *folders: Path) -> list[dict[str, Any]]:

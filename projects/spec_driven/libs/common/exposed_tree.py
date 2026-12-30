@@ -2,13 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-CANONICAL_STAGES: list[str] = [
-    "user_input",
-    "interview",
-    "findings",
-    "final_specs",
-    "validation",
-]
 SCRATCH_DIRNAME: str = "__scratch__"
 ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
     {".md", ".json", ".yaml", ".yml", ".jsonl", ".txt", ".png", ".jpg"}
@@ -53,9 +46,6 @@ class ExposedTree:
         if not projects_root.is_dir():
             return []
         return sorted(p for p in projects_root.iterdir() if p.is_dir())
-
-    def project_stage_dirs(self, project_dir: Path) -> list[Path]:
-        return [project_dir / s for s in CANONICAL_STAGES if (project_dir / s).is_dir()]
 
     def is_inside(self, rel: str) -> bool:
         if not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel:

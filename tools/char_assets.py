@@ -1,17 +1,5 @@
 # -*- coding: utf-8 -*-
-"""人物资产一条龙（任一部剧）：立绘 → 4 秒建立视频 → 三视图；已有的跳过，可中断可续跑。
-
-    python tools/char_assets.py status shengji_zhilu
-    python tools/char_assets.py run    shengji_zhilu [--only c1,m3] [--steps portrait,video,views] [--dry-run]
-    python tools/char_assets.py sheet  shengji_zhilu [--only …] [--what portrait|views]   # 拼审图用的联系表，打印 png 路径
-
-剧 ＝ `ai_videos/` 下的目录名或相对路径（`shengji_zhilu`、`xianjian_yi/xj1`；可带 `ai_videos/` 前缀）。
-每一步只做缺的：
-  portrait  卡里有立绘块、还没有 `{卡目录}.png`        → `tools/gen_char_images.py run`（引擎按 `tools/image_engine.py`，画幅读卡）
-  video     有 `{卡目录}_turntable` 块、有立绘、还没有原始建立视频 → `tools/gen_turntable_videos.py`（Seedance 2.5 · 720p · 画幅读卡）
-  views     有建立视频、`views/` 里还没有正面帧       → 网页端 `python -m apps.cli.extract_views`（与 🖼 提取三视图同一个命令）
-整轮持有本剧的 `.char_assets.lock`：同一部剧两个会话同时跑会互相覆盖（szzl 2026-09-30），第二个直接拒绝。
-"""
+"""人物包按剧级登记报告。run 只准备定妆素材或从已有视频提取视图，sheet 生成审看联系表。"""
 from __future__ import annotations
 
 import argparse
@@ -35,23 +23,23 @@ from projects.ai_video_management.libs.common.asset_group import character_dirs 
 AI = REPO / "ai_videos"
 WEBAPP = REPO / "projects" / "ai_video_management"
 WEBAPP_PY = WEBAPP / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-CREDIT_PER_VIDEO = 80                  # seedance2.5 · 4 s · 720p（2026-09-30 实测）
 SHEET_ROWS = 8
 TILE = (240, 427)
 
 
+def drama_owner(name: str) -> Path:
+    name = name.replace("\\", "/").removeprefix("ai_videos/").rstrip("/")
+    owner = (AI / name).resolve()
+    if not name or "/" in name or owner.parent != AI.resolve() or owner.name.startswith(("_", ".")) or not owner.is_dir():
+        raise SystemExit("请指定 ai_videos 下的剧目录名")
+    return owner
+
+
 def drama_rel(name: str) -> str:
-    """剧目录名 / 相对路径（相对 `ai_videos/`）→ 相对 ai_videos/ 的剧目录（characters 所在那一层）。"""
-    name = name.replace("\\", "/").strip("/").removeprefix("ai_videos/")
-    top = AI / name
-    if not name or not top.is_dir():
-        raise SystemExit(f"ai_videos/ 下没有「{name}」：用剧目录名或相对路径，如 shengji_zhilu、xianjian_yi/xj1")
-    hits = sorted(c.parent.parent for c in [top / "2_世界观人设" / "characters", *top.glob("*/2_世界观人设/characters")]
-                  if c.is_dir())
-    if len(hits) != 1:
-        raise SystemExit(f"{top.relative_to(AI)} 下找到 {len(hits)} 个 2_世界观人设/characters："
-                         f"{[h.relative_to(AI).as_posix() for h in hits]}——用相对路径指定一季，如 xianjian_yi/xj1")
-    return hits[0].relative_to(AI).as_posix()
+    owner = drama_owner(name)
+    if not (owner / "2_世界观人设" / "characters").is_dir():
+        raise SystemExit(f"{owner.name} 缺少人物素材目录")
+    return owner.name
 
 
 @dataclass(frozen=True)
@@ -69,8 +57,8 @@ class Row:
 
     @property
     def needs_portrait(self) -> bool:
-        """已有建立视频的卡，长相已由视频定下；再出一张立绘只会多一张不一样的脸（szzl c1–c18 就没有 png）。"""
-        return self.portrait_block and not self.portrait and not self.video
+        """视频仅用于提取视图，不替代定妆原件。"""
+        return self.portrait_block and not self.portrait
 
 
 def rows(chars: Path, only: list[str]) -> list[Row]:
@@ -85,27 +73,41 @@ def rows(chars: Path, only: list[str]) -> list[Row]:
     return out
 
 
-def status(rs: list[Row]) -> None:
-    mark = {True: "✓", False: "·"}
-    print(f"  {'卡':<28}立绘块 立绘 视频块 视频 三视图（有视频的卡不补立绘）")
-    for r in rs:
-        print(f"  {r.dir.name:<28}{mark[r.portrait_block]:^5}{mark[r.portrait]:^4}{mark[r.turntable_block]:^6}"
-              f"{mark[r.video]:^4}{mark[r.views]:^6}")
-    need_p = [r for r in rs if r.needs_portrait]
-    need_v = [r for r in rs if r.turntable_block and not r.video]
-    need_w = [r for r in rs if not r.views and (r.video or r.turntable_block)]
-    print(f"\n  共 {len(rs)} 张卡 · 缺立绘 {len(need_p)} · 缺建立视频 {len(need_v)}（约 {len(need_v) * CREDIT_PER_VIDEO} 分）"
-          f" · 缺三视图 {len(need_w)}")
-    for label, bad in (("没有立绘块", [r for r in rs if not r.portrait_block]),
-                       ("没有 turntable 块（按人物卡模板补进卡里才能出视频）", [r for r in rs if not r.turntable_block])):
-        if bad:
-            print(f"  ⚠ {label}：{', '.join(r.dir.name for r in bad)}")
+def status(owner: Path, only: list[str]) -> int:
+    from tools.asset_registry import registry, verify_file, DraftPackage
+
+    reg = registry(owner)
+    table = {a.id: a for a in reg.assets}
+    found = set()
+    missing = 0
+    for pack in reg.packages:
+        if only and pack.characterId not in only and pack.id not in only:
+            continue
+        found.update((pack.characterId, pack.id))
+        if isinstance(pack, DraftPackage):
+            issues = ["待补人物整包"]
+        else:
+            issues = list(pack.gaps())
+            links = [pack.portrait, pack.views, pack.expressions, pack.card, pack.voice]
+            if pack.inspection:
+                links.append(pack.inspection.evidence)
+            for item in links:
+                try:
+                    verify_file(REPO, table[item.id])
+                except (OSError, ValueError) as exc:
+                    issues.append(f"{item.id} {exc}")
+        print(pack.id, pack.character, pack.stage, pack.costume, pack.status, "、".join(issues) or "原件与验收记录已核对")
+        missing += int(bool(issues) or pack.status != "current")
+    absent = set(only) - found if only else {a.subject for a in reg.assets if a.category == "角色"} - found
+    if absent:
+        print("未登记人物包", "、".join(sorted(absent)))
+    return int(bool(missing or absent or not found))
 
 
 def portraits(rel: str, rs: list[Row], dry: bool) -> bool:
     keys = [r.key for r in rs if r.needs_portrait]
     if not keys:
-        print("  立绘：都有了")
+        print("  当前范围内无待处理的定妆图请求")
         return True
     print(f"  立绘：要出 {len(keys)} 张 {keys}", flush=True)
     if dry:
@@ -137,22 +139,12 @@ def extract_views(dirs: list[Path]) -> int:
     return bad
 
 
-def run(rel: str, only: list[str], steps: set[str], model: str, dry: bool) -> int:
+def run(rel: str, only: list[str], steps: set[str], dry: bool) -> int:
     chars = AI / rel / "2_世界观人设" / "characters"
     bad = 0
     with gtv.DramaLock(chars):
         if "portrait" in steps and not portraits(rel, rows(chars, only), dry):
             bad += 1
-        if "video" in steps:
-            dirs = [d for d in gtv.todo(chars, only) if (d / f"{d.name}.png").is_file() or gci.anchor_frame(d, "front").is_file()]
-            print(f"  建立视频：要出 {len(dirs)} 条（约 {len(dirs) * CREDIT_PER_VIDEO} 分）{[d.name for d in dirs]}", flush=True)
-            for d in [] if dry else dirs:
-                res = gtv.one(d, False, model)
-                print(f"  {d.name}: {res}", flush=True)
-                if not res.startswith("OK"):
-                    bad += 1
-                elif "views" in steps:
-                    bad += extract_views([d])
         if "views" in steps:
             left = [r.dir for r in rows(chars, only) if r.video and not r.views]
             print(f"  三视图：要补 {len(left)} 个", flush=True)
@@ -196,26 +188,27 @@ def sheet(rel: str, only: list[str], what: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=("status", "run", "sheet"))
-    ap.add_argument("drama", help="ai_videos/ 下的剧目录名或相对路径，如 shengji_zhilu / xianjian_yi/xj1")
+    ap.add_argument("drama", help="ai_videos/ 下的剧目录名")
     ap.add_argument("--only", default="", help="逗号分隔的卡号，如 c1,m3")
-    ap.add_argument("--steps", default="portrait,video,views")
-    ap.add_argument("--model", default="seedance2.5", choices=gtv.MODELS)
+    ap.add_argument("--steps", default="portrait,views", help="portrait,views。只处理源素材")
     ap.add_argument("--what", default="views", choices=("portrait", "views"))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    rel = drama_rel(args.drama)
     only = [s for s in args.only.split(",") if s]
-    print(f"剧：ai_videos/{rel}")
     if args.step == "status":
-        status(rows(AI / rel / "2_世界观人设" / "characters", only))
-        return 0
+        owner = drama_owner(args.drama)
+        try:
+            return status(owner, only)
+        except (OSError, ValueError) as error:
+            ap.error("本剧登记未通过检查。" + str(error).splitlines()[0])
+    rel = drama_rel(args.drama)
     if args.step == "sheet":
         sheet(rel, only, args.what)
         return 0
     steps = {s.strip() for s in args.steps.split(",") if s.strip()}
-    if steps - {"portrait", "video", "views"}:
-        raise SystemExit(f"--steps 只认 portrait / video / views：{steps}")
-    return run(rel, only, steps, args.model, args.dry_run)
+    if not steps or steps - {"portrait", "views"}:
+        raise SystemExit(f"--steps 只认 portrait / views：{steps}")
+    return run(rel, only, steps, args.dry_run)
 
 
 if __name__ == "__main__":

@@ -4,12 +4,14 @@ from pathlib import Path
 from typing import Any
 
 from libs.common.exposed_tree import ALLOWED_EXTENSIONS, CONTEXT_DIRS, ExposedTree
+from libs.common.stages import Stages
 
 
 class TreeReader:
     def __init__(self, exposed: ExposedTree) -> None:
         self._exposed = exposed
         self._root = exposed.root
+        self._stage_folders = {s.folder: s.id for s in Stages.list() if s.id != "execution"}
 
     def build(self) -> dict[str, Any]:
         return {
@@ -77,14 +79,14 @@ class TreeReader:
             if entry.is_dir():
                 sub = self._walk_filtered(entry, leaf_predicate)
                 if sub:
-                    children.append(
-                        {
-                            "type": "directory",
-                            "name": entry.name,
-                            "path": self._rel(entry),
-                            "children": sub,
-                        }
-                    )
+                    path = self._rel(entry)
+                    node: dict[str, Any] = {
+                        "type": "directory", "name": entry.name, "path": path, "children": sub,
+                    }
+                    parts = path.split("/")
+                    if len(parts) == 4 and parts[:2] == ["specs", "development"] and entry.name in self._stage_folders:
+                        node["stage_id"] = self._stage_folders[entry.name]
+                    children.append(node)
             elif entry.is_file():
                 if leaf_predicate(entry):
                     children.append(self._leaf_for(entry))

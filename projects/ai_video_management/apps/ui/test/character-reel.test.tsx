@@ -37,7 +37,8 @@ async function panel(reel: CharacterReel): Promise<void> {
 
 it("finds the card folder only for the card's own md", () => {
   expect(characterCardDir(`${DIR}/c65_Axe.md`)).toBe(DIR);
-  expect(characterCardDir("ai_videos/hy/characters/c1_裴知秋/c1_裴知秋.md")).toBe("ai_videos/hy/characters/c1_裴知秋");
+  expect(characterCardDir("ai_videos/hy/characters/c1_裴知秋/c1_裴知秋.md")).toBeNull();
+  expect(characterCardDir("ai_videos/hy/_series/characters/c1_裴知秋/c1_裴知秋.md")).toBe("ai_videos/hy/_series/characters/c1_裴知秋");
   expect(characterCardDir(`${DIR}/skills/k651_x/k651_x.md`)).toBeNull();
   expect(characterCardDir(`${DIR}/notes.md`)).toBeNull();
   expect(characterCardDir("ai_videos/dota/2_世界观人设/background/bg1_河道/bg1_河道.md")).toBeNull();

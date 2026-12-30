@@ -1,0 +1,560 @@
+{
+  "$defs": {
+    "Camera": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "eye": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Eye",
+          "type": "array"
+        },
+        "target": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Target",
+          "type": "array"
+        },
+        "lensMm": {
+          "exclusiveMinimum": 0,
+          "title": "Lensmm",
+          "type": "number"
+        },
+        "sensorMm": {
+          "exclusiveMinimum": 0,
+          "title": "Sensormm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "eye",
+        "target",
+        "lensMm",
+        "sensorMm"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "EnvironmentUse": {
+      "additionalProperties": false,
+      "properties": {
+        "recordedRoute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordedRoute"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "production": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShotSpace"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "home": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Home",
+          "type": "string"
+        },
+        "master": {
+          "$ref": "#/$defs/Link"
+        },
+        "plate": {
+          "$ref": "#/$defs/Link"
+        },
+        "method": {
+          "enum": [
+            "直接",
+            "裁切",
+            "换机位",
+            "待核对",
+            "写实生成"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "framing": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framing"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "propertyNames": {
+                "enum": [
+                  "材质",
+                  "建筑",
+                  "陈设",
+                  "光线"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review"
+        }
+      },
+      "required": [
+        "home",
+        "master",
+        "plate",
+        "method",
+        "source"
+      ],
+      "title": "EnvironmentUse",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "LocationCue": {
+      "additionalProperties": false,
+      "description": "First source frame on which the destination can be identified.",
+      "properties": {
+        "frame": {
+          "minimum": 1,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "home": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Home",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "硬切",
+            "连续跟拍"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame",
+        "home",
+        "kind",
+        "evidence"
+      ],
+      "title": "LocationCue",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "color": {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "shape": {
+          "minLength": 1,
+          "title": "Shape",
+          "type": "string"
+        },
+        "position": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Position",
+          "type": "array"
+        },
+        "facing": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Facing",
+          "type": "number"
+        }
+      },
+      "required": [
+        "subject",
+        "color",
+        "shape",
+        "position",
+        "facing"
+      ],
+      "title": "Marker",
+      "type": "object"
+    },
+    "RecordedRoute": {
+      "additionalProperties": false,
+      "description": "Only existing edits have a source timeline. A re-shoot needs its own plate.",
+      "properties": {
+        "sourceSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sourcesha256",
+          "type": "string"
+        },
+        "cues": {
+          "items": {
+            "$ref": "#/$defs/LocationCue"
+          },
+          "minItems": 1,
+          "title": "Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sourceSha256",
+        "cues"
+      ],
+      "title": "RecordedRoute",
+      "type": "object"
+    },
+    "SceneAssets": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/StageBinding"
+        },
+        "cuts": {
+          "patternProperties": {
+            "^[a-zA-Z0-9_一-龥.-]+$": {
+              "$ref": "#/$defs/StageBinding"
+            }
+          },
+          "title": "Cuts",
+          "type": "object"
+        },
+        "part": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Part",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "sheet": {
+          "minLength": 1,
+          "title": "Sheet",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/Selection"
+          },
+          "minItems": 1,
+          "title": "Shots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "part",
+        "title",
+        "sheet",
+        "sha256",
+        "shots"
+      ],
+      "title": "SceneAssets",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "productionKey": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Productionkey",
+          "type": "string"
+        },
+        "actionType": {
+          "enum": [
+            "普通",
+            "复杂动作",
+            "武打"
+          ],
+          "title": "Actiontype",
+          "type": "string"
+        },
+        "environment": {
+          "$ref": "#/$defs/EnvironmentUse"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "characterPackages": {
+          "additionalProperties": {
+            "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Characterpackages",
+          "type": "object"
+        },
+        "speakers": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Speakers",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "productionKey",
+        "actionType",
+        "environment",
+        "id",
+        "title",
+        "characterPackages",
+        "speakers",
+        "references",
+        "unresolved"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "ShotSpace": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/Camera"
+        },
+        "projection": {
+          "$ref": "#/$defs/Link"
+        },
+        "generation": {
+          "$ref": "#/$defs/Link"
+        },
+        "blocking": {
+          "$ref": "#/$defs/Link"
+        },
+        "overhead": {
+          "$ref": "#/$defs/Link"
+        },
+        "markers": {
+          "items": {
+            "$ref": "#/$defs/Marker"
+          },
+          "minItems": 1,
+          "title": "Markers",
+          "type": "array"
+        },
+        "firstFrame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unityMotion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unityRecord": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "camera",
+        "projection",
+        "generation",
+        "blocking",
+        "overhead",
+        "markers"
+      ],
+      "title": "ShotSpace",
+      "type": "object"
+    },
+    "StageBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Instance",
+          "type": "string"
+        },
+        "blender": {
+          "$ref": "#/$defs/Link"
+        }
+      },
+      "required": [
+        "instance",
+        "blender"
+      ],
+      "title": "StageBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assetStandard": {
+      "const": "drama-assets/v2",
+      "title": "Assetstandard",
+      "type": "string"
+    },
+    "numbering": {
+      "const": "local-v1",
+      "title": "Numbering",
+      "type": "string"
+    },
+    "episode": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Episode",
+      "type": "string"
+    },
+    "drama": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Drama",
+      "type": "string"
+    },
+    "scenes": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z0-9_一-龥.-]+$": {
+          "$ref": "#/$defs/SceneAssets"
+        }
+      },
+      "title": "Scenes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "assetStandard",
+    "numbering",
+    "episode",
+    "drama",
+    "scenes"
+  ],
+  "title": "EpisodeAssets",
+  "type": "object"
+}

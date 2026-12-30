@@ -12,12 +12,34 @@ def checker(name):
     return runpy.run_path(str(PACKS / name / "run.py"))
 
 
-@pytest.mark.parametrize("name", ["address-cue", "face-across-cut", "look-target"])
+@pytest.mark.parametrize("name", ["address-cue", "face-across-cut", "look-target", "pose-match"])
 def test_pair_replays_from_own_directory(name):
     case = checker(name)
     for _ in range(2):
         assert case["check"](PACKS / name / "after") is True
         assert case["check"](PACKS / name / "before") is False
+
+
+def test_same_instant_arm_pose_is_symmetric_and_independent_of_character():
+    inspect = checker("pose-match")["inspect_text"]
+    for actor in ("证人（W8）", "守门员（B2）"):
+        for start in ("双臂交叉抱胸", "双手插在裤袋里"):
+            for end in ("双臂交叉抱胸", "双手插在裤袋里"):
+                text = f"同一瞬间切换机位，双臂全程可见。前镜末帧，{actor}{start}。后镜首帧，{actor}{end}。"
+                assert inspect(text) == (start == end)
+                assert inspect(text + "随后，该人物走向门口。") == (start == end)
+
+
+@pytest.mark.parametrize("old,new", [
+    ("同一瞬间", "隔天"), ("全程可见", "被门挡住"), ("后镜首帧", "后镜中段"),
+    ("首帧，证人（W8）", "首帧，证人（W9）"), ("双臂交叉抱胸", "双臂垂在身侧"),
+    ("后镜首帧", "中间已松开双臂。后镜首帧"), ("双手插在裤袋里", "松开双臂"),
+])
+def test_pose_match_abstains_when_incompatibility_is_not_proven(old, new):
+    text = "同一瞬间切换机位，双臂全程可见。前镜末帧，证人（W8）双臂交叉抱胸。后镜首帧，证人（W8）双手插在裤袋里。"
+    assert old in text
+    with pytest.raises(ValueError, match="复核"):
+        checker("pose-match")["inspect_text"](text.replace(old, new))
 
 
 def test_address_needs_an_explicit_cue():

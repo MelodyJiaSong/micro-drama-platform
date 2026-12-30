@@ -1,3 +1,4 @@
+import { PageNavigation } from "../PageNavigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useFileChanges } from "../../lib/fileEvents";
@@ -69,9 +70,7 @@ function Workspace({ drama, scene, embedded, onCapture }: Integration & { drama:
   const [copied, setCopied] = useState<"ok" | "failed" | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [drawer, setDrawer] = useState(false);
   const main = useRef<HTMLElement>(null);
-  const menu = useRef<HTMLButtonElement>(null);
   const [saving, setSaving] = useState(false);
   const request = useRef(0);
   const refresh = useCallback(async (): Promise<void> => {
@@ -145,30 +144,23 @@ function Workspace({ drama, scene, embedded, onCapture }: Integration & { drama:
   const historical = data.status === "approved" && data.scene.id !== data.scenes.at(-1)?.id;
   const filter = activeFilter(params, data);
   const casting = filter.view === "casting" ? data.casting : null;
-  const close = (): void => {
-    setDrawer(false);
-    if (drawer) menu.current?.focus();
-  };
   const select = (view: CaptureView, category = "", who = ""): void => {
     const next = new URLSearchParams({ drama, scene: data.scene.id, view });
     if (embedded) next.set("deck", "game");
     if (category) next.set("category", category);
     if (who) next.set("who", who);
     setParams(next);
-    close();
     if (main.current) main.current.scrollTop = 0;
   };
   const complete = data.checks.filter(c => c.covered).length;
   const captured = data.checks.filter(c => c.count > 0).length;
   return <div className={embedded ? "gc gc-embedded" : "gc"} lang="zh-Hans">
     <a href="#capture-preview" className="skip-link">跳到本场预览</a>
-    {!embedded && <CaptureNavigation data={data} drama={drama} select={select} filter={filter} open={drawer} close={close} />}
+    {!embedded && <PageNavigation><div className="gc"><CaptureNavigation data={data} drama={drama} select={select} filter={filter} /></div></PageNavigation>}
     <section className="gc-main" id="capture-preview" ref={main}>
       <div className="gc-content">
         <header className="gc-top gc-row">
           <div className="gc-crumb">
-            {!embedded && <button className="gc-btn gc-menu" aria-controls="gc-sidebar" aria-expanded={drawer}
-              ref={menu} onClick={() => setDrawer(true)}><Icon name="menu" />目录</button>}
             {data.scene.chapter && <>{data.scene.chapter}<Icon name="next" size={13} /></>}
             {data.place}<Icon name="next" size={13} /><b>{data.scene.id}</b>
           </div>

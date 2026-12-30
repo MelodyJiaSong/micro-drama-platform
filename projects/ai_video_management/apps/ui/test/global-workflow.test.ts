@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { matchesNavigation, globalSourceUrl, sourceAdaptations, type GlobalCatalog } from "../src/lib/globalWorkflow";
-import { WORKFLOW_NAV_TREE, workflowNavigation } from "../src/lib/workflowData";
+import { FILMING_SHOTS_SOURCE, WORKFLOW_NAV_TREE, workflowNavigation } from "../src/lib/workflowData";
 import registry from "../../../../../.agents/references/project/workflow_catalog.json";
 import type { TreeNode } from "../src/types";
 
@@ -44,7 +44,14 @@ describe("global workflow navigation", () => {
   it("keeps the overview and the modules available without the settings API", () => {
     expect(workflowNavigation(null)).toBe(WORKFLOW_NAV_TREE);
     expect(WORKFLOW_NAV_TREE.children?.slice(0, 2).map(node => node.name)).toEqual(["1_AI Video", "2_系统与代码"]);
-    expect(WORKFLOW_NAV_TREE.children?.[0].children?.slice(0, 4).map(node => node.path)).toEqual(["/workflow/settings/overview", "/workflow/story", "/workflow/filming", "/workflow/prompts"]);
+    const groups = WORKFLOW_NAV_TREE.children![0].children!;
+    expect(groups.slice(0, 7).map(node => node.path)).toEqual([
+      "/workflow/settings/overview", "/workflow/story", "/workflow/filming", "/workflow/prompts",
+      "/workflow/edit", "/workflow/sound", "/workflow/delivery",
+    ]);
+    const knowledge = groups[2].children![0];
+    expect(knowledge.path).toBe(`/workflow/source/${encodeURIComponent(FILMING_SHOTS_SOURCE)}`);
+    expect(knowledge.navigation_href).toBe(globalSourceUrl(FILMING_SHOTS_SOURCE));
   });
   it("selects source identity precisely when the pathname is shared", () => {
     const first = globalSourceUrl("repo:AGENTS.md");

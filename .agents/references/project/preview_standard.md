@@ -1,6 +1,34 @@
 # Preview link 交付标准
 
-用户说「preview」「preview URL」「preview link」或「预览链接」时，默认交付**在管理页面中播放的整集剪辑预览**。适用于短剧与教学视频；用户明确要音频、故事板或单镜时，按指定范围提供。来源：用户 2026-11-21，ai_video_management follow-up 391。
+交付前按[全仓库左栏规则](../../../CONVENTIONS.md#页面交付与左侧导航)区分用途。后续要回看、选版、复审或交接的预览与对照，须在所属项目的正式左栏逐项可达。只有用完即可清理的展示才用 `_transient`。逐项点开并刷新，核对版本和归属。
+
+用户说「preview」「预览」或索要链接即适用。默认交付在管理页面中播放的整集剪辑预览，指定场次或段落时覆盖该范围全程。明确只要听音频、看单张图或检查某项技术测试时按指定内容提供，标明专项用途。教学视频仍按下文的整期交付规范。来源为用户要求，ai_video_management follow-up 391、592。
+
+## AI Video 的默认 Preview
+
+短剧 Seedance 资料模式须展示[五项自动核验](../../skills/ai-videos-pipeline/modules/prompts.md#validation--出片前自动必验)。生成参数、Prompt Schema、上传参考 Schema、角色包与资产指针、镜序与原件一致性逐项列出。缺项可查看，不能放行。
+
+1. **完整预览**。交付一个剪好的连续视频，开场到收尾有确定的节奏和转场。根据每镜的拍摄需要选用故事板图片、Blender 动画或二者混剪。配音和音乐按正片交付水准准备，全程核对选定声线、台词、心声、配乐版本、出入点、音效、响度平衡和过渡。保留有意的静默。缺声、临时声线、占位配乐、用字幕顶替配音或分散素材待拼接均标为未完成。
+2. **Seedance 镜头与参考**。同一页面随时切换，沿用同一个播放器，保留时间、当前镜头、播放或暂停状态、音量和倍速。播放、拖动、点场镜和切组时同步定位。每镜展示实际准备提交的 Prompt。合并生成时标出本镜段落，同时可读、复制和下载完整组 Prompt，包含共同要求、镜头顺序和限制。展示目标模型、规格及生成时长。
+3. **逐组验原件**。按拟上传顺序逐项列出图片、视频和音频，包括标签、用途、文件名、路径和 SHA-256。可放大、播放和下载同一原文件。仅供观看的故事板、动作示意、混音和字幕与拟上传资料分开。短剧逐镜核对[同实例场地与实传原件](../../skills/ai-videos-pipeline/modules/prompts-references.md)，空镜、特写和补镜也要核验。其他允许纯文本生成的项目标明无参考。缺件、旧版或空清单不能当作纯文本。审看不触发上传、扣费或出片授权。
+4. **版本对应**。在当前候选的 `preview.json` 使用 `seedance` 绑定成片 SHA-256。短剧按[实际编译契约](../../../tools/schemas/seedance-compiled.schema.json)保存组和逐镜内容，`shots[].item` 从 1 开始，对应本次剪辑中的出现次序。各组绑定 UTF-8 原文和登记过的实传字节。换剪辑、声音、提示词或输入文件后须重新对齐、验证和审看，禁止沿用旧包的通过结论。
+5. **交付前验证**。运行 `python tools/preview_handoff.py <预览目录>`，再实际播放完整混音并核对画面和台词。用浏览器在播放和暂停时切换模式、跨组跳转，检查首尾和转场，逐组比对完整提示词和可访问的原件。机检不判断配音、音乐和动作的艺术质量。入口为同一个 `/episode-preview?path=...` 页面，追加 `&view=seedance` 可直达资料模式。缺项应先修复，受阻则逐项标为未完成。
+
+## 短剧新批次的素材用途
+
+所有 `ai_videos/` 短剧从试拍到正式条、补拍、重试与恢复上传都检查每份图和视频。旧片、旧清单与回执可看，历史上传不代表现在获准。旧清单缺少用途时只能重新准备。教学视频按[教学入口](../../../ai_videos/edu_videos/README.md)核验。来源为用户确认的 ai_video_management follow-up 638、639。
+
+在 `preview.json` 或 `audio_preview.json` 的 `seedance.visualUsage` 中以仓库相对路径为键。每份原件和实际使用的各个版本各记一行，值含 `kind`（`image` 或 `video`）、实际文件的 `sha256`、`referenceUse` 和 `purpose`。同一内容的复制件不能分属两类。
+
+| referenceUse | 具体用途 purpose | 出片时的处理 |
+|---|---|---|
+| `preview-only` | `cut` 试剪、`board` 分镜、`comparison` 对照、`calibration` 机位校准、`blocking` 走位预演、`design` 造型审看 | 留在本地，不占提示词标签，禁止进入任何组及备选的 `inputs` |
+| `generation-reference` | `identity` 人物、`plate` 场景外观、`prop` 道具、`layout` 空间位置、`motion` 动作、`continuity` 接戏、`style` 美术风格、`frame` 首尾帧 | 经核准后才列入 `inputs`。逐项用 `role` 说明本镜取什么，按实际标签与提示词一一对应 |
+
+1. 用 `python tools/visual_usage.py <预览JSON> --draft` 只读列出用途表草稿。覆盖整片、双画面对照、时间线与原图、动作研究、总览、本地校准、主组与备选。拟上传项留空，逐项看原件、写明用途后放入新包。音轨审看若直接展示该镜获准的上传原件，可引用同一路径，独立的审看图仍须隔离。
+2. 核对草稿后，用 `python tools/visual_usage.py <预览JSON> --register-previews` 把仅预览文件的摘要和来源路径追加到所属集 `_internal/reference_use.json` 的 `review`。无集路径时归剧。检查同一素材的原图、缩略图、转码件，衍生的审看版均须登记。该命令不批准任何上传。
+3. 对照独立选定的定稿原件，逐份在同表 `allowed` 把**实际上传字节**的 SHA-256 映射到核准用途数组，例如 `["plate"]`。禁止从拟上传目录、文件名、提示词或历史回执成批反推批准。缺用途、同一摘要同时出现在两类、换图未重新核准都停止。改名不改变内容，重新压缩须独立核对新摘要。机检无法认出所有重新绘制或转码的简模。
+4. 用 `python tools/preview_handoff.py <预览目录> --for-generation` 完整核验，音轨审看加 `--boards`。单查用途可用 `python tools/visual_usage.py <预览JSON>`。出片清单分开列出发给模型的原件和本地留图。先只看模型能看到的画面，逐项检查机位、外观与相邻镜头，再对照预演。即使有正确的写实图，混入的简模仍可能影响画面。通过后按[视频生成清单](media_generation_service.md#视频生成清单)授权。网页、聊天与恢复共用检查，提交前再次核对原件。
 
 ## 页面与播放
 
@@ -32,7 +60,7 @@
 
 ## Publish 页面资料结构
 
-- 手动发布资料页统一使用管理站原生 `/publish?path=<期目录>&lang=<语言>` 和该期 `publishing/manual_<语言>/package.json`，不另建替代发布页或绕过该资料包。结构参照 `edu_videos/tansuo/t11_inside_an_artery/publishing/manual_en/package.json`。
+- 手动发布资料页统一使用管理站原生 `/publish?path=<期目录>&lang=<语言>` 和该期 `publishing/manual_<语言>/package.json`，不另建替代发布页或绕过该资料包。结构参照 `ai_videos/edu_videos/tansuo/t11_inside_an_artery/publishing/manual_en/package.json`。
 - 资料包包含定版视频及 SHA、标题、完整简介、标签、章节、参考来源、平台文案、发布设置、合集、操作步骤和 `publish.txt`。TikTok 与 YouTube 可分别配置文案，页面必须支持平台切换与完整文案复制。
 - 封面按平台分别构图：YouTube 16:9、TikTok 9:16；中文国内平台按血脂期使用 4:3 横版与 3:4 竖版。不能只给单比例或裁切不合适的封面。
 - 交付前实测页面与视频加载、平台切换、完整文案复制、双封面及全部下载。`manual_only=true`、`published=false`；未执行平台上传时明确标为待用户手动发布，不生成或冒称 publish URL。

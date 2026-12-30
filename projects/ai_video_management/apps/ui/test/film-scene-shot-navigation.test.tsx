@@ -6,7 +6,7 @@ import { filmShotLabels, type PreviewNotes } from "../src/lib/episodePreview";
 import { matchesNavigation } from "../src/lib/globalWorkflow";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
-const path = "edu_videos/tansuo/t11_artery";
+const path = "ai_videos/edu_videos/tansuo/t11_artery";
 const notes: PreviewNotes = {
   video: `${path}/final.mp4`, duration: 40,
   chapters: [{ id: "s1", title: "医院", t: 0 }, { id: "s2", title: "血管", t: 12 }],
@@ -27,7 +27,7 @@ it("seeks a sidebar scene/shot link after metadata loads and shows visible shot 
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
   Element.prototype.scrollIntoView = vi.fn();
   const { container } = render(<MemoryRouter initialEntries={[`/episode-preview?path=${path}&scene=s2&shot=st2`]}>
-    <EpisodeFilmPreview path={path} dramaPath="edu_videos/tansuo" episode="t11_artery" notes={notes} revision={0} />
+    <EpisodeFilmPreview path={path} dramaPath="ai_videos/edu_videos/tansuo" episode="t11_artery" notes={notes} revision={0} />
   </MemoryRouter>);
   const video = container.querySelector("video")!;
   fireEvent.loadedMetadata(video);
@@ -51,7 +51,7 @@ it("keeps chapter navigation on the requested scene when its first item starts a
       { t: 20, end: 40, title: "V06 · 运输", chapter: "s2" }],
   };
   const { container } = render(<MemoryRouter initialEntries={[`/episode-preview?path=${path}`]}>
-    <EpisodeFilmPreview path={path} dramaPath="edu_videos/tansuo" episode="t11_artery" notes={gapNotes} revision={0} />
+    <EpisodeFilmPreview path={path} dramaPath="ai_videos/edu_videos/tansuo" episode="t11_artery" notes={gapNotes} revision={0} />
   </MemoryRouter>);
   const video = container.querySelector("video")!;
   fireEvent.loadedMetadata(video);

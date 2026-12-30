@@ -9,6 +9,8 @@ implementation_authorized_after: user_approval
 
 # 工作流测试体系 · 提案
 
+> 历史研究，仅供追溯设计取舍。执行入口和收尾要求以仓库根目录的 AGENTS.md 和 CONVENTIONS.md 为准。
+
 > 本提案回答 follow-up 232 的第三问（测试体系），按 follow-up 234、235 的原则取舍，以 233 删除旧流程之后的仓库为准。根因与审查缺口见 `specs/development/ai_video_management/findings/ep01_s2_issue_rca.md`（下称 RCA）。提案综合了四份独立设计（工程测试、内容质量、出片验收、改进闭环）及其评审，只保留被采纳的部分。调研全程只读，没有改仓库，也没有调用付费服务；仓库数字是 10-11 15:13 的实测值，其他会话仍在改仓库，第 0 步会重测。你批准后才实施，定稿落到同目录的 `test_system_proposal.md`。
 
 ## 第 0 步初测结果（2026-10-11 追加，初测）
@@ -96,8 +98,7 @@ implementation_authorized_after: user_approval
 | tools 测试 | `tools/tests` 63 条，`tools/assets/tests` 22 条（用根 `.venv`，收集 0.2 s） | `tools/assets` 只能用根 `.venv`，因为项目 venv 缺 boto3。`tools/post` 及其测试已随 233 删除 |
 | 前端 vitest | 10 个文件，约 60 条 | — |
 | 浏览器 E2E（Playwright） | 5 条 spec | `episode_workflow.spec.ts:102` 断言故事「尚未生成」，而正文现在已有 4,745 字，这条已经坏了；`global_workflow.spec.ts` 读活目录和用户级 Codex 配置；`golden_path.spec.ts` 已被 233 改写，第 0 步复核 |
-| 新出片工具链 | `tools/shot_pack.py`、`tools/shot_take.py`，以及读取器 `shot_pack__reader.py`、`shot_renders__reader.py`，共约 670 行，都还没进 git | **零测试**。follow-up 229–231 记录的上传失败、宽高比、提交快照、版本号抄写事故，都出在这几处 |
-| 自动运行 | 没有 CI。Claude 的 Stop hook 只剩两条：`shot_pack sync --all --quiet`、`workflow_catalog --check --quiet`（CONVENTIONS.md:371 逐字列出）。hook 调用的是系统 Python 3.11.9，没装 pytest | Codex 没有 hook，按 AGENTS.md:40 在收尾时手动跑 |
+| 出片工具链 | 工具与读写约定见当前工作流目录及逐批清单，提案中的试验实现不作为提交依据 |
 
 `test_episode_workflow.py` 有 24 个测试函数（参数化后 35 条，3.2 s），全是结构契约，没有一条与「观众看不看得懂」有关。
 
@@ -138,7 +139,7 @@ implementation_authorized_after: user_approval
 |---|---|---|---|---|
 | unit | 一个纯函数、一条规则 | 回执分流；重试计数；状态行解析；`upload_tags` 给同类文件各自编号；探针阈值；冷读结果的聚簇与计分 | 阻断 | T0 · 1a |
 | component | 一个工具或类，在临时目录里整体跑 | `shot_pack sync` 的建 / 更新 / 失效；`shot_take submit/poll/record` 接上替身；读取器遇到坏文件时降级 | 阻断 | T0 · 1a-2 |
-| contract | 两方共用的格式或规则 | 资料包状态、回执分流、内容指纹、`COMPILER_VERSION` 各只有一份实现；overhead 的每个键都有读取者；`prompt.txt` 与 `prompts.json` 逐字一致 | 阻断 | T0 · 1a |
+| contract | 共用格式与规则 | 用正式输入、逐镜选包与原始文件核对编译结果和用途，确保版本与内容指纹一致 | 阻断 | T0 · 1a |
 | integration | 跨代码库的文件交接，不联网 | 应用编译 → 工具建资料包 → 提交命令；条目录 → renders 读取器 → API | 阻断 | T0 · 1a-2 |
 | system | 一部迷你剧走完整条生产链（不开浏览器、不真出片） | 见 §0 的表 | 阻断 | T0 · 1a-2 最小版 |
 | end-to-end | 管道（系统测试 + 浏览器，用夹具）、创作（冻结故事 → 代理写分镜 → 编译 + 冷读）、媒体（一次真实出片） | 见 §0 的表 | 管道阻断；创作只作参考；媒体只作信息 | 第一阶段只有 system 最小版；管道、创作在二；媒体只由你点 |
@@ -165,7 +166,6 @@ implementation_authorized_after: user_approval
 | K5 迁移门禁 | 改数据格式时，用例悄悄失效 | 新格式上召回还剩多少（由基准报告） | 改了锚点或投影要读的字段，却没升格式号 → 红；删掉 active 用例的当前锚点 → 红 | 防止「单测一直全绿、换了格式就解析出 0 拍」再次发生 |
 | K6 契约与分镜 lint | 死键；编译器版本与内容指纹的两份实现；编译输出的意外变化；说话人名与人物行对不上（只提示） | 语义问题 | 死键测试先红（按扫描出的完整清单）；改编译器里一句固定文字 → 出现 13 处 diff，并报「未升版本」；说话人 lint 报出 s8 已知的 2 处 | 毫秒级；把「一个名字一处定义」变成可执行的检查 |
 | K7 重试计数 + 状态词 + 提交前检查 + 搁置清单 | 同一镜在同一设计下到 3 轮仍不成功 | 某一轮为什么失败 | 用 ep01 的请求日志复算：st5 = 3 轮；s1 st1 的 9 次上传失败不计 | 几乎零成本，落实原则 2 |
-| K8 Stop hook 快速档 | 登记为快速档的套件、用例库与登记表、本回合的改动有没有带测试（只提示） | — | 静态选套件，≤10 s，从不阻断 | 只给人看；代理收尾仍以显式跑 t0 为准 |
 | **1a-2 出片工具链** | | | | |
 | K9 B-001～003 先红后绿 + 回执统一 | 两处实现之间的漂移 | — | 每个 bug 一条测试：修复前失败，修复后通过 | 已经复现；修复单开一个 follow-up 验收 |
 | K10 工具链组件测试 + 付费替身 + 绊线 | 资料包建 / 更新 / 失效；上传副本规格；上传失败重试；受理后不重提；下载失败只重下；提交快照；坏文件降级 | 服务端本身的行为 | 在剧本化的场景下，计费轮数、条目录数、请求日志的成对条目都精确相等；出现计划外的调用就直接失败 | 代码最新、事故最多，却零测试 |
@@ -278,7 +278,7 @@ tools/testlab_lib/{run,check,count,coverage,isolate,project,merge,match,probe}.p
 
 ```toml
 # testlab/registry.toml
-production_python = "3.11"   # Stop hook 与代理跑工具用的系统 Python
+production_python = "3.11"   # 代理跑工具用的系统 Python
 
 [[suite]]
 id = "tools.shot_take"
@@ -290,7 +290,6 @@ cmd = "-m pytest -q -p no:cacheprovider tools/tests/test_shot_take.py"
 protects = ["tools/shot_take.py", "tools/service_call.py", "tools/service_request.py", "tools/dreamina_receipt.py"]
 categories = ["E2"]
 reads_live = false
-fast = false                             # 进不进 Stop hook 快速档（静态选择）
 blocking = "code-change"                 # never | code-change | compile | submit | migration
 status = "active"                        # experimental → active → retired；quarantined 须写原因、负责人、期限
 budget_s = 20
@@ -459,8 +458,7 @@ request_log_paired = true  # 每次调用都有成对的 request 与 result，�
 1. CONVENTIONS 的「State surfaces」加一条 `testlab/`（测试数据面），「Repo layout」加一行。
 2. `workflow_catalog.json`：新建组「2.4 测试体系」，在 `sources` 里显式登记 `testlab/registry.toml`、`testlab/categories.toml`、`tools/testlab.py`、`modules/testing.md` 和两个 playbook，并指定组。不显式登记的话，现有发现规则 `.agents/skills/ai-videos-*/**/*.md` 会把后三页归进 1.7。改完先跑 `workflow_catalog.py --fix`，再跑 `--check`。
 3. SKILL.md 加一行，链接到 `modules/testing.md`。`prompts-generate.md` 第 31 行的计数口径按 §10.1 改写；第 32 行改用统一的状态词。
-4. `.claude/settings.json` 的 Stop hook：在现有两条之后加第三条 `python "$CLAUDE_PROJECT_DIR/tools/testlab.py" run --tier t0-fast --quiet`（timeout 15），并同步 CONVENTIONS.md:371 的 Stop hook 列表。
-5. AGENTS.md:40（Codex 读的是这里）加收尾命令 `python tools/testlab.py run --tier t0` 与 `check --changed`，并加规则：改代码、编译器、数据格式、检查器，同一次改动要带测试；改创作指南要带改动单。CONVENTIONS「用户报问题」第 2 步里的「能量化的落成闸门」改为「落成测试或用例」。改完跑 `sync_agent_skills.py --check`。
+4. AGENTS.md:40（Codex 读的是这里）加收尾命令 `python tools/testlab.py run --tier t0` 与 `check --changed`，并加规则：改代码、编译器、数据格式、检查器，同一次改动要带测试；改创作指南要带改动单。CONVENTIONS「用户报问题」第 2 步里的「能量化的落成闸门」改为「落成测试或用例」。改完跑 `sync_agent_skills.py --check`。
 6. 根目录加 `.gitattributes`：`testlab/** -text`。
 7. 剧级：`workflow.json` 增加 `quality.cold_read = "on-approve" | "manual" | "off"`，默认 `manual`；新增目录 `episodes/epNN/cold_read/`。
 
@@ -469,7 +467,7 @@ request_log_paired = true  # 每次调用都有成对的 request 与 result，�
 **一个入口**：`python tools/testlab.py`。它只用标准库，每个套件都用登记表里声明的解释器启动（`<venv>/Scripts/python.exe -m pytest …`）。缺了前提（解释器、claude CLI、ffmpeg、媒体文件），就标「未跑」，绝不标「通过」。
 
 ```
-python tools/testlab.py run --tier t0-fast|t0|t0-full [--quiet]
+python tools/testlab.py run --tier t0|t0-full [--quiet]
 python tools/testlab.py snapshot                           # 任务开始时记下受保护路径的 sha
 python tools/testlab.py check [--changed [--paths …] [--follow-up NNN]]   # 登记表、用例库、prompt 卫生、改动必带测试
 python tools/testlab.py coverage [--strict]                # 每个 active 用例由谁覆盖；--strict 就是迁移门禁
@@ -480,7 +478,7 @@ python tools/testlab.py bench cold_read [--layer …] [--n 3] [--accept --why "�
 python tools/testlab.py replay <运行目录>                  # 用落盘的原始输出重算报告与分数，结果应逐字一致
 ```
 
-**「本次改动」怎么定。** 不依赖 git：新流程很多源文件还没进 git，工作区有 1,357 条未提交项，其他会话也在同时改。做法是：先找出与任务开始时 `snapshot` 记下的 sha 相比变了的受保护文件，再与本会话实际改过的路径取交集——Claude 从 hook 输入的 transcript 里取本回合 Edit / Write 过的路径，Codex 用 `--paths` 声明。没做快照时，只按声明的路径算。
+**「本次改动」怎么定。** 不依赖 git：新流程很多源文件还没进 git，工作区有 1,357 条未提交项，其他会话也在同时改。做法是：先找出与任务开始时 `snapshot` 记下的 sha 相比变了的受保护文件，再与本会话实际改过的路径取交集——用 `--paths` 声明。没做快照时，只按声明的路径算。
 
 代码改动收尾时打印一行摘要，直接贴进 follow-up 的 Validation（下面的数字只是示意）：
 
@@ -490,7 +488,6 @@ testlab t0 · 9 套件 · 612 过 / 0 败 / 3 跳 / 隔离 0 · 新增测试 4 �
 
 | 时机 | 跑什么 | 谁触发 | 时长 / 花费 | 失败了怎样 |
 |---|---|---|---|---|
-| 每回合收尾 | `t0-fast`：登记为快速档的套件（静态选择）+ `check`（登记表、用例库、改动必带测试） | Claude Stop hook | ≤10 s / 0 | 只给人看（hook 正常退出时，输出不会回给代理），从不阻断 |
 | 代码改动收尾 | `t0` 全部套件 + `check --changed`；改了管理应用，再加 `t0-full`（含 vitest） | 代理在写 changelog 之前显式跑；Codex 也一样 | ≤60 s / ≤3 min / 0 | **阻断**：红着不算完成；摘要贴进 Validation |
 | 请你确定故事 / 分镜之前（1b） | `review`：只审上次冷读之后改过的单元；3 次采样 + 意图落地 | 代理；默认跑不跑由 `quality.cold_read` 决定，你也可以随时要 | 估计 2–5 min / 订阅额度 | **附在批准请求上**（样式见 §11）；你照样可以确定 |
 | 编译 | 现有的参考 / 长度 / 版本门禁 | 代理 | 秒级 / 0 | **阻断**（现有行为）；编译金标在收尾档里跑 |
@@ -676,16 +673,9 @@ follow_up = "development/ai_video_management#NNN"
 - 同一原因连续两轮（例如两次服务端失败、两次视线不对），第三轮之前必须换方案，并写明换了什么。
 - 历史轮数从请求日志复算，不补建历史条目录（AGENTS：不补造历史请求）。实测：用 ep01 的请求日志复算，st5 = 3 轮（两次服务端失败之后成功）；s1 st1 的 9 次上传失败不计。
 
-### 10.2 提交前检查（确定性，阻断）
+### 10.2 提交前检查
 
-```
-✗ ep1_s2_st7：同一设计已用 3/3 轮，建议搁置。
-  清单：python tools/testlab.py parked ai_videos/shengji_zhilu/episodes/ep01
-  继续需要依据：python tools/shot_take.py submit … --over-budget "<你的原话>"
-             或 --over-budget "follow-up <编号>"（该授权须写明覆盖这一镜的轮次上限）
-```
-
-依据写进请求日志。CONVENTIONS「Iteration bounds」允许你用书面授权覆盖默认轮次，例如 follow-up 231 的夜间授权；没有这种授权就停。shengji 031 自己写的也是「每镜同一设计最多 3 轮」，所以它不放行同一设计的第 4 轮。
+本提案不提供提交入口或授权替代方式。逐批清单、用户授权和请求审计遵守当前共用规则。
 
 ### 10.3 搁置单写什么
 
@@ -752,7 +742,7 @@ follow_up = "development/ai_video_management#NNN"
 | 批 | 项（人日） |
 |---|---|
 | 第 0 步（≤1 天） | 重新盘点，按声明的解释器跑各套件，修好或隔离失败，分出读活数据的测试（0.4）；证据归档，冻结包换行归一化后放进 `testlab/fixtures`，冻结 s4、s8 分镜与 s2 意图摘录（0.1）；干净复测脚本、15 次运行、计分、写结论（0.4）；类别与用例草稿，症状清单交隔离会话复核（0.1） |
-| 1a-1 地基（约 2.5 天） | 登记表 + 运行器：run / check / coverage / parked、摘要、运行史（1.0）；改动必带测试 + 测试条数棘轮（0.3）；用例库落定 + 迁移门禁，含把字段集抽成常量（0.4）；死键、版本与指纹单一来源、s2 编译金标、`.gitattributes`（0.4）；重试计数 + 提交前检查 + 状态词（0.3）；Stop hook，AGENTS / CONVENTIONS / SKILL / 目录登记，`modules/testing.md`（0.1） |
+| 1a-1 地基（约 2.5 天） | 登记表 + 运行器：run / check / coverage / parked、摘要、运行史（1.0）；改动必带测试 + 测试条数棘轮（0.3）；用例库落定 + 迁移门禁，含把字段集抽成常量（0.4）；死键、版本与指纹单一来源、s2 编译金标、`.gitattributes`（0.4）；重试计数 + 提交前检查 + 状态词（0.3）；AGENTS / CONVENTIONS / SKILL / 目录登记，`modules/testing.md`（0.1） |
 | 1a-2 出片工具链（约 3.5 天） | B-001～003 先红后绿 + 回执统一（1.0）；数据根接缝 + 替身（游标、fake 标记、拒写真实日志）+ 绊线 + 组件测试（1.5）；迷你剧系统测试最小版（0.5）；技术探针与坏样本自测（0.5） |
 | 1b 冷读（约 3 天，只在 go 时做） | 隔离运行器：预检、回放核对、金丝雀、预算与超时（0.8）；投影适配器与投影金标（0.4）；合并、一对一计分、replay（0.5）；基准、噪声底、基线（0.5）；批准附件与处理记录（0.3）；UI 区块（0.5） |
 
@@ -783,8 +773,7 @@ follow_up = "development/ai_video_management#NNN"
 4. s2 编译金标：故意改一句编译器里的固定文字，出现 13 处 diff，并报「未升版本」；CRLF 副本得出同样的结论。
 5. 迁移门禁：改了锚点或投影要读的字段却没升格式号 → 红；删掉一个 active 用例在当前格式下的锚点 → 红；成片层标 deferred 的不报红。
 6. `testlab parked` 用 ep01 的请求日志复算出 st5 = 3 轮；单测里，同一设计的第 4 次提交被拒，带上依据才放行。
-7. Stop hook 的第三条：静态选套件，≤10 s，从不阻断。
-8. `python tools/workflow_catalog.py --check` 和 `python tools/sync_agent_skills.py --check` 通过。
+7. `python tools/workflow_catalog.py --check` 和 `python tools/sync_agent_skills.py --check` 通过。
 
 ### 第一阶段 a-2：出片工具链（约 3.5 天）
 
@@ -882,7 +871,7 @@ follow_up = "development/ai_video_management#NNN"
 **仓库内引用到的位置**（B-001～003、内容指纹、死键的行号见 §2.2）
 - 读活数据：`projects/ai_video_management/tests/conftest.py:11`；`apps/ui/e2e/episode_workflow.spec.ts:102`、`global_workflow.spec.ts`
 - 查询与格式校验：`libs/application/queries/episode_workflow__query.py:21–26`、`:39–40`；`libs/infrastructure/readers/episode_workflow__reader.py:41`、`:47`；`libs/domain/entities/episode_workflow__entity.py:15–16`（`SHOT_FIELDS`）；`libs/common/episode_workflow.py:18`（`COMPILER_VERSION = 8`，`tools/shot_pack.py:41` 从它读取）
-- 规则与配置：`.agents/skills/ai-videos-pipeline/SKILL.md:27–28`；`modules/prompts-generate.md:31–32`；`playbooks/`（空目录）；`.agents/references/project/paid_services.md:65`、`:67`；`AGENTS.md:40`；`CONVENTIONS.md:371`（Stop hook 列表）及「用户报问题」「Iteration bounds」「Task ID convention」三节；`.claude/settings.json`（当前 2 条 Stop hook）；`.gitignore:235`（`.audit/`）
+- 规则与配置：`.agents/skills/ai-videos-pipeline/SKILL.md:27–28`；`modules/prompts-generate.md:31–32`；`playbooks/`（空目录）；`.agents/references/project/paid_services.md:65`、`:67`；`AGENTS.md:40`；`CONVENTIONS.md:371`及「用户报问题」「Iteration bounds」「Task ID convention」三节；`.gitignore:235`（`.audit/`）
 - follow-up：`specs/development/ai_video_management/user_input/follow_ups/202610.md`（231–239）；`specs/ai_video/shengji_zhilu/user_input/follow_ups/202610.md`（031：s2 自主修复与重出的授权与界限）
 
 ## 15. 增补：观众原则与 Vision 的审查、测试与评分（follow-up 247，待批准）

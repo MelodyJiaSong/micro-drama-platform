@@ -1,2 +1,2 @@
 def pytest_configure(config):
-    config.addinivalue_line("markers", "single_review: 用正式名册（Kimi 单审，chuanyue_yiri follow-up 065）跑，不换成双审副本")
+    config.addinivalue_line("markers", "single_review: 使用正式名册，每项一位独立审稿人，运行时随被测会话选择")

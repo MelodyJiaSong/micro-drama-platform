@@ -6,24 +6,21 @@
  *  - 📥 导入: move recent Downloads into the drama — a shot render by its full
  *    `ep{N}_s{N}_st{N}` key into `renders/<条>/`, an asset view by its
  *    `bg` / `p` / `e` / `c` key — then the folder-name rename pass.
- *  - 🗂 资产总览: every character / background / prop as one tile, click to preview (follow-up 293).
- *  - 🎭 角色画廊: every character's turntable + one-click three-view extraction.
- * A six-module drama (`workflow.json: three-module-v1`) with a module selected
+ *  - 资产库: the registered packages and spaces shared with the sidebar.
+ * A drama with a module selected
  * shows its episode workflow below the actions; the actions stay reachable
  * there because downloaded takes only reach the shot pages through 导入.
  * A drama marked obsolete (`OBSOLETE.md` on it or its series) shows the
  * 「已过时」badge. (The old production console — takes, concat, subtitles,
  * production export, per-episode masters — went with follow-up 233.) */
-import { FramePrompts } from "./FramePrompts";
-import { ProductionCards } from "./ProductionCards";
-import type { Continuity } from "../lib/continuity";
+import DramaReview from "./DramaReview";
+import { registryHref, type AssetCatalog, type Continuity } from "../lib/continuity";
 import type { Capture } from "../lib/gameCapture";
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { importFromDownloads } from "../api";
 import { ApiError, type TreeNode } from "../types";
 import { announceToast } from "../lib/announce";
-import { EpisodeWorkflowPage } from "./EpisodeWorkflowPage";
 import { ObsoleteBadge } from "./ObsoleteBadge";
 import { BASE_LAYOUT_ROUTE } from "../lib/baseLayout";
 import { processQcDramaUrl } from "../lib/processQc";
@@ -31,11 +28,14 @@ import { reviewRunHref } from "../lib/reviewRun";
 import { MAP_REGIONS_ROUTE } from "../lib/mapRegions";
 import { GAME_CAPTURE_ROUTE } from "../lib/gameCapture";
 
-const DramaReview = lazy(() => import("./DramaReview"));
+const ProductionCards = lazy(() => import("./ProductionCards").then(m => ({default: m.ProductionCards})));
+const EpisodeWorkflowPage = lazy(() => import("./EpisodeWorkflowPage").then(m => ({default: m.EpisodeWorkflowPage})));
+const Fidelity = lazy(() => import("./Fidelity"));
 const GameMusic = lazy(() => import("./GameMusic"));
 
 export interface DramaPageProps {
   books?: Record<string, Continuity>;
+  catalog?: AssetCatalog;
   booksReady?: boolean;
   onCapture?: (drama: string, data: Capture) => void;
   tree: TreeNode | null;
@@ -53,7 +53,7 @@ function findNodeByPath(tree: TreeNode | null, path: string): TreeNode | null {
   return null;
 }
 
-export function DramaPage({ tree, onChange, books, booksReady, onCapture }: DramaPageProps): JSX.Element {
+export function DramaPage({ tree, onChange, books, catalog, booksReady, onCapture }: DramaPageProps): JSX.Element {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const dramaPath = searchParams.get("drama") ?? "";
@@ -85,7 +85,13 @@ export function DramaPage({ tree, onChange, books, booksReady, onCapture }: Dram
     }
   }, [dramaPath, importBusy, obsolete, onChange]);
 
-  if (!tree || dramaNode?.branch) return <div className="drama-page" role="status">加载剧集…</div>;
+  const book = books?.[dramaPath];
+  const deck = searchParams.get("deck");
+  const boardHome = !deck && !searchParams.has("module") && !searchParams.has("manage");
+  // The index verifies the capture marker. The board does not need the full
+  // episode/shot tree, which can still be loading from disk.
+  const earlyBoard = dramaNode?.branch && dramaNode.review_hint && !obsolete && book && (boardHome || deck === "board");
+  if (!tree || (dramaNode?.branch && !earlyBoard)) return <div className="drama-page" role="status">加载剧集…</div>;
 
   if (!dramaPath || !dramaNode) {
     return (
@@ -99,21 +105,27 @@ export function DramaPage({ tree, onChange, books, booksReady, onCapture }: Dram
   }
 
   const title = dramaNode.display_name || dramaNode.name;
-  const book = books?.[dramaPath];
-  const deck = searchParams.get("deck");
-  if (deck || (!searchParams.has("module") && !searchParams.has("manage") &&
-    dramaNode.children?.some(n => n.name === "game_capture"))) {
-    if (!booksReady) return <p role="status">正在加载本剧资产…</p>;
+  // Both music views fetch their own catalog and can open without continuity data.
+  if (deck === "music" && (dramaNode.is_drama || book)) return <Suspense fallback={<p>正在加载曲库…</p>}>
+    <GameMusic key={dramaPath} drama={dramaPath} />
+  </Suspense>;
+  if (deck === "library" || (deck && searchParams.has("instance"))) {
+    if (!catalog) return <p role="status">正在读取资产登记…</p>;
+    return <ProductionCards drama={dramaPath} catalog={catalog} book={book} onChange={onChange} />;
+  }
+  if (earlyBoard || deck || (boardHome && dramaNode.children?.some(n => n.name === "game_capture"))) {
+    if (!booksReady && !earlyBoard) return <p role="status">正在加载本剧资产…</p>;
     if (book && (deck === "board" || deck === "game" || !deck)) {
       return <Suspense fallback={<p role="status">正在加载审阅资料…</p>}>
         <DramaReview key={dramaPath} drama={dramaPath} book={book} game={deck === "game"} onCapture={onCapture} />
       </Suspense>;
     }
-    if (book && deck === "frames") return <FramePrompts book={book} drama={dramaPath} />;
-    if (book && deck === "music") return <Suspense fallback={<p>正在加载曲库…</p>}>
-      <GameMusic key={dramaPath} drama={dramaPath} />
-    </Suspense>;
-    if (book) return <ProductionCards drama={dramaPath} book={book} onChange={onChange} />;
+    if (book && deck === "fidelity") {
+      const entry = book.fidelity?.find(r => r.id === searchParams.get("audit"));
+      if (!entry) return <p role="alert">本剧未登记这份原作对照。</p>;
+      return <Suspense fallback={<p>正在加载原作对照…</p>}><Fidelity key={entry.digest} drama={dramaPath} entry={entry} /></Suspense>;
+    }
+    if (book) return <ProductionCards drama={dramaPath} catalog={catalog} book={book} onChange={onChange} />;
     if (deck) return <p role="alert">未找到可用的连续性资料。请从左栏重新选择。</p>;
   }
   const actions = (
@@ -127,24 +139,8 @@ export function DramaPage({ tree, onChange, books, booksReady, onCapture }: Dram
       >
         {importBusy ? "⏳ 导入中…" : "📥 导入"}
       </button>
-      {!book && <>
-        <button
-          type="button"
-          className="drama-page-action-btn"
-          onClick={() => navigate(`/assets?drama=${encodeURIComponent(dramaPath)}`)}
-          title="资产总览：人物、背景、道具每个一格，点开预览图片、视频与技能"
-        >
-          🗂 资产总览
-        </button>
-        <button
-          type="button"
-          className="drama-page-action-btn"
-          onClick={() => navigate(`/characters?drama=${encodeURIComponent(dramaPath)}`)}
-          title="角色画廊：所有角色的建立视频 + 一键重提三视图 / 音频 / 前 2 秒"
-        >
-          🎭 角色画廊
-        </button>
-      </>}
+      <button type="button" className="drama-page-action-btn"
+        onClick={() => navigate(registryHref(dramaPath))}>资产库</button>
       <button
         type="button"
         className="drama-page-action-btn"
@@ -180,14 +176,16 @@ export function DramaPage({ tree, onChange, books, booksReady, onCapture }: Dram
     </div>
   );
 
-  if (dramaNode.workflow === "three-module-v1" && searchParams.get("module")) {
+  if (dramaNode.workflow && searchParams.get("module")) {
     return (
       <div className="drama-page-workflow">
         <div className="drama-page-toolbar">
           {obsolete ? <ObsoleteBadge note={dramaNode.obsolete_note} /> : null}
           {actions}
         </div>
-        <EpisodeWorkflowPage key={`${dramaPath}#${imports}`} dramaPath={dramaPath} title={title} reviewEpisode={book?.episode} />
+        <Suspense fallback={<p role="status">正在读取本集…</p>}>
+          <EpisodeWorkflowPage key={`${dramaPath}#${imports}`} dramaPath={dramaPath} title={title} reviewEpisode={book?.episode} />
+        </Suspense>
       </div>
     );
   }
@@ -215,7 +213,8 @@ export function DramaPage({ tree, onChange, books, booksReady, onCapture }: Dram
         <h2 className="drama-page-section-title">资源管理</h2>
         {actions}
       </section>
-      {dramaNode.workflow === "three-module-v1" ? (
+      {dramaNode.workflow_problem && <p role="alert">{dramaNode.workflow_problem}</p>}
+      {dramaNode.workflow ? (
         <p className="drama-page-hint">从左侧展开 stage，选择要查看的集与模块。</p>
       ) : null}
     </div>

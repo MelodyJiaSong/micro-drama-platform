@@ -35,7 +35,7 @@ export function Home({ tree }: HomeProps): JSX.Element {
                 <Link to={`/drama?drama=${encodeURIComponent(d.path)}`} className="home-project-name">
                   {d.display_name || d.name}
                 </Link>
-                {d.workflow === "three-module-v1" ? <span className="muted"> · 六模块</span> : null}
+                {d.workflow ? <span className="muted"> · 六模块</span> : null}
                 {d.obsolete ? <ObsoleteBadge note={d.obsolete_note} /> : null}
               </li>
             ))}

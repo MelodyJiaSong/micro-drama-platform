@@ -12,15 +12,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-from libs.common import drama_ref
-from libs.common.asset_group import is_character_name
+from libs.common import drama_layout
 from libs.common.safe_resolve import SafeResolver
 from libs.domain.errors.character_video__error import NotCharacterCardDirError
 from libs.infrastructure.daos.character_reel__dao import CharacterReelDao, SkillCardDao
 from libs.infrastructure.readers.scene_cut__reader import SceneCutReader
 from libs.infrastructure.readers.shot_renders__reader import DRAFTS, RENDERS, ShotRendersReader
 
-CHARACTERS = "characters"
 SKILLS = "skills"
 EPISODES = "episodes"
 DEMO = "demo"
@@ -46,15 +44,11 @@ class CharacterReelReader:
     def card_dir(self, rel: str) -> tuple[Path, str]:
         """(人物目录, 剧根的仓库相对路径)；不是 `characters/[{分组}/]{卡}` 抛 NotCharacterCardDirError。"""
         norm = rel.strip().rstrip("/")
-        parts = norm.split("/")
+        owner = drama_layout.character_card_owner(self.root, norm)
         resolved = self.resolver.resolve(norm)
-        depth = drama_ref.asset_root_depth(self.root, parts)
-        if resolved is None or depth is None or not resolved.is_dir() or not is_character_name(parts[-1]):
-            raise NotCharacterCardDirError(f"不是人物卡目录：{rel}")
-        inside = parts[depth:-1]
-        if not (inside[-1:] == [CHARACTERS] or (len(inside) >= 2 and inside[-2] == CHARACTERS and not is_character_name(inside[-1]))):
-            raise NotCharacterCardDirError(f"不在 characters/ 下：{rel}")
-        return resolved, "/".join(parts[:depth])
+        if resolved is None or owner is None or not resolved.is_dir():
+            raise NotCharacterCardDirError(f"不是现行人物卡目录：{rel}")
+        return resolved, owner
 
     def read(self, rel: str) -> CharacterReelDao:
         folder, drama = self.card_dir(rel)

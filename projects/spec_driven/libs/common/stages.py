@@ -43,7 +43,7 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
         id="intake",
         label="1 — Intake",
         folder="user_input",
-        invocation="Re-run intake: rebuild user_input/revised_prompt.md = raw + every follow_up in numerical order.",
+        invocation="Refresh revised_prompt.md from raw input and ordered follow-ups using tools/followup.py.",
         modules=(
             Module(
                 id="revised_prompt",
@@ -57,7 +57,7 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
         id="interview",
         label="2 — Interview",
         folder="interview",
-        invocation="Re-run interview stage: ask unresolved choices via the active runtime's user-input capability (interactive) or annotate best judgment (autonomous), produce interview/qa.md.",
+        invocation="Record unresolved choices and decisions in interview/qa.md in the selected mode.",
         modules=(
             Module(
                 id="qa",
@@ -71,7 +71,7 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
         id="research",
         label="3 — Research",
         folder="findings",
-        invocation="Re-run research stage: spawn researcher workers per angle, synthesize findings/dossier.md.",
+        invocation="Update the selected research outputs with findings, evidence and remaining uncertainty.",
         modules=(
             Module(
                 id="dossier",
@@ -91,7 +91,7 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
         id="spec",
         label="4 — Spec compilation",
         folder="final_specs",
-        invocation="Re-run spec compilation: parent-direct write of final_specs/spec.md from revised_prompt + qa + dossier.",
+        invocation="Update the specification using current user intent and relevant evidence.",
         modules=(
             Module(
                 id="spec",
@@ -105,7 +105,7 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
         id="validation",
         label="5 — Validation strategy",
         folder="validation",
-        invocation="Re-run validation strategy: spawn level-specialist workers per level, consolidate validation/strategy.md and per-level files.",
+        invocation="Update the selected checks to cover the relevant acceptance criteria and risks.",
         modules=(
             Module(
                 id="strategy",
@@ -159,9 +159,9 @@ CANONICAL_STAGES: tuple[Stage, ...] = (
     ),
     Stage(
         id="execution",
-        label="6 — Execution + streaming validation",
+        label="6 — Implementation and verification",
         folder="(projects)",
-        invocation="Re-run execution: implement work units against the spec, run per-unit validators in parallel.",
+        invocation="Implement the requested change in this project and verify the affected behavior.",
         modules=(
             Module(
                 id="project",

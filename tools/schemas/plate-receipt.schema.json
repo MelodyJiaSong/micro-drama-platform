@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "Camera": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "eye": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Eye",
+          "type": "array"
+        },
+        "target": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Target",
+          "type": "array"
+        },
+        "lensMm": {
+          "exclusiveMinimum": 0,
+          "title": "Lensmm",
+          "type": "number"
+        },
+        "sensorMm": {
+          "exclusiveMinimum": 0,
+          "title": "Sensormm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "eye",
+        "target",
+        "lensMm",
+        "sensorMm"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "title": "Link",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "shot": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Shot",
+      "type": "string"
+    },
+    "instance": {
+      "pattern": "^[a-zA-Z0-9_一-龥.-]+$",
+      "title": "Instance",
+      "type": "string"
+    },
+    "camera": {
+      "$ref": "#/$defs/Camera"
+    },
+    "master": {
+      "$ref": "#/$defs/Link"
+    },
+    "blender": {
+      "$ref": "#/$defs/Link"
+    },
+    "projection": {
+      "$ref": "#/$defs/Link"
+    },
+    "provider": {
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "requestId": {
+      "minLength": 1,
+      "title": "Requestid",
+      "type": "string"
+    },
+    "outputSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Outputsha256",
+      "type": "string"
+    },
+    "review": {
+      "const": "写实与空间已复核",
+      "title": "Review",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "shot",
+    "instance",
+    "camera",
+    "master",
+    "blender",
+    "projection",
+    "provider",
+    "requestId",
+    "outputSha256",
+    "review",
+    "reviewer"
+  ],
+  "title": "PlateReceipt",
+  "type": "object"
+}

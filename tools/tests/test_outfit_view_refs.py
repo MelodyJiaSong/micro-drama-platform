@@ -168,9 +168,7 @@ def _back_view_call(world: Path, monkeypatch: pytest.MonkeyPatch, engine: str) -
 
     monkeypatch.setattr(gov.bgi, "_upload_copy", lambda p: p)
     monkeypatch.setattr(gov.ci, "render", fake)
-    monkeypatch.setattr(gov, "_dreamina", lambda text, refs, out: fake(text, refs, out) and 0)
     monkeypatch.setattr(gov, "_eleven", fake)
-    monkeypatch.setattr(gov, "_mirror", lambda p: p.with_name(p.stem + "_mirror.png"))
     assert gov.images("demo", [outfit], engine, force=False) == []
     [(text, refs)] = calls
     assert refs[1] == world / "characters" / "c1_Hero" / "views" / "c1_Hero_back.png"

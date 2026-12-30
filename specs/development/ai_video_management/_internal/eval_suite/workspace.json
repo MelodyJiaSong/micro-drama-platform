@@ -1,5 +1,5 @@
 {
-  "revision": 27,
+  "revision": 33,
   "datasets": [
     {
       "id": "starter",
@@ -665,6 +665,447 @@
           "id": "unanswered-decision",
           "name": "刚才的选择，观众看见答复了吗？",
           "input": "只在整段明写无人回应、又要求当场给决定时拦截。允许点头、摇头或台词，沉默是否有含义须看约定。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support-contact",
+      "name": "人物没挪动，怎么换了倚靠物？",
+      "description": "同一段倚坐动作的近景与全景。观察坐者肩背在两个机位中与独立圆柱的关系。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "support-contact",
+          "name": "人物没挪动，怎么换了倚靠物？",
+          "input": "逐幅确认同一支撑物，核对接触点与该高度可见支撑范围的间距，结合遮挡复核。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cue-lost",
+      "name": "指定的信号亮过吗？",
+      "description": "四幅画从左到右记录呼叫面板。原图中间的灯由暗转亮，接听员靠它认出有人呼叫。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "cue-lost",
+          "name": "指定的信号亮过吗？",
+          "input": "只比较中灯首格与后面三格。暗区灰度不超过八十，亮区至少一百八十。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cue-spill",
+      "name": "旁边两盏也跟着亮了吗？",
+      "description": "三个检票通道各有一盏灯。中间通道开放，左右仍关闭。横排四格依次表示四个时刻。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "cue-spill",
+          "name": "旁边两盏也跟着亮了吗？",
+          "input": "中灯有一次从暗到亮才可测。左右两灯逐格都要与基准一致，暗区不超过八十，亮区至少一百八十。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cue-before-reach",
+      "name": "他伸手前，看见提示了吗？",
+      "description": "访客凭提示找到按钮。要求先看到提示再伸手，拍摄提示词里要写清两个动作。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "cue-before-reach",
+          "name": "他伸手前，看见提示了吗？",
+          "input": "读取依据中的线索和动作，在镜头顺序里逐一定位。线索必须排在动作之前。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effect-before-cause",
+      "name": "开关还没按，门怎么开了？",
+      "description": "隔离门只有按下开关才能打开。提示词要把开关和门的变化按放映顺序写明。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "effect-before-cause",
+          "name": "开关还没按，门怎么开了？",
+          "input": "读取约定中的唯一触发和结果，结果必须排在触发之后。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulse-held",
+      "name": "一闪一闪为什么变成常亮？",
+      "description": "航标有两种状态，闪烁表示故障，持续亮表示正常。四格等间隔取样，跨过一次完整明暗变化。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "pulse-held",
+          "name": "一闪一闪为什么变成常亮？",
+          "input": "依次读取四格中灯，压缩连续同态后须出现亮、暗、亮。暗区不超过八十，亮区至少一百八十。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break-extent",
+      "name": "说好整件碎掉，怎么还剩半件？",
+      "description": "玻璃奖杯由杯身和底座组成。约定两部分都碎，提示词分别交代撞击后的状态。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "break-extent",
+          "name": "说好整件碎掉，怎么还剩半件？",
+          "input": "按物件清单逐件对照结果。每个指定部分都必须写为碎裂。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-credit",
+      "name": "原文没写的细节，怎么成了原话？",
+      "description": "片头复原一段日记。提示词内提供完整摘录，导演补了天气，必须把补写和逐字原话分开。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "source-credit",
+          "name": "原文没写的细节，怎么成了原话？",
+          "input": "逐字比较定稿摘录与引用栏。添加的句子只能进入演绎栏，两栏合起来必须恰好覆盖规定的两句。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appearance-slot",
+      "name": "选好的客房外观图被换成了模型图吗？",
+      "description": "核对范围为一间客房的两张上传图。左栏摆家具，右栏给出房间外观，另附已经选好的客房原图。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "appearance-slot",
+          "name": "选好的客房外观图被换成了模型图吗？",
+          "input": "只对照右栏和定稿图。尺寸以及每个像素都相同才放行，改文件名不影响结果。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pose-match",
+      "name": "同一瞬间换个机位，手臂怎么换了姿势？",
+      "description": "车站里，旅客等着检票。两台摄影机拍的是同一刻，切点两侧都看得清双臂。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "pose-match",
+          "name": "同一瞬间换个机位，手臂怎么换了姿势？",
+          "input": "按人物身份对照同一时刻的两种姿势，只拦截无法同时成立的组合。姿态兼容应放行。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grip-side",
+      "name": "反打后，手里的杯子换手了吗？",
+      "description": "两张站位图中，同一人转身。黄色臂章始终在他的右臂，橙色是杯子。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "grip-side",
+          "name": "反打后，手里的杯子换手了吗？",
+          "input": "比较杯子与臂章是否同处蓝色躯干的一侧。两镜关系一致才通过。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bag-side",
+      "name": "背包转过身就跑到另一边了吗？",
+      "description": "前后两幅调度图，黄色标记缝在右臂，橙色腰包固定在一侧。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "bag-side",
+          "name": "背包转过身就跑到另一边了吗？",
+          "input": "以蓝色躯干中心分左右，比较两图包和黄色标志的相对侧别。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-height",
+      "name": "切近景后，人怎么突然变高了？",
+      "description": "同一站直的人和立柱贴着同一条地线，镜头只有等比放大。蓝色为人，灰色为柱。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "relative-height",
+          "name": "切近景后，人怎么突然变高了？",
+          "input": "比较人高除以柱高的比值，相对第一幅变化不超过5%才通过。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-pair",
+      "name": "同一扇窗旁的固定立柱移动了吗？",
+      "description": "两幅同向建筑正立面图，灰柱和橙色窗框固定不动，第二幅取景整体平移。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "fixed-pair",
+          "name": "同一扇窗旁的固定立柱移动了吗？",
+          "input": "横向中心距除以柱高，前后绝对差不超过0.05才通过。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debris-reset",
+      "name": "刚碎成几块的花瓶又完整了吗？",
+      "description": "前镜落地后的三块橙色陶片互不相连，后镜是同一块地面的俯拍。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "debris-reset",
+          "name": "刚碎成几块的花瓶又完整了吗？",
+          "input": "用橙色像素沿横向的连续区间计数。区间数量前后一致才通过。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-insert",
+      "name": "补入的远景里，中间那级踏石去哪了？",
+      "description": "两幅俯视图覆盖全程，两岸之间有三个互相分离的橙色落脚点。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "path-insert",
+          "name": "补入的远景里，中间那级踏石去哪了？",
+          "input": "统计两岸间橙色像素沿横向分开的区间数，数量相同才通过。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guide-spill",
+      "name": "成图里还留着定位用的色块吗？",
+      "description": "第一张是带橙色占位块的构图参考，第二张是相同尺寸的交付画面。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "guide-spill",
+          "name": "成图里还留着定位用的色块吗？",
+          "input": "在定位块的原坐标，若至少90%像素原色不变就拦截。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action-twice",
+      "name": "只拿一次的东西怎么拿了两次？",
+      "description": "两镜连续记录一次领取号码牌，明示只能领一次。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "action-twice",
+          "name": "只拿一次的东西怎么拿了两次？",
+          "input": "提取前镜已完成动作与后镜从头开始动作。动作名完全相同就拦截。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route-cut",
+      "name": "上一脚落在这里，下一步怎么从别处开始？",
+      "description": "前后镜描述同一人在同一步的落点与起点，A、B为不同平台。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "route-cut",
+          "name": "上一脚落在这里，下一步怎么从别处开始？",
+          "input": "前镜落脚点和后镜起步点的标准名称必须相同。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-transfer",
+      "name": "还没拿到钥匙就用它开门了？",
+      "description": "拍摄要求明写观众要先看到取钥匙，再看到用钥匙开门。对照实际要拍的动作列表。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "missing-transfer",
+          "name": "还没拿到钥匙就用它开门了？",
+          "input": "约定的两个动作都要在拍摄列表中出现一次，先取得再使用。",
+          "reference": "{\"after\": true, \"before\": false}",
+          "tags": [
+            "独立快照"
+          ],
+          "split": "regression",
+          "grader_ids": [
+            "fixture-pair-exact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foley-hit",
+      "name": "手明明停住了，为什么还有拍桌声？",
+      "description": "同一镜头写明是否接触桌面及这只手的同步声。",
+      "version": "1",
+      "cases": [
+        {
+          "id": "foley-hit",
+          "name": "手明明停住了，为什么还有拍桌声？",
+          "input": "动作写未碰到且同步声写碰撞声就拦截。只检查指令，不分析录音。",
           "reference": "{\"after\": true, \"before\": false}",
           "tags": [
             "独立快照"

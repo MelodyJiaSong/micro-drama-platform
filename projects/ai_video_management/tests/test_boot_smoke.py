@@ -1,4 +1,4 @@
-"""Boot-smoke: process starts cleanly, GET /api/tree returns expected shape.
+"""Boot-smoke: process starts cleanly, GET /api/tree/index returns expected shape.
 Failure here is `critical` — halts the whole pipeline.
 """
 from __future__ import annotations
@@ -58,12 +58,15 @@ def test_get_tree_returns_expected_sections() -> None:
     rr = RepoRoot(path=repo_root())
     bound = BoundOrigin(host="127.0.0.1", port=8766)
     client = TestClient(make_app(rr, bound, serve_static=False))
-    r = client.get("/api/tree")
+    r = client.get("/api/tree/index")
     assert r.status_code == 200
     payload = r.json()
     assert payload["type"] == "section"
     sections = payload["children"]
-    assert [s["name"] for s in sections] == ["AI Videos", "教学视频"], sections
+    assert [s["name"] for s in sections] == ["AI Videos"], sections
+    assert any(item["path"] == "ai_videos/edu_videos" for item in sections[0]["children"])
+    assert client.get("/api/tree").status_code == 404
+    assert client.get("/api/tree?lazy=1").status_code == 404
 
 
 def test_stages_endpoint_dropped() -> None:
@@ -103,7 +106,7 @@ def test_csp_header_on_responses() -> None:
     rr = RepoRoot(path=repo_root())
     bound = BoundOrigin(host="127.0.0.1", port=8766)
     client = TestClient(make_app(rr, bound, serve_static=False))
-    r = client.get("/api/tree")
+    r = client.get("/api/tree/index")
     assert "content-security-policy" in {k.lower() for k in r.headers.keys()}
     csp = r.headers.get("content-security-policy", "")
     assert "default-src 'self'" in csp

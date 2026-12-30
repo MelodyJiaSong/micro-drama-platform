@@ -17,7 +17,7 @@ function details(id: string): EvalRunDetails {
   return {
     run: { id, name: `运行 ${id}`, status: "completed", revision: 4, created_at: "2026-12-12T00:00:00Z", repetitions: 1, fingerprint: "sha", dataset: { id: "frozen", name: "冻结案例", version: "1", cases: [{ id: "review", name: "审查", input: "冻结任务", reference: "原依据" }] }, target: { name: "独立审查", version: "1", provider: "Codex", model: "未回报精确型号", tools: ["view_image"], notes: "真实记录", prompt: "实际prompt", parameters: {} }, trials: [{ id: "review:1", status: "completed", output: '{"verdict":"fail"}', trace: "", latency_ms: null, cost: null }] },
     report: { gate: "inconclusive", total: 1, planned: 1, submitted: 1, decided: 0, counts: { inconclusive: 1 }, decisions: [{ trial_id: "review:1", task: "detection", reason: "输出未报告V01", evidence_id: "e1", measurement_id: "area", status: "inconclusive", checks: [] }] }, evidence_status: "recorded",
-    evidence_records: [{ id: "e1", run_id: id, trial_id: "review:1", run_revision: 4, output_sha256: "sha", capture_mode: "retrospective", recorded_at: "2026-12-12T01:00:00Z", output_source_id: "raw", observations: [{ id: "o1", shots: ["V11"], statement: "位置图偏小", viewer_effect: "手机难读", issue_code: null, source_id: "raw", pointer: "/issues/0", observer: "Codex", observed_at: null }], measurements: [{ id: "area", name: "照片占比", value: .25, unit: "fraction", status: "derived", method: "像素复核", formula: "w*h/(W*H)", inputs: {}, source_ids: ["raw"], limitations: [] }, { id: "cost", name: "费用", value: null, unit: "unknown", status: "not_measured", method: "未回报", formula: "", inputs: {}, source_ids: [], limitations: ["未知，不填0"] }], sources: [{ id: "raw", path: "edu_videos/response.json", sha256: "sha" }], notes: ["事后补录"] }],
+    evidence_records: [{ id: "e1", run_id: id, trial_id: "review:1", run_revision: 4, output_sha256: "sha", capture_mode: "retrospective", recorded_at: "2026-12-12T01:00:00Z", output_source_id: "raw", observations: [{ id: "o1", shots: ["V11"], statement: "位置图偏小", viewer_effect: "手机难读", issue_code: null, source_id: "raw", pointer: "/issues/0", observer: "Codex", observed_at: null }], measurements: [{ id: "area", name: "照片占比", value: .25, unit: "fraction", status: "derived", method: "像素复核", formula: "w*h/(W*H)", inputs: {}, source_ids: ["raw"], limitations: [] }, { id: "cost", name: "费用", value: null, unit: "unknown", status: "not_measured", method: "未回报", formula: "", inputs: {}, source_ids: [], limitations: ["未知，不填0"] }], sources: [{ id: "raw", path: "ai_videos/edu_videos/response.json", sha256: "sha" }], notes: ["事后补录"] }],
     assessments: [{ id: "a1", kind: "regrade_existing_output", evidence_id: "e1", created_at: "2026-12-12T02:00:00Z", target_rerun: false, definition, definition_sha256: "rules", implementation_sha256: "code", status: "fail", checks: [{ id: "detection", name: "目标缺陷检出", status: "fail", evidence: "输出未报告V01" }] }],
   };
 }
@@ -47,6 +47,16 @@ function fixtureRequests(folder: string) {
     return new Response(JSON.stringify({content}));
   });
 }
+
+it("首页默认收起 Eval Suite，点击可展开并再次收起", () => {
+  render(<MemoryRouter><EvalSuiteNav /></MemoryRouter>);
+  const toggle = screen.getByRole("button", { name: "Eval Suite" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(screen.getByRole("link", {name:"总览"})).toHaveAttribute("href", "/evals");
+  fireEvent.click(toggle);
+  expect(screen.queryByRole("link", {name:"总览"})).toBeNull();
+});
 
 function requestedFiles(request: ReturnType<typeof fixtureRequests>) {
   return request.mock.calls.map(([url]) => new URL(String(url), "http://localhost").searchParams.get("path")).sort();
@@ -84,7 +94,7 @@ it("Test Case目录及子页只展示定义、对比和期望，即使带run参�
   expect(flow.steps[0].input.map(x => [x.id, x.title])).toEqual([[2, "图二 · 反例"]]);
   expect(document.querySelector("article")).not.toHaveTextContent(/13\s*张|现场原照/);
   expect(screen.queryByText(/执行记录：|评分历史|输入指纹/)).toBeNull();
-  expect(document.querySelector('form, input, select, button:not(.case-flow button[type="button"])')).toBeNull();
+  expect(document.querySelector('form, input, select, button:not(.case-flow button[type="button"], .test-case-nav > button[aria-expanded])')).toBeNull();
   expect(requestedFiles(request)).toEqual([folder + "/guide.json"]);
 });
 
@@ -297,8 +307,8 @@ it.each(IMAGE_CASES)("手部自审展示原图和对应的关键标准 $path", a
   expect(screen.getAllByText("关键项")).toHaveLength(item.id === "TC-0004" ? 5 : 4);
 });
 
-it("已删除的 ST5 深链返回案例库", () => {
-  mount("/evals/dataset/st5");
+it.each(["st5", "st2", "resting-arm", "spatula-grip", "no-material-labels"])("未登记地址 %s 不能选择用例", slug => {
+  mount("/evals/dataset/" + slug);
   expect(screen.getByRole("region", {name: "Test Case 案例库"})).toBeInTheDocument();
   expect(screen.queryByRole("link", {name: /ST5/})).toBeNull();
 });
@@ -356,7 +366,7 @@ it.each(INDEPENDENT_CASES)("用例 $slug 单独说明问题和判定标准，证
   } else {
     expect(screen.getByText(guide.task)).toBeInTheDocument();
   }
-  if (["set-match", "prop-chroma", "fixed-aperture", "face-across-cut"].includes(item.slug)) {
+  if (["set-match", "prop-chroma", "fixed-aperture", "face-across-cut", "support-contact", "cue-lost", "cue-spill", "pulse-held", "appearance-slot", "grip-side", "bag-side", "relative-height", "fixed-pair", "debris-reset", "path-insert", "guide-spill"].includes(item.slug)) {
     expect(screen.getAllByText("基准画面")).toHaveLength(2);
     expect(screen.getAllByText("待测画面")).toHaveLength(2);
     for (const side of ["before", "after"]) {
@@ -420,10 +430,10 @@ it.each(INDEPENDENT_CASES)("用例 $slug 单独说明问题和判定标准，证
   expect(new URL(href,"http://localhost").searchParams.get("path")).toBe(item.folder+"/case.zip");
 });
 
-it.each([ST17_CASE, ...IMAGE_CASES])("历史地址仍可访问，当前用例 $path 按问题命名，评分与独立副本一致", async item => {
+it.each([ST17_CASE, ...IMAGE_CASES])("编号地址 $path 按问题命名，评分与独立副本一致", async item => {
   const folder = item.definitionPath.slice(0,-10);
   fixtureRequests(folder);
-  mount(item.legacyPath);
+  mount(item.path);
   await screen.findByRole("heading", {name: "Rubric · 评分标准"});
   expect(within(screen.getByRole("navigation", {name:"Eval Suite 导航"})).getByRole("link", {name:item.label})).toHaveAttribute("aria-current","page");
   expect(item.path + item.label).not.toMatch(/st\d+/i);
@@ -560,8 +570,23 @@ it.each(EVAL_TEST_CASES)("$id 的测试要点、正确与错误先于测量和�
   const opening = (await screen.findByRole("region", {name: "测试要点"})).parentElement!;
   const pair = screen.getByRole("region", {name: "正确与错误对照"});
   expect([...opening.children].map(el => el.getAttribute("aria-label"))).toEqual(["测试要点", "正确与错误对照"]);
-  expect([...opening.querySelectorAll("dt")].map(el => el.textContent)).toEqual(["测什么","期望","观察什么"]);
-  expect([...opening.querySelectorAll("dd")].map(el => el.textContent)).toEqual([item.brief.question, item.brief.expected, item.brief.observe]);
+  const intro = within(opening.firstElementChild as HTMLElement);
+  expect(intro.getByRole("heading", { name: "测试目的" })).toBeVisible();
+  expect(intro.getByText(item.brief.purpose)).toBeVisible();
+  expect(opening.closest("details")).toBeNull();
+  expect([...opening.querySelectorAll("dt")].map(el => el.textContent)).toEqual(
+    ["具体问题", "测试输入", "测试设置", "样本要求", "检查方法", "通过标准"]);
+  const facts = [...opening.querySelectorAll("dd")].map(el => el.textContent);
+  expect(facts.slice(0,5)).toEqual([item.brief.question, item.brief.input, item.brief.setup, item.brief.expected, item.brief.observe]);
+  if (item.scoring === "pair") expect(facts[5]).toContain("每轮都要拦截错误版、放行正确版");
+  else expect(facts[5]).toContain("关键项全部满分");
+  if (item.subject === "prompt") expect(item.brief.purpose).toContain("Prompt");
+  if (item.subject === "image") expect(item.brief.purpose).toContain("图片");
+  if (item.id === "TC-0053") {
+    expect(item.brief.input).toContain("两张图片");
+    expect(item.brief.setup).toContain("四格都没亮");
+    expect(facts[5]).toContain("只验证这组图片");
+  }
   expect(within(pair).getAllByRole("heading", {level: 3})[0]).toHaveAccessibleName("正确");
   expect(within(pair).getAllByRole("heading", {level: 3})[1]).toHaveAccessibleName("错误");
   expect(pair).toHaveTextContent(item.brief.correct);

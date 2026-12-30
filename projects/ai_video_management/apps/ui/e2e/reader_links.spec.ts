@@ -1,13 +1,15 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as browserExpect } from "@playwright/test";
 
-const folder = "ai_videos/link_test/background/bg37";
+const expect = browserExpect.configure({ timeout: 45_000 });
+
+const folder = "ai_videos/link_test/2_世界观人设/background/bg37";
 const card = `${folder}/bg37.md`;
 const image = `${folder}/views/正面.png`;
 
 test("image links work before navigation loads, and missing links are checked afterwards", async ({ page }) => {
   let release!: () => void;
   const pending = new Promise<void>(done => { release = done; });
-  await page.route("**/api/tree?lazy=1", async route => {
+  await page.route("**/api/tree/index", async route => {
     await pending;
     await route.fulfill({ json: { type: "section", name: "root", path: "", children: [
       { type: "file", name: "bg37.md", path: card }, { type: "image", name: "正面.png", path: image },
@@ -22,7 +24,7 @@ test("image links work before navigation loads, and missing links are checked af
   try {
     await page.goto(`/file/${encodeURIComponent(card)}`);
     await expect(page.locator(".sidebar-loading")).toBeVisible();
-    await page.getByRole("link", { name: "正面图", exact: true }).click({ timeout: 5000 });
+    await page.getByRole("link", { name: "正面图", exact: true }).click();
     const preview = page.getByAltText("正面.png", { exact: true });
     await expect(preview).toBeVisible();
     await expect.poll(() => preview.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

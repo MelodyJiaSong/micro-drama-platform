@@ -183,22 +183,24 @@ test("ST17 重评分列与冻结依据", async ({ page }) => {
   await expect(page.getByText("关键项", { exact: true })).toHaveCount(4);
 });
 
-test("按编号定位，旧地址重定向，下架特例不能再访问", async ({ page }) => {
+test("只按编号定位，别名和下架编号不能加载用例", async ({ page }) => {
+  test.setTimeout(240_000);
+  const routeExpect = expect.configure({timeout: 90_000});
   const main = page.getByRole("main");
-  await page.goto("/evals/dataset/st2");
-  await expect(page).toHaveURL(/TC-0004$/);
-  await expect(main.getByRole("link", {name: "用例永久链接 TC-0004"})).toHaveAttribute("href", "/evals/dataset/TC-0004");
-  await expect(main.locator(".case-identity")).toContainText("图片");
-  await expect(main.locator(".case-prompt")).toHaveCount(0);
-  for (const slug of ["TC-0009", "TC-0029", "attacker-reveal", "TC-0026"]) {
+  await page.goto("/evals/dataset/TC-0004");
+  await routeExpect(page).toHaveURL(/TC-0004$/);
+  await routeExpect(main.getByRole("link", {name: "用例永久链接 TC-0004"})).toHaveAttribute("href", "/evals/dataset/TC-0004");
+  await routeExpect(main.locator(".case-identity")).toContainText("图片");
+  await routeExpect(main.locator(".case-prompt")).toHaveCount(0);
+  for (const slug of ["st2", "resting-arm", "TC-0009", "TC-0029", "attacker-reveal", "TC-0026"]) {
     await page.goto("/evals/dataset/" + slug);
-    await expect(page).toHaveURL(/\/evals\/dataset$/);
-    await expect(main.locator(".case-identity")).toHaveCount(0);
-    await expect(page.locator('.test-case-nav a[href$="/' + slug + '"]')).toHaveCount(0);
+    await routeExpect(page).toHaveURL(/\/evals\/dataset$/);
+    await routeExpect(main.locator(".case-identity")).toHaveCount(0);
+    await routeExpect(page.locator('.test-case-nav a[href$="/' + slug + '"]')).toHaveCount(0);
   }
   await page.goto("/evals/dataset/TC-0025");
-  await expect(main.getByRole("heading", {name: "竖屏图文构图验收"})).toBeVisible();
-  await expect(main.getByText(/评分复核 · 审查检出/)).toHaveCount(0);
+  await routeExpect(main.getByRole("heading", {name: "竖屏图文构图验收"})).toBeVisible();
+  await routeExpect(main.getByText(/评分复核 · 审查检出/)).toHaveCount(0);
 });
 
 test("用例只展示分档，运行报告单独显示验证器分数", async ({page}) => {

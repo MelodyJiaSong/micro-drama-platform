@@ -2,6 +2,9 @@
  * (named cast) or `m{N}_…` (monsters and crowd NPCs — they get a turntable too,
  * see the asset rules in .agents/skills/ai-videos-pipeline/resources/assets.md). Single definition for the UI; the backend twin is
  * `libs/common/character_dir.py`. */
+// A drama owns one source tree. A series can also own shared originals.
+export const CHARACTER_ROOT = "ai_videos/[^/_.][^/]*/(?:(?:[^/_.][^/]*/)?2_世界观人设|_series)/characters/";
+
 const PREFIX = "[cm]\\d+";
 
 /** A character folder name; group 1 is the display name after `cN_` / `mN_`. */

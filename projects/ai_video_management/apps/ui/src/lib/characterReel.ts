@@ -1,5 +1,5 @@
 import { ApiError } from "../types";
-import { CHARACTER_DIR_SEGMENT, CHARACTER_GROUP_SEGMENT } from "./characterDir";
+import { CHARACTER_DIR_SEGMENT, CHARACTER_GROUP_SEGMENT, CHARACTER_ROOT } from "./characterDir";
 
 /** 人物卡的「样片与正片」（follow-up 286）：后端 `GET /api/character-reel`。 */
 export interface ReelClip {
@@ -29,7 +29,7 @@ export interface CharacterReel {
 }
 
 /** 人物卡正文 `…/characters/[{分组}/]{卡}/{卡}.md` → 人物目录；别的文件返回 null。 */
-const CARD_MD_RE = new RegExp(`^(ai_videos/(?:[^/]+/)*characters/${CHARACTER_GROUP_SEGMENT}(${CHARACTER_DIR_SEGMENT}))/([^/]+)\.md$`);
+const CARD_MD_RE = new RegExp(`^(${CHARACTER_ROOT}${CHARACTER_GROUP_SEGMENT}(${CHARACTER_DIR_SEGMENT}))/([^/]+)\\.md$`);
 export function characterCardDir(path: string): string | null {
   const match = CARD_MD_RE.exec(path);
   return match && match[2] === match[3] ? match[1] : null;

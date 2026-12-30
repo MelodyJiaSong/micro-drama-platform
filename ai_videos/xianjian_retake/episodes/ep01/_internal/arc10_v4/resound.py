@@ -2,8 +2,8 @@ from speech import *
 def query(key):
  folder=cache/key
  folder.mkdir(exist_ok=True)
- if (folder/'result.json').exists():return
- a=read(folder/'ticket.json') if (folder/'ticket.json').exists() else read(cache/(key+'.json'))['request']
+ if recorded(folder/'result.json'):return
+ a=read(folder/'ticket.json') if recorded(folder/'ticket.json') else read(cache/(key+'.json'))['request']
  rid=a['request_id']
  job=status(rid)
  submit=job.get('result',{}).get('submit_id') or rid

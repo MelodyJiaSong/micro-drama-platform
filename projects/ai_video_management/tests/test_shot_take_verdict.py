@@ -14,7 +14,7 @@ from libs.domain.errors.shot_take__error import ShotTakeError
 from libs.infrastructure.readers.shot_renders__reader import ShotRendersReader
 from libs.infrastructure.writers.shot_take__writer import ShotTakeWriter
 
-SHOT = "ai_videos/demo/episodes/ep01/scenes/s1/shots/st1"
+SHOT = "ai_videos/demo/episodes/ep01/scenes/ep1_s1/shots/st1"
 REVIEW = "# 审核：ep1_s1_st1 · {take}\n\n状态：待审核\n\nVision：\n\n## 对的\n\n- 走位对\n"
 
 
@@ -45,7 +45,7 @@ def test_passing_a_draft_rewrites_only_the_status_line(repo: Path) -> None:
     path = take(repo, "20261016-200000_aaaa1111")
     status = command(repo).verdict(path, "通过")
     review = (repo / path / "review.md").read_text(encoding="utf-8")
-    assert status == "通过（用户 2026-10-16 21:00，可出正式条）"
+    assert status == "通过（用户 2026-10-16 21:00，草稿审核通过）"
     assert review == REVIEW.format(take="20261016-200000_aaaa1111").replace("状态：待审核", "状态：" + status)
     assert command(repo).verdict(path, "不通过") == "不通过（用户 2026-10-16 21:00）"
 
@@ -54,13 +54,13 @@ def test_a_draft_without_a_review_gets_one(repo: Path) -> None:
     path = take(repo, "20261016-200000_bbbb2222", review=False)
     command(repo).verdict(path, "通过")
     review = (repo / path / "review.md").read_text(encoding="utf-8")
-    assert "状态：通过（用户 2026-10-16 21:00，可出正式条）" in review and "Vision：" in review
+    assert "状态：通过（用户 2026-10-16 21:00，草稿审核通过）" in review and "Vision：" in review
 
 
 @pytest.mark.parametrize("bad", [
-    "ai_videos/demo/episodes/ep01/scenes/s1/shots/st1/renders/../../st1",
-    "ai_videos/demo/episodes/ep01/scenes/s1/shots/st1",
-    "ai_videos/demo/episodes/ep01/scenes/s1/shots/st1/renders/missing",
+    "ai_videos/demo/episodes/ep01/scenes/ep1_s1/shots/st1/renders/../../st1",
+    "ai_videos/demo/episodes/ep01/scenes/ep1_s1/shots/st1",
+    "ai_videos/demo/episodes/ep01/scenes/ep1_s1/shots/st1/renders/missing",
     "projects/x/renders/20261016-200000_aaaa1111",
 ])
 def test_only_an_existing_take_folder_can_be_judged(repo: Path, bad: str) -> None:
@@ -87,7 +87,7 @@ def test_the_ui_sees_stage_and_where_a_final_came_from(repo: Path) -> None:
     folder.mkdir(parents=True)
     (folder / "generation.json").write_text(json.dumps({"stage": "final", "resolution": "720p",
                                                         "from_take": "20261016-200000_aaaa1111"}), encoding="utf-8")
-    prompts = {"scenes": [{"id": "s1", "shots": [{"id": "ep1_s1_st1"}]}]}
+    prompts = {"scenes": [{"id": "ep1_s1", "shots": [{"id": "ep1_s1_st1"}]}]}
     takes = ShotRendersReader(repo).read("ai_videos/demo/episodes/ep01", prompts)["ep1_s1_st1"]
     assert [t["path"].split("/")[-2] for t in takes] == ["renders", "drafts"]   # 草稿与正式条合在一起，新的在前
     by_id = {t["id"]: t for t in takes}

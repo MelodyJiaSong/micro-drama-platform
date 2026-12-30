@@ -1,7 +1,5 @@
 # BDD scenarios — `spec_driven`
 
-Run: `spec_driven-20260503-145859`
-
 Feature-level Gherkin specs grouping related user-perceived behaviors. Each Feature is broader than the granular ACs in `acceptance_criteria.md`; ACs are checkpoint assertions, scenarios are end-to-end flows. Cross-references at the end of every Feature.
 
 Conventions:
@@ -27,19 +25,19 @@ Conventions:
   Scenario: Sidebar exposes the two top-level sections with recursive children
     When the SPA fetches "GET /api/tree"
     Then the response is a single JSON object with shape "{type, name, path, children: [...]}"
-    And exactly two top-level sections exist with names "Claude Settings & Shared Context" and "Projects"
+    And exactly two top-level sections exist with names "Agent Conventions & Shared Context" and "Specs"
     And every non-leaf node carries a "children" field (possibly empty)
     And every leaf node has "type": "file" and no "children" field
-    And the "Claude Settings & Shared Context" subtree includes "CLAUDE.md" as a leaf
-    And the "Claude Settings & Shared Context" subtree includes ".claude/skills/agent_team/SKILL.md" as a leaf
-    And the "Claude Settings & Shared Context" subtree includes ".claude/agent_refs/validation/general.md" as a leaf
-    And the "Projects" subtree includes "specs/development/spec_driven/final_specs/spec.md" as a leaf
+    And the "Agent Conventions & Shared Context" subtree includes "AGENTS.md" as a leaf
+    And the "Agent Conventions & Shared Context" subtree includes ".agents/skills/ai-videos-pipeline/SKILL.md" as a leaf
+    And the "Agent Conventions & Shared Context" subtree includes ".agents/references/validation/general.md" as a leaf
+    And the "Specs" subtree includes "specs/development/spec_driven/final_specs/spec.md" as a leaf
 
   Scenario: Sidebar walks "node.children" uniformly with no special branches
     Given the consumer-walk recurses only via "node.children" and never via "node.projects" or "node.stages"
     When the consumer-walk visits every node in the response of "GET /api/tree"
     Then no leaf is reached via a path that requires a non-"children" field
-    And the total leaf count for the "Projects" section is at least 1
+    And the total leaf count for the "Specs" section is at least 1
 
   Scenario: Click a sidebar leaf renders the file in the main pane
     Given the sidebar is rendered
@@ -88,8 +86,8 @@ Conventions:
       | path                                                     | component         | selector                  |
       | specs/development/spec_driven/final_specs/spec.md        | MarkdownView      | .markdown-view            |
       | specs/development/spec_driven/interview/qa.md            | QaView            | .qa-view .qa-pair         |
-      | .audit/adhoc_agents/2026-05-03/spec_driven-20260503-145859/events.jsonl | JsonlView | .jsonl-view .jsonl-line  |
-      | projects/spec_driven/backend/static/manifest.json        | CodeView          | .code-view pre code       |
+      | specs/development/spec_driven/findings/sample_events.jsonl | JsonlView         | .jsonl-view .jsonl-line   |
+      | projects/spec_driven/apps/ui/package.json                | CodeView          | .code-view pre code       |
       | specs/development/spec_driven/findings/diagram.png       | ImagePlaceholder  | .image-placeholder        |
 
   Scenario: MarkdownView strips raw HTML through rehype-sanitize default schema
@@ -342,8 +340,8 @@ Conventions:
     When a "POST /api/promote" sends stage_folder "scratch"
     Then the response is 400 with detail "kind: invalid_stage"
 
-  Scenario: Stage 6 (project code) does not support promotion
-    Given the user is viewing "projects/spec_driven/backend/main.py"
+  Scenario: Project code does not support promotion
+    Given the user is viewing "projects/spec_driven/apps/api/main.py"
     Then no "📌" pin affordance is rendered next to any code symbol or block
 
   References: FR-13, FR-14, FR-35, FR-36, NFR-15, AC-24.
@@ -354,7 +352,7 @@ Conventions:
 
   As the spec author
   I want to assemble a copy-paste regeneration prompt for one stage with my chosen modules and mode
-  So that I can drive Claude Code to re-run that stage without hand-writing the prompt
+  So that I can request an update for the selected development output
 
   Background:
     Given the SPA is loaded
@@ -382,8 +380,8 @@ Conventions:
     And "warning" is null
     And the assembled "prompt" starts with the literal first line "# EXECUTION MODE: INTERACTIVE"
     And the prompt inlines the verbatim content of "user_input/revised_prompt.md"
-    And the prompt lists "user_input/follow_ups/001-..." and "user_input/follow_ups/002-..." in numerical order with full bodies inlined
-    And the prompt contains "### Constraints" with the read-zero contract verbatim
+    And the prompt lists "202611.md" before "202612.md" and includes each monthly body once
+    And the prompt contains "### Constraints" limiting changes to the selection and preserving user edits
     And a bordered ".regen-prompt-block" renders inline (no inner "<details>")
     And the breakdown line beside the Build button reads "1 stages selected, 2 follow-ups inlined, autonomous=false, X KB"
 
@@ -472,26 +470,26 @@ Conventions:
 
   As the spec author
   I want to assemble a single regen prompt that walks multiple stages in order
-  So that I can re-run a slice of the pipeline with one paste
+  So that I can request updates to selected outputs together
 
   Background:
     Given the SPA is loaded
     And the user navigates to "/project/development/spec_driven"
 
   Scenario: Project parent route renders the stage map and master panel
-    Then the page shows six stage entries (intake, interview, research, spec, validation, execution)
+    Then the page lists the outputs returned by "GET /api/stages?project_type=development"
     And each stage entry has a checkbox (default checked)
     And each stage's modules are listed as nested checkboxes (default checked)
     And one autonomous-mode toggle drives the project-level prompt
     And one "Build prompt" button drives the project-level prompt
 
-  Scenario: Combined prompt walks selected stages in order
-    Given the user un-checks the "intake" stage and the "execution" stage
+  Scenario: Combined prompt covers only the selection
+    Given the user selects only "interview", "research", "spec" and "validation"
     When the user clicks "Build prompt"
-    Then "POST /api/regen-prompt" sends "stages": ["interview","research","final_specs","validation"]
+    Then "POST /api/regen-prompt" sends "stages": ["interview","research","spec","validation"]
     And the response 200's "selected_stages_count" is 4
     And the assembled prompt contains exactly four stage sections
-    And the stage sections appear in the order: interview, research, final_specs, validation
+    And the sections match interview, research, spec and validation
     And each section names its invocation hint and module list
 
   Scenario: Project autonomous toggle and per-stage panels share state
@@ -544,7 +542,7 @@ Conventions:
 
   Scenario: Vite proxy mode — full e2e with rewritten headers
     Given the SPA is loaded at "http://localhost:5173/" (Vite dev)
-    When the SPA performs any state-changing fetch ("PUT /api/file", "POST /api/regen-prompt", "POST /api/promote", "DELETE /api/promote")
+    When the SPA sends a valid state-changing request against the isolated project
     Then the Vite proxy rewrites Origin to "http://127.0.0.1:8765" and Host to "127.0.0.1:8765"
     And the backend gate accepts the rewritten request
     And the response is 200
@@ -584,14 +582,14 @@ Conventions:
       | ..%2F..%2Fetc%2Fpasswd                        |
       | %2e%2e/%2e%2e/etc/passwd                      |
       | C:\Windows\win.ini                            |
-      | CLAUDE.md::$DATA                              |
+      | AGENTS.md::$DATA                              |
       | CON                                           |
       | NUL                                           |
       | PROGRA~1\foo                                  |
-      | mixed\\slashes/CLAUDE.md                      |
-      | CLAUDE.md\                                    |
-      | CLAUDE.md:stream                              |
-      | spec.md .md                              |
+      | mixed\\slashes/AGENTS.md                      |
+      | AGENTS.md\                                    |
+      | AGENTS.md:stream                              |
+      | spec.md%00.md                              |
 
   Scenario: Symlinks and Windows junctions are refused outright
     Given a symlink "specs/sneaky" pointing to "/etc"
@@ -609,7 +607,7 @@ Conventions:
     Then the response is 413
 
   Scenario: Read response carries hardening headers
-    When a request "GET /api/file?path=CLAUDE.md" is sent
+    When a request "GET /api/file?path=AGENTS.md" is sent
     Then the response is 200
     And the response header "X-Content-Type-Options" is "nosniff"
     And the response header "Content-Disposition" is "attachment"
@@ -623,74 +621,22 @@ Conventions:
 
 ---
 
-## Feature: Resume an autonomous regeneration mid-pipeline
+## Feature: 只组装用户选中的开发任务
 
-  As the spec author
-  I want a paste from the SPA's regen-prompt-block to drive a Claude Code session in autonomous mode without prompting me
-  So that long sequences finish without re-asking me trivia
+  Scenario: 软件项目更新
+    Given 开发项目登记了可选产物
+    When 用户选择其中一项并组装提示
+    Then 提示包含选中的产物、现有输入和固定条目
+    And 两种模式均遵守同一更新范围、授权要求及数据保护
+    And 自主模式仅自行处理范围内的普通取舍
 
-  Background:
-    Given the user has copied an "# EXECUTION MODE: AUTONOMOUS" prompt from the SPA
-    And the prompt selects stages ["research", "final_specs", "validation"]
-    And the prompt inlines "revised_prompt.md" plus follow-ups 001 and 002
-
-  Scenario: Autonomous header suppresses AskUserQuestion
-    When the user pastes the prompt into a fresh Claude Code CLI session
-    Then Claude does not call "AskUserQuestion" at any point during the run
-    And every ambiguous decision is recorded inline in the produced artifact as "judgment call: chose X because Y"
-    And every requested artifact (dossier.md, spec.md, strategy.md + per-level files) is produced in the same turn before stopping
-    And iteration bounds (3 revision rounds per unit, 30-minute wall clock) still apply
-    And on bound trip a clean halt with a "pipeline.halted" event is emitted
-
-  Scenario: Read-zero regeneration deletes prior outputs first
-    Given "findings/dossier.md" exists from a prior run
-    And "findings/angle-1.md" through "findings/angle-4.md" exist
-    And "findings/promoted.md" exists with a pinned recommendation
-    When the autonomous regen prompt runs stage 3
-    Then "regen.delete.planned" is appended to "events.jsonl" once per file (excluding "findings/promoted.md")
-    And "regen.delete.completed" is appended once with the count of deleted files
-    And after deletion the deleted files no longer exist on disk
-    And "findings/promoted.md" still exists on disk
-    Then the new generation reads only the inputs (revised_prompt.md, follow-ups, qa.md, promoted.md, CLAUDE.md, .claude/agent_refs/research/*.md)
-    And the new generation writes the new "findings/dossier.md" and per-angle files
-    And "regen.write.completed" is appended for each file written (path + bytes)
-    And the verbatim text of every pin in "findings/promoted.md" appears in the new "dossier.md" or in a "## Pinned items (orphaned)" section
-
-  Scenario: Pin re-insertion at natural location
-    Given "validation/promoted.md" contains a pinned "AC-7" block (verbatim text)
-    When the autonomous regen runs stage 5
-    Then the regenerated "validation/acceptance_criteria.md" contains "AC-7" verbatim at the natural numerical slot
-    And no "## Pinned items (orphaned)" section is present (because AC-7's slot exists)
-
-  Scenario: Pin orphan when natural slot disappears
-    Given "interview/promoted.md" contains a pinned Q/A pair attributed to round1.removed-category
-    And the new run produces no "round1.removed-category" categories
-    When the autonomous regen runs stage 2
-    Then the regenerated "interview/qa.md" contains a "## Pinned items (orphaned)" section
-    And that section contains the verbatim pinned Q/A pair
-    And the pin is NEVER silently dropped
-
-  Scenario: Stage 6 regeneration deletes the entire project folder, not promoted.md
-    Given the user pastes a regen prompt selecting stage 6 ("execution") for "projects/spec_driven/"
-    And no "projects/spec_driven/promoted.md" exists (stage 6 has no promotion in v1)
-    When Claude executes the prompt
-    Then "regen.delete.planned" is emitted for every file under "projects/spec_driven/"
-    And after deletion "projects/spec_driven/" is empty (or absent)
-    And the new generation rebuilds "projects/spec_driven/{README.md, Makefile, backend/, frontend/}" from "final_specs/spec.md" + "validation/*.md"
-
-  Scenario: pre_reading_consulted is recorded for each coordinated stage
-    When Claude starts stage 5 of the autonomous run
-    Then the first event for stage 5 in "events.jsonl" is "validation.started"
-    And that event carries a non-empty array "pre_reading_consulted" listing absolute paths to the playbook + agent_refs files actually loaded
-    And the array contains absolute paths matching ".claude/skills/agent_team/playbooks/validation.md"
-    And the array contains absolute paths matching ".claude/agent_refs/validation/general.md"
-    And the array contains absolute paths matching ".claude/agent_refs/validation/development.md"
-
-  References: FR-37, FR-38, FR-41, NFR-15, AC-16, AC-17, AC-18.
-
----
-
-## Feature: Stage 6 multi-mode dev workflow runs end-to-end
+  Scenario: 项目类型与目录隔离
+    Given 短剧、教学或未识别的项目类型
+    Then 开发产物列表为空且不能请求软件更新提示
+    When 软件项目的目录请求失败或指定文件夹没有匹配项
+    Then 页面允许重试且禁止生成提示
+    And 不填入本地备用清单
+## Feature: Multi-mode development checks
 
   As the spec author
   I want every advertised runtime mode (`make run-prod`, `make run-frontend`, plain `make run`) to actually serve the SPA and accept state-changing requests
@@ -704,9 +650,9 @@ Conventions:
     When the user runs "make run-prod"
     Then the FastAPI process starts cleanly within 5 seconds
     And "GET /api/tree" returns 200 with the recursive shape
-    And the SPA bundle is served at "/" from "backend/static/"
+    And the SPA bundle is served at "/" from "apps/api/static/"
     And the SPA loads in a real browser at "http://127.0.0.1:8765/"
-    And the browser sidebar walks the recursive children and shows non-empty "Projects" subtree
+    And the browser sidebar walks the recursive children and shows non-empty "Specs" subtree
 
   Scenario: Vite dev mode boot smoke
     When the user runs "make run-frontend" in one terminal AND "make run-backend" in another
@@ -733,11 +679,9 @@ Conventions:
     And one project boots "make run-frontend + make run-backend" and runs the same golden-path scenario
     And both projects pass
 
-  Scenario: Manual walkthrough is emitted before sign-off
-    Given all automated levels (unit, system, security, performance, accessibility) pass for the work unit
-    When the parent finalizes the work unit
-    Then a "validation.requires_manual_walkthrough" event is appended to "events.jsonl"
-    And the parent surfaces a one-line message to the user: "manual walkthrough needed: <unit>"
+  Scenario: Manual checks remain distinguishable
+    When a behavior cannot be verified in the current environment
+    Then record the unverified behavior and the missing capability
 
   Scenario: Cross-platform skip markers respected
     Given a unit test asserts POSIX symlink behavior
@@ -745,11 +689,10 @@ Conventions:
     Then it is recorded as "STATUS=SKIPPED-WINDOWS-symlink-requires-developer-mode"
     And the test does NOT silently pass
 
-  Scenario: `uv run` invocations have a pip fallback
-    Given the Makefile target "test-backend" prefers "uv run pytest"
-    When "uv run" exits with EXCEPTION_ACCESS_VIOLATION
-    Then the Makefile falls back to ".venv/bin/pytest" (or ".venv/Scripts/pytest.exe" on Windows)
-    And the test suite still runs to completion
+  Scenario: Python tests use the configured project environment
+    Given the project dependencies are installed
+    When the user runs "make test-backend"
+    Then the project runs pytest with its configured Python interpreter
 
   References: FR-39, NFR-3, NFR-14, AC-28, AC-29 + development.md required-validation-moves §1, §4, §5, §6, §7.
 
@@ -788,40 +731,14 @@ Conventions:
 
 ---
 
-## Feature: Read-zero regeneration audit log
+## Feature: 固定内容与既有修改
 
-  As the spec author
-  I want every regeneration to leave a verifiable trail of what got deleted and what got written
-  So that a regen run is reproducible from `events.jsonl` alone
-
-  Background:
-    Given a regen prompt selects stage 5 (validation strategy)
-    And "validation/strategy.md" and "validation/acceptance_criteria.md" exist
-    And "validation/promoted.md" exists with one pin
-
-  Scenario: Audit events fire in the correct order
-    When Claude executes the prompt
-    Then events.jsonl appends, in this order:
-      | event                       | payload field        |
-      | validation.started          | pre_reading_consulted |
-      | regen.delete.planned        | path                 |
-      | regen.delete.planned        | path                 |
-      | regen.delete.completed      | count                |
-      | regen.write.completed       | path, bytes          |
-      | regen.write.completed       | path, bytes          |
-      | validation.pass             | unit                 |
-    And "validation/promoted.md" is NOT among the deleted paths
-
-  Scenario: A level run with no audit events is treated as not having run
-    Given a level worker writes its artifact but emits no "validation.started" event
-    When the parent synthesizes the strategy
-    Then the parent flags the missing-audit case as a "critical" finding
-    And the affected level is re-run before the strategy is finalized
-
-  References: FR-37, FR-38, NFR-15 + general.md principle §5, §8.
-
----
-
+  Scenario: 部分更新保护未选产物
+    Given 当前项目有用户增补、固定内容及另一会话的修改
+    When 仅选中一个开发产物
+    Then 生成的提示只要求处理这一范围
+    And 已失效的历史指令不能赋予删除或改写其他产物的权限
+    And 组装提示自身不改动项目文件
 ## Feature: Severity flows from blast radius
 
   As the validation strategist
@@ -859,14 +776,7 @@ Conventions:
   I want a final manual pass before sign-off
   So that visual hierarchy, color contrast, motion, and focus visibility are caught
 
-  Scenario: Walkthrough event is emitted after automated levels pass
-    Given unit, system, security, performance, and accessibility validation all pass
-    When the parent finalizes the work unit
-    Then "validation.requires_manual_walkthrough" is appended to events.jsonl
-    And the parent surfaces a checklist to the user with items: "visual hierarchy", "color contrast", "motion", "focus visibility"
-
-  Scenario: Walkthrough is required even when all automated levels are green
-    Given a development task_type project completes its automated validation
-    Then a manual-walkthrough event MUST be emitted before the parent declares the unit done
-
-  References: general.md principle §4 + development.md required-validation-move §7.
+  Scenario: Report actual coverage
+    When automated tests cover only a subset of the affected interactions
+    Then independently check the remaining visual states where possible
+    And explicitly record pending review or approval

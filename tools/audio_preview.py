@@ -3,7 +3,7 @@
 排成一条音轨供用户听审；时间轴就是之后出视频的每镜时长与台词起点。
 
     python tools/audio_preview.py build <清单.json> [--lang zh|en] [--force-qa]
-    python tools/audio_preview.py from-filming <集目录> [--lang en]      # 短剧：由 filming.json 生成清单，再 build
+    python tools/audio_preview.py from-filming <集目录> [--lang en]      # 短剧：由分集主版生成清单，再 build
 
 清单（输入，代理或适配脚本写）：
     title, path（预览页的路径：知识点目录或集目录）, lang（缺省 zh）
@@ -347,20 +347,22 @@ DIALOGUE_RE = re.compile(r"^([^（(：:]{1,40}?)\s*(?:[（(](.*?)[）)])?\s*[：
 
 
 def from_filming(episode: Path, lang: str) -> Path:
-    """短剧：filming.json → 清单；保留已配置的远程 voice_id，列出仍需选音色的说话人。"""
-    data = json.loads((episode / "filming.json").read_text(encoding="utf-8"))
+    """从分集主版和选包表生成整集清单，保留已配置的远程 voice_id。"""
+    from tools.episode_shots import read_episode
+
+    data = read_episode(episode, root=REPO)
     drama = episode.parents[1]
     scenes = []
-    for sc in data["content"]["scenes"]:
+    for sc in data["scenes"].values():
         shots = []
         for sh in sc["shots"]:
             lines = []
-            for part in re.split(r"\s+/\s+|\n+", sh.get("dialogue") or ""):
+            for part in sh.get("promptDialogue") or re.split(r"\s+/\s+|\n+", sh.get("dialogue") or ""):
                 m = DIALOGUE_RE.match(part.strip())
                 if m:
                     lines.append({"speaker": m.group(1).strip(), "text": m.group(3).strip()})
             frame = episode / "scenes" / sc["id"] / "shots" / sh["id"] / "planning" / f"{sh['id']}_first_frame.png"
-            shot = {"id": f"{sc['id']}_{sh['id']}", "title": (sh.get("action") or "")[:30], "lines": lines,
+            shot = {"id": sh["productionKey"], "title": (sh.get("action") or "")[:30], "lines": lines,
                     "min": int(sh.get("duration") or DEFAULTS["min"])}
             if frame.exists():
                 shot["image"] = rel(frame)

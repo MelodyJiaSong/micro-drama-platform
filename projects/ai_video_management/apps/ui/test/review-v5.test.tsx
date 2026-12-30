@@ -10,12 +10,7 @@ import {
   rubricRows, slotTally, sortIssues, type Issue, type IssuesDoc,
 } from "../src/lib/reviewV5";
 
-// 审查单 v5（用户 2026-11-08「有了多重 review … based on rubric 两个得分结果 … derive 出问题 … implement solution … loop 回一开始」）。
-// fixture 由 tools/review_run.py 在临时目录真跑出来（test/fixtures/review-v5/make_fixtures.py）：
-//   done＝全部双审、对比、裁决完，era 有 0 分、1 分、分歧裁决，已推出问题清单并 fix 了 3 条；
-//   live＝进行中：era 与 physics_A 待裁决（physics_A 的 b 位凭 Codex 日志代登记），physics_B 只交了 a，continuity 的 b 失败。
-vi.setConfig({ testTimeout: 30000 });
-
+// Legacy snapshots verify the fidelity of read-only reports. Active rounds have one named reviewer.
 const read = (f: string): string => readFileSync(resolve(__dirname, "fixtures/review-v5", f), "utf-8");
 const done = JSON.parse(read("done_checklist.json")) as ReviewRun;
 const live = JSON.parse(read("live_checklist.json")) as ReviewRun;
@@ -55,6 +50,8 @@ vi.mock("../src/api", () => withChecklist({
   fetchRepoSource: () => Promise.resolve({ path: "x", content: JSON.stringify(roster) }),
   fetchFile: (path: string) => {
     const ok = (content: string) => Promise.resolve({ path, content, encoding: "utf-8", bytes: 1, mtime: 0, mtime_http: "" });
+    if (path === `${activeDir}/checklist.json`) return ok(JSON.stringify(active));
+    if (path === `${activeDir}/issues.json`) return ok(JSON.stringify(issuesDoc));
     if (path === `${doneDir}/checklist.json`) return ok(JSON.stringify(done));
     if (path === `${liveDir}/checklist.json`) return ok(JSON.stringify(live));
     if (path === `${v2Dir}/checklist.json`) return ok(JSON.stringify(v2));
@@ -67,6 +64,15 @@ vi.mock("../src/api", () => withChecklist({
   fetchReviewRuns: () => Promise.resolve({ runs: [] }),
   fetchSubtree: () => Promise.resolve({ type: "directory", name: "reviews", path: "ai_videos/demo/reviews", children: [] }),
 }));
+
+function current(run: ReviewRun, runner = "codex"): ReviewRun {
+  return { ...run, version: 5, max_loops: 2, loop: 1, items: run.items.map(item => ({
+    ...item, judge: undefined, slots: { a: { ...item.slots!.a, runner, model: runner } },
+    status: item.status === "adjudicating" ? "pending" : item.status,
+  })) };
+}
+const active = current(done);
+const activeDir = "ai_videos/demo/_internal/reviews/current";
 
 const era = (run: ReviewRun) => run.items.find(i => i.id === "era")!;
 
@@ -104,25 +110,27 @@ it("counts, sorts, filters issues and finds what blocks the next round", () => {
   expect(filterIssues(issues, { scene: "s1" }, done).map(i => i.id)).toEqual(["I1", "I2", "I4"]);   // 维度问题没镜头：取审稿项范围
   expect(issueScenes({ ...issues[0], shots: ["s4_st1（连带 s4_st2、st3）", "s6_st4"] })).toEqual(["s4", "s6"]);
   expect(reviewIssuesHref(doneDir, { level: "critical" })).toBe(`${REVIEW_ISSUES_ROUTE}?${new URLSearchParams({ path: doneDir, level: "critical" })}`);
-  // 循环位置：本轮 → 问题 → 方案 → 实施 → 下一轮复核
-  expect(loopPosition(live, null).step).toBe(0);
-  expect(loopPosition(live, null).note).toContain("待裁决");
-  expect(loopPosition(done, null).step).toBe(1);
-  const pos = loopPosition(done, issues);
+  expect(loopPosition(live, null).note).toContain("历史审查记录只读");
+  expect(loopPosition(done, issues).note).toContain("历史审查记录只读");
+  expect(loopPosition(current(done, "unknown"), null).note).toContain("历史审查记录只读");
+  expect(loopPosition(current(live), null).step).toBe(0);
+  expect(loopPosition(current(done, "kimi"), null).step).toBe(1);
+  const pos = loopPosition(active, issues);
   expect(pos.step).toBe(2);
   expect(pos.note).toContain("还有 2 个严重 / 主要问题");
   const planned = issues.map(i => i.id === "I4" ? { ...i, status: "planned" } : i);
-  expect(loopPosition(done, planned).step).toBe(3);
+  expect(loopPosition(active, planned).step).toBe(3);
   const allDone = issues.map(i => blocksNextRound(i) ? { ...i, status: "implemented" } : i);
-  expect(loopPosition(done, allDone)).toMatchObject({ step: 4, blockers: [] });
-  expect(loopPosition({ ...done, child: "x" }, issues).step).toBe(4);
+  expect(loopPosition(active, allDone)).toMatchObject({ step: 4, blockers: [] });
+  expect(loopPosition({ ...active, child: "x" }, issues).step).toBe(4);
 });
 
 it("shows both reviewers per category on the checklist page, with tick state, attested ticks and 待裁决", async () => {
   const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
   const { container } = render(<MemoryRouter initialEntries={[reviewRunHref(liveDir)]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelectorAll("tbody tr").length).toBeGreaterThan(0));
-  expect(screen.getByText(/项已审完（两位审稿人 \+ 对比 \+ 裁决）/)).toBeTruthy();
+  expect(screen.getByText(/项已审完/)).toBeTruthy();
+  expect(screen.getByText("历史审查记录，仅供查阅。")).toBeTruthy();
   expect(screen.getByText("2 项待裁决")).toBeTruthy();
   const pa = container.querySelector('.rv-chip5[data-item="physics_A"]')!;
   expect(pa.textContent).toContain("待裁决");
@@ -142,17 +150,17 @@ it("shows both reviewers per category on the checklist page, with tick state, at
 
 it("puts a compact issue summary card on top of a run that has issues.json", async () => {
   const { ReviewRunPage } = await import("../src/components/ReviewRunPage");
-  const { container } = render(<MemoryRouter initialEntries={[reviewRunHref(doneDir)]}><ReviewRunPage /></MemoryRouter>);
+  const { container } = render(<MemoryRouter initialEntries={[reviewRunHref(activeDir)]}><ReviewRunPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelector(".rv-summary")).toBeTruthy());
   const card = container.querySelector(".rv-summary")!;
   expect(card.textContent).toContain("6 条");
   expect(card.textContent).toContain("现在：方案");
   expect(card.textContent).toMatch(/严重\s*3/);
   expect(card.textContent).toMatch(/已定方案\s*1/);
-  expect(card.textContent).toContain("还有 2 个未实施");
+  expect(card.textContent).toContain("还有 2 个严重 / 主要问题");
   const hrefs = [...card.querySelectorAll("a")].map(a => a.getAttribute("href"));
-  expect(hrefs).toContain(reviewIssuesHref(doneDir));
-  expect(hrefs).toContain(reviewIssuesHref(doneDir, { level: "critical" }));
+  expect(hrefs).toContain(reviewIssuesHref(activeDir));
+  expect(hrefs).toContain(reviewIssuesHref(activeDir, { level: "critical" }));
   // 摘要卡在大类表之前
   expect(card.compareDocumentPosition(container.querySelector("table.rr-table")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
@@ -164,7 +172,7 @@ it("keeps a v2 run (no slots) as before, adding only the issue summary card", as
   expect(screen.getByText(/位审稿人已打勾/)).toBeTruthy();
   expect(container.querySelector(".rv-chip5")).toBeNull();
   expect(container.querySelector(".rr-agent")?.textContent).toContain("✓ physics_A");
-  expect(container.querySelector(".rv-summary")?.textContent).toContain("严重与主要问题都已处理");
+  expect(container.querySelector(".rv-summary")?.textContent).toContain("历史审查记录只读");
 });
 
 const renderIssues = (url: string) => import("../src/components/ReviewIssuesPage").then(({ ReviewIssuesPage }) =>
@@ -190,11 +198,14 @@ it("lists derived issues critical first with level, status, cost, solution and t
   expect(i3.querySelector(".rv-cost-paid")?.textContent).toBe("要积分");
   expect(i3.textContent).toContain("改场景图去掉百叶窗");
   expect(container.querySelector('tr[data-issue="I4"] .rv-cost-cheap')?.textContent).toBe("便宜");
-  // 循环位置
-  const loop = container.querySelector(".rv-loop")!;
+  expect(container.querySelector(".rv-loop")).toBeNull();
+  expect(container.querySelector(".rv-loop-note")?.textContent).toContain("历史审查记录只读");
+  const currentView = await renderIssues(reviewIssuesHref(activeDir));
+  await waitFor(() => expect(currentView.container.querySelector(".rv-loop-now")?.textContent).toBe("方案"));
+  const loop = currentView.container.querySelector(".rv-loop")!;
   expect([...loop.querySelectorAll("li")].map(l => l.textContent)).toEqual(["本轮审查", "问题", "方案", "实施", "下一轮复核"]);
   expect(loop.querySelector(".rv-loop-now")?.textContent).toBe("方案");
-  expect(container.querySelector(".rv-loop-note")?.textContent).toContain("其中严重 1、主要 1");
+  expect(currentView.container.querySelector(".rv-loop-note")?.textContent).toContain("其中严重 1、主要 1");
   // 展开证据：两位审稿人与裁决人各一行，标出是哪位、哪个模型、几分；再是历史
   fireEvent.click(within(i2 as HTMLElement).getByRole("button", { name: /证据/ }));
   const detail = container.querySelector('tr[data-detail="I2"]')!;
@@ -223,10 +234,11 @@ it("filters issues by level, status, category and scene through the URL", async 
 it("explains how to derive issues when a run has none yet, and works for a v2 run's issues", async () => {
   const { container } = await renderIssues(reviewIssuesHref(liveDir));
   await waitFor(() => expect(screen.getByText(/这张单还没有问题清单/)).toBeTruthy());
-  expect(container.querySelector(".rv-loop-now")?.textContent).toBe("本轮审查");
+  expect(container.querySelector(".rv-loop-now")).toBeNull();
+  expect(container.textContent).not.toContain("review_run.py issues");
   const v = await renderIssues(reviewIssuesHref(v2Dir));
   await waitFor(() => expect(v.container.querySelectorAll("tr[data-issue]")).toHaveLength(1));
-  expect(v.container.querySelector(".rv-loop-now")?.textContent).toBe("下一轮复核");
+  expect(v.container.querySelector(".rv-loop-note")?.textContent).toContain("历史审查记录只读");
   fireEvent.click(within(v.container.querySelector('tr[data-issue="I1"]') as HTMLElement).getByRole("button", { name: /证据/ }));
   expect(v.container.querySelector(".rv-evidence code")?.textContent).toBe("zoom_s3_st3_bread.jpg");
 });
@@ -238,7 +250,7 @@ it("turns the category's sub-check section into a rubric table: Claude a / Codex
   const must = container.querySelector("[data-sec=must]")!;
   expect(must.querySelector("h2")?.textContent).toContain("细分成几个小类");
   expect(must.textContent).toContain("共 7 个维度");
-  expect(must.textContent).toMatch(/分歧 1 处、抽查 2 处/);
+  expect(must.textContent).toContain("历史审查包含分歧和抽查记录");
   expect([...must.querySelectorAll("thead th")].map(t => t.textContent)).toEqual(["维度", "查什么", "Claude a 分", "Codex b 分", "最终", ""]);
   const e3 = must.querySelector('tr[data-dim="E3"]')!;
   expect([...e3.querySelectorAll(".rv-score")].map(s => s.textContent)).toEqual(["1", "3", "1"]);
@@ -257,8 +269,8 @@ it("turns the category's sub-check section into a rubric table: Claude a / Codex
   const flow = container.querySelector("[data-sec=flow]")!;
   expect(flow.textContent).toContain("审法（名册 method）");
   expect([...flow.querySelectorAll(".rl-method li")].map(l => l.textContent)).toEqual(era(done).method);
-  expect(flow.textContent).toContain("a 位 Claude · claude-opus-5-5、b 位 Codex · gpt-6-astra");
-  expect(flow.textContent).toContain("下一轮复核");
+  expect(flow.textContent).toContain("历史审查记录只读");
+  expect(flow.textContent).toContain("当前审查流程");
   const skills = container.querySelector("[data-sec=skills]")!;
   expect(skills.textContent).toContain(era(done).model_why!);
   expect(skills.textContent).toContain("a 位 Claude · claude-opus-5-5");
@@ -309,7 +321,7 @@ it("shows both reviewers side by side on a v5 item page, the attested-by-log tic
   expect(rec.textContent).toContain(`要裁的维度：${live.items[0].judge!.dims.join("、")}`);
   expect(rec.querySelectorAll(".rv-verdict-audit").length).toBeGreaterThan(0);
   expect(rec.querySelector(".rv-reconcile tbody tr")?.querySelectorAll(".rv-score")[2]?.textContent).not.toBe("—");   // 一致维度先显示取的分
-  expect(screen.getByText("对比报告全文")).toBeTruthy();
+  expect(screen.getByText("审查报告全文")).toBeTruthy();
 });
 
 it("shows a failed slot and a not-yet-reconciled item on the v5 item page", async () => {
@@ -317,6 +329,18 @@ it("shows a failed slot and a not-yet-reconciled item on the v5 item page", asyn
   const { container } = render(<MemoryRouter initialEntries={[reviewItemHref(liveDir, "continuity")]}><ReviewItemPage /></MemoryRouter>);
   await waitFor(() => expect(container.querySelectorAll(".rv-slot")).toHaveLength(2));
   expect(container.querySelector('.rv-slot[data-slot="b"]')?.textContent).toContain("失败：Codex 网络 403");
-  expect(screen.getByRole("region", { name: "对比与裁决" }).textContent).toContain("两位审稿人都交报告并打勾后自动对比");
-  expect(screen.getByText(/两位审稿人都打勾后生成/)).toBeTruthy();
+  expect(screen.getByRole("region", { name: "对比与裁决" }).textContent).toContain("本次历史记录未保存对比结果");
+  expect(screen.getByText("本项尚未完成。")).toBeTruthy();
+});
+
+it("shows only the assigned independent reviewer on a current checklist and item", async () => {
+  const { ReviewRunPage, ReviewItemPage } = await import("../src/components/ReviewRunPage");
+  const list = render(<MemoryRouter initialEntries={[reviewRunHref(activeDir)]}><ReviewRunPage /></MemoryRouter>);
+  await waitFor(() => expect(list.container.querySelector(".rv-chip5")).toBeTruthy());
+  expect(list.container.querySelectorAll('.rv-chip5 [data-slot="a"]')).toHaveLength(active.items.length);
+  expect(list.container.querySelectorAll('[data-slot="b"], [data-slot="judge"]')).toHaveLength(0);
+  const detail = render(<MemoryRouter initialEntries={[reviewItemHref(activeDir, "era")]}><ReviewItemPage /></MemoryRouter>);
+  await waitFor(() => expect(detail.container.querySelectorAll(".rv-slot")).toHaveLength(1));
+  expect(detail.container.textContent).toContain("独立单审");
+  expect(detail.container.querySelector('[aria-label="对比与裁决"]')).toBeNull();
 });

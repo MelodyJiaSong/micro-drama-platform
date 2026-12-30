@@ -59,10 +59,18 @@ export default defineConfig({
             // An SSE response never ends by itself. Release the backend socket
             // when its browser tab leaves instead of retaining an orphan stream.
             if (req.url?.split("?")[0] === "/api/events") res.once("close", () => upstream.destroy());
+            // Leaving a handbook chapter also cancels PNGs and GLBs already in flight.
+            // Without a reader, a paused upstream can keep the disk file and socket open.
+            if (req.url?.startsWith("/api/media?") && new URLSearchParams(req.url.slice("/api/media?".length))
+              .get("path")?.startsWith("ai_videos/_shared/_internal/public_assets/")) {
+              const release = () => { if (!upstream.complete && !upstream.destroyed) upstream.destroy(); };
+              if (res.destroyed) release();
+              else res.once("close", release);
+            }
           });
         },
       };
-      return { "/api": rewriteOrigin };
+      return { "/api": rewriteOrigin, "/video-review": rewriteOrigin };
     })(),
   },
   test: {

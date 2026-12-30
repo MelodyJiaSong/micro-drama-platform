@@ -35,7 +35,7 @@
 
 ## 日期与模块独立性
 
-扫描保存 `edu_videos/redian_xiangying/YYYY-MM-DD/01_research/`。日期取启动时会话时区；只有扫描也显示日期与模块1。**同日只有一份结果，consolidate + overwrite，report.md URL稳定；不建时间批次或第二份报告。** 跨日续同一次运行仍归原日，明确新扫描才换日。
+扫描保存 `ai_videos/edu_videos/redian_xiangying/YYYY-MM-DD/01_research/`。日期取启动时会话时区；只有扫描也显示日期与模块1。**同日只有一份结果，consolidate + overwrite，report.md URL稳定；不建时间批次或第二份报告。** 跨日续同一次运行仍归原日，明确新扫描才换日。
 
 新选题在同日02_topic/tNN_<slug>，续做更新同一题，换题另建；制作另放同日03_production/tNN_<slug>，只读研究交接。编号跨旧根目录及各日期模块2/3统一递增，同题同号。直接给topic取建包日，来自扫描则继承归档日。
 

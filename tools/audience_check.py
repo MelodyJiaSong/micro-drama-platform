@@ -13,9 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.episode_shots import read_episode, scene_index  # noqa: E402
+
 MODULES = ("story", "filming", "render")
-# 出片审核的 Vision 项从这天起要求，之前的条不追溯（follow-up 249）。
-RENDER_CUTOFF = "20261012"
 VISION_HEADING = "## Vision（观众体验）"
 
 
@@ -95,19 +96,32 @@ def check_story(ep: Path) -> list[str]:
 
 def check_episode_length(ep: Path) -> list[str]:
     """剧 workflow.json 的 episode_seconds（[下限, 上限] 秒）是硬规则：分镜总时长不得越界。"""
-    wf, filming = ep.parent.parent / "workflow.json", ep / "filming.json"
-    if not wf.is_file() or not filming.is_file():
+    wf = ep.parent.parent / "workflow.json"
+    if not wf.is_file():
         return []
     limits = json.loads(wf.read_text(encoding="utf-8")).get("episode_seconds")
     if limits is None:
         return []
     if not (isinstance(limits, list) and len(limits) == 2 and 0 < limits[0] <= limits[1]):
         raise ValueError(f"{wf}: episode_seconds 应是 [下限, 上限] 秒，现在是 {limits!r}")
-    scenes = json.loads(filming.read_text(encoding="utf-8"))["content"]["scenes"]
-    total = sum(shot.get("duration", 0) for scene in scenes for shot in scene["shots"])
-    if limits[0] <= total <= limits[1]:
-        return []
-    return [f"{filming}: 分镜总时长 {total} 秒，超出本剧每集 {limits[0]}–{limits[1]} 秒的硬规则"]
+    totals = {}
+    errors = []
+    try:
+        timeline = read_episode(ep)
+    except (OSError, ValueError, KeyError, TypeError) as err:
+        return [f"{ep} 无法核对分集总时长。{err}"]
+    for scene in timeline["scenes"].values():
+        part = scene["selection"]["part"]
+        for shot in scene["shots"]:
+            duration = shot.get("duration")
+            if not isinstance(duration, (int, float)) or duration <= 0:
+                errors.append(f"{shot['productionKey']} 缺分镜时长")
+                continue
+            totals[part] = totals.get(part, 0) + duration
+    for part, total in totals.items():
+        if not limits[0] <= total <= limits[1]:
+            errors.append(f"{ep} {part} 分镜总时长 {total:g} 秒，超出本剧每集 {limits[0]}–{limits[1]} 秒的硬规则")
+    return errors
 
 
 def check_filming(ep: Path) -> list[str]:
@@ -117,7 +131,11 @@ def check_filming(ep: Path) -> list[str]:
         out.append(f"{path}: 缺集级影视改编决策记录")
     elif not _line_value(path.read_text(encoding="utf-8"), "Vision"):
         out.append(f"{path}: 缺「Vision：」行")
-    for scene in sorted((ep / "scenes").glob("s*/")):
+    if (ep / "_internal/scene_assets.json").is_file():
+        scene_paths = [ep / "scenes" / sid for sid in scene_index(ep).scenes]
+    else:
+        scene_paths = sorted((ep / "scenes").glob("*_s[0-9]*/"))
+    for scene in scene_paths:
         path = scene / "decisions.md"
         if not path.is_file():
             out.append(f"{path}: 缺场级决策记录")
@@ -133,9 +151,7 @@ def check_filming(ep: Path) -> list[str]:
 
 def check_render(ep: Path) -> list[str]:
     out = []
-    for review in sorted(ep.glob("scenes/s*/shots/st*/renders/*/review.md")):
-        if review.parent.name[:8] < RENDER_CUTOFF:
-            continue
+    for review in sorted(ep.glob("scenes/*_s[0-9]*/shots/st*/renders/*/review.md")):
         if not _line_value(review.read_text(encoding="utf-8"), "Vision"):
             out.append(f"{review}: 缺「Vision：」项")
     return out

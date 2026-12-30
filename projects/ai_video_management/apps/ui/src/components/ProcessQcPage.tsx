@@ -91,7 +91,7 @@ export function ProcessQcDramaPage(): JSX.Element {
       {data.renders.length ? <table className="qc-table"><thead><tr><th>出片</th><th>结论</th></tr></thead><tbody>{data.renders.map(r => <tr key={r.path}>
         <td><Link to={`/file/${encodeURIComponent(r.path + "/qc.json")}`}>{r.path.split("/").slice(-3).join("/")}</Link></td>
         <td>{Object.entries(r.verdicts).map(([k, v]) => <span key={k} className={`qc-v qc-v-${v === "pass" ? "pass" : v === "fail" ? "fail" : "none"}`}>{k} {v === "pass" ? "✓" : v === "fail" ? "✗" : "未审"}</span>)}</td>
-      </tr>)}</tbody></table> : <p className="qc-empty">还没有记过检查结论的出片（qc.json）。规则从今天起只管新出片。</p>}
+      </tr>)}</tbody></table> : <p className="qc-empty">当前没有已记录检查结论的出片（qc.json）。</p>}
     </>}
   </div>;
 }

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""镜间接点表与机检（chuanyue_yiri follow-up 056，filming.md「镜与镜接得上」）：只读 filming.json，不调用任何服务。
+"""镜间接点表与机检（chuanyue_yiri follow-up 056，filming.md「镜与镜接得上」）：只读登记的分镜和正式输入，不调用任何服务。
 
-    python tools/shot_junctions.py <集目录> [--scene s1] [--out junctions.md] [--before <旧 filming.json>]
+    python tools/shot_junctions.py <集目录> [--scene ep01_s1] [--out junctions.md]
 
 按播放顺序列出每个接点（同场相邻两镜，以及上一场最后一镜 → 下一场第一镜）：
 上一镜的视角来源、最后一拍、最后一句台词 ↔ 下一镜的视角来源、第 0 秒、第一拍、第一句台词。审稿人逐个接点判，
@@ -20,7 +20,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -112,12 +111,16 @@ def check(a: dict, b: dict) -> tuple[list[str], list[str]]:
     return flags, notes
 
 
-def junctions(ep: Path, only: str | None = None, filming: Path | None = None) -> tuple[list[str], int]:
-    return table(json.loads((filming or ep / "filming.json").read_text(encoding="utf-8"))["content"]["scenes"], only)
+def junctions(ep: Path, only: str | None = None) -> tuple[list[str], int]:
+    if __package__:
+        from .review_run import layout
+    else:
+        from review_run import layout
+    return table(list(layout(ep)["scenes"].values()), only)
 
 
 def table(scenes: list[dict], only: str | None = None) -> tuple[list[str], int]:
-    """scenes＝filming.json content.scenes（或审查单快照里同样结构的场列表，按播放顺序）。"""
+    """检查已登记主版中的相邻镜头。"""
     order = [(sc["id"], sh) for sc in scenes for sh in sc["shots"]]
     rows = ["# 镜间接点表", "",
             "按播放顺序：上一镜结尾 ↔ 下一镜开头。逐个接点判：位置朝向、手里的东西、视角来源（谁在拍）、表演与情绪、台词是不是同一个人接着说。",
@@ -145,10 +148,9 @@ def main() -> int:
     ap.add_argument("episode")
     ap.add_argument("--scene")
     ap.add_argument("--out")
-    ap.add_argument("--filming", help="用另一份 filming.json（比如改前备份）跑")
     a = ap.parse_args()
     ep = Path(a.episode)
-    rows, bad = junctions(ep, a.scene, Path(a.filming) if a.filming else None)
+    rows, bad = junctions(ep, a.scene)
     text = "\n".join(rows)
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8")

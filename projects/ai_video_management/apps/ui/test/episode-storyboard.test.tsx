@@ -33,7 +33,7 @@ it("区分审看图和生成参考，主表演与补拍分别从自己的图片1
 });
 const shot = (id: string, duration: number, dialogue = "") => ({ id, duration, action: `${id} 的行动`, camera: `${id} 的拍法`, dialogue, cast: ["c1"],
   blocking: `${id} 的走位`, beats: `${id} 的分拍`, lighting: "晨光" });
-// 故事顺序：s8 排在 s5 前面（filming.json 的顺序就是故事顺序）；场内 st2 在 st1 前面
+// 故事顺序：场镜读模型中 s8 排在 s5 前面；场内 st2 在 st1 前面
 const scenes: FilmingScene[] = [
   { id: "s1", background: "bg1", location: "海边", time: "清晨", purpose: "开场：她穿越了", shots: [shot("st1", 12, "Riley（压低声音，美式英语）：Okay… I just time-traveled."), shot("st2", 7)] },
   { id: "s8", background: "bg8", location: "浴场", time: "下午", purpose: "泡澡", shots: [shot("st2", 9), shot("st1", 14, "Riley（问）：Garum? / Asellina（拉丁语）：Euge!")] },
@@ -52,11 +52,13 @@ const fixture: EpisodeWorkflow = {
     "ep1_s8_st1": { path: `${EP}/scenes/s8/groups/g1/_obsolete/board.png`, mtime: 1, prompt: "" },
     "ep1_s5_st1": frame("s5", "st1", 1800000000000),
   },
-  packs: { "ep1_s1_st1": { status: "ok", path: `${EP}/scenes/s1/shots/st1/资料包`, prompt: `${EP}/scenes/s1/shots/st1/资料包/prompt.txt`, reason: "", files: [] } },
+
   modules: [
     { id: "story", label: "故事创作", content: { brief: "方向", text: "正文" } },
     { id: "filming", label: "影视改编", content: { scenes } },
-    { id: "prompts", label: "Prompt 编译", content: { scenes: [] } },
+    { id: "prompts", label: "Prompt 编译", content: { scenes: [{ id: "s1", shots: [
+      { id: "ep1_s1_st1", text: "第一镜", promptPath: `${EP}/previews/ep1_s1/prompt.txt` },
+    ] }] } },
   ].map(module => ({ ...module, status: "approved", etag: "etag", revision: "r", input_revision: null, source_revision: null, can_edit: false })) as EpisodeWorkflow["modules"],
 };
 const run = (over: Partial<ReviewRunSummary>): ReviewRunSummary => ({
@@ -113,7 +115,7 @@ it("lays out the storyboard on the episode page: scenes in order, cards with fra
   expect(img.getAttribute("src")).toContain(encodeURIComponent(frame("s1", "st1").path));
   expect(img.getAttribute("src")).toContain("v=1700000000123");
   expect(within(s1).getByText("Okay… I just time-traveled.")).toBeInTheDocument();
-  expect(within(s1).getByRole("link", { name: "资料包/prompt.txt" })).toBeInTheDocument();
+  expect(within(s1).getByRole("link", { name: "正式提示词" })).toBeInTheDocument();
   expect(within(s1).getByLabelText("s1_st2 首帧待出")).toHaveTextContent("首帧待出");
   expect(screen.getAllByText("首帧待出")).toHaveLength(3);
   for (const image of Array.from(board.querySelectorAll("img"))) expect(decodeURIComponent(image.getAttribute("src")!)).not.toMatch(/_obsolete|\/_r\d|_old\/|\/board\//);

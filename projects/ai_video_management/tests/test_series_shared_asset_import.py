@@ -4,7 +4,7 @@ Regression guard (2026-09-14): a series' shared character card
 `ai_videos/<series>/_series/characters/c1_<name>/` (prompt head
 `c1-1_<name>立绘`) could never receive its download. `_series` is not a drama, so
 `DownloadsImporter._collect_candidates` only saw the episode's own
-`2_世界观人设/{characters,scenes,props}` — and an episode-local `c1_林问/`
+`2_世界观人设/{characters,background,props}` — and an episode-local `c1_林问/`
 duplicate silently took the file instead.
 
 Shared assets now join the candidate pool. An episode folder that shadows a
@@ -79,12 +79,11 @@ def _files(folder: Path) -> list[str]:
     return sorted(p.name for p in folder.iterdir() if p.is_file())
 
 
-@pytest.mark.parametrize("layout", ["", f"{WORLD}/"], ids=["flat_shared", "staged_shared"])
 def test_series_character_download_lands_in_series_folder(
-    repo: tuple[Path, Path], layout: str
+    repo: tuple[Path, Path]
 ) -> None:
     root, downloads = repo
-    card_rel = f"{SHARED_REL}/{layout}characters/c2_x"
+    card_rel = f"{SHARED_REL}/characters/c2_x"
     card = _dir(root, card_rel)
     src = _drop(downloads, f"{GEN}c2-1_x立绘 一个{STAMP}", b"series")
 
@@ -97,6 +96,14 @@ def test_series_character_download_lands_in_series_folder(
     assert [(m["to"], m["kind"]) for m in result.moved] == [
         (f"{card_rel}/c2-1.png", "character")
     ]
+
+
+def test_unregistered_nested_series_layout_is_not_an_import_target(repo: tuple[Path, Path]) -> None:
+    root, downloads = repo
+    card = _dir(root, f"{SHARED_REL}/{WORLD}/characters/c2_x")
+    src = _drop(downloads, f"{GEN}c2-1_x立绘 一个{STAMP}", b"series")
+    result = _importer(root, downloads).import_drama(DRAMA_REL)
+    assert not result.moved and src.exists() and not _files(card)
 
 
 def test_prefix_sharing_keys_route_to_their_own_side(repo: tuple[Path, Path]) -> None:
@@ -126,7 +133,7 @@ def test_short_key_does_not_match_inside_a_longer_one() -> None:
     [
         ("characters/c1_林问", "characters/c1_林问", f"{GEN}c1-1_林问立绘 一个{STAMP}"),
         ("characters/c1_林问", "characters/c1_少年林问", f"{GEN}c1-1_林问立绘 一个{STAMP}"),
-        ("scenes/集市长街", "scenes/集市长街", "集市长街 全景 电影级.png"),
+        ("background/集市长街", "background/集市长街", "集市长街 全景 电影级.png"),
     ],
     ids=["same_folder", "same_key", "same_name_no_key"],
 )
@@ -169,7 +176,7 @@ def test_series_scene_subject_view_lands_in_series_folder(repo: tuple[Path, Path
     """A subject view carries only its `bg{N}-{M}` key, so it routes through the
     any-scene fallback — which must see the shared scenes too."""
     root, downloads = repo
-    subject = _dir(root, f"{SHARED_REL}/scenes/汴河/bg7_虹桥")
+    subject = _dir(root, f"{SHARED_REL}/background/汴河/bg7_虹桥")
     (subject / "bg7_虹桥.md").write_text("# bg7_虹桥\n", encoding="utf-8")
     _drop(downloads, f"{GEN}bg7-1_虹桥正向 参考{STAMP}", b"bridge")
 
@@ -182,9 +189,9 @@ def test_series_scene_subject_view_lands_in_series_folder(repo: tuple[Path, Path
 
 def test_subject_number_owned_on_both_sides_is_reported(repo: tuple[Path, Path]) -> None:
     root, downloads = repo
-    episode_subject = _dir(root, f"{DRAMA_REL}/{WORLD}/scenes/汴河/bg7_虹桥")
+    episode_subject = _dir(root, f"{DRAMA_REL}/{WORLD}/background/汴河/bg7_虹桥")
     (episode_subject / "bg7_虹桥.md").write_text("# bg7_虹桥\n", encoding="utf-8")
-    shared_subject = _dir(root, f"{SHARED_REL}/scenes/城门/bg7_城楼")
+    shared_subject = _dir(root, f"{SHARED_REL}/background/城门/bg7_城楼")
     (shared_subject / "bg7_城楼.md").write_text("# bg7_城楼\n", encoding="utf-8")
     blocked = _drop(downloads, f"{GEN}bg7-1_虹桥正向 参考{STAMP}", b"bridge")
 
@@ -194,8 +201,8 @@ def test_subject_number_owned_on_both_sides_is_reported(repo: tuple[Path, Path])
     assert result.unmatched == []
     [error] = result.errors
     assert error["message"].startswith("series_key_conflict:")
-    assert f"{DRAMA_REL}/{WORLD}/scenes/汴河/bg7_虹桥" in error["message"]
-    assert f"{SHARED_REL}/scenes/城门/bg7_城楼" in error["message"]
+    assert f"{DRAMA_REL}/{WORLD}/background/汴河/bg7_虹桥" in error["message"]
+    assert f"{SHARED_REL}/background/城门/bg7_城楼" in error["message"]
 
 
 def test_flat_drama_never_sees_a_series_shared_dir(tmp_path: Path) -> None:

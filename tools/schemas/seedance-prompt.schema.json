@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "marker": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Marker",
+          "type": "string"
+        },
+        "appearance": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Appearance",
+          "type": "string"
+        },
+        "performance": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Performance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "marker",
+        "appearance",
+        "performance"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "startMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "movement": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Movement",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs",
+        "movement",
+        "action"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "startMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "speaker": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Speaker",
+          "type": "string"
+        },
+        "delivery": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Delivery",
+          "type": "string"
+        },
+        "words": {
+          "minLength": 1,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Words",
+          "type": "string"
+        },
+        "voiceOver": {
+          "default": false,
+          "title": "Voiceover",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs",
+        "speaker",
+        "delivery",
+        "words"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Za-z0-9_一-龥-]+$",
+          "title": "Key",
+          "type": "string"
+        },
+        "positionReference": {
+          "anyOf": [
+            {
+              "pattern": "^@(图片|视频)[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positionreference"
+        },
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/Actor"
+          },
+          "title": "Actors",
+          "type": "array"
+        },
+        "scene": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Scene",
+          "type": "string"
+        },
+        "frameZero": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Framezero",
+          "type": "string"
+        },
+        "positions": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Positions",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "minItems": 1,
+          "title": "Beats",
+          "type": "array"
+        },
+        "camera": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Camera",
+          "type": "string"
+        },
+        "light": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Light",
+          "type": "string"
+        },
+        "sound": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Sound",
+          "type": "string"
+        },
+        "dialogue": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Dialogue",
+          "type": "array"
+        },
+        "endFrame": {
+          "minLength": 8,
+          "pattern": "^[^\\r\\n@]+$",
+          "title": "Endframe",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "actors",
+        "scene",
+        "frameZero",
+        "positions",
+        "beats",
+        "camera",
+        "light",
+        "sound",
+        "dialogue",
+        "endFrame"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[A-Za-z0-9_一-龥-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "scene",
+        "insert",
+        "textOnly"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "seconds": {
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Seconds",
+      "type": "integer"
+    },
+    "ratio": {
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3",
+        "21:9"
+      ],
+      "title": "Ratio",
+      "type": "string"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "style": {
+      "minLength": 8,
+      "pattern": "^[^\\r\\n@]+$",
+      "title": "Style",
+      "type": "string"
+    },
+    "negatives": {
+      "items": {
+        "minLength": 1,
+        "pattern": "^[^\\r\\n@]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Negatives",
+      "type": "array"
+    },
+    "requirements": {
+      "minLength": 8,
+      "pattern": "^[^\\r\\n@]+$",
+      "title": "Requirements",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "mode",
+    "seconds",
+    "ratio",
+    "shots",
+    "style",
+    "negatives",
+    "requirements"
+  ],
+  "title": "Prompt",
+  "type": "object"
+}

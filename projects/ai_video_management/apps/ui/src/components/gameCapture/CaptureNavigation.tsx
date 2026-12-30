@@ -5,9 +5,8 @@ import { capturePerson, GAME_CAPTURE_ROUTE, surfaceItems, trialLinks, type Captu
 import { Icon } from "./Icon";
 
 type Props = {
-  data: Capture; drama: string; filter: CaptureFilter; open: boolean;
+  data: Capture; drama: string; filter: CaptureFilter;
   select: (view: CaptureView, category?: string, who?: string) => void;
-  close: () => void;
 };
 
 function hierarchy(data: Capture): Map<string, Map<string, Scene[]>> {
@@ -67,24 +66,20 @@ function SceneFilters({ data, select, filter }: Pick<Props, "data" | "filter" | 
   </div>;
 }
 
-export function CaptureNavigation({ data, drama, select, filter, open, close }: Props): JSX.Element {
+export function CaptureNavigation({ data, drama, select, filter }: Props): JSX.Element {
   const nav = useRef<HTMLElement>(null);
   const trial = trialLinks(drama, data.continuity);
   useEffect(() => {
-    if (open) nav.current?.focus();
     nav.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView?.({ block: "nearest" });
-  }, [open, filter.view, filter.category, filter.who]);
+  }, [filter.view, filter.category, filter.who]);
   const secondary = [
     ["retakes", "待补采", "retake"], ["past", "已替换", "history"], ["examples", "取景参考", "image"],
   ] as const;
   return <>
-    {open && <button className="gc-shade" onClick={close} aria-label="收起导航" />}
-    <nav id="gc-sidebar" className="gc-sidebar" aria-label="游戏关卡与素材" data-open={open} ref={nav}
-      tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") close(); }}>
+    <nav id="gc-sidebar" className="gc-sidebar" aria-label="游戏关卡与素材" ref={nav}>
       <div className="gc-brand">
         <div className="gc-row">
           <Link to={"/drama?drama=" + encodeURIComponent(drama)}><Icon name="previous" />AI Video · 返回剧首页</Link>
-          <button className="gc-menu gc-icon gc-btn" onClick={close} aria-label="关闭目录"><Icon name="close" /></button>
         </div>
         <div className="gc-brand-name"><Icon name="mark" size={35} />
           <div><strong>{data.game}</strong><small>{data.edition} · 游戏素材库</small></div>

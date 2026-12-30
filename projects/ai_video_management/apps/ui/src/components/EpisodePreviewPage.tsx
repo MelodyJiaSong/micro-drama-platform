@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type VideoHTMLAttributes } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { fetchFile, fetchSubtree, mediaUrl } from "../api";
+import { fetchFile, mediaUrl } from "../api";
 import { ApiError } from "../types";
 import { useFileChanges } from "../lib/fileEvents";
-import { reviewStatus } from "../lib/groupPreview";
+import { loadWorkflow } from "../lib/episodeWorkflow";
 import { loadSceneCuts, type CutVersion, type EpisodeCuts, type EpisodeJoin } from "../lib/sceneCuts";
 import {
-  clock, episodeNumber, groupOf, isEduPath, joinedShots, latestJoin, latestSceneCut, parseDialogue, parseEpisodePath, pickTake, previewFile, shotAt, shotStart, takesFromTree,
+  clock, episodeNumber, isEduPath, joinedShots, latestJoin, latestSceneCut, parseDialogue, parseEpisodePath, pickTake, previewFile, shotAt, shotStart,
   verdictFromStatus, VERDICT_LABEL, type FilmingScene, type Line, type PreviewNotes, type TakeFiles, type Verdict,
 } from "../lib/episodePreview";
 import { EpisodeFilmPreview } from "./EpisodeFilmPreview";
+import { SceneShots } from "./SceneShots";
 import type { Continuity } from "../lib/continuity";
 import { reviewRunHref } from "../lib/reviewRun";
 import "./EpisodePreviewPage.css";
@@ -19,13 +20,8 @@ const fileHref = (path: string): string => `/file/${encodeURIComponent(path)}`;
 async function readJson<T>(path: string): Promise<T | null> {
   try { return JSON.parse((await fetchFile(path)).content) as T; } catch { return null; }
 }
-async function readText(path: string | null): Promise<string> {
-  if (!path) return "";
-  try { return (await fetchFile(path)).content; } catch { return ""; }
-}
-
 interface ShotView {
-  key: string; scene: string; shot: string; duration: number; take: TakeFiles | null; start: number; group: string | null;
+  key: string; scene: string; shot: string; duration: number; take: TakeFiles | null; start: number;
   lines: Line[]; verdict: Verdict; note: string; cutIn: number | null; cutOut: number | null; cutReason: string;
 }
 interface Loaded {
@@ -33,7 +29,7 @@ interface Loaded {
   join: EpisodeJoin | null; sceneCuts: Record<string, CutVersion | null>;
 }
 
-/** 成片模式（follow-up 328）：没有 filming.json、preview.json 给了 video */
+/** 成片模式（follow-up 328）：preview.json 给出完整成片 */
 interface FilmLoaded { film: true; notes: PreviewNotes }
 
 async function readAudioPreview(file: string): Promise<PreviewNotes> {
@@ -61,7 +57,7 @@ async function readAudioPreview(file: string): Promise<PreviewNotes> {
 }
 
 async function load(episodePath: string, lang: string | null, audio = false): Promise<Loaded | FilmLoaded> {
-  if (audio) {   // 音频预览（follow-up 359）：只读 audio_preview.json，与有没有 filming.json 无关
+  if (audio) {   // 音频预览（follow-up 359）：只读 audio_preview.json
     const notes = await readAudioPreview(previewFile(episodePath, lang, true));
     return { film: true, notes };
   }
@@ -70,52 +66,29 @@ async function load(episodePath: string, lang: string | null, audio = false): Pr
     if (!notes?.video) throw new Error(`读不到带 video 的 ${previewFile(episodePath, lang)}`);
     return { film: true, notes };
   }
-  const [filming, notes] = await Promise.all([
-    readJson<{ content: { scenes: FilmingScene[] } }>(`${episodePath}/filming.json`),
-    readJson<PreviewNotes>(previewFile(episodePath, lang)),
-  ]);
-  if (!filming && notes?.video) return { film: true, notes };
-  if (!filming) throw new Error(`读不到 ${episodePath}/filming.json，也没有带 video 的 preview.json（单集预览支持三模块剧，或成片模式）`);
-  const cuts = await loadSceneCuts(episodePath).catch(() => null);
-  const trees = new Map<string, Promise<Awaited<ReturnType<typeof fetchSubtree>> | null>>();
-  const reviews = new Map<string, Promise<string>>();
-  const renders = (path: string): Promise<Awaited<ReturnType<typeof fetchSubtree>> | null> => {
-    if (!trees.has(path)) trees.set(path, fetchSubtree(path, 2).catch(() => null));
-    return trees.get(path)!;
-  };
-  const review = (path: string | null): Promise<string> => {
-    if (!path) return Promise.resolve("");
-    if (!reviews.has(path)) reviews.set(path, readText(path));
-    return reviews.get(path)!;
-  };
+  const notes = await readJson<PreviewNotes>(previewFile(episodePath, lang));
+  if (notes?.video) return { film: true, notes };
+  const [workflow, cuts] = await Promise.all([loadWorkflow(episodePath), loadSceneCuts(episodePath).catch(() => null)]);
   const n = notes ?? {};
-  const scenes = filming.content.scenes;
+  const scenes = (workflow.modules.find(m => m.id === "filming")?.content.scenes || []) as FilmingScene[];
+  if (!scenes.length) throw new Error("本集尚未登记主版分镜。");
   const join = latestJoin(cuts);
   const sceneCuts = Object.fromEntries(scenes.map(sc => [sc.id, latestSceneCut(cuts, sc.id, join?.segments.find(s => s.scene === sc.id)?.cut_version)]));
-  const shots = await Promise.all(scenes.flatMap(sc => sc.shots.map(async sh => {
-    const key = `${sc.id}_${sh.id}`;
-    const own = await renders(`${episodePath}/scenes/${sc.id}/shots/${sh.id}/renders`);
+  const shots = scenes.flatMap(sc => sc.shots.map(sh => {
+    const key = workflow.shot_keys[sc.id][sh.id];
     const ev = sceneCuts[sc.id]?.events.find(e => e.shot === sh.id && !e.placeholder) ?? null;
-    const ownTakes = takesFromTree(own);
-    let take = pickTake(ownTakes, ev?.take ?? null);
-    let start = ev?.cut_in ?? 0;
-    // 镜组的镜头（follow-up 331）：条在 groups/gN/renders，这一镜从镜组条的第 offset 秒开始。
-    // 只有本场剪辑明确用的是这一镜自己的条时才用它，否则用镜组的条（旧的单镜条留作备用）
-    const grp = groupOf(sc, sh.id);
-    const cutUsesOwn = !!ev && ownTakes.some(x => x.name === ev.take);
-    if (grp && !cutUsesOwn) {
-      const gtree = await renders(`${episodePath}/scenes/${sc.id}/groups/${grp.id}/renders`);
-      const gtake = pickTake(takesFromTree(gtree), ev?.take ?? null);
-      if (gtake) { take = gtake; start = ev?.cut_in ?? grp.offset; }
-    }
+    const takes = (workflow.renders?.[key] ?? []).filter(t => t.videos.length && t.generation.stage !== "draft"
+      && t.path.startsWith(`${episodePath}/scenes/${sc.id}/shots/${sh.id}/renders/`));
+    const take = pickTake(takes.map(t => ({ name: t.id, video: t.videos[0], review: t.review_path || null })), ev?.take ?? null);
+    const start = ev?.cut_in ?? 0;
     const preset = n.shots?.[key];
-    const verdict = preset?.verdict ?? verdictFromStatus(reviewStatus(await review(take?.review ?? null)));
+    const verdict = preset?.verdict ?? verdictFromStatus(takes.find(t => t.id === take?.name)?.review_status ?? "");
     return {
-      key, scene: sc.id, shot: sh.id, duration: sh.duration, take, start, group: grp?.id ?? null, verdict, note: preset?.note ?? "",
+      key, scene: sc.id, shot: sh.id, duration: sh.duration, take, start, verdict, note: preset?.note ?? "",
       lines: parseDialogue(sh.dialogue ?? "", n.glosses), cutIn: ev?.cut_in ?? null, cutOut: ev?.cut_out ?? null,
       cutReason: ev?.reason ?? "",
     };
-  })));
+  }));
   return { notes: n, scenes, shots, cuts, join, sceneCuts };
 }
 
@@ -144,6 +117,7 @@ export function EpisodePreviewPage({ books = {} }: { books?: Record<string, Cont
   const path = (params.get("path") ?? "").replace(/\/+$/, "");
   const lang = params.get("lang");
   const audio = params.get("audio") === "1";
+  if (params.get("view") === "shots") return <SceneShots key={path} path={path} />;
   // Discard the previous media before displaying the new stage, but keep playback on shot seeks.
   return <PreviewSession key={JSON.stringify([path, lang, audio])}
     books={books} path={path} lang={lang} audio={audio} />;
@@ -168,7 +142,7 @@ function PreviewSession({ books, path, lang, audio }: {
   useEffect(() => {
     let cancelled = false;
     setError(null);
-    if (!loc) { setError("链接形如 /episode-preview?path=ai_videos/<剧>/episodes/ep01，或教学视频 edu_videos/<系列>/t01_<主题>"); return; }
+    if (!loc) { setError("链接形如 /episode-preview?path=ai_videos/<剧>/episodes/ep01，或教学视频 ai_videos/edu_videos/<系列>/t01_<主题>"); return; }
     load(path, lang, audio).then(d => { if (!cancelled) setData(d); })
       .catch(reason => { if (!cancelled) setError(reason instanceof Error ? reason.message : String(reason)); });
     return () => { cancelled = true; };
@@ -193,10 +167,13 @@ function PreviewSession({ books, path, lang, audio }: {
     const book = books[loc.dramaPath];
     const preview = book?.scenePreviews?.find(s => s.path === path);
     const cut = book?.sceneCuts?.find(s => s.path === path);
+    const filmSha = loaded.notes.sha256;
+    const hasReview = book?.shotScenes?.some(s => (!s.part && cut?.shotReview) || (filmSha && s.cuts?.[filmSha]));
     const part = !audio && /^ep0*[1-9]\d*$/.test(loaded.notes.part ?? "") ? loaded.notes.part : undefined;
     const videoLabel = book?.sourceReels?.some(s => s.path === path) ? "实机取材" : preview ? "分镜预览"
       : cut || part ? "剪辑审看" : undefined;
     return <EpisodeFilmPreview path={path} lang={lang} audio={audio} dramaPath={loc.dramaPath}
+      shotBook={!audio && hasReview ? book : undefined}
       episode={preview?.part ?? cut?.part ?? part ?? loc.episode} notes={loaded.notes} revision={revision} videoLabel={videoLabel} />;
   }
   if (!data || !loc) return <p role="status">加载单集预览…</p>;
@@ -319,7 +296,7 @@ function PreviewSession({ books, path, lang, audio }: {
                   {s.take?.video ? <LazyVideo muted src={`${mediaUrl(s.take.video, revision)}#t=${(s.start + 0.8).toFixed(2)}`} /> : <span>没有正式条</span>}
                   <span className="ep-dur">{s.duration}s</span>
                 </button>}
-            <p className="ep-shot-meta"><b>{s.shot}</b>{s.group && <span className="ep-mute">镜组 {s.group}</span>}<span className={`ep-chip ep-v-${s.verdict}`}>{VERDICT_LABEL[s.verdict]}</span>
+            <p className="ep-shot-meta"><b>{s.shot}</b><span className={`ep-chip ep-v-${s.verdict}`}>{VERDICT_LABEL[s.verdict]}</span>
               {s.take?.review && <Link to={fileHref(s.take.review)}>审片记录</Link>}</p>
             <Lines lines={s.lines} />
             {s.note && <p className="ep-note">{s.note}</p>}

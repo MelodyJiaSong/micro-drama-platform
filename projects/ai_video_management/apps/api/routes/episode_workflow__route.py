@@ -16,12 +16,11 @@ router = APIRouter()
 
 class ChangeBody(BaseModel):
     episode_path: str
-    module: Literal["story", "filming", "prompts"]
-    operation: Literal["save", "approve", "compile"]
+    module: Literal["story"]
+    operation: Literal["save", "approve"]
     expected: str
     source: str | None = None
     content: dict[str, Any] | None = None
-    scene: str | None = None  # compile one scene only (follow-up 259)
 
 
 @router.get("/api/episode-workflow")
@@ -35,4 +34,4 @@ def read_workflow(episode_path: str = Query(...),
 @inject
 def change_workflow(body: ChangeBody,
                     command: EpisodeWorkflowCommand = Depends(Provide[Container.episode_workflow_command])) -> EpisodeWorkflowCdto:
-    return command.change(body.episode_path, body.module, body.operation, body.expected, body.source, body.content, body.scene)
+    return command.change(body.episode_path, body.module, body.operation, body.expected, body.source, body.content)

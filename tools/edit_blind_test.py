@@ -8,7 +8,7 @@
     python tools/edit_blind_test.py set-vid <测试目录> clip_01 <VID>             # 记上传后的 VID
     python tools/edit_blind_test.py check   <测试目录> <成片.mp4> [--draft <stdraft.json>] [--name capcut]
     python tools/edit_blind_test.py blind   <测试目录>                             # 两方都合规后盲化
-    python tools/edit_blind_test.py review  <测试目录> [--reviewer kimi]  # 独立模型盲审（A/B 正反各一次）
+    python tools/edit_blind_test.py review  <测试目录> [--reviewer auto]  # 独立模型盲审（A/B 正反各一次）
     python tools/edit_blind_test.py reveal  <测试目录>                             # 人审表填完后揭盲
 
 画面检查：成片每秒 4 帧，与素材池每一帧比（128×72 灰度），整体差与 16×12 分块的最大块差都要小；
@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import random
 import secrets
 import shutil
@@ -32,6 +31,10 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(REPO))
+
+from tools import review_runtime, scene_cut
 for _stream in (sys.stdout, sys.stderr):    # Windows 非 UTF-8 控制台打印中文会崩（chuanyue_yiri follow-up 043）
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")
@@ -94,16 +97,16 @@ def save(test: Path, data: dict) -> None:
 # ---------- pool ----------
 def cmd_pool(a: argparse.Namespace) -> None:
     test, cut_path = a.test.resolve(), a.cut.resolve()
-    cut = json.loads(cut_path.read_text(encoding="utf-8"))
-    scene = cut_path.parents[2]
+    cut, scene = scene_cut.load_cut(cut_path)
+    if cut["stage"] != "final":
+        raise SystemExit("盲审只用已登记的正片剪辑")
     (test / "pool").mkdir(parents=True, exist_ok=True)
     (test / "arms").mkdir(exist_ok=True)
     clips, seen = [], {}
     for ev in cut["events"]:
         if ev["sha256"] in seen:
             continue
-        base = scene / ("groups/" + ev["group"] if ev.get("group") else "shots/" + ev["shot"]) / "renders" / ev["take"]
-        src = next(base.glob("*.mp4"))
+        src = scene_cut.take_video(scene_cut.take_dir(scene, ev, cut["stage"]))
         if sha256(src) != ev["sha256"]:
             raise SystemExit(f"素材指纹不符：{src}")
         name = f"clip_{len(clips) + 1:02d}"
@@ -436,21 +439,8 @@ def cuts(video: Path) -> list[float]:
     return [round(float(line.split("pts_time:")[1].split()[0]), 2) for line in r.stderr.splitlines() if "pts_time:" in line]
 
 
-def transcript(video: Path) -> list[dict]:
-    from faster_whisper import WhisperModel
-    model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(video), language="en", word_timestamps=True, vad_filter=False,
-                               condition_on_previous_text=False)     # 与 scene_cut.py annotate 同设置
-    lines = []
-    for s in segs:                   # 段级时间不准，用首末词的时间
-        words = s.words or []
-        if words:
-            lines.append({"start": round(words[0].start, 2), "end": round(words[-1].end, 2), "text": s.text.strip()})
-    return lines
-
-
 RUBRIC = """你是资深剧集剪辑师，做盲审。两个版本 A、B 用的是同一组素材、同一份说明，只有剪法不同；你不知道哪个是谁剪的，也不要猜。
-材料：说明（brief.md）、每个版本的分页联系表（每秒一帧，左下角是秒数）、检测到的切点时间、带时间的台词转写。转写只识别英文，拉丁语台词（Salve、指路的那句）会缺，不要据此判台词被剪掉。你看不到动态和声音，
+材料：说明（brief.md）、每个版本的分页联系表（每秒一帧，左下角是秒数）、检测到的切点时间。语音转写未做，无法据此判断台词是否被剪掉。
 凡是要靠看动态或听声音才能判断的，写「材料不足」，不要编。
 
 按以下各项给 A、B 各打 1–5 分，并各写一句依据（引用秒数或台词）：
@@ -478,50 +468,44 @@ def cmd_review(a: argparse.Namespace) -> None:
     for label in "AB":
         v = test / "blind" / f"{label}.mp4"
         pages = sheet(v, mat / f"{label}_sheet.png")
-        pack[label] = {"pages": pages, "cuts": cuts(v), "transcript": transcript(v), "duration_s": round(duration(v), 2)}
+        pack[label] = {"pages": pages, "cuts": cuts(v), "duration_s": round(duration(v), 2)}
     brief = (test / "brief_en.md").read_text(encoding="utf-8")
     results = []
-    for who in a.reviewer:
-        for swap in (False, True):          # 正反各一次，抵消先后位置偏差
-            show = ["B", "A"] if swap else ["A", "B"]
-            work = Path(tempfile.mkdtemp(prefix="blind_review_"))
-            images: list[str] = []
-            text = [RUBRIC, "", "## brief.md", brief]
-            for shown, real in zip("AB", show):
-                info = pack[real]
-                text += [f"## 版本 {shown}", f"时长 {info['duration_s']} 秒；切点（秒）{info['cuts']}",
-                         "台词转写：" + json.dumps(info["transcript"], ensure_ascii=False)]
-                for i, pg in enumerate(info["pages"]):
-                    dst = work / f"{shown}_p{i + 1}.png"
-                    shutil.copy(pg, dst)
-                    images.append(dst.name)
-                text.append(f"联系表图片：{', '.join(n for n in images if n.startswith(shown))}")
-            prompt = "\n".join(text)
-            if a.dry_run:
-                (test / "review" / f"prompt_{who}{'_swap' if swap else ''}.md").write_text(prompt, encoding="utf-8")
-                shutil.rmtree(work, ignore_errors=True)
-                continue
-            task_file = work / "prompt.md"
-            task_file.write_text(prompt, encoding="utf-8")
-            reads = "、".join(str(work / n) for n in images)
-            instruction = f"先用 Read 读取 {task_file}，再用 ReadMediaFile 逐张读取图片：{reads}。严格按任务输出。"
-            cmd = ["kimi", "--agent-file", str(REPO / ".agents" / "agents" / "qc-reviewer.md"),
-                   "-p", instruction, "--output-format", "text"]
-            result = subprocess.run(cmd, cwd=work, stdin=subprocess.DEVNULL, capture_output=True,
-                                    text=True, encoding="utf-8", errors="replace", timeout=a.timeout, shell=os.name == "nt")
-            raw = result.stdout
-            parsed = None
-            try:
-                parsed = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
-                if swap:                     # 换回真实标签
-                    for field in ("scores", "notes"):
-                        if field in parsed:
-                            parsed[field] = {"A": parsed[field].get("B"), "B": parsed[field].get("A")}
-                    parsed["overall"] = {"A": "B", "B": "A"}.get(parsed.get("overall"), parsed.get("overall"))
-            except ValueError:
-                pass
-            results.append({"reviewer": who, "swapped": swap, "parsed": parsed, "raw": raw})
-            shutil.rmtree(work, ignore_errors=True)
+    who = a.reviewer if a.dry_run else review_runtime.resolve(a.reviewer)
+    for swap in (False, True):  # 同一运行时正反各一次，抵消先后偏差
+        show = ["B", "A"] if swap else ["A", "B"]
+        images = []
+        text = [RUBRIC, "", "## brief.md", brief]
+        for shown, real in zip("AB", show):
+            info = pack[real]
+            text += [f"## 版本 {shown}", f"时长 {info['duration_s']} 秒，切点（秒）{info['cuts']}"]
+            first = len(images) + 1
+            images.extend(info["pages"])
+            text.append(f"联系表按给定顺序，第 {first} 至 {len(images)} 张。")
+        prompt = "\n".join(text)
+        if a.dry_run:
+            (test / "review" / f"prompt_{who}{'_swap' if swap else ''}.md").write_text(prompt, encoding="utf-8")
+            continue
+        from tools.qc_review import run_reviewer
+        with tempfile.TemporaryDirectory(prefix="blind_review_") as tmp:
+            work = Path(tmp)
+            paths = []
+            for i, pg in enumerate(images, 1):
+                alias = work / f"page_{i}.png"
+                shutil.copy(pg, alias)
+                paths.append(alias)
+            raw = run_reviewer(who, prompt, paths, work, a.timeout)
+        parsed = None
+        try:
+            parsed = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
+            if swap:
+                for field in ("scores", "notes"):
+                    if field in parsed:
+                        parsed[field] = {"A": parsed[field].get("B"), "B": parsed[field].get("A")}
+                parsed["overall"] = {"A": "B", "B": "A"}.get(parsed.get("overall"), parsed.get("overall"))
+        except ValueError:
+            pass
+        results.append({"reviewer": who, "swapped": swap, "parsed": parsed, "raw": raw})
     if a.dry_run:
         print(f"只写了材料与提示词：{test / 'review'}")
         return
@@ -561,7 +545,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--draft", type=Path); s.add_argument("--name")
     s = sub.add_parser("blind"); s.add_argument("test", type=Path)
     s = sub.add_parser("review"); s.add_argument("test", type=Path)
-    s.add_argument("--reviewer", nargs="+", default=["kimi"], choices=["kimi"])
+    s.add_argument("--reviewer", default="auto", choices=review_runtime.RUNNERS)
     s.add_argument("--timeout", type=int, default=900)
     s.add_argument("--dry-run", action="store_true", help="只生成材料与提示词，不调审稿人")
     s = sub.add_parser("reveal"); s.add_argument("test", type=Path); s.add_argument("--force", action="store_true")

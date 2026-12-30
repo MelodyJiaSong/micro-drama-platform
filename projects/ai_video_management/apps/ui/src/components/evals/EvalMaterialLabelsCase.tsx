@@ -19,7 +19,7 @@ export function EvalMaterialLabelsCase(): JSX.Element {
     return () => { active = false; };
   }, []);
   const positive = mediaUrl("ai_videos/_internal/eval_examples/layout.png");
-  const correctVideo = mediaUrl("edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r2/elephant.zh.s1.34s.mp4");
+  const correctVideo = mediaUrl("ai_videos/edu_videos/redian_xiangying/2026-12-11/03_production/t11_elephant_butchery/renders/exports/eval297_r2/elephant.zh.s1.34s.mp4");
   const image = data && mediaUrl(`${data.fixture_root}/${data.comparison.frame}`);
   return <article className="test-case-page">
     {(error || guideError) ? <p role="alert">{error || guideError}</p> : !data || !image || !guide ? <p role="status">正在读取案例定义…</p> : <>

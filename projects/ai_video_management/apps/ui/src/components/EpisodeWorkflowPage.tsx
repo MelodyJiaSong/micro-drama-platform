@@ -6,7 +6,7 @@ import { WORKFLOW_MODULES, workflowModulePath } from "../lib/workflowData";
 import { renderHighlightedLines } from "../markdown/renderer";
 import { mediaUrl } from "../api";
 import { useFileChanges } from "../lib/fileEvents";
-import type { ShotPack, ShotTake } from "../lib/episodeWorkflow";
+import type { PromptRef, ShotTake } from "../lib/episodeWorkflow";
 import { Renderer } from "../markdown/renderer";
 import { episodePreviewHref } from "../lib/episodePreview";
 import { reviewRunHref } from "../lib/reviewRun";
@@ -17,34 +17,28 @@ import { EpisodeStoryboard } from "./EpisodeStoryboard";
 import { ZoomableImage } from "./ZoomableImage";
 import "./EpisodeWorkflowPage.css";
 
-const STATUS = { empty: "待开始", draft: "草稿", approved: "已确定", stale: "待更新", blocked: "等待上游" };
-/** One-line preview for the scene's shot list: the picture line (画面 in compiler v4, 画面与表演 in v3). */
+const STATUS = { empty: "待开始", draft: "草稿", approved: "已确定", stale: "待更新", blocked: "待绑定", registered: "已登记" };
+
 function promptSummary(text: string): string {
-  const line = text.split("\n").find(item => /^画面(与表演)?：/.test(item)) || "";
-  const body = line.replace(/^画面(与表演)?：/, "");
+  const body = text.split("\n").find(line => line.trim()) ?? "";
   return body.length > 60 ? `${body.slice(0, 60)}…` : body;
 }
-const PACK_STATUS = { ok: "与源文件一致", stale: "源文件有变，等待更新", invalid: "已失效", missing: "还没建" };
-/** The shot's 资料包: every file the prompt references, copied and numbered in upload order (follow-up 229). */
-function PackPanel({ pack }: { pack?: ShotPack }): JSX.Element {
-  if (!pack) return <p className="workflow-note">还没有资料包信息。</p>;
-  return <section className="workflow-pack" aria-label="资料包">
-    <h4>资料包 <span className={`workflow-pack-status ${pack.status}`}>{PACK_STATUS[pack.status]}</span></h4>
-    <p className="workflow-pack-path"><code>{pack.path}</code>{pack.prompt && <> · <Link to={`/file/${encodeURIComponent(pack.prompt)}`}>prompt.txt（已填上传编号）</Link></>}</p>
-    {pack.status === "invalid" && <pre className="workflow-note">{pack.reason}</pre>}
-    {pack.status === "missing" && <p className="workflow-note">编译后运行 <code>python tools/shot_pack.py sync</code>（Kimi 插件每回合自动运行（未安装插件时手动运行））。</p>}
-    {pack.files.length > 0 && <ol className="workflow-pack-files">{pack.files.map(file => <li key={file.path}>
+
+function InputFiles({ files }: { files: PromptRef[] }): JSX.Element {
+  return <section className="workflow-pack" aria-label="实传参考">
+    <h4>实传参考</h4>
+    <ol className="workflow-pack-files">{files.map(file => <li key={file.tag}>
       <div className="workflow-pack-media">{file.kind === "image" ? <img src={mediaUrl(file.path)} alt={file.role} loading="lazy" />
         : file.kind === "video" ? <video src={mediaUrl(file.path)} controls preload="none" />
         : <audio src={mediaUrl(file.path)} controls preload="none" />}</div>
-      <div><strong>{file.tag}</strong> <code>{file.key}</code><br />{file.role}<br />
-        <Link to={`/file/${encodeURIComponent(file.path)}`}>打开副本</Link> · <Link to={`/file/${encodeURIComponent(file.src)}`}>源文件</Link></div>
-    </li>)}</ol>}
+      <div><strong>{file.tag}</strong> <code>{file.asset} · {file.assetVersion}</code><br />{file.role}<br />
+        <Link to={`/file/${encodeURIComponent(file.path)}`} title={file.sha256}>查看原件</Link></div>
+    </li>)}</ol>
   </section>;
 }
 const STAGE_LABEL = { draft: "草稿", final: "正式条" } as const;
 /** The shot's generations (renders/), newest first: video preview, generation record and review (follow-up 230).
- *  Drafts carry 通过 / 不通过 buttons: only a draft the user passed can seed the final take (follow-up 265). */
+ *  Drafts carry 通过 / 不通过 buttons: the verdict cannot submit or authorize a new video. */
 function RendersPanel({ takes, onJudged }: { takes?: ShotTake[]; onJudged: () => void }): JSX.Element {
   const [busy, setBusy] = useState("");
   const [failure, setFailure] = useState("");
@@ -63,7 +57,7 @@ function RendersPanel({ takes, onJudged }: { takes?: ShotTake[]; onJudged: () =>
       </header>
       {take.generation.from_take && <p className="workflow-pack-path">出自草稿 {take.generation.from_take}</p>}
       {take.generation.stage === "draft" && <div className="workflow-take-verdict" role="group" aria-label={`审草稿 ${take.id}`}>
-        <button type="button" disabled={busy === take.path} onClick={() => judge(take, "通过")}>通过，可出正式条</button>
+        <button type="button" disabled={busy === take.path} onClick={() => judge(take, "通过")}>通过草稿审核</button>
         <button type="button" disabled={busy === take.path} onClick={() => judge(take, "不通过")}>不通过</button>
       </div>}
       {take.videos.map(video => <video key={video} src={mediaUrl(video)} controls preload="metadata" className="workflow-take-video" />)}
@@ -74,7 +68,7 @@ function RendersPanel({ takes, onJudged }: { takes?: ShotTake[]; onJudged: () =>
     </article>)}
   </section>;
 }
-const PURPOSE = { story: "先把故事写好。", filming: "把已确定的故事设计成可拍的镜头。", prompts: "按固定规则编译已确定的分镜，再生成各镜头的条。" };
+const PURPOSE = { story: "先把故事写好。", filming: "把已确定的故事设计成可拍的镜头。", prompts: "按主版镜序核对正式输入，生成前另行确认本批清单。" };
 
 /** 场的走位图（follow-up 271）：tools/scene_blocking.py 从各镜 overhead 叠出的俯视简图；还没画就说明。 */
 function BlockingDiagram({ src, sceneId }: { src: string; sceneId: string }): JSX.Element {
@@ -183,7 +177,7 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
     return `?${next.toString()}`;
   };
   return <div className={`episode-workflow${storyboardOpen ? " storyboard-wide" : ""}`}>
-    <header><div><p className="workflow-eyebrow">创作工作台 · EP{Number(episode.slice(2))}</p><h1>{title}</h1></div>
+    <header><div><p className="workflow-eyebrow">单集制作 · EP{Number(episode.slice(2))}</p><h1>{title}</h1></div>
       <div className="workflow-header-actions">
         {reviewEpisode !== path && <>
           <Link className="workflow-header-link" to={episodePreviewHref(path)}>单集预览</Link>
@@ -210,8 +204,8 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
           : <div>{(current?.modules[1].content.scenes as FilmingScene[] || []).map(scene => <section key={scene.id}><h3>{scene.id} · {scene.location} · {scene.time}</h3>
             <p>{scene.purpose}</p>{scene.shots.map(shot => <p key={shot.id}>{current?.shot_keys[scene.id]?.[shot.id]} · {shot.duration}秒<br />{shot.action}<br />{shot.camera}<br />{shot.dialogue || "无对白"}</p>)}</section>)}</div>}
       </details>}
-      {module.status === "stale" && <p className="workflow-note">上游版本已改变，请通过 Kimi / Codex 核对并更新。</p>}
-      {module.status === "blocked" && <p className="workflow-note">等待上游版本确定。</p>}
+      {module.status === "stale" && <p className="workflow-note">{module.problem || "上游版本已改变，请核对并更新。"}</p>}
+      {module.status === "blocked" && <p className="workflow-note">部分镜头待绑定正式输入。</p>}
       {missingSelection && <p role="alert">找不到指定场次或镜头，请从导航重新选择。</p>}
       {active === "story" && <div className="workflow-story">
         <h3>故事方向</h3><p className="workflow-prose">{module.content.brief || "尚未填写。"}</p>
@@ -219,7 +213,7 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
         {module.content.text && <button type="button" onClick={() => copy(module.content.text!)}>复制正文</button>}
       </div>}
       {active === "filming" && <div className="workflow-prompts">
-        {/* 不选镜头：故事板审阅，每场一节、每镜一张首帧卡（follow-up 336，取代读旧场故事板 board/ 切图的条带）；选中镜头：本镜分镜全文 */}
+        {/* 不选镜头：故事板审阅，每场一节、每镜一张首帧卡；选中镜头：本镜分镜全文 */}
         {!selectedShot && current && <EpisodeStoryboard workflow={current} dramaPath={dramaPath} episode={episode} scene={selectedScene} refresh={refresh}
           shotHref={(scene, key) => shotHref({ scene, shot: key })}
           sceneExtra={id => <details className="storyboard-blocking"><summary>走位图（俯视）</summary>
@@ -229,7 +223,7 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
           {scene.shots.filter(shot => current?.shot_keys[scene.id]?.[shot.id] === selectedShot).map(shot => <article key={shot.id}>
             <h4>{current?.shot_keys[scene.id]?.[shot.id]} · {shot.duration}秒</h4>
             <FirstFrame frame={current?.first_frames?.[selectedShot]} label={selectedShot} />
-            <dl><dt>出场人物</dt><dd>{shot.cast?.length ? shot.cast.join("、") : "无"}</dd>{shot.props?.length ? <><dt>道具</dt><dd>{shot.props.join("、")}</dd></> : null}{shot.background ? <><dt>本镜场景</dt><dd>{shot.background}</dd></> : null}<dt>行动</dt><dd>{shot.action}</dd>
+            <dl><dt>出场人物</dt><dd>{shot.characterPackages ? Object.entries(shot.characterPackages).map(([name, id]) => `${name}（${id}）`).join("、") || "无" : shot.cast?.join("、") || "无"}</dd>{shot.props?.length ? <><dt>道具</dt><dd>{shot.props.join("、")}</dd></> : null}{shot.background ? <><dt>本镜场景</dt><dd>{shot.background}</dd></> : null}<dt>行动</dt><dd>{shot.action}</dd>
               <dt>走位</dt><dd>{shot.blocking || "—"}</dd><dt>动作分拍</dt><dd>{shot.beats || "—"}</dd><dt>拍摄</dt><dd>{shot.camera}</dd>
               <dt>光线</dt><dd>{shot.lighting || "—"}</dd><dt>对白</dt><dd>{shot.dialogue || "无对白"}</dd></dl></article>)}
         </section>)}
@@ -243,12 +237,19 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
             {promptNeighbours.next ? <Link to={shotHref(promptNeighbours.next)}>{promptNeighbours.next.shot} →</Link> : <span />}
           </nav>
           <div className="workflow-shot-heading"><h3>{selectedPrompt.shot.id}</h3>
-            <button type="button" onClick={() => copy(selectedPrompt.shot.text)}>复制 prompt</button></div>
-          <p className="workflow-note">{selectedPrompt.shot.text.length} 字 · 第一行是镜头编号，下载的文件靠它归位。</p>
-          <div className="markdown-view"><div className="code-block-wrapper"><pre aria-label="视频 prompt"><code>{renderHighlightedLines(selectedPrompt.shot.text)}</code></pre></div></div>
+            {selectedPrompt.shot.text && <button type="button" onClick={() => copy(selectedPrompt.shot.text)}>复制 prompt</button>}</div>
+          <p className="workflow-note">
+            <Link to={"/seedance-inputs?" + new URLSearchParams({
+              scene: [dramaPath.replace(/^ai_videos\//, ""), episode, selectedPrompt.scene.id].join("/"),
+              shot: selectedPrompt.shot.id.slice(selectedPrompt.scene.id.length + 1),
+            })}>核对选包、机位与本镜输入</Link>
+          </p>
+          {selectedPrompt.shot.text ? <>
+            {selectedPrompt.shot.promptPath && <Link to={`/file/${encodeURIComponent(selectedPrompt.shot.promptPath)}`}>提示词原文</Link>}
+            <div className="markdown-view"><div className="code-block-wrapper"><pre aria-label="视频 prompt"><code>{renderHighlightedLines(selectedPrompt.shot.text)}</code></pre></div></div>
+            {!!selectedPrompt.shot.refs?.length && <InputFiles files={selectedPrompt.shot.refs} />}
+          </> : <p className="workflow-note">{selectedPrompt.shot.problem || "尚未绑定正式输入"}</p>}
           <RendersPanel takes={current?.renders?.[selectedPrompt.shot.id]} onJudged={() => setRefresh(value => value + 1)} />
-          {selectedPrompt.shot.refs?.length ? <PackPanel pack={current?.packs?.[selectedPrompt.shot.id]} />
-            : <p className="workflow-note">这条 prompt 由旧版编译器生成，没有参考资料；重新编译后列出。</p>}
         </article> : promptScenes.filter(scene => !selectedScene || scene.id === selectedScene).map(scene => <section key={scene.id} aria-label={`场次 ${scene.id}`}>
           <h3>{scene.id} · {sceneLabel(scene.id)}</h3>
           {selectedScene && <nav className="workflow-scene-tabs" role="tablist" aria-label="场次视图">
@@ -261,7 +262,7 @@ export function EpisodeWorkflowPage({ dramaPath, title, reviewEpisode }: { drama
             onJudged={() => setRefresh(value => value + 1)} />
           : <ol className="workflow-shot-list">{scene.shots.map(shot => <li key={shot.id}>
             <Link to={shotHref({ scene: scene.id, shot: shot.id })}>{shot.id}</Link>
-            <span>{promptSummary(shot.text)}{current?.renders?.[shot.id]?.length ? ` · 已生成 ${current.renders[shot.id].length} 条` : ""}</span>
+            <span>{shot.problem || promptSummary(shot.text)}{current?.renders?.[shot.id]?.length ? ` · 已生成 ${current.renders[shot.id].length} 条` : ""}</span>
           </li>)}</ol>}
         </section>)}
         {!module.content.scenes?.length && <p>尚无编译结果。</p>}

@@ -1,3 +1,4 @@
+import { PageNavigation } from "./PageNavigation";
 /** ShopItemsPage：一部剧的商店货单（follow-up 316）。
  *
  * 左边出售方（建筑商店、商人 NPC、Roshan 掉落），点开右边是它的物品格（缩略图、中英文名、价格、合成路线）；
@@ -91,7 +92,7 @@ export function ShopItemsPage(): JSX.Element {
   }, [params, setParams]);
 
   const dramaName = drama.slice(drama.lastIndexOf("/") + 1);
-  if (!drama) return <section className="shop-items"><p className="shop-muted">没有指定剧。请从资产总览或地图资产页点「🛒 商店货单」。</p></section>;
+  if (!drama) return <section className="shop-items"><p className="shop-muted">没有指定剧。请从地图资产页点「🛒 商店货单」。</p></section>;
   if (error) return <section className="shop-items"><h1>商店货单</h1><p role="alert">读取失败：{error}</p><button type="button" onClick={load}>重新加载</button></section>;
   if (!data) return <section className="shop-items"><p role="status">加载商店货单…</p></section>;
   if (!data.source) return <section className="shop-items"><h1>商店货单 <span className="shop-muted">{dramaName}</span></h1><p className="shop-muted">本剧还没有商店货单（`2_世界观人设/props/shop_items.json`）。</p></section>;
@@ -106,11 +107,11 @@ export function ShopItemsPage(): JSX.Element {
           {data.note ? <p className="shop-muted">{data.note}</p> : null}
           {data.error ? <p role="alert">{data.error}</p> : null}
         </div>
-        <input type="search" className="asset-overview-search" placeholder="跨全部出售方找物品：p157、净化药水、Clarity" value={query}
+        <input type="search" className="shop-search" placeholder="跨全部出售方找物品：p157、净化药水、Clarity" value={query}
           onChange={e => setQuery(e.target.value)} aria-label="查找物品" />
       </header>
       <div className="shop-items-layout">
-        <nav className="shop-sellers" aria-label="出售方">
+        <PageNavigation><nav className="shop-sellers" aria-label="出售方">
           {data.sellers.map(s => (
             <button key={s.key} type="button" aria-current={!searching && s.key === seller?.key ? "page" : undefined}
               onClick={() => { setQuery(""); update({ seller: s.key }); }}>
@@ -119,7 +120,7 @@ export function ShopItemsPage(): JSX.Element {
               <small>{s.where}</small>
             </button>
           ))}
-        </nav>
+        </nav></PageNavigation>
         <main className="shop-items-main">
           {searching ? <h2>查找「{query.trim()}」 · {shown.length} 件</h2> : seller ? (
             <header className="shop-seller-header">

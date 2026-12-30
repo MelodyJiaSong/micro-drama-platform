@@ -142,7 +142,7 @@ export function Reader({ knownPaths, onSaved }: ReaderProps): JSX.Element {
   const isPromptLab = path.startsWith("prompt_lab/");
 
   const showRegenPanel =
-    projectInfo !== null && projectInfo.stage !== null && !isImage;
+    projectInfo?.type === "development" && projectInfo.stage !== null && !isImage;
 
   const onPin = async (pair: { itemId: string; rawQuestionLine: string; rawAnswerLine: string }): Promise<void> => {
     if (!projectInfo || !projectInfo.stage) return;
@@ -248,7 +248,7 @@ export function Reader({ knownPaths, onSaved }: ReaderProps): JSX.Element {
         <RegeneratePanel
           projectType={projectInfo.type}
           projectName={projectInfo.name}
-          stageId={mapFolderToStageId(projectInfo.stage)}
+          stageId={projectInfo.stage}
         />
       ) : null}
       {editing && !isImage ? (
@@ -340,10 +340,6 @@ function parseProjectFromPath(path: string | null): ProjectInfo | null {
     };
   }
   return null;
-}
-
-function mapFolderToStageId(folder: string | null): string | null {
-  return folder;
 }
 
 function extractPinnedIds(content: string): Set<string> {

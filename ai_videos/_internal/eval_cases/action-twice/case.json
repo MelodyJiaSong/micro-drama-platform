@@ -1,0 +1,22 @@
+{
+  "id": "action-twice",
+  "label": "只拿一次的东西怎么拿了两次？",
+  "rule": "提取前镜已完成动作与后镜从头开始动作。动作名完全相同就拦截。",
+  "summary": "两镜连续记录一次领取号码牌，明示只能领一次。",
+  "controls": 2,
+  "files": 7,
+  "before": {
+    "image": "before/prompt.png",
+    "title": "调整前",
+    "prompt": "单次领取，不可回放。前镜已完成取牌。后镜再次从头做取牌。",
+    "verdict": "未通过",
+    "evidence": "后镜重新拿同一张牌。"
+  },
+  "after": {
+    "image": "after/prompt.png",
+    "title": "调整后",
+    "prompt": "单次领取，不可回放。前镜已完成取牌。后镜再次从头做读号。",
+    "verdict": "通过",
+    "evidence": "拿到牌后开始读号码。"
+  }
+}

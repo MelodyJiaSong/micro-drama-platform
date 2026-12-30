@@ -3,7 +3,7 @@ from tools.media_audio import run_manifest
 def cast_audio(k):
  i,name,text=cases[k];folder=cache/k
  if take(k):return
- if (folder/'ticket.json').exists():
+ if recorded(folder/'ticket.json'):
   try:
    a=status(read(folder/'ticket.json')['request_id'])
    save(folder/'recheck.json',a)

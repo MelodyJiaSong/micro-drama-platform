@@ -1,23 +1,5 @@
 # -*- coding: utf-8 -*-
-"""人物卡的建立视频（turntable）出片：卡里 turntable prompt + 立绘（+ 叫声参考录音）→ 即梦「全能参考」。任一部剧通用。
-
-prompt 在卡里（`## turntable 说明` 的 ```text 块，首行 `{卡目录}_turntable`；szzl 由 `tools/gen_turntables_szzl.py` 生成），
-本文件只负责出片；画幅与时长读该块的「比例：画幅 X:Y，时长 N 秒」（或「画幅: X:Y ｜ 时长: Ns」）行，落盘名 ＝ 首行。
-走 `dreamina multimodal2video` 而不是 image2video：非人生物要挂**声音参考**（卡里 `## 叫声设计` + `ref/audio/*.mp3`），只有全能参考收音频。
-
-`参考:` 行按上传顺序把 `=>@` 填成 `@图片1 / @音频1…`（正本卡里仍是裸 `=>@`，只在提交时填号）。
-立绘之后可紧跟随身道具 `p{N}_…`，上传它的锚点图（`@图片2…`；dota_yingxiong follow-up 071 斧王巨斧 p30）。
-立绘缺失时依次退：views 锚点正面帧（`gen_char_images.anchor_frame`）→ 从文件夹里最新的原始建立视频 0.5 s 处截一帧。
-新片落盘后，同一文件夹里旧的原始建立视频挪进 `ai_videos/_deleted/`（与 webapp 软删同一处），webapp 始终只看到一条。
-
-用法（仓库根目录；一般经 `tools/char_assets.py` 调用）：
-    python tools/gen_turntable_videos.py --drama shengji_zhilu --only m2 --dry-run
-    python tools/gen_turntable_videos.py --drama shengji_zhilu --only m2
-    python tools/gen_turntable_videos.py --drama shengji_zhilu --cry --force
-    python tools/gen_turntable_videos.py --drama shengji_zhilu --harvest     # 把超时没收回的任务收回来
-纪律：串行（即梦并发上限）；一部剧同时只许一个进程出片（`.char_assets.lock`，2026-09-30 两会话同出 c25–c34、互相覆盖）；
-提交即记账（`.turntable_jobs.json`），账里同卡还有在途 / 已成未收的任务就收那一条、不重提；下载先写 `.part` 再改名。
-"""
+"""核对人物建立视频所需素材，或按既有任务号补收。此入口不创建视频。"""
 from __future__ import annotations
 
 import argparse
@@ -43,9 +25,6 @@ DELETED = REPO / "ai_videos" / "_deleted"
 from tools.service_request import RequestLog
 LOG_TARGET: Path | None = None
 CLI = Path.home() / "bin" / "dreamina.exe"
-# seedance2.5：CLI 帮助没列、服务端收（2026-09-30 实测，4–30 s）；会员账号 priority 7、零排队，80 分 / 条
-MODELS = ("seedance2.5", "seedance2.0", "seedance2.0fast", "seedance2.0_vip", "seedance2.0fast_vip")
-RESOLUTION = "720p"
 FRONT_S = 0.5
 POLL_EVERY = 10
 POLL_MAX = 1200
@@ -288,33 +267,6 @@ def pending(chars: Path, name: str) -> str | None:
     return None
 
 
-def one(d: Path, dry: bool, model: str) -> str:
-    stem, imgs, audio, prompt, ratio, dur = job(d)
-    head = f"{stem}.mp4 ← {[i.name for i in imgs]} + {[a.name for a in audio]} · {ratio} · {dur}s · {model} · {len(prompt)} 字"
-    if dry:
-        print(f"  [dry] {head}\n{prompt}\n")
-        return "dry"
-    if sid := pending(chars_root(d), d.name):
-        print(f"  {d.name}: 账里有在途任务 {sid[:8]}，等它（不重提）", flush=True)
-        return wait(sid, d, stem)
-    args = ["multimodal2video"]
-    for i in imgs:
-        args += ["--image", str(i)]
-    for a in audio:
-        args += ["--audio", str(a)]
-    args += [f"--prompt={prompt}", f"--duration={dur}", f"--ratio={ratio}", f"--video_resolution={RESOLUTION}",
-             f"--model_version={model}", "--poll=0"]
-    sub = cli(*args, timeout=600, target=d) or {}
-    sid = sub.get("submit_id") if isinstance(sub, dict) else None
-    if not sid or sub.get("gen_status") == "fail":
-        return f"提交失败：{str(sub)[:300]}"
-    ledger(chars_root(d), sid, d.name)
-    q = (cli("query_result", f"--submit_id={sid}", timeout=120, target=d) or {}).get("queue_info") or {}
-    print(f"  {d.name}: 已提交 {sid[:8]}（{head}）· priority {q.get('priority')} · 排第 {q.get('queue_idx')} / {q.get('queue_length')}",
-          flush=True)
-    return wait(sid, d, stem)
-
-
 def harvest(chars: Path, only: list[str] | None = None, force: bool = False) -> None:
     """收回超时 / 下载断线的任务。`--force --only` 时连已有旧片的卡也收（重出后下载断线，旧片还占着文件名；
     dota_yingxiong follow-up 066 实测 m2），收回后旧片照常挪进 _deleted/。"""
@@ -343,33 +295,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--drama", required=True, help="相对 ai_videos/，如 shengji_zhilu")
     ap.add_argument("--only", default="", help="逗号分隔的卡号，如 m2,c12")
-    ap.add_argument("--cry", action="store_true", help="所有带 `## 叫声设计` 的卡")
-    ap.add_argument("--force", action="store_true", help="已有建立视频也重出（旧的挪进 ai_videos/_deleted/）")
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--harvest", action="store_true")
-    ap.add_argument("--model", default="seedance2.5", choices=MODELS,
-                    help="默认 seedance2.5（会员 priority 7、零排队）；普通 seedance2.0 实测排队 3 万位、几乎不动")
+    ap.add_argument("--harvest", action="store_true", required=True, help="只收回已登记任务")
     args = ap.parse_args()
     chars = chars_dir(args.drama)
     LOG_TARGET = chars
-    if args.harvest:
-        harvest(chars, [s for s in args.only.split(",") if s], args.force)
-        return 0
-    only = [s for s in args.only.split(",") if s]
-    if not only and not args.cry:
-        raise SystemExit("给 --only 或 --cry（不许一把全出；全剧补齐走 tools/char_assets.py）")
-    dirs = todo(chars, only, args.cry, args.force or args.dry_run)
-    if not dirs:
-        print("范围里没有要出的卡（都已有建立视频，或缺 turntable 块）")
-        return 0
-    bad = 0
     with DramaLock(chars):
-        for d in dirs:
-            res = one(d, args.dry_run, args.model)
-            if res != "dry":
-                print(f"  {d.name}: {res}", flush=True)
-            bad += not (res.startswith("OK") or res == "dry")
-    return 1 if bad else 0
+        harvest(chars, [s for s in args.only.split(",") if s])
+    return 0
 
 
 if __name__ == "__main__":

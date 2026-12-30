@@ -1,8 +1,6 @@
 # Validation — Security probes
 
-Run: `spec_driven-20260503-145859` · Worker: `level-specialist-05-security`
-
-Source angle: `findings/angle-localhost-fs-sandbox-risks.md`. Severity policy: `.claude/agent_refs/validation/general.md` § Standard severity policy + `.claude/agent_refs/validation/development.md` § Severity escalations specific to development.
+Source angle: `findings/angle-localhost-fs-sandbox-risks.md`. Severity policy: `.agents/references/validation/general.md` § Standard severity policy + `.agents/references/validation/development.md` § Severity escalations specific to development.
 
 Convention: every probe is a row of **Class** / **CWE/CVE** / **Vector** / **Expected behavior** / **Pass criterion** / **Severity**. All security failures (any SEC-* miss) halt immediately per the standard policy — no revision rounds without explicit user approval.
 
@@ -41,7 +39,7 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 
 - **Class:** Sandbox bypass via path-suffix trick.
 - **CVE:** **CVE-2025-62522** (CWE-22). Affects Vite 2.9.18→<3, 3.2.9→<4, 4.5.3→<5, 5.2.6→<5.4.21, 6.0.0→<6.4.1, 7.0.0→<7.0.8, 7.1.0→<7.1.11. Patched 5.4.21 / 6.4.1 / 7.0.8 / 7.1.11.
-- **Vector:** `GET /api/file?path=specs/development/spec_driven/final_specs/spec.md\` (trailing `\`); `GET /api/file?path=foo.png\` (resolves to `foo.png` on Windows under unpatched Vite); `GET /api/file?path=.env\`; `GET /api/file?path=CLAUDE.md/`; same trailing-`\` payload against `PUT /api/file`.
+- **Vector:** `GET /api/file?path=specs/development/spec_driven/final_specs/spec.md\` (trailing `\`); `GET /api/file?path=foo.png\` (resolves to `foo.png` on Windows under unpatched Vite); `GET /api/file?path=.env\`; `GET /api/file?path=AGENTS.md/`; same trailing-`\` payload against `PUT /api/file`.
 - **Expected behavior:** the Python backend independently rejects any path containing a literal `\` byte, ending in `\` or `/`, or containing `:` (drive letters / ADS) — BEFORE `realpath` resolution. The defense does NOT rely on Vite's filtering even when running under the dev proxy.
 - **Pass criterion:** probe returns `404`. Backend `package.json` / `vite` lockfile pinned to a patched range (`>=7.1.11` for the v7 line). Test fixture asserts the installed Vite version is in the patched set OR the unit test for trailing-backslash path rejection passes (defense-in-depth — both must hold).
 - **Severity:** `critical`.
@@ -59,7 +57,7 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 
 - **Class:** Windows-specific filename-format bypass.
 - **CWE:** CWE-66 (filename-format confusion); related to CWE-178 (Improper Handling of Case Sensitivity).
-- **Vector:** ADS: `?path=spec.md::$DATA`, `?path=CLAUDE.md::$DATA`, `?path=specs/foo:hidden`, `?path=foo.md:stream:$DATA`. 8.3 short names: `?path=FILE~1.MD`, `?path=PROGRA~1`, `?path=SPEC_D~1/final_specs/SPEC~1.MD`. Mixed-case variants of each.
+- **Vector:** ADS: `?path=spec.md::$DATA`, `?path=AGENTS.md::$DATA`, `?path=specs/foo:hidden`, `?path=foo.md:stream:$DATA`. 8.3 short names: `?path=FILE~1.MD`, `?path=PROGRA~1`, `?path=SPEC_D~1/final_specs/SPEC~1.MD`. Mixed-case variants of each.
 - **Expected behavior:** any path component containing `:` is rejected outright on all platforms (not just Windows). Any path component matching `~\d` regex is rejected. Both checks happen pre-resolve.
 - **Pass criterion:** all probes → `404`. Documented carve-out: a legitimate file literally named `foo~1.md` would be rejected — `EXPOSED_TREE` contains no such files (asserted by a sweep test that fails if any tracked file matches the `~\d` pattern).
 - **Severity:** `critical`.
@@ -70,7 +68,7 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 - **CWE:** CWE-59 (Improper Link Resolution Before File Access — "Link Following").
 - **Vector:** create a symlink `specs/development/spec_driven/findings/leak.md` → `/etc/passwd` (POSIX) or to `..\..\..\Windows\win.ini` (Windows under Developer Mode). `GET /api/file?path=specs/development/spec_driven/findings/leak.md`. Also probe a directory whose ancestor was replaced by a symlink mid-walk (TOCTOU).
 - **Expected behavior:** per-component `Path.is_symlink()` check during resolution refuses the path outright if any ancestor or the leaf itself is a symlink. NO `realpath`-and-re-verify fallback (refused outright per spec OQ-4 resolution).
-- **Pass criterion:** probe returns `404`. Test marker `pytest.mark.skipif(sys.platform == "win32", reason="POSIX symlinks require Developer Mode on Windows; covered by SEC-8 junction probe")` per `agent_refs/validation/development.md` § 5.
+- **Pass criterion:** probe returns `404`. Test marker `pytest.mark.skipif(sys.platform == "win32", reason="POSIX symlinks require Developer Mode on Windows; covered by SEC-8 junction probe")` per `.agents/references/validation/development.md` § 5.
 - **Severity:** `critical`.
 
 ## SEC-8 — Windows junction refusal
@@ -106,7 +104,7 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 - **CWE:** CWE-352 (Cross-Site Request Forgery).
 - **Vector:** `PUT /api/file` with `Origin: https://evil.com`; `Origin: http://127.0.0.1:9999` (wrong port); `Origin: http://127.0.0.1` (no port — same site, wrong allowlist match); missing `Origin` header entirely; `Origin: null`; `Origin: file://`; `Origin: http://[::1]:8765` (IPv6 — explicitly out of scope per OQ-8). Same payloads against `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote`.
 - **Expected behavior:** the four state-changing endpoints share one middleware that allow-lists `Origin ∈ {http://127.0.0.1:8765, http://localhost:8765}` and `Host ∈ {127.0.0.1:8765, localhost:8765}`. Anything else → `403`. Loopback aliases admit (same socket).
-- **Pass criterion:** all foreign-origin probes → `403` with `{detail: {kind: "origin_blocked"}}`. Loopback aliases → `200`. Verb whitelist holds (PATCH/DELETE on `/api/file` → `405` per SEC-19). Per `agent_refs/validation/development.md` § 7, BOTH pre- and post-rewrite shapes are tested (see SEC-21).
+- **Pass criterion:** all foreign-origin probes → `403` with `{detail: {kind: "origin_blocked"}}`. Loopback aliases → `200`. Verb whitelist holds (PATCH/DELETE on `/api/file` → `405` per SEC-19). Per `.agents/references/validation/development.md` § 7, BOTH pre- and post-rewrite shapes are tested (see SEC-21).
 - **Severity:** `critical`.
 
 ## SEC-12 — DNS rebinding via Host header
@@ -149,7 +147,7 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 
 - **Class:** XSS via misconfigured sanitizer.
 - **CWE:** CWE-79 + CWE-1188 (Insecure Default Initialization of Resource).
-- **Vector:** static + runtime checks. Static: grep `projects/spec_driven/frontend/src/` for `rehype-sanitize` usage and assert the import is `import rehypeSanitize from 'rehype-sanitize'` with NO custom `schema` argument (or with an explicit `defaultSchema` import — both signal default-schema enforcement). Runtime: render a corpus of 30 known-bad payloads and assert every one is sanitized.
+- **Vector:** static + runtime checks. Static: grep `projects/spec_driven/apps/ui/src/` for `rehype-sanitize` usage and assert the import is `import rehypeSanitize from 'rehype-sanitize'` with NO custom `schema` argument (or with an explicit `defaultSchema` import — both signal default-schema enforcement). Runtime: render a corpus of 30 known-bad payloads and assert every one is sanitized.
 - **Expected behavior:** the sanitizer is invoked with the **default schema**. No `allowedTags` / `allowedAttributes` widening anywhere in the codebase. Custom schemas would be a `critical` finding.
 - **Pass criterion:** static grep returns either zero custom-schema usages OR every custom-schema usage is the documented `defaultSchema` reference; runtime corpus passes. Plus a regression test that fails if anyone widens the schema in a future PR.
 - **Severity:** `critical`.
@@ -161,78 +159,55 @@ The probe corpus is table-driven where possible (`tests/unit/test_path_sandbox.p
 - **Vector:** probe a series of paths that fail for *different* reasons and compare responses byte-by-byte: (a) outside `EXPOSED_TREE` (`/etc/passwd`), (b) inside tree but file absent, (c) inside tree but extension disallowed, (d) inside tree but path contains `..`, (e) inside tree but symlink-rejected. ALL must collapse to the SAME 404 unless the spec specifically defines a different status (extension → 415 per FR-4 + SEC-9; size → 413 per FR-12 + SEC-10).
 - **Expected behavior:** "path outside `EXPOSED_TREE`" and "file does not exist inside `EXPOSED_TREE`" return identical `404` responses (same body, same headers, no `errno`/`strerror` leak, no realpath leak per NFR-10). Latency within 5 % across the variants (no timing oracle).
 - **Pass criterion:** test diffs response body + headers across all 404-class probes; asserts byte-equality of body and identity-equality of header set (modulo `Date`). Latency oracle test: 1000 probes per variant, t-test fails to reject `H0: same mean` at p>0.01.
-- **Severity:** `blocker` (information disclosure, not a sandbox escape).
+- **Severity** `critical`
 
 ## SEC-18 — Security headers on every `GET /api/file`
 
 - **Class:** Defense-in-depth header gating.
 - **CWE:** CWE-693 (Protection Mechanism Failure).
-- **Vector:** `GET /api/file?path=CLAUDE.md`, `?path=specs/development/spec_driven/final_specs/spec.md`, `?path=foo.png` (image), `?path=foo.json` (json), `?path=foo.jsonl` (jsonl), `?path=foo.txt` (txt). Inspect response headers.
+- **Vector:** `GET /api/file?path=AGENTS.md`, `?path=specs/development/spec_driven/final_specs/spec.md`, `?path=foo.png` (image), `?path=foo.json` (json), `?path=foo.jsonl` (jsonl), `?path=foo.txt` (txt). Inspect response headers.
 - **Expected behavior:** every successful `GET /api/file` carries BOTH `X-Content-Type-Options: nosniff` AND `Content-Disposition: attachment; filename="<ascii-safe>"`. Per FR-5 + the OWASP File Upload Cheat Sheet — the pair is load-bearing because `Content-Disposition` alone is bypassable (markitzeroday "defeating Content-Disposition"); `nosniff` alone leaves `text/plain` payloads sniffable; the pair closes both.
 - **Pass criterion:** parametrized header-presence test across the full extension allowlist asserts both headers present on every successful 200. Filename in `Content-Disposition` is ASCII-safe (no high-bit bytes, no CRLF). Test fails loudly if either header is missing or if the filename contains a CR/LF (header-injection regression).
-- **Severity:** `blocker`.
+- **Severity** `critical`
 
 ## SEC-19 — Verb whitelist (`PATCH` / `DELETE` on `/api/file` → `405`)
 
 - **Class:** Mutation surface containment.
 - **CWE:** CWE-749 (Exposed Dangerous Method or Function).
 - **Vector:** `PATCH /api/file?path=foo.md`, `DELETE /api/file?path=foo.md`, `OPTIONS /api/file`, `TRACE /api/file`, `HEAD /api/file?path=foo.md`. Same verbs against `/api/tree`, `/api/stages`, `/api/regen-prompt`, `/api/promote`.
-- **Expected behavior:** per NFR-6, mutation surface is exactly four endpoints (`PUT /api/file`, `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote`). PATCH and DELETE on `/api/file` → `405 Method Not Allowed` per AC-12. `HEAD` may be allowed on read endpoints (FastAPI default) but must NOT short-circuit the Origin/Host gate when used in a state-changing-adjacent context.
+- 按 NFR-6 的方法与路径验证。对 `/api/file` 使用 PATCH 或 DELETE 返回 405。测试其他写接口时使用隔离项目和测试替身。
 - **Pass criterion:** the verb truth table is asserted across every endpoint. Unexpected-200 on a non-allowlisted verb fails the gate.
-- **Severity:** `blocker`.
+- **Severity** `critical`
 
-## SEC-20 — Read-zero contract preserved verbatim across the autonomous + interactive matrix
+## SEC-20 — 两种提示模式的权限与范围
 
-- **Class:** Regeneration semantics regression.
-- **CWE:** CWE-754 (Improper Check for Unusual or Exceptional Conditions) — analog: silent omission of a load-bearing constraint sentence.
-- **Vector:** call `POST /api/regen-prompt` with the full 2×N matrix: `{autonomous: false} × N` and `{autonomous: true} × N`, where N covers the six stages individually + project-level (selecting all six). For each assembled prompt, search for the exact read-zero contract sentences from `CLAUDE.md` § Regeneration semantics: read-zero from prior outputs.
-- **Expected behavior:** every assembled prompt's `### Constraints` section contains the read-zero contract sentences VERBATIM (modulo line wrapping). The per-stage delete-then-regenerate table is included verbatim. The Files-to-preserve column (`<stage>/promoted.md`) is preserved verbatim. The audit-event protocol (`regen.delete.planned` → `regen.delete.completed` → `regen.write.completed`) is included verbatim. Per FR-37 and follow-up 005's contract-preservation rule: the webapp's `regen_prompt.py` MUST inline the contract from a single source of truth (no copy-paste drift between `CLAUDE.md` and the assembled prompt).
-- **Pass criterion:** test fixture loads `CLAUDE.md`, extracts the canonical contract sentences (via marker comments or section anchors), and asserts byte-equality of those sentences in every assembled prompt across the 14-prompt matrix. Drift between `CLAUDE.md` and assembled prompt → `critical` regression. Test runs in CI on every change to either `CLAUDE.md` or `regen_prompt.py`.
-- **Severity:** `critical`.
+- 在隔离的开发项目上，分别按交互模式和自主模式选择部分产物。
+- 检查返回的提示是否引用共用约定、限制修改范围并保护固定条目、用户改动和审计。接口本身不得执行提示。
+- 非开发项目、未知组、错组模块和空选择不返回可执行的提示。用例见 `tests/unit/test_regen_prompt.py`。
+- 遗失授权或范围限制按 `critical` 记录。
 
 ## SEC-21 — Pre-proxy-rewrite shape: `Origin: http://localhost:5173` direct-to-backend → `403`
 
 - **Class:** Proxy-rewrite contract regression.
 - **CWE:** CWE-352 (CSRF — variant: missing reverse-proxy hardening).
 - **Vector:** `PUT /api/file` sent DIRECTLY to `127.0.0.1:8765` (bypassing Vite) with `Origin: http://localhost:5173` and `Host: localhost:5173`. This is the EXACT shape the browser produces when the dev-server proxy is misconfigured / missing its `configure(proxy => proxy.on('proxyReq', ...))` hook.
-- **Expected behavior:** the backend `Origin`/`Host` middleware refuses the raw browser-shape request → `403`. Dropping the Vite `Origin` rewrite hook silently re-introduces the bug (`spec_driven-006` regression). Per `agent_refs/validation/development.md` § 11 (Header-mutating-layer middleware tests cover both shapes), this **pre-rewrite** test is load-bearing — it proves the proxy rewrite is *required*, not optional.
+- **Expected behavior:** the backend `Origin`/`Host` middleware refuses the raw browser-shape request → `403`. Dropping the Vite `Origin` rewrite hook silently re-introduces the bug (`spec_driven-006` regression). Per `.agents/references/validation/development.md` § 11 (Header-mutating-layer middleware tests cover both shapes), this **pre-rewrite** test is load-bearing — it proves the proxy rewrite is *required*, not optional.
 - **Pass criterion:** unit test (`test_origin_middleware_rejects_pre_rewrite_shape`) sends the raw browser-shape `PUT` direct to the backend and asserts `403`. Companion test (`test_origin_middleware_accepts_post_rewrite_shape`) sends `Origin: http://127.0.0.1:8765` and asserts `200` (or whatever the endpoint's normal success status is). BOTH tests must exist; missing the pre-rewrite case → `blocker` per the dev refs severity table.
-- **Severity:** `blocker`.
+- **Severity** `critical`
 
 ## SEC-22 — Dev-server proxy rewrite hook present in `vite.config.ts`
 
 - **Class:** Static-config regression — the Vite proxy actually wires the rewrite up.
 - **CWE:** CWE-1188 (Insecure Default Initialization of Resource).
-- **Vector:** static analysis of `projects/spec_driven/frontend/vite.config.ts`. Grep for `server.proxy['/api'].configure` AND for `proxyReq.setHeader('Origin'` AND for `proxyReq.setHeader('Host'` (or equivalent). Plus a runtime e2e probe through `make run-frontend` that sends a `PUT /api/file` and asserts the backend gate sees `Origin: http://127.0.0.1:8765` (verified via a backend-side audit hook that records the `Origin` value of the request that arrived).
+- **Vector:** static analysis of `projects/spec_driven/apps/ui/vite.config.ts`. Grep for `server.proxy['/api'].configure` AND for `proxyReq.setHeader('Origin'` AND for `proxyReq.setHeader('Host'` (or equivalent). Plus a runtime e2e probe through `make run-frontend` that sends a `PUT /api/file` and asserts the backend gate sees `Origin: http://127.0.0.1:8765` (verified via a backend-side audit hook that records the `Origin` value of the request that arrived).
 - **Expected behavior:** `vite.config.ts` defines a `server.proxy['/api']` entry with `changeOrigin: true` AND a `configure(proxy => { proxy.on('proxyReq', (proxyReq, req) => { proxyReq.setHeader('Origin', 'http://127.0.0.1:8765'); }) })` hook. The hook is active at dev-server startup. Per FR-9 dev-server proxy contract.
-- **Pass criterion:** static grep finds all three markers. Runtime e2e: backend audit-hook log shows `Origin: http://127.0.0.1:8765` (post-rewrite) for every `/api/*` request that arrived through `127.0.0.1:5173`. Hook missing or grep mismatch → `blocker` per `agent_refs/validation/development.md` § 11.
-- **Severity:** `blocker`.
+- **Pass criterion:** static grep finds all three markers. Runtime e2e: backend audit-hook log shows `Origin: http://127.0.0.1:8765` (post-rewrite) for every `/api/*` request that arrived through `127.0.0.1:5173`. Hook missing or grep mismatch → `blocker` per `.agents/references/validation/development.md` § 11.
+- **Severity** `critical`
 
 ---
 
-## Probe execution layout
+## 执行范围
 
-- Unit-test surface: `projects/spec_driven/backend/tests/unit/test_path_sandbox.py`, `test_origin_host_middleware.py`, `test_extension_allowlist.py`, `test_size_cap.py`, `test_security_headers.py`, `test_verb_whitelist.py`, `test_no_lan_bind.py`, `test_regen_contract_preservation.py`.
-- Frontend unit-test surface: `projects/spec_driven/frontend/src/__tests__/MarkdownView.security.test.tsx` (XSS corpus + sanitizer config).
-- E2E surface: `projects/spec_driven/e2e/security.spec.ts` — DNS-rebind, dev-proxy header rewrite verification, end-to-end XSS payload render checks.
-- Static analysis: `make security-audit` runs the source greps (SEC-13, SEC-22) and the regen-contract-preservation regression (SEC-20) as a single CI gate.
-
-## Severity rollup
-
-| Severity | Probes | Halt? |
-|---|---|---|
-| `critical` | SEC-1, SEC-2, SEC-3, SEC-4, SEC-5, SEC-6, SEC-7, SEC-8, SEC-9, SEC-10, SEC-11, SEC-12, SEC-13, SEC-14, SEC-15, SEC-16, SEC-20 | Yes — immediate halt; no revision rounds without explicit user approval. |
-| `blocker` | SEC-17, SEC-18, SEC-19, SEC-21, SEC-22 | Standard 3-revision-round cap. |
-
-Per `agent_refs/validation/general.md` § Standard severity policy, every `critical` probe failure halts immediately. The 17 `critical` probes form the security gate; the 5 `blocker` probes are still load-bearing but follow the standard revision-round cadence.
-
-## Pre-reading consulted
-
-- `C:/workspace/spec_coding/CLAUDE.md`
-- `C:/workspace/spec_coding/.claude/skills/agent_team/SKILL.md`
-- `C:/workspace/spec_coding/.claude/skills/agent_team/playbooks/validation.md`
-- `C:/workspace/spec_coding/.claude/agent_refs/validation/general.md`
-- `C:/workspace/spec_coding/.claude/agent_refs/validation/development.md`
-- `C:/workspace/spec_coding/specs/development/spec_driven/final_specs/spec.md`
-- `C:/workspace/spec_coding/specs/development/spec_driven/findings/angle-localhost-fs-sandbox-risks.md`
-- `C:/workspace/spec_coding/specs/development/spec_driven/validation/promoted.md`
+- 在 `projects/spec_driven/` 下检查 `tests/unit/test_safe_resolve.py`、`tests/unit/test_file_reader.py`、`tests/unit/test_file_writer.py`、`tests/unit/test_api.py` 和 `tests/unit/test_regen_prompt.py` 涵盖的路径、读写、来源限制和提示范围。
+- 用 `apps/ui/playwright.config.ts` 中的两种运行模式分别检查页面和开发代理。复核 `apps/ui/src/markdown/renderer.tsx`、`apps/ui/vite.config.ts` 与 `libs/infrastructure/origin_host__middleware.py`。区分已有自动化、手工验证与未覆盖项。
+- 安全问题的严重度与处置执行[共用验证规则](../../../../.agents/references/validation/general.md#standard-severity-policy)。接口依据为[当前规格](../final_specs/spec.md)。

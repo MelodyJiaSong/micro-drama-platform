@@ -74,3 +74,30 @@ def test_package_binds_file_role_and_destination(tmp_path: Path, use: str):
     (upload.parent / "extra.png").write_bytes(review.read_bytes())
     assert check()
 
+
+def test_video_pack_denies_registered_preview_with_or_without_legacy_bindings(tmp_path):
+    episode = tmp_path / 'episodes/ep03'
+    folder = episode / 'pack'
+    (folder / 'upload').mkdir(parents=True)
+    movie = tmp_path / 'walk.mp4'
+    movie.write_bytes(b'fixture')
+    original = folder / movie.name
+    upload = folder / 'upload/motion.mp4'
+    original.write_bytes(movie.read_bytes())
+    upload.write_bytes(movie.read_bytes())
+    manifest = dict(key='st22', refs=[dict(kind='video', src=movie.name, file=original.name,
+                    upload='upload/motion.mp4', key='walk', role='action')])
+    policy = policy_for(episode)
+    policy.parent.mkdir()
+    sha = fingerprint(movie)
+    registry = {'batchOnly': True, 'review': {sha: 'animatic.mp4'}, 'allowed': {}}
+    policy.write_text(json.dumps(registry))
+    assert inspect_pack(tmp_path, episode, folder, manifest)
+    registry['review'].clear()
+    registry['assets'] = {movie.name: dict(sha256=sha, upload=sha, use='motion', bindings=[['walk', 'action']])}
+    policy.write_text(json.dumps(registry))
+    assert inspect_pack(tmp_path, episode, folder, manifest)
+    registry['allowed'][sha] = ['motion']
+    policy.write_text(json.dumps(registry))
+    assert not inspect_pack(tmp_path, episode, folder, manifest)
+

@@ -4,7 +4,7 @@ out=w/'redrawn';out.mkdir(exist_ok=True)
 def split(key):
  src=folder/(key+'.png')
  chk=out/(key+'.json')
- if not src.exists() or chk.exists():return
+ if not src.exists() or recorded(chk):return
  tile=batches[key]
  im=np.asarray(Image.open(src).convert('RGB'),dtype=np.float32)
  H,W=im.shape[:2]
@@ -47,7 +47,7 @@ if __name__=='__main__':
    for g in range(0,len(f),96):proof(f[g:g+96],f'old{n}_{g}',8,156,88)
  else:
   with concurrent.futures.ThreadPoolExecutor(3)as pool:list(pool.map(split,batches))
-  a={f.stem:read(f)for f in out.glob('*.json')}
+  a={f.stem:read(f)for f in InternalArchive.glob(out,'*.json')}
   print(len(a),[(k,x['dims'],x['x'],x['y'])for k,x in a.items()if min(q[0]for q in x['tiles'].values())<740 or abs(x['y'][1]*2-x['dims'][1])>30 and len(x['y'])>2])
   if len(sys.argv)>2:
    group=list(sorted(k for k in a if int(k[-2:])in list(map(int,sys.argv[2:]))))

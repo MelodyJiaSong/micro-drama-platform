@@ -52,10 +52,9 @@ def test_empty_scene_and_navigation(folder: Path, client: TestClient) -> None:
     change(client, "approve", expected=409)
     change(client, "keep", "samples/one.png", expected=409)
     assert not (folder / LEDGER).exists()
-    for lazy in (0, 1):
-        tree = client.get("/api/tree", params={"lazy": lazy}).text
-        assert "/game-capture?drama=ai_videos%2Fdemo" in tree and "游戏素材库" in tree
-        assert "plan.json" not in tree
+    tree = client.get("/api/tree/branch", params={"path": DRAMA}).text
+    assert "/game-capture?drama=ai_videos%2Fdemo" in tree and "游戏素材库" in tree
+    assert "plan.json" not in tree
     assert client.get(API, params={**PARAMS, "scene": "G099"}).status_code == 404
 
 
@@ -377,7 +376,7 @@ def test_casting_is_optional_and_never_changes_review(folder: Path, tmp_path: Pa
 
 
 def test_path_scope_and_foreign_origin(folder: Path, client: TestClient) -> None:
-    for drama in ("../demo", "ai_videos/_shared", "ai_videos/demo/..", DRAMA + "/r01", "edu_videos/demo"):
+    for drama in ("../demo", "ai_videos/_shared", "ai_videos/demo/..", DRAMA + "/r01", "ai_videos/edu_videos/demo"):
         assert client.get(API, params={"drama": drama}).status_code == 404
     rev = read(client)["revision"]
     change = {**PARAMS, "action": "retake", "note": "外部请求", "revision": rev}

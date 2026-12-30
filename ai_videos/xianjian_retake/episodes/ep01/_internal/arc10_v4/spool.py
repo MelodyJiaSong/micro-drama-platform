@@ -4,10 +4,10 @@ sp.model=jm
 def process(k):
  try:
   if take(k):return True
-  if (cache/(k+'_el')/'ticket.json').exists():return False
+  if recorded(cache/(k+'_el')/'ticket.json'):return False
   return job(k)
  except Exception as e:print(k,str(e)[:100],flush=True);return False
-ks=[k for k in cases if int(k[:3])>=79 and k not in switch and not take(k) and not (cache/(k+'_el')/'ticket.json').exists()]
+ks=[k for k in cases if int(k[:3])>=79 and k not in switch and not take(k) and not recorded(cache/(k+'_el')/'ticket.json')]
 print('waiting',len(ks),flush=True)
 with ThreadPoolExecutor(4)as pool:
  for j in range(0,len(ks),12):

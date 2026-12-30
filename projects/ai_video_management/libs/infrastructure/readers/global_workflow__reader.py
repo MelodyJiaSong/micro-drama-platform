@@ -10,7 +10,7 @@ from typing import Any
 
 from libs.common.config_redaction import redact_config, redact_text
 from libs.common.global_workflow import CATALOG_PATH, GLOBAL_MAX_BYTES, source_identity
-from libs.common.global_source_projection import project_defaults
+from libs.common.global_source_projection import project_defaults, project_schema
 from libs.common.global_source_references import source_references
 from libs.infrastructure.daos.global_workflow__dao import GlobalSourceDao
 
@@ -30,7 +30,8 @@ class GlobalWorkflowReader:
                 break
             if parent.is_symlink() or getattr(parent, "is_junction", lambda: False)():
                 raise ValueError("linked source refused")
-        if candidate.resolve() != candidate or base not in candidate.resolve().parents:
+        resolved = candidate.resolve()
+        if resolved != candidate or base not in resolved.parents:
             raise ValueError("source outside registered root")
         return candidate
 
@@ -42,7 +43,8 @@ class GlobalWorkflowReader:
             raise ValueError("source exceeds read limit")
         return data
 
-    def catalog(self) -> tuple[list[dict[str, str]], list[GlobalSourceDao]]:
+    def catalog(self, *, only: str | None = None) -> tuple[list[dict[str, str]], list[GlobalSourceDao]]:
+        """Resolve one identity or the whole directory from the same current registry."""
         data = json.loads(self._bytes(CATALOG_PATH).decode("utf-8-sig"))
         numbers = data.get("source_numbers", {})
         if not isinstance(numbers, dict) or any(not isinstance(number, str) or not re.fullmatch(r"[1-9]\d*\.(?:0|[1-9]\d*)(?:\.[1-9]\d*)+", number) for number in numbers.values()):
@@ -59,11 +61,17 @@ class GlobalWorkflowReader:
             # Only canonical shared directories; never inspect private memory, auth or .env files.
             if ".." in pattern or pattern.startswith("/") or not source_identity(pattern, scope):
                 raise ValueError("unsafe discovery")
+            # Explicit registrations win over discovery. A direct link to a registered
+            # schema never needs to enumerate other directories, including user settings.
+            if only is not None and (only in records or not only.startswith(f"{scope}:")):
+                continue
             for path in sorted(base.glob(pattern)):
                 relative = path.relative_to(base).as_posix()
                 records.setdefault(f"{scope}:{relative}", {**discovery, "path": relative})
         entries = []
         for identity, source in records.items():
+            if only is not None and identity != only:
+                continue
             path, scope = source["path"], source.get("scope", "repo")
             try:
                 candidate = self._path(path, scope)
@@ -85,7 +93,7 @@ class GlobalWorkflowReader:
         return json.loads(self._bytes(CATALOG_PATH).decode("utf-8-sig")).get("formats", [])
 
     def source(self, identity: str) -> dict[str, Any]:
-        _, entries = self.catalog()
+        _, entries = self.catalog(only=identity)
         source = next((entry for entry in entries if entry.id == identity), None)
         if source is None:
             raise FileNotFoundError("unregistered global source")
@@ -99,7 +107,15 @@ class GlobalWorkflowReader:
             text = data.decode("utf-8-sig")
             suffix = Path(source.path).suffix
             redacted = False
-            if suffix in {".json", ".toml"}:
+            if (source.scope == "repo" and source.view == "schema"
+                    and re.fullmatch(r"tools/schemas/[a-z0-9-]+\.schema\.json", source.path)):
+                schema = json.loads(text)
+                if not isinstance(schema, dict) or schema.get("type") != "object":
+                    raise ValueError("invalid schema")
+                projected = project_schema(schema)
+                content = json.dumps(projected, ensure_ascii=False, indent=2)
+                format_, redacted = "json", projected != schema
+            elif suffix in {".json", ".toml"}:
                 value = json.loads(text) if suffix == ".json" else tomllib.loads(text)
                 content = json.dumps(redact_config(value), ensure_ascii=False, indent=2)
                 format_, redacted = "json", True

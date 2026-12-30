@@ -1,0 +1,56 @@
+{
+  "vision": "工程师看完能给现有的 LLM 裁判加一道双顺序审计，并知道稳定性为什么仍不等于正确性。",
+  "goals": [
+    {
+      "id": "g1",
+      "zh": "把两种展示顺序的胜负统一映射回固定候选身份，计算换序冲突率并正确处理平局和错误",
+      "en": "Map verdicts back to fixed candidate identities and compute order-conflict rate with correct tie and error handling"
+    },
+    {
+      "id": "g2",
+      "zh": "用完整配对中的非平局判决计算首位选择率，并解释它不是答案正确率",
+      "en": "Compute first-position selection rate from non-tie judgments in complete pairs and explain why it is not accuracy"
+    },
+    {
+      "id": "g3",
+      "zh": "为自己的评测增加双顺序审计、原始结果留痕和冲突或解析失败的人工升级路径",
+      "en": "Add dual-order auditing, raw-result logging and human escalation for conflicts or parse failures to an evaluation pipeline"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "zh": "六行中两场有效配对为五行，其中两行映射回身份后结论不同；换序冲突率是多少？tie 变成 model_1 算不算冲突？",
+      "en": "Five of six pairs are valid and two disagree after identity mapping. What is the conflict rate, and does tie-to-model_1 count?",
+      "answer": "2/5。算冲突；任一顺序 error 的整对排除并单独报告。"
+    },
+    {
+      "id": "q2",
+      "zh": "完整配对中有七条非平局判决，四条选择当前首位。首位选择率是多少？能否据此说客观正确率为 60%？",
+      "en": "Four of seven non-tie judgments in complete pairs choose the current first answer. What is the first-position rate, and does this imply 60% objective accuracy?",
+      "answer": "4/7。不能；没有人工标签或客观标准答案，位置选择不是正确性。"
+    },
+    {
+      "id": "q3",
+      "zh": "同一裁判两种顺序都选模型一，能否直接自动放行？",
+      "en": "A judge selects Model 1 in both orders. Is that enough for automatic approval?",
+      "answer": "不能。稳定只通过一致性检查；仍需任务相关的人工留出样本或客观检查验证正确性。"
+    },
+    {
+      "id": "q4",
+      "zh": "模型、提示词或评分规则变化后，旧审计结果还能直接沿用吗？",
+      "en": "Can an old audit be reused after the model, prompt or rubric changes?",
+      "answer": "不能。配置或数据分布变化后应重新运行审计。"
+    }
+  ],
+  "teach_back": "用自己的评测任务讲清：为什么跑两种顺序、怎样统一身份、两个指标各自的分母，以及冲突样本交给谁处理。",
+  "misconceptions": [
+    "换序改判的比例就是裁判错误率",
+    "换序稳定就等于判得正确",
+    "首位选择率的分母是答案对数量",
+    "error 可以算作后位置获胜或直接从所有指标静默删除",
+    "旧模型的公开结果可以直接代表当前所有模型"
+  ],
+  "human_test": "待三至五位工程师完成前测、盲看、后测和讲回来",
+  "audience": "需要评估开放式模型输出、熟悉接口与测试的工程师和开发者"
+}

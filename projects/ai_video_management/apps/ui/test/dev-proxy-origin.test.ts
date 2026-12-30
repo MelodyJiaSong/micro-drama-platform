@@ -69,6 +69,24 @@ describe("vite.config.ts /api proxy hook", () => {
     expect(forward(undefined)).not.toHaveBeenCalled();
   });
 
+  it("releases abandoned public asset streams, including late upstream responses", () => {
+    const handlers: Record<string, (...args: unknown[]) => void> = {};
+    options.configure?.({ on: (name: string, fn: (...args: unknown[]) => void) => { handlers[name] = fn; } } as never, options);
+    const asset = "/api/media?path=" + encodeURIComponent("ai_videos/_shared/_internal/public_assets/ENV026.glb");
+    const check = (url:string, destroyed:boolean, complete:boolean) => {
+      const stream = { destroy:vi.fn(), complete };
+      const reply = Object.assign(new EventEmitter(), { destroyed });
+      handlers.proxyRes(stream,{url},reply);
+      reply.emit("close");
+      reply.emit("close");
+      return stream.destroy;
+    };
+    expect(check(asset,false,false)).toHaveBeenCalledOnce();
+    expect(check(asset,true,false)).toHaveBeenCalledOnce();
+    expect(check(asset,false,true)).not.toHaveBeenCalled();
+    expect(check("/api/media?path=ai_videos/drama/view.png",false,false)).not.toHaveBeenCalled();
+  });
+
   it("closes an upstream SSE socket when its browser disconnects", () => {
     const handlers: Record<string, (...args: unknown[]) => void> = {};
     options.configure?.({ on: (name: string, fn: (...args: unknown[]) => void) => { handlers[name] = fn; } } as never, options);

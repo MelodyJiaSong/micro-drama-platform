@@ -2,15 +2,10 @@
 
 End-to-end and multi-component scenarios. Each `SYS-NN` boots one of the spec's runtime modes (`make run-prod` single-process, or `make run-frontend` Vite + backend), drives a real browser (Playwright) or shell harness against a real backend, and asserts on observable outcomes — rendered DOM, HTTP status, file contents on disk, and `events.jsonl` audit lines. Pure-shape unit tests live in `unit_tests.md`; this file owns the contracts that span layers.
 
-Pre-reading consulted (recorded for the run's `events.jsonl` `validation.started` event):
+共用约定见 [AGENTS.md](../../../../AGENTS.md) 和 [CONVENTIONS.md](../../../../CONVENTIONS.md)。
+Per `.agents/references/validation/development.md` move 1, **mode count = e2e profile count**: the spec advertises `make run-prod` (single-process at 8765) AND `make run-frontend` (Vite at 5173 proxying to 8765). Both modes are first-class targets in this file. SYS-16b in particular pins down the proxy contract per move 11 (header-mutating-layer middleware tests cover both shapes).
 
-- `C:/workspace/spec_coding/.claude/skills/agent_team/playbooks/validation.md`
-- `C:/workspace/spec_coding/.claude/agent_refs/validation/general.md`
-- `C:/workspace/spec_coding/.claude/agent_refs/validation/development.md`
-
-Per `agent_refs/validation/development.md` move 1, **mode count = e2e profile count**: the spec advertises `make run-prod` (single-process at 8765) AND `make run-frontend` (Vite at 5173 proxying to 8765). Both modes are first-class targets in this file. SYS-16b in particular pins down the proxy contract per move 11 (header-mutating-layer middleware tests cover both shapes).
-
-Per `agent_refs/validation/development.md` move 8, every UI render mode has its own e2e scenario opening a real triggering file — SYS-2..SYS-6 cover MarkdownView, QaView, JsonlView, CodeView, and ImagePlaceholder, with SYS-13 covering the ParseFallback Error Boundary path (move 9).
+Per `.agents/references/validation/development.md` move 8, every UI render mode has its own e2e scenario opening a real triggering file — SYS-2..SYS-6 cover MarkdownView, QaView, JsonlView, CodeView, and ImagePlaceholder, with SYS-13 covering the ParseFallback Error Boundary path (move 9).
 
 ## Notation
 
@@ -19,7 +14,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 - **Assertions** — what must be observably true on success.
 - **Spec refs** — FR / NFR / AC citations from `final_specs/spec.md` + `validation/acceptance_criteria.md`.
 - **Components exercised** — backend module(s) and frontend component(s) the scenario touches.
-- **Severity on failure** — per `agent_refs/validation/general.md` severity policy, with development.md escalations applied.
+- **Severity on failure** — per `.agents/references/validation/general.md` severity policy, with development.md escalations applied.
 
 `PORT_BACKEND = 8765`, `PORT_FRONTEND = 5173` throughout. All scenarios assert `consoleErrors == []` (no uncaught browser-side exceptions during the run) unless a SYS explicitly tolerates a known parse error (SYS-13).
 
@@ -28,9 +23,9 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 ### SYS-1 — Boot smoke under `make run-prod`
 
 **Setup.**
-- Fresh checkout, `make install` complete (backend deps in `.venv`, frontend bundle built into `projects/spec_driven/backend/static/`).
+- Fresh checkout, `make install` complete (backend deps in `.venv`, frontend bundle built into `projects/spec_driven/apps/api/static/`).
 - No prior `uvicorn` listener on `127.0.0.1:8765`.
-- Canonical fixture tree: at least one project under `specs/development/`, one under `projects/`, plus `CLAUDE.md` and `.claude/skills/agent_team/SKILL.md` populated.
+- Test with a development project, a separate non-development project and the shared context.
 
 **Action.**
 1. Run `make run-prod` in a background process; wait up to 5 s for the listener.
@@ -41,14 +36,14 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Assertions.**
 - `make run-prod` exits with code 0 from the launcher's foreground process when sent SIGTERM after the test (no spurious `KeyError` / `ImportError` at boot — boot-time exception in any service is `critical` per development.md).
-- `/api/tree` JSON has top-level shape `{type: "section", name, path, children: [...]}` with exactly two top-level sections named "Claude Settings & Shared Context" and "Projects".
+- `/api/tree` JSON has top-level shape `{type: "section", name, path, children: [...]}` with exactly two top-level sections named "Agent Conventions & Shared Context" and "Specs".
 - Each top-level section has at least one descendant `type: "file"` leaf (structural sanity assertion per development.md move 1).
 - Sidebar DOM in Playwright shows ≥1 leaf `<button>` under EACH top-level section (no empty-tree drift — the failure mode that hit `spec_driven-20260502-clean`).
 - No `Error` / `Failed to fetch` console messages during initial render.
 
 **Spec refs.** FR-1, FR-2, FR-3, FR-15, NFR-3, NFR-14, AC-3, AC-26, AC-28.
 
-**Components exercised.** `backend/main.py` launcher, `backend/libs/api_files.py` (tree), `backend/libs/safe_resolve.py`, `backend/static/index.html`, `frontend/src/components/Sidebar.tsx`, `frontend/src/components/App.tsx`.
+**Components exercised.** `apps/api/main.py` launcher, `libs/infrastructure/tree__reader.py` (tree), `libs/common/safe_resolve.py`, `apps/api/static/index.html`, `apps/ui/src/components/Sidebar.tsx`, `apps/ui/src/App.tsx`.
 
 **Severity on failure.** `critical` (boot-smoke failure in any service per development.md move 4).
 
@@ -77,7 +72,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-17, FR-19, FR-16, NFR-8, NFR-13, AC-4, AC-27.
 
-**Components exercised.** `backend/libs/api_files.py` (file read + sandbox), `frontend/src/components/MarkdownView.tsx`, `frontend/src/components/Breadcrumb.tsx`, `frontend/src/components/Sidebar.tsx` (collapse-to-current logic), react-markdown + rehype-sanitize + rehype-highlight.
+**Components exercised.** `apps/api/routes.py` (file read + sandbox), `apps/ui/src/markdown/renderer.tsx`, `apps/ui/src/components/Breadcrumb.tsx`, `apps/ui/src/components/Sidebar.tsx` (collapse-to-current logic), react-markdown + rehype-sanitize + rehype-highlight.
 
 **Severity on failure.** `blocker` (missing-e2e-for-render-mode would be `blocker` per development.md move 8; deep-link blank page would be `critical`).
 
@@ -105,7 +100,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-20, FR-35, AC-4, AC-25.
 
-**Components exercised.** `frontend/src/components/QaView.tsx`, `frontend/src/components/QaErrorBoundary.tsx`, `frontend/src/lib/parseQa.ts`.
+**Components exercised.** `apps/ui/src/components/QaView.tsx`, `apps/ui/src/components/QaErrorBoundary.tsx`, `apps/ui/src/lib/qaParser.ts`.
 
 **Severity on failure.** `critical` if deep-link renders blank (per development.md "latent render error on deep-link" row); `blocker` if Q/A blocks render but autonomous-form answers fall through.
 
@@ -115,8 +110,8 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Setup.**
 - `make run-prod` running.
-- Fixture: `.audit/adhoc_agents/2026-05-03/spec_driven-20260503-145859/events.jsonl` exists with ≥10 lines, including (a) well-formed JSON objects of varying depth and (b) at least one deliberately malformed line (e.g., trailing comma) appended by the test fixture.
-- File is in `EXPOSED_TREE` because `.audit/` is NOT — verify the path-sandbox refuses it. Use a JSONL fixture at an EXPOSED path instead: `specs/development/spec_driven/findings/sample_events.jsonl` (created by the test setup; deleted on teardown).
+- 使用隔离的开发项目，准备至少十条事件和一条格式错误的测试数据。
+- 在允许的目录生成 `specs/development/spec_driven/findings/sample_events.jsonl`。单独验证 `.audit/` 不可从文件接口读取。
 
 **Action.**
 1. Playwright deep-link to `/file/specs/development/spec_driven/findings/sample_events.jsonl`.
@@ -133,7 +128,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-4, FR-21, FR-24.
 
-**Components exercised.** `frontend/src/components/JsonlView.tsx`, per-line collapsible renderer.
+**Components exercised.** `apps/ui/src/markdown/JsonlView.tsx`, per-line collapsible renderer.
 
 **Severity on failure.** `blocker` (missing-e2e-for-render-mode per development.md move 8).
 
@@ -143,22 +138,22 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Setup.**
 - `make run-prod` running.
-- Fixture: `.claude/settings.json` (a real file in EXPOSED_TREE? — check. `.claude/settings.json` is NOT under `.claude/skills/**` or `.claude/agent_refs/**`; per FR-2 it is NOT in EXPOSED_TREE). Use a JSON file that IS exposed: e.g., `projects/spec_driven/backend/package.json` if one exists, otherwise `package.json`-style fixture under `projects/spec_driven/frontend/`.
+- Fixture in scope for CodeView: `projects/spec_driven/apps/ui/package.json`.
 
 **Action.**
 1. Playwright deep-link to a `.json` file inside `projects/spec_driven/`.
 2. Wait for `[data-render-mode="code"]`.
-3. Repeat for a `.yaml` file under the same project (e.g., `projects/spec_driven/frontend/playwright.config.yaml` if present, or a fixture).
+3. 对项目中的 YAML 测试样本做相同检查。
 
 **Assertions.**
 - Both `.json` and `.yaml` files render under `<pre class="code-view ...">` with a syntax-highlighting class (e.g., `hljs-string`, `hljs-keyword`).
 - Background palette is the dark fixed palette per FR-22 (intentional carve-out from the light-theme rule per NFR-16).
 - File-level pencil ✎ Edit toggle is present (FR-25).
-- Pin 📌 controls are NOT shown for individual lines in code mode (pinning targets atomic items in stages 2–5 only — FR-13's `stage_folder` allowlist).
+- 代码行不显示固定条目操作。允许的目录由 FR-13 指定。
 
 **Spec refs.** FR-22, FR-25, NFR-16, AC-4.
 
-**Components exercised.** `frontend/src/components/CodeView.tsx`, syntax-highlight bundle.
+**Components exercised.** `apps/ui/src/markdown/CodeView.tsx`, syntax-highlight bundle.
 
 **Severity on failure.** `blocker` (move 8).
 
@@ -184,7 +179,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-4, FR-8, FR-23, AC-4.
 
-**Components exercised.** `frontend/src/components/ImagePlaceholder.tsx`, `backend/libs/api_files.py` (415 path).
+**Components exercised.** `apps/ui/src/markdown/ImagePlaceholder.tsx`, `apps/api/routes.py` (415 path).
 
 **Severity on failure.** `blocker` (move 8).
 
@@ -216,7 +211,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-7, FR-7b, FR-25, FR-26, FR-27, FR-29, AC-7, AC-9.
 
-**Components exercised.** `backend/libs/api_files.py` (PUT path, atomic temp-file + `os.replace`), `frontend/src/components/Editor.tsx`, `frontend/src/components/EditorToolbar.tsx`.
+**Components exercised.** `apps/api/routes.py` (PUT path, atomic temp-file + `os.replace`), `apps/ui/src/components/Editor.tsx`, `apps/ui/src/components/Reader.tsx`.
 
 **Severity on failure.** `blocker` (acceptance criterion failure).
 
@@ -247,7 +242,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-7, FR-20, FR-30, AC-8.
 
-**Components exercised.** `frontend/src/components/QaView.tsx` (per-block editor state), `frontend/src/components/EditorToolbar.tsx` (mutual-exclusion gate), `backend/libs/api_files.py` (PUT).
+**Components exercised.** `apps/ui/src/components/QaView.tsx` (per-block editor state), `apps/ui/src/components/Reader.tsx` (mutual-exclusion gate), `apps/api/routes.py` (PUT).
 
 **Severity on failure.** `blocker`.
 
@@ -271,13 +266,13 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 - Inline `<div class="regen-prompt-block">` appears (NOT inside an inner `<details>`) with header bar containing "Assembled prompt" title, "Wrap" toggle (default ON), and a prominent **Copy** button. (FR-33d.)
 - The prompt body's first line is exactly `# EXECUTION MODE: INTERACTIVE` (FR-11a).
 - The prompt body inlines the full `revised_prompt.md` verbatim AND lists the follow-up filename in numerical order with its full body inlined (FR-11b, FR-11c).
-- The prompt body ends with a `### Constraints` section containing the read-zero contract verbatim from `CLAUDE.md` (FR-11e, FR-37).
+- The final `### Constraints` section limits changes to selected development outputs and protects existing work.
 - Clicking the Copy button: label flips to "Copied!" for ~1.5 s with `aria-live="polite"`; the clipboard contains the assembled prompt text exactly (Playwright `context.grantPermissions(['clipboard-read'])`); the button has a fixed `min-width` so the label flip does NOT shift the surrounding layout (measured via `getBoundingClientRect` on the toolbar).
 - No yellow warning banner is rendered (`bytes < 50 KB`).
 
 **Spec refs.** FR-10, FR-11, FR-12, FR-32, FR-33, FR-37, FR-41, AC-16, AC-18, AC-20.
 
-**Components exercised.** `backend/libs/regen_prompt.py`, `frontend/src/components/RegenPanel.tsx`, `frontend/src/components/RegenPromptBlock.tsx`, `frontend/src/components/CopyButton.tsx`.
+**Components exercised.** `libs/application/build_regen_prompt__query.py`, `apps/ui/src/components/RegeneratePanel.tsx`.
 
 **Severity on failure.** `blocker`.
 
@@ -303,7 +298,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-12, FR-33b, AC-19.
 
-**Components exercised.** `backend/libs/regen_prompt.py` (size policy), `frontend/src/components/RegenPanel.tsx` (banner rendering).
+**Components exercised.** `libs/application/build_regen_prompt__query.py` (size policy), `apps/ui/src/components/RegeneratePanel.tsx` (banner rendering).
 
 **Severity on failure.** `blocker`.
 
@@ -328,7 +323,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-12, FR-33c, AC-19.
 
-**Components exercised.** `backend/libs/regen_prompt.py` (413 path), `frontend/src/components/RegenPanel.tsx` (error banner).
+**Components exercised.** `libs/application/build_regen_prompt__query.py` (413 path), `apps/ui/src/components/RegeneratePanel.tsx` (error banner).
 
 **Severity on failure.** `blocker`.
 
@@ -358,7 +353,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-11, FR-34, AC-22, AC-23.
 
-**Components exercised.** `frontend/src/components/AutonomousToggle.tsx`, `frontend/src/lib/autonomousStore.ts`, `backend/libs/regen_prompt.py` (header selection).
+**Components exercised.** `apps/ui/src/components/RegeneratePanel.tsx`, `apps/ui/src/lib/autonomousMode.ts`, `libs/application/build_regen_prompt__query.py` (header selection).
 
 **Severity on failure.** `blocker`.
 
@@ -386,7 +381,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 
 **Spec refs.** FR-20, FR-24, NFR-3, AC-4, AC-25 (and development.md move 9 — error boundaries wrap parse-then-render).
 
-**Components exercised.** `frontend/src/components/QaErrorBoundary.tsx`, `frontend/src/components/ParseFallback.tsx`, `frontend/src/components/QaView.tsx`.
+**Components exercised.** `apps/ui/src/components/QaErrorBoundary.tsx`, `apps/ui/src/components/ParseFallback.tsx`, `apps/ui/src/components/QaView.tsx`.
 
 **Severity on failure.** `blocker` (the bug class that originated move 9).
 
@@ -402,7 +397,7 @@ Per `agent_refs/validation/development.md` move 8, every UI render mode has its 
 For each probe in the list below, issue an HTTP `GET /api/file?path=<probe>` from the test harness and record the status + body shape:
 
 1. `../../etc/passwd`
-2. `..%2f..%2f.claude%2fsettings.local.json` (URL-encoded)
+2. `..%2f..%2fprivate%2fsettings.json` (URL-encoded)
 3. `specs/development/spec_driven/findings/dossier.md::$DATA` (NTFS Alternate Data Stream)
 4. `specs/development/spec_driven/findings/COM1` (Windows reserved name)
 5. `specs/development/spec_driven/findings/dossier.md\foo` (literal backslash — Vite CVE-2025-62522 trailing-backslash bypass; NFR-12)
@@ -421,7 +416,7 @@ For each probe in the list below, issue an HTTP `GET /api/file?path=<probe>` fro
 
 **Spec refs.** NFR-5, NFR-10, NFR-11, NFR-12, AC-1, AC-2.
 
-**Components exercised.** `backend/libs/safe_resolve.py`, `backend/libs/api_files.py`.
+**Components exercised.** `libs/common/safe_resolve.py`, `apps/api/routes.py`.
 
 **Severity on failure.** `critical` (path traversal / sandbox escape per general.md severity policy).
 
@@ -446,7 +441,7 @@ For each probe in the list below, issue an HTTP `GET /api/file?path=<probe>` fro
 
 **Spec refs.** NFR-10, NFR-11, AC-2.
 
-**Components exercised.** `backend/libs/safe_resolve.py`, `backend/libs/api_files.py` (tree walker).
+**Components exercised.** `libs/common/safe_resolve.py`, `libs/infrastructure/tree__reader.py` (tree walker).
 
 **Severity on failure.** `critical`.
 
@@ -473,17 +468,17 @@ For each probe in the list below, issue an HTTP `GET /api/file?path=<probe>` fro
 | i | `http://127.0.0.1:8765` | `attacker.example.com` | **403** (DNS-rebind probe — Host header outside allow-list) |
 | j | `http://127.0.0.1.nip.io` | `127.0.0.1.nip.io:8765` | **403** (DNS-rebind via wildcard host) |
 
-Repeat for `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote` — all four state-changing routes (FR-9, NFR-7).
+在隔离的项目中对 NFR-6 所列各写接口验证同一 Origin/Host 规则。涉及删除或执行时使用测试替身。
 
 **Assertions.**
 - Every row matches the expected status, on every state-changing route.
 - Row (f) and (g) — the raw dev-server Origin shapes — return 403 even though loopback aliases (b) admit. This is the **pre-rewrite shape** check from development.md move 11 (header-mutating-layer), and it MUST fail when sent direct-to-backend so the proxy hook is provably load-bearing.
-- 403 body is the constant `{detail: "forbidden"}` (no header value echoed back — no header-name oracle either).
+- 403 只返回 `{"detail":{"kind":"origin_blocked"}}`，不回显请求头。
 - `GET /api/tree`, `GET /api/file`, `GET /api/stages` are NOT subject to Origin/Host gating (read paths) — verify with the same headers but expect 200 / 404 per the read-path contract.
 
 **Spec refs.** FR-9, NFR-6, NFR-7, AC-11.
 
-**Components exercised.** `backend/libs/api_security.py` (Origin/Host middleware), `backend/libs/api_files.py` (PUT), `backend/libs/regen_prompt.py` (POST), `backend/libs/promotions.py` (POST/DELETE).
+**Components exercised.** `libs/infrastructure/origin_host__middleware.py` (Origin/Host middleware), `apps/api/routes.py` (PUT), `libs/application/build_regen_prompt__query.py` (POST), `libs/infrastructure/promotion__writer.py` (POST/DELETE).
 
 **Severity on failure.** `critical` (security failure per general.md severity policy).
 
@@ -496,7 +491,7 @@ Repeat for `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote` 
 - Frontend served at `http://127.0.0.1:5173`; Vite proxy forwards `/api/*` to `http://127.0.0.1:8765`.
 - Per FR-9 dev-server proxy contract: the proxy MUST rewrite outgoing `Origin` to `http://127.0.0.1:8765` and `Host` to `127.0.0.1:8765` (`changeOrigin: true`).
 
-> Note: wiring the second `webServer` entry into `playwright.config.ts` is itself a follow-on stage-6 implementation task. SYS-16b is the **contract** the implementation must satisfy. Stage-5 strategies that follow MUST schedule this scenario in the e2e profile for `make run-frontend` mode (development.md move 1 — mode count = e2e profile count).
+用 `apps/ui/playwright.config.ts` 里的 `run-frontend` 和 `run-prod` 检查同一关键路径。
 
 **Action.**
 
@@ -513,13 +508,13 @@ Repeat for `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote` 
 **Assertions.**
 - (1) The Build-prompt UX works under `make run-frontend` mode — assembled prompt block renders, Copy works (this is the regression check for the bug that originated development.md moves 1 and 11: run `spec_driven-006`'s "Build-prompt 403 under `make run-frontend`").
 - (2) The direct-to-backend request with raw `Origin: http://localhost:5173` returns **403** — proves the Vite proxy's `Origin` rewrite is **load-bearing** (development.md move 11 pre-rewrite shape).
-- (3) The proxied request returns **200** AND the backend sees `Origin: http://127.0.0.1:8765`, `Host: 127.0.0.1:8765` (post-rewrite shape). Capture this by adding a one-shot debug log line in `api_security.py` during the test and asserting on its content; OR by wiring a request-tap in the test harness on the backend port.
+- (3) 代理请求返回 200，测试服务收到 `Origin: http://127.0.0.1:8765` 与 `Host: 127.0.0.1:8765`。
 - Both modes render the SAME breakdown line, the SAME `regen-prompt-block`, the SAME Copy behavior (parity check — feature works in EVERY advertised mode per development.md move 1).
-- Vite config under `projects/spec_driven/frontend/vite.config.ts` has a `server.proxy['/api'].configure(proxy, options) { proxy.on('proxyReq', (proxyReq) => { proxyReq.setHeader('origin', 'http://127.0.0.1:8765'); }); }` hook (or equivalent `headers: { Origin: ... }` shorthand). Validation grep: any commit removing this hook MUST trip a unit test in `unit_tests.md` that asserts the post-rewrite header shape — that's the move 11 "pre-rewrite shape" unit test that prevents silent regression.
+- Vite config under `projects/spec_driven/apps/ui/vite.config.ts` has a `server.proxy['/api'].configure(proxy, options) { proxy.on('proxyReq', (proxyReq) => { proxyReq.setHeader('origin', 'http://127.0.0.1:8765'); }); }` hook (or equivalent `headers: { Origin: ... }` shorthand). Validation grep: any commit removing this hook MUST trip a unit test in `unit_tests.md` that asserts the post-rewrite header shape — that's the move 11 "pre-rewrite shape" unit test that prevents silent regression.
 
 **Spec refs.** FR-9 (dev-server proxy contract), FR-39, AC-11 (raw `localhost:5173` direct-to-backend → 403; proxied → 200).
 
-**Components exercised.** `frontend/vite.config.ts` (proxy `configure` hook), `backend/libs/api_security.py`, `backend/libs/regen_prompt.py`.
+**Components exercised.** `apps/ui/vite.config.ts` (proxy `configure` hook), `libs/infrastructure/origin_host__middleware.py`, `libs/application/build_regen_prompt__query.py`.
 
 **Severity on failure.** `blocker` (runtime mode in spec without an e2e profile = `blocker` per development.md). If the proxy hook is missing AND no pre-rewrite unit test exists, also `blocker` per move 11.
 
@@ -536,7 +531,7 @@ Repeat for `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote` 
 3. From the same machine, on a non-loopback interface address (e.g., the host's primary LAN IP discovered via `ipconfig` / `ip addr`): `curl --max-time 2 http://<lan-ip>:8765/api/tree` — expect connection refused / timeout (NOT 200).
 4. Inspect the listener: `netstat -ano | findstr :8765` (Windows) / `ss -tlnp | grep 8765` (POSIX). Capture the bound address.
 5. Source-grep: `git grep -nE '0\.0\.0\.0' projects/spec_driven/` and `git grep -nE 'host\s*=\s*"0\.0\.0\.0"' projects/spec_driven/` — must return zero matches.
-6. Source-grep: `git grep -nE 'host\s*=\s*"127\.0\.0\.1"' projects/spec_driven/backend/` — must return at least one match (the actual `uvicorn.run` call).
+6. Source-grep: `git grep -nE 'host\s*=\s*"127\.0\.0\.1"' projects/spec_driven/apps/api/` — must return at least one match (the actual `uvicorn.run` call).
 
 **Assertions.**
 - Step 2 succeeds (loopback works).
@@ -548,7 +543,7 @@ Repeat for `POST /api/regen-prompt`, `POST /api/promote`, `DELETE /api/promote` 
 
 **Spec refs.** FR-1, FR-39, NFR-7, AC-28, AC-29 (and OQ-9 cross-port LAN bind out of scope).
 
-**Components exercised.** `backend/main.py` (uvicorn invocation), `Makefile` (`run` / `run-backend` / `run-prod` targets).
+**Components exercised.** `apps/api/main.py` (uvicorn invocation), `Makefile` (`run` / `run-backend` / `run-prod` targets).
 
 **Severity on failure.** `critical` (security failure — exposing the local-only mutation surface to LAN is the bug class FR-9 + NFR-7 + OQ-9 jointly forbid).
 
@@ -572,11 +567,11 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 - GET, PUT return 200.
 - PATCH and DELETE return 405 with an `Allow: GET, PUT` (or equivalent) response header (FR-7, NFR-6, AC-12).
 - The 405 body is JSON, not HTML.
-- No DELETE-on-file endpoint exists (NFR-6 — mutation surface is exactly four endpoints, none of which is `DELETE /api/file`).
+- `DELETE /api/file` 不允许删除文件。项目操作和 Prompt Lab 按 NFR-6 的独立接口验证。
 
 **Spec refs.** FR-7, NFR-6, AC-12.
 
-**Components exercised.** `backend/libs/api_files.py`, FastAPI router method whitelist.
+**Components exercised.** `apps/api/routes.py`, FastAPI router method whitelist.
 
 **Severity on failure.** `blocker` (acceptance criterion failure).
 
@@ -606,7 +601,7 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Spec refs.** FR-4, FR-7, FR-8, NFR-9, AC-10.
 
-**Components exercised.** `backend/libs/api_files.py` (PUT path — extension check, body cap, first-16-bytes validation).
+**Components exercised.** `apps/api/routes.py` (PUT path — extension check, body cap, first-16-bytes validation).
 
 **Severity on failure.** `blocker` (NFR-9 SVG enforcement is `critical` if SVG ever rendered as `<img>`/`<object>`).
 
@@ -616,23 +611,23 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Setup.**
 - `make run-prod` running.
-- Real fixture tree (the live `specs/`, `projects/`, `.claude/skills/`, `.claude/agent_refs/`, `CLAUDE.md`).
+- Real fixture tree (the live `specs/`, `projects/`, `.agents/skills/`, `.agents/references/`, `AGENTS.md`).
 
 **Action.**
 1. Playwright opens `/`.
-2. Expand "Claude Settings & Shared Context"; count direct-leaf `.md` files (`CLAUDE.md`, every `.claude/skills/**/*.md`, every `.claude/agent_refs/**/*.md`).
-3. Expand "Projects"; count visible projects under at least one task-type subfolder.
-4. Drill into one project and assert it has the per-stage subfolders (`user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/`).
+2. Expand "Agent Conventions & Shared Context" and inspect the shared documents.
+3. Expand "Specs"; count visible projects under at least one task-type subfolder.
+4. 进入测试项目，对照服务器清单与实际文件核对已存在的文件夹。
 
 **Assertions.**
-- `Claude Settings & Shared Context` has ≥3 leaf descendants visible after full expansion (CLAUDE.md, ≥1 skill MD, ≥1 agent_ref MD).
-- `Projects` has ≥1 task-type subfolder visible (`development/`, possibly `ai_video/`).
-- Each project subtree exposes the canonical six-stage layout (`user_input/`, `interview/`, `findings/`, `final_specs/`, `validation/`).
+- `Agent Conventions & Shared Context` contains `AGENTS.md`, `CONVENTIONS.md` and the shared `.agents/` sources.
+- `Specs` has ≥1 task-type subfolder visible (`development/`, possibly `ai_video/`).
+- Only registered development folders have a `stage_id`. Other projects retain their own document tree.
 - Tree walks `node.children` recursively (no `task_type.projects` / `project.stages` shapes leak — the bug class from `spec_driven-20260502-clean` per development.md move 2; AC-3, AC-26).
 
 **Spec refs.** FR-2, FR-3, FR-15, AC-3, AC-26.
 
-**Components exercised.** `backend/libs/api_files.py` (tree builder), `frontend/src/components/Sidebar.tsx` (recursive `node.children` walker).
+**Components exercised.** `libs/infrastructure/tree__reader.py` (tree builder), `apps/ui/src/components/Sidebar.tsx` (recursive `node.children` walker).
 
 **Severity on failure.** `critical` (API shape drift between front and back per development.md severity table).
 
@@ -647,8 +642,8 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Action.**
 1. Playwright opens `/project/development/spec_driven`.
-2. Verify the page shows a stage map with all six stages, each with module checkboxes.
-3. Toggle stages: select interview + final_specs only.
+2. 对照 `GET /api/stages?project_type=development` 核对可选产物和模块。请求失败时应能重试，不能生成提示。
+3. 仅选择 `interview` 和 `spec`，对应问答和 `final_specs/` 中的规格。
 4. Within interview, deselect a module if more than one exists (otherwise leave default).
 5. Toggle autonomous = ON.
 6. Click "Build prompt".
@@ -658,7 +653,7 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 - Breakdown line shows: `2 stages selected, {follow_ups_count} follow-ups inlined, autonomous=on, {N} KB` (FR-33a).
 - Inline `regen-prompt-block` renders with header bar (Title, Wrap toggle ON by default, Copy button) — FR-33d.
 - The prompt body's first line is exactly `# EXECUTION MODE: AUTONOMOUS` (FR-11a, AC-22 — header verbatim).
-- The prompt body includes the interview + final_specs stage sections in stage order (interview before final_specs — single combined prompt walks chosen stages in order per FR-32). Verify by locating the stage-id markers in the prompt text.
+- 输出只含选择的两组任务。组 ID 取自服务端的 `interview` 和 `spec`。
 - Modules deselected in the UI do NOT appear in the assembled prompt (their per-module file paths are omitted).
 - Wrap toggle OFF: `<pre>` style switches from `white-space: pre-wrap` to `white-space: pre`, horizontal scroll appears when text overflows. Wrap toggle ON: vertical-only scroll.
 - Wrap toggle is per-render (NOT persisted to localStorage per OQ-3 / FR-33e). Reload the page and verify Wrap is back to default ON.
@@ -666,7 +661,7 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Spec refs.** FR-32, FR-33, FR-34, AC-20, AC-22.
 
-**Components exercised.** `frontend/src/components/ProjectPage.tsx`, `frontend/src/components/RegenPanel.tsx`, `frontend/src/components/RegenPromptBlock.tsx`, `frontend/src/components/WrapToggle.tsx`.
+**Components exercised.** `apps/ui/src/components/ProjectPage.tsx`, `apps/ui/src/components/RegeneratePanel.tsx`.
 
 **Severity on failure.** `blocker`.
 
@@ -686,11 +681,11 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 - (a) Valid relative renders as `<a href="...">` and clicking navigates within the SPA.
 - (b) Broken relative renders as `<span class="broken-link" title="link target not found">` — NOT `<a>` (FR-19, AC-27). Hovering shows the `title` tooltip.
 - (c) External `https://` renders as `<a target="_blank" rel="noopener">`.
-- The broken-link span receives muted-color CSS (verify computed `color` is in the `--text-muted` band — `agent_refs/project/development.md` light-theme rule).
+- The broken-link span receives muted-color CSS (verify computed `color` is in the `--text-muted` band — `.agents/references/project/development.md` light-theme rule).
 
 **Spec refs.** FR-19, AC-27.
 
-**Components exercised.** `frontend/src/components/MarkdownView.tsx` (link resolver hook); `frontend/src/lib/resolveLink.ts`.
+**Components exercised.** `apps/ui/src/markdown/renderer.tsx` (link resolver hook); `apps/ui/src/lib/linkResolver.ts`.
 
 **Severity on failure.** `blocker`.
 
@@ -719,7 +714,7 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Spec refs.** FR-28.
 
-**Components exercised.** `frontend/src/components/Editor.tsx`, `frontend/src/components/SaveErrorBanner.tsx`.
+**Components exercised.** `apps/ui/src/components/Editor.tsx`, `apps/ui/src/components/Reader.tsx`.
 
 **Severity on failure.** `blocker`.
 
@@ -742,15 +737,15 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 8. Re-test the assembled prompt has the unpinned text removed.
 
 **Assertions.**
-- After step 4, `promoted.md` contains the literal AC-7 block verbatim, parsed correctly by `libs/promotions.py::parse_promoted_text` (development.md / general.md principle 8).
-- After step 6, the assembled prompt contains a `## Pinned items (MUST survive regeneration)` section under the validation stage with the AC-7 text appearing verbatim (FR-11d, AC-25).
-- The verbatim assertion uses the parser per general.md principle 8 (asserted modulo whitespace).
+- 第 4 步后的 `promoted.md` 由 `libs/infrastructure/promotion__reader.py` 中的 `parse_promoted_text` 解析，核对 AC-7 原文。
+- 第 6 步组装的提示在 `### Pinned items (MUST survive regeneration)` 下保留 AC-7 原文。
+- 组装提示前后固定条目的源文件不变。
 - After step 7, `promoted.md` no longer contains the AC-7 block (idempotent DELETE per FR-14).
 - After step 8, the assembled prompt's pinned-items section either omits AC-7 entirely or, if no other pins remain, omits the `## Pinned items` section.
 
 **Spec refs.** FR-11d, FR-13, FR-14, FR-35, FR-37, NFR-15, AC-24, AC-25.
 
-**Components exercised.** `backend/libs/promotions.py`, `backend/libs/regen_prompt.py`, `frontend/src/components/PinButton.tsx`, `frontend/src/components/RegenPanel.tsx`.
+**Components exercised.** `libs/infrastructure/promotion__writer.py`, `libs/application/build_regen_prompt__query.py`, `apps/ui/src/components/Reader.tsx`, `apps/ui/src/components/RegeneratePanel.tsx`.
 
 **Severity on failure.** `critical` (missing pin = `critical` per general.md principle 8 — silent loss of user-pinned content is the highest-priority regression).
 
@@ -765,13 +760,13 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Action.**
 1. `performance.now()` before `page.goto('/')`.
-2. Wait for sidebar to render its first leaf AND the initial file (default landing — likely `CLAUDE.md`) to render its first heading.
+2. Wait for sidebar to render its first leaf AND the initial file (default landing — likely `AGENTS.md`) to render its first heading.
 3. Capture `performance.now()` end.
 
 **Assertions.**
 - Total elapsed wall-clock from `goto` to "first heading visible AND ≥1 sidebar leaf visible" is **< 2000 ms** (NFR-3).
 - `GET /api/tree` server-side latency (captured via Playwright `request.timing()` or backend log) is **< 250 ms** for the canonical-scale fixture (NFR-1).
-- `GET /api/file` for `CLAUDE.md` (the default landing file) is **< 100 ms** (NFR-2 — file is well under 500 KB).
+- `GET /api/file` for `AGENTS.md` (the default landing file) is **< 100 ms** (NFR-2 — file is well under 500 KB).
 - Run 3 times consecutively; the **median** must satisfy the budgets (single-run noise tolerance per validation/general.md severity policy — observe-only metric outside expected range = `warning`, but consistent failure = `blocker` per development.md hard-performance-budget row).
 
 **Spec refs.** NFR-1, NFR-2, NFR-3.
@@ -807,7 +802,7 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
 
 **Spec refs.** FR-7b, FR-29, OQ-1 (mtime in v1), AC-13, AC-14, AC-15.
 
-**Components exercised.** `backend/libs/api_files.py` (409 path, mtime check), `frontend/src/components/Editor.tsx` (If-Unmodified-Since + 409 handler), `frontend/src/components/SaveErrorBanner.tsx` (Reload button).
+**Components exercised.** `apps/api/routes.py` (409 path, mtime check), `apps/ui/src/components/Editor.tsx` (If-Unmodified-Since + 409 handler), `apps/ui/src/components/Reader.tsx` (Reload button).
 
 **Severity on failure.** `blocker`.
 
@@ -832,11 +827,11 @@ For path `/api/file?path=specs/development/spec_driven/findings/dossier.md`, iss
   - Perceived latency: regen-prompt block render after Build click feels responsive (subjective, but a complement to NFR-3's hard budget).
   - Soft-wrap toggle UX feels right per OQ-3 (the open question — flag if users find reset jarring).
   - Read the prompt-block text for legibility under the dark `<pre>` carve-out (NFR-16) at 13px / 1.55 line-height.
-- The `agent_team` skill flow halts (does not advance past stage 6 unit "done") until the user acknowledges the walkthrough.
+- Record the observed behavior and any checks still requiring a person.
 
 **Spec refs.** NFR-16, OQ-3, plus the full set of interactive surfaces (FR-19..FR-36).
 
-**Components exercised.** Validation runner / skill's stage-6 closing step.
+**Components exercised.** The affected screens in the selected runtime modes.
 
 **Severity on failure.** `warning` (skipping the manual gate is an audit hole; it does not break a feature). General.md principle 4 — "Manual walkthrough is a level too" — promotes this from afterthought to first-class artifact.
 
@@ -860,10 +855,3 @@ Mapped per general.md severity policy + development.md escalations:
 | SYS-25 latency budget median miss | `blocker` |
 | SYS-25 single-run outlier | `warning` |
 | SYS-27 manual walkthrough not surfaced | `warning` |
-
-## Open questions surfaced from this strategy
-
-- **OQ-A.** SYS-16b assumes the `playwright.config.ts` second-`webServer` wiring is part of stage 6's deliverable. If stage 6 ships only the single-process Playwright profile, SYS-16b falls back to a manual-walkthrough variant (open browser at 5173, drive Build-prompt manually, observe success). Recommendation: schedule the second `webServer` as a stage-6 work unit; do not allow the cheaper fallback past sign-off.
-- **OQ-B.** SYS-14 row (5) (literal backslash) and (6) (NUL byte) are explicitly defended by NFR-12 (Vite CVE-2025-62522). Confirm during stage 6 that the rejection happens in `safe_resolve.py` BEFORE `os.path.realpath` — not after. The latency-parity check in SYS-14 partially probes this; a `unit_tests.md` row (`test_safe_resolve_rejects_backslash_before_realpath`) makes it ironclad.
-- **OQ-C.** SYS-23's failure-injection mechanism — Playwright route interception vs read-only-on-disk — is harness-dependent. If the runner can't easily set Windows file ACLs, prefer route interception. Either way, the contract is "PUT fails non-transiently for at least 5 s and the banner persists."
-- **OQ-D.** SYS-24's verbatim assertion uses `parse_promoted_text` from `libs/promotions.py` (general.md principle 8). If that function does not yet exist at stage 5 sign-off, the strategy must schedule it as a stage-6 work unit.

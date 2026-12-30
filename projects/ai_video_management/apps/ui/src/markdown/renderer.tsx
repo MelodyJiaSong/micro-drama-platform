@@ -6,6 +6,7 @@ import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 import { useNavigate } from "react-router-dom";
 import { resolveLink } from "../lib/linkResolver";
+import { mediaUrl } from "../api";
 import { knownPredicate } from "../lib/lazyTree";
 import { BrokenLink } from "../components/BrokenLink";
 
@@ -132,6 +133,21 @@ export function Renderer({ content, currentPath, knownPaths, unloadedDirs }: Ren
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeSanitize, rehypeHighlight]}
         components={{
+          img: ({src,alt,title}) => {
+            if (!src) return null;
+            const resolved = resolveLink({currentFile:currentPath,href:src,isKnown});
+            if (resolved.kind === "internal" && /\.(png|jpe?g|gif|webp|avif)$/i.test(resolved.path)) {
+              const href = "/file/"+encodeURIComponent(resolved.path);
+              return <a href={href} onClick={e=>{
+                if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault(); navigate(href);
+              }}><img loading="lazy" src={mediaUrl(resolved.path)} alt={alt ?? ""} title={title}
+                style={{maxWidth:"100%",height:"auto"}} /></a>;
+            }
+            if (resolved.kind === "external" || src.startsWith("/api/media?"))
+              return <img src={src} alt={alt ?? ""} title={title} loading="lazy" />;
+            return <BrokenLink href={src} title="图片不在可见资料中">{alt || src}</BrokenLink>;
+          },
           a: ({ href, children, ...rest }) => {
             if (typeof href !== "string") return <span>{children}</span>;
             const resolved = resolveLink({ currentFile: currentPath, href, isKnown });

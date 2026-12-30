@@ -34,7 +34,7 @@ def main() -> None:
     parser.add_argument(
         "--no-reload",
         action="store_true",
-        help="disable uvicorn auto-reload (default: reload on libs/ changes for dev workflow)",
+        help="disable uvicorn auto-reload for application and shared validation code",
     )
     args = parser.parse_args()
     _install_force_exit_watchdog()
@@ -49,7 +49,9 @@ def main() -> None:
             port=PORT,
             log_level="info",
             reload=True,
-            reload_dirs=["libs", "apps"],
+            # The API imports the same registry and review gates as the CLI.
+            # Reload those modules too so the live page does not apply an older schema.
+            reload_dirs=["libs", "apps", str(Path(__file__).resolve().parents[4] / "tools")],
             timeout_graceful_shutdown=2,
         )
 

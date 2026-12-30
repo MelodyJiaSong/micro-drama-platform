@@ -2,6 +2,9 @@ import json
 import os
 from pathlib import Path
 
+from projects.rsi_content_agent.libs.common.config import CREATION_SOURCE_NAMES
+
+
 class SourceWriter:
     def __init__(self, root: Path, directory: Path):
         self.root, self.directory = root.resolve(), directory
@@ -11,8 +14,8 @@ class SourceWriter:
         area = self.root / 'ai_videos'
         if not target.is_relative_to(area) or not target.is_file():
             raise ValueError('只能导入工作区 ai_videos 下已有的创作文件')
-        if target.name not in {'README.md', 'story.json', 'filming.json', 'prompts.json', 'workflow.json'}:
-            raise ValueError('支持 README.md、workflow.json、story.json、filming.json、prompts.json；不扫描私有配置或日志')
+        if target.name not in CREATION_SOURCE_NAMES:
+            raise ValueError('支持 ' + '、'.join(CREATION_SOURCE_NAMES) + '，不扫描私有配置或日志')
         if target.stat().st_size > 700000:
             raise ValueError('单文件最多 700KB')
         if any((parent / 'OBSOLETE.md').exists() for parent in target.parents if parent.is_relative_to(area)):

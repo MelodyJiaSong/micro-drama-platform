@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor,wait,FIRST_COMPLETED
 sp.model=jm
 HotspotReviewGate().check(cache,'pre_audio')
 def pending():
- return [k for k in cases if k not in switch and int(k[:3])>=51 and not take(k) and not (cache/k/'ticket.json').exists()]
+ return [k for k in cases if k not in switch and int(k[:3])>=51 and not take(k) and not recorded(cache/k/'ticket.json')]
 ks=iter(pending());net=[];fail=[]
 print('ready',len(pending()),flush=True)
 with ThreadPoolExecutor(max_workers=15)as workers:

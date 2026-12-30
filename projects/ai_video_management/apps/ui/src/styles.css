@@ -119,14 +119,13 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
   overflow: hidden; padding: 8px 0;
 }
 
-/* Sidebar toolbar (per follow-up 022) — top bar holding the collapse-all icon */
-.sidebar-toolbar {
+.sidebar-controls {
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  padding: 4px 10px 6px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-sidebar);
+  padding: 0 10px 4px;
+}
+.sidebar .tree-item[data-path="ai_videos/public_assets"] .tree-label {
+  color:var(--accent-strong); font-weight:650;
 }
 .sidebar-collapse-all {
   background: transparent;
@@ -168,8 +167,36 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 .tree-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 审查单导航（follow-up 333）：导航里的一个类，剧 → 集 → 每轮审查单 */
-.review-nav { border-bottom: 1px solid var(--border, #e5e7eb); padding-bottom: 4px; margin-bottom: 4px; }
-.review-nav .rn-root .tree-label { font-weight: 600; }
+.sidebar .test-case-nav, .sidebar .review-nav { margin: 0; padding: 0; border: 0; }
+.sidebar [data-nav-root] {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box;
+  width: calc(100% - 12px); min-height: 36px; margin: 2px 6px; padding: 6px 8px;
+  border: 1px solid transparent; border-radius: 6px;
+  font: inherit; font-size: 14px; font-weight: 400; line-height: 20px;
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.sidebar [data-nav-root]:hover { background: var(--bg-hover); }
+.temporary-nav small { margin-left: 36px; color: var(--text-muted); }
+.temporary-entry, .temporary-nav [data-transient-group] {
+  display: flex; align-items: center; width: calc(100% - 12px); margin: 1px 6px;
+  gap: 4px; min-height: 32px; border-radius: 5px; box-sizing: border-box;
+}
+.temporary-nav .temporary-name, .temporary-nav a {
+  flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.temporary-nav a { padding: 6px 8px; color: var(--text); text-decoration: none; border-radius: 5px; }
+.temporary-nav a:hover, .temporary-nav a[aria-current] { background: var(--bg-active); }
+.temporary-nav div button {
+  border: none; background: none; color: var(--text-muted); cursor: pointer; padding: 6px;
+}
+.temporary-nav [data-transient-group] { font: inherit; color: var(--text); text-align: left; }
+.temporary-nav .temporary-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.temporary-nav div button:hover { color: var(--text); background: var(--bg-hover); }
+.sidebar .test-case-nav > button[data-nav-root] { padding: 6px 8px; font-size: 14px; }
+.sidebar .test-case-nav > button > span { width: 14px; text-align: center; color: var(--text-muted); }
+.sidebar [data-nav-root][aria-expanded="true"] { background: var(--bg-active); }
+.sidebar .test-case-nav > a { margin-left: 22px; }
+.sidebar .test-case-nav > ul { margin-left: 10px; }
 .rn-count { margin-left: auto; padding-left: 6px; color: var(--text-muted); font-size: 11px; white-space: nowrap; }
 .rn-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
 .rn-dot-run { background: #f59e0b; } .rn-dot-ok { background: #0e7a5f; } .rn-dot-void { background: #b91c1c; }
@@ -251,7 +278,7 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
   margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text);
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
 }
-/* Drama-wide actions (📥 导入 / 🎭 角色画廊), on every drama incl. six-module ones */
+/* Drama-wide actions (📥 导入 / 资产库), on every drama incl. six-module ones */
 .drama-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .drama-page-action-btn {
   background: var(--bg); color: var(--text);
@@ -288,7 +315,6 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 }
 .demo-final-badge.needs-publish { color: var(--warning-text); background: var(--warning-bg); border-color: var(--locked-border); }
 h1 .demo-final-badge, h2 .demo-final-badge { font-size: 13px; }
-.asset-tile.demo-final .asset-tile-media, .character-tile.demo-final .character-tile-media { box-shadow: inset 0 0 0 3px #1a7f37; }
 .reader-body { padding: 8px 0; }
 
 .text-view {
@@ -833,27 +859,7 @@ h1 .demo-final-badge, h2 .demo-final-badge { font-size: 13px; }
   opacity: 0.6;
 }
 
-/* === Grid pages (CharacterGrid / DeletedView; the .actor-grid* names are
-   kept from the removed actor pool, follow-up 233) === */
-.actor-grid-page {
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-.actor-grid-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.actor-grid-header h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-}
+/* Recycle bin pagination */
 .actor-grid-pagination {
   display: flex;
   align-items: center;
@@ -882,31 +888,6 @@ h1 .demo-final-badge, h2 .demo-final-badge { font-size: 13px; }
   color: var(--text-muted);
   padding: 0 8px;
 }
-.actor-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
-}
-/* Group folders under characters/ (follow-up 284): one titled section each */
-.actor-grid-group + .actor-grid-group {
-  margin-top: 20px;
-}
-.actor-grid-group-title {
-  margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-/* Empty-state box */
-.actor-grid-empty {
-  padding: 24px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  border: 1px dashed var(--border);
-  border-radius: 6px;
-}
-
 /* === Grid select mode + bulk operations (per follow-up 030) === */
 .actor-grid-checkbox {
   position: absolute;
@@ -1088,68 +1069,6 @@ h1 .demo-final-badge, h2 .demo-final-badge { font-size: 13px; }
 .deleted-bulk-purge:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-/* CharacterGrid — on top of the .actor-grid* page classes. */
-.actor-grid-count {
-  margin-left: 0.75rem;
-  font-size: 0.85rem;
-  opacity: 0.75;
-}
-.actor-tile-label {
-  padding: 0.25rem 0.4rem;
-  font-size: 0.8rem;
-  text-align: center;
-  word-break: break-all;
-}
-.actor-tile-noimg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 9 / 16;
-  background: rgba(127, 127, 127, 0.12);
-  font-size: 0.8rem;
-  opacity: 0.6;
-}
-.character-tile-novideo {
-  color: #c0392b;
-  opacity: 0.85;
-}
-/* Character gallery tile: inline newest-mp4 preview + action-button row.
-   Mirrors .actor-tile chrome but is a div (not a clickable button) so the
-   video plays and the per-tile buttons each handle their own action. */
-.character-tile {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.character-tile:hover {
-  border-color: var(--accent, var(--border-strong));
-}
-.character-tile-media {
-  aspect-ratio: 9 / 16;
-  background: #000;
-}
-.character-tile-media > video,
-.character-tile-media > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.character-tile-actions {
-  display: flex;
-  gap: 6px;
-  padding: 0.35rem 0.4rem 0.45rem;
-}
-.character-tile-actions > button {
-  flex: 1;
-  font-size: 0.75rem;
-  padding: 0.3rem 0.2rem;
-  white-space: nowrap;
 }
 
 /* 3D white-model preview (.glb / .gltf) */
@@ -2500,3 +2419,15 @@ a.research-vx-channel:hover { color: var(--accent); }
 .rn-latest { flex: none; margin-left: 6px; padding: 0 5px; border-radius: 6px; font-size: 10.5px; line-height: 1.6; font-weight: 700; background: #0e6b66; color: #fff; white-space: nowrap; }
 .review-nav .rn-old:not(.tree-active) .tree-label, .review-nav .rn-old:not(.tree-active) .rn-count { opacity: 0.55; }
 .review-nav .rn-old:not(.tree-active) .rn-dot { opacity: 0.45; }
+
+.app-root.nav-only { display: block; }
+.nav-only .sidebar { box-sizing: border-box; height: 100vh; max-height: none; }
+
+.page-subitems { padding: 4px 8px 8px 26px; }
+.page-subitems .map-regions-tree, .page-subitems .shop-sellers,
+.page-subitems .gc, .page-subitems .gc-sidebar, .page-subitems .gm-list {
+  display: block; position: static; height: auto; max-height: none; width: auto;
+  overflow: visible; border: 0; padding: 0; background: transparent; font: inherit;
+}
+.page-subitems .gc-brand { display: none; }
+.page-subitems button, .page-subitems input { box-sizing: border-box; max-width: 100%; }

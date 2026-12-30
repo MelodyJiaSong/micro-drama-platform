@@ -37,7 +37,9 @@ def _nodes(root: Path) -> dict[str, dict]:
         for child in node.get("children", []):
             walk(child)
 
-    walk(TreeReader(ExposedTree(root)).build())
+    reader = TreeReader(ExposedTree(root))
+    for project in reader.index()["children"][0]["children"]:
+        walk(reader.branch(project["path"]))
     return out
 
 
@@ -75,8 +77,9 @@ def test_series_marker_is_inherited_by_members_and_shared_folder(tmp_path: Path)
     for path in ("ai_videos/old_series/ep1", "ai_videos/old_series/ep2", "ai_videos/old_series/_series"):
         assert nodes[path]["obsolete"] is True, path
         assert nodes[path]["obsolete_note"] == "ai_videos/old_series/OBSOLETE.md", path
-    # Only the folders that own or inherit a marker are flagged — not their contents.
-    assert "obsolete" not in nodes["ai_videos/old_series/_series/characters"]
+    # The shared originals remain readable by their registered logical owners.
+    assert "ai_videos/old_series/_series/characters" not in nodes
+    assert (series / "_series/characters/c1_x/c1_x.md").is_file()
 
 
 def test_member_marker_wins_over_series_marker_as_the_note(tmp_path: Path) -> None:
@@ -125,7 +128,7 @@ def test_api_tree_payload_carries_the_flag(tmp_path: Path) -> None:
     _write(tmp_path / "ai_videos/new_drama/README.md")
     app = make_app(RepoRoot(path=tmp_path), BoundOrigin(host="127.0.0.1", port=8766), serve_static=False)
     with TestClient(app) as client:
-        payload = client.get("/api/tree").json()
+        payload = client.get("/api/tree/index").json()
     dramas = {c["name"]: c for c in payload["children"][0]["children"]}
     assert dramas["old_drama"]["obsolete"] is True
     assert dramas["old_drama"]["obsolete_note"] == "ai_videos/old_drama/OBSOLETE.md"
